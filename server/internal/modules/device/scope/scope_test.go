@@ -29,7 +29,7 @@ func plan(bs ...in.Binding) in.Plan {
 
 func TestA01A05V04Catalog(t *testing.T) {
 	m := a.Device()
-	if m.Version != 2 || len(m.Scopes) != 9 || len(m.Permissions) != 41 || len(m.RPCs) != 114 {
+	if m.Version != 2 || len(m.Scopes) != 10 || len(m.Permissions) != 41 || len(m.RPCs) != 114 {
 		t.Fatal("device catalog incomplete")
 	}
 	catalog, e := a.Freeze([]a.Module{m})
@@ -48,18 +48,42 @@ func TestA01A05V04Catalog(t *testing.T) {
 	}
 	for _, role := range catalog.Roles {
 		for _, code := range role.Permissions {
-			if strings.HasPrefix(code, "device.") {
+			if role.Code != a.SuperRole && strings.HasPrefix(code, "device.") {
 				t.Fatal("default assignment", code)
 			}
 		}
 	}
 	for _, p := range m.Permissions {
+		if !slices.Contains(catalog.Roles[a.SuperRole].Permissions, p.Code) {
+			t.Fatal("missing managed action", p.Code)
+		}
 		protected := slices.Contains([]string{a.MembershipManage, a.TypeSplit, a.ModelCorrect, a.MaterialDelete}, p.Code)
 		scoped := p.SortOrder < 16 && p.Code != a.GroupCreate || p.SortOrder >= 33 && p.SortOrder <= 39
 		if p.ProtectTarget != protected || (p.RiskLevel == a.RiskProtected) != protected || p.ScopeRequired != scoped || !slices.Equal(p.SubjectKinds, []string{in.UserKind}) {
 			t.Fatal(p.Code)
 		}
+		var expected []string
+		switch p.Code {
+		case a.DeviceCreate, a.DeviceImport:
+			expected = []string{a.CreatedDevices}
+		case a.GroupRead, a.GroupUpdate, a.GroupDelete:
+			expected = []string{a.AllGroups}
+		case a.MaterialPreview, a.MaterialDownload, a.MaterialHistory:
+			expected = []string{a.ModelLibrary}
+		case a.MembershipManage:
+			expected = []string{a.AllDevices, a.AllTargetGroups}
+		default:
+			if scoped {
+				expected = []string{a.AllDevices}
+			}
+		}
+		if !slices.Equal(p.FullScope, expected) {
+			t.Fatal("incorrect managed scope", p.Code)
+		}
 		for _, s := range m.Scopes {
+			if s.ManagedOnly != (s.Code == a.AllTargetGroups) {
+				t.Fatal("incorrect scope availability", s.Code)
+			}
 			_, allowed := p.ScopeFor(s)
 			switch p.Code {
 			case a.DeviceCreate, a.DeviceImport:
@@ -71,7 +95,7 @@ func TestA01A05V04Catalog(t *testing.T) {
 					t.Fatal(p.Code, s.Code)
 				}
 			default:
-				if allowed != (s.Domain == p.ScopeDomain && s.Code != a.TargetGroups) {
+				if allowed != (s.Domain == p.ScopeDomain && s.Code != a.TargetGroups && s.Code != a.AllTargetGroups) {
 					t.Fatal(p.Code, s.Code)
 				}
 			}
@@ -80,10 +104,79 @@ func TestA01A05V04Catalog(t *testing.T) {
 	if catalog.Permissions[a.DeviceRead].ValidGroup(map[string]bool{a.AllDevices: true, a.CreatedDevices: true}) {
 		t.Fatal("all cannot be combined")
 	}
-	for _, bad := range []map[string]bool{{a.AllDevices: true}, {a.TargetGroups: true}, {a.TargetGroups: true, a.CreatedDevices: true, a.SelectedDevices: true}} {
+	for _, bad := range []map[string]bool{{a.AllDevices: true}, {a.TargetGroups: true}, {a.TargetGroups: true, a.CreatedDevices: true, a.SelectedDevices: true},
+		{a.AllTargetGroups: true}, {a.TargetGroups: true, a.AllTargetGroups: true, a.AllDevices: true}} {
 		if catalog.Permissions[a.MembershipManage].ValidGroup(bad) {
 			t.Fatal("incomplete pair")
 		}
+	}
+}
+
+func TestManagedMaterialScopesRequireLibraryAccessInSameGrant(t *testing.T) {
+	catalog, err := a.Freeze([]a.Module{a.Device()})
+	if err != nil {
+		t.Fatal(err)
+	}
+	subject := in.UserSubject(uuid.NewString())
+	generations := map[string]string{}
+	bindings := map[string]in.Binding{}
+	for _, code := range catalog.Roles[a.SuperRole].Permissions {
+		p := catalog.Permissions[code]
+		if p.Module != "device" {
+			continue
+		}
+		b := in.Binding{PermissionCode: code, Mode: in.Global, Generation: uuid.NewString()}
+		if p.ScopeRequired {
+			b.Mode = in.Scoped
+			group := conjunction()
+			for _, scope := range p.FullScope {
+				c, err := (provider{}).Validate(t.Context(), nil, subject, subject, condition(scope))
+				if err != nil {
+					t.Fatal(code, scope, err)
+				}
+				group.Conditions = append(group.Conditions, c)
+			}
+			b.Groups = []in.Group{group}
+		}
+		generations[code], bindings[code] = b.Generation, b
+	}
+	if issues := (provider{}).ValidateBindings(subject, "strict", generations, bindings); len(issues) != 0 {
+		t.Fatal("managed grant rejected", issues)
+	}
+	delete(bindings, a.ModelRead)
+	issues := (provider{}).ValidateBindings(subject, "runtime", generations, bindings)
+	for _, code := range []string{a.MaterialPreview, a.MaterialDownload, a.MaterialHistory} {
+		if issues[code] == "" {
+			t.Fatal("device access substituted for model library access", code)
+		}
+		m := a.Device()
+		i := slices.IndexFunc(m.Permissions, func(p a.Permission) bool { return p.Code == code })
+		m.Permissions[i].FullScope = []string{a.ModelViaDevice}
+		if _, err := a.Freeze([]a.Module{m}); err == nil {
+			t.Fatal("device-only source accepted as complete model library", code)
+		}
+	}
+}
+
+func TestDynamicTargetsStillRequirePairedDeviceScope(t *testing.T) {
+	group, other := uuid.NewString(), uuid.NewString()
+	d1, d2 := uuid.NewString(), uuid.NewString()
+	p := plan(binding(a.MembershipManage,
+		conjunction(condition(a.AllTargetGroups), condition(a.SelectedDevices, d1)),
+		conjunction(condition(a.TargetGroups, group), condition(a.SelectedDevices, d2))),
+		binding(a.DeviceRead, conjunction(condition(a.AllDevices))))
+	if !AllTargets(p) || !CanTarget(p, other) || CanTarget(p, "") {
+		t.Fatal("invalid dynamic target selection")
+	}
+	if !Transfer(p, d1, "", nil, other, true) || !Transfer(p, d2, "", nil, group, true) ||
+		Transfer(p, d2, "", nil, other, true) || Transfer(p, d1, "", nil, "invalid", true) {
+		t.Fatal("dynamic group crossed the paired device scope")
+	}
+	if _, _, err := Predicate(p, "d", 1); err == nil {
+		t.Fatal("target scope accepted without a target")
+	}
+	if _, _, err := TransferPredicate(p, "d", 1, other, true); err != nil {
+		t.Fatal(err)
 	}
 }
 

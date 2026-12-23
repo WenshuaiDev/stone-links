@@ -33,7 +33,7 @@ func (s *Store) CatalogReady(ctx context.Context, c domain.Catalog) bool {
 type permissionRow struct {
 	Code, Module, Name, Description, ScopeDomain string
 	ScopeRequired, ProtectTarget                 bool
-	SubjectKinds, RiskLevel                      string
+	SubjectKinds, RiskLevel, FullScope           string
 	SortOrder, DefinitionVersion                 int32
 	DefinitionDigest, Dependencies               string
 }
@@ -54,16 +54,17 @@ func permissionRecord(p access.Permission, digest string) permissionRow {
 		ScopeDomain: p.ScopeDomain, ScopeRequired: p.ScopeRequired, ProtectTarget: p.ProtectTarget,
 		SubjectKinds: strings.Join(kinds, ","), RiskLevel: strings.TrimPrefix(p.RiskLevel, "RISK_LEVEL_"),
 		SortOrder: p.SortOrder, DefinitionVersion: p.Version, DefinitionDigest: digest,
-		Dependencies: sortedCodes(p.Dependencies),
+		Dependencies: sortedCodes(p.Dependencies), FullScope: sortedCodes(p.FullScope),
 	}
 }
 
 type builtinRow struct {
+	SystemManaged                                                bool
 	Code, Name, NormalizedName, Description, Status, Permissions string
 }
 
 func builtinRecord(r access.Role) builtinRow {
-	return builtinRow{Code: r.Code, Name: r.Name, NormalizedName: access.RoleNameKey(r.Name),
+	return builtinRow{Code: r.Code, SystemManaged: r.SystemManaged, Name: r.Name, NormalizedName: access.RoleNameKey(r.Name),
 		Description: r.Description, Status: "ENABLED", Permissions: sortedCodes(r.Permissions)}
 }
 
@@ -71,7 +72,7 @@ func builtinRecord(r access.Role) builtinRow {
 // permission with the same code exists. '!' cannot occur in a permission code.
 func readBuiltins(db *gorm.DB) ([]builtinRow, error) {
 	var rows []builtinRow
-	err := db.Raw(`SELECT r.code,r.name,r.normalized_name,r.description,r.status,
+	err := db.Raw(`SELECT r.code,r.name,r.normalized_name,r.description,r.status,r.system_managed,
  coalesce((SELECT string_agg(CASE WHEN p.status='ACTIVE' AND rp.introduced_version<=r.version THEN p.code ELSE '!' END,',' ORDER BY p.code COLLATE "C")
  FROM role_permissions rp JOIN permissions p ON p.id=rp.permission_id
  WHERE rp.role_id=r.id AND rp.retired_at IS NULL),'') AS permissions
@@ -105,7 +106,7 @@ func pendingScopes(db *gorm.DB, c domain.Catalog) ([]string, error) {
 func readPermissions(db *gorm.DB) ([]permissionRow, error) {
 	var rows []permissionRow
 	err := db.Raw(`SELECT p.code,p.module,p.name,p.description,p.scope_domain,p.scope_required,p.protect_target,
- array_to_string(p.subject_kinds,',') AS subject_kinds,p.risk_level,p.sort_order,p.definition_version,p.definition_digest,
+ array_to_string(p.full_scope,',') AS full_scope,array_to_string(p.subject_kinds,',') AS subject_kinds,p.risk_level,p.sort_order,p.definition_version,p.definition_digest,
  coalesce((SELECT string_agg(CASE WHEN x.status='ACTIVE' THEN x.code ELSE '!' END,',' ORDER BY x.code COLLATE "C")
  FROM permission_dependencies deps JOIN permissions x ON x.id=deps.requires_permission_id
  WHERE deps.permission_id=p.id),'') AS dependencies
@@ -152,5 +153,19 @@ func verifyCatalog(db *gorm.DB, c domain.Catalog) error {
 	if active != len(c.Roles) {
 		return errors.New("built-in role count mismatch")
 	}
-	return ensureContinuity(db)
+	if err := ensureContinuity(db); err != nil {
+		return err
+	}
+	managed := c.Roles[access.SuperRole]
+	if !managed.SystemManaged || !slices.Equal(managed.Permissions, c.HumanPermissions()) {
+		return errors.New("managed role must cover all human permissions")
+	}
+	var healthy bool
+	if err := db.Raw("SELECT ready FROM managed_binding_health").Row().Scan(&healthy); err != nil {
+		return err
+	}
+	if !healthy {
+		return errors.New("missing or incomplete managed binding")
+	}
+	return nil
 }

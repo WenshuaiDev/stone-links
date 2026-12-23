@@ -29,7 +29,7 @@ func (t transaction) Roles(q out.RoleQuery) ([]domain.Role, int64, error) {
 	if q.EligibleKind != "" {
 		// A role must be usable in its entirety, including permissions in
 		// other selected modules and all of their same-role dependencies.
-		where += ` AND r.status='ENABLED' AND EXISTS(
+		where += ` AND r.status='ENABLED' AND NOT r.system_managed AND EXISTS(
      SELECT 1 FROM role_permissions rp WHERE rp.role_id=r.id AND rp.retired_at IS NULL)
    AND NOT EXISTS(
      SELECT 1 FROM role_permissions rp JOIN permissions p ON rp.permission_id=p.id
@@ -74,7 +74,7 @@ func (t transaction) Roles(q out.RoleQuery) ([]domain.Role, int64, error) {
  bool_or(g.id IN (SELECT grant_id FROM protected_grants)) AS protected
  FROM grants g JOIN page p ON p.id=g.role_id
  WHERE g.status<>'REVOKED' AND (g.valid_until IS NULL OR g.valid_until>?) GROUP BY g.role_id)
- SELECT p.id,p.code,p.name,'ROLE_TYPE_'||p.type,'ROLE_STATUS_'||p.status,p.description,p.version,p.created_at,p.updated_at,
+ SELECT p.id,p.code,p.name,p.system_managed,'ROLE_TYPE_'||p.type,'ROLE_STATUS_'||p.status,p.description,p.version,p.created_at,p.updated_at,
  coalesce(s.subjects,0),coalesce(s.grants,0),coalesce(s.protected,false),
  EXISTS(SELECT 1 FROM grants g WHERE g.role_id=p.id AND g.user_id=?::uuid
   AND g.status<>'REVOKED' AND (g.valid_until IS NULL OR g.valid_until>?)),
@@ -92,7 +92,7 @@ func (t transaction) Roles(q out.RoleQuery) ([]domain.Role, int64, error) {
 	var ids []string
 	for rows.Next() {
 		var r domain.Role
-		if err := rows.Scan(&r.ID, &r.Code, &r.Name, &r.Type, &r.Status, &r.Description, &r.Version, &r.CreatedAt, &r.UpdatedAt, &r.SubjectCount, &r.GrantCount, &r.HasProtectedGrants, &r.HeldByActor, &r.Referenced); err != nil {
+		if err := rows.Scan(&r.ID, &r.Code, &r.Name, &r.SystemManaged, &r.Type, &r.Status, &r.Description, &r.Version, &r.CreatedAt, &r.UpdatedAt, &r.SubjectCount, &r.GrantCount, &r.HasProtectedGrants, &r.HeldByActor, &r.Referenced); err != nil {
 			return nil, 0, dbError(err)
 		}
 		ids = append(ids, r.ID)

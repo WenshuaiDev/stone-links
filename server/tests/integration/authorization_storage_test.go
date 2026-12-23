@@ -504,7 +504,8 @@ func TestA11RoleProtectionWindowAndRetiredAction(t *testing.T) {
 
 func TestA12SplitPermanentCoverage(t *testing.T) {
 	f := newFixture(t)
-	f.bootstrap()
+	f.a = f.seed("delegate", true, d.Enabled, true)
+	f.admin = f.device(f.a)
 	x := f.seed("candidate-x", false, d.Enabled, true)
 	y := f.seed("candidate-y", false, d.Enabled, true)
 	user := f.role("建立接替账号", access.UserCreate, access.UserRead)

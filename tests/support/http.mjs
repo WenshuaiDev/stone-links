@@ -1,6 +1,7 @@
 import { appendFileSync } from "node:fs"
 import { createRequire } from "node:module"
 import { randomUUID } from "node:crypto"
+import { setTimeout as delay } from "node:timers/promises"
 
 export const base = process.env.BASE_URL
 export const password = process.env.ADMIN_PASSWORD
@@ -10,6 +11,23 @@ if (db.database !== "stone_test" || base !== "https://web") throw Error("isolate
 
 export function check(ok,label) {
   if (!ok) throw Error(label)
+}
+
+// Nginx may still be resolving the upstream after the backend reports ready.
+// Probe only the unauthenticated read path, never replay the operation under test.
+export async function waitForProxy(label) {
+  const deadline=Date.now()+10000
+  do {
+    const reply=await fetch(base+"/api/v1/auth/me",{
+      headers:{Accept:"application/protojson"},signal:AbortSignal.timeout(3000),
+    })
+    await reply.body?.cancel()
+    if (reply.status===401 && reply.headers.has("x-request-id")) return
+    check([502,503,504].includes(reply.status),"unexpected proxy response "+reply.status)
+    console.log(label,"waiting for public proxy",reply.status)
+    await delay(250)
+  } while (Date.now()<deadline)
+  throw Error(label+" public proxy unavailable after restart")
 }
 
 export async function send(method,path,body,session={},extra={},expected=200,reason) {

@@ -112,7 +112,7 @@ func (c *change) directory(r *in.Response) error {
 	if q.Operation == "ListScopeDefinitions" {
 		var defs []access.ScopeDefinition
 		for _, def := range catalog.Scopes {
-			if restricted && def.Code == access.AllAccounts {
+			if def.ManagedOnly || restricted && def.Code == access.AllAccounts {
 				continue
 			}
 			if def, allowed := perm.ScopeFor(def); allowed && keyword(def.Code+" "+def.Name+" "+def.Description, q.Keyword) {
@@ -124,6 +124,9 @@ func (c *change) directory(r *in.Response) error {
 		return nil
 	}
 	def, ok := catalog.Scopes[q.Code]
+	if def.ManagedOnly {
+		return d.Fail("PROTECTED_OPERATION")
+	}
 	if !ok || q.ScopeVersion != def.Version {
 		return d.Fail("SCOPE_STALE")
 	}

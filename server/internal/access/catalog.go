@@ -85,7 +85,16 @@ func build(modules []Module, roles []Role) (Catalog, error) {
 	if err := c.checkDependencies(); err != nil {
 		return Catalog{}, err
 	}
-	if err := c.registerRoles(roles); err != nil {
+	// The installer owns this single definition. A module cannot opt a
+	// second role into automatic expansion or the special issuance path.
+	for _, r := range roles {
+		if r.SystemManaged || r.Code == SuperRole {
+			return Catalog{}, invalid(r.Code)
+		}
+	}
+	managed := Role{Code: SuperRole, Name: "超级管理员", Description: "由系统维护，自动获得全部用户权限及相应的完整数据范围。仅可通过维护命令交接。", SystemManaged: true}
+	managed.Permissions = c.HumanPermissions()
+	if err := c.registerRoles(append(roles, managed)); err != nil {
 		return Catalog{}, err
 	}
 	c.Ordinary, c.First = initialGrants()
@@ -142,12 +151,14 @@ func (c Catalog) register(m Module) error {
 	}
 	for _, p := range m.Permissions {
 		p.defaults()
+		p.FullScope = slices.Clone(p.FullScope)
+		slices.Sort(p.FullScope)
 		p.ScopeRules = slices.Clone(p.ScopeRules)
 		p.Projections = slices.Clone(p.Projections)
 		p.ConditionalDependencies = slices.Clone(p.ConditionalDependencies)
 		p.DisplayActions = slices.Clone(p.DisplayActions)
 		p.ReferenceScopes = slices.Clone(p.ReferenceScopes)
-		if !c.validRules(p) {
+		if !c.validRules(p) || !c.validFullScope(p) {
 			return invalid(p.Code)
 		}
 		if !p.valid(m.Module, categories) || c.Permissions[p.Code].Code != "" {
@@ -252,7 +263,7 @@ func (c Catalog) semanticDigest(p Permission, scopes map[string]string) (string,
 	for _, code := range p.DisplayActions {
 		versions[code] = c.Permissions[code].Version
 	}
-	parts := []any{p, p.ProtectTarget, scopes, versions}
+	parts := []any{p, p.ProtectTarget, scopes, versions, p.FullScope}
 	if p.ReadOnly || len(p.DisplayActions) > 0 {
 		parts = append(parts, p.ReadOnly, p.DisplayActions)
 	}

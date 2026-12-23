@@ -2,7 +2,7 @@
 // and both browser clients are the production builds, without testing hooks.
 import {existsSync,writeFileSync} from "node:fs"
 import {randomUUID} from "node:crypto"
-import {login,run,rows,check} from "../../support/http.mjs"
+import {login,run,rows,check,waitForProxy} from "../../support/http.mjs"
 import {state} from "../../support/access.mjs"
 import {all,assign,device,start,download,out,filter,wait,item,equal,count,confirm,modelTarget,target,upload} from "./client.mjs"
 
@@ -136,6 +136,7 @@ async function interruptions(){
  await until(()=>existsSync(out+"/restarted"),"restart",60000)
  await rows("drop trigger pause_export on device_export_jobs")
  check(await is(interrupted,"EXPIRED"),"restart retained job")
+ await waitForProxy("E06")
  await device(full,35,{exportId:interrupted.exportId,part:1},409)
  equal(await count("select count(*) n from device_export_jobs where status in ('READY','QUEUED','GENERATING')"),0,"E06 restart cleanup")
  const command=continuation=>({operationId,batchId,continuation,confirmations:[]})

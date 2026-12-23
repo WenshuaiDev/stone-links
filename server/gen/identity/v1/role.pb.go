@@ -129,6 +129,7 @@ type RoleRef struct {
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	Code          string                 `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
 	Name          string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	SystemManaged bool                   `protobuf:"varint,4,opt,name=system_managed,json=systemManaged,proto3" json:"system_managed,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -184,6 +185,13 @@ func (x *RoleRef) GetName() string {
 	return ""
 }
 
+func (x *RoleRef) GetSystemManaged() bool {
+	if x != nil {
+		return x.SystemManaged
+	}
+	return false
+}
+
 type Role struct {
 	state               protoimpl.MessageState `protogen:"open.v1"`
 	Id                  string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -200,6 +208,7 @@ type Role struct {
 	CreatedAt           *timestamppb.Timestamp `protobuf:"bytes,12,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	UpdatedAt           *timestamppb.Timestamp `protobuf:"bytes,13,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
 	AllowedActions      []string               `protobuf:"bytes,14,rep,name=allowed_actions,json=allowedActions,proto3" json:"allowed_actions,omitempty"`
+	SystemManaged       bool                   `protobuf:"varint,15,opt,name=system_managed,json=systemManaged,proto3" json:"system_managed,omitempty"`
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }
@@ -330,6 +339,13 @@ func (x *Role) GetAllowedActions() []string {
 		return x.AllowedActions
 	}
 	return nil
+}
+
+func (x *Role) GetSystemManaged() bool {
+	if x != nil {
+		return x.SystemManaged
+	}
+	return false
 }
 
 type ListRolesRequest struct {
@@ -1928,11 +1944,12 @@ var File_identity_v1_role_proto protoreflect.FileDescriptor
 
 const file_identity_v1_role_proto_rawDesc = "" +
 	"\n" +
-	"\x16identity/v1/role.proto\x12\videntity.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1cidentity/v1/permission.proto\x1a\x17identity/v1/scope.proto\"A\n" +
+	"\x16identity/v1/role.proto\x12\videntity.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1cidentity/v1/permission.proto\x1a\x17identity/v1/scope.proto\"h\n" +
 	"\aRoleRef\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04code\x18\x02 \x01(\tR\x04code\x12\x12\n" +
-	"\x04name\x18\x03 \x01(\tR\x04name\"\x9a\x04\n" +
+	"\x04name\x18\x03 \x01(\tR\x04name\x12%\n" +
+	"\x0esystem_managed\x18\x04 \x01(\bR\rsystemManaged\"\xc1\x04\n" +
 	"\x04Role\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04code\x18\x02 \x01(\tR\x04code\x12\x12\n" +
@@ -1951,7 +1968,8 @@ const file_identity_v1_role_proto_rawDesc = "" +
 	"created_at\x18\f \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
 	"updated_at\x18\r \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12'\n" +
-	"\x0fallowed_actions\x18\x0e \x03(\tR\x0eallowedActions\"\x82\x03\n" +
+	"\x0fallowed_actions\x18\x0e \x03(\tR\x0eallowedActions\x12%\n" +
+	"\x0esystem_managed\x18\x0f \x01(\bR\rsystemManaged\"\x82\x03\n" +
 	"\x10ListRolesRequest\x12\x17\n" +
 	"\x04page\x18\x01 \x01(\x05H\x00R\x04page\x88\x01\x01\x12 \n" +
 	"\tpage_size\x18\x02 \x01(\x05H\x01R\bpageSize\x88\x01\x01\x12\x1d\n" +

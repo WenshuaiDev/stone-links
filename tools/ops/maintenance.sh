@@ -1,7 +1,7 @@
 # Sourced by the host launcher after resolving its root and deployment paths.
 case "$1" in
-  create|recover) [ "${2:-}" = admin ] || fail '请运行 stone help 查看用法。'
-    if [ "$1" = recover ] && [ "$#" -ne 2 ]; then fail '恢复命令不接受额外参数。'; fi ;;
+  create|recover|transfer) [ "${2:-}" = admin ] || fail '请运行 stone help 查看用法。'
+    if [ "$1" != create ] && [ "$#" -ne 2 ]; then fail '此命令不接受额外参数。'; fi ;;
   version|--version|migrate|sync-catalog|cleanup|status)
     [ "$#" -eq 1 ] || fail '此命令不接受额外参数。' ;;
   *) fail '命令无效，请运行 stone help 查看用法。' ;;
@@ -34,12 +34,12 @@ if [ -n "$container" ]; then
     fail "项目 $PROJECT 的运行配置与当前 Compose 配置不符，请核对项目名、配置文件及启动时使用的环境变量。"
   fi
 fi
-if [ "$MODE" = development ] && [ "$1" != migrate ] && [ "$1" != create ]; then
+if [ "$MODE" = development ] && [ "$1" != migrate ] && [ "$1" != create ] && [ "$1" != transfer ]; then
   [ -n "$(compose ps -q --status running postgres </dev/null)" ] || fail '开发数据库未运行，请先执行 make dev。'
 fi
 
 case "$1" in
-  create)
+  create|transfer)
     [ -n "$container" ] || fail "项目 $PROJECT 的 server 服务未运行，请先启动并确认就绪。"
     # Execute in the exact container checked above, even during a rolling restart.
     if [ -t 0 ]; then exec docker exec -it "$container" /stone "$@"; fi

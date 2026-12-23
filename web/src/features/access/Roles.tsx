@@ -26,7 +26,7 @@ const roleFields = z.object({
   description: z.string().refine(v => !/[\p{Cc}\p{Cs}\p{Zl}\p{Zp}]/u.test(v) && [...v].length <= 256, '说明不能超过 256 个字符，不能包含控制字符'),
 })
 
-const roleType = (role: Role) => role.type === RoleType.CUSTOM ? '自定义' : '系统内置'
+const roleType = (role: Role) => role.systemManaged ? '系统托管' : role.type === RoleType.CUSTOM ? '自定义' : '系统内置'
 const roleStatus = (role: Role) => role.status === RoleStatus.ENABLED ? '已启用' : '已停用'
 type Mode = 'new' | 'edit' | 'copy' | 'enable' | 'disable' | 'delete'
 const titles: Record<Mode, string> = { new: '新增角色', edit: '编辑角色', copy: '复制角色', enable: '启用角色', disable: '停用角色', delete: '删除角色' }
@@ -341,9 +341,12 @@ function PermissionEditor({ id, role, current, retired, reload, form }: {
         <option value="">全部模块</option>{[...new Set(permissions.map(p => p.module))].map(m => <option key={m}>{m}</option>)}
       </select>
     </FormGrid>
-    {!editable && <p className="note">{role.type === RoleType.BUILTIN ? '系统维护的角色及权限只可查看。' : '该角色只读。请核对配置资格、受保护权限及本人的绑定。'}</p>}
+    {role.systemManaged && <p className="note">超级管理员拥有全部用户权限和完整数据范围。新增模块后自动同步，仅可通过维护命令交接。</p>}
+    {!editable && !role.systemManaged && <p className="note">{role.type === RoleType.BUILTIN ? '系统维护的角色及权限只可查看。' : '该角色只读。请核对配置资格、受保护权限及本人的绑定。'}</p>}
     {editable && !manageProtected && <p className="hint">配置受保护操作还需要管理受保护授权权限。</p>}
-    {!!retired.length && <p className="note">失效权限　{retired.join('、')}。保存当前有效权限后重新配置关联授权。</p>}
+    {!!retired.length && <p className="note">失效权限　{retired.join('、')}。
+      {role.systemManaged ? '以上权限已随目录停用，无需手动调整授权。' : editable ? '保存当前有效权限后重新配置关联授权。' : '请联系角色维护人员核对授权。'}
+    </p>}
     <Result query={directory}>{() => <div className="space-y-5">
       {[...new Set(shown.map(groupFor))].map(group => <fieldset key={group}>
         <legend className="mb-2 font-semibold">{group === 'identity' ? '后台管理' : group}</legend>
@@ -353,7 +356,7 @@ function PermissionEditor({ id, role, current, retired, reload, form }: {
               checked={selected.has(p.code)} onChange={() => toggle(p.code)} />
             <span className="min-w-0"><strong className="text-base">{p.name}</strong>{p.riskLevel === RiskLevel.PROTECTED ? ' · 受保护' : p.riskLevel !== RiskLevel.NORMAL ? <span className="text-destructive"> · 高风险</span> : ''}
               <span className="mt-1 block text-sm text-muted-foreground">{p.code}</span>
-              <span className="hint mt-2 block">{p.description} {p.scopeRequired ? '需配置范围' : '全局操作'}</span>
+              <span className="hint mt-2 block">{p.description} {p.scopeRequired ? (role.systemManaged && selected.has(p.code) ? '完整范围' : '需配置范围') : '全局操作'}</span>
               {!!p.dependencies.length && <span className="mt-1 block text-sm text-primary">依赖 {p.dependencies.map(name).join('、')}</span>}
               {!!sources(p).length && <span className="mt-1 block text-sm text-primary">同一授权至少选择一个入口　{sources(p).map(name).join(' 或 ')}</span>}
               {p.conditionalDependencies.filter(d => d.purpose).map(d =>

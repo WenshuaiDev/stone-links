@@ -37,7 +37,7 @@ case "$1" in
     address=$(compose port web 5173)
     printf '\nStone Links · 已就绪\n访问地址  http://%s\n%s\n' "$address" "$accounts"
     if [ "$accounts" = 'users=0 maintainers=0' ]; then
-      printf '首次使用，请执行 ./stone create admin 创建管理员。\n'
+      printf '首次使用，请执行 ./stone create admin 创建首位超级管理员。\n'
     fi ;;
   *) fail '开发操作仅支持 status、logs 和 down。' ;;
 esac

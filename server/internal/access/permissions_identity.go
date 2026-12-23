@@ -83,6 +83,9 @@ func identityModule() Module {
 		p.Module = "identity"
 		p.SubjectKinds = []string{UserKind}
 		p.ScopeRequired = p.ScopeDomain != ""
+		if p.ScopeRequired {
+			p.FullScope = []string{AllAccounts}
+		}
 		p.SortOrder = int32(i + 1)
 		if p.Description == "" {
 			p.Description = p.Name

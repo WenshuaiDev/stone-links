@@ -149,7 +149,8 @@ function Controls({ item, show, inList = false }: {
   const revoked = item.status === GrantStatus.REVOKED
   const label = (item.subject?.label || item.subject?.id || '主体') + ' · ' + item.id
   const name = (text: string) => inList ? text + ' ' + label : undefined
-  const note = own ? <span className="hint">不能调整本人授权</span>
+  const note = item.role?.systemManaged ? <span className="hint">{revoked ? '系统托管，已交接' : '系统托管，仅可通过维护命令交接'}</span>
+    : own ? <span className="hint">不能调整本人授权</span>
     : revoked ? <span className="hint">已撤销，不可再次撤销</span>
     : item.effectiveState === State.EXPIRED ? <span className="hint">已过期，不能延长或恢复</span>
     : !active && item.missingPermissions.length ? <span className="hint">缺项无法恢复，请撤销后重新绑定</span>

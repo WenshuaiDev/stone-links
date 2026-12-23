@@ -15,7 +15,7 @@ func ValidStatus(status string) bool { return status == Enabled || status == Dis
 type User struct {
 	CreatedBy                               string
 	ID, Username, DisplayName, Email, Phone string
-	Sensitive                               bool
+	Sensitive, HoldsManagedGrant            bool
 	Status                                  string
 	PasswordHash                            string
 	Version, AuthVersion                    int64

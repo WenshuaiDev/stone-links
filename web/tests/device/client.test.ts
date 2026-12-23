@@ -36,7 +36,7 @@ it('V04 · 114 个方法按实际生成协议通过 TLS 代理调用，无设备
       return response
     },
   })
-  const login = await request(routes.login, { username: 'admin', password })
+  const login = await request(routes.login, { username: 'devnone', password })
   csrf = login.session!.csrfToken
   const methods = Object.values(deviceRoutes)
   expect(methods).toHaveLength(114)

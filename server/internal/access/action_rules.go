@@ -161,3 +161,26 @@ func (c Catalog) validConditional(p Permission, seen map[string]bool, visit func
 	}
 	return true
 }
+
+// A module must explicitly describe complete coverage. Never infer it from
+// a label, the first scope in a list, or the existence of an unfiltered API.
+func (c Catalog) validFullScope(p Permission) bool {
+	if !p.ScopeRequired || !slices.Contains(p.SubjectKinds, UserKind) {
+		return len(p.FullScope) == 0
+	}
+	seen := map[string]bool{}
+	for _, code := range p.FullScope {
+		scope, ok := p.ScopeFor(c.Scopes[code])
+		if !ok || seen[code] || code == AllUsers || scope.ParameterType != ParameterType("none") {
+			return false
+		}
+		// On create the scope describes the newly created record, not a
+		// subset of pre-existing targets.
+		soleCreationRule := p.InspectionMode == "INSPECTION_MODE_CREATE" && len(p.ScopeRules) == 1
+		if !soleCreationRule && !slices.Contains(scope.Capabilities, "ALL") {
+			return false
+		}
+		seen[code] = true
+	}
+	return p.ValidGroup(seen)
+}

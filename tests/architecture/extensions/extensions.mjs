@@ -42,19 +42,22 @@ const entries=async(s,m,expected)=>{
 await run(async()=>{
  const admin=await login()
  if(phase==="F0"||phase==="F2")await seed(3,"viewer",admin,phase==="F0"?"00000000-0000-4000-8000-000000000001":undefined)
- const lin=await login("viewer001")
+ const lin=await login("viewer001"),ordinary=await login("viewer003")
  const user=subject(lin.user.id)
  const [white]=(await rows("select id from users where username='viewer002'"))
  const modules=await rows("select distinct module from permissions where status='ACTIVE' order by module")
  eq(modules.map(r=>r.module),["device","identity",...required.map(x=>"sample_"+x)],"active modules")
  const me=await send("GET","/auth/me",undefined,admin)
- check(me.value.session.permissions.includes("identity.grant.create"),"base account")
+ const human=await rows("select code from permissions where status='ACTIVE' and 'USER'=any(subject_kinds)")
+ eq([...me.value.session.permissions].sort(),human.map(p=>p.code).sort(),"managed permissions follow installed modules")
+ check(admin.user.roles.some(r=>r.systemManaged),"managed owner")
  const add=async(name,sub,...bindings)=>{
   const r=await role(admin,name,bindings.map(x=>x.permissionCode))
   return grant(admin,sub,draft(r,bindings))
  }
  for(const m of ["a","b"]){
-  await query(admin,m,m==="a"?"records":"entries",required.includes(m)?403:404)
+  await query(admin,m,m==="a"?"records":"entries",required.includes(m)?200:404)
+  await query(ordinary,m,m==="a"?"records":"entries",required.includes(m)?403:404)
  }
  const inspect=async(domain,action,id,expected)=>{
   const result=await send("POST","/authorization/inspect",{subject:user,permissionCode:domain+"."+action,targetRef:{domain,id}},admin)
@@ -196,8 +199,8 @@ await run(async()=>{
  if(required.includes("b"))await entries(lin,"b",ids.b)
  if(phase==="reinstall"){
   await query(lin,"a","records",403)
-  const [checkRow]=await rows("select count(*)::int n from role_permissions rp join permissions p on p.id=rp.permission_id where module='sample_a' and retired_at is null")
-  eq(checkRow.n,0,"reinstalled A must not recover grants")
+  const [checkRow]=await rows("select count(*)::int n from role_permissions rp join permissions p on p.id=rp.permission_id where module='sample_a' and retired_at is null and not exists(select 1 from roles r where r.id=rp.role_id and r.system_managed)")
+  eq(checkRow.n,0,"reinstalled A must not recover ordinary grants")
  }
  if(phase==="F5"){
   await send("GET","/users",undefined,lin,{},403)

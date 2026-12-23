@@ -16,6 +16,7 @@ import (
 	"io"
 	"log/slog"
 	"os"
+	"slices"
 	"strings"
 
 	"sync/atomic"
@@ -301,12 +302,14 @@ func (f *fixture) seed(name string, first bool, status string, ready bool) in.Us
 	check(f.t, e)
 	templates := c.Ordinary
 	if first {
-		templates = c.First
+		// D1 simulates multiple delegate administrators. Only BootstrapAdmin
+		// may create the installation's managed grant.
+		templates = append(slices.Clone(c.Ordinary), access.InitialGrant{RoleCode: "identity.admin"})
 	}
 	for _, template := range templates {
 		gid := uuid.NewString()
 		f.exec("INSERT INTO grants(id,subject_kind,issuer,subject_id,user_id,role_id,status,accepted_role_version,remark,created_by) SELECT ?,'USER','identity',?,?,id,'ACTIVE',version,'开户初始绑定',? FROM roles WHERE code=?", gid, id, id, id, template.RoleCode)
-		if template.AllAccounts {
+		if template.RoleCode == "identity.admin" {
 			f.exec(`WITH groups AS (
                 INSERT INTO grant_scope_groups(grant_id,role_id,role_permission_id,permission_id,scope_domain,position)
                 SELECT g.id,g.role_id,rp.id,p.id,p.scope_domain,1 FROM grants g JOIN role_permissions rp ON rp.role_id=g.role_id
@@ -330,6 +333,19 @@ func (f *fixture) device(u in.User) in.Meta {
 	check(f.t, f.cache.Create(ctx, m.SID, state, f.config.IdleTTL))
 	return f.auth(m, in.GetMe, "")
 }
+
+// installed starts with the actual installation owner and its managed binding.
+// D1 separately exercises the legacy scenario with two removable delegates.
+func installed(t *testing.T) *fixture {
+	t.Helper()
+	f := newFixture(t)
+	f.bootstrap()
+	f.u = f.seed("member", false, domain.Enabled, true)
+	f.member = f.device(f.u)
+	f.h = f.seed("admin-pending", true, domain.Enabled, false)
+	return f
+}
+
 func d1(t *testing.T) *fixture {
 	t.Helper()
 	f := newFixture(t)

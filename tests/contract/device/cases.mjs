@@ -81,14 +81,15 @@ async function accessChange({z,full,ids,A,B}){
  console.log("G06 G07 G08 U10 post-transfer old confirmation refused; one source retained, then none")
 }
 
-async function groups({full,A,admin}){
+async function groups({full,A,admin,ids}){
  const creator=await login("devcreate")
  const create={name:" 观测一组 ",operationId:uuid()}
  const {receipt}=await device(creator,18,create)
  const groupId=receipt.targetId
  await device(creator,16,{},403,"FORBIDDEN")
  equal((await device(creator,40,{operationId:create.operationId})).receipt.targetId,groupId,"only creator receipt")
- await device(admin,40,{operationId:create.operationId},403,"FORBIDDEN")
+ await device(await login("devnone"),40,{operationId:create.operationId},403,"FORBIDDEN")
+ await device(admin,40,{operationId:create.operationId},404,"TARGET_NOT_FOUND")
  const collision=await device(full,18,{...create,operationId:uuid(),name:"观测一组"},409)
  equal(collision.detailCode,"GROUP_NAME_TAKEN","group name conflict")
  const update={groupId,expectedVersion:"1",name:"观测二组",description:"描述",operationId:uuid()}
@@ -102,6 +103,12 @@ async function groups({full,A,admin}){
  await device(full,17,{groupId},404,"TARGET_NOT_FOUND")
  const next=(await device(full,18,{...create,name:"观测二组",operationId:uuid()})).receipt
  check(next.targetId!==groupId,"G05 no ID reuse")
+ const fresh={groupId:next.targetId,joining:true}
+ await device(full,22,fresh,404,"TARGET_NOT_FOUND")
+ const available=await device(admin,22,fresh)
+ check(available.devices.some(d=>d.deviceId===ids[3]),"new group and another operator's device")
+ equal((await change(admin,next.targetId,true,[await get(admin,ids[3])])).counts.success,1,"managed join")
+ equal((await change(admin,next.targetId,false,[await get(admin,ids[3])])).counts.success,1,"managed leave")
  console.log("G01 G04 G05 group version, stable ID, occupied and deleted groups")
 }
 
@@ -261,7 +268,7 @@ async function swap({admin,svc,ids,A,B}){
  console.log("E04 same target and grant sets, original source lost per device")
 }
 
-async function protocol({full,admin,ids}){
+async function protocol({full,ids}){
  for(const direct of [false,true]){
   const options={direct}
   await device(full,1,{},401,"SESSION_INVALID",{direct,headers:{Authorization:"Bearer test.invalid"}})
@@ -273,12 +280,14 @@ async function protocol({full,admin,ids}){
   await device(full,2,{},400,"INVALID_ARGUMENT",{direct,qs:"?deviceId="+ids[0]+"&deviceId="+ids[0]})
   for(const [headers,status] of [[{"Content-Type":"application/json"},415],[{"Content-Encoding":"gzip"},415],[{Cookie:undefined},401],[{"X-Client-Request-Id":undefined},400],[{"X-CSRF-Token":undefined},403],[{Origin:"https://other.invalid"},403]])await device(full,1,{},status,null,{direct,headers})
  }
- const requests=[]
+ const requests=[],ordinary=await login("devnone")
+ const {session}=(await send("GET","/auth/me",undefined,ordinary)).value
+ check(!session.permissions.some(code=>code.startsWith("device.")),"no implicit device grant for ordinary signup")
  for(let i=1;i<=114;i++){
   const sample=ok.get(i)
   check(sample,"missing D"+i+" "+methods[i].name)
   requests.push(sample)
-  await device(admin,i,sample.input,403,"FORBIDDEN")
+  await device(ordinary,i,sample.input,403,"FORBIDDEN")
  }
  equal(rejected.size,114,"all 114 denied")
  writeFileSync(out+"/requests.json",JSON.stringify(requests))

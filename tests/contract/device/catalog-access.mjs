@@ -147,6 +147,24 @@ const part = (s,{deliveryId,ticket},status=200) => rpc(s,61,{operationId:uuid(),
 const readPage = (s,{deliveryId,ticket},status=200) => rpc(s,59,{operationId:uuid(),deliveryId,ticket,read:{page:1,part:1}},status)
 const safe = object => check(!/contentBase64|externalUrl|thumbnail|https?:\/\/|"ticket"/i.test(JSON.stringify(object)),'A11 body, URL or ticket leaked')
 
+// Run on the empty release installation, before creating any other user or grant.
+export async function managedCatalog(admin) {
+  const type = await createType(admin,'初始设备类型')
+  const model = await createModel(admin,type,'初始设备型号','BOOT-ONE')
+  const deviceId = await register(admin,'未关联设备',{direct:{typeId:type.typeId}})
+  const {preview} = await device(admin,85,{target:target(await get(admin,deviceId)),model:modelTarget(model)})
+  await device(admin,86,confirm(preview,{confirmDifference:preview.differenceRequired,confirmDuplicate:preview.duplicate}))
+  const summary = await device(admin,78,{deviceId})
+  equal(summary.modelSummary.modelId,model.modelId,'managed account bound a device')
+  const {source,current,previous} = await seedMaterial(admin,(await rpc(admin,21,{modelId:model.modelId})).model)
+  const opened = await start(admin,source,current,true)
+  check((await readPage(admin,opened.delivery)).chunk.contentBase64.length>0,'managed library preview')
+  const old = await start(admin,source,previous,false,true)
+  check((await part(admin,old.delivery)).chunk.contentBase64.length>0,'managed historical download')
+  await start(admin,linked(model.modelId,deviceId),current,true,false,404)
+  detail('A01 managed catalog',{actor:admin.user.id,typeId:type.typeId,modelId:model.modelId,deviceId,assetId:current.assetId})
+}
+
 async function matrixChecks(f) {
   const accounts = await seedCatalogMatrix(f)
   const {modelId,sourceDeviceId,assetId,revisionId,previousRevisionId} = accounts[0]
@@ -207,7 +225,15 @@ export async function accessChecks(f) {
 async function roleGuards({admin}) {
   const {permissions} = await view(admin,'/permissions?module=device&pageSize=100')
   equal(new Set(permissions.map(p=>p.code)).size,41,'A01 active permissions')
-  equal(await count("select count(*) n from scope_versions where scope_domain like 'device.%'"),9,'A01 scope definitions')
+  const stored = await rows("select code from scope_versions where scope_domain like 'device.%' order by code")
+  const configurable = new Set()
+  for(const permissionCode of ['device.membership.manage','device.group.read',previewFile]) {
+    const {definitions} = await view(admin,'/scope-definitions?'+new URLSearchParams({intent:'INTENT_CREATE',permissionCode}))
+    for(const d of definitions) configurable.add(d.code)
+  }
+  equal(configurable.size,9,'A01 configurable device scopes')
+  check(!configurable.has('device.item.all_target_groups'),'A01 managed scope unavailable to grant editors')
+  equal(stored.map(s=>s.code).sort(),[...configurable,'device.item.all_target_groups'].sort(),'A01 all ten device scopes')
   for(const code of [previewFile,download,history]) {
     const p = permissions.find(p=>p.code===code)
     equal(p.conditionalDependencies.filter(d=>d.scopeCode).map(d=>d.permissionCode).sort(),[read,modelRead],'A02 one of two entry points')

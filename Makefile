@@ -23,7 +23,7 @@ help:
 	  '构建与交付' \
 	  '  make build              构建完整生产镜像' \
 	  '  make verify             全流程验收并生成报告' '' \
-	  '首次创建账号请执行 ./stone create admin，其他维护命令见 ./stone help'
+	  '首次创建超级管理员请执行 ./stone create admin，其他维护命令见 ./stone help'
 
 dev:
 	@sh tools/dev/start.sh

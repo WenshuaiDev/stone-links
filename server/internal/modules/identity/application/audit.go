@@ -19,7 +19,7 @@ func event(m in.Meta, action, target string) out.Audit {
 	}
 	e := out.Audit{RequestID: m.RequestID, ClientRequestID: clientID, ActorID: m.Principal.User.ID,
 		TargetID: target, Action: action, Result: "SUCCESS", Summary: map[string]any{}}
-	if action == in.BootstrapAdmin || action == in.RecoverAdmin {
+	if action == in.BootstrapAdmin || action == in.RecoverAdmin || action == in.TransferAdmin {
 		e.Summary["source"] = "cli"
 	}
 	return e

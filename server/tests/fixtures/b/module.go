@@ -28,7 +28,10 @@ func New() sql.Module {
 	score.Constraints.Precision = 6
 	attribute := sql.Scope(module, domain, "by_attribute", "STRING")
 	attribute.EditorKey = module + ".attribute"
-	def.Scopes = []access.ScopeDefinition{level, score, attribute}
+	all := sql.Scope(module, domain, "all", "NONE")
+	all.Capabilities = append(all.Capabilities, "ALL")
+	all.ManagedOnly = true
+	def.Scopes = []access.ScopeDefinition{level, score, attribute, all}
 	read, update := sql.Permission(module, domain, "read"), sql.Permission(module, domain, "update")
 	update.Dependencies = []string{read.Code}
 	def.Permissions = []access.Permission{read, update}
@@ -63,6 +66,10 @@ func (adapter) Options(_ context.Context, _ in.View, _ in.Subject, _ string, def
 }
 func leaf(args *sql.Args, c in.Condition) (string, error) {
 	switch c.ScopeCode {
+	case domain + ".all":
+		if c.Parameters.None != nil {
+			return "TRUE", nil
+		}
 	case domain + ".by_level":
 		if x := c.Parameters.EnumValue; x != nil {
 			return "level=" + args.Bind(*x), nil

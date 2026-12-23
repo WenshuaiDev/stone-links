@@ -32,6 +32,35 @@ async function download(page: Page, id: string, historical: boolean) {
 
 test.afterAll(async () => { await db.end() })
 
+test('A01 · 超级管理员从设备详情主动打开型号库并预览当前手册', async ({ page, browserName }) => {
+  const users: Case[] = JSON.parse(readFileSync(process.env.EVIDENCE_DIR + '/catalog-accounts.json', 'utf8'))
+  const fixture = users[0]!
+  const library: string[] = []
+  page.on('request', request => {
+    const url = new URL(request.url())
+    if (url.pathname.startsWith(prefix + 'models/') || url.pathname.startsWith(materials)) library.push(url.pathname)
+  })
+  await enter(page, 'admin')
+  await search(page, '权限样例实物')
+  const linked = page.waitForResponse(r => new URL(r.url()).pathname === prefix + 'items/linked-model')
+  await row(page, '权限样例实物').getByRole('button', { name: '详情', exact: true }).click()
+  expect((await (await linked).json()).modelSummary.modelId).toBe(fixture.modelId)
+  const open = button(page, '从型号库查看资料')
+  await expect(open).toBeVisible()
+  expect(library).toEqual([])
+  const detail = page.waitForResponse(r => new URL(r.url()).pathname === prefix + 'models/detail')
+  await open.click()
+  expect((await (await detail).json()).model.modelId).toBe(fixture.modelId)
+  await action(page, fixture.assetId, '预览').click()
+  const started = page.waitForRequest(r => r.url().endsWith(materials + 'preview-start'))
+  await button(page, '查看预览').click()
+  const request = (await started).postDataJSON()
+  expect(request.source).toEqual({ source: 'L1', modelId: fixture.modelId })
+  expect(request.target.revisionId).toBe(fixture.revisionId)
+  await expect(page.getByRole('img', { name: '现场手册 第 1 页' })).toBeVisible()
+  record('managed-catalog', { browserName, modelId: fixture.modelId, revisionId: fixture.revisionId, source: request.source.source })
+})
+
 for (let index = 1; index <= directory.length; index++) {
   test('A11 · 资料访问第 ' + index + ' 行的入口、正文和历史资格', async ({ page }) => {
     const users: Case[] = JSON.parse(readFileSync(process.env.EVIDENCE_DIR + '/catalog-accounts.json', 'utf8'))
@@ -59,6 +88,7 @@ for (let index = 1; index <= directory.length; index++) {
     const metadata = await (await detail).json()
     expect((metadata.modelSummary ?? metadata.model).modelId).toBe(user.modelId)
     expect(JSON.stringify(metadata)).not.toMatch(/externalUrl|contentBase64|thumbnail|https?:\/\/|ticket/i)
+    if (device) await expect(button(page, '从型号库查看资料')).toHaveCount(0)
     if (!device) {
       expect(metadata).not.toHaveProperty('devices')
       await button(page, '公共技术资料').click()

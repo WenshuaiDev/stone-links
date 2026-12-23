@@ -52,7 +52,7 @@ func (c *change) inspect(r *in.Response) error {
 			item.Decision = "DECISION_ALLOW_ALL"
 		}
 		if p.ScopeDomain == access.UserDomain {
-			item.Limitations = append(item.Limitations, "目标还须满足账号状态和自身操作限制")
+			item.Limitations = append(item.Limitations, "目标还须满足账号状态、自身操作和托管账号保护规则")
 		}
 		for _, b := range plan.Branches {
 			item.Sources = append(item.Sources, source(b))
@@ -66,14 +66,13 @@ func (c *change) inspect(r *in.Response) error {
 					rule := c.policy.Catalog.Permissions[binding.PermissionCode]
 					group := in.AccessGroup{ID: g.ID, GrantID: b.GrantID, Dependencies: slices.Clone(rule.Dependencies)}
 					var labels []string
+					complete := len(g.Conditions) > 0
 					for _, condition := range g.Conditions {
 						def := c.policy.Catalog.Scopes[condition.ScopeCode]
 						if parent := rule.SourceRequirement(condition.ScopeCode); parent != "" {
 							group.Dependencies = append(group.Dependencies, parent)
 						}
-						if len(g.Conditions) == 1 && slices.Contains(def.Capabilities, "ALL") && condition.ScopeCode != access.AllUsers {
-							unrestricted = true
-						}
+						complete = complete && slices.Contains(def.Capabilities, "ALL") && condition.ScopeCode != access.AllUsers
 						label := def.Name
 						// Scope labels here are visible to the principal. Do not
 						// ask a grant editor to rehydrate private target names.
@@ -82,6 +81,7 @@ func (c *change) inspect(r *in.Response) error {
 						}
 						labels = append(labels, label)
 					}
+					unrestricted = unrestricted || complete
 					group.Description = binding.PermissionCode + " · " + strings.Join(labels, " 且 ")
 					if q.Operation != "GetMyPermissions" {
 						group.Conditions = g.Conditions

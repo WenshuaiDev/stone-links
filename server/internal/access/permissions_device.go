@@ -56,17 +56,18 @@ const (
 	CreatedDevices  = "device.item.created_by_me"
 	DevicesByGroup  = "device.item.by_group"
 	TargetGroups    = "device.item.target_groups"
+	AllTargetGroups = "device.item.all_target_groups"
 	AllGroups       = "device.group.all"
 	SelectedGroups  = "device.group.by_id"
 )
 
-// Device declares the complete catalog for the optional device assembly.
-// No startup template or built-in role references these permissions.
+// Device supplies the full user scope for each action, including future rows.
 func Device() Module {
 	m := Module{Module: "device", Version: 2, RPCs: map[string]string{}}
 	scope := func(code, domain, name, description string, list, all bool) {
 		s := ScopeDefinition{Code: code, Module: m.Module, Domain: domain, Name: name, Description: description, Version: 1, Dynamic: true,
-			Capabilities: []string{"MATCH", "FILTER", "PREVIEW", "REVISION"}, ParameterType: ParameterType("none"), EditorKey: "identity.none"}
+			Capabilities: []string{"MATCH", "FILTER", "PREVIEW", "REVISION"}, ParameterType: ParameterType("none"), EditorKey: "identity.none",
+			ManagedOnly: code == AllTargetGroups}
 		if list {
 			s.ParameterType = ParameterType("identifierList")
 			s.EditorKey = "identity.identifier_list"
@@ -82,10 +83,11 @@ func Device() Module {
 	scope(CreatedDevices, DeviceDomain, "本人创建", "登记到本人名下，包括本人成功导入的设备", false, false)
 	scope(DevicesByGroup, DeviceDomain, "按设备分组", "包含今后入组设备，移出后按最新归属判断", true, false)
 	scope(TargetGroups, DeviceDomain, "目标组", "仅限定本次可以维护的组，不授予浏览组内设备的权限", true, false)
+	scope(AllTargetGroups, DeviceDomain, "全部目标组", "可维护现有和今后创建的分组成员，仍须同时满足设备范围", false, true)
 	scope(AllGroups, GroupDomain, "全部分组", "包括今后新建的分组", false, true)
 	scope(SelectedGroups, GroupDomain, "指定分组", "仅包括所选分组，删除后同名重建不再命中", true, false)
 
-	scope(ModelLibrary, ModelDomain, "独立型号库", "仅凭本条授权中的型号库查看权访问。历史内容还需同一授权同一来源的历史权和预览或下载权。", false, false)
+	scope(ModelLibrary, ModelDomain, "独立型号库", "仅凭本条授权中的型号库查看权访问。历史内容还需同一授权同一来源的历史权和预览或下载权。", false, true)
 	scope(ModelViaDevice, ModelDomain, "经可见设备", "须凭本条授权可见且关联该型号的设备。登记、换型或移组会改变资料访问。历史内容还需同一授权同一来源的历史权和预览或下载权。", false, false)
 
 	action := func(code, name, domain string, rpcs ...string) {
@@ -93,11 +95,13 @@ func Device() Module {
 			SubjectKinds: []string{UserKind}, RiskLevel: RiskHigh, ScopeDomain: domain, ScopeRequired: domain != "", Status: "PERMISSION_STATUS_ACTIVE"}
 		switch domain {
 		case DeviceDomain:
+			p.FullScope = []string{AllDevices}
 			p.ScopeRules = []ScopeRule{{Code: AllDevices, Standalone: true}, {Code: SelectedDevices}, {Code: CreatedDevices}, {Code: DevicesByGroup}}
 			if code != DeviceRead {
 				p.Dependencies = []string{DeviceRead}
 			}
 		case GroupDomain:
+			p.FullScope = []string{AllGroups}
 			p.ScopeRules = []ScopeRule{{Code: AllGroups, Standalone: true}, {Code: SelectedGroups}}
 			if code != GroupRead {
 				p.Dependencies = []string{GroupRead}
@@ -107,17 +111,23 @@ func Device() Module {
 		case DeviceRead, GroupRead, DeviceHistory:
 			p.RiskLevel = RiskNormal
 		case DeviceCreate, DeviceImport:
+			p.FullScope = []string{CreatedDevices}
 			p.ScopeRules = []ScopeRule{{Code: CreatedDevices, Standalone: true}}
 			p.MaxGroups = 1
 			p.InspectionMode = "INSPECTION_MODE_CREATE"
 			p.ContextFields = []ContextField{{Name: "ungrouped", Label: "登记为未分组设备", ParameterType: ParameterType("boolean"), Required: true}}
 		case MembershipManage:
+			p.FullScope = []string{AllDevices, AllTargetGroups}
 			p.RiskLevel = RiskProtected
 			p.ProtectTarget = true
 			p.InspectionMode = "INSPECTION_MODE_TRANSFER"
 			p.ContextFields = []ContextField{{Name: "target_group", Label: "目标组", Domain: GroupDomain, ParameterType: ParameterType("identifier"), Required: true},
 				{Name: "joining", Label: "加入分组（否为移出）", ParameterType: ParameterType("boolean"), Required: true}}
-			p.ScopeRules = []ScopeRule{{Code: TargetGroups, GroupSlot: "目标组"}, {Code: AllDevices, GroupSlot: "设备范围"}, {Code: SelectedDevices, GroupSlot: "设备范围"}, {Code: CreatedDevices, GroupSlot: "设备范围"}, {Code: DevicesByGroup, GroupSlot: "设备范围"}}
+			p.ScopeRules = []ScopeRule{
+				{Code: TargetGroups, GroupSlot: "目标组"}, {Code: AllTargetGroups, GroupSlot: "目标组"},
+				{Code: AllDevices, GroupSlot: "设备范围"}, {Code: SelectedDevices, GroupSlot: "设备范围"},
+				{Code: CreatedDevices, GroupSlot: "设备范围"}, {Code: DevicesByGroup, GroupSlot: "设备范围"},
+			}
 		}
 		switch domain {
 		case DeviceDomain:
@@ -213,6 +223,7 @@ func catalogPolicy(p *Permission) {
 	case MaterialPreview, MaterialDownload, MaterialHistory:
 		p.GroupName = "技术资料"
 		p.Description = "须选一个入口。旧版预览或下载还需本条授权同一入口的历史权。仅有历史权可查版本记录，不能读取旧版文件。"
+		p.FullScope = []string{ModelLibrary}
 		p.ScopeRules = []ScopeRule{{Code: ModelLibrary, Standalone: true, RequiresSource: true}, {Code: ModelViaDevice, Standalone: true, RequiresSource: true}}
 		p.MaxGroups = 1
 		p.ConditionalDependencies = []ConditionalDependency{

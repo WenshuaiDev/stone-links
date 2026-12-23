@@ -13,13 +13,12 @@ import (
 type Role struct {
 	Code, Name, Description string
 	Permissions             []string
+	SystemManaged           bool
 }
 
-// InitialGrant is consumed only at account creation. AllAccounts supplies a
-// complete directory group for each user-scoped action in the selected role.
+// InitialGrant is consumed only at account creation.
 type InitialGrant struct {
-	RoleCode    string
-	AllAccounts bool
+	RoleCode string
 }
 
 func NormalizeRoleName(name string) string {
@@ -28,6 +27,19 @@ func NormalizeRoleName(name string) string {
 
 func RoleNameKey(name string) string {
 	return cases.Fold().String(NormalizeRoleName(name))
+}
+
+// HumanPermissions includes shared actions and excludes application-only ones.
+// It is also the completeness check for an installed managed role.
+func (c Catalog) HumanPermissions() []string {
+	var codes []string
+	for code, p := range c.Permissions {
+		if slices.Contains(p.SubjectKinds, UserKind) {
+			codes = append(codes, code)
+		}
+	}
+	slices.Sort(codes)
+	return codes
 }
 
 func (c Catalog) registerRoles(roles []Role) error {
@@ -40,7 +52,7 @@ func (c Catalog) registerRoles(roles []Role) error {
 		r.Name = NormalizeRoleName(r.Name)
 		name := RoleNameKey(r.Name)
 		if !validCode(r.Code, module) || module == "custom" || c.Roles[r.Code].Code != "" ||
-			len(r.Permissions) == 0 || len(r.Permissions) > 100 || names[name] ||
+			len(r.Permissions) == 0 || (!r.SystemManaged && len(r.Permissions) > 100) || names[name] ||
 			utf8.RuneCountInString(r.Name) > 64 || utf8.RuneCountInString(r.Description) > 256 ||
 			r.Description != "" && !validLabel(r.Description) {
 			return invalid(r.Code)
@@ -76,17 +88,17 @@ func (c Catalog) validateInitial(grants []InitialGrant, required []string, exact
 			return invalid(g.RoleCode)
 		}
 		roles[g.RoleCode] = true
-		scoped := false
+
 		for _, code := range role.Permissions {
 			p := c.Permissions[code]
-			if !slices.Contains(p.SubjectKinds, UserKind) || p.ScopeRequired && p.ScopeDomain != UserDomain ||
+			if !slices.Contains(p.SubjectKinds, UserKind) || p.ScopeRequired && !role.SystemManaged ||
 				exact && (p.RiskLevel == RiskProtected || p.Module != "identity") {
 				return invalid(code)
 			}
-			scoped = scoped || p.ScopeRequired
+
 			actions[code] = true
 		}
-		if scoped != g.AllAccounts {
+		if role.SystemManaged && exact {
 			return invalid(g.RoleCode)
 		}
 	}

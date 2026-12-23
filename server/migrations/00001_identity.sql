@@ -52,6 +52,7 @@ CREATE TABLE roles (
  normalized_name text NOT NULL CHECK(btrim(normalized_name)<>''),
  description text NOT NULL DEFAULT '' CHECK(length(description)<=256),
  type text NOT NULL CHECK(type IN ('BUILTIN','CUSTOM')),
+ system_managed boolean NOT NULL DEFAULT false CHECK(NOT system_managed OR (type='BUILTIN' AND status='ENABLED')),
  status text NOT NULL CHECK(status IN ('ENABLED','DISABLED','DELETED')),
  version bigint NOT NULL DEFAULT 1 CHECK(version>0),
  created_at timestamptz NOT NULL DEFAULT clock_timestamp(),
@@ -66,12 +67,14 @@ CREATE TABLE roles (
 -- Custom names, including those of deleted roles, remain reserved.
 CREATE UNIQUE INDEX roles_name_key ON roles(normalized_name)
  WHERE type='CUSTOM' OR status='ENABLED';
+CREATE UNIQUE INDEX roles_single_managed ON roles(system_managed) WHERE system_managed;
 CREATE INDEX roles_listing ON roles(status,created_at DESC,id DESC);
 
 CREATE TABLE permissions (
  id uuid PRIMARY KEY DEFAULT gen_random_uuid(), code text NOT NULL, module text NOT NULL,
  name text NOT NULL CHECK(btrim(name)<>''), description text NOT NULL,
  scope_domain text NOT NULL, scope_required boolean NOT NULL, protect_target boolean NOT NULL,
+ full_scope text[] NOT NULL DEFAULT ARRAY[]::text[],
  subject_kinds text[] NOT NULL CHECK(cardinality(subject_kinds)>0 AND subject_kinds <@ ARRAY['USER','APPLICATION']),
  risk_level text NOT NULL CHECK(risk_level IN ('NORMAL','HIGH','PROTECTED')),
  sort_order integer NOT NULL, definition_version integer NOT NULL CHECK(definition_version>0),
@@ -123,11 +126,15 @@ CREATE TABLE grants (
  created_at timestamptz NOT NULL DEFAULT clock_timestamp(), updated_at timestamptz NOT NULL DEFAULT clock_timestamp(),
  created_by uuid REFERENCES users(id), updated_by uuid REFERENCES users(id),
  UNIQUE(id,role_id),
+ system_managed boolean NOT NULL DEFAULT false,
+ CONSTRAINT managed_binding CHECK(NOT system_managed OR
+    (subject_kind='USER' AND valid_until IS NULL AND status<>'SUSPENDED' AND valid_from<=created_at)),
  CONSTRAINT grants_subject CHECK((subject_kind='USER' AND user_id IS NOT NULL AND user_id::text=subject_id AND issuer='identity') OR
    (subject_kind='APPLICATION' AND user_id IS NULL AND issuer NOT IN ('identity','common','system'))),
  CONSTRAINT grants_interval CHECK(valid_until IS NULL OR valid_until>valid_from),
  CONSTRAINT grants_revocation CHECK((status='REVOKED')=(revoked_at IS NOT NULL) AND (status='REVOKED')=(revoked_by IS NOT NULL))
 );
+CREATE UNIQUE INDEX grants_single_managed ON grants(system_managed) WHERE system_managed AND status='ACTIVE';
 CREATE INDEX grants_user_role ON grants(user_id,role_id) WHERE status<>'REVOKED';
 CREATE INDEX grants_subject_state ON grants(subject_kind,issuer,subject_id,status);
 CREATE INDEX grants_role_state ON grants(role_id,status);
@@ -238,7 +245,7 @@ CREATE VIEW authorization_audits WITH (security_barrier=true) AS
         WHERE key IN ('added','removed','requiresRebind','affectedSubjects','affectedGrants','revisionBefore','revisionAfter',
           'versionBefore','versionAfter','permission','decision','roleId','roleName','previousRoleName','sourceRoleId','status',
           'bindingsBefore','bindingsAfter','bindingCount','scopes','validFrom','validUntil','source',
-          'initialGrants','roleVersion','acceptedRoleVersion','previousRoleVersion','scopeBefore','scopeAfter',
+          'initialGrants','grantId','previousGrantId','managedGrantUpdated','roleVersion','acceptedRoleVersion','previousRoleVersion','scopeBefore','scopeAfter',
           'effectiveAdded','effectiveRemoved','sources','associationIds','retiredRoles','browserSessionsInvalidated',
           'statusBefore','statusAfter','fields','retired','count')), '{}'::jsonb)
     END AS change_summary
@@ -282,6 +289,8 @@ BEGIN
    ELSIF NEW.catalog_digest='' OR (current_user IN ('stone_app','stone_catalog') AND NEW.revision<>OLD.revision+1)
    THEN RAISE EXCEPTION 'invalid authorization revision' USING ERRCODE='23514'; END IF;
  ELSIF TG_TABLE_NAME='grants' THEN
+   -- Never trust a supplied flag, even when creating the initial grant.
+   SELECT system_managed INTO STRICT NEW.system_managed FROM roles WHERE id=NEW.role_id;
    IF NOT EXISTS(SELECT 1 FROM roles WHERE id=NEW.role_id AND status<>'DELETED' AND version>=NEW.accepted_role_version AND
        ((status='ENABLED' AND version=NEW.accepted_role_version) OR
         (TG_OP='UPDATE' AND OLD.accepted_role_version=NEW.accepted_role_version))) OR
@@ -293,7 +302,7 @@ BEGIN
  ELSIF TG_TABLE_NAME='roles' THEN
    IF NEW.type='BUILTIN' OR current_user='stone_catalog' THEN
      IF current_user<>'stone_catalog' OR NEW.type<>'BUILTIN' OR
-       (TG_OP='UPDATE' AND (OLD.type<>'BUILTIN' OR NEW.version<>OLD.version+1))
+       (TG_OP='UPDATE' AND (OLD.type<>'BUILTIN' OR NEW.system_managed<>OLD.system_managed OR NEW.version<>OLD.version+1))
      THEN RAISE EXCEPTION 'invalid built-in role' USING ERRCODE='23514'; END IF;
    ELSIF TG_OP='UPDATE' THEN
      IF OLD.type='BUILTIN' OR OLD.status='DELETED' OR NEW.version<>OLD.version+1 OR
@@ -343,6 +352,99 @@ CREATE TRIGGER guard_associations BEFORE INSERT OR UPDATE ON role_permissions FO
 CREATE TRIGGER guard_groups BEFORE INSERT ON grant_scope_groups FOR EACH ROW EXECUTE FUNCTION protect_access_records();
 CREATE TRIGGER guard_conditions BEFORE INSERT ON grant_scope_conditions FOR EACH ROW EXECUTE FUNCTION protect_access_records();
 
+-- The installer receives no account, credential or grant write privileges.
+-- Resolve only the current managed binding, from the locked catalog, without
+-- caller-supplied IDs, scope values or SQL. Never reactivate a former holder.
+-- +goose StatementBegin
+CREATE FUNCTION refresh_managed_binding() RETURNS jsonb
+LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
+DECLARE
+ binding record;
+ next_version bigint;
+ changes jsonb;
+BEGIN
+ SELECT g.* INTO binding FROM grants g WHERE g.system_managed AND g.status='ACTIVE' FOR UPDATE;
+ IF NOT FOUND THEN RETURN '{"managedGrantUpdated":false}'::jsonb; END IF;
+ SELECT version INTO STRICT next_version FROM roles WHERE id=binding.role_id AND system_managed;
+ IF binding.accepted_role_version=next_version THEN RETURN '{"managedGrantUpdated":false}'::jsonb; END IF;
+ UPDATE grants SET accepted_role_version=next_version,version=version+1,updated_at=clock_timestamp(),updated_by=NULL
+ WHERE id=binding.id;
+ DELETE FROM grant_scope_conditions WHERE group_id IN (SELECT id FROM grant_scope_groups WHERE grant_id=binding.id);
+ DELETE FROM grant_scope_groups WHERE grant_id=binding.id;
+ INSERT INTO grant_scope_groups(grant_id,role_id,role_permission_id,permission_id,scope_domain,position)
+ SELECT binding.id,rp.role_id,rp.id,p.id,p.scope_domain,1
+ FROM role_permissions rp JOIN permissions p ON p.id=rp.permission_id
+ WHERE rp.role_id=binding.role_id AND rp.retired_at IS NULL AND p.status='ACTIVE' AND p.scope_required;
+ INSERT INTO grant_scope_conditions(group_id,scope_code,scope_version,parameters,position)
+ SELECT sg.id,sc.code,(SELECT max(definition_version) FROM scope_versions WHERE code=sc.code AND scope_domain=p.scope_domain),
+   '{"none":{}}',sc.pos
+ FROM grant_scope_groups sg JOIN permissions p ON p.id=sg.permission_id
+ CROSS JOIN LATERAL unnest(p.full_scope) WITH ORDINALITY AS sc(code,pos)
+ WHERE sg.grant_id=binding.id;
+
+ -- Expose only catalog metadata. Replacing a permission generation records
+ -- both the retired and the new definition even when their codes match.
+ SELECT jsonb_build_object(
+   'managedGrantUpdated',true,'roleId',binding.role_id,
+   'previousRoleVersion',binding.accepted_role_version,'roleVersion',next_version,
+   'added',coalesce(jsonb_agg(item ORDER BY code) FILTER (WHERE active),'[]'::jsonb),
+   'removed',coalesce(jsonb_agg(item ORDER BY code) FILTER (WHERE NOT active),'[]'::jsonb))
+ INTO changes FROM (
+   SELECT p.code, rp.retired_at IS NULL AS active, jsonb_build_object(
+     'code',p.code,'version',p.definition_version,'associationId',rp.id,'fullScope',p.full_scope) AS item
+   FROM role_permissions rp JOIN permissions p ON p.id=rp.permission_id
+   WHERE rp.role_id=binding.role_id AND rp.xmin=pg_current_xact_id_if_assigned()::xid
+ ) AS delta;
+ RETURN changes;
+END $$;
+-- +goose StatementEnd
+-- Pin the actual migration schema, including in an isolated test schema.
+-- +goose StatementBegin
+DO $$
+BEGIN
+ EXECUTE format('ALTER FUNCTION refresh_managed_binding() SET search_path = pg_catalog, %I, pg_temp',current_schema());
+END $$;
+-- +goose StatementEnd
+REVOKE ALL ON FUNCTION refresh_managed_binding() FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION refresh_managed_binding() TO stone_catalog;
+
+-- Return only a consistency bit to the installer. Empty stores await bootstrap.
+CREATE VIEW managed_binding_health WITH (security_barrier=true) AS
+ SELECT NOT EXISTS(SELECT 1 FROM users) OR EXISTS (
+    SELECT 1 FROM grants g JOIN users u ON u.id=g.user_id JOIN roles r ON r.id=g.role_id
+    WHERE g.system_managed AND r.system_managed AND g.status='ACTIVE' AND g.valid_from<=statement_timestamp()
+     AND g.accepted_role_version=r.version AND u.status='USER_STATUS_ENABLED' AND u.password_hash IS NOT NULL
+     AND NOT EXISTS(
+       SELECT 1 FROM role_permissions rp JOIN permissions p ON p.id=rp.permission_id
+       WHERE rp.role_id=r.id AND rp.retired_at IS NULL AND p.scope_required AND
+        (cardinality(p.full_scope)=0 OR p.full_scope IS DISTINCT FROM ARRAY(
+          SELECT CASE WHEN c.parameters='{"none":{}}'::jsonb AND c.scope_version=(
+            SELECT max(definition_version) FROM scope_versions WHERE code=c.scope_code AND scope_domain=p.scope_domain)
+            THEN c.scope_code END
+          FROM grant_scope_groups sg JOIN grant_scope_conditions c ON c.group_id=sg.id
+          WHERE sg.role_permission_id=rp.id AND sg.grant_id=g.id AND sg.position=1
+          ORDER BY c.position)))
+     AND (SELECT count(*) FROM grant_scope_groups x WHERE x.grant_id=g.id)=
+         (SELECT count(*) FROM role_permissions rp JOIN permissions p ON p.id=rp.permission_id
+          WHERE rp.role_id=r.id AND rp.retired_at IS NULL AND p.scope_required)
+ ) AS ready;
+REVOKE ALL ON managed_binding_health FROM PUBLIC;
+GRANT SELECT ON managed_binding_health TO stone_app,stone_catalog;
+
+-- A new binding gets its scopes after the grant row. A transfer closes the
+-- old binding first. In both cases require full coverage at commit.
+-- +goose StatementBegin
+CREATE FUNCTION require_managed_binding() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+ IF NOT (SELECT ready FROM managed_binding_health)
+ THEN RAISE EXCEPTION 'missing or incomplete managed binding' USING ERRCODE='23514'; END IF;
+ RETURN NULL;
+END $$;
+-- +goose StatementEnd
+REVOKE EXECUTE ON FUNCTION require_managed_binding() FROM PUBLIC;
+CREATE CONSTRAINT TRIGGER guard_managed_binding AFTER INSERT OR UPDATE ON grants DEFERRABLE INITIALLY DEFERRED
+ FOR EACH ROW WHEN (NEW.system_managed) EXECUTE FUNCTION require_managed_binding();
+
 -- Goose creates the migration ledger before executing the schema.
 REVOKE ALL ON goose_db_version, identity_guard, users, password_tokens, audit_logs, authorization_audits,
     roles, permissions, scope_versions, role_permissions, permission_dependencies, grants, grant_scope_groups,
@@ -374,14 +476,14 @@ GRANT UPDATE (revision, updated_at) ON authorization_state TO stone_app;
 GRANT SELECT (id, revision, catalog_digest, browser_min_revision), UPDATE (revision, catalog_digest, browser_min_revision, updated_at)
     ON authorization_state TO stone_catalog;
 GRANT SELECT,
-    INSERT (code, module, name, description, scope_domain, scope_required, protect_target, subject_kinds,
+    INSERT (code, module, name, description, scope_domain, scope_required, protect_target, full_scope, subject_kinds,
         risk_level, sort_order, definition_version, status, definition_digest),
     UPDATE (status, name, description, sort_order)
     ON permissions TO stone_catalog;
 GRANT SELECT, INSERT ON scope_versions TO stone_catalog;
 GRANT SELECT, INSERT ON permission_dependencies TO stone_catalog;
-GRANT SELECT (id, code, type, status, name, normalized_name, description, version),
-    INSERT (code, type, status, name, normalized_name, description),
+GRANT SELECT (id, code, type, status, name, normalized_name, description, version, system_managed),
+    INSERT (code, type, status, name, normalized_name, description, system_managed),
     UPDATE (name, normalized_name, description, status, version, updated_at) ON roles TO stone_catalog;
 GRANT SELECT (id, role_id, permission_id, retired_at, introduced_version), INSERT (role_id, permission_id, introduced_version),
     UPDATE (retired_at) ON role_permissions TO stone_catalog;
@@ -390,7 +492,10 @@ GRANT INSERT (request_id, action, result, reason, source, category, change_summa
 
 -- +goose Down
 DROP FUNCTION module_change_audited(uuid,text,uuid,bigint,bigint);
-DROP VIEW authorization_audits, maintenance_facts, maintenance_required;
+DROP TRIGGER guard_managed_binding ON grants;
+DROP FUNCTION require_managed_binding();
+DROP FUNCTION refresh_managed_binding();
+DROP VIEW authorization_audits, maintenance_facts, maintenance_required, managed_binding_health;
 DROP TABLE grant_scope_conditions, grant_scope_groups, grants, role_permissions, permission_dependencies,
     permissions, scope_versions, roles, authorization_state, audit_logs, password_tokens, users, identity_guard;
 DROP FUNCTION protect_access_records();

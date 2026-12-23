@@ -88,6 +88,10 @@ func SyncCatalog(ctx context.Context, db *gorm.DB, c domain.Catalog, retireModul
 		if err := syncBuiltins(tx, c, removed); err != nil {
 			return err
 		}
+		var managedChanges string
+		if err := tx.Raw("SELECT refresh_managed_binding()::text").Row().Scan(&managedChanges); err != nil {
+			return err
+		}
 		if err := verifyCatalog(tx, c); err != nil {
 			return err
 		}
@@ -100,8 +104,8 @@ func SyncCatalog(ctx context.Context, db *gorm.DB, c domain.Catalog, retireModul
 		}
 		return tx.Exec(`INSERT INTO audit_logs(request_id,action,result,reason,source,category,change_summary,revision_before,revision_after)
  VALUES(gen_random_uuid()::text,'SyncCatalog','SUCCESS','CATALOG_CHANGED','MAINTENANCE','AUTHORIZATION',
- jsonb_build_object('retired',?::text,'retiredRoles',?::text,'browserSessionsInvalidated',?::boolean,'count',?::int),?,?)`,
-			strings.Join(retired, ","), strings.Join(removed, ","), signOut, len(c.Permissions), before, before+1).Error
+ jsonb_build_object('retired',?::text,'retiredRoles',?::text,'browserSessionsInvalidated',?::boolean,'count',?::int) || ?::jsonb,?,?)`,
+			strings.Join(retired, ","), strings.Join(removed, ","), signOut, len(c.Permissions), managedChanges, before, before+1).Error
 	})
 }
 
@@ -203,13 +207,13 @@ func syncPermissions(tx *gorm.DB, c domain.Catalog, retired []string) error {
 		if _, active := current[code]; !active && len(p.Dependencies) != 0 {
 			newDefinitions = append(newDefinitions, p)
 		}
-		err := tx.Exec(`INSERT INTO permissions(code,module,name,description,scope_domain,scope_required,protect_target,subject_kinds,risk_level,sort_order,definition_version,status,definition_digest)
- VALUES(?,?,?,?,?,?,?,?::text[],?,?,?,'ACTIVE',?) ON CONFLICT(code,definition_version) DO UPDATE
+		err := tx.Exec(`INSERT INTO permissions(code,module,name,description,scope_domain,scope_required,protect_target,full_scope,subject_kinds,risk_level,sort_order,definition_version,status,definition_digest)
+ VALUES(?,?,?,?,?,?,?,?::text[],?::text[],?,?,?,'ACTIVE',?) ON CONFLICT(code,definition_version) DO UPDATE
  SET status='ACTIVE',name=excluded.name,description=excluded.description,sort_order=excluded.sort_order
  WHERE (permissions.status,permissions.name,permissions.description,permissions.sort_order)
  IS DISTINCT FROM ('ACTIVE',excluded.name,excluded.description,excluded.sort_order)`,
 			r.Code, r.Module, r.Name, r.Description, r.ScopeDomain, r.ScopeRequired, r.ProtectTarget,
-			"{"+r.SubjectKinds+"}", r.RiskLevel, r.SortOrder, r.DefinitionVersion, r.DefinitionDigest).Error
+			"{"+r.FullScope+"}", "{"+r.SubjectKinds+"}", r.RiskLevel, r.SortOrder, r.DefinitionVersion, r.DefinitionDigest).Error
 		if err != nil {
 			return err
 		}
@@ -292,10 +296,10 @@ func syncBuiltins(tx *gorm.DB, c domain.Catalog, removed []string) error {
 		if slices.Contains(rows, row) {
 			continue
 		}
-		if err := tx.Exec(`INSERT INTO roles(code,type,status,name,normalized_name,description)
- VALUES(?,'BUILTIN','ENABLED',?,?,?) ON CONFLICT(code) DO UPDATE
+		if err := tx.Exec(`INSERT INTO roles(code,type,status,name,normalized_name,description,system_managed)
+ VALUES(?,'BUILTIN','ENABLED',?,?,?,?) ON CONFLICT(code) DO UPDATE
  SET status=excluded.status,name=excluded.name,normalized_name=excluded.normalized_name,description=excluded.description,
- version=roles.version+1,updated_at=clock_timestamp()`, row.Code, row.Name, row.NormalizedName, row.Description).Error; err != nil {
+ version=roles.version+1,updated_at=clock_timestamp()`, row.Code, row.Name, row.NormalizedName, row.Description, row.SystemManaged).Error; err != nil {
 			return err
 		}
 		if err := tx.Exec(`UPDATE role_permissions SET retired_at=clock_timestamp()

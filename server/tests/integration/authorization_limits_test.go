@@ -29,13 +29,14 @@ func limitsCatalog() in.Extension {
 	x := access.Module{Module: "capacity", Version: 1, RPCs: map[string]string{}}
 	for i := 1; i <= 101; i++ {
 		code := fmt.Sprintf("capacity.item.op_%03d", i)
-		x.Permissions = append(x.Permissions, access.Permission{Code: code, Name: code, Module: x.Module, ScopeDomain: "capacity.item", ScopeRequired: true, SubjectKinds: []string{in.UserKind}, Version: 1, SortOrder: int32(i)})
+		x.Permissions = append(x.Permissions, access.Permission{Code: code, Name: code, Module: x.Module, FullScope: []string{"capacity.item.all"}, ScopeDomain: "capacity.item", ScopeRequired: true, SubjectKinds: []string{in.UserKind}, Version: 1, SortOrder: int32(i)})
 		x.RPCs[fmt.Sprintf("/capacity.v1.Items/Apply%03d", i)] = code
 	}
 	for i := 1; i <= 9; i++ {
 		code := fmt.Sprintf("capacity.item.condition_%d", i)
 		x.Scopes = append(x.Scopes, access.ScopeDefinition{Code: code, Name: code, Module: x.Module, Domain: "capacity.item", Version: 1, EditorKey: "identity.identifier_list", ParameterType: "PARAMETER_TYPE_IDENTIFIER_LIST", Constraints: access.Constraints{MinimumCount: 1, MaximumCount: 100, Searchable: true}, Capabilities: []string{"MATCH", "FILTER", "PREVIEW", "REVISION"}})
 	}
+	x.Scopes = append(x.Scopes, access.ScopeDefinition{Code: "capacity.item.all", Name: "全部", Module: x.Module, Domain: "capacity.item", Version: 1, EditorKey: "identity.none", ParameterType: access.ParameterType("none"), ManagedOnly: true, Capabilities: []string{"MATCH", "FILTER", "ALL"}})
 	return in.Extension{Definition: x, Provider: boundaryStore{}}
 }
 func (boundaryStore) Revision(ctx context.Context, v in.View, _ in.Subject) (string, error) {
@@ -45,6 +46,9 @@ func (boundaryStore) Revision(ctx context.Context, v in.View, _ in.Subject) (str
 }
 func (boundaryStore) Validate(ctx context.Context, v in.View, _, _ in.Subject, c in.Condition) (in.Condition, error) {
 	var n int
+	if c.ScopeCode == "capacity.item.all" && c.Parameters.None != nil {
+		return c, nil
+	}
 	if c.Parameters.IdentifierList == nil {
 		return c, d.Fail("SCOPE_STALE")
 	}
@@ -85,6 +89,10 @@ func (boundaryStore) Options(ctx context.Context, v in.View, _ in.Subject, _ str
 }
 func (boundaryStore) Match(ctx context.Context, v in.View, _ in.Subject, c in.Condition, target in.TargetRef, _ []in.ContextValue) (bool, error) {
 	var found bool
+	if c.ScopeCode == "capacity.item.all" && c.Parameters.None != nil {
+		err := v.Native().(*sql.Tx).QueryRowContext(ctx, "SELECT EXISTS (SELECT 1 FROM choices WHERE id=$1)", target.ID).Scan(&found)
+		return found, err
+	}
 	err := v.Native().(*sql.Tx).QueryRowContext(ctx, "SELECT EXISTS (SELECT 1 FROM choices WHERE id=$1 AND id=ANY($2::text[]))", target.ID, c.Parameters.IdentifierList.Values).Scan(&found)
 	return found, err
 }
@@ -106,7 +114,7 @@ func isolatedCatalog(t *testing.T) (*fixture, *gorm.DB, *gorm.DB) {
 	f.config.Extensions = []in.Extension{limitsCatalog()}
 	check(t, identity.SyncCatalog(ctx, catalog, f.config.Extensions, nil, nil))
 	f.service = f.makeService(runtime, redisClient)
-	f.a = f.seed("limit-admin", true, d.Enabled, true)
+	f.bootstrap()
 	f.u = f.seed("limit-member", false, d.Enabled, true)
 	f.admin = f.device(f.a)
 	f.member = f.device(f.u)
@@ -141,6 +149,12 @@ func TestRL07GR04IsolatedQuantityLimits(t *testing.T) {
 	for _, p := range f.config.Extensions[0].Definition.Permissions {
 		codes = append(codes, p.Code)
 	}
+	for _, code := range codes {
+		if !slices.Contains(f.admin.Principal.Permissions, code) || slices.Contains(f.member.Principal.Permissions, code) {
+			t.Fatalf("incomplete or leaked managed role across the 100-action boundary: %s", code)
+		}
+	}
+	f.expectCount(101, "SELECT count(*) FROM grant_scope_conditions WHERE scope_code='capacity.item.all'")
 	q := in.Request{Code: "capacity.item.condition_1", PermissionCode: subjectAction, ScopeVersion: 1, Intent: "INTENT_CREATE", PageSize: 100}
 	for page, n := range []int{100, 1, 0} {
 		q.Page = int32(page + 1)
@@ -154,6 +168,11 @@ func TestRL07GR04IsolatedQuantityLimits(t *testing.T) {
 		t.Fatal("100 permissions not applied")
 	}
 	f.expectCount(100, "SELECT count(*) FROM role_permissions WHERE role_id=? AND retired_at IS NULL", all.ID)
+	managedOnly := f.role("不可复制托管专用范围", subjectAction)
+	claim := d.Binding{PermissionCode: subjectAction, Mode: d.Scoped, Groups: []d.Group{{Conditions: []d.Condition{{
+		ScopeCode: "capacity.item.all", ScopeVersion: 1, Parameters: d.Parameters{None: &struct{}{}},
+	}}}}}
+	f.manage(f.admin, "PreviewChange", grantTo(managedOnly, f.u.ID, claim), "PROTECTED_OPERATION")
 	over := in.Request{Operation: "SetRolePermissions", ID: all.ID, ExpectedVersion: all.Version, PermissionCodes: codes, Reason: "超过 100 条"}
 	f.manage(f.admin, "PreviewChange", over, "INVALID_ARGUMENT")
 	f.expectCount(100, "SELECT count(*) FROM role_permissions WHERE role_id=? AND retired_at IS NULL", all.ID)
@@ -335,6 +354,9 @@ func TestXC14BatchTransferAndDisable(t *testing.T) {
 					return d.Fail("TARGET_NOT_FOUND")
 				}
 				ok, e := in.Filter(p, func(c in.Condition) (bool, error) {
+					if c.ScopeCode == "capacity.item.all" && c.Parameters.None != nil {
+						return true, nil
+					}
 					if c.Parameters.IdentifierList == nil {
 						return false, d.Fail("FORBIDDEN")
 					}

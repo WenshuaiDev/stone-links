@@ -44,7 +44,7 @@ func TestSharedAndUnassignedActions(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, r := range c.Roles {
-		if slices.Contains(r.Permissions, "alpha.unused") {
+		if slices.Contains(r.Permissions, "alpha.unused") != r.SystemManaged {
 			t.Fatal("unused permission assigned")
 		}
 	}
@@ -98,7 +98,7 @@ func TestSelectedModulesAreIsolated(t *testing.T) {
 		t.Fatalf("assembly order changed the catalog: %v", err)
 	}
 	for _, r := range first.Roles {
-		if slices.Contains(r.Permissions, "alpha.read") || slices.Contains(r.Permissions, "beta.read") {
+		if slices.Contains(r.Permissions, "alpha.read") != r.SystemManaged || slices.Contains(r.Permissions, "beta.read") != r.SystemManaged {
 			t.Fatal("optional action granted to built-in role")
 		}
 	}
@@ -134,10 +134,12 @@ func TestInvalidBuiltinAssignments(t *testing.T) {
 	}
 	ordinary, _ := initialGrants()
 	roles := builtinRoles()
+	m := identityModule()
+	m.Permissions = slices.DeleteFunc(m.Permissions, func(p Permission) bool { return p.Code == GrantCreate })
 	for i := range roles {
 		roles[i].Permissions = slices.DeleteFunc(roles[i].Permissions, func(k string) bool { return k == GrantCreate })
 	}
-	if _, err := build([]Module{identityModule()}, roles); err == nil {
+	if _, err := build([]Module{m}, roles); err == nil {
 		t.Fatal("missing maintenance action accepted")
 	}
 	roles = builtinRoles()
@@ -236,6 +238,8 @@ func TestScopeSemanticsIndependentOfPermissionVersions(t *testing.T) {
 	}}
 	p := &m.Permissions[0]
 	p.ScopeDomain, p.ScopeRequired = m.Scopes[0].Domain, true
+	m.Scopes = append(m.Scopes, ScopeDefinition{Code: "records.item.all", Domain: p.ScopeDomain, Module: m.Module, Version: 1, Name: "全部", ParameterType: ParameterType("none"), EditorKey: "identity.none", Capabilities: []string{"MATCH", "FILTER", "ALL"}})
+	p.FullScope = []string{"records.item.all"}
 	freeze := func() Catalog {
 		c, err := Freeze([]Module{m})
 		if err != nil {
@@ -262,5 +266,44 @@ func TestScopeSemanticsIndependentOfPermissionVersions(t *testing.T) {
 	drifted := freeze()
 	if upgraded.ScopeDigests[code] == drifted.ScopeDigests[code] || upgraded.Digests[p.Code] == drifted.Digests[p.Code] {
 		t.Fatal("scope drift must be visible even after a permission upgrade")
+	}
+}
+
+func TestManagedRoleFollowsOnlyHumanActions(t *testing.T) {
+	m := optionalModule("library")
+	m.Permissions[0].SubjectKinds = []string{UserKind, ApplicationKind}
+	m.Permissions = append(m.Permissions, Permission{
+		Code: "library.worker", Module: m.Module, Name: "后台任务", Version: 1, SubjectKinds: []string{ApplicationKind},
+	})
+	c, err := Freeze([]Module{m})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !slices.Equal(c.First, []InitialGrant{{RoleCode: personalRole}, {RoleCode: SuperRole}}) ||
+		!slices.Equal(c.Ordinary, []InitialGrant{{RoleCode: personalRole}}) {
+		t.Fatal("incorrect initial bindings")
+	}
+	r := c.Roles[SuperRole]
+	if !r.SystemManaged || !slices.Contains(r.Permissions, "library.read") ||
+		slices.Contains(r.Permissions, "library.worker") || len(r.Permissions) != len(c.Permissions)-1 {
+		t.Fatal("managed role did not cover exactly the human catalog")
+	}
+	m.Roles = []Role{{Code: "library.manager", Name: "图书管理", SystemManaged: true, Permissions: []string{"library.read"}}}
+	if _, err := Freeze([]Module{m}); err == nil {
+		t.Fatal("module registered a second managed role")
+	}
+}
+
+func TestManagedFullScopesRequired(t *testing.T) {
+	for _, invalid := range [][]string{nil, {"unknown.scope"}, {AllUsers}, {SelectedUsers}, {CreatedUsers}, {AllAccounts, AllAccounts}} {
+		m := identityModule()
+		for i, p := range m.Permissions {
+			if p.Code == UserRead {
+				m.Permissions[i].FullScope = invalid
+			}
+		}
+		if _, err := build([]Module{m}, builtinRoles()); err == nil {
+			t.Fatal("accepted incomplete account coverage", invalid)
+		}
 	}
 }

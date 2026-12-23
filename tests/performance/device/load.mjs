@@ -52,6 +52,10 @@ async function prepare(){
  equal(await count("select count(*) n from devices"),100000,"V09 device size")
  equal(await count("select count(*) n from device_groups"),1000,"V09 group size")
  equal(await count("select count(*) n from device_group_members"),300000,"V09 membership size")
+ equal((await device(admin,1,{})).total,"100000","managed account sees devices added after bootstrap")
+ const last=await device(admin,22,{joining:true,page:10,pageSize:100})
+ equal([last.total,last.groups.length],["1000",100],"dynamic target groups exceed the identifier-list limit")
+ equal((await device(full,22,{joining:true})).total,"3","ordinary membership grant stays limited to its original targets")
  const read=item("read"),edit=item("update")
  const r=await role(admin,"性能动作",[read,edit,"device.type.read","device.model.read"])
  for(const s of samples){

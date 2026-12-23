@@ -20,7 +20,9 @@ const sensitiveGrants = ` FROM grants sg
  WHERE sg.user_id IS NOT NULL AND sg.status<>'REVOKED'`
 const sensitive = `EXISTS(SELECT 1` + sensitiveGrants + `
  AND sg.user_id=users.id AND (sg.valid_until IS NULL OR sg.valid_until>coalesce(?::timestamptz,statement_timestamp())))`
+const holdsManaged = "EXISTS(SELECT 1 FROM grants g WHERE g.system_managed AND g.user_id=users.id AND g.status='ACTIVE')"
 const columns = `id, username, display_name, email, phone, ` + sensitive + ` AS sensitive, status,
+    ` + holdsManaged + ` AS holds_managed_grant,
     coalesce(created_by::text,'') AS created_by,
     COALESCE(password_hash, '') AS password_hash, version, auth_version,
     created_at, updated_at, last_login_at`
@@ -197,6 +199,9 @@ func (t transaction) UpdateTarget(u domain.User, p domain.Plan) error {
 	pred, err := t.userPredicate(p)
 	if err != nil {
 		return err
+	}
+	if p.PermissionCode == access.UserDisable || p.PermissionCode == access.UserResetPassword {
+		pred.expr += " AND NOT " + holdsManaged
 	}
 	if p.NextChangeAt != nil {
 		pred.expr += " AND clock_timestamp()<?"

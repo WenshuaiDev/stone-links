@@ -208,7 +208,7 @@ func (v *view) evaluate(g *d.GrantRecord) (map[string]d.Branch, error) {
 			good := len(group.Conditions) > 0 && len(group.Conditions) <= 8
 			group.Conditions = slices.Clone(group.Conditions)
 			for j, c := range group.Conditions {
-				if _, allowed := perm.ScopeFor(v.policy.Catalog.Scopes[c.ScopeCode]); seen[c.ScopeCode] || !allowed {
+				if _, allowed := perm.ScopeFor(v.policy.Catalog.Scopes[c.ScopeCode]); seen[c.ScopeCode] || !allowed || v.policy.Catalog.Scopes[c.ScopeCode].ManagedOnly && !g.Role.SystemManaged {
 					good = false
 					break
 				}
@@ -414,7 +414,7 @@ func (r resolved) target(code string, u d.User, status bool) bool {
 	if !r.allows(code) || u.ID == "" {
 		return false
 	}
-	if !r.plans[code].MatchesUser(u) {
+	if !r.plans[code].MatchesUser(u) || u.HoldsManagedGrant && (code == access.UserDisable || code == access.UserResetPassword) {
 		return false
 	}
 	if u.ID == r.subject.ID && !slices.Contains([]string{access.UserRead, access.UserUpdate, access.UserRevokeSessions}, code) {

@@ -53,6 +53,9 @@ type ConditionalDependency struct {
 }
 
 type Permission struct {
+	// FullScope is one complete, parameterless conjunction for a managed
+	// human grant. Global and application-only actions need no template.
+	FullScope               []string                `json:"-"`
 	ConditionalDependencies []ConditionalDependency `json:"conditionalDependencies,omitempty"`
 	TargetDomain            string                  `json:"targetDomain,omitempty"`
 	GroupName               string                  `json:"groupName,omitempty"`
@@ -94,6 +97,7 @@ type Constraints struct {
 }
 
 type ScopeDefinition struct {
+	ManagedOnly        bool        `json:"managedOnly,omitempty"`
 	RequiresPermission string      `json:"requiresPermission,omitempty"`
 	GroupSlot          string      `json:"groupSlot,omitempty"`
 	Standalone         bool        `json:"standalone,omitempty"`

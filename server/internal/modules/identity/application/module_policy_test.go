@@ -14,6 +14,7 @@ import (
 
 const (
 	archiveRead    = "archive.entry.read"
+	archiveAll     = "archive.entry.all"
 	archiveMove    = "archive.entry.move"
 	archiveMap     = "archive.folder.read"
 	archiveBy      = "archive.entry.by_folder"
@@ -76,18 +77,28 @@ func archiveExtension(provider d.ScopeProvider) d.Extension {
 			Capabilities: []string{"MATCH", "FILTER", "PREVIEW", "REVISION"}, EditorKey: "identity.identifier_list",
 			ParameterType: a.ParameterType("identifierList"), Constraints: a.Constraints{MinimumCount: 1, MaximumCount: 100, Searchable: true}})
 	}
+	for _, code := range []string{archiveAll, "archive.entry.any_target", "archive.folder.all"} {
+		domain := "archive.entry"
+		if code == "archive.folder.all" {
+			domain = "archive.folder"
+		}
+		m.Scopes = append(m.Scopes, a.ScopeDefinition{Code: code, Domain: domain, Module: m.Module, Name: code, Version: 1, ParameterType: a.ParameterType("none"), EditorKey: "identity.none", Capabilities: []string{"MATCH", "FILTER", "ALL"}})
+	}
 	for _, code := range []string{archiveRead, archiveMove, archiveMap} {
 		p := a.Permission{Code: code, Module: m.Module, Name: code, Version: 1, SubjectKinds: []string{d.UserKind}, ScopeRequired: true, ScopeDomain: "archive.entry"}
 		switch code {
 		case archiveRead:
-			p.ScopeRules = []a.ScopeRule{{Code: archiveBy}}
+			p.FullScope = []string{archiveAll}
+			p.ScopeRules = []a.ScopeRule{{Code: archiveBy}, {Code: archiveAll}}
 			p.Projections = []string{archiveMap}
 		case archiveMove:
-			p.ScopeRules = []a.ScopeRule{{Code: archiveBy, GroupSlot: "origin"}, {Code: archiveTo, GroupSlot: "destination"}}
+			p.FullScope = []string{archiveAll, "archive.entry.any_target"}
+			p.ScopeRules = []a.ScopeRule{{Code: archiveBy, GroupSlot: "origin"}, {Code: archiveTo, GroupSlot: "destination"}, {Code: archiveAll, GroupSlot: "origin"}, {Code: "archive.entry.any_target", GroupSlot: "destination"}}
 			p.ReferenceScopes = []string{archiveBy}
 			p.Dependencies = []string{archiveRead}
 		case archiveMap:
 			p.ScopeDomain = "archive.folder"
+			p.FullScope = []string{"archive.folder.all"}
 		}
 		m.Permissions = append(m.Permissions, p)
 	}
@@ -200,10 +211,10 @@ func TestConditionalArchiveSources(t *testing.T) {
 		m.Permissions = append(m.Permissions,
 			a.Permission{Code: readAll, Name: readAll, Module: m.Module, Version: 1, SubjectKinds: []string{d.UserKind}, ReadOnly: true},
 			a.Permission{Code: download, Name: download, Module: m.Module, Version: 1, SubjectKinds: []string{d.UserKind}, ScopeRequired: true, ScopeDomain: "archive.entry",
-				MaxGroups: 1, ScopeRules: []a.ScopeRule{{Code: archiveBy, Standalone: true, RequiresSource: true}, {Code: archiveTo, Standalone: true, RequiresSource: true}},
+				FullScope: []string{archiveAll}, MaxGroups: 1, ScopeRules: []a.ScopeRule{{Code: archiveBy, Standalone: true, RequiresSource: true}, {Code: archiveAll, Standalone: true, RequiresSource: true}},
 				ConditionalDependencies: []a.ConditionalDependency{
 					{ScopeCode: archiveBy, PermissionCode: archiveMap, Domain: "archive.folder", SameGrant: true},
-					{ScopeCode: archiveTo, PermissionCode: readAll, SameGrant: true},
+					{ScopeCode: archiveAll, PermissionCode: readAll, SameGrant: true},
 				},
 			})
 		m.Permissions[0].Projections = append(m.Permissions[0].Projections, readAll)
@@ -244,6 +255,7 @@ func TestConditionalArchiveSources(t *testing.T) {
 		"no sources":      func(p *a.Permission) { p.ConditionalDependencies = nil },
 		"no generation":   func(p *a.Permission) { p.ConditionalDependencies[0].SameGrant = false },
 		"multiple groups": func(p *a.Permission) { p.MaxGroups = 2 },
+		"partial source":  func(p *a.Permission) { p.FullScope = []string{archiveBy} },
 	} {
 		x := example()
 		mutate(&x.Definition.Permissions[4])
@@ -262,7 +274,7 @@ func TestConditionalArchiveSources(t *testing.T) {
 	}
 	sub := d.UserSubject(newID())
 	required := d.Binding{PermissionCode: readAll, Generation: newID(), Mode: d.Global}
-	file := d.Binding{PermissionCode: download, Generation: newID(), Mode: d.Scoped, Groups: []d.Group{{Conditions: []d.Condition{{ScopeCode: archiveTo}}}}}
+	file := d.Binding{PermissionCode: download, Generation: newID(), Mode: d.Scoped, Groups: []d.Group{{Conditions: []d.Condition{{ScopeCode: archiveAll, ScopeVersion: 1, Parameters: d.Parameters{None: &struct{}{}}}}}}}
 	g := d.GrantRecord{ID: newID(), Version: 4, CurrentRoleVersion: 3, AcceptedRoleVersion: 1, Subject: d.SubjectSummary{Subject: sub, Available: true}, RoleStatus: d.RoleEnabled, Status: d.Active,
 		Current: map[string]string{download: file.Generation, readAll: required.Generation}, Introduced: map[string]int64{download: 1, readAll: 1}}
 	valid := map[string]d.Binding{download: file, readAll: required}

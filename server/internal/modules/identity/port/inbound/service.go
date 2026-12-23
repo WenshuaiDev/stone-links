@@ -24,6 +24,7 @@ const (
 	ResetPassword      = "ResetPassword"
 	RevokeUserSessions = "RevokeUserSessions"
 	BootstrapAdmin     = "BootstrapAdmin"
+	TransferAdmin      = "TransferAdmin"
 	RecoverAdmin       = "RecoverAdmin"
 )
 
@@ -69,6 +70,7 @@ type Grant struct {
 
 type Create struct{ Username, DisplayName, Email, Phone string }
 type Update struct{ DisplayName, Email, Phone *string }
+type Handover struct{ Environment, FromID, ToID, ConfirmID, Reason string }
 type Query struct {
 	Page, PageSize          int32 // apply defaults for absent fields at bind time
 	Keyword, RoleID, Status string
@@ -104,6 +106,7 @@ type Service interface {
 	ResetPassword(ctx context.Context, m Meta, id string, version int64) (User, Grant, error)
 	RevokeUserSessions(ctx context.Context, m Meta, id string, version int64) (User, error)
 	BootstrapAdmin(ctx context.Context, m Meta, username, displayName, password string) (User, error)
+	TransferAdmin(ctx context.Context, m Meta, handover Handover, currentPassword string) error
 	RecoverAdmin(ctx context.Context, m Meta, env, id, confirmID, reason, password string) (User, error)
 	Cleanup(ctx context.Context) (int64, error)
 	Status(ctx context.Context) (users int64, maintainers int64, err error)

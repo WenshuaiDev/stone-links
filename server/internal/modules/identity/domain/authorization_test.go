@@ -74,12 +74,12 @@ func moduleForTest() Extension {
 			Module: "other", Version: 1,
 			Permissions: []access.Permission{{
 				Code: "other.view", Module: "other", Name: "查看", ScopeDomain: "other.item",
-				ScopeRequired: true, SubjectKinds: []string{UserKind}, Version: 1,
+				ScopeRequired: true, FullScope: []string{"other.item.all"}, SubjectKinds: []string{UserKind}, Version: 1,
 			}},
 			Scopes: []access.ScopeDefinition{{
 				Code: "other.item.flag", Domain: "other.item", Module: "other", Name: "旗标", Version: 1,
 				ParameterType: "PARAMETER_TYPE_BOOLEAN", EditorKey: "identity.boolean", Capabilities: []string{"MATCH", "FILTER"},
-			}},
+			}, {Code: "other.item.all", Domain: "other.item", Module: "other", Name: "全部", Version: 1, ParameterType: access.ParameterType("none"), EditorKey: "identity.none", Capabilities: []string{"MATCH", "FILTER", "ALL"}}},
 			RPCs: map[string]string{"/other.v1.Data/Get": "other.view"},
 		},
 	}

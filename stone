@@ -1,5 +1,5 @@
 #!/bin/sh
-# Host entry point. The in-image /stone binary handles first-account creation.
+# Host entry point. The in-image /stone binary owns creation and handover.
 set -eu
 root=$(dirname "$(realpath "$0")")
 case "${1:-help}" in
@@ -8,7 +8,8 @@ case "${1:-help}" in
     cat <<'HELP'
 Stone Links 运维工具
 
-  stone create admin    在服务就绪且没有用户时创建首位维护账号
+  stone create admin    在服务就绪且没有用户时创建首位超级管理员
+  stone transfer admin  交接超级管理员，需原持有人确认
   stone recover admin   按确认的环境、账号和工单恢复维护账号密码
   stone migrate         执行数据库迁移并同步权限目录
   stone sync-catalog    单独同步权限目录和内置角色
@@ -19,6 +20,7 @@ Stone Links 运维工具
 
 默认使用本地开发项目。部署环境须同时指定 DEPLOY_FILE、DEPLOY_PROJECT。
 自动化创建使用 stone create admin --username 用户名 --name 姓名。
+交接时逐行输入环境名、原账号 ID、接任账号 ID、接任账号 ID 复核、交接事由、原账号当前密码。
 恢复须指定 CONFIRM_ENV、ADMIN_ID、CONFIRM_ID 和 REASON。
 密码仅通过交互输入或受保护的标准输入传入。
 HELP

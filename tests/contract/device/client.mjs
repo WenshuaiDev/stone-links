@@ -120,9 +120,9 @@ export async function seedCatalog(full){
 export async function seed(){
  const admin=await login()
  const perms=(await send("GET","/auth/me",undefined,admin)).value.session.permissions
- check(!perms.some(k=>k.startsWith("device.")),"no implicit permissions")
+ equal(perms.filter(k=>k.startsWith("device.")).sort(),[...new Set(methods.slice(1).map(m=>m.action))].sort(),"all device actions in first account")
  const svc={}
- const users={devfull:"设备维护员",devzhang:"张三",devread:"台账查阅",devgroupops:"分组操作员",devgroups:"分组查阅",devcreate:"分组新建",devgrant:"授权操作员",devinspect:"权限检查员",devsimulate:"模拟检查员",devregister:"登记员",devrole:"角色配置员",devaudit:"审计员"}
+ const users={devfull:"设备维护员",devzhang:"张三",devread:"台账查阅",devgroupops:"分组操作员",devgroups:"分组查阅",devcreate:"分组新建",devgrant:"授权操作员",devinspect:"权限检查员",devsimulate:"模拟检查员",devregister:"登记员",devrole:"角色配置员",devaudit:"审计员",devnone:"普通账号"}
  for(const [key,value] of Object.entries(users))svc[key]=await account(admin,key,value)
  for(const [name,code] of Object.entries({devread:item("read"),devgroups:group("read"),devcreate:group("create"),devgrant:"identity.grant.create",devinspect:"identity.grant.inspect",devsimulate:"identity.grant.simulate"})){
   await assign(admin,svc[name],"岗位"+users[name],[code],["devread","devgroups"].includes(name)?[all(code)]:[])

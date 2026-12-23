@@ -5,7 +5,7 @@ export const section = (page: Page, name: string) => page.getByRole('group', { n
 export async function identity(page: Page, user: string, path: string) {
   await page.goto(path)
   await login(page, user, adminPassword)
-  await expect(nav(page, '设备管理')).toHaveCount(0)
+  await expect(nav(page, '设备管理')).toHaveCount(user === 'admin' ? 1 : 0)
 }
 export async function begin(page: Page, username: string, role: string) {
   await page.goto('/system/grants/new')
@@ -58,6 +58,7 @@ export async function membership(page: Page, user: string, pairs: [string, strin
   for (const [index, [target, codes]] of pairs.entries()) {
     if (index) await group.getByRole('button', { name: '添加条件组（或）' }).click()
     await targets.nth(index).selectOption('device.item.target_groups')
+    await expect(targets.nth(index).locator('option[value="device.item.all_target_groups"]')).toHaveCount(0)
     await devices.nth(index).selectOption('device.item.by_id')
     const targetGroup = group.locator('[data-slot-name="目标组"]').nth(index)
     const items = group.locator('[data-slot-name="设备范围"]').nth(index)

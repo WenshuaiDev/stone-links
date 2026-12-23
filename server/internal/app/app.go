@@ -15,6 +15,7 @@ import (
 	"stone-links/server/internal/modules/identity"
 	"stone-links/server/internal/modules/identity/adapter/inbound/cli"
 	web "stone-links/server/internal/modules/identity/adapter/inbound/http"
+	"stone-links/server/internal/modules/identity/port/inbound"
 	"stone-links/server/internal/platform/cache"
 	"stone-links/server/internal/platform/config"
 	"stone-links/server/internal/platform/database"
@@ -25,13 +26,17 @@ func RunWith(ctx context.Context, command string, assembly Assembly) error {
 	return run(ctx, command, assembly, nil)
 }
 
-// CreateAdmin is available only to the stone executable. No server command
-// string or HTTP route can select this operation.
+// Only the stone executable selects these maintenance operations. Neither a
+// server command string nor an HTTP route can initiate a handover.
 func CreateAdmin(ctx context.Context, username, displayName string, assembly Assembly) error {
-	return run(ctx, "", assembly, &cli.CreateAdmin{Username: username, DisplayName: displayName})
+	return run(ctx, "", assembly, cli.CreateAdmin{Username: username, DisplayName: displayName}.Run)
 }
 
-func run(ctx context.Context, command string, assembly Assembly, create *cli.CreateAdmin) error {
+func TransferAdmin(ctx context.Context, assembly Assembly) error {
+	return run(ctx, "", assembly, cli.TransferAdmin)
+}
+
+func run(ctx context.Context, command string, assembly Assembly, maintenance func(context.Context, inbound.Service, string) error) error {
 	extensions, routes, err := assembly.resolve()
 	if err != nil {
 		return err
@@ -93,8 +98,8 @@ func run(ctx context.Context, command string, assembly Assembly, create *cli.Cre
 	if err != nil {
 		return errors.New("identity configuration invalid")
 	}
-	if create != nil {
-		return create.Run(ctx, s, cfg.Env)
+	if maintenance != nil {
+		return maintenance(ctx, s, cfg.Env)
 	}
 	cleanup := func(c context.Context) error {
 		for _, m := range assembly.Modules {

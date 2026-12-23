@@ -1,7 +1,7 @@
 import { existsSync,writeFileSync,readFileSync } from "node:fs"
 import { setTimeout as delay } from "node:timers/promises"
 import {grant,role,subject,draft,selected,state} from "../support/access.mjs"
-import { check,login,send,password,base,run,rows } from "../support/http.mjs"
+import { check,login,send,password,base,run,rows,waitForProxy } from "../support/http.mjs"
 
 const root=process.env.EVIDENCE_DIR
 const stage=async name=>{
@@ -22,21 +22,26 @@ const health=async ready=>{
   await status("http://server:8080/readyz",ready)
 }
 const me=(s,code=200)=>send("GET","/auth/me",undefined,s,{},code)
-// After a forced container replacement, Nginx may still have the old address.
-// Probe the public read path without credentials before resuming the exercise.
-async function waitForProxy() {
-  const deadline=Date.now()+10000
-  do {
-    const reply=await fetch(base+"/api/v1/auth/me",{
-      headers:{Accept:"application/protojson"},signal:AbortSignal.timeout(3000),
-    })
-    await reply.body?.cancel()
-    if (reply.status===401 && reply.headers.has("x-request-id")) return
-    check([502,503,504].includes(reply.status),"unexpected proxy response "+reply.status)
-    console.log("F06 waiting for public proxy after restore",reply.status)
-    await delay(250)
-  } while (Date.now()<deadline)
-  throw Error("public proxy unavailable after restore")
+async function handover(holder){
+  const next=(await send("POST","/users",{username:"successor",displayName:"交接演练"},holder)).value
+  await send("POST","/auth/set-password",{token:next.grant.token,newPassword:password})
+  const ordinary=await login("successor")
+  await send("GET","/users",undefined,ordinary,{},403)
+  await stage("transfer")
+  await me(holder,401)
+  await me(ordinary,401)
+  const former=await login()
+  const promoted=await login("successor")
+  await send("GET","/users",undefined,former,{},403)
+  await send("GET","/users",undefined,promoted)
+  await stage("handback")
+  await me(former,401)
+  await me(promoted,401)
+  await send("GET","/users",undefined,await login("successor"),{},403)
+  const restored=await login()
+  await send("GET","/users",undefined,restored)
+  console.log("A15 verified two handovers, old sessions invalidated and access recalculated")
+  return restored
 }
 async function drainWithActiveWrite(actor,id){
   await rows("BEGIN")
@@ -80,9 +85,10 @@ async function main(){
   await stage("recover")
   await me(original,401)
   await send("POST","/auth/login",{username:"admin",password:previous},{},{},401,"INVALID_CREDENTIALS")
-  const a=await login()
-  check(a.user.id===original.user.id&&a.user.version==="2","recovery identity")
-  console.log("A02 previously valid password and session rejected, recovery sign-in",a.request)
+  const holder=await login()
+  check(holder.user.id===original.user.id&&holder.user.version==="2","recovery identity")
+  console.log("A02 previously valid password and session rejected, recovery sign-in",holder.request)
+  const a=await handover(holder)
   const created=await send("POST","/users",{username:"restore-check",displayName:"回档测试"},a)
   console.log("F02 TLS deep link, cache, API 404, ops private; fixture request",created.request)
   await stage("restart")
@@ -125,7 +131,7 @@ async function main(){
   if(process.exitCode) return
   await stage("restore")
   await health(200)
-  await waitForProxy()
+  await waitForProxy("F06")
   await me(c,401)
   await send("POST","/auth/set-password",{token:created.value.grant.token,newPassword:password},{},{},400,"INVALID_PASSWORD_TOKEN")
   const recovered=await login()

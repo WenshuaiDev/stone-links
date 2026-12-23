@@ -20,7 +20,7 @@ func TestDeviceRPCs(t *testing.T) {
 	if _, err := access.Freeze([]access.Module{m.Manifest.Definition}); err != nil {
 		t.Fatal(err)
 	}
-	if len(m.Handlers) != 114 || len(m.Manifest.Definition.Permissions) != 41 || len(m.Manifest.Definition.Scopes) != 9 {
+	if len(m.Handlers) != 114 || len(m.Manifest.Definition.Permissions) != 41 || len(m.Manifest.Definition.Scopes) != 10 {
 		t.Fatal("incomplete catalog")
 	}
 	cases := []struct {

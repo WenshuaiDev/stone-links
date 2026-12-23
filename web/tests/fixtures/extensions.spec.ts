@@ -53,7 +53,7 @@ test(phase + ' · 独立装配的页面、受限列表、候选和类型化编�
   const installed = { a: phase === 'F1' || phase === 'F3', b: phase !== 'F1' }
   for (const module of ['a', 'b'] as const) {
     const label = '示例 ' + module.toUpperCase()
-    await expect(nav(admin, label)).toHaveCount(0)
+    await expect(nav(admin, label)).toHaveCount(installed[module] ? 1 : 0)
     if (!installed[module]) {
       await expect(nav(user, label)).toHaveCount(0)
       await user.goto('/extensions/sample_' + module)
@@ -128,6 +128,15 @@ test(phase + ' · 独立装配的页面、受限列表、候选和类型化编�
     await screenshot(admin, engine + '-editor')
     await preview(admin)
   }
+  if (phase === 'F4') await test.step('模块退役后托管角色只读，失效动作无需手动补配', async () => {
+    await nav(admin, '角色管理').click()
+    await field(admin, '角色名称').fill('超级管理员')
+    await button(admin, '查询').click()
+    await admin.getByRole('link', { name: '超级管理员', exact: true }).click()
+    await expect(admin.getByText(/已随目录停用/)).toContainText('sample_a.record.read')
+    await expect(admin.getByText(/保存当前有效权限/)).toHaveCount(0)
+    await expect(button(admin, '预览影响')).toHaveCount(0)
+  })
   if (installed.a) await test.step('UI03 UI11 · 跨页读取 101 个独立权限，核对 100 项上限和三种视口', async () => {
     await nav(admin, '角色管理').click()
     await field(admin, '角色名称').fill('第二段记录')

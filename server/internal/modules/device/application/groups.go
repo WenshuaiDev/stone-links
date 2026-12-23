@@ -27,7 +27,7 @@ func loadGroup(db pg.Store, p in.Plan, id string, lock bool) (pg.Group, error) {
 	q := pg.Query{}
 	q.And("g.id=" + q.Arg(id))
 	if p.PermissionCode == a.MembershipManage {
-		if !slices.Contains(scope.IDs(p, a.TargetGroups), id) {
+		if !scope.CanTarget(p, id) {
 			return pg.Group{}, missing()
 		}
 	} else if err := q.Scope(plan(p, a.GroupRead), "g"); err != nil {
@@ -55,7 +55,7 @@ func groupRow(p in.Plan, g pg.Group) *pb.GroupRow {
 			r.AllowedActions = append(r.AllowedActions, code)
 		}
 	}
-	if slices.Contains(scope.IDs(plan(plan(p, a.DeviceRead), a.MembershipManage), a.TargetGroups), g.ID) {
+	if scope.CanTarget(plan(plan(p, a.DeviceRead), a.MembershipManage), g.ID) {
 		r.AllowedActions = append(r.AllowedActions, a.MembershipManage)
 	}
 	return r
@@ -327,7 +327,9 @@ func (s *Service) ListMembershipOptions(ctx context.Context, v in.View, p in.Pla
 	q := pg.Query{}
 	out := &pb.ListMembershipOptionsResponse{Page: page.number, PageSize: page.size}
 	if r.GroupId == nil {
-		q.And("g.id=ANY(" + q.Arg(scope.IDs(p, a.TargetGroups)) + "::uuid[])")
+		if !scope.AllTargets(p) {
+			q.And("g.id=ANY(" + q.Arg(scope.IDs(p, a.TargetGroups)) + "::uuid[])")
+		}
 		out.Groups, out.Total, err = groupLabels(db, q, r.GetKeyword(), page)
 		return out, err
 	}

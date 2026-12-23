@@ -7,6 +7,7 @@ import { ErrorReason } from '@/gen/common/v1/error_pb'
 import type { MessageInitShape } from '@bufbuild/protobuf'
 import type { CatalogOption } from '@/gen/device/v1/device_pb'
 import { Materials } from '@/features/material/Materials'
+import { materialCodes } from '@/features/material/files'
 import { Choices, modelText, optionId, optionText } from './Choices'
 import { DeviceField as F, type DevicePatchSchema, DeviceStatus as S, type Actor, type DeviceDetail, type DeviceRow, type Preview, type Receipt } from '@/gen/device/v1/shared_pb'
 import { ApiFailure } from '@/lib/client'
@@ -65,10 +66,31 @@ function History({ id }: { id: string }) {
   </div>
 }
 
+const readMaterials = [materialCodes.preview, materialCodes.download, materialCodes.history]
+
+function LinkedMaterials({ deviceId, modelId, actions }: { deviceId: string; modelId: string; actions: string[] }) {
+  const { permissions } = usePrivateSession()
+  const [library, selectLibrary] = useState(false)
+  const canOpen = permissions.includes(grants.models) && readMaterials.some(code => permissions.includes(code))
+  const fromLibrary = canOpen && library
+  const query = useRead(routes.getDeviceModel, { modelId }, fromLibrary)
+  return <>
+    {canOpen && <Button variant="outline" aria-expanded={fromLibrary} onClick={() => selectLibrary(!library)}>
+      {fromLibrary ? '收起型号库资料' : '从型号库查看资料'}
+    </Button>}
+    {fromLibrary ? <Result query={query}>{data => {
+      const allowed = data.model!.allowedActions
+      return readMaterials.some(code => allowed.includes(code))
+        ? <Materials modelId={modelId} actions={allowed} />
+        : <p className="hint">当前授权不包含从型号库读取资料的权限。</p>
+    }}</Result> : <Materials modelId={modelId} sourceDeviceId={deviceId} actions={actions} />}
+  </>
+}
+
 function Linked({ row }: { row: DeviceRow }) {
   const query = useRead(routes.getLinkedModel, { deviceId: row.deviceId })
-  return <Result query={query}>{data => data.modelSummary?.modelId === row.modelSummary?.modelId ?
-    <Materials modelId={data.modelSummary!.modelId} sourceDeviceId={row.deviceId} actions={data.allowedActions} /> :
+  return <Result query={query}>{data => data.modelSummary && data.modelSummary.modelId === row.modelSummary?.modelId ?
+    <LinkedMaterials key={data.modelSummary.modelId} modelId={data.modelSummary.modelId} deviceId={row.deviceId} actions={data.allowedActions} /> :
     <p className="note">型号关联已变化，请刷新设备详情。</p>}</Result>
 }
 

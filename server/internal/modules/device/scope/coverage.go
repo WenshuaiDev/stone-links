@@ -24,9 +24,27 @@ func (provider) CompareCoverage(ctx context.Context, v in.View, before, after in
 		old, next := len(before.Branches) > 0, len(after.Branches) > 0
 		return in.Coverage{Added: !old && next, Removed: old && !next, Retained: old && next}, nil
 	case a.MembershipManage:
-		groups := append(IDs(before, a.TargetGroups), IDs(after, a.TargetGroups)...)
-		slices.Sort(groups)
-		for _, id := range slices.Compact(groups) {
+		dynamic := AllTargets(before) || AllTargets(after)
+		var groups []string
+		var cursor any
+		if !dynamic {
+			groups = append(IDs(before, a.TargetGroups), IDs(after, a.TargetGroups)...)
+			slices.Sort(groups)
+			groups = slices.Compact(groups)
+		}
+		for {
+			if dynamic && len(groups) == 0 {
+				var err error
+				groups, err = targetPage(ctx, db, cursor)
+				if err != nil {
+					return out, err
+				}
+			}
+			if len(groups) == 0 {
+				break
+			}
+			id := groups[0]
+			cursor, groups = id, groups[1:]
 			if before.Reference == nil || after.Reference == nil {
 				return out, unavailable()
 			}
@@ -72,6 +90,29 @@ func (provider) CompareCoverage(ctx context.Context, v in.View, before, after in
 	default:
 		return in.Coverage{Uncertain: true}, nil
 	}
+}
+
+// Resolve dynamic targets in this transaction. Close the cursor before calling
+// Reference or evaluating device predicates on the same connection.
+func targetPage(ctx context.Context, db reader, cursor any) ([]string, error) {
+	rows, err := db.QueryContext(ctx, `SELECT id FROM device_groups
+ WHERE deleted_at IS NULL AND ($1::uuid IS NULL OR id>$1) ORDER BY id LIMIT 128`, cursor)
+	if err != nil {
+		return nil, unavailable()
+	}
+	defer rows.Close()
+	var ids []string
+	for rows.Next() {
+		var id string
+		if rows.Scan(&id) != nil {
+			return nil, unavailable()
+		}
+		ids = append(ids, id)
+	}
+	if rows.Err() != nil {
+		return nil, unavailable()
+	}
+	return ids, nil
 }
 
 func compare(ctx context.Context, db reader, before, after in.Plan, table string) (in.Coverage, error) {

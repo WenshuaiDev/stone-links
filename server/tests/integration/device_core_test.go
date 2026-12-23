@@ -28,6 +28,7 @@ import (
 	bridge "stone-links/server/internal/app"
 	"stone-links/server/internal/modules/device"
 	"stone-links/server/internal/modules/device/migrations"
+	"stone-links/server/internal/modules/device/scope"
 	"stone-links/server/internal/modules/device/workbook"
 	d "stone-links/server/internal/modules/identity/domain"
 	in "stone-links/server/internal/modules/identity/port/inbound"
@@ -201,6 +202,56 @@ func (c *coreDevice) checkBatch(actor in.Meta, req proto.Message, success, faile
 	c.expectCount(int64(success), "SELECT count(*) FROM device_events WHERE batch_id=?", b.BatchId)
 	c.expectCount(int64(success), "SELECT count(*) FROM audit_logs WHERE batch_id=? AND item_id IS NOT NULL AND result='SUCCESS'", b.BatchId)
 	return b
+}
+
+func TestDeviceCoreManagedScopeIncludesFutureGroupsAndOtherOwners(t *testing.T) {
+	c := coreSetup(t)
+	c.allow(c.u, "登记及指定组维护", a.DeviceRead, a.DeviceCreate, a.GroupRead, a.GroupCreate, a.MembershipManage)
+	first := c.register(c.admin, "FIRST-DEVICE")
+	other := c.register(c.member, "FOREIGN-DEVICE")
+	group := c.call(c.member, &pb.CreateDeviceGroupRequest{OperationId: uuid.NewString(), Name: "后来新增"}, "").(*pb.CreateDeviceGroupResponse).Receipt.GetTargetId()
+	c.expectCount(1, "SELECT count(*) FROM devices WHERE id=? AND created_by=?", other.DeviceId, c.u.ID)
+	list := c.call(c.admin, &pb.ListDevicesRequest{}, "").(*pb.ListDevicesResponse)
+	if list.Total != 6 || !slices.ContainsFunc(list.Items, func(d *pb.DeviceRow) bool { return d.DeviceId == first.DeviceId }) ||
+		!slices.ContainsFunc(list.Items, func(d *pb.DeviceRow) bool {
+			return d.DeviceId == other.DeviceId && slices.Contains(d.AllowedActions, a.DeviceUpdate)
+		}) {
+		t.Fatal("managed scope missing items")
+	}
+	options := c.call(c.admin, &pb.ListMembershipOptionsRequest{}, "").(*pb.ListMembershipOptionsResponse)
+	if options.Total != 4 || !slices.ContainsFunc(options.Groups, func(g *pb.GroupLabel) bool { return g.GroupId == group }) {
+		t.Fatal("new group not offered")
+	}
+	choices := &pb.ListMembershipOptionsRequest{GroupId: &group, Joining: true}
+	if c.call(c.admin, choices, "").(*pb.ListMembershipOptionsResponse).Total != 6 {
+		t.Fatal("dynamic membership SQL missed candidates")
+	}
+	c.call(c.member, choices, "TARGET_NOT_FOUND")
+	for _, actor := range []in.Meta{c.admin, c.member} {
+		row := c.call(actor, &pb.GetDeviceGroupRequest{GroupId: group}, "").(*pb.GetDeviceGroupResponse).Group
+		if slices.Contains(row.AllowedActions, a.MembershipManage) != (actor.Principal.User.ID == c.a.ID) {
+			t.Fatal("target projection differs from the actual membership authority")
+		}
+	}
+	q := c.transfer(group, other.DeviceId, true)
+	c.inspect(c.admin, q, false)
+	q.Subject = d.UserSubject(c.a.ID)
+	c.inspect(c.admin, q, true)
+	c.checkBatch(c.admin, c.members(c.admin, true, group, c.coreList(other.DeviceId)...), 1, 0, 0)
+	c.call(c.admin, &pb.PreviewGroupDeletionRequest{GroupId: group, ExpectedVersion: 1, ExpectedMemberRevision: 2}, "STATE_CONFLICT")
+	c.checkBatch(c.admin, c.members(c.admin, false, group, c.coreTarget(other.DeviceId, 1, 2)), 1, 0, 0)
+	c.execute(c.admin, "ListMembershipOptions", "", func(v in.View, p in.Plan) error {
+		empty := p
+		empty.Branches = nil
+		coverage, err := scope.Extension().Provider.(in.CoverageProvider).CompareCoverage(ctx, v, empty, p)
+		check(t, err)
+		if coverage != (in.Coverage{Added: true}) {
+			t.Fatalf("unexpected membership impact: %+v", coverage)
+		}
+		return nil
+	})
+	c.call(c.admin, c.previewEdit(c.admin, other.DeviceId, "FOREIGN-EDIT"), "")
+	c.expectCount(1, "SELECT count(*) FROM devices WHERE id=? AND created_by=? AND updated_by=? AND version=2", other.DeviceId, c.u.ID, c.a.ID)
 }
 
 func TestDeviceCoreU01U02U03U04U05U09U10(t *testing.T) {

@@ -10,6 +10,7 @@ import (
 
 	"github.com/google/uuid"
 	"github.com/jackc/pgx/v5/stdlib"
+	"github.com/pressly/goose/v3"
 	"gorm.io/gorm"
 
 	"stone-links/server/internal/access"
@@ -17,6 +18,7 @@ import (
 	"stone-links/server/internal/modules/identity/domain"
 	in "stone-links/server/internal/modules/identity/port/inbound"
 	"stone-links/server/internal/platform/database"
+	"stone-links/server/migrations"
 )
 
 func newEmptySchema(t *testing.T) (*gorm.DB, *gorm.DB, *gorm.DB) {
@@ -97,6 +99,33 @@ func TestG06FreshIdentitySchema(t *testing.T) {
 			WHERE r.code=? AND r.name=? AND rp.introduced_version=1 AND rp.retired_at IS NULL AND p.code IN ?`, role.Code, role.Name, role.Permissions)
 	}
 	f.expectCount(1, "SELECT count(*) FROM authorization_state WHERE catalog_digest=?", expected.Digest)
+}
+
+func TestG06IdentityMigrationRoundTrip(t *testing.T) {
+	// This provider only sees a disposable test schema, never the shared
+	// integration schema or a developer installation.
+	db, runtime, catalog := newMigratedSchema(t)
+	pool, err := db.DB()
+	check(t, err)
+	provider, err := goose.NewProvider(goose.DialectPostgres, pool, migrations.FS)
+	check(t, err)
+	_, err = provider.Down(ctx)
+	if err != nil {
+		t.Fatalf("identity migration down: %v", err)
+	}
+	f := &fixture{maintenance: db, t: t}
+	f.expectCount(0, `SELECT count(*) FROM pg_proc WHERE pronamespace=current_schema()::regnamespace
+	 AND proname IN ('refresh_managed_binding','require_managed_binding','protect_access_records','module_change_audited')`)
+	if database.Ready(ctx, pool) {
+		t.Fatal("uninstalled schema still ready")
+	}
+	check(t, database.Migrate(ctx, pool))
+	check(t, identity.SyncCatalog(ctx, catalog, nil, nil, nil))
+	installed := newFixtureIn(t, db, runtime)
+	installed.bootstrap()
+	if !installed.service.CatalogReady(ctx) {
+		t.Fatal("reinstalled catalog unavailable after bootstrap")
+	}
 }
 
 func TestG06MigrateTwice(t *testing.T) {

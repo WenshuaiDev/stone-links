@@ -22,6 +22,9 @@ func collectionPredicate(plan in.Plan) (string, []any, error) {
 		return func(x []string) string { return "(" + strings.Join(x, op) + ")" }
 	}
 	query, err := in.Filter(plan, func(c in.Condition) (string, error) {
+		if c.ScopeCode == "capacity.item.all" && c.Parameters.None != nil {
+			return "TRUE", nil
+		}
 		if c.ScopeCode != "capacity.item.condition_1" || c.Parameters.IdentifierList == nil {
 			return "", d.Fail("SCOPE_STALE")
 		}

@@ -1,6 +1,7 @@
 package access
 
 const (
+	SuperRole       = "identity.super_admin"
 	personalRole    = "identity.member"
 	maintenanceRole = "identity.admin"
 )
@@ -31,7 +32,7 @@ func builtinRoles() []Role {
 
 func initialGrants() (ordinary, first []InitialGrant) {
 	ordinary = []InitialGrant{{RoleCode: personalRole}}
-	first = []InitialGrant{{RoleCode: personalRole}, {RoleCode: maintenanceRole, AllAccounts: true}}
+	first = []InitialGrant{{RoleCode: personalRole}, {RoleCode: SuperRole}}
 	return ordinary, first
 }
 

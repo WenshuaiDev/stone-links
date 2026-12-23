@@ -146,7 +146,7 @@ func TestXC04XC05XC06LockOrder(t *testing.T) {
 	}
 }
 func TestXC09VersionsAndCatalogReadiness(t *testing.T) {
-	f := d1(t)
+	f := installed(t)
 	role := f.role("版本上限", access.UserRead)
 	g := f.commit(grantTo(role, f.u.ID, usersBy(access.UserRead, access.AllUsers))).Grant
 	rev := f.revision()

@@ -62,7 +62,7 @@ func (a *CreateAdmin) readAccount(c console, env string, users int64) error {
 		}
 		return nil
 	}
-	fmt.Fprintf(c.prompt, "Stone Links · 创建首位维护账号\n当前环境    %s\n当前用户数  %d\n\n", env, users)
+	fmt.Fprintf(c.prompt, "Stone Links · 创建首位超级管理员\n当前环境    %s\n当前用户数  %d\n\n", env, users)
 	if a.Username == "" && a.DisplayName == "" {
 		reader := bufio.NewReader(c.input)
 		for _, field := range []struct {
@@ -119,7 +119,7 @@ func (a CreateAdmin) run(ctx context.Context, service inbound.Service, env, url 
 	if err != nil {
 		return createError(err, meta.RequestID)
 	}
-	fmt.Fprintf(c.output, "✓ 已创建用户 %s（%s）并完成初始角色绑定\n状态  已启用\n✓ 审计记录已保存\naccount_id=%s request_id=%s\n请通过管理后台登录。\n",
+	fmt.Fprintf(c.output, "✓ 已创建用户 %s（%s）并完成初始角色绑定\n身份  超级管理员，自动获得当前及未来所有业务模块的权限\n状态  已启用\n✓ 审计记录已保存\naccount_id=%s request_id=%s\n请通过管理后台登录。\n",
 		user.Username, user.DisplayName, user.ID, meta.RequestID)
 	return nil
 }

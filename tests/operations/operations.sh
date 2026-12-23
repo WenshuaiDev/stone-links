@@ -12,6 +12,9 @@ rm -f "$EVIDENCE_DIR/invalid"
 # A one-off process has database credentials but no ready server on loopback.
 if bootstrap_password | compose run -T --rm --no-deps --entrypoint /stone server create admin --username ops.offline --name 演练 >"$EVIDENCE_DIR/offline.log" 2>&1; then exit 1; fi
 grep -q '服务未就绪' "$EVIDENCE_DIR/offline.log"
+if compose run -T --rm --no-deps --entrypoint /stone server transfer admin </dev/null >"$EVIDENCE_DIR/offline-transfer.log" 2>&1; then exit 1; fi
+grep -q '服务未就绪' "$EVIDENCE_DIR/offline-transfer.log"
+if compose run -T --rm --no-deps server transfer-admin </dev/null; then exit 1; fi
 if bootstrap_password | compose run -T --rm --no-deps -e ADMIN_USERNAME=admin -e ADMIN_NAME=演练 server bootstrap-admin; then exit 1; fi
 compose up -d --no-build server
 ready
@@ -37,6 +40,7 @@ if wait "$a"; then success=$((success+1)); fi
 if wait "$b"; then success=$((success+1)); fi
 test "$success" -eq 1
 test "$(sql -c "select count(*) from users where version=1 and auth_version=1 and exists(select 1 from grants g where g.user_id=users.id and g.accepted_role_version>0 and g.status='ACTIVE')")" = 1
+test "$(sql -c "select count(*) from grants where system_managed and status='ACTIVE' and valid_until is null")" = 1
 test "$(sql -c "select count(*) from audit_logs where action='BootstrapAdmin' and result='SUCCESS'")" = 1
 for name in admin second; do
  if compose exec -T server /stone create admin --username "$name" --name 演练 </dev/null >"$EVIDENCE_DIR/repeat.log" 2>&1; then exit 1; fi
@@ -52,10 +56,16 @@ sql -c "insert into users(username,display_name,status,password_hash)
  case when kind='d' then 'USER_STATUS_DISABLED' else 'USER_STATUS_ENABLED' end,
  case when kind<>'h' then password_hash end from users cross join unnest(array['u','d','h']) kind where username='admin';
  insert into grants(subject_kind,issuer,subject_id,user_id,role_id,accepted_role_version,status,remark)
- select 'USER','identity',u.id::text,u.id,g.role_id,g.accepted_role_version,'ACTIVE','恢复演练'
- from users u cross join grants g join users source on source.id=g.user_id
- where source.username='admin' and u.username like 'cli-%' and (u.username<>'cli-u' or not exists (
- select 1 from role_permissions rp join permissions p on p.id=rp.permission_id where rp.role_id=g.role_id and p.protect_target))"
+ select 'USER','identity',u.id::text,u.id,r.id,r.version,'ACTIVE','恢复演练'
+ from users u cross join roles r
+ where u.username like 'cli-%' and (r.code='identity.member' or (r.code='identity.admin' and u.username<>'cli-u'));
+ with scopes as (
+   insert into grant_scope_groups(grant_id,role_id,role_permission_id,permission_id,scope_domain,position)
+   select g.id,g.role_id,rp.id,p.id,p.scope_domain,1 from grants g join users u on g.user_id=u.id
+   join role_permissions rp on rp.role_id=g.role_id and rp.retired_at is null
+   join permissions p on rp.permission_id=p.id and p.scope_required where u.username like 'cli-%' returning id)
+ insert into grant_scope_conditions(group_id,scope_code,scope_version,parameters,position)
+ select id,'identity.user.all_accounts',1,'{\"none\":{}}',1 from scopes"
 for id in $(sql -c "select id from users where username like 'cli-%' union all select gen_random_uuid()"); do
  if recover "$id" negative; then exit 1;fi
 done
@@ -64,7 +74,12 @@ sql -c "update users set status='USER_STATUS_DISABLED' where username='admin'"
 if compose run --rm -T --no-deps server status;then exit 1;fi
 if compose exec -T server /stone create admin </dev/null >"$EVIDENCE_DIR/no-admin.log" 2>&1; then exit 1; fi
 grep -q '没有可用维护账号' "$EVIDENCE_DIR/no-admin.log"
-sql -c "update users set status='USER_STATUS_ENABLED' where username='admin';delete from grants where user_id in(select id from users where username like 'cli-%');delete from users where username like 'cli-%'"
+sql -c "update users set status='USER_STATUS_ENABLED' where username='admin';
+ delete from grant_scope_conditions c using grant_scope_groups s, grants g, users u
+ where c.group_id=s.id and s.grant_id=g.id and g.user_id=u.id and u.username like 'cli-%';
+ delete from grant_scope_groups s using grants g, users u where s.grant_id=g.id and g.user_id=u.id and u.username like 'cli-%';
+ delete from grants where user_id in(select id from users where username like 'cli-%');
+ delete from users where username like 'cli-%'"
 echo 'A02 rejected member, disabled, pending account, unknown, deployment blocked with no permanent maintainer'
 id=$(sql -c "select id from users")
 if recover "" test || recover "$id" ""; then exit 1;fi
@@ -94,6 +109,24 @@ recover "$id" "DR-test"
 test "$(sql -c "select version||':'||auth_version from users where exists(select 1 from grants g where g.user_id=users.id and g.accepted_role_version>0 and g.status='ACTIVE') and status='USER_STATUS_ENABLED'")" = "2:2"
 test "$(sql -c "select count(*) from audit_logs where action='RecoverAdmin' and result='SUCCESS'")" = 1
 resume_client recover
+await_client transfer
+successor=$(sql -c "select id from users where username='successor'")
+test -n "$successor"
+handover(){
+ { printf '%s\n' "$STONE_ENV" "$1" "$2" "$3" 'handover-check'; bootstrap_password; } |
+   DEPLOY_FILE=/dev/null DEPLOY_PROJECT="$PROJECT" ./stone transfer admin
+}
+if handover "$id" "$successor" "$id" >"$EVIDENCE_DIR/transfer-rejected.log" 2>&1; then exit 1; fi
+test "$(sql -c "select count(*) from audit_logs where action='TransferAdmin' and source='CLI' and result='FAILURE' and reason='INVALID_ARGUMENT'")" = 1
+handover "$id" "$successor" "$successor"
+test "$(sql -c "select user_id from grants where system_managed and status='ACTIVE'")" = "$successor"
+resume_client transfer
+await_client handback
+if handover "$id" "$successor" "$successor" >"$EVIDENCE_DIR/transfer-former.log" 2>&1; then exit 1; fi
+handover "$successor" "$id" "$id"
+test "$(sql -c "select user_id from grants where system_managed and status='ACTIVE'")" = "$id"
+test "$(sql -c "select count(*) from audit_logs where action='TransferAdmin' and source='CLI' and category='AUTHORIZATION' and result='SUCCESS' and revision_after=revision_before+1")" = 2
+resume_client handback
 await_client restart
 compose restart server
 ready

@@ -19,6 +19,7 @@ const labels: Record<AuditResult, string> = {
 const who = (item?: SubjectRef) => item ? item.issuer + ' / ' + item.id : '未记录'
 const party = (issuer: string) => issuer === 'identity' ? SubjectKind.USER : SubjectKind.APPLICATION
 const categoryLabel = (category: Category) => category === Category.SECURITY ? '安全事件' : '授权变更'
+const actionLabel = (action: string) => action === 'TransferAdmin' ? '超级管理员交接 · TransferAdmin' : action
 const initial = { ...firstPage, keyword: '', category: Category.AUTHORIZATION as Category, action: '', result: '' as '' | keyof typeof AuditResult,
   actorId: '', actorIssuer: 'identity', subjectId: '', subjectIssuer: 'identity', targetType: '', targetId: '',
   requestId: '', clientRequestId: '', batchId: '', operationId: '', itemId: '', from: '', until: '' }
@@ -138,7 +139,7 @@ export function Audits({ filter = {}, embedded = false }: { filter?: AuditFilter
             { key: 'time', label: '时间（上海时间）', kind: 'subtitle', width: 136, render: e => dateTime(e.occurredAt) },
             { key: 'action', label: '操作', kind: 'identity', width: 162, render: e =>
               <Link className="subtle-link" to="/system/audits/$id" params={{ id: e.id }}
-                search={{ batchId: filter.batchId, clientRequestId: filter.clientRequestId }}>{e.action}</Link> },
+                search={{ batchId: filter.batchId, clientRequestId: filter.clientRequestId }}>{actionLabel(e.action)}</Link> },
             { key: 'actor', label: '操作者', width: 134, compactDetail: true, render: e => who(e.actor) },
             { key: 'subject', label: '接收方', kind: 'secondary', width: 134, render: e => who(e.subject) },
             { key: 'target', label: '目标', width: 144, render: e => [e.targetType, e.targetId].filter(Boolean).join(' ') || '未记录' },
@@ -165,7 +166,7 @@ export function Audits({ filter = {}, embedded = false }: { filter?: AuditFilter
 
 function EventDetails({ event }: { event: AuditEvent }) {
   const fields = [
-    ['事件类别', categoryLabel(event.category)], ['发生时间（上海时间）', dateTime(event.occurredAt)], ['操作', event.action],
+    ['事件类别', categoryLabel(event.category)], ['发生时间（上海时间）', dateTime(event.occurredAt)], ['操作', actionLabel(event.action)],
     ['操作者', who(event.actor)], ['接收方', who(event.subject)], ['目标', [event.targetType, event.targetId].join(' ')],
     ['结果', labels[event.result]], ['原因', event.reason], ['来源', event.source],
     ['变更前版本', event.versionBefore?.toString()], ['变更后版本', event.versionAfter?.toString()], ['批次编号', event.batchId],

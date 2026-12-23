@@ -36,6 +36,33 @@ func IDs(p in.Plan, code string) []string {
 	return slices.Sorted(maps.Keys(ids))
 }
 
+// AllTargets is used for the target selector only. A particular device must
+// still match every dependency and its paired device scope in one branch.
+func AllTargets(p in.Plan) bool {
+	if p.PermissionCode != a.MembershipManage {
+		return false
+	}
+	for _, branch := range p.Branches {
+		for _, binding := range branch.Required {
+			if binding.PermissionCode != a.MembershipManage {
+				continue
+			}
+			for _, group := range binding.Groups {
+				for _, c := range group.Conditions {
+					if c.ScopeCode == a.AllTargetGroups && c.Parameters.None != nil {
+						return true
+					}
+				}
+			}
+		}
+	}
+	return false
+}
+
+func CanTarget(p in.Plan, id string) bool {
+	return uuidOK(id) && (AllTargets(p) || slices.Contains(IDs(p, a.TargetGroups), id))
+}
+
 // Caller supplies the unqualified table alias and the next PostgreSQL
 // placeholder number. The business query also filters out deleted rows.
 func Predicate(p in.Plan, alias string, start int) (string, []any, error) {
@@ -62,6 +89,11 @@ func predicate(p in.Plan, alias string, start int, groupID string, joining bool)
 	expr, err := in.Filter(p, func(c in.Condition) (string, error) {
 		switch c.ScopeCode {
 		case a.AllDevices, a.AllGroups:
+			return "TRUE", nil
+		case a.AllTargetGroups:
+			if p.PermissionCode != a.MembershipManage || !uuidOK(groupID) || c.Parameters.None == nil {
+				return "", unavailable()
+			}
 			return "TRUE", nil
 		case a.CreatedDevices:
 			return alias + ".created_by=" + param(p.Subject.ID) + "::uuid", nil
@@ -106,6 +138,8 @@ func (t target) matches(c in.Condition) bool {
 	switch c.ScopeCode {
 	case a.AllDevices, a.AllGroups:
 		return true
+	case a.AllTargetGroups:
+		return c.Parameters.None != nil && uuidOK(t.group)
 	case a.CreatedDevices:
 		return t.creator != "" && t.creator == t.subject
 	}
@@ -132,7 +166,7 @@ func Matches(p in.Plan, id, createdBy string, groups []string) bool {
 	return (target{subject: p.Subject.ID, id: id, creator: createdBy, members: groups}).allows(p)
 }
 
-// Transfer checks both ends in the same grant, preserving the I5-to-device
+// Transfer checks both ends in the same grant, preserving the group-to-device
 // pairing. The self-reference guard and lifecycle test are separate.
 func Transfer(p in.Plan, id, createdBy string, groups []string, groupID string, joining bool) bool {
 	if p.PermissionCode != a.MembershipManage || groupID == "" {

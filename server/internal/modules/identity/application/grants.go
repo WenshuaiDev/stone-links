@@ -117,7 +117,7 @@ func (c *change) readGrants(r *in.Response) error {
 }
 
 func (c *change) grantActions(g d.GrantRecord) []string {
-	if g.Protected && !c.actor.allows(access.GrantManageProtected) {
+	if g.Role.SystemManaged || g.Protected && !c.actor.allows(access.GrantManageProtected) {
 		return nil
 	}
 	var actions []string
@@ -166,7 +166,11 @@ func (v *view) draft(role d.Role, actor, sub d.Subject, input d.Draft, protected
 		paths[item.RolePermissionID] = i
 	}
 	codes := slices.Sorted(maps.Keys(role.Associations))
-	if err := v.policy.Catalog.ValidateRole(codes); err != nil {
+	if role.SystemManaged {
+		if !slices.Equal(codes, v.policy.Catalog.Roles[access.SuperRole].Permissions) {
+			return nil, d.Fail("DEPENDENCY_UNAVAILABLE")
+		}
+	} else if err := v.policy.Catalog.ValidateRole(codes); err != nil {
 		return nil, err
 	}
 	var bindings []d.Binding
@@ -219,7 +223,7 @@ func (v *view) draft(role d.Role, actor, sub d.Subject, input d.Draft, protected
 	for _, b := range bindings {
 		for j, group := range b.Groups {
 			for k, cond := range group.Conditions {
-				if cond.ScopeCode == access.AllAccounts && !protected {
+				if v.policy.Catalog.Scopes[cond.ScopeCode].ManagedOnly && !role.SystemManaged || cond.ScopeCode == access.AllAccounts && !protected {
 					return nil, d.Fail("PROTECTED_OPERATION")
 				}
 				if _, _, e := v.validate(actor, sub, cond, true); e != nil {
@@ -242,40 +246,76 @@ func subValidForRole(role d.Role, input d.Draft) bool {
 	return role.Status == d.RoleEnabled && len(role.Associations) > 0 && input.RoleID == role.ID
 }
 
-// Both enrollment paths persist ordinary grants, in the account transaction.
+// Initial issuance and the offline handover share the same checked path.
+// A caller of the online grant API cannot choose a managed role.
+func (v *view) issueManaged(u d.User, actor string, at time.Time) (d.GrantRecord, error) {
+	return v.issueTemplate(u, actor, at, access.SuperRole)
+}
+
+func (v *view) issueTemplate(u d.User, actor string, at time.Time, code string) (d.GrantRecord, error) {
+	var record d.GrantRecord
+	def, ok := v.policy.Catalog.Roles[code]
+	if !ok {
+		return record, d.Fail("DEPENDENCY_UNAVAILABLE")
+	}
+	if def.SystemManaged && !u.Ready() {
+		return record, d.Fail("INVALID_USER_STATE")
+	}
+	roles, _, err := v.tx.Roles(out.RoleQuery{Code: code, At: v.state.At, Page: out.Page{Limit: 1}})
+	if err != nil {
+		return record, err
+	}
+	if len(roles) != 1 || roles[0].Code != code || roles[0].Status != d.RoleEnabled ||
+		roles[0].SystemManaged != def.SystemManaged || !slices.Equal(slices.Sorted(maps.Keys(roles[0].Associations)), def.Permissions) {
+		return record, d.Fail("DEPENDENCY_UNAVAILABLE")
+	}
+	role := roles[0]
+	draft := d.Draft{RoleID: role.ID, ExpectedRoleVersion: role.Version}
+	for _, key := range def.Permissions {
+		p := v.policy.Catalog.Permissions[key]
+		if !p.ScopeRequired {
+			continue
+		}
+		if !role.SystemManaged || len(p.FullScope) == 0 {
+			return record, d.Fail("DEPENDENCY_UNAVAILABLE")
+		}
+		var group d.Group
+		for _, scope := range p.FullScope {
+			group.Conditions = append(group.Conditions, d.Condition{ScopeCode: scope, ScopeVersion: v.policy.Catalog.Scopes[scope].Version, Parameters: d.Parameters{None: &struct{}{}}})
+		}
+		draft.Scopes = append(draft.Scopes, d.GrantScope{RolePermissionID: role.Associations[key], Groups: []d.Group{group}})
+	}
+	bindings, err := v.draft(role, d.UserSubject(actor), d.UserSubject(u.ID), draft, true)
+	if err != nil {
+		return record, err
+	}
+	remark := "开户初始绑定"
+	if role.SystemManaged {
+		remark = "系统托管，随权限目录自动同步"
+	}
+	record = d.GrantRecord{ID: newID(), Role: role.RoleRef, Subject: summary(u), Status: d.Active, Version: 1, CreatedAt: at, UpdatedAt: at,
+		ValidFrom: at, CreatedBy: actor, Bindings: bindings, AcceptedRoleVersion: role.Version, CurrentRoleVersion: role.Version,
+		Current: role.Associations, Introduced: role.Introduced, Remark: remark}
+	return record, v.tx.SaveGrant(record, actor, true)
+}
+
 func (v *view) initial(u d.User, actor string, templates []access.InitialGrant, audit *out.Audit) error {
 	var issued []map[string]any
 	for _, template := range templates {
-		roles, _, err := v.tx.Roles(out.RoleQuery{Code: template.RoleCode, At: v.state.At, Page: out.Page{Limit: 1}})
+		record, err := v.issueTemplate(u, actor, u.CreatedAt, template.RoleCode)
 		if err != nil {
 			return err
 		}
-		if len(roles) != 1 || roles[0].Code != template.RoleCode || roles[0].Status != d.RoleEnabled ||
-			!slices.Equal(slices.Sorted(maps.Keys(roles[0].Associations)), v.policy.Catalog.Roles[template.RoleCode].Permissions) {
-			return d.Fail("DEPENDENCY_UNAVAILABLE")
-		}
-		role := roles[0]
-		draft := d.Draft{RoleID: role.ID, ExpectedRoleVersion: role.Version}
-		for code, id := range role.Associations {
-			p := v.policy.Catalog.Permissions[code]
-			if !p.ScopeRequired {
-				continue
+		if record.Role.SystemManaged {
+			qualified, err := v.tx.Maintainer(u.ID)
+			if err != nil {
+				return err
 			}
-			if !template.AllAccounts || p.ScopeDomain != access.UserDomain {
-				return d.Fail("DEPENDENCY_UNAVAILABLE")
+			if !qualified {
+				return d.Fail("LAST_MAINTAINER")
 			}
-			cond := d.Condition{ScopeCode: access.AllAccounts, ScopeVersion: v.policy.Catalog.Scopes[access.AllAccounts].Version, Parameters: d.Parameters{None: &struct{}{}}}
-			draft.Scopes = append(draft.Scopes, d.GrantScope{RolePermissionID: id, Groups: []d.Group{{Conditions: []d.Condition{cond}}}})
 		}
-		bindings, err := v.draft(role, d.UserSubject(actor), d.UserSubject(u.ID), draft, true)
-		if err != nil {
-			return err
-		}
-		record := d.GrantRecord{ID: newID(), Role: role.RoleRef, Subject: summary(u), Status: d.Active, Version: 1, CreatedAt: u.CreatedAt, UpdatedAt: u.CreatedAt, ValidFrom: u.CreatedAt, CreatedBy: actor, Bindings: bindings, AcceptedRoleVersion: role.Version, CurrentRoleVersion: role.Version, Current: role.Associations, Introduced: role.Introduced, Remark: "开户初始绑定"}
-		if err = v.tx.SaveGrant(record, actor, true); err != nil {
-			return err
-		}
-		issued = append(issued, map[string]any{"grantId": record.ID, "roleId": role.ID, "roleVersion": role.Version})
+		issued = append(issued, map[string]any{"grantId": record.ID, "roleId": record.Role.ID, "roleVersion": record.AcceptedRoleVersion})
 	}
 	audit.Summary["initialGrants"] = issued
 	audit.RevisionBefore = v.state.Revision
@@ -350,7 +390,7 @@ func (c *change) grants(r *in.Response) error {
 				}
 				return d.Fail("TARGET_NOT_FOUND")
 			}
-			if g.Protected && !protected {
+			if g.Role.SystemManaged || g.Protected && !protected {
 				return d.Fail("PROTECTED_OPERATION")
 			}
 			if g.Subject.Subject == d.UserSubject(actor) {
@@ -387,7 +427,7 @@ func (c *change) grants(r *in.Response) error {
 		if e != nil {
 			return e
 		}
-		if role.Protected && !protected {
+		if role.SystemManaged || role.Protected && !protected {
 			return d.Fail("PROTECTED_OPERATION")
 		}
 		if role.Version != q.Draft.ExpectedRoleVersion {

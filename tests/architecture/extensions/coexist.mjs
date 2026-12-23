@@ -8,6 +8,7 @@ await run(async()=>{
  const modules=await rows("select distinct module from permissions where status='ACTIVE' order by module")
  equal(modules.map(x=>x.module),[...active?["device"]:[],"identity","sample_a","sample_b"],"mixed active modules")
  equal(await count("select count(*) n from devices"),4,"retirement must preserve stored devices")
+ await device(admin,1,{},active?200:404)
  if(phase==="installed"){
   equal((await list(viewer)).items.length,3,"device scope before retirement")
   await rows("insert into sample_a.records(id,name,category_id,owner_id,created_at) values('B1','同号记录','X',$1,now())",[viewer.user.id])

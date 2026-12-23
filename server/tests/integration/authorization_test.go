@@ -82,7 +82,7 @@ func (f *fixture) list(who in.Meta, q in.Query, want string) in.List {
 	return in.List{}
 }
 func TestUS01To10S2Delegation(t *testing.T) {
-	f := d1(t)
+	f := installed(t)
 	if !f.service.CatalogReady(ctx) {
 		t.Fatal("baseline catalog not ready")
 	}

@@ -81,6 +81,9 @@ func (r resolved) checkUser(target d.User, action string) error {
 	if r.subject.ID == target.ID && !r.target(code, target, false) {
 		return d.Fail("SELF_OPERATION_FORBIDDEN")
 	}
+	if target.HoldsManagedGrant && (code == access.UserDisable || code == access.UserResetPassword) && r.plans[code].MatchesUser(target) {
+		return d.Fail("PROTECTED_OPERATION")
+	}
 	if !r.target(code, target, false) {
 		return d.Fail("TARGET_NOT_FOUND")
 	}

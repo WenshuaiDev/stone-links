@@ -87,7 +87,13 @@ func Ready(ctx context.Context, db *sql.DB) bool {
 	err = db.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM identity_guard WHERE id=1)
  AND EXISTS(SELECT 1 FROM authorization_state WHERE id=1 AND revision>0)
  AND EXISTS(SELECT 1 FROM pg_attribute WHERE attrelid='role_permissions'::regclass AND attname='introduced_version' AND NOT attisdropped)
- AND EXISTS(SELECT 1 FROM pg_attribute WHERE attrelid='grants'::regclass AND attname='accepted_role_version' AND NOT attisdropped)
+ AND (SELECT count(*)=2 FROM pg_attribute WHERE attrelid='grants'::regclass AND attname IN ('accepted_role_version','system_managed') AND NOT attisdropped)
+ AND EXISTS(SELECT 1 FROM pg_attribute WHERE attrelid='roles'::regclass AND attname='system_managed' AND NOT attisdropped)
+ AND EXISTS(SELECT 1 FROM pg_attribute WHERE attrelid='permissions'::regclass AND attname='full_scope' AND NOT attisdropped)
+ AND to_regclass('managed_binding_health') IS NOT NULL
+ AND to_regclass('grants_single_managed') IS NOT NULL
+ AND to_regprocedure('refresh_managed_binding()') IS NOT NULL
+ AND EXISTS(SELECT 1 FROM pg_trigger WHERE tgrelid='grants'::regclass AND tgname='guard_managed_binding' AND tgenabled IN ('O','A'))
  AND EXISTS(SELECT 1 FROM pg_attribute WHERE attrelid='authorization_state'::regclass AND attname='browser_min_revision' AND NOT attisdropped)
  AND (SELECT count(*)=2 FROM pg_attribute WHERE attrelid='audit_logs'::regclass AND attname IN ('operation_id','item_id') AND NOT attisdropped)
  AND to_regclass('maintenance_facts') IS NOT NULL

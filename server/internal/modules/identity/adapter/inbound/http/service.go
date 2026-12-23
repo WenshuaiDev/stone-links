@@ -57,7 +57,7 @@ func toUser(u inbound.User) *api.User {
 		AllowedActions: u.AllowedActions, Status: api.UserStatus(api.UserStatus_value[u.Status]),
 		PasswordSet: u.PasswordSet, Version: u.Version, CreatedAt: timestamppb.New(u.CreatedAt), UpdatedAt: timestamppb.New(u.UpdatedAt)}
 	for _, role := range u.Roles {
-		v.Roles = append(v.Roles, &api.RoleRef{Id: role.ID, Name: role.Name, Code: role.Code})
+		v.Roles = append(v.Roles, &api.RoleRef{Id: role.ID, Name: role.Name, Code: role.Code, SystemManaged: role.SystemManaged})
 	}
 	if u.LastLoginAt != nil {
 		v.LastLoginAt = timestamppb.New(*u.LastLoginAt)

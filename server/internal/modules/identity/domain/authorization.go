@@ -36,9 +36,10 @@ type SubjectSummary struct {
 	AuthVersion int64  `json:"-"`
 }
 type RoleRef struct {
-	ID   string `json:"id"`
-	Code string `json:"code"`
-	Name string `json:"name"`
+	SystemManaged bool   `json:"systemManaged"`
+	ID            string `json:"id"`
+	Code          string `json:"code"`
+	Name          string `json:"name"`
 }
 type Role struct {
 	HasProtectedGrants bool             `json:"-"`

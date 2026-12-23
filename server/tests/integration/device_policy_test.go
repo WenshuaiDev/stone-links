@@ -153,13 +153,34 @@ func (x *deviceFixture) grant(who in.User, roleName string, codes ...string) *d.
 	return x.commit(grantTo(role, who.ID)).Grant
 }
 
+func TestDevicePolicyManagedTargetScopeCannotBeDelegated(t *testing.T) {
+	x := policyFixture(t)
+	query := in.Request{Intent: "INTENT_CREATE", PermissionCode: a.MembershipManage}
+	defs := x.manage(x.admin, "ListScopeDefinitions", query, "").Definitions
+	if slices.ContainsFunc(defs, func(s a.ScopeDefinition) bool { return s.Code == a.AllTargetGroups }) ||
+		!slices.ContainsFunc(defs, func(s a.ScopeDefinition) bool { return s.Code == a.TargetGroups }) {
+		t.Fatal("incorrect scopes offered by assignment editor")
+	}
+	r := x.role("不可复制全部目标组", a.DeviceRead, a.MembershipManage)
+	pair := d.Group{Conditions: []d.Condition{deviceCondition(a.AllDevices), deviceCondition(a.AllTargetGroups)}}
+	req := grantTo(r, x.u.ID, deviceBinding(a.DeviceRead, a.AllDevices), deviceMaintenance(pair))
+	x.manage(x.admin, "PreviewChange", req, "PROTECTED_OPERATION")
+	x.execute(x.member, "ListMembershipOptions", "FORBIDDEN", nil)
+}
+
 func TestDevicePolicyA01A09A14G07G08(t *testing.T) {
 	x := policyFixture(t)
 	x.expectCount(41, "SELECT count(*) FROM permissions WHERE module='device' AND status='ACTIVE'")
-	x.expectCount(9, "SELECT count(*) FROM scope_versions WHERE scope_domain LIKE 'device.%'")
-	x.expectCount(0, "SELECT count(*) FROM role_permissions rp JOIN permissions p ON p.id=rp.permission_id WHERE p.module='device'")
-	for _, who := range []in.Meta{x.member, x.admin} {
+	x.expectCount(10, "SELECT count(*) FROM scope_versions WHERE scope_domain LIKE 'device.%'")
+	x.expectCount(41, "SELECT count(*) FROM role_permissions rp JOIN permissions p ON p.id=rp.permission_id WHERE p.module='device'")
+	for _, who := range []in.Meta{x.member, x.second} {
 		x.execute(who, "ListDevices", "FORBIDDEN", nil)
+	}
+	x.execute(x.admin, "ListDevices", "", nil)
+	for _, action := range a.Device().Permissions {
+		if !slices.Contains(x.admin.Principal.Permissions, action.Code) || slices.Contains(x.second.Principal.Permissions, action.Code) {
+			t.Fatal("unexpected initial device permission", action.Code)
+		}
 	}
 	inspector := x.seed("inspector", false, d.Enabled, true)
 	x.grant(inspector, "仅模拟", a.GrantSimulate)
@@ -283,7 +304,8 @@ func TestDevicePolicyA02A03CandidatesA04A05(t *testing.T) {
 	valid.PreviewToken = p.PreviewToken
 	x.manage(who, valid.Operation, valid, "")
 	x.selected("ListDevices", x.D1, x.D2)
-	role = *x.manage(x.admin, "UpdateRole", in.Request{ID: role.ID, ExpectedVersion: role.Version, Name: ptr("超级管理员")}, "").Role
+	x.manage(x.admin, "UpdateRole", in.Request{ID: role.ID, ExpectedVersion: role.Version, Name: ptr("超级管理员")}, "ROLE_NAME_TAKEN")
+	role = *x.manage(x.admin, "UpdateRole", in.Request{ID: role.ID, ExpectedVersion: role.Version, Name: ptr("项目超级管理员")}, "").Role
 	x.selected("ListDevices", x.D1, x.D2)
 	x.execute(x.member, "UpdateDevice", "FORBIDDEN", nil)
 	blank := grantTo(role, x.u.ID)
@@ -925,6 +947,29 @@ func TestDevicePolicyV02V03Reinstallation(t *testing.T) {
 		x.member = x.device(x.u)
 	}
 	install(all)
+	automatic := func() {
+		t.Helper()
+		for _, name := range []string{"alpha", "beta"} {
+			code := name + ".asset.read"
+			if !slices.Contains(x.admin.Principal.Permissions, code) {
+				t.Fatalf("installed permission not visible in the original account: %s", code)
+			}
+			called := false
+			trace := in.WithAudit(ctx, uuid.NewString(), uuid.NewString(), "asset", x.D1)
+			err := x.service.Execute(trace, d.UserSubject(x.a.ID), x.admin.Principal.AuthVersion, "/"+name+".v1.Asset/ListDevices", false, func(_ in.View, p in.Plan) error {
+				called = true
+				if p.PermissionCode != code || len(p.Branches) != 1 || p.Branches[0].Role.Code != a.SuperRole || p.Branches[0].GrantID == "" {
+					t.Fatal("missing managed grant for", code)
+				}
+				return nil
+			})
+			check(t, err)
+			if !called {
+				t.Fatal("managed action not dispatched", code)
+			}
+		}
+	}
+	automatic()
 	x.grant(x.u, "模块甲", "alpha.asset.read")
 	probe := func() {
 		t.Helper()
@@ -956,11 +1001,18 @@ func TestDevicePolicyV02V03Reinstallation(t *testing.T) {
 		t.Fatal("implicit device retirement accepted")
 	}
 	install(others, "device")
+	automatic()
+	if slices.Contains(x.admin.Principal.Permissions, a.DeviceRead) {
+		t.Fatal("retired module still granted")
+	}
 	probe()
 	x.execute(x.member, "ListDevices", "FORBIDDEN", nil)
 	x.expectCount(0, "SELECT count(*) FROM permissions WHERE module='device' AND status='ACTIVE'")
 	x.expectCount(1, "SELECT count(*) FROM role_permissions WHERE id=? AND retired_at IS NOT NULL", r.Associations[a.DeviceRead])
 	install(all)
+	automatic()
+	x.execute(x.admin, "ListDevices", "", nil)
+	x.inspect(x.admin, in.Request{Subject: d.UserSubject(x.a.ID), PermissionCode: a.DeviceRead, TargetRef: &d.TargetRef{Domain: a.DeviceDomain, ID: x.D1}}, true)
 	probe()
 	x.execute(x.member, "ListDevices", "FORBIDDEN", nil)
 	updated := x.commit(in.Request{Operation: "SetRolePermissions", ID: r.ID, ExpectedVersion: r.Version, PermissionCodes: []string{a.RoleRead, a.DeviceRead}}).Role

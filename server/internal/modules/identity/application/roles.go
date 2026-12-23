@@ -304,6 +304,9 @@ func (c *change) role(r *in.Response) error {
 }
 
 func (c *change) roleActions(role d.Role) []string {
+	if role.SystemManaged {
+		return nil
+	}
 	var actions []string
 	add := func(code string) {
 		if c.actor.allows(code) {

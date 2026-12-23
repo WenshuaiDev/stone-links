@@ -102,7 +102,7 @@ func (t transaction) readGrants(q out.GrantQuery, candidates []domain.GrantRecor
 		args = append(args, q.Limit, q.Offset)
 	}
 	columns := `SELECT g.id,'SUBJECT_KIND_'||g.subject_kind,g.issuer,g.subject_id,coalesce(u.display_name||'（'||u.username||'）',''),
- coalesce(u.password_hash IS NOT NULL AND u.status='USER_STATUS_ENABLED',false),coalesce(u.auth_version,0),r.id,r.code,r.name,'ROLE_STATUS_'||r.status,
+ coalesce(u.password_hash IS NOT NULL AND u.status='USER_STATUS_ENABLED',false),coalesce(u.auth_version,0),r.id,r.code,r.name,r.system_managed,'ROLE_STATUS_'||r.status,
  g.accepted_role_version,r.version,'GRANT_STATUS_'||g.status,g.version,g.valid_from,g.valid_until,coalesce(g.created_by::text,''),g.created_at,g.updated_at,coalesce(g.revoked_by::text,''),g.revoked_at,g.remark,coalesce(g.batch_id::text,'')`
 	if q.Current {
 		columns += ",false"
@@ -121,7 +121,7 @@ func (t transaction) readGrants(q out.GrantQuery, candidates []domain.GrantRecor
 	seen := map[string]bool{}
 	for rows.Next() {
 		var g domain.GrantRecord
-		err = rows.Scan(&g.ID, &g.Subject.Kind, &g.Subject.Issuer, &g.Subject.ID, &g.Subject.Label, &g.Subject.Available, &g.Subject.AuthVersion, &g.Role.ID, &g.Role.Code, &g.Role.Name, &g.RoleStatus, &g.AcceptedRoleVersion, &g.CurrentRoleVersion, &g.Status, &g.Version, &g.ValidFrom, &g.ValidUntil, &g.CreatedBy, &g.CreatedAt, &g.UpdatedAt, &g.RevokedBy, &g.RevokedAt, &g.Remark, &g.BatchID, &g.Protected)
+		err = rows.Scan(&g.ID, &g.Subject.Kind, &g.Subject.Issuer, &g.Subject.ID, &g.Subject.Label, &g.Subject.Available, &g.Subject.AuthVersion, &g.Role.ID, &g.Role.Code, &g.Role.Name, &g.Role.SystemManaged, &g.RoleStatus, &g.AcceptedRoleVersion, &g.CurrentRoleVersion, &g.Status, &g.Version, &g.ValidFrom, &g.ValidUntil, &g.CreatedBy, &g.CreatedAt, &g.UpdatedAt, &g.RevokedBy, &g.RevokedAt, &g.Remark, &g.BatchID, &g.Protected)
 		if err != nil {
 			return nil, 0, dbError(err)
 		}

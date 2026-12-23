@@ -86,7 +86,7 @@ func (provider) Options(ctx context.Context, v in.View, _ in.Subject, _ string, 
 
 func (provider) Validate(ctx context.Context, v in.View, _, _ in.Subject, c in.Condition) (in.Condition, error) {
 	switch c.ScopeCode {
-	case a.AllDevices, a.AllGroups, a.CreatedDevices, a.ModelLibrary, a.ModelViaDevice:
+	case a.AllDevices, a.AllGroups, a.CreatedDevices, a.AllTargetGroups, a.ModelLibrary, a.ModelViaDevice:
 		if c.Parameters.None == nil {
 			return c, invalid("parameters")
 		}

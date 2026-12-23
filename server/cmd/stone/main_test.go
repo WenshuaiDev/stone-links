@@ -13,6 +13,7 @@ func TestOfflineCommands(t *testing.T) {
 	}{
 		{nil, "stone create admin"},
 		{[]string{"help"}, "--username"},
+		{[]string{"help"}, "stone transfer admin"},
 		{[]string{"version"}, "stone " + version},
 	} {
 		var output strings.Builder
@@ -40,6 +41,8 @@ func TestRejectArgumentsWithoutEcho(t *testing.T) {
 	for _, args := range [][]string{
 		{"do-not-echo"},
 		{"version", "do-not-echo"},
+		{"transfer", "admin", "do-not-echo"},
+		{"transfer", "admin", "--password=do-not-echo"},
 		{"create", "admin", "--password=do-not-echo"},
 		{"create", "admin", "--password", "do-not-echo", "--name", "test"},
 		{"create", "admin", "--username", "do-not-echo"},

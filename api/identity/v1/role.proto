@@ -26,6 +26,7 @@ message RoleRef {
   string id = 1;
   string code = 2;
   string name = 3;
+  bool system_managed = 4;
 }
 
 message Role {
@@ -43,6 +44,7 @@ message Role {
   google.protobuf.Timestamp created_at = 12;
   google.protobuf.Timestamp updated_at = 13;
   repeated string allowed_actions = 14;
+  bool system_managed = 15;
 }
 
 service RoleService {

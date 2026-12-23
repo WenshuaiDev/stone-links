@@ -17,13 +17,16 @@ var version = "dev"
 
 const help = `Stone Links 运维工具
 
-  stone create admin    在服务就绪且没有用户时创建首位维护账号
+  stone create admin    在服务就绪且没有用户时创建首位超级管理员
+  stone transfer admin  交接超级管理员，需原持有人确认
   stone help            显示帮助
   stone version         显示版本
 
-交互模式按提示输入用户名、姓名和两遍密码，密码不回显。
+创建时按提示输入用户名、姓名和两遍密码，密码不回显。
 自动化调用请使用 stone create admin --username 用户名 --name 姓名，
-并通过受保护的标准输入传入一行密码。请勿在命令行中传入密码。`
+并通过受保护的标准输入传入一行密码。
+交接时按顺序逐行输入环境名、原账号 ID、接任账号 ID、接任账号 ID 复核、
+交接事由和原账号当前密码。请勿在命令行中传入密码。`
 
 func main() {
 	if err := run(os.Args[1:], os.Stdout); err != nil {
@@ -52,6 +55,9 @@ func run(args []string, out io.Writer) error {
 			return err
 		}
 		return app.CreateAdmin(context.Background(), username, name, assembly.Selected())
+	}
+	if len(args) == 2 && args[0] == "transfer" && args[1] == "admin" {
+		return app.TransferAdmin(context.Background(), assembly.Selected())
 	}
 	return errors.New("命令无效，请运行 stone help 查看用法")
 }

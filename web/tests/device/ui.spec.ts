@@ -1,5 +1,5 @@
 import { test, expect, type Download, type Page } from '@playwright/test'
-import { adminPassword, button, field, heading, login, nav, screenshot } from '../e2e/ui'
+import { adminPassword, button, device, field, heading, login, nav, screenshot } from '../e2e/ui'
 import { record } from '../isolated'
 import { dialog, enter, path, prefix, preview, result, row, rows, search } from './controls'
 
@@ -29,54 +29,67 @@ async function workbook(file: Promise<Download>) {
   expect(content.includes('xl/workbook.xml')).toBe(true)
 }
 
+async function checkOrdinaryAccess(page: Page) {
+  const calls: string[] = []
+  page.on('request', req => { if (req.url().includes(prefix)) calls.push(new URL(req.url()).pathname) })
+  await page.goto('/login')
+  await login(page, 'devnone', adminPassword)
+  await expect(heading(page, '工作台')).toBeVisible()
+  await expect(page.locator('.entry[href="' + path + '"]')).toHaveCount(0)
+  await page.goto(path)
+  await expect(heading(page, '403 · 无权访问此页面')).toBeVisible()
+  await expect(nav(page, '设备管理')).toHaveCount(0)
+  record('device-entry', { user: 'devnone', requests: calls.join(',') })
+  expect(calls).toEqual([])
+}
+
 for (const user of ['admin', 'devread', 'devgroups', 'devcreate', 'devfull']) {
-  test('W01 导航、回跳、直达及实际请求 · ' + user, async ({ page }) => {
+  test('W01 导航、回跳、直达及实际请求 · ' + user, async ({ page, browser }) => {
     const requests: string[] = []
     page.on('request', r => {
       const pathname = new URL(r.url()).pathname
       if (pathname.startsWith(prefix)) requests.push(pathname.slice(prefix.length))
     })
     if (user === 'admin') {
-      await page.goto('/login')
-      await login(page, user, adminPassword)
-      await page.goto(path)
-      await expect(heading(page, '403 · 无权访问此页面')).toBeVisible()
-      await expect(nav(page, '设备管理')).toHaveCount(0)
+      const ordinary = await device(browser)
+      try { await checkOrdinaryAccess(ordinary) } finally { await ordinary.close() }
+    }
+    await enter(page, user)
+    await expect(nav(page, '设备管理')).toBeVisible()
+    const catalog = user === 'devfull' || user === 'admin'
+    for (const label of ['设备类型', '设备型号']) await expect(button(page, label)).toHaveCount(catalog ? 1 : 0)
+    if (user === 'devcreate') {
+      await expect(heading(page, '分组目录')).toHaveCount(0)
+      await button(page, '新建分组').click()
+      await field(page, '分组名称').fill('浏览器建组')
+      await button(page, '保存分组').click()
+      await expect(heading(page, '空组已创建')).toBeVisible()
+      await button(page, '完成').click()
+      await button(page, '操作核对').click()
+      await page.getByRole('button', { name: /^创建分组 · / }).click()
+      await expect(dialog(page)).toContainText('办理结果')
+      await close(page)
+    } else if (user === 'devgroups') {
+      await rows(page).filter({ has: page.getByText('野外观测站', { exact: true }) }).getByRole('button', { name: '详情' }).click()
+      await expect(dialog(page)).toContainText('无设备查看权限')
+      await expect(dialog(page)).not.toContainText('CJ-001')
+      await close(page)
     } else {
-      await enter(page, user)
-      await expect(nav(page, '设备管理')).toBeVisible()
-      if (user === 'devcreate') {
-        await expect(heading(page, '分组目录')).toHaveCount(0)
-        await button(page, '新建分组').click()
-        await field(page, '分组名称').fill('浏览器建组')
-        await button(page, '保存分组').click()
-        await expect(heading(page, '空组已创建')).toBeVisible()
-        await button(page, '完成').click()
-        await button(page, '操作核对').click()
-        await page.getByRole('button', { name: /^创建分组 · / }).click()
-        await expect(dialog(page)).toContainText('办理结果')
-        await close(page)
-      } else if (user === 'devgroups') {
-        await rows(page).filter({ has: page.getByText('野外观测站', { exact: true }) }).getByRole('button', { name: '详情' }).click()
-        await expect(dialog(page)).toContainText('无设备查看权限')
-        await expect(dialog(page)).not.toContainText('CJ-001')
-        await close(page)
+      await expect(row(page, 'CJ-001')).toBeVisible()
+      if (catalog) {
+        await expect(button(page, '登记设备')).toBeVisible()
+        await button(page, '设备分组').click()
+        await expect(rows(page).filter({ has: page.getByText('实验室', { exact: true }) })).toBeVisible()
       } else {
-        await expect(row(page, 'CJ-001')).toBeVisible()
-        if (user === 'devfull') {
-          await button(page, '设备分组').click()
-          await expect(rows(page).filter({ has: page.getByText('实验室', { exact: true }) })).toBeVisible()
-        } else {
-          await expect(button(page, '设备分组')).toHaveCount(0)
-          await expect(button(page, '登记设备')).toHaveCount(0)
-        }
+        await expect(button(page, '设备分组')).toHaveCount(0)
+        await expect(button(page, '登记设备')).toHaveCount(0)
       }
     }
     await page.goto('/')
     await expect(heading(page, '工作台')).toBeVisible()
-    await expect(page.locator('.entry[href="' + path + '"]')).toHaveCount(user === 'admin' ? 0 : 1)
+    await expect(page.locator('.entry[href="' + path + '"]')).toHaveCount(1)
     const permitted: Record<string, string[]> = {
-      admin: [], devread: ['items/list'], devgroups: ['groups/list', 'groups/detail'],
+      admin: ['items/list', 'groups/list'], devread: ['items/list'], devgroups: ['groups/list', 'groups/detail'],
       devcreate: ['groups/create', 'groups/creation'], devfull: ['items/list', 'groups/list'],
     }
     record('device-entry', { user, requests: requests.join(',') })
