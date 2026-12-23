@@ -31,7 +31,7 @@ function fieldsFor(owner: User, canReadRoles: boolean): ListField<User>[] {
         <Link to="/system/users/$id" params={{ id: user.id }} className="font-medium break-all text-primary hover:underline">
           {user.username}
         </Link>
-        {user.id === owner.id && <span className="rounded-md bg-primary/8 px-1.5 py-0.5 text-sm text-primary">本人</span>}
+        {user.id === owner.id && <span className="tag bg-primary/8 text-primary">本人</span>}
       </div> },
     { key: 'name', label: '姓名', group: '账号', kind: 'identity', width: 106, render: user => user.displayName },
   ]
@@ -90,25 +90,25 @@ export function Users() {
       <Refresh query={query} />
       {permissions.includes('identity.user.create') && <Button onClick={() => show({ type: 'edit' })}><Plus />新增用户</Button>}
     </PageHeader>
-    <FilterBar active={active} pending={keyword !== filters.keyword} error={error}
-      onApply={apply} onReset={() => { setKeyword(''); setError(''); change(initial) }}
-      search={<label>关键词<input type="search" autoComplete="off" placeholder="搜索用户名或姓名"
-        value={keyword} onChange={e => { setKeyword(e.target.value); setError('') }} aria-invalid={!!error} /></label>}>
-      <label>账号状态
-        <select aria-label="账号状态" value={status} onChange={e => change({ status: e.target.value as Filters['status'] })}>
-          <option value="">全部状态</option><option value="enabled">已启用</option><option value="disabled">已禁用</option>
-        </select>
-      </label>
-      {canReadRoles && <label>角色
-        <select aria-label="角色" value={role} onChange={e => change({ role: e.target.value })}>
-          <option value="">全部角色</option>
-          {roles.data?.map(r => <option key={r.id} value={r.id}>{r.name}（有效角色）</option>)}
-        </select>
-      </label>}
-    </FilterBar>
-    <Problem error={roles.error} onRetry={() => roles.refetch()} />
     <section className="surface" aria-label="用户列表">
       <div className="table-title"><h2>用户列表</h2></div>
+      <FilterBar active={active} pending={keyword !== filters.keyword} error={error}
+        onApply={apply} onReset={() => { setKeyword(''); setError(''); change(initial) }}
+        search={<label>关键词<input type="search" autoComplete="off" placeholder="搜索用户名或姓名"
+          value={keyword} onChange={e => { setKeyword(e.target.value); setError('') }} aria-invalid={!!error} /></label>}>
+        <label>账号状态
+          <select aria-label="账号状态" value={status} onChange={e => change({ status: e.target.value as Filters['status'] })}>
+            <option value="">全部状态</option><option value="enabled">已启用</option><option value="disabled">已禁用</option>
+          </select>
+        </label>
+        {canReadRoles && <label>角色
+          <select aria-label="角色" value={role} onChange={e => change({ role: e.target.value })}>
+            <option value="">全部角色</option>
+            {roles.data?.map(r => <option key={r.id} value={r.id}>{r.name}（有效角色）</option>)}
+          </select>
+        </label>}
+      </FilterBar>
+      <Problem error={roles.error} onRetry={() => roles.refetch()} />
       <ListState pending={isPending} refreshing={isFetching} error={query.isError &&
         <Problem error={query.error} onRetry={() => query.refetch()}>{data && '刷新失败，请重新查询。'}</Problem>}>
         {data && <>

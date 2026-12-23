@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Link, useNavigate } from '@tanstack/react-router'
-import { ArrowRight, KeyRound, LockKeyhole, LogOut, ShieldCheck, UserRound } from 'lucide-react'
+import { KeyRound, LockKeyhole, LogOut, ShieldCheck } from 'lucide-react'
 import { ErrorReason } from '@/gen/common/v1/error_pb'
 import { api, logout, notify, recheck, signedIn, signedOut, useIdentity } from '@/app/session'
 import { changePasswordSchema, loginSchema, setPasswordSchema } from '@/lib/validation'
@@ -27,19 +27,20 @@ export function PublicForm({ setup }: { setup: boolean }) {
     </div>
   }
   return <>
-    <div className="access-label">{setup ? '凭证设密' : '账号登录'}</div>
-    <h1>{setup ? '设置登录密码' : '登录工作台'}</h1>
-    <p className="mt-2 mb-7 text-sm leading-6 text-muted-foreground">
-      {setup ? '请输入账号维护人员私下交付的一次性凭证。' : '使用已开通的账号访问管理后台。'}
-    </p>
+    <h1 className="mb-6">{setup ? '设置登录密码' : '登录工作台'}</h1>
+    {setup && <p className="hint mb-5">请输入账号维护人员私下交付的一次性凭证。</p>}
     {setup ? <PasswordForm setup /> : <LoginForm />}
-    <div className="mt-6 flex flex-wrap items-center justify-center border-t pt-5 text-sm text-muted-foreground">
-      {setup ? '已完成设密？' : '首次登录或密码已重置？'}
-      <Button variant="link" size="sm" asChild>
-        {setup ? <Link to="/login">返回登录</Link> : <Link to="/set-password"><KeyRound />凭证设密</Link>}
-      </Button>
-    </div>
   </>
+}
+
+export function PublicFormLink({ setup }: { setup: boolean }) {
+  const { identity } = useIdentity()
+  if (identity) return null
+  return <p className="access-footer">
+    {setup ? '已完成设密？' : '首次登录或密码已重置？'}
+    {setup ? <Link className="subtle-link" to="/login">返回登录</Link>
+      : <Link className="subtle-link" to="/set-password">凭证设密</Link>}
+  </p>
 }
 
 function LoginForm() {
@@ -66,13 +67,13 @@ function LoginForm() {
   })
   return <form noValidate onSubmit={submit}>
     <FormGrid>
-      <Field {...register('username')} startIcon={UserRound} autoComplete="username" label="用户名" placeholder="请输入用户名"
+      <Field {...register('username')} autoComplete="username" label="用户名" placeholder="请输入用户名"
         autoCapitalize="off" spellCheck={false} error={errors.username?.message} />
-      <Field {...register('password')} startIcon={LockKeyhole} autoComplete="current-password" label="密码" placeholder="请输入密码"
+      <Field {...register('password')} autoComplete="current-password" label="密码" placeholder="请输入密码"
         type="password" error={errors.password?.message} />
       <Problem error={failure} />
-      <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
-        {isSubmitting ? '登录中…' : '登录'} <ArrowRight />
+      <Button type="submit" className="w-full" disabled={isSubmitting}>
+        {isSubmitting ? '登录中…' : '登录'}
       </Button>
     </FormGrid>
   </form>

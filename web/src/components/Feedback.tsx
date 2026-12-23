@@ -6,7 +6,7 @@ import { Button } from './ui/button'
 
 export function Problem({ error, children, onRetry }: { error: unknown; children?: ReactNode; onRetry?: () => void }) {
   if (!error || (error instanceof DOMException && error.name === 'AbortError')) return null
-  return <div role="alert" className="flex items-start gap-3 rounded-xl border border-[#f4d3d9] bg-[#fff6f7] p-3.5 text-sm leading-6 text-[#a42e45]">
+  return <div role="alert" className="flex items-start gap-3 rounded-md border border-destructive/25 bg-red-50 p-4 text-sm leading-5 text-red-800">
     <AlertCircle className="mt-0.5 size-5 shrink-0" />
     <div className="min-w-0 flex-1 break-words">
       <p className="font-medium">{issueText(error)}</p>
@@ -22,9 +22,9 @@ export function Problem({ error, children, onRetry }: { error: unknown; children
 }
 
 export function Notice({ text, onClose }: { text: string; onClose?: () => void }) {
-  return <div role="status" className="flex items-center gap-3 rounded-xl border border-[#cde8cb] bg-[#f4fcf2] px-4 py-2.5 text-sm text-[#27743c]">
+  return <div role="status" className="flex items-center gap-3 rounded-md border border-success/25 bg-green-50 px-4 py-2 text-sm text-success">
     <CheckCircle2 className="size-5 shrink-0" /><span className="min-w-0 flex-1 break-words">{text}</span>
-    {onClose && <button type="button" aria-label="关闭提示" className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-lg hover:bg-black/5" onClick={onClose}><X className="size-4" /></button>}
+    {onClose && <button type="button" aria-label="关闭提示" className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-md hover:bg-black/5" onClick={onClose}><X className="size-4" /></button>}
   </div>
 }
 

@@ -9,7 +9,7 @@ import { AssociationState, DeviceStatus as S, type DeviceRow, type GroupLabel } 
 import { deviceRoutes as routes } from './api'
 import { Choices, modelText, optionId, optionText } from './Choices'
 import { actions, grants, stateActions, stateNames, states, useWorkspace, validate, type Filter, type Picked } from './model'
-import { fallback, firstPage, instant, Pager, Result, Status, time, useRead } from './shared'
+import { fallback, firstPage, instant, Pager, Result, Status, StatusCounts, time, useRead } from './shared'
 
 const sorts = { createdAt: '创建时间', updatedAt: '更新时间', name: '名称', deviceCode: '编码', status: '状态' }
 const empty = {
@@ -185,13 +185,17 @@ export function Ledger({ suspend }: { suspend: boolean }) {
     !['sortBy', 'descending', 'includeDescendants'].includes(key) && (Array.isArray(value) ? !!value.length : !!value))
   const batch = stateActions.filter(a => permissions.includes(grants[a]))
   const canSelect = permissions.includes(grants.batchBind) || batch.length > 0 || permissions.includes(grants.export) || permissions.includes(grants.member)
-  return <>
-    <PageHeader title="设备台账" embedded>
-      <Refresh query={query} />
-      {permissions.includes(grants.export) && <Button variant="outline" onClick={() => open({ kind: 'export', filter: criteria })}><Download />导出所有匹配项</Button>}
-      {permissions.includes(grants.import) && <Button variant="outline" onClick={() => open({ kind: 'batch', action: 'import', items: [] })}><Upload />导入</Button>}
-      {permissions.includes(grants.create) && <Button onClick={() => open({ kind: 'edit' })}><Plus />登记设备</Button>}
-    </PageHeader>
+  return <section className="surface device-list">
+    <div className="table-title">
+      <PageHeader title="设备台账" embedded>
+        <Refresh query={query} />
+        {permissions.includes(grants.export) && <Button variant="outline" aria-label="导出所有匹配项" onClick={() => open({ kind: 'export', filter: criteria })}>
+          <Download /><span>导出<span className="hidden sm:inline">所有</span>匹配项</span>
+        </Button>}
+        {permissions.includes(grants.import) && <Button variant="outline" onClick={() => open({ kind: 'batch', action: 'import', items: [] })}><Upload />导入</Button>}
+        {permissions.includes(grants.create) && <Button onClick={() => open({ kind: 'edit' })}><Plus />登记设备</Button>}
+      </PageHeader>
+    </div>
     <Filters key={revision} current={current} change={v => JSON.stringify(v) === JSON.stringify(current) ? void query.refetch() : selected.length ? ask(v) : apply(v)} />
     {next && <Panel title="更换筛选并清空选择？" description={'将清空已选的 ' + selected.length + ' 台设备。'} onClose={() => ask(undefined)}>
       <FormActions><Button variant="outline" onClick={() => ask(undefined)}>取消</Button><Button onClick={() => apply(next)}>清空并查询</Button></FormActions>
@@ -207,31 +211,31 @@ export function Ledger({ suspend }: { suspend: boolean }) {
         onClick={() => open({ kind: 'batch', action, items: selected })}>{actions[action]}</Button>)}
       {permissions.includes(grants.export) && <Button size="sm" variant="outline" onClick={() => open({ kind: 'export', items: selected })}>导出已选</Button>}
     </SelectionBar>
-    <div className="surface">
-      <div className="table-title"><h2>设备列表</h2>
+    <Result query={query}>{data => <>
+      {(canSelect || data.distribution) && <div className="device-summary">
         {canSelect && <label className="choice"><input type="checkbox" checked={pageFull}
           disabled={!onPage.length || (!pageFull && selected.length + onPage.length - pageCount > 200)}
           onChange={e => toggle(onPage, e.target.checked)} />全选本页</label>}
-      </div>
-      <Result query={query}>{data => <>
-        {data.distribution && <p className="hint">当前筛选　待启用 {String(data.distribution.pending)} · 已启用 {String(data.distribution.enabled)} · 已停用 {String(data.distribution.disabled)} · 已退役 {String(data.distribution.retired)}</p>}
-        <DataList label="设备列表" records={data.items} recordKey={d => d.deviceId}
-          selection={canSelect ? d => <label><input type="checkbox" checked={on(d)} disabled={!on(d) && selected.length >= 200}
-            aria-label={'选择 ' + d.deviceCode} onChange={e => toggle([d], e.target.checked)} /></label> : undefined}
-          fields={[
-            { key: 'name', label: '设备名称', kind: 'identity', width: 145, group: '设备', render: d => <strong>{d.name}</strong> },
-            { key: 'code', label: '设备编码', kind: 'subtitle', width: 140, group: '设备', render: d => <code>{d.deviceCode}</code> },
-            { key: 'status', label: '状态', kind: 'status', width: 118, render: d => <Status value={d.status} /> },
-            { key: 'type', label: '设备类型', width: 110, render: d => d.effectiveType?.pathNames.join(' / ') },
-            { key: 'groups', label: '可见分组', compactDetail: true, render: d => d.ungrouped ? '未分组' : d.groups.map(g => g.name).join('、') || '暂无可见分组' },
-            { key: 'manufacturer', label: '厂商 / 型号', kind: 'secondary', width: 126, render: d => <div>
-              {fallback(d.manufacturer)}<p className="hint">{modelText(d.modelSummary)}</p>
-            </div> },
-            { key: 'updated', label: '更新于（北京）', kind: 'secondary', width: 156, render: d => <span className="text-sm">{time(d.updatedAt)}</span> },
-          ]}
-          empty={<Empty total={data.total} noun="设备" filtered={filtered} />} actions={d => <RowActions row={d} />} />
-        <Pager page={page} pageSize={pageSize} total={data.total} change={patch => set({ ...applied, ...patch })} />
-      </>}</Result>
-    </div>
-  </>
+        {data.distribution && <p className="device-counts">
+          <span className="max-[360px]:sr-only">当前筛选</span><StatusCounts counts={data.distribution} />
+        </p>}
+      </div>}
+      <DataList label="设备列表" records={data.items} recordKey={d => d.deviceId}
+        selection={canSelect ? d => <label><input type="checkbox" checked={on(d)} disabled={!on(d) && selected.length >= 200}
+          aria-label={'选择 ' + d.deviceCode} onChange={e => toggle([d], e.target.checked)} /></label> : undefined}
+        fields={[
+          { key: 'name', label: '设备名称', kind: 'identity', width: 115, group: '设备', render: d => <strong>{d.name}</strong> },
+          { key: 'code', label: '设备编码', kind: 'subtitle', width: 106, group: '设备', render: d => <code>{d.deviceCode}</code> },
+          { key: 'status', label: '状态', kind: 'status', width: 98, render: d => <Status value={d.status} /> },
+          { key: 'type', label: '设备类型', width: 130, render: d => d.effectiveType?.pathNames.join(' / ') },
+          { key: 'groups', label: '可见分组', width: 108, compactDetail: true, render: d => d.ungrouped ? '未分组' : d.groups.map(g => g.name).join('、') || '暂无可见分组' },
+          { key: 'manufacturer', label: '厂商 / 型号', kind: 'secondary', width: 202, render: d => <div>
+            {fallback(d.manufacturer)}<p className="text-xs leading-[18px] text-muted-foreground">{modelText(d.modelSummary)}</p>
+          </div> },
+          { key: 'updated', label: '更新于（北京）', kind: 'secondary', width: 156, render: d => <span className="text-sm">{time(d.updatedAt)}</span> },
+        ]}
+        empty={<Empty total={data.total} noun="设备" filtered={filtered} />} actions={d => <RowActions row={d} />} />
+      <Pager page={page} pageSize={pageSize} total={data.total} change={patch => set({ ...applied, ...patch })} />
+    </>}</Result>
+  </section>
 }

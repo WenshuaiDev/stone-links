@@ -1,18 +1,3 @@
-.access-state::before {
-  content: "";
-  width: 6px;
-  height: 6px;
-  flex: none;
-  background: currentColor;
-  border-radius: 50%;
-}
-
-.access-state[data-tone="green"] { background: #eaf7e7; color: #27743c; }
-.access-state[data-tone="red"] { background: #ffebee; color: #ab3148; }
-.access-state[data-tone="blue"] { background: #eaf1ff; color: #275bb7; }
-.access-state[data-tone="amber"] { background: #fff3dc; color: #925411; }
-.access-state[data-tone="gray"] { background: #ecf0f1; color: #58636a; }
-
 .access-selection { cursor: pointer; }
 .access-selection:has(input:disabled) { cursor: not-allowed; }
 
@@ -38,34 +23,9 @@
   .access-inspection > div { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
 }
 
-.access-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  width: fit-content;
-  max-width: 100%;
-  padding: 4px;
-  background: var(--color-border);
-  border-radius: 14px;
-}
-
-.access-tabs [data-slot="button"] {
-  border: none;
-  background: transparent;
-  color: var(--color-muted-foreground);
-  box-shadow: none;
-  padding-inline: clamp(0.6rem, 2vw, 1.125rem);
-}
-
-.access-tabs [data-slot="button"]:hover,
-.access-tabs [data-slot="button"][aria-pressed="true"] {
-  background: white;
-  color: var(--color-foreground);
-  box-shadow: 0 2px 6px #18384712;
-}
-
 .access-permission { container: permission / inline-size; }
 .access-permission > summary { grid-template-columns: minmax(0, 1fr) 7rem 6rem auto; }
+.access-permission[open] > summary > :first-child { color: var(--color-primary); }
 
 @container permission (width < 560px) {
   .access-permission > summary { grid-template-columns: minmax(0, 1fr) auto auto; }
@@ -79,51 +39,47 @@
 .grant-steps {
   container: steps / inline-size;
   display: flex;
-  align-items: center;
-  padding: 1.25rem clamp(1rem, 3vw, 3rem);
-  gap: 1rem;
-  font-weight: 500;
+  padding: 16px 20px;
   color: var(--color-muted-foreground);
 }
 
 .grant-steps li {
-  display: flex;
-  align-items: center;
-  gap: 0.625rem;
-}
-
-.grant-steps li:not(:last-child) {
+  position: relative;
   flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
 }
 
 .grant-steps li:not(:last-child)::after {
   content: "";
-  flex: 1;
-  height: 1px;
+  position: absolute;
+  left: 50%;
+  width: 100%;
+  top: 11px;
+  height: 2px;
   background: var(--color-border);
 }
 
 .grant-steps span {
+  z-index: 1;
   display: grid;
   place-items: center;
-  width: 2rem;
-  height: 2rem;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
-  background: var(--color-muted);
-  font-weight: 600;
+  background: var(--color-border);
+  color: var(--color-foreground);
+  font-size: var(--text-xs);
+  font-weight: 500;
 }
 
-.grant-steps .complete span {
-  background: #eaf7e7;
-  color: #27743c;
-}
+.grant-steps .complete { color: var(--color-foreground); }
+.grant-steps li.complete::after { background: var(--color-primary); }
+.grant-steps [aria-current] { color: var(--color-foreground); font-weight: 600; }
 
-.grant-steps [aria-current] {
-  color: var(--color-primary);
-  font-weight: 600;
-}
-
-.grant-steps [aria-current] span {
+.grant-steps :is(.complete, [aria-current]) span {
   background: var(--color-primary);
   color: white;
 }
@@ -133,8 +89,8 @@
 @container steps (width < 680px) {
   .grant-steps li:not([aria-current]),
   .grant-steps li:not(:last-child)::after { display: none; }
-  .grant-steps li[aria-current] { flex: 1; }
-  .grant-steps span { flex: none; width: 1.75rem; height: 1.75rem; }
+  .grant-steps li[aria-current] { flex-direction: row; }
+  .grant-steps span { flex: none; }
   .grant-steps small {
     display: inline;
     margin-inline-start: auto;

@@ -1,18 +1,19 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { Link, Navigate, Outlet, useMatches } from '@tanstack/react-router'
 import {
-  ArrowRight, ArrowUpRight, Blocks, CalendarDays, ChevronRight, CircleUserRound, FileQuestion, Fingerprint,
-  Grid2X2, History, KeyRound, LockKeyhole, LogOut,
+  ArrowRight, Blocks, CalendarDays, CircleUserRound, FileQuestion,
+  House, History, KeyRound, LockKeyhole, LogOut,
   RefreshCw, ScanSearch, ShieldCheck, UsersRound,
 } from 'lucide-react'
 import { extensions } from './extensions'
 import { landingPath, permitted, protectedPath } from '@/lib/navigation'
-import { Brand, Illustration } from '@/components/Brand'
+import { Brand, LoginBackground } from '@/components/Brand'
+import { AccountActivity, Overview } from './Overview'
 import { Notice, Pending, Problem } from '@/components/Feedback'
-import { Avatar, Profile, Role } from '@/components/Profile'
+import { Avatar, Profile } from '@/components/Profile'
 import { Button } from '@/components/ui'
 import { AppLayout, PageHeader, type NavigationGroup } from '@/components/layout'
-import { PasswordForm } from '@/features/auth/Forms'
+import { PasswordForm, PublicFormLink } from '@/features/auth/Forms'
 import { clearNotice, logout, PrivateSession, recheck, useIdentity, usePrivateSession } from './session'
 
 function DevReadiness() {
@@ -44,36 +45,20 @@ function Alerts() {
   </>
 }
 
-function PublicShell({ children }: { children: ReactNode }) {
+function PublicShell({ setup }: { setup: boolean }) {
   return <main className="access-page">
-    <section className="access-story">
-      <Brand caption />
-      <div className="access-intro">
-        <div className="access-copy">
-          <p className="access-kicker">IDENTITY &amp; ACCESS</p>
-          <p className="access-headline">账号与权限<br />集中管理</p>
-          <p className="access-description">从账号开通到权限核查，<br />在一个工作台完成。</p>
-        </div>
-        <div className="access-art"><Illustration /></div>
-      </div>
-      <div className="access-features">
-        <div><UsersRound /><p>用户管理<span>维护账号与身份</span></p></div>
-        <div><KeyRound /><p>角色授权<span>分配操作与范围</span></p></div>
-        <div><History /><p>权限审计<span>追踪授权变更</span></p></div>
-      </div>
+    <LoginBackground />
+    <Brand />
+    <section className="surface access-card">
+      <div className="mb-5 space-y-2 empty:hidden"><Alerts /></div>
+      <Outlet />
     </section>
-    <div className="access-side">
-      <Brand caption />
-      <section className="access-card">
-        <div className="mb-5 space-y-2 empty:hidden"><Alerts /></div>
-        {children}
-      </section>
-    </div>
+    <PublicFormLink setup={setup} />
   </main>
 }
 
 const entries = [
-  { to: '/', label: '工作台', icon: Grid2X2 },
+  { to: '/', label: '工作台', icon: House },
   { to: '/system/users', label: '用户管理', icon: UsersRound },
   { to: '/system/roles', label: '角色管理', icon: ShieldCheck },
   { to: '/system/roles/new', label: '新增角色', icon: ShieldCheck },
@@ -100,7 +85,7 @@ function PrivateShell({ path, children }: { path: string; children: ReactNode })
     id: to, label, icon, link: props => <Link {...props} to={to} activeOptions={{ exact: true }} />,
   }))
   const groups: NavigationGroup[] = [
-    { items: links(available.filter(e => e.to === '/')) },
+    { label: '概览', items: links(available.filter(e => e.to === '/')) },
     { label: '系统管理', items: links(system) },
     {
       label: '业务模块', railIcon: Blocks,
@@ -112,9 +97,9 @@ function PrivateShell({ path, children }: { path: string; children: ReactNode })
     { label: '个人中心', items: links(available.filter(e => e.to === '/account')) },
   ]
   const account = <>
-    {permitted('/account', permissions) && <Link to="/account" aria-label="查看个人账号" className="top-account">
+    {permitted('/account', permissions) && <Link to="/account" aria-label="查看个人账号" className="account-link">
       <Avatar user={user} />
-      <div className="hidden sm:block">
+      <div>
         <p className="max-w-40 truncate font-medium">{user.displayName}</p>
         <p className="max-w-40 truncate text-xs text-muted-foreground">@{user.username}</p>
       </div>
@@ -122,7 +107,7 @@ function PrivateShell({ path, children }: { path: string; children: ReactNode })
     {permissions.includes('identity.self.logout') && <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-destructive"
       aria-label="退出登录" title="退出登录" onClick={logout}><LogOut /></Button>}
   </>
-  return <AppLayout groups={groups} path={path} current={current?.to ?? path} brand={<Brand caption />} account={account}>
+  return <AppLayout groups={groups} path={path} current={current?.to ?? path} brand={<Brand />} account={account}>
     <Alerts />
     <Shortcuts.Provider value={system}>{children}</Shortcuts.Provider>
   </AppLayout>
@@ -132,7 +117,7 @@ export function ErrorPage({ title }: { title: string }) {
   const { identity } = useIdentity()
   const destination = identity && landingPath(null, identity.permissions)
   return <section className="surface mx-auto mt-[10dvh] max-w-xl space-y-6 p-5 text-center sm:p-12">
-    <FileQuestion className="mx-auto size-16 rounded-2xl bg-primary/7 p-4 text-primary" />
+    <FileQuestion className="mx-auto size-16 rounded-lg bg-primary/7 p-4 text-primary" />
     <h1>{title}</h1>
     {destination ? <Button asChild><Link to={destination}>{destination === '/' ? '返回工作台' : '前往可用页面'}<ArrowRight /></Link></Button>
       : <p className="hint">暂无可访问的页面。请联系授权维护人员。</p>}
@@ -159,7 +144,7 @@ function Gate() {
       </>}
     </div>
   </main>
-  if (match?.routeId === '/login' || match?.routeId === '/set-password') return <PublicShell key={epoch}><Outlet /></PublicShell>
+  if (match?.routeId === '/login' || match?.routeId === '/set-password') return <PublicShell key={epoch} setup={match.routeId === '/set-password'} />
   const user = identity?.user
   if (!user || !identity) return <Navigate to="/login" replace search={{ returnTo: protectedPath(path) && path !== '/' ? path : undefined }} />
   const known = protectedPath(path)
@@ -182,7 +167,7 @@ const descriptions = {
   '/system/grants': '分配角色、范围和有效期',
   '/system/grants/inspect': '模拟操作，核对权限来源',
   '/system/audits': '查阅授权变更和安全事件',
-  '/account': '查看个人资料和修改密码',
+  '/account': '查看个人资料',
   '/': '',
 }
 const calendar = new Intl.DateTimeFormat('zh-CN', {
@@ -190,62 +175,28 @@ const calendar = new Intl.DateTimeFormat('zh-CN', {
 })
 
 export function Workbench() {
-  const { user, permissions } = usePrivateSession()
+  const { permissions } = usePrivateSession()
   const shortcuts = useContext(Shortcuts)
   const modules = businessEntries(permissions)
   return <>
     <PageHeader title="工作台">
-      <p className="hint flex items-center gap-2"><CalendarDays size={17} />{calendar.format(new Date())}</p>
+      <span className="workbench-date"><CalendarDays size={17} />{calendar.format(new Date())}</span>
+      <Button asChild><Link to="/account"><CircleUserRound />个人账号</Link></Button>
     </PageHeader>
-    <div className="overview">
-      <section className="surface welcome">
-        <svg className="absolute inset-0 size-full" aria-hidden="true">
-          <radialGradient id="welcome-light" cx="3%" cy="0%" r="103%">
-            <stop stopColor="#dbf8b5" />
-            <stop offset="1" stopColor="#f9fbfa" stopOpacity="0" />
-          </radialGradient>
-          <rect width="100%" height="100%" fill="url(#welcome-light)" />
-        </svg>
-        <div className="welcome-art"><Illustration light /></div>
-        <div className="relative">
-          <h2 className="text-[26px] sm:text-[32px]">你好，{user.displayName}</h2>
-          <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-            <span className="break-all text-muted-foreground">@{user.username}</span>
-            <Role user={user} />
-          </div>
-          <Link className="account-link" to="/account" title={descriptions['/account']}>
-            <CircleUserRound size={18} />个人账号<ArrowRight size={17} />
-          </Link>
-        </div>
-      </section>
-      {permitted('/account/permissions', permissions) && <Link className="surface permission-summary" to="/account/permissions">
-        <Fingerprint aria-hidden="true" className="absolute right-8 top-1/2 size-24 -translate-y-1/2 text-primary/15" strokeWidth={1.15} />
-        <div className="flex items-center justify-between gap-3">
-          <h2>我的权限</h2>
-          <ArrowUpRight className="text-muted-foreground" size={21} />
-        </div>
-        <div className="my-5 flex items-baseline gap-2">
-          <span className="text-5xl font-medium tabular-nums">{permissions.length}</span>项
-        </div>
-        <p className="hint">查看可用操作和授权来源</p>
-      </Link>}
-    </div>
-    {(shortcuts.length > 0 || modules.length > 0) && <section className="pt-2">
-      <h2 className="mb-4">快捷入口</h2>
-      <div className="shortcut-grid">
-        {modules.map(({ namespace, label }) =>
-          <Link className="entry surface" key={namespace} to="/extensions/$module" params={{ module: namespace }}>
-            <span className="entry-icon"><Blocks /></span>
-            <h3>{label}</h3><ChevronRight className="entry-arrow" />
-          </Link>)}
-        {shortcuts.map(({ to, icon: Icon, label }) =>
-          <Link className="entry surface" key={to} to={to}>
-            <span className="entry-icon"><Icon /></span>
-            <div><h3>{label}</h3><p className="hint mt-1">{descriptions[to]}</p></div>
-            <ChevronRight className="entry-arrow" />
-          </Link>)}
-      </div>
+    <Overview />
+    {(shortcuts.length > 0 || modules.length > 0) && <section aria-label="快捷入口" className="shortcut-grid">
+      {modules.map(({ namespace, label }) =>
+        <Link className="entry surface" key={namespace} to="/extensions/$module" params={{ module: namespace }}>
+          <span className="entry-icon"><Blocks /></span>
+          <div><h3>{label}</h3><p className="hint">进入业务模块</p></div>
+        </Link>)}
+      {shortcuts.map(({ to, icon: Icon, label }) =>
+        <Link className="entry surface" key={to} to={to}>
+          <span className="entry-icon"><Icon /></span>
+          <div><h3>{label}</h3><p className="hint">{descriptions[to]}</p></div>
+        </Link>)}
     </section>}
+    <AccountActivity />
   </>
 }
 
@@ -266,7 +217,7 @@ export function Account() {
     </PageHeader>
     <div className="account-sections">
       <Profile user={user} />
-      {permissions.includes('identity.self.change_password') && <section className="surface p-5 sm:p-7">
+      {permissions.includes('identity.self.change_password') && <section className="surface p-(--card-padding)">
         <h2 className="flex items-center gap-2.5"><LockKeyhole size={20} className="text-primary" />修改密码</h2>
         <p className="mt-2 mb-5 text-sm leading-6 text-muted-foreground">修改成功后，所有设备均需重新登录。</p>
         <PasswordForm />

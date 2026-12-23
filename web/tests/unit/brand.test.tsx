@@ -17,7 +17,17 @@ it('N08 · 无品牌配置使用本地中性名称和内置插图', async () => 
   expect(container.textContent).toBe('管理后台')
   expect(container.querySelectorAll('img')).toHaveLength(1)
   expect(container.querySelector('img')?.getAttribute('src')).toBe('/mark.svg')
-  expect(container.querySelector('svg')).toBeTruthy()
+  expect(container.querySelector('svg use')?.getAttribute('href')).toBe('/welcome.svg#good-info')
+})
+
+it('登录页使用同源站点背景，缺图时恢复默认背景', async () => {
+  vi.stubEnv('VITE_SITE_BACKGROUND', '/local/picture.webp')
+  const { LoginBackground } = await import('@/components/Brand')
+  const { container } = render(<LoginBackground />)
+  const image = container.querySelector('img')!
+  expect(image.getAttribute('src')).toBe('/local/picture.webp')
+  fireEvent.error(image)
+  expect(container.querySelector('img')).toBeNull()
 })
 
 it('N08 · 站点替换标志和主题，缺图时回退到内置资源', async () => {

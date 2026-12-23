@@ -1,7 +1,7 @@
 import { useRef, useState, type KeyboardEvent } from 'react'
 import { ChevronDown, ChevronRight, FolderTree, Plus } from 'lucide-react'
 import { api, useCan, useListDraft } from '@/app/session'
-import { Button } from '@/components/ui'
+import { Button, StateTag } from '@/components/ui'
 import { FormActions, PageHeader } from '@/components/layout'
 import { deviceRoutes as routes } from '@/features/device/api'
 import { Details, firstPage, Pager, refreshRecords, Result, time, useRead, useTask } from '@/features/device/shared'
@@ -99,14 +99,14 @@ function TypeInfo({ info, edit, onDevices, locate, descendants, toggle, maker, f
   const [models, showModels] = useState(false)
   const makers = [...new Set([...(info.devices?.manufacturers ?? []), ...(info.models?.manufacturers ?? []), maker].filter(Boolean))]
   return <>
-    <nav className="device-tools" aria-label="当前类型路径">{x.pathIds.map((id, i) =>
+    <nav className="device-tools catalog-path" aria-label="当前类型路径">{x.pathIds.map((id, i) =>
       id === x.typeId ? <strong key={id}>{x.name}</strong> : <span key={id}><Button variant="link" size="sm"
         onClick={() => locate(id)}>{x.pathNames[i]}</Button> / </span>)}</nav>
     <div className="device-tools">{(Object.keys(actions) as Action[]).map(key =>
       x.allowedActions.includes('device.type.' + key) && <Button key={key} size="sm"
         variant={key === 'delete' ? 'destructive' : 'outline'} onClick={() => edit({ action: key, row: x })}>{actions[key]}</Button>)}</div>
     <Details rows={[
-      ['设备类型', x.name], ['自身状态', x.enabled ? '已启用' : '已停用'],
+      ['设备类型', x.name], ['自身状态', <StateTag tone={x.enabled ? 'green' : 'red'}>{x.enabled ? '已启用' : '已停用'}</StateTag>],
       ['实际可用', x.available ? '可用' : x.enabled ? '受上级停用影响 · ' + x.pathNames[x.pathIds.indexOf(x.blockedBy!)] : '不可新增使用'],
       ['所在层级', '第 ' + x.pathIds.length + ' 级' + (x.leaf ? ' · 末级' : '')],
       ['排序号', String(x.sortOrder)], ['说明', x.description], ['最后更新', time(x.updatedAt)],
@@ -198,7 +198,10 @@ export function Types({ onDevices }: Navigate) {
       </section>
       <section className="surface catalog-card space-y-4">
         {current ? <Detail key={current} typeId={current} onDevices={onDevices} edit={edit} locate={locate} /> :
-          <p className="hint">请选择类型，查看完整路径、启停状态与变更记录。</p>}
+          <div className="hint flex min-h-48 flex-col items-center justify-center gap-3 text-center">
+            <FolderTree aria-hidden="true" size={32} strokeWidth={1.5} />
+            <p>请选择类型，查看完整路径、启停状态与变更记录。</p>
+          </div>}
       </section>
     </div>
     {dialog && (dialog.action === 'split' ? <Split row={dialog.row!} close={() => edit(undefined)} saved={saved} />

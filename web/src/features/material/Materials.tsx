@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import { Image, ImageOff } from 'lucide-react'
+import { Image, ImageOff, Plus } from 'lucide-react'
 import { api, useIdentityKey } from '@/app/session'
 import { DataList, type ListField } from '@/components/list'
 import { Button, Panel } from '@/components/ui'
@@ -132,17 +132,17 @@ function Directory({ source, actions, target }: { source: Source; actions: strin
       </div>
     </form>
     <Result query={query}>{list => <>
-      <div className="device-tools">
+      <div className="toolbar">
         <span className="hint inline-flex items-center gap-2">
-          {list.coverAssetId ? <><Image aria-hidden size={22} />已设置型号封面</>
-            : <><ImageOff className="rounded-lg border border-dashed p-2" aria-hidden size={42} />暂无型号封面</>}
+          {list.coverAssetId ? <><Image aria-hidden size={18} />已设置型号封面</>
+            : <><ImageOff aria-hidden size={18} />暂无型号封面</>}
         </span>
-        {manage && <Button onClick={() => edit({})}>新增技术资料</Button>}
+        {manage && <Button onClick={() => edit({})}><Plus />新增技术资料</Button>}
       </div>
       {(manage || remove) && <p className="hint">变更影响所有关联此型号的设备。</p>}
       {task.feedback}
-      {message && <p role="status">{message}</p>}
-      {!list.items.length && <p role="status">没有符合条件的技术资料。</p>}
+      {message && <p role="status" className="text-primary">{message}</p>}
+      {!list.items.length && <p role="status" className="hint border-y py-8 text-center">没有符合条件的技术资料。</p>}
       {Object.entries(categories).map(([id, name]) => {
         const items = list.items.filter(r => String(r.metadata!.category) === id)
         return !!items.length && <details key={id} open>

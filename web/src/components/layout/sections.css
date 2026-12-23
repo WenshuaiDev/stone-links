@@ -5,12 +5,20 @@
     align-items: center;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 12px;
+    gap: 8px;
   }
   .page-header > * { min-width: 0; }
-  .page-description { margin-top: 4px; }
+  .page-pretitle, .subheader {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    color: var(--color-muted-foreground);
+    letter-spacing: .04em;
+  }
+  .page-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
+  .page-heading h1:focus:not(:focus-visible) { outline: none; }
   .page-tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-  @container page-header (width < 640px) {
+  @container page-header (width < 760px) {
     .page-header .page-description {
       margin: -1px;
       width: 1px;
@@ -26,7 +34,7 @@
   .section-grid {
     container: fields / inline-size;
     display: grid;
-    gap: var(--form-gap) 24px;
+    gap: var(--form-gap) 20px;
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
   .section-grid > * { min-width: 0; grid-column: span 6; overflow-wrap: anywhere; }
@@ -34,11 +42,34 @@
   @container fields (width >= 816px) { .section-grid > * { grid-column: span 2; } }
 }
 
-@container page-header (width < 640px) {
-  .page-header h1 { font-size: 24px; }
-  .page-header .refresh-button { width: var(--touch-target); padding-inline: 0; }
+.section-tabs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 4px;
+  border-bottom: 1px solid var(--color-border);
 }
-@container page-header (width < 320px) {
-  .page-header h1 { font-size: 22px; }
+.section-tabs [aria-pressed] {
+  min-height: var(--touch-target);
+  margin-bottom: -1px;
+  padding-inline: clamp(8px, 1.2vw, 16px);
+  background: transparent;
+  box-shadow: none;
+  color: var(--color-muted-foreground);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  gap: 6px;
+}
+.section-tabs [aria-pressed]:hover { color: var(--color-foreground); border-color: var(--color-input); }
+.section-tabs [aria-pressed=true] { color: var(--color-primary); border-color: currentColor; }
+@media (width < 480px) {
+  .section-tabs [aria-pressed] svg { display: none; }
+}
+
+@container page-header (width < 760px) {
+  .page-header .refresh-button { width: var(--control-height); padding-inline: 0; }
+}
+@container page-header (width < 360px) {
   .page-header .page-tools [data-slot=button]:not(.refresh-button) { padding-inline: 10px; }
 }

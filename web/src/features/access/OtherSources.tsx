@@ -33,7 +33,7 @@ export function useOtherSources(grant?: Grant) {
 
 function Source({ source, action }: { source: AccessSource; action: AccessAction }) {
   const groups = action.groups.filter(g => g.grantId === (source.grantId ?? '') && source.groupIds.includes(g.id))
-  return <li className="space-y-1 rounded-xl bg-muted/70 p-4 text-sm leading-6">
+  return <li className="space-y-1 rounded-lg bg-muted/70 p-4 text-sm leading-6">
     <p>{source.role?.name || '角色来源'} · {source.validFrom ? dateTime(source.validFrom) : '起始时间未记录'} 至 {source.validUntil ? dateTime(source.validUntil) : '长期'}（上海时间）</p>
     {source.grantId && <Link className="subtle-link" to="/system/grants/$id" params={{ id: source.grantId }}>授权 {source.grantId}</Link>}
     {!groups.length && <p>{!source.groupIds.length && action.decision === Decision.ALLOW_ALL ? '范围不限，仍须满足操作限制' : '范围详情暂时无法核实'}</p>}

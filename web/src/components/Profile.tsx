@@ -3,35 +3,37 @@ import { UserStatus, type User } from '@/gen/identity/v1/user_pb'
 import { dateTime } from '@/lib/utils'
 import { cn } from '@/lib/cn'
 import { DetailGrid } from './layout'
+import { StateTag } from './ui'
 
-const colors = ['bg-[#5e6dc1]', 'bg-[#4278ae]', 'bg-[#317e76]', 'bg-[#9e654d]', 'bg-[#8160bb]', 'bg-[#607d45]']
+const colors = [
+  'bg-blue-100 text-blue-700', 'bg-indigo-100 text-indigo-700', 'bg-teal-100 text-teal-700',
+  'bg-orange-100 text-orange-700', 'bg-purple-100 text-purple-700', 'bg-green-100 text-green-700',
+]
 
 export function Avatar({ user, large }: { user: User; large?: boolean }) {
   const initial = Array.from(user.displayName)[0]
   const color = colors[(initial?.codePointAt(0) ?? 0) % colors.length]
-  return <span aria-hidden="true" className={cn('grid shrink-0 place-items-center rounded-full font-medium text-white', color,
-    large ? 'size-16 text-2xl shadow-sm ring-4 ring-white' : 'size-9 text-sm')}>
+  return <span aria-hidden="true" className={cn('grid shrink-0 place-items-center rounded-full font-medium ring-1 ring-black/5 ring-inset', color,
+    large ? 'size-14 text-xl' : 'size-8 text-sm')}>
     {initial}
   </span>
 }
 
 export function Status({ user }: { user: User }) {
   const active = user.status === UserStatus.ENABLED
-  return <span className={cn('tag whitespace-nowrap', active ? 'bg-[#eaf7e7] text-[#27743c]' : 'bg-[#ffebee] text-[#ab3148]')}>
-    <span className="size-1.5 rounded-full bg-current" />{active ? '已启用' : '已禁用'}
-  </span>
+  return <StateTag tone={active ? 'green' : 'red'}>{active ? '已启用' : '已禁用'}</StateTag>
 }
 
 export function PasswordStatus({ user }: { user: User }) {
   return user.passwordSet ? <span className="inline-flex items-center gap-1.5 text-muted-foreground"><CheckCheck size={16} />已设密</span>
-    : <span className="inline-flex items-center gap-1.5 text-[#925411]"><Clock3 size={16} />待设密</span>
+    : <span className="inline-flex items-center gap-1.5 text-warning"><Clock3 size={16} />待设密</span>
 }
 
 export function Role({ user }: { user: User }) {
   if (!user.roles.length) return <span className="hint">暂无有效角色</span>
   return <span className="inline-flex max-w-full flex-wrap items-center gap-1.5">
-    {user.roles.map(role => <span key={role.id} className="tag max-w-full break-all bg-[#eef3fb] text-[#426290]">
-      <ShieldCheck className="shrink-0" size={16} />{role.name}
+    {user.roles.map(role => <span key={role.id} className="tag max-w-full break-all bg-primary/8 text-primary">
+      <ShieldCheck className="shrink-0" size={14} />{role.name}
     </span>)}
   </span>
 }
@@ -45,16 +47,16 @@ export function Profile({ user, roles = true }: { user: User; roles?: boolean })
     ['用户 ID', user.id], ['资料版本', String(user.version)],
   ] as const
   return <section className="surface overflow-hidden" aria-label="账号资料">
-    <div className="flex items-center gap-5 border-b bg-linear-to-r from-[#eef6fc] via-[#f6f9fb] to-[#edf9e0] p-5 sm:px-7 sm:py-6">
+    <div className="flex items-center gap-4 border-b p-(--card-padding)">
       <Avatar user={user} large />
       <div className="min-w-0">
-        <h2 className="text-[22px] break-all">{user.displayName}</h2>
+        <h2 className="text-lg break-all">{user.displayName}</h2>
         <p className="mt-1 break-all text-sm text-muted-foreground">@{user.username}</p>
       </div>
     </div>
-    <DetailGrid className="p-5 sm:p-7">
+    <DetailGrid className="p-(--card-padding)">
       {fields.filter(([label]) => roles || label !== '角色').map(([label, value]) => <div key={label} className="min-w-0">
-        <dt className="hint mb-1.5">{label}</dt><dd className="break-all font-medium tabular-nums">{value}</dd>
+        <dt className="subheader mb-1">{label}</dt><dd className="break-all tabular-nums">{value}</dd>
       </div>)}
     </DetailGrid>
   </section>

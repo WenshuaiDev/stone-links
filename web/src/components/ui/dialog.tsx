@@ -44,7 +44,7 @@ export function Panel({ title, description, drawer, children, onClose, onRestore
   const trigger = useRef<HTMLElement | null>(null)
   return <Dialog.Root open onOpenChange={open => { if (!open && !busy) onClose() }}>
     <Dialog.Portal>
-      <Dialog.Overlay className="fixed inset-0 z-40 bg-[#0e1a20]/35 backdrop-blur-[3px]" />
+      <Dialog.Overlay className="fixed inset-0 z-40 bg-black/40" />
       <Dialog.Content ref={trackKeyboard} className="ui-panel" data-drawer={drawer}
         onOpenAutoFocus={event => {
           trigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
@@ -61,10 +61,10 @@ export function Panel({ title, description, drawer, children, onClose, onRestore
           else if (document.activeElement === document.body && trigger.current?.isConnected) trigger.current.focus()
         }}>
         <header className="panel-heading">
-          <Dialog.Title className="text-[22px] font-semibold">{title}</Dialog.Title>
+          <Dialog.Title className="text-base font-medium">{title}</Dialog.Title>
           <Dialog.Close asChild><Button disabled={busy} variant="ghost" size="icon" className="text-muted-foreground" aria-label="关闭"><X /></Button></Dialog.Close>
         </header>
-        <Dialog.Description asChild><div className="hint mb-5 border-b pb-4">{description}</div></Dialog.Description>
+        <Dialog.Description asChild><div className="hint mb-4 border-b pb-4">{description}</div></Dialog.Description>
         {children}
       </Dialog.Content>
     </Dialog.Portal>

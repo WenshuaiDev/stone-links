@@ -4,7 +4,7 @@ import { Link } from '@tanstack/react-router'
 import { create } from '@bufbuild/protobuf'
 import { ArrowLeft, CheckCircle2, ChevronDown, CircleX, ScanSearch, ShieldCheck, UsersRound } from 'lucide-react'
 import { api, useCan, useIdentityKey, useUser } from '@/app/session'
-import { Button } from '@/components/ui'
+import { Button, StateTag } from '@/components/ui'
 import { PageHeader, Refresh } from '@/components/layout'
 import { Decision, InspectionDecision, type AccessSource, type EffectiveAccess, type Inspection } from '@/gen/identity/v1/authorization_pb'
 import { InspectionMode, SubjectKind, type ContextField, type SubjectSummary } from '@/gen/identity/v1/permission_pb'
@@ -15,13 +15,13 @@ import { dateTime } from '@/lib/utils'
 import { AuditTrail } from './Audits'
 import { LinkedGrants } from './Grants'
 import { ParameterEditor, SubjectPicker } from './Editors'
-import { Issue, Result, StateTag, collect, useRead, useSubmission } from './Shared'
+import { Issue, Result, collect, useRead, useSubmission } from './Shared'
 import { describe, standardKey, subjectRef, validParameters } from './values'
 
 function Sources({ sources }: { sources: AccessSource[] }) {
   const manager = useCan('identity.grant.read')
   return <ul className="my-2 space-y-2">
-    {sources.map((s, i) => <li key={i} className="space-y-1 rounded-xl bg-muted/70 p-4 text-sm leading-6">
+    {sources.map((s, i) => <li key={i} className="space-y-1 rounded-lg bg-muted/70 p-4 text-sm leading-6">
       <p><strong>{s.role?.name || '角色来源'}</strong> · {s.validFrom ? dateTime(s.validFrom) : '起始时间未记录'} 至 {s.validUntil ? dateTime(s.validUntil) : '长期'}</p>
       {s.grantId && (manager ? <Link className="subtle-link" to="/system/grants/$id" params={{ id: s.grantId }}>授权 {s.grantId}</Link>
         : <p className="hint">来源 {s.grantId}</p>)}
@@ -39,8 +39,8 @@ function Access({ access }: { access: EffectiveAccess }) {
         {access.nextChangeAt && ' · 下次变化 ' + dateTime(access.nextChangeAt)} · 授权版本 {String(access.authorizationVersion)}</p>
     </div>
     {!access.actions.length && <p className="note">当前没有可用操作。</p>}
-    {modules.map(module => <section className="divide-y rounded-xl border" key={module}>
-      <h3 className="rounded-t-xl bg-muted/60 px-4 py-3">{module === 'identity' ? '后台管理' : module}</h3>
+    {modules.map(module => <section className="divide-y rounded-lg border" key={module}>
+      <h3 className="rounded-t-lg bg-muted/60 px-4 py-3">{module === 'identity' ? '后台管理' : module}</h3>
       {access.actions.filter(a => a.code.split('.')[0] === module).map(a => <details key={a.code} className="access-permission group px-4 open:pb-3">
         <summary className="grid items-center gap-x-3 gap-y-2 py-3 text-foreground hover:text-primary">
           <span>{a.code}</span>
@@ -87,10 +87,10 @@ export function UserAccess({ user }: { user: User }) {
   const tabs = [...(linked ? ['关联授权'] : []), ...(effective ? ['实际权限'] : []), ...(audit ? ['变更记录'] : [])]
   if (!tabs.length && !create) return null
   return <>
-    <div className="access-tabs">{!linked && create && <Button asChild>
+    <div className="section-tabs">{!linked && create && <Button asChild>
       <Link to="/system/grants/new" search={{ subjectId: user.id }}>新增授权</Link>
     </Button>}{tabs.map(t =>
-      <Button key={t} variant={t === tab ? 'default' : 'outline'} aria-pressed={t === tab} onClick={() => choose(t === tab ? '' : t)}>{t}</Button>)}
+      <Button key={t} variant="ghost" aria-pressed={t === tab} onClick={() => choose(t === tab ? '' : t)}>{t}</Button>)}
     </div>
     {linked && tab === '关联授权' && <LinkedGrants user={user} />}
     {effective && tab === '实际权限' && <Effective subject={{ kind: SubjectKind.USER, issuer: 'identity', id: user.id }} />}
@@ -146,12 +146,12 @@ export function Inspector() {
     <PageHeader title="权限检查" />
     <p className="hint">检查当前时刻的真实权限。不会以目标身份登录，也不会执行选定的操作。</p>
     <fieldset disabled={pending} className="access-inspection">
-      <div className="grid items-start gap-5">
+      <div className="grid items-start gap-4">
         <section className="box space-y-4">
           <h2 className="flex items-center gap-2"><UsersRound size={21} className="text-primary" />选择主体</h2>
           <SubjectPicker selected={selected} intent={simulate ? Intent.SIMULATE : Intent.INSPECT} change={v => { select(v); reset('') }} />
         </section>
-        {simulate && <div className="min-w-0 space-y-5">
+        {simulate && <div className="min-w-0 space-y-4">
           <section className="box space-y-5">
             <h2 className="flex items-center gap-2"><ScanSearch size={21} className="text-primary" />检查条件</h2>
             <Result query={directory}>{permissions => <label>检查操作

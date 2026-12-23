@@ -87,7 +87,7 @@ function Attachment({ model, row, picture, ready }: UploadProps) {
   }
   const problem = error instanceof Error && error.message
   const uncertain = error instanceof ApiFailure && error.uncertain && error.operationId
-  return <div className="space-y-2 rounded-xl bg-muted/50 p-3">
+  return <div className="space-y-3 rounded-lg border bg-background p-4">
     <p className="hint">JPEG、PNG、WebP 最多 8 MiB。PDF、DOCX、XLSX 最多 20 MiB。Office 文件仅支持下载。</p>
     {(!task || task.state === 'RECEIVING') && <label>选择文件
       <input type="file" disabled={running} accept={picture ? '.jpg,.jpeg,.png,.webp' : '.jpg,.jpeg,.png,.webp,.pdf,.docx,.xlsx'}

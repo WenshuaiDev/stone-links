@@ -51,16 +51,18 @@ export function Groups() {
     update({ ...next, page: 1, pageSize: params.pageSize, keyword: next.keyword.trim() })
     set(next)
   }
-  return <>
-    <PageHeader title="设备分组" embedded>
-      {read && <Refresh query={query} />}
-      {create && <Button onClick={() => open({ kind: 'groupForm' })}><FolderPlus />新建分组</Button>}
-    </PageHeader>
-    {!read ? <section className="box"><p>可新建空组并核对本人创建结果。当前无分组目录查看权限。</p></section> : <>
+  return <section className="surface device-list">
+    <div className="table-title">
+      <PageHeader title={read ? '分组目录' : '设备分组'} embedded>
+        {read && <Refresh query={query} />}
+        {create && <Button onClick={() => open({ kind: 'groupForm' })}><FolderPlus />新建分组</Button>}
+      </PageHeader>
+    </div>
+    {!read ? <p className="hint border-t p-5">可新建空组并核对本人创建结果。当前无分组目录查看权限。</p> : <>
       <FilterBar onApply={() => apply(draft)} onReset={() => apply(initial)} error={error}
         active={params.keyword ? [{ label: params.keyword, clear: () => apply({ ...params, keyword: '' }) }] : []}
         pending={params.keyword !== draft.keyword || params.sortBy !== draft.sortBy || params.descending !== draft.descending}
-        search={<label>分组名称<input type="search" autoComplete="off" value={draft.keyword} aria-invalid={!!error}
+        search={<label>分组名称<input type="search" autoComplete="off" placeholder="搜索分组名称" value={draft.keyword} aria-invalid={!!error}
           onChange={e => set({ ...draft, keyword: e.target.value })} /></label>}>
         <label>排序<select value={draft.sortBy} onChange={e => set({ ...draft, sortBy: e.target.value })}>
           <option value="createdAt">创建时间</option><option value="name">名称</option>
@@ -69,21 +71,19 @@ export function Groups() {
           <option value="true">降序</option><option value="false">升序</option>
         </select></label>
       </FilterBar>
-      <div className="surface"><div className="table-title"><h2>分组目录</h2></div>
-        <Result query={query}>{data => <>
-          <DataList label="分组目录" records={data.items} recordKey={g => g.groupId}
-            empty={<Empty total={data.total} noun="分组" filtered={!!params.keyword} />}
-            fields={[
-              { key: 'name', label: '分组名称', kind: 'identity', render: g => <strong>{g.name}</strong> },
-              { key: 'count', label: '本人可见成员', render: visible },
-              { key: 'description', label: '说明', width: 220, kind: 'secondary', render: g => fallback(g.description) },
-              { key: 'createdAt', label: '创建时间（北京时间）', render: g => time(g.createdAt) },
-            ]} actions={g => <GroupActions row={g} />} />
-          <Pager {...params} total={data.total} change={v => update({ ...params, ...v })} />
-        </>}</Result>
-      </div>
+      <Result query={query}>{data => <>
+        <DataList label="分组目录" records={data.items} recordKey={g => g.groupId}
+          empty={<Empty total={data.total} noun="分组" filtered={!!params.keyword} />}
+          fields={[
+            { key: 'name', label: '分组名称', kind: 'identity', render: g => <strong>{g.name}</strong> },
+            { key: 'count', label: '本人可见成员', render: visible },
+            { key: 'description', label: '说明', width: 220, kind: 'secondary', render: g => fallback(g.description) },
+            { key: 'createdAt', label: '创建时间（北京时间）', render: g => time(g.createdAt) },
+          ]} actions={g => <GroupActions row={g} />} />
+        <Pager {...params} total={data.total} change={v => update({ ...params, ...v })} />
+      </>}</Result>
     </>}
-  </>
+  </section>
 }
 
 export function GroupDetails({ id }: { id: string }) {

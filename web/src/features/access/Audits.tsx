@@ -9,8 +9,9 @@ import { routes } from '@/lib/client'
 import { dateTime } from '@/lib/utils'
 import { keywordSchema } from '@/lib/validation'
 import { DetailGrid, PageHeader, Refresh } from '@/components/layout'
+import { StateTag } from '@/components/ui'
 import { DataList, Empty, FilterBar, Pagination, usePageCorrection } from '@/components/list'
-import { firstPage, hasDraft, Result, StateTag, useFilters, useRead } from './Shared'
+import { firstPage, hasDraft, Result, useFilters, useRead } from './Shared'
 import { instant } from './values'
 
 const labels: Record<AuditResult, string> = {
@@ -102,36 +103,36 @@ export function Audits({ filter = {}, embedded = false }: { filter?: AuditFilter
       description={!embedded && '按操作者、目标或请求编号追溯事件和处理结果。'}>
       <Refresh query={query} />
     </PageHeader>
-    <FilterBar onApply={() => apply(draft)} onReset={() => apply(embedded ? start : defaults)} active={active}
-      pending={hasDraft(v, draft)} hint="默认最近 7 日，每次最多 90 日。" error={error?.message}
-      search={<label>关键词<input type="search" autoComplete="off" placeholder="搜索审计事件" value={draft.keyword}
-        aria-invalid={error?.field === 'keyword'} onChange={e => { setError(undefined); set({ ...draft, keyword: e.target.value }) }} /></label>}
-      extra={<>
-        <label>操作名称<input autoComplete="off" placeholder="输入操作名称" value={draft.action} onChange={e => set({ ...draft, action: e.target.value })} /></label>
-        {issuers().length > 0 && (['actorIssuer', 'subjectIssuer'] as const).map(key =>
-          <label key={key}>{key === 'actorIssuer' ? '操作者' : '接收方'}提供方
-            <select value={draft[key]} disabled={key === 'subjectIssuer' && locked('subjectId')}
-              onChange={e => set({ ...draft, [key]: e.target.value })}>
-              <option value="identity">用户</option>{issuers().map(x => <option key={x}>{x}</option>)}
-            </select>
-          </label>)}
-        {identifiers.map(([key, label]) =>
-          <label key={key}>{label}<input autoComplete="off" readOnly={locked(key)}
-            value={draft[key]} onChange={e => set({ ...draft, [key]: e.target.value })} /></label>)}
-        {(['from', 'until'] as const).map(key => <label key={key}>{key === 'from' ? '开始' : '截止'}（上海时间）
-          <input type="datetime-local" step="1" value={draft[key]} aria-invalid={error?.field === key}
-            onChange={e => { setError(undefined); set({ ...draft, [key]: e.target.value }) }} /></label>)}
-      </>}>
-      <label>事件类别<select value={draft.category}
-        onChange={e => apply({ ...draft, category: e.target.value === String(Category.SECURITY) ? Category.SECURITY : Category.AUTHORIZATION })}>
-        {categories.map(c => <option key={c} value={c}>{categoryLabel(c)}</option>)}
-      </select></label>
-      <label>结果<select value={draft.result} onChange={e => set({ ...draft, result: e.target.value as typeof result })}>
-        <option value="">全部结果</option>{Object.entries(AuditResult).filter(([, n]) => n).map(([key, n]) => <option key={key} value={key}>{labels[n]}</option>)}
-      </select></label>
-    </FilterBar>
     <div className="surface">
       <div className="table-title"><h2>审计事件</h2></div>
+      <FilterBar onApply={() => apply(draft)} onReset={() => apply(embedded ? start : defaults)} active={active}
+        pending={hasDraft(v, draft)} hint="默认最近 7 日，每次最多 90 日。" error={error?.message}
+        search={<label>关键词<input type="search" autoComplete="off" placeholder="搜索审计事件" value={draft.keyword}
+          aria-invalid={error?.field === 'keyword'} onChange={e => { setError(undefined); set({ ...draft, keyword: e.target.value }) }} /></label>}
+        extra={<>
+          <label>操作名称<input autoComplete="off" placeholder="输入操作名称" value={draft.action} onChange={e => set({ ...draft, action: e.target.value })} /></label>
+          {issuers().length > 0 && (['actorIssuer', 'subjectIssuer'] as const).map(key =>
+            <label key={key}>{key === 'actorIssuer' ? '操作者' : '接收方'}提供方
+              <select value={draft[key]} disabled={key === 'subjectIssuer' && locked('subjectId')}
+                onChange={e => set({ ...draft, [key]: e.target.value })}>
+                <option value="identity">用户</option>{issuers().map(x => <option key={x}>{x}</option>)}
+              </select>
+            </label>)}
+          {identifiers.map(([key, label]) =>
+            <label key={key}>{label}<input autoComplete="off" readOnly={locked(key)}
+              value={draft[key]} onChange={e => set({ ...draft, [key]: e.target.value })} /></label>)}
+          {(['from', 'until'] as const).map(key => <label key={key}>{key === 'from' ? '开始' : '截止'}（上海时间）
+            <input type="datetime-local" step="1" value={draft[key]} aria-invalid={error?.field === key}
+              onChange={e => { setError(undefined); set({ ...draft, [key]: e.target.value }) }} /></label>)}
+        </>}>
+        <label>事件类别<select value={draft.category}
+          onChange={e => apply({ ...draft, category: e.target.value === String(Category.SECURITY) ? Category.SECURITY : Category.AUTHORIZATION })}>
+          {categories.map(c => <option key={c} value={c}>{categoryLabel(c)}</option>)}
+        </select></label>
+        <label>结果<select value={draft.result} onChange={e => set({ ...draft, result: e.target.value as typeof result })}>
+          <option value="">全部结果</option>{Object.entries(AuditResult).filter(([, n]) => n).map(([key, n]) => <option key={key} value={key}>{labels[n]}</option>)}
+        </select></label>
+      </FilterBar>
       <Result query={query}>{data => <>
         <DataList label="审计事件" records={data.events} recordKey={e => e.id} fullWidth={960}
           empty={<Empty total={data.total} noun="审计事件" filtered={active.some(f => f.clear)} />}
@@ -181,7 +182,7 @@ function EventDetails({ event }: { event: AuditEvent }) {
         <dt className="hint mb-1">{key}</dt><dd className="break-all font-medium">{value || '未记录'}</dd>
       </div>)}</DetailGrid>
       <h2 className="flex items-center gap-2 border-t pt-5"><FileClock className="text-primary" size={20} />变更摘要</h2>
-      <pre className="max-h-96 overflow-auto rounded-xl bg-muted p-4 text-sm leading-6 break-all whitespace-pre-wrap">{summary || '无'}</pre>
+      <pre className="max-h-96 overflow-auto rounded-lg bg-muted p-4 text-sm leading-6 break-all whitespace-pre-wrap">{summary || '无'}</pre>
     </section>
     {event.batchId && <AuditTrail batchId={event.batchId} />}
   </>

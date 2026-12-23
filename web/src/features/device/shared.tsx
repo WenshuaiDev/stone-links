@@ -3,7 +3,7 @@ import { timestampDate, type Timestamp } from '@bufbuild/protobuf/wkt'
 import type { Difference, Receipt } from '@/gen/device/v1/shared_pb'
 import { DeviceStatus as S } from '@/gen/device/v1/shared_pb'
 import { Problem } from '@/components/Feedback'
-import { Button, Panel } from '@/components/ui'
+import { Button, Panel, StateTag } from '@/components/ui'
 import { Pagination, usePageCorrection } from '@/components/list'
 import { queryClient } from '@/app/session'
 import { ApiFailure } from '@/lib/client'
@@ -21,7 +21,18 @@ export function Pager({ page, pageSize, total, change }: {
 }
 
 export function Status({ value }: { value: S }) {
-  return <span className="tag device-status" data-state={value}>{stateNames[value]}</span>
+  const tone = value === S.PENDING ? 'amber' : value === S.ENABLED ? 'green' : value === S.DISABLED ? 'red' : 'gray'
+  return <StateTag tone={tone}>{stateNames[value]}</StateTag>
+}
+
+type Distribution = { pending: bigint; enabled: bigint; disabled: bigint; retired: bigint }
+export function StatusCounts({ counts, devices = true }: { counts: Distribution; devices?: boolean }) {
+  return <>
+    <StateTag tone="amber">待启用 {String(counts.pending)}</StateTag>
+    <StateTag tone="green">已启用 {String(counts.enabled)}</StateTag>
+    <StateTag tone="red">已停用 {String(counts.disabled)}</StateTag>
+    {devices && <StateTag tone="gray">已退役 {String(counts.retired)}</StateTag>}
+  </>
 }
 export const time = (value?: Timestamp) => value ? dateTime(value) : '未记录'
 export const fallback = (value?: string) => value || '未填写'

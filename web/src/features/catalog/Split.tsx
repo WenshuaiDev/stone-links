@@ -139,7 +139,7 @@ export function Split({ row, saved, close }: { row: DeviceType; saved(id?: strin
       <FormActions><Button disabled={blocked} variant="outline" onClick={() => { assign(false); warn('') }}>返回子节点</Button>
         <Button disabled={blocked || !!count} onClick={check}>预览细分</Button></FormActions>
     </> : <form className="space-y-3" onSubmit={e => { e.preventDefault(); load() }}>
-      {children.map((c, i) => <fieldset key={c.childKey} className="space-y-2 rounded-xl border p-3">
+      {children.map((c, i) => <fieldset key={c.childKey} className="space-y-2 rounded-lg border p-4">
         <legend>子节点 {i + 1}</legend>
         <div className="catalog-pair">
           <label>子类型名称<input required data-limit={64} pattern="[^/]+" value={c.name} onChange={e => edit(c, { name: e.target.value })} /></label>

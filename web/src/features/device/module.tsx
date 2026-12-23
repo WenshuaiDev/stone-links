@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { ClipboardCheck, FolderOpen, RadioTower } from 'lucide-react'
+import { Box, ClipboardCheck, FolderOpen, Network, RadioTower } from 'lucide-react'
 import type { Extension } from '@/app/extensions'
 import { listMemory, usePrivateSession } from '@/app/session'
 import { PageHeader } from '@/components/layout'
@@ -67,11 +67,11 @@ function Page() {
     <div className="device-page space-y-4" onClickCapture={e => {
       if (e.target instanceof Element) e.target.closest('button')?.focus({ preventScroll: true })
     }}>
-      {[groups, ledger, types, models].filter(Boolean).length > 1 && <nav className="device-pills" aria-label="设备页面">
+      {[groups, ledger, types, models].filter(Boolean).length > 1 && <nav className="section-tabs" aria-label="设备页面">
         {ledger && <Button variant="ghost" aria-pressed={tab === 'items'} onClick={() => setTab('items')}><RadioTower />设备台账</Button>}
         {groups && <Button variant="ghost" aria-pressed={tab === 'groups'} onClick={() => setTab('groups')}><FolderOpen />设备分组</Button>}
-        {types && <Button variant="ghost" aria-pressed={tab === 'types'} onClick={() => setTab('types')}>设备类型</Button>}
-        {models && <Button variant="ghost" aria-pressed={tab === 'models'} onClick={() => setTab('models')}>设备型号</Button>}
+        {types && <Button variant="ghost" aria-pressed={tab === 'types'} onClick={() => setTab('types')}><Network />设备类型</Button>}
+        {models && <Button variant="ghost" aria-pressed={tab === 'models'} onClick={() => setTab('models')}><Box />设备型号</Button>}
       </nav>}
       {ledger && tab === 'items' && <Ledger suspend={dialog?.kind === 'batch' || dialog?.kind === 'link' || dialog?.kind === 'check'} />}
       {groups && tab === 'groups' && <Groups />}

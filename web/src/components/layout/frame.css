@@ -1,126 +1,149 @@
 @layer components {
   .workspace {
-    --rail-wide: 228px;
-    --rail-narrow: 80px;
-    --rail: var(--rail-wide);
-    --gutter: clamp(28px, 2.2vw, 40px);
+    --rail: 256px;
+    --gutter: 16px;
     min-height: 100dvh;
     padding-left: var(--rail);
-    background: radial-gradient(ellipse at 88% 0, #d2f2b032, transparent 31rem);
   }
-  .workspace[data-compact=true] { --rail: var(--rail-narrow); }
+  .workspace[data-compact=true] { --rail: 80px; }
   .workspace[data-navigation=drawer] { --rail: 0px; }
-  .workspace:not([data-navigation=desktop]) { --gutter: 20px; }
 
   .sidebar {
     position: fixed;
     z-index: 20;
     inset: 0 auto 0 0;
     width: var(--rail);
-    background: #f8fafa;
-    border-right: 1px solid var(--color-border);
+    background: white;
+    box-shadow: inset -1px 0 var(--color-border);
     display: flex;
     flex-direction: column;
   }
-  .sidebar > .brand { margin: 22px 22px 18px; }
+  .sidebar-heading, .drawer-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 56px;
+    padding: 8px 12px 8px 16px;
+    flex: none;
+  }
+  .sidebar-heading button, .frame-account button { color: var(--color-muted-foreground); }
+  .sidebar-heading button svg { width: 16px; height: 16px; }
   .sidebar nav {
-    padding: 6px 16px max(24px, env(safe-area-inset-bottom));
+    flex: 1;
+    min-height: 0;
+    padding: 16px 8px max(16px, env(safe-area-inset-bottom));
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
   }
-  .nav-section { color: #657178; font-size: 14px; margin: 24px 14px 10px; letter-spacing: .06em; }
-  .nav-link {
+  .sidebar nav > div + div { margin-top: 20px; }
+  .nav-section, .nav-link {
     display: flex;
-    width: 100%;
     align-items: center;
-    gap: 14px;
-    min-height: 48px;
-    position: relative;
-    color: #4c5a61;
-    border-radius: 13px;
-    margin-block: 4px;
-    padding: 9px 14px;
+    width: 100%;
+    gap: 10px;
     cursor: pointer;
-    transition: background .18s, color .18s, box-shadow .18s;
+    border-radius: 6px;
+    transition: background-color .15s, color .15s;
   }
+  .nav-section {
+    justify-content: space-between;
+    padding: 4px 12px;
+    color: var(--color-muted-foreground);
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 18px;
+    letter-spacing: .04em;
+  }
+  .nav-section svg { transition: transform .15s; }
+  .nav-section[aria-expanded=false] svg { transform: rotate(-90deg); }
+  .nav-link { min-height: 44px; padding: 10px 12px; }
   .nav-link span { overflow-wrap: anywhere; }
-  .nav-link svg { flex: none; width: 20px; height: 20px; stroke-width: 1.7; }
-  .nav-link:hover { color: var(--color-primary); background: #e9eff178; }
+  .nav-link svg { flex: none; width: 20px; height: 20px; color: #525252; }
+  .nav-link:hover, .nav-section:hover, .account-link:hover { background: var(--color-muted); color: var(--color-foreground); }
   .nav-link.selected {
-    color: var(--color-foreground);
-    font-weight: 600;
-    background: white;
-    box-shadow: 0 5px 15px #263b4210, 0 1px 2px #263b4210;
+    background: color-mix(in srgb, var(--color-primary) 6%, white);
+    color: var(--color-primary);
+    font-weight: 500;
   }
-  .nav-link.selected svg { color: var(--color-primary); }
-  .nav-link.selected::before {
-    content: "";
-    position: absolute;
-    width: 4px;
-    height: 23px;
-    border-radius: 0 4px 4px 0;
-    background: var(--color-signal);
-    left: -16px;
+  .nav-link.selected svg { color: inherit; }
+
+  .frame-account { display: flex; align-items: center; gap: 4px; flex: none; }
+  .sidebar .frame-account {
+    border-top: 1px solid var(--color-border);
+    padding: 8px;
+    padding-bottom: max(8px, env(safe-area-inset-bottom));
   }
-  [data-compact=true] .sidebar .brand { margin-inline: auto; }
-  [data-compact=true] .sidebar .brand div { display: none; }
-  [data-compact=true] .nav-link { justify-content: center; padding-inline: 0; }
+  .frame-account:empty { display: none; }
+  .account-link {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    align-items: center;
+    gap: 10px;
+    border-radius: 6px;
+    min-height: var(--touch-target);
+    padding: 8px;
+  }
+  .account-link > div { min-width: 0; }
+  [data-compact=true] .sidebar :is(.sidebar-heading, .frame-account) {
+    flex-direction: column;
+    padding-inline: 8px;
+  }
+  [data-compact=true] .sidebar .brand { margin-block: 4px; }
+  [data-compact=true] .sidebar :is(.brand, .account-link) div, .topbar :is(.brand, .account-link) div { display: none; }
+  [data-compact=true] .sidebar .nav-link { justify-content: center; padding-inline: 0; }
+  [data-compact=true] .sidebar nav { padding: 4px 12px; }
+  [data-compact=true] .sidebar nav > div + div { padding-top: 8px; margin-top: 8px; border-top: 1px solid var(--color-border); }
+
   .navigation-drawer {
     z-index: 50;
-    width: min(328px, 100%);
+    width: min(320px, 100%);
     height: 100dvh;
     padding-top: env(safe-area-inset-top);
     padding-left: env(safe-area-inset-left);
-    box-shadow: 8px 0 40px #16243d1f;
+    box-shadow: 6px 0 24px rgb(16 24 40 / 12%);
   }
-  .drawer-heading { padding: 14px 16px 10px 22px; display: flex; gap: 8px; align-items: center; justify-content: space-between; }
+  .navigation-drawer .nav-section { min-height: var(--touch-target); }
+  .drawer-heading { border-bottom: 1px solid var(--color-border); }
 
   .topbar {
-    position: sticky;
-    top: 0;
-    z-index: 15;
-    display: flex;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    min-height: calc(72px + env(safe-area-inset-top));
+    min-height: calc(64px + env(safe-area-inset-top));
     padding-top: env(safe-area-inset-top);
-    border-bottom: 1px solid #20303916;
-    background: #eff3f3df;
-    backdrop-filter: blur(18px);
+    background: white;
+    border-bottom: 1px solid var(--color-border);
   }
+  .topbar button { justify-self: start; }
+  .topbar > button svg { width: 24px; height: 24px; }
+  .topbar .frame-account { justify-self: end; }
   .topbar, .page {
     padding-left: max(var(--gutter), env(safe-area-inset-left));
     padding-right: max(var(--gutter), env(safe-area-inset-right));
   }
-  .breadcrumbs { display: flex; gap: 12px; align-items: center; min-width: 0; color: var(--color-muted-foreground); font-size: 15px; }
-  .breadcrumbs > :not(.truncate, .brand) { flex: none; }
-  .breadcrumbs .brand { color: var(--color-foreground); gap: 10px; }
-  .breadcrumbs .brand-caption { display: none; }
-  .breadcrumbs button { margin-left: -10px; color: inherit; }
-  .topbar button svg { width: 20px; height: 20px; stroke-width: 1.7; }
-  .frame-account { display: flex; align-items: center; gap: 16px; flex: none; }
-  .page { max-width: 1720px; margin: 0 auto; padding-block: 28px calc(52px + env(safe-area-inset-bottom)); }
-  [data-navigation=drawer] .topbar { min-height: calc(64px + env(safe-area-inset-top)); background: #f8fafaf5; }
-  [data-navigation=drawer] .brand img { width: 34px; height: 34px; }
+  .page {
+    container: page / inline-size;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding-block: 24px calc(40px + env(safe-area-inset-bottom));
+  }
+  .page > :not(:last-child) { margin-bottom: var(--grid-gap); }
+  .page > .page-header:not(:last-child) { margin-bottom: 24px; }
 
-  /* The viewport changes before matchMedia dispatches. Release the desktop
-     column synchronously so the old rail cannot squeeze the page for a frame. */
+  /* Release the column before the matchMedia callback on a narrow viewport. */
   @media (width < 1024px) {
-    .workspace[data-navigation] { --rail: 0px; --gutter: 20px; }
+    .workspace[data-navigation] { --rail: 0px; }
     .workspace > .sidebar { display: none; }
   }
   @media (width < 640px) {
-    .workspace[data-navigation] { --gutter: 14px; }
-    .breadcrumbs { gap: 6px; }
-    .frame-account { gap: 4px; }
-    .page { padding-top: 16px; }
+    .workspace[data-navigation] { --gutter: 8px; }
   }
   @media (height < 480px) {
-    .topbar { position: static; }
-    .sidebar > .brand { margin-block: 12px; }
-    .drawer-heading { padding-block: 8px; }
-    .nav-section { margin-top: 12px; }
+    .sidebar nav { padding-top: 4px; }
+    .sidebar nav > div + div { margin-top: 8px; }
+    .sidebar .frame-account { padding-block: 2px; }
   }
 }

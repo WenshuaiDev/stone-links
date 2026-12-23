@@ -183,7 +183,9 @@ export function DataList<T>({ label, records, recordKey, fields, actions, select
     </Fragment>
   }
 
-  const fixed = (selection ? 62 : 0) + (rowActions ? actions ? 166 : 108 : 0)
+  // Leave room for a four-character action between two 44 px controls.
+  const actionWidth = actions ? 184 : 112
+  const fixed = (selection ? 62 : 0) + (rowActions ? actionWidth : 0)
   return <div className="data-list" data-list-mode={mode ?? 'measuring'} ref={ref} tabIndex={-1}>
     {!records.length ? empty ?? <Empty total={0n} /> : !mode ? <div className="min-h-32" aria-busy="true" />
       : cards ? <ul aria-label={label} role="list">{records.map(row)}</ul>
@@ -191,10 +193,10 @@ export function DataList<T>({ label, records, recordKey, fields, actions, select
           <colgroup>
             {selection && <col style={{ width: 62 }} />}
             {groups.map(g => <col key={g.key} style={{ width: 'calc((100cqi - ' + fixed + 'px) * ' + g.width / weight + ')' }} />)}
-            {rowActions && <col style={{ width: actions ? 166 : 108 }} />}
+            {rowActions && <col style={{ width: actionWidth }} />}
           </colgroup>
           <thead><tr>
-            {selection && <th scope="col">选择</th>}
+            {selection && <th className="record-select" scope="col">选择</th>}
             {groups.map(g => <th key={g.key} scope="col">{g.label}</th>)}
             {rowActions && <th scope="col">{actions ? '操作' : '更多信息'}</th>}
           </tr></thead>

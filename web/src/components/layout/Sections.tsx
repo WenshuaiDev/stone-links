@@ -1,18 +1,24 @@
-import type { ReactNode } from 'react'
+import { createContext, useContext, type ReactNode } from 'react'
 import { RefreshCw } from 'lucide-react'
 import { cn } from '@/lib/cn'
 import { Button } from '../ui'
 
 type Content = { children: ReactNode; className?: string }
 
+export const PageSection = createContext<string | undefined>(undefined)
+
 export function PageHeader({ title, description, embedded, children }: {
   title: string; description?: ReactNode; embedded?: boolean; children?: ReactNode
 }) {
   const Heading = embedded ? 'h2' : 'h1'
+  const section = useContext(PageSection)
   return <div className="page-header">
     <div>
-      <Heading tabIndex={-1}>{title}</Heading>
-      {description && <p className="page-description hint">{description}</p>}
+      {!embedded && section && <p className="page-pretitle">{section}</p>}
+      <div className="page-heading">
+        <Heading tabIndex={-1}>{title}</Heading>
+        {description && <p className="page-description hint">{description}</p>}
+      </div>
     </div>
     {children && <div className="page-tools">{children}</div>}
   </div>

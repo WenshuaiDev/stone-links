@@ -1,10 +1,10 @@
 import { useState } from 'react'
 import { Plus } from 'lucide-react'
 import { useCan, useListDraft, usePrivateSession } from '@/app/session'
-import { Button, Panel } from '@/components/ui'
+import { Button, Panel, StateTag } from '@/components/ui'
 import { FormActions, PageHeader, Refresh } from '@/components/layout'
 import { DataList, Empty, FilterBar, RecordActions, SelectionBar } from '@/components/list'
-import { StateTag, useFilters } from '@/features/access/Shared'
+import { useFilters } from '@/features/access/Shared'
 import { deviceRoutes as routes } from '@/features/device/api'
 import { Details, fallback, firstPage, Pager, Result, time, useRead } from '@/features/device/shared'
 import { Materials } from '@/features/material/Materials'
@@ -139,11 +139,13 @@ export function Models({ onDevices }: Navigate) {
   const apply = (filter: Filter) => { set({ filter }); select([]); ask(undefined) }
   const close = () => edit(undefined)
   const saved = (id?: string) => { close(); select([]); view(id) }
-  return <div className="catalog-wrap space-y-4">
-    <PageHeader title="设备型号" embedded>
-      <Refresh query={query} />
-      {permissions.includes('device.model.create') && <Button onClick={() => edit({ kind: 'edit', action: 'create' })}><Plus />新建型号</Button>}
-    </PageHeader>
+  return <section className="surface device-list">
+    <div className="table-title">
+      <PageHeader title="设备型号" embedded>
+        <Refresh query={query} />
+        {permissions.includes('device.model.create') && <Button onClick={() => edit({ kind: 'edit', action: 'create' })}><Plus />新建型号</Button>}
+      </PageHeader>
+    </div>
     <Filters key={revision} applied={f} apply={filter => JSON.stringify(f) === JSON.stringify(filter) ? void query.refetch() : selected.length ? ask(filter) : apply(filter)} />
     {next && <Panel title="更换筛选并清空选择？" description={'将清空已选的 ' + selected.length + ' 个型号。'} onClose={() => ask(undefined)}>
       <FormActions><Button variant="outline" onClick={() => ask(undefined)}>取消</Button><Button onClick={() => apply(next)}>清空并查询</Button></FormActions>
@@ -155,34 +157,32 @@ export function Models({ onDevices }: Navigate) {
       {actions.map(action => <Button key={action} size="sm" variant="outline"
         onClick={() => edit({ kind: 'batch', action, rows: selected })}>批量{batchLabels[action]}</Button>)}
     </SelectionBar>
-    <div className="surface">
-      <div className="table-title"><h2>型号列表</h2>
-        {!!actions.length && <label className="choice"><input type="checkbox" checked={all}
+    <Result query={query}>{data => <>
+      {!!actions.length && <div className="device-summary">
+        <label className="choice"><input type="checkbox" checked={all}
           disabled={!items.length || (!all && selected.length + items.length - pageCount > 200)}
-          onChange={e => toggle(items, e.target.checked)} />全选本页</label>}
-      </div>
-      <Result query={query}>{data => <>
-        <DataList label="型号列表" records={data.items} recordKey={r => r.modelId}
-          selection={actions.length ? row => <label><input type="checkbox" checked={chosen(row)} disabled={!chosen(row) && selected.length >= 200}
-            aria-label={'选择 ' + row.code} onChange={e => toggle([row], e.target.checked)} /></label> : undefined}
-          fields={[
-            { key: 'name', label: '型号名称', kind: 'identity', width: 148, group: '型号', render: r => <strong>{r.name}</strong> },
-            { key: 'code', label: '型号编码', kind: 'subtitle', width: 138, group: '型号', render: r => <code>{r.code}</code> },
-            { key: 'status', label: '状态', kind: 'status', width: 120, render: r => <Availability row={r} /> },
-            { key: 'type', label: '类型路径', width: 135, render: r => path(r.effectiveType!.pathNames) },
-            { key: 'identity', label: '厂商 / 厂商型号 / 硬件版本', width: 157, render: r => <div>{fallback(r.manufacturer)}
-              <p className="hint">{fallback(r.vendorModel)} · {fallback(r.hardwareVersion)}</p></div> },
-            { key: 'missing', label: '必备缺项', compactDetail: true, render: r => listed(r.completeness!.requiredMissing) || '无' },
-            { key: 'updated', label: '更新于（北京）', kind: 'secondary', width: 144, render: r => time(r.updatedAt) },
-          ]}
-          empty={<Empty total={data.total} noun="型号" filtered={JSON.stringify(f) !== JSON.stringify(initial)} />}
-          actions={r => <RecordActions label={r.code} detail={<Button size="sm" variant="link" onClick={() => view(r.modelId)}>详情</Button>}
-            more={r.allowedActions.some(x => x.startsWith('device.model.') && !x.endsWith('history')) && <Actions row={r} edit={edit} />} />} />
-        <Pager page={page} pageSize={pageSize} total={data.total} change={set} />
-      </>}</Result>
-    </div>
+          onChange={e => toggle(items, e.target.checked)} />全选本页</label>
+      </div>}
+      <DataList label="型号列表" records={data.items} recordKey={r => r.modelId}
+        selection={actions.length ? row => <label><input type="checkbox" checked={chosen(row)} disabled={!chosen(row) && selected.length >= 200}
+          aria-label={'选择 ' + row.code} onChange={e => toggle([row], e.target.checked)} /></label> : undefined}
+        fields={[
+          { key: 'name', label: '型号名称', kind: 'identity', width: 148, group: '型号', render: r => <strong>{r.name}</strong> },
+          { key: 'code', label: '型号编码', kind: 'subtitle', width: 138, group: '型号', render: r => <code>{r.code}</code> },
+          { key: 'status', label: '状态', kind: 'status', width: 120, render: r => <Availability row={r} /> },
+          { key: 'type', label: '类型路径', width: 135, render: r => path(r.effectiveType!.pathNames) },
+          { key: 'identity', label: '厂商 / 厂商型号 / 硬件版本', width: 157, render: r => <div>{fallback(r.manufacturer)}
+            <p className="hint">{fallback(r.vendorModel)} · {fallback(r.hardwareVersion)}</p></div> },
+          { key: 'missing', label: '必备缺项', compactDetail: true, render: r => listed(r.completeness!.requiredMissing) || '无' },
+          { key: 'updated', label: '更新于（北京）', kind: 'secondary', width: 144, render: r => time(r.updatedAt) },
+        ]}
+        empty={<Empty total={data.total} noun="型号" filtered={JSON.stringify(f) !== JSON.stringify(initial)} />}
+        actions={r => <RecordActions label={r.code} detail={<Button size="sm" variant="link" onClick={() => view(r.modelId)}>详情</Button>}
+          more={r.allowedActions.some(x => x.startsWith('device.model.') && !x.endsWith('history')) && <Actions row={r} edit={edit} />} />} />
+      <Pager page={page} pageSize={pageSize} total={data.total} change={set} />
+    </>}</Result>
     {detail && !editor && <ModelDetail key={detail} id={detail} onDevices={onDevices} close={() => view(undefined)} edit={edit} />}
     {editor?.kind === 'edit' && <ModelEditor {...editor} close={close} saved={saved} />}
     {editor?.kind === 'batch' && <ModelBatch {...editor} close={close} saved={() => saved(detail)} />}
-  </div>
+  </section>
 }

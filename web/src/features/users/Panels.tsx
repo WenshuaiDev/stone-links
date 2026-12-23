@@ -157,7 +157,7 @@ function Editor({ initial, open, saved, onClose }: Dispatch & { initial?: User }
         {unchanged && <p role="alert" className="text-sm text-destructive">请先修改资料再保存</p>}
         <Problem error={failure} />
         {conflict && <Button variant="outline" disabled={busy} onClick={latest}>加载最新版本</Button>}
-        {loaded && user && <div className="space-y-1 rounded-xl bg-muted p-4 text-sm leading-6 break-all">
+        {loaded && user && <div className="space-y-1 rounded-lg bg-muted p-4 text-sm leading-6 break-all">
           <p className="font-semibold">最新资料（版本 {String(user.version)}）</p>
           <p>{user.displayName} · {user.email || '无邮箱'} · {user.phone || '无手机号'}</p>
           <p className="text-muted-foreground">草稿已保留。请核对后重新确认，仅保存你改过的字段。</p>
@@ -187,11 +187,11 @@ function Operations({ user, open, onClose }: Dispatch & { user: User }) {
   const actor = useUser()
   const options = actions(user, user.id === actor.id)
   return <Panel title="账号操作" description={<AccountLabel user={user} />} onClose={onClose}>
-    <div className="space-y-1.5">
+    <div className="divide-y divide-border">
       {(Object.keys(options) as Action[]).map(key => {
         const action = options[key]
         const Icon = operationIcons[key]
-        return action.visible && <Button className="h-auto min-h-12 w-full justify-start gap-3 px-3 py-2 disabled:text-muted-foreground disabled:opacity-100" variant="ghost" key={key}
+        return action.visible && <Button className="h-auto min-h-12 w-full justify-start gap-3 rounded-none border-0 px-3 py-2 disabled:text-muted-foreground disabled:opacity-100" variant="ghost" key={key}
           onClick={() => open({ type: 'confirm', action: key, user })}>
           <Icon className="text-primary" />{action.name}<ChevronRight className="ml-auto text-muted-foreground" />
         </Button>
@@ -289,7 +289,7 @@ function Unknown({ username, user, error, onClose }: { username: string; user?: 
   return <Panel title="核对操作结果" description="请保存编号，联系维护人员核对审计记录。" onClose={onClose}>
     <Problem error={error} />
     <div className="mt-4 space-y-2 text-sm leading-6">
-      <p role="status" className="rounded-xl bg-muted p-3 break-all">{summary}</p>
+      <p role="status" className="rounded-lg bg-muted p-3 break-all">{summary}</p>
       <p className="hint">当前状态不能证明本次操作已成功。若确认丢失凭证，请在账号操作中手动重发。</p>
     </div>
     <FormActions><Button onClick={onClose}>返回</Button></FormActions>

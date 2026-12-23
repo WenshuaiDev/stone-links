@@ -263,7 +263,7 @@ function Builder({ seed, latest, edit, prefill, initial, reload }: {
         </>}
         {roleId && !validityOnly && selected.isError && <p className="note">无法使用当前角色。请核对角色是否启用、主体类型和受保护授权资格。</p>}
         {roleId && !validityOnly && <Result query={selected}>{data => <>
-          <div className="space-y-2 rounded-xl bg-muted/70 p-4">
+          <div className="space-y-2 rounded-lg bg-muted/70 p-4">
             <h3>{data.candidate!.name} · 版本 {String(data.candidate!.version)}</h3>
             {data.candidates.map(p => <p className="hint" key={p.rolePermissionId}>{p.name} · {p.code} · {p.scopeDomain || '全局'}</p>)}
           </div>

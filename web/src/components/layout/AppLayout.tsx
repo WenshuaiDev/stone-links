@@ -1,7 +1,8 @@
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
-import { ChevronRight, Menu, PanelLeftClose, PanelLeftOpen, X, type LucideIcon } from 'lucide-react'
+import { ChevronDown, Menu, Pin, PinOff, X, type LucideIcon } from 'lucide-react'
 import { Button } from '../ui'
+import { PageSection } from './Sections'
 
 type LinkProps = {
   className: string
@@ -35,6 +36,20 @@ function mode() {
   return matchMedia(desktop).matches ? 'desktop' : matchMedia(rail).matches ? 'rail' : 'drawer'
 }
 
+function NavSection({ label, active, children }: { label?: string; active: boolean; children: ReactNode }) {
+  const id = useId()
+  const [open, setOpen] = useState(true)
+  useEffect(() => { if (active) setOpen(true) }, [active])
+  if (!label) return <div>{children}</div>
+  return <div>
+    <button className="nav-section" type="button" aria-expanded={open} aria-controls={id}
+      onClick={() => setOpen(!open)}>
+      {label}<ChevronDown aria-hidden="true" size={14} />
+    </button>
+    <div hidden={!open} id={id}>{children}</div>
+  </div>
+}
+
 function Navigation({ groups, current, expand, dismiss }: {
   groups: readonly NavigationGroup[]
   current?: string
@@ -54,15 +69,15 @@ function Navigation({ groups, current, expand, dismiss }: {
           <GroupIcon aria-hidden="true" />
         </button>
       }
-      return <div key={label ?? items[0]!.id}>
-        {!expand && label && <div className="nav-section">{label}</div>}
+      return <NavSection key={label ?? items[0]!.id} label={expand ? undefined : label}
+        active={items.some(item => item.id === current)}>
         {items.map(({ id, label: name, icon: Icon, link }) =>
           <div key={id}>{link({
             className: 'nav-link' + (id === current ? ' selected' : ''),
             title: name, 'aria-label': name, 'aria-current': id === current ? 'page' : undefined,
             children: <><Icon aria-hidden="true" />{!expand && <span>{name}</span>}</>,
           })}</div>)}
-      </div>
+      </NavSection>
     })}
   </nav>
 }
@@ -114,36 +129,32 @@ export function AppLayout({ path, groups, current, brand, account, children }: {
   const toggle = useRef<HTMLButtonElement>(null)
   const main = usePageFocus(path)
   const section = groups.find(group => group.items.some(item => item.id === current))
-  const item = section?.items.find(item => item.id === current)
   const compact = frame === 'rail' || frame === 'desktop' && collapsed
   const toggleName = frame !== 'desktop' ? '打开导航菜单' : collapsed ? '展开侧边栏' : '收起侧边栏'
   useLayoutEffect(() => { setOpener(undefined) }, [frame, path])
 
+  const control = <Button ref={toggle} variant="ghost" size="icon" title={toggleName} aria-label={toggleName}
+    aria-expanded={frame === 'desktop' ? !collapsed : !!opener}
+    aria-haspopup={frame === 'desktop' ? undefined : 'dialog'}
+    aria-controls={frame === 'desktop' ? 'primary-nav' : undefined}
+    onClick={e => frame === 'desktop' ? setCollapsed(!collapsed) : setOpener(e.currentTarget)}>
+    {frame !== 'desktop' ? <Menu /> : collapsed ? <PinOff /> : <Pin />}
+  </Button>
   return <div className="workspace" data-navigation={frame} data-compact={compact}>
-    {frame !== 'drawer' && <aside className="sidebar" id="primary-nav" inert={!!opener}>
-      {brand}
+    {frame !== 'drawer' ? <aside className="sidebar" id="primary-nav" inert={!!opener}>
+      <div className="sidebar-heading">{brand}{control}</div>
       <Navigation groups={groups} current={current} expand={compact ? setOpener : undefined} />
-    </aside>}
-    <header className="topbar">
-      <div className="breadcrumbs">
-        <Button ref={toggle} variant="ghost" size="icon" title={toggleName} aria-label={toggleName}
-          aria-expanded={frame === 'desktop' ? !collapsed : !!opener}
-          aria-haspopup={frame === 'desktop' ? undefined : 'dialog'}
-          aria-controls={frame === 'desktop' ? 'primary-nav' : undefined}
-          onClick={e => frame === 'desktop' ? setCollapsed(!collapsed) : setOpener(e.currentTarget)}>
-          {frame !== 'desktop' ? <Menu /> : collapsed ? <PanelLeftOpen /> : <PanelLeftClose />}
-        </Button>
-        {frame === 'drawer' ? brand : <>
-          {section?.label && <><span>{section.label}</span><ChevronRight size={15} /></>}
-          <span className="truncate font-medium text-foreground">{item?.label}</span>
-        </>}
-      </div>
       <div className="frame-account">{account}</div>
-    </header>
-    <main className="page space-y-5" tabIndex={-1} data-path={path} ref={main}>{children}</main>
+    </aside> : <header className="topbar">
+      {control}{brand}
+      <div className="frame-account">{account}</div>
+    </header>}
+    <main className="page" tabIndex={-1} data-path={path} ref={main}>
+      <PageSection.Provider value={section?.label}>{children}</PageSection.Provider>
+    </main>
     {opener && <Dialog.Root open onOpenChange={open => { if (!open) setOpener(undefined) }}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-40 bg-[#0e1a20]/35 backdrop-blur-[3px]" />
+        <Dialog.Overlay className="fixed inset-0 z-40 bg-black/40" />
         <Dialog.Content className="sidebar navigation-drawer" aria-describedby={undefined}
           onCloseAutoFocus={event => {
             event.preventDefault()

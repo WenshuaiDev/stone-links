@@ -638,7 +638,15 @@ test('RBAC UI02–06 UI11 UI12 · 独立边界样本、并发版本、键盘和 
     await button(a, '确认提交').press('Enter')
     await expect(heading(a, '批量授权成功')).toBeVisible({ timeout: 15000 })
     expect(samples.filter(r => r.operation && r.endpoint.endsWith('/grants/batch'))).toHaveLength(1)
-    await link(a, '查询同批审计').press('Enter')
+    // The post-write permission check can temporarily hide the result. Wait
+    // for the link to hold focus before sending Enter once to the keyboard.
+    const auditLink = link(a, '查询同批审计')
+    await auditLink.scrollIntoViewIfNeeded()
+    await expect.poll(async () => {
+      await auditLink.focus()
+      return auditLink.evaluate(el => el === document.activeElement)
+    }).toBe(true)
+    await a.keyboard.press('Enter')
     const card = a.getByRole('list', { name: '审计事件' }).getByRole('listitem').first()
     await expect(card).toContainText('BatchCreateGrants')
     await expect(card).toContainText('成功')

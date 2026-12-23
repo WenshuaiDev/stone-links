@@ -96,7 +96,7 @@ export function useProgress() {
 }
 
 export function CountSummary({ counts }: { counts: Counts }) {
-  return <div className="rounded-xl bg-muted/70 p-3" role="status">
+  return <div className="space-y-1 rounded-lg border bg-background p-4 tabular-nums" role="status">
     <p>共 {counts.total} 项 · 成功 {counts.success} · 失败 {counts.failed} · 跳过 {counts.skipped}</p>
     <p>待核对 {counts.unknown} · 未执行 {counts.pending} · 处理中 {counts.processing}</p>
     <progress aria-label="办理进度" value={counts.total - counts.pending - counts.processing} max={counts.total} />

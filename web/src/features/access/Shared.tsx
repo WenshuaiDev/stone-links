@@ -63,13 +63,6 @@ export function Result<T>({ query, children }: { query: UseQueryResult<T>; child
   </ListState>
 }
 
-export function StateTag({ tone, children }: {
-  tone: 'green' | 'red' | 'blue' | 'amber' | 'gray'
-  children: ReactNode
-}) {
-  return <span className="tag access-state" data-tone={tone}>{children}</span>
-}
-
 export const firstPage = { page: 1, pageSize: 20 }
 export type Page = typeof firstPage
 export function useFilters<T extends Page>(key: string, initial: T) {

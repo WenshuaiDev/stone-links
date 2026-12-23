@@ -3,7 +3,7 @@ import { Link } from '@tanstack/react-router'
 import { ArrowLeft, CalendarClock, KeyRound, Plus } from 'lucide-react'
 import { issuers } from '@/app/extensions'
 import { api, notify, queryClient, useListDraft, usePrivateSession } from '@/app/session'
-import { Button, Panel } from '@/components/ui'
+import { Button, Panel, StateTag } from '@/components/ui'
 import { DetailGrid, FormActions, PageHeader, Refresh } from '@/components/layout'
 import { captureFocus, DataList, Empty, FilterBar, Pagination, RecordActions, SelectionBar, usePageCorrection } from '@/components/list'
 import { Problem } from '@/components/Feedback'
@@ -20,7 +20,7 @@ import { AuditTrail } from './Audits'
 import { BindingSummary } from './Bindings'
 import { OtherSources, useOtherSources } from './OtherSources'
 import { Reason, Review, validReason, type Draft } from './Review'
-import { DraftGuard, firstPage, hasDraft, Issue, Result, StateTag, useFilters, useRead, useRoles, useSubmission } from './Shared'
+import { DraftGuard, firstPage, hasDraft, Issue, Result, useFilters, useRead, useRoles, useSubmission } from './Shared'
 import { instant, localTime } from './values'
 import { timestampFromDate } from '@bufbuild/protobuf/wkt'
 
@@ -45,7 +45,7 @@ function period(item: Item) {
 }
 
 function ChangeSummary({ items }: { items: Item[] }) {
-  return <div className="my-4 max-h-60 space-y-3 overflow-y-auto break-all">{items.map(i => <div key={i.id} className="space-y-1 rounded-xl border p-3 text-sm">
+  return <div className="my-4 max-h-60 space-y-3 overflow-y-auto break-all">{items.map(i => <div key={i.id} className="space-y-1 rounded-lg border p-3 text-sm">
     <p>{i.subject?.label || i.subject?.id} · {i.subject?.issuer} · {i.role?.name} · {labels[i.effectiveState]}</p>
     <p className="hint">授权 {i.id} · 版本 {String(i.version)}</p>
     <p>有效期　{period(i)}（上海时间）</p>
@@ -257,7 +257,8 @@ export function Grants({ user: target, role }: LinkContext) {
       <Refresh query={query} />
       {canAdd && <Button asChild><Link to="/system/grants/new" search={link}><Plus />新增授权</Link></Button>}
     </PageHeader>
-    <section className="space-y-4" aria-label="授权列表">
+    <section className="surface" aria-label="授权列表">
+      <div className="table-title"><h2>授权列表</h2></div>
       <FilterBar active={active} pending={hasDraft(filter, draft)} onApply={() => apply(draft)} onReset={() => apply(initial)}
         error={error?.message}
         search={<label>关键词<input type="search" autoComplete="off" placeholder="搜索授权" value={draft.keyword}
@@ -296,28 +297,25 @@ export function Grants({ user: target, role }: LinkContext) {
         {selected.length >= 50 && <span className="hint">已选满 50 条，请取消部分选择再添加。</span>}
         <Button variant="outline" onClick={() => show(selected, '批量撤销')}>批量撤销（{selected.length}）</Button>
       </SelectionBar>}
-      <div className="surface">
-        <div className="table-title"><h2>授权列表</h2></div>
-        <Result query={query}>{data => <>
-          <DataList<GrantSummary> label="授权列表" records={data.grants} recordKey={g => g.id}
-            empty={<Empty total={data.total} noun="授权" filtered={active.some(f => f.clear)} />}
-            selection={canSelect ? selection : undefined} actions={g => <Controls item={g} show={show} inList />}
-            fields={[
-              { key: 'subject', label: '主体', kind: 'identity', group: '主体与角色', width: 164, render: g => <>
-                <Link className="subtle-link" to="/system/grants/$id" params={{ id: g.id }}>{g.subject?.label || g.subject?.id}</Link>
-                <small className="mt-1 block text-sm text-muted-foreground">{g.subject?.issuer}</small>
-              </> },
-              { key: 'role', label: '来源角色', group: '主体与角色', width: 128, render: g => g.role?.name },
-              { key: 'state', label: '生效情况', kind: 'status', width: 128, render: g => <>
-                <GrantState state={g.effectiveState} />
-                {g.causes.length > 0 && <p className="mt-1 text-sm text-muted-foreground">{g.causes.join('、')}</p>}
-              </> },
-              { key: 'scope', label: '范围', width: 145, compactDetail: true, render: g => <ScopeSummary summary={g.scopeSummary} /> },
-              { key: 'period', label: '有效期（上海时间）', width: 148, render: period },
-            ]} />
-          <Pagination page={page} pageSize={pageSize} total={data.total} change={change} />
-        </>}</Result>
-      </div>
+      <Result query={query}>{data => <>
+        <DataList<GrantSummary> label="授权列表" records={data.grants} recordKey={g => g.id}
+          empty={<Empty total={data.total} noun="授权" filtered={active.some(f => f.clear)} />}
+          selection={canSelect ? selection : undefined} actions={g => <Controls item={g} show={show} inList />}
+          fields={[
+            { key: 'subject', label: '主体', kind: 'identity', group: '主体与角色', width: 164, render: g => <>
+              <Link className="subtle-link" to="/system/grants/$id" params={{ id: g.id }}>{g.subject?.label || g.subject?.id}</Link>
+              <small className="mt-1 block text-sm text-muted-foreground">{g.subject?.issuer}</small>
+            </> },
+            { key: 'role', label: '来源角色', group: '主体与角色', width: 128, render: g => g.role?.name },
+            { key: 'state', label: '生效情况', kind: 'status', width: 128, render: g => <>
+              <GrantState state={g.effectiveState} />
+              {g.causes.length > 0 && <p className="mt-1 text-sm text-muted-foreground">{g.causes.join('、')}</p>}
+            </> },
+            { key: 'scope', label: '范围', width: 145, compactDetail: true, render: g => <ScopeSummary summary={g.scopeSummary} /> },
+            { key: 'period', label: '有效期（上海时间）', width: 148, render: period },
+          ]} />
+        <Pagination page={page} pageSize={pageSize} total={data.total} change={change} />
+      </>}</Result>
     </section>
     {panel}
   </>

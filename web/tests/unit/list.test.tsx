@@ -135,6 +135,59 @@ it('分页受控，大整数总数不损失精度，末页越界只校正一次'
   expect(change.mock.calls).toEqual([[{ page: 2 }]])
 })
 
+it('页码显示当前页与相邻页，点击只请求目标页', () => {
+  const change = vi.fn()
+  const pager = (page: number) => <Pagination total={215n} page={page} pageSize={20} change={change} />
+  const view = render(pager(1))
+  expect(screen.getByText('1')).toHaveAttribute('aria-current', 'page')
+  expect(screen.getAllByRole('button', { name: /^第 \d+ 页$/ })).toHaveLength(4)
+  fireEvent.click(screen.getByLabelText('第 5 页'))
+  expect(change.mock.calls).toEqual([[{ page: 5 }]])
+  view.rerender(pager(5))
+  expect(screen.getByText('5')).toHaveAttribute('aria-current', 'page')
+  expect(screen.getByLabelText('第 7 页')).toBeVisible()
+  view.rerender(pager(11))
+  expect(screen.queryByLabelText('第 12 页')).toBeNull()
+  expect(screen.getByLabelText('下一页')).toBeDisabled()
+})
+
+it('键盘翻页在加载结束后定位新页码，用户已离开时不抢回焦点', () => {
+  const list = (page: number, pending = false) => <>
+    <input aria-label="关键词" />
+    <ListState pending={pending} refreshing={false}>
+      <Pagination total={120n} page={page} pageSize={20} change={vi.fn()} />
+    </ListState>
+  </>
+  const view = render(list(1))
+  const fourth = screen.getByLabelText('第 4 页')
+  fourth.focus()
+  fireEvent.click(fourth, { detail: 0 })
+  view.rerender(list(4, true))
+  view.rerender(list(4))
+  expect(screen.getByText('4')).toHaveFocus()
+  fireEvent.click(screen.getByLabelText('下一页'), { detail: 0 })
+  view.rerender(list(5, true))
+  view.rerender(list(5))
+  expect(screen.getByLabelText('下一页')).toHaveFocus()
+  fireEvent.click(screen.getByLabelText('下一页'), { detail: 0 })
+  view.rerender(list(6, true))
+  view.rerender(list(6))
+  expect(screen.getByText('第 6 / 6 页')).toHaveFocus()
+  fireEvent.click(screen.getByLabelText('上一页'), { detail: 0 })
+  view.rerender(list(5, true))
+  const search = screen.getByLabelText('关键词')
+  search.focus()
+  view.rerender(list(5))
+  expect(search).toHaveFocus()
+  view.rerender(list(2))
+  const previous = screen.getByLabelText('上一页')
+  previous.focus()
+  fireEvent.click(previous, { detail: 0 })
+  view.rerender(list(1))
+  expect(previous).toBeDisabled()
+  expect(screen.getByText('第 1 / 6 页')).toHaveFocus()
+})
+
 it('筛选只提交生效操作，锁定条件不可清除，选中条由业务控制', () => {
   const clear = vi.fn(), apply = vi.fn()
   const view = render(<FilterBar search={<input aria-label="搜索" />} onApply={apply} onReset={clear}

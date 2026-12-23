@@ -26,7 +26,7 @@ export function Reason({ value, change }: { value: string; change(value: string)
 
 function Impact({ preview }: { preview: Preview }) {
   const none = preview.uncertainActions.length ? '影响待核对' : '无'
-  return <div className="my-5 space-y-2 rounded-xl bg-muted/70 p-4 text-sm leading-6 wrap-anywhere">
+  return <div className="my-5 space-y-2 rounded-lg bg-muted/70 p-4 text-sm leading-6 wrap-anywhere">
     <p className="font-semibold">涉及 {String(preview.affectedSubjects)} 个主体，{String(preview.affectedGrants)} 条授权</p>
     <p>影响对象数　{preview.affectedObjects === undefined ? '无法精确估算' : String(preview.affectedObjects)}</p>
     <p>本次记录新增的操作　{preview.added.join('、') || '无'}</p>

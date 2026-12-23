@@ -125,7 +125,7 @@ export async function validateBindings(bindings: Binding[], purpose: BindingInte
 }
 
 export function BindingSummary({ bindings }: { bindings: Binding[] }) {
-  return <div className="divide-y rounded-xl bg-muted/70 px-4 text-sm leading-6 break-words empty:hidden">
+  return <div className="divide-y rounded-lg bg-muted/70 px-4 text-sm leading-6 break-words empty:hidden">
     {bindings.map(b => <div key={b.permissionCode} className="py-3">
       <strong>{b.permissionCode}</strong>
       {b.mode === BindingMode.GLOBAL ? <p>全局操作</p> : b.groups.map((group, i) =>
@@ -141,7 +141,7 @@ function ConditionEditor({ leaf, index, slot, definitions, taken, code, purpose,
   const errorId = useId()
   const definition = definitions.find(d => d.code === leaf.scopeCode && d.version === leaf.scopeVersion)
   const invalid = !!(leaf.scopeCode && !definition)
-  return <div className="grant-condition space-y-3 rounded-xl bg-muted/60 p-3" data-slot-name={slot}>
+  return <div className="grant-condition space-y-3 rounded-lg bg-muted/60 p-3" data-slot-name={slot}>
     <div className="flex flex-wrap items-end gap-2">
       <label className="mb-0 min-w-0 flex-[1_1_13rem]">{index ? '且 · ' : ''}{slot || '条件 ' + (index + 1)}
         <select aria-invalid={invalid} aria-describedby={invalid ? errorId : undefined} value={definition?.code ?? ''} onChange={e => {
@@ -187,7 +187,7 @@ export function BindingEditor({ permissions, bindings, purpose, definitions, res
         update(i, { ...binding, groups: binding.groups.map((g, j) => index === j ? { ...g, conditions } : g) })
       const sources = permissions.filter(op => op.code !== p.code && p.scopeDomain && op.scopeDomain === p.scopeDomain &&
         definitions.byCode.get(op.code)?.every(d => defs.some(x => x.code === d.code && x.groupSlot === d.groupSlot)))
-      return <fieldset key={p.code} aria-label={p.code} className="grant-binding space-y-4 rounded-2xl border p-3">
+      return <fieldset key={p.code} aria-label={p.code} className="grant-binding space-y-4 rounded-lg border p-3">
         <legend className="px-2 font-semibold">{p.name}</legend>
         <p className="hint">{p.code} · {p.scopeDomain || '全局操作，随角色一并授予'}</p>
         {p.scopeRequired && <>

@@ -3,7 +3,7 @@ import { Button, Panel } from '@/components/ui'
 import { FormActions } from '@/components/layout'
 import { DraftGuard } from '@/features/access/Shared'
 import { deviceRoutes as routes } from '@/features/device/api'
-import { Codes, Details, firstPage, instant, Pager, Result, time, useExpiry, useRead } from '@/features/device/shared'
+import { Codes, Details, firstPage, instant, Pager, Result, StatusCounts, time, useExpiry, useRead } from '@/features/device/shared'
 import type { Difference, Event, Receipt } from '@/gen/device/v1/shared_pb'
 import { ModelStatus, type CatalogPreview, type CatalogTotals, type DeviceModel, type DeviceType } from '@/gen/device/v1/catalog_pb'
 import './catalog.css'
@@ -138,11 +138,16 @@ export function Done({ receipt, close, children }: { receipt: Receipt; close(): 
 }
 
 export function Totals({ title, counts, show }: { title: string; counts: CatalogTotals; show(): void }) {
-  return <section className="rounded-xl bg-muted/60 p-3">
-    <h3>{title} · {String(counts.total)}</h3>
-    <p>待启用 {String(counts.pending)}　已启用 {String(counts.enabled)}　已停用 {String(counts.disabled)}</p>
-    {title.includes('设备') && <p>已退役 {String(counts.retired)}　未关联型号 {String(counts.unlinked)}</p>}
-    <Button variant="link" onClick={show}>查看{title}</Button>
+  const devices = title.includes('设备')
+  return <section className="rounded-lg border px-4 pt-1 pb-4">
+    <div className="toolbar">
+      <h3>{title} · {String(counts.total)}</h3>
+      <Button variant="link" size="sm" onClick={show}>查看{title}</Button>
+    </div>
+    <p className="device-counts">
+      <StatusCounts counts={counts} devices={devices} />
+      {devices && <span>未关联型号 {String(counts.unlinked)}</span>}
+    </p>
   </section>
 }
 

@@ -3,7 +3,7 @@ import { Link, useNavigate } from '@tanstack/react-router'
 import { z } from 'zod'
 import { ArrowLeft, LockKeyhole, Plus, ShieldCheck } from 'lucide-react'
 import { api, notify, queryClient, useCan, useListDraft } from '@/app/session'
-import { Button, Panel } from '@/components/ui'
+import { Button, Panel, StateTag } from '@/components/ui'
 import { FormActions, FormGrid, PageHeader, Refresh } from '@/components/layout'
 import { captureFocus, DataList, Empty, FilterBar, Pagination, RecordActions, usePageCorrection } from '@/components/list'
 import { Field } from '@/components/Field'
@@ -16,7 +16,7 @@ import { dateTime } from '@/lib/utils'
 import { keywordSchema } from '@/lib/validation'
 import { AuditTrail } from './Audits'
 import { LinkedGrants } from './Grants'
-import { DraftGuard, firstPage, Issue, Result, StateTag, useDirectory, useFilters, useRead, useSubmission } from './Shared'
+import { DraftGuard, firstPage, Issue, Result, useDirectory, useFilters, useRead, useSubmission } from './Shared'
 import { Reason, Review, validReason, type Draft } from './Review'
 
 const roleFields = z.object({
@@ -182,9 +182,13 @@ const initial = { ...firstPage, keyword: '', status: '' as '' | 'ENABLED' | 'DIS
 export function NewRole() {
   const { show, panel } = useRolePanel()
   return <>
-    <PageHeader title="新增角色" description="建立一个尚未配置权限的自定义角色。">
+    <PageHeader title="新增角色" />
+    <section className="surface flex flex-col items-center gap-3 px-5 py-12 text-center">
+      <ShieldCheck size={40} className="text-primary" aria-hidden="true" />
+      <h2>创建自定义角色</h2>
+      <p className="hint mb-2">创建后角色默认启用，需另行配置权限。</p>
       <Button onClick={() => show('new')}><Plus />新增角色</Button>
-    </PageHeader>
+    </section>
     {panel}
   </>
 }
@@ -216,7 +220,8 @@ export function Roles() {
       <Refresh query={query} />
       {canCreate && <Button onClick={() => show('new')}><Plus />新增角色</Button>}
     </PageHeader>
-    <section className="space-y-4" aria-label="角色列表">
+    <section className="surface" aria-label="角色列表">
+      <div className="table-title"><h2>角色列表</h2></div>
       <FilterBar active={active} pending={filter.keyword !== keyword} onApply={apply}
         onReset={() => { change(initial); setKeyword(''); setInvalid(false) }}
         error={invalid ? '关键词最多 64 个字符，不能包含控制字符。' : ''}
@@ -229,29 +234,26 @@ export function Roles() {
           <option value="">全部状态</option><option value="ENABLED">已启用</option><option value="DISABLED">已停用</option>
         </select></label>
       </FilterBar>
-      <div className="surface">
-        <div className="table-title"><h2>角色列表</h2></div>
-        <Result query={query}>{data => <>
-          <DataList label="角色列表" records={data.roles} recordKey={role => role.id}
-            empty={<Empty total={data.total} noun="角色" filtered={!!active.length} />}
-            actions={role => <RoleActions role={role} show={show} inList />}
-            fields={[
-              { key: 'name', label: '角色名称', kind: 'identity', group: '角色', width: 172, render: role =>
-                <Link className="subtle-link inline-flex items-center gap-2" to="/system/roles/$id" params={{ id: role.id }}>
-                  <ShieldCheck className="shrink-0" size={19} aria-hidden="true" /><span>{role.name}</span>
-                </Link> },
-              { key: 'type', label: '类型', kind: 'subtitle', group: '角色', width: 110, render: role =>
-                <span className={'tag ' + (role.type === RoleType.BUILTIN ? 'bg-blue-50 text-blue-800' : 'bg-purple-50 text-purple-800')}>{roleType(role)}</span> },
-              { key: 'permissions', label: '权限数', group: '权限与关联', width: 76, render: role => role.permissionCount },
-              { key: 'subjects', label: '关联主体', group: '权限与关联', width: 92, render: role => String(role.subjectCount) },
-              { key: 'grants', label: '授权数', group: '权限与关联', width: 76, render: role => String(role.grantCount) },
-              { key: 'status', label: '状态', kind: 'status', width: 98, render: role =>
-                <StateTag tone={role.status === RoleStatus.ENABLED ? 'green' : 'gray'}>{roleStatus(role)}</StateTag> },
-              { key: 'updated', label: '最近修改（上海时间）', kind: 'secondary', width: 144, render: role => dateTime(role.updatedAt) },
-            ]} />
-          <Pagination page={page} pageSize={pageSize} total={data.total} change={change} />
-        </>}</Result>
-      </div>
+      <Result query={query}>{data => <>
+        <DataList label="角色列表" records={data.roles} recordKey={role => role.id}
+          empty={<Empty total={data.total} noun="角色" filtered={!!active.length} />}
+          actions={role => <RoleActions role={role} show={show} inList />}
+          fields={[
+            { key: 'name', label: '角色名称', kind: 'identity', group: '角色', width: 172, render: role =>
+              <Link className="subtle-link inline-flex items-center gap-2" to="/system/roles/$id" params={{ id: role.id }}>
+                <ShieldCheck className="shrink-0" size={19} aria-hidden="true" /><span>{role.name}</span>
+              </Link> },
+            { key: 'type', label: '类型', kind: 'subtitle', group: '角色', width: 110, render: role =>
+              <span className={'tag ' + (role.type === RoleType.BUILTIN ? 'bg-blue-50 text-blue-800' : 'bg-purple-50 text-purple-800')}>{roleType(role)}</span> },
+            { key: 'permissions', label: '权限数', group: '权限与关联', width: 76, render: role => role.permissionCount },
+            { key: 'subjects', label: '关联主体', group: '权限与关联', width: 92, render: role => String(role.subjectCount) },
+            { key: 'grants', label: '授权数', group: '权限与关联', width: 76, render: role => String(role.grantCount) },
+            { key: 'status', label: '状态', kind: 'status', width: 98, render: role =>
+              <StateTag tone={role.status === RoleStatus.ENABLED ? 'green' : 'gray'}>{roleStatus(role)}</StateTag> },
+            { key: 'updated', label: '最近修改（上海时间）', kind: 'secondary', width: 144, render: role => dateTime(role.updatedAt) },
+          ]} />
+        <Pagination page={page} pageSize={pageSize} total={data.total} change={change} />
+      </>}</Result>
     </section>
     {panel}
   </>
@@ -354,7 +356,7 @@ function PermissionEditor({ id, role, current, retired, reload, form }: {
           {shown.filter(p => groupFor(p) === group).map(p => <label className="check" key={p.code}>
             <input type="checkbox" aria-label={p.code} disabled={!editable || (p.riskLevel === RiskLevel.PROTECTED && !manageProtected) || p.status !== PermissionStatus.ACTIVE}
               checked={selected.has(p.code)} onChange={() => toggle(p.code)} />
-            <span className="min-w-0"><strong className="text-base">{p.name}</strong>{p.riskLevel === RiskLevel.PROTECTED ? ' · 受保护' : p.riskLevel !== RiskLevel.NORMAL ? <span className="text-destructive"> · 高风险</span> : ''}
+            <span className="min-w-0"><strong className="text-sm font-medium">{p.name}</strong>{p.riskLevel === RiskLevel.PROTECTED ? ' · 受保护' : p.riskLevel !== RiskLevel.NORMAL ? <span className="text-destructive"> · 高风险</span> : ''}
               <span className="mt-1 block text-sm text-muted-foreground">{p.code}</span>
               <span className="hint mt-2 block">{p.description} {p.scopeRequired ? (role.systemManaged && selected.has(p.code) ? '完整范围' : '需配置范围') : '全局操作'}</span>
               {!!p.dependencies.length && <span className="mt-1 block text-sm text-primary">依赖 {p.dependencies.map(name).join('、')}</span>}
@@ -425,8 +427,8 @@ export function RoleDetail({ id }: { id: string }) {
           <p>{role.description || '暂无说明'}</p>
           <p className="hint">{role.code} · 版本 {String(role.version)} · {String(role.subjectCount)} 个主体 · {String(role.grantCount)} 条授权 · {String(role.effectiveGrantCount)} 条可生效</p>
         </section>
-        <div className="access-tabs">{tabs.map(name =>
-          <Button variant={name === tab ? 'default' : 'outline'} aria-pressed={name === tab} key={name} onClick={() => setTab(name)}>{name}</Button>)}</div>
+        <div className="section-tabs">{tabs.map(name =>
+          <Button variant="ghost" aria-pressed={name === tab} key={name} onClick={() => setTab(name)}>{name}</Button>)}</div>
         <div hidden={tab !== '功能权限'}><PermissionEditor form={form} id={id} role={role} current={data.permissions} retired={data.retiredCodes}
           reload={() => { void query.refetch() }} /></div>
         {linked && tab === '关联授权' && <LinkedGrants role={role} />}
