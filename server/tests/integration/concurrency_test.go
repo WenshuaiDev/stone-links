@@ -5,6 +5,7 @@ package integration
 import (
 	"context"
 	"fmt"
+	"strings"
 	"sync"
 	"testing"
 	"time"
@@ -72,7 +73,7 @@ func TestX01UniqueCreate(t *testing.T) {
 			}
 			barrier.Done()
 			<-begin
-			_, _, err := f.service.CreateUser(ctx, next(f.admin), in.Create{Username: name, DisplayName: "重复", Role: domain.Member})
+			_, _, err := f.service.CreateUser(ctx, next(f.admin), in.Create{Username: name, DisplayName: "重复"})
 			results <- err
 		}()
 	}
@@ -93,7 +94,7 @@ func TestX01UniqueCreate(t *testing.T) {
 
 func TestX02SameVersion(t *testing.T) {
 	for round := range 10 {
-		for _, scenario := range []string{"edit-edit", "edit-disable", "reset-role"} {
+		for _, scenario := range []string{"edit-edit", "edit-disable", "reset-disable"} {
 			for _, swap := range []bool{false, true} {
 				f := d1(t)
 				target := f.u.ID
@@ -109,9 +110,9 @@ func TestX02SameVersion(t *testing.T) {
 				if scenario == "edit-disable" {
 					second = func() error { _, err := f.service.DisableUser(ctx, b, target, 1); return err }
 				}
-				if scenario == "reset-role" {
+				if scenario == "reset-disable" {
 					first = func() error { _, _, err := f.service.ResetPassword(ctx, a, target, 1); return err }
-					second = func() error { _, err := f.setAdmin(b, target, 1, domain.Admin); return err }
+					second = func() error { _, err := f.service.DisableUser(ctx, b, target, 1); return err }
 				}
 				winner, loser := a, b
 				if swap {
@@ -123,12 +124,12 @@ func TestX02SameVersion(t *testing.T) {
 				f.expectCount(1, "SELECT count(*) FROM audit_logs WHERE request_id=? AND target_id=? AND result='SUCCESS'", winner.RequestID, target)
 				f.expectCount(1, "SELECT count(*) FROM audit_logs WHERE request_id=? AND target_id=? AND reason='VERSION_CONFLICT'", loser.RequestID, target)
 				expectedAuth := int64(1)
-				if scenario == "reset-role" || scenario == "edit-disable" && swap {
+				if scenario == "reset-disable" || scenario == "edit-disable" && swap {
 					expectedAuth = 2
 				}
 				f.versions(target, 2, expectedAuth)
 				expectedGrants := int64(0)
-				if scenario == "reset-role" && !swap {
+				if scenario == "reset-disable" && !swap {
 					expectedGrants = 1
 				}
 				f.expectCount(expectedGrants, "SELECT count(*) FROM password_tokens WHERE user_id=?", target)
@@ -142,9 +143,9 @@ func TestX02SameVersion(t *testing.T) {
 					if (swap && u.Status != domain.Disabled) || (!swap && u.DisplayName != "甲") {
 						t.Fatal("unexpected edit/status")
 					}
-				case "reset-role":
-					if (swap && u.Role != domain.Admin) || (!swap && u.PasswordHash != "") {
-						t.Fatal("unexpected role/hash")
+				case "reset-disable":
+					if (swap && u.Status != domain.Disabled) || (!swap && u.PasswordHash != "") {
+						t.Fatal("unexpected status/hash")
 					}
 				}
 			}
@@ -152,9 +153,9 @@ func TestX02SameVersion(t *testing.T) {
 	}
 }
 
-func TestX03AdminGuard(t *testing.T) {
+func TestX03MaintainerGuard(t *testing.T) {
 	for round := range 10 {
-		for _, action := range []string{in.DisableUser, in.SetPlatformAdmin, in.ResetPassword} {
+		for _, action := range []string{in.DisableUser, in.ResetPassword} {
 			for _, swap := range []bool{false, true} {
 				f := d1(t)
 				winner, loser := f.a, f.b
@@ -169,8 +170,6 @@ func TestX03AdminGuard(t *testing.T) {
 						switch action {
 						case in.DisableUser:
 							_, err = f.service.DisableUser(ctx, m, target, 1)
-						case in.SetPlatformAdmin:
-							_, err = f.setAdmin(m, target, 1, domain.Member)
 						case in.ResetPassword:
 							_, _, err = f.service.ResetPassword(ctx, m, target, 1)
 						}
@@ -179,7 +178,7 @@ func TestX03AdminGuard(t *testing.T) {
 				}
 				t.Logf("round=%d action=%s swapped=%v winner=%s", round, action, swap, a.RequestID)
 				ordered(t, run(a, loser.ID), run(b, winner.ID), "SESSION_INVALID")
-				f.expectCount(1, "SELECT count(*) FROM users WHERE EXISTS(SELECT 1 FROM grants WHERE user_id=users.id AND kind='ADMIN' AND status='ACTIVE') AND status=? AND password_hash IS NOT NULL", domain.Enabled)
+				f.expectCount(1, "SELECT count(*) FROM users WHERE EXISTS(SELECT 1 FROM grants WHERE user_id=users.id AND status='ACTIVE' AND role_id IN (select rp.role_id from role_permissions rp join permissions p on p.id=rp.permission_id where p.protect_target)) AND status=? AND password_hash IS NOT NULL", domain.Enabled)
 				f.expectCount(1, "SELECT count(*) FROM audit_logs WHERE action=? AND result='SUCCESS'", action)
 				f.versions(loser.ID, 2, 2)
 				f.versions(winner.ID, 1, 1)
@@ -192,7 +191,7 @@ func TestX03AdminGuard(t *testing.T) {
 
 func TestX04Reauthorization(t *testing.T) {
 	for round := range 10 {
-		for _, action := range []string{in.SetPlatformAdmin, in.RevokeUserSessions} {
+		for _, action := range []string{"RevokeGrant", in.RevokeUserSessions} {
 			for _, revokeFirst := range []bool{false, true} {
 				f := d1(t)
 				a := f.auth(f.admin, in.UpdateUser, f.u.ID)
@@ -202,23 +201,31 @@ func TestX04Reauthorization(t *testing.T) {
 					return err
 				}
 				revoke := func() error {
-					if action == in.SetPlatformAdmin {
-						_, err := f.setAdmin(b, f.a.ID, 1, domain.Member)
-						return err
+					if action == "RevokeGrant" {
+						return f.revokeAs(b, f.grantOf(f.a.ID, "identity.user.update"))
 					}
 					_, err := f.service.RevokeUserSessions(ctx, b, f.a.ID, 1)
 					return err
 				}
 				t.Logf("round=%d action=%s revoke first=%v", round, action, revokeFirst)
 				if revokeFirst {
-					ordered(t, revoke, edit, "SESSION_INVALID")
+					reason := "SESSION_INVALID"
+					if action == "RevokeGrant" {
+						reason = "FORBIDDEN"
+					}
+					ordered(t, revoke, edit, reason)
 					f.versions(f.u.ID, 1, 1)
 				} else {
 					ordered(t, edit, revoke, "")
 					f.versions(f.u.ID, 2, 1)
 				}
-				f.versions(f.a.ID, 2, 2)
-				f.invalid(a)
+				if action == "RevokeGrant" {
+					f.versions(f.a.ID, 1, 1)
+					f.auth(a, in.GetMe, "")
+				} else {
+					f.versions(f.a.ID, 2, 2)
+					f.invalid(a)
+				}
 			}
 		}
 	}
@@ -278,7 +285,7 @@ func (s pausedLogin) LoginTx(ctx context.Context, fn func(out.Tx) error) error {
 
 func TestX06LoginRecheck(t *testing.T) {
 	for round := range 10 {
-		for _, action := range []string{in.DisableUser, in.ChangePassword, in.SetPlatformAdmin, in.RevokeUserSessions} {
+		for _, action := range []string{in.DisableUser, in.ChangePassword, in.RevokeUserSessions} {
 			for _, revokeFirst := range []bool{false, true} {
 				f := d1(t)
 				gate := pausedLogin{f.store, make(chan struct{}), make(chan struct{})}
@@ -300,8 +307,6 @@ func TestX06LoginRecheck(t *testing.T) {
 					_, err = f.service.DisableUser(ctx, next(f.admin), f.u.ID, 1)
 				case in.ChangePassword:
 					err = f.service.ChangePassword(ctx, next(f.member), initialPassword, random())
-				case in.SetPlatformAdmin:
-					_, err = f.setAdmin(next(f.admin), f.u.ID, 1, domain.Admin)
 				case in.RevokeUserSessions:
 					_, err = f.service.RevokeUserSessions(ctx, next(f.admin), f.u.ID, 1)
 				}
@@ -384,14 +389,14 @@ func TestX07NoSessionResurrection(t *testing.T) {
 func TestX12Snapshot(t *testing.T) {
 	for round := range 10 {
 		f := newFixture(t)
-		f.a = f.seed("testadmin", domain.Admin, domain.Enabled, true)
+		f.a = f.seed("testadmin", true, domain.Enabled, true)
 		f.admin = f.device(f.a)
 		f.exec(`INSERT INTO users(username,display_name,status)
             SELECT 'sample-'||i, '样本', ? FROM generate_series(1,40) i`, domain.Enabled)
 		db := openORM(appSQL)
 		started, release := make(chan struct{}), make(chan struct{})
 		check(t, db.Callback().Row().After("gorm:row").Register("pause-list-snapshot", func(tx *gorm.DB) {
-			if tx.Statement.SQL.String() == "SELECT count(*) FROM users WHERE TRUE" {
+			if strings.HasPrefix(tx.Statement.SQL.String(), "SELECT count(*) FROM users WHERE ") {
 				close(started)
 				<-release
 			}
@@ -408,7 +413,7 @@ func TestX12Snapshot(t *testing.T) {
 		case <-time.After(2 * time.Second):
 			t.Fatal("failed to observe count barrier")
 		}
-		f.seed("member-"+uuid.NewString()[:8], domain.Member, domain.Enabled, true)
+		f.seed("member-"+uuid.NewString()[:8], false, domain.Enabled, true)
 		close(release)
 		check(t, <-read)
 		if list.Total != 41 || len(list.Users) != 41 {

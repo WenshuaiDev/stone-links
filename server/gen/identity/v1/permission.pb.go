@@ -515,24 +515,24 @@ func (x *ContextField) GetDomain() string {
 }
 
 type Permission struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	Code           string                 `protobuf:"bytes,1,opt,name=code,proto3" json:"code,omitempty"`
-	Module         string                 `protobuf:"bytes,2,opt,name=module,proto3" json:"module,omitempty"`
-	Name           string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
-	Description    string                 `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
-	ScopeDomain    string                 `protobuf:"bytes,5,opt,name=scope_domain,json=scopeDomain,proto3" json:"scope_domain,omitempty"`
-	ScopeRequired  bool                   `protobuf:"varint,6,opt,name=scope_required,json=scopeRequired,proto3" json:"scope_required,omitempty"`
-	Dependencies   []string               `protobuf:"bytes,7,rep,name=dependencies,proto3" json:"dependencies,omitempty"`
-	Assignable     bool                   `protobuf:"varint,8,opt,name=assignable,proto3" json:"assignable,omitempty"`
-	RiskLevel      RiskLevel              `protobuf:"varint,9,opt,name=risk_level,json=riskLevel,proto3,enum=identity.v1.RiskLevel" json:"risk_level,omitempty"`
-	SubjectKinds   []SubjectKind          `protobuf:"varint,10,rep,packed,name=subject_kinds,json=subjectKinds,proto3,enum=identity.v1.SubjectKind" json:"subject_kinds,omitempty"`
-	Status         PermissionStatus       `protobuf:"varint,11,opt,name=status,proto3,enum=identity.v1.PermissionStatus" json:"status,omitempty"`
-	Version        int32                  `protobuf:"varint,12,opt,name=version,proto3" json:"version,omitempty"`
-	SortOrder      int32                  `protobuf:"varint,13,opt,name=sort_order,json=sortOrder,proto3" json:"sort_order,omitempty"`
-	InspectionMode InspectionMode         `protobuf:"varint,14,opt,name=inspection_mode,json=inspectionMode,proto3,enum=identity.v1.InspectionMode" json:"inspection_mode,omitempty"`
-	ContextFields  []*ContextField        `protobuf:"bytes,15,rep,name=context_fields,json=contextFields,proto3" json:"context_fields,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	Code             string                 `protobuf:"bytes,1,opt,name=code,proto3" json:"code,omitempty"`
+	Module           string                 `protobuf:"bytes,2,opt,name=module,proto3" json:"module,omitempty"`
+	Name             string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	Description      string                 `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
+	ScopeDomain      string                 `protobuf:"bytes,5,opt,name=scope_domain,json=scopeDomain,proto3" json:"scope_domain,omitempty"`
+	ScopeRequired    bool                   `protobuf:"varint,6,opt,name=scope_required,json=scopeRequired,proto3" json:"scope_required,omitempty"`
+	Dependencies     []string               `protobuf:"bytes,7,rep,name=dependencies,proto3" json:"dependencies,omitempty"`
+	RiskLevel        RiskLevel              `protobuf:"varint,9,opt,name=risk_level,json=riskLevel,proto3,enum=identity.v1.RiskLevel" json:"risk_level,omitempty"`
+	SubjectKinds     []SubjectKind          `protobuf:"varint,10,rep,packed,name=subject_kinds,json=subjectKinds,proto3,enum=identity.v1.SubjectKind" json:"subject_kinds,omitempty"`
+	Status           PermissionStatus       `protobuf:"varint,11,opt,name=status,proto3,enum=identity.v1.PermissionStatus" json:"status,omitempty"`
+	Version          int32                  `protobuf:"varint,12,opt,name=version,proto3" json:"version,omitempty"`
+	SortOrder        int32                  `protobuf:"varint,13,opt,name=sort_order,json=sortOrder,proto3" json:"sort_order,omitempty"`
+	InspectionMode   InspectionMode         `protobuf:"varint,14,opt,name=inspection_mode,json=inspectionMode,proto3,enum=identity.v1.InspectionMode" json:"inspection_mode,omitempty"`
+	ContextFields    []*ContextField        `protobuf:"bytes,15,rep,name=context_fields,json=contextFields,proto3" json:"context_fields,omitempty"`
+	RolePermissionId *string                `protobuf:"bytes,16,opt,name=role_permission_id,json=rolePermissionId,proto3,oneof" json:"role_permission_id,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *Permission) Reset() {
@@ -614,13 +614,6 @@ func (x *Permission) GetDependencies() []string {
 	return nil
 }
 
-func (x *Permission) GetAssignable() bool {
-	if x != nil {
-		return x.Assignable
-	}
-	return false
-}
-
 func (x *Permission) GetRiskLevel() RiskLevel {
 	if x != nil {
 		return x.RiskLevel
@@ -670,6 +663,13 @@ func (x *Permission) GetContextFields() []*ContextField {
 	return nil
 }
 
+func (x *Permission) GetRolePermissionId() string {
+	if x != nil && x.RolePermissionId != nil {
+		return *x.RolePermissionId
+	}
+	return ""
+}
+
 var File_identity_v1_permission_proto protoreflect.FileDescriptor
 
 const file_identity_v1_permission_proto_rawDesc = "" +
@@ -691,7 +691,7 @@ const file_identity_v1_permission_proto_rawDesc = "" +
 	"\x05label\x18\x02 \x01(\tR\x05label\x12A\n" +
 	"\x0eparameter_type\x18\x03 \x01(\x0e2\x1a.identity.v1.ParameterTypeR\rparameterType\x12\x1a\n" +
 	"\brequired\x18\x04 \x01(\bR\brequired\x12\x16\n" +
-	"\x06domain\x18\x05 \x01(\tR\x06domain\"\xea\x04\n" +
+	"\x06domain\x18\x05 \x01(\tR\x06domain\"\x94\x05\n" +
 	"\n" +
 	"Permission\x12\x12\n" +
 	"\x04code\x18\x01 \x01(\tR\x04code\x12\x16\n" +
@@ -700,10 +700,7 @@ const file_identity_v1_permission_proto_rawDesc = "" +
 	"\vdescription\x18\x04 \x01(\tR\vdescription\x12!\n" +
 	"\fscope_domain\x18\x05 \x01(\tR\vscopeDomain\x12%\n" +
 	"\x0escope_required\x18\x06 \x01(\bR\rscopeRequired\x12\"\n" +
-	"\fdependencies\x18\a \x03(\tR\fdependencies\x12\x1e\n" +
-	"\n" +
-	"assignable\x18\b \x01(\bR\n" +
-	"assignable\x125\n" +
+	"\fdependencies\x18\a \x03(\tR\fdependencies\x125\n" +
 	"\n" +
 	"risk_level\x18\t \x01(\x0e2\x16.identity.v1.RiskLevelR\triskLevel\x12=\n" +
 	"\rsubject_kinds\x18\n" +
@@ -713,7 +710,9 @@ const file_identity_v1_permission_proto_rawDesc = "" +
 	"\n" +
 	"sort_order\x18\r \x01(\x05R\tsortOrder\x12D\n" +
 	"\x0finspection_mode\x18\x0e \x01(\x0e2\x1b.identity.v1.InspectionModeR\x0einspectionMode\x12@\n" +
-	"\x0econtext_fields\x18\x0f \x03(\v2\x19.identity.v1.ContextFieldR\rcontextFields*`\n" +
+	"\x0econtext_fields\x18\x0f \x03(\v2\x19.identity.v1.ContextFieldR\rcontextFields\x121\n" +
+	"\x12role_permission_id\x18\x10 \x01(\tH\x00R\x10rolePermissionId\x88\x01\x01B\x15\n" +
+	"\x13_role_permission_id*`\n" +
 	"\vSubjectKind\x12\x1c\n" +
 	"\x18SUBJECT_KIND_UNSPECIFIED\x10\x00\x12\x15\n" +
 	"\x11SUBJECT_KIND_USER\x10\x01\x12\x1c\n" +
@@ -794,6 +793,7 @@ func file_identity_v1_permission_proto_init() {
 	if File_identity_v1_permission_proto != nil {
 		return
 	}
+	file_identity_v1_permission_proto_msgTypes[3].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

@@ -21,7 +21,7 @@ func (s *Service) newHash(ctx context.Context, next, username string) (string, e
 func (s *Service) BootstrapAdmin(ctx context.Context, m in.Meta, username, displayName, password string) (result in.User, err error) {
 	var target string
 	defer func() { s.failed(ctx, m, in.BootstrapAdmin, target, &err) }()
-	u := domain.User{ID: newID(), Role: domain.Admin, Status: domain.Enabled, Version: 1, AuthVersion: 1}
+	u := domain.User{ID: newID(), Status: domain.Enabled, Version: 1, AuthVersion: 1}
 	if u.Username, err = domain.Username(username); err != nil {
 		return result, err
 	}
@@ -32,6 +32,10 @@ func (s *Service) BootstrapAdmin(ctx context.Context, m in.Meta, username, displ
 		return result, err
 	}
 	err = s.store.Guarded(ctx, func(tx out.Tx) error {
+		v, e := s.open(ctx, tx)
+		if e != nil {
+			return e
+		}
 		empty, e := tx.Empty()
 		if e != nil {
 			return e
@@ -46,11 +50,15 @@ func (s *Service) BootstrapAdmin(ctx context.Context, m in.Meta, username, displ
 		if e = tx.Insert(u, ""); e != nil {
 			return e
 		}
+		audit := success(m, in.BootstrapAdmin, domain.User{}, u)
+		if e = v.initial(u, u.ID, v.policy.Catalog.First, &audit); e != nil {
+			return e
+		}
 		if e = tx.Advance(); e != nil {
 			return e
 		}
 		target = u.ID
-		return tx.Append(ctx, success(m, in.BootstrapAdmin, domain.User{}, u))
+		return tx.Append(ctx, audit)
 	})
 	if err != nil {
 		return result, err
@@ -68,7 +76,7 @@ func (s *Service) RecoverAdmin(ctx context.Context, m in.Meta, env, id, confirmI
 	if err != nil {
 		return result, err
 	}
-	if !snapshot.Admin() {
+	if !snapshot.Ready() {
 		return result, domain.Fail("INVALID_USER_STATE")
 	}
 	hash, err := s.newHash(ctx, password, snapshot.Username)
@@ -81,7 +89,14 @@ func (s *Service) RecoverAdmin(ctx context.Context, m in.Meta, env, id, confirmI
 			return e
 		}
 		before := users[id]
-		if !before.Admin() || before.AuthVersion != snapshot.AuthVersion {
+		if _, e = s.open(ctx, tx); e != nil {
+			return e
+		}
+		qualified, e := tx.Maintainer(id)
+		if e != nil {
+			return e
+		}
+		if !qualified || !before.Ready() || before.AuthVersion != snapshot.AuthVersion {
 			return domain.Fail("INVALID_USER_STATE")
 		}
 		after, e := changeHash(tx, before, hash)
@@ -153,7 +168,7 @@ func (s *Service) SetPassword(ctx context.Context, m in.Meta, token, next string
 func (s *Service) ChangePassword(ctx context.Context, m in.Meta, current, next string) (err error) {
 	id := m.Principal.User.ID
 	defer s.failed(ctx, m, in.ChangePassword, id, &err)
-	if err = s.authorize(m.Principal, in.ChangePassword, id); err != nil {
+	if err = checkPrincipal(m.Principal, in.ChangePassword); err != nil {
 		return err
 	}
 	current = s.passwords.Normalize(current)
@@ -180,7 +195,15 @@ func (s *Service) ChangePassword(ctx context.Context, m in.Meta, current, next s
 		if e != nil {
 			return e
 		}
-		if e = s.recheck(m, users, in.ChangePassword, id); e != nil {
+		v, e := s.open(ctx, tx)
+		if e != nil {
+			return e
+		}
+		r, e := v.browser(m.Principal, users[id])
+		if e == nil && !r.allows(methodPermissions[in.ChangePassword]) {
+			return domain.Fail("FORBIDDEN")
+		}
+		if e != nil {
 			return e
 		}
 		before := users[id]
@@ -211,5 +234,5 @@ func changeHash(tx out.Tx, before domain.User, hash string) (domain.User, error)
 	if err = tx.Revoke(after.ID); err != nil {
 		return after, err
 	}
-	return after, requireAdmin(tx)
+	return after, nil
 }

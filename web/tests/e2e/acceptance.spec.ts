@@ -1,8 +1,8 @@
 import { expect, test, type Page } from '@playwright/test'
 import { randomText, record } from '../isolated'
 import {
-  adminPassword, button, createUser, db, device, field, grantField, heading, invalidated,
-  login, monitor, nav, noSession, operation, read, row, screenshot, search, setPassword, state,
+  adminPassword, assignRole, button, createUser, db, device, field, grantField, heading, invalidated,
+  login, monitor, nav, noSession, operation, read, review, row, screenshot, search, setPassword, state,
 } from './ui'
 
 test.afterAll(() => db.end())
@@ -17,15 +17,16 @@ async function verifyPrivateStorage(page: Page, secrets: string[]) {
   expect(safe).toBe(true)
 }
 
-test('F03 · 从唯一管理员到普通用户全生命周期', async ({ browser }) => {
-  const a = await device(browser), u = await device(browser), other = await device(browser)
-  const { samples, errors } = monitor([a, u, other], browser)
+test('F03 · 从首位账号到普通用户全生命周期', async ({ browser, context }) => {
+  const a = await device(browser), u = await context.newPage(), other = await device(browser)
+  const direct = await context.newPage()
+  const { samples, errors } = monitor([a, u, other, direct], browser)
   const engine = browser.browserType().name()
   record('engines', { browser: engine, version: browser.version() })
   const first = randomText(), replacement = randomText(), final = randomText()
   const username = 'member.flow'
   let token: string
-  await test.step('A04 A09 W01 W12 · 受保护地址登录返回，刷新后只有首位管理员', async () => {
+  await test.step('A04 A09 W01 W12 · 受保护地址登录返回，刷新后只有首位账号', async () => {
     await a.goto('/system/users')
     await expect(heading(a, '登录工作台')).toBeVisible()
     await a.reload()
@@ -106,21 +107,40 @@ test('F03 · 从唯一管理员到普通用户全生命周期', async ({ browser
     await login(u, username, first)
   })
 
-  await test.step('U11 W02 · 提升再降级，分别检查菜单和服务端权限', async () => {
-    await operation(a, '设为管理员', username)
-    await state(username, 6, 4)
-    await invalidated(u)
-    await login(u, username, first)
-    await nav(u, '用户管理').click()
-    await expect(row(u, username)).toBeVisible()
-    expect(await read(u, '/users')).toBe(200)
-    await operation(a, '降为普通用户', username)
-    await state(username, 7, 5)
-    expect(await read(u, '/users')).toBe(401)
-    await invalidated(u)
-    await login(u, username, first)
-    await expect(nav(u, '用户管理')).toHaveCount(0)
+  await test.step('U11 W02 A09 · 绑定独立审计角色，原会话立即增加、撤销菜单和服务端权限', async () => {
+    const detail = new URL(a.url()).pathname
+    await assignRole(a, username, '授权变更查阅', ['identity.audit.authorization.read'])
+    await state(username, 5, 3)
+    await nav(u, '个人账号').click()
+    const refreshed = u.waitForResponse(response => response.url().endsWith('/auth/me'))
+    await button(u, '刷新资料').click()
+    expect((await refreshed).status()).toBe(200)
+    await expect(nav(u, '权限审计')).toBeVisible()
+    await nav(u, '权限审计').click()
+    await expect(u).toHaveURL(/[/]system[/]audits$/)
+    await expect(u.getByRole('combobox', { name: '事件类别' }).locator('option')).toHaveCount(1)
+    await expect(u.getByRole('row').nth(1)).toContainText('CreateGrant')
+    await u.getByRole('link', { name: 'CreateGrant', exact: true }).first().click()
+    await expect(heading(u, '审计详情')).toBeVisible()
+    expect(await read(u, '/authorization/audits?category=AUDIT_CATEGORY_SECURITY')).toBe(403)
     expect(await read(u, '/users')).toBe(403)
+    await direct.goto('/system/audits')
+    await expect(direct.getByRole('row').nth(1)).toContainText('CreateGrant')
+    await button(a, '撤销').click()
+    await field(a, '变更事由').fill('回收查阅资格')
+    await review(a)
+    await expect(a.getByRole('dialog')).toHaveCount(0)
+    await state(username, 5, 3)
+    expect(await read(u, '/auth/me')).toBe(200)
+    expect(await read(u, '/authorization/audits?category=AUDIT_CATEGORY_AUTHORIZATION')).toBe(403)
+    await u.getByRole('link', { name: '返回审计列表' }).click()
+    await expect(heading(u, '403 · 无权访问此页面')).toBeVisible()
+    await expect(nav(u, '权限审计')).toHaveCount(0)
+    await direct.reload()
+    await expect(heading(direct, '403 · 无权访问此页面')).toBeVisible()
+    await expect(nav(direct, '权限审计')).toHaveCount(0)
+    await direct.close()
+    await a.goto(detail)
   })
 
   await test.step('U15 · 强退两台设备后原密码仍可使用', async () => {
@@ -130,7 +150,7 @@ test('F03 · 从唯一管理员到普通用户全生命周期', async ({ browser
     await other.reload()
     await expect(heading(other, '403 · 无权访问此页面')).toBeVisible()
     await operation(a, '强退全部设备', username)
-    await state(username, 8, 6)
+    await state(username, 6, 4)
     await Promise.all([invalidated(u), invalidated(other)])
     await login(u, username, first)
     await login(other, username, first)
@@ -138,13 +158,13 @@ test('F03 · 从唯一管理员到普通用户全生命周期', async ({ browser
 
   await test.step('U13 A11 · 重置、设密、改密，重放旧凭证、密码和会话', async () => {
     await operation(a, '重置密码', username)
-    await state(username, 9, 7)
+    await state(username, 7, 5)
     const latest = await grantField(a).inputValue()
     await button(a, '关闭凭证').click()
     await Promise.all([invalidated(u), invalidated(other)])
     await login(u, username, first, false)
     await setPassword(u, latest, replacement)
-    await state(username, 10, 8)
+    await state(username, 8, 6)
     await login(u, username, replacement)
     await nav(u, '个人账号').click()
     await field(u, '当前密码').fill(replacement)
@@ -152,7 +172,7 @@ test('F03 · 从唯一管理员到普通用户全生命周期', async ({ browser
     await field(u, '确认新密码').fill(final)
     await button(u, '修改密码').click()
     await expect(heading(u, '登录工作台')).toBeVisible()
-    await state(username, 11, 9)
+    await state(username, 9, 7)
     await noSession(u.context())
     await login(u, username, replacement, false)
     await setPassword(other, latest, final, false)
@@ -162,7 +182,7 @@ test('F03 · 从唯一管理员到普通用户全生命周期', async ({ browser
     await button(u, '退出登录').press('Enter')
     await expect(heading(u, '登录工作台')).toBeVisible()
     await noSession(u.context())
-    await state(username, 11, 9)
+    await state(username, 9, 7)
   })
 
   await test.step('S08 S12 F03 · 跨设备核对最终资料、成功与失败事件、操作编号', async () => {
@@ -170,7 +190,7 @@ test('F03 · 从唯一管理员到普通用户全生命周期', async ({ browser
     await expect(a.getByText('已设密', { exact: true })).toBeVisible()
     await expect(a.getByText('从未登录', { exact: true })).toHaveCount(0)
     await expect(a.getByText('fictional@example.test')).toBeVisible()
-    for (const s of samples.filter(sample => sample.operation && !sample.endpoint.endsWith('/authorization/preview'))) {
+    for (const s of samples.filter(sample => sample.operation && !/\/(preview|validate|inspect)$/.test(sample.endpoint))) {
       expect(!!s.id).toBe(true)
       const result = await db.query(
         'SELECT action,result,reason FROM audit_logs WHERE request_id=$1 AND client_request_id=$2',

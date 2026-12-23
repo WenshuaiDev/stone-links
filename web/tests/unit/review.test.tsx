@@ -21,7 +21,7 @@ function setup() {
   const user = create(UserSchema, { id })
   const fetch = vi.fn(async () => new Response(JSON.stringify({ preview: {
     previewToken: crypto.randomUUID(), expiresAt: new Date(Date.now() + 10000).toISOString(),
-    authorizationVersion: '9007199254740993', added: [], removed: [], affectedSubjects: '1',
+    authorizationVersion: '9007199254740993', added: [], removed: [], effectiveAdded: [], effectiveRemoved: [], affectedSubjects: '1',
     affectedGrants: '1', affectedObjects: '0', warnings: [], requiresRebind: [],
   } }), { status: 200, headers: { 'X-Request-Id': crypto.randomUUID(), 'Content-Type': 'application/protojson' } }))
   vi.stubGlobal('fetch', fetch)

@@ -52,3 +52,15 @@ func AuditFrom(ctx context.Context) AuditContext {
 	v, _ := ctx.Value(auditKey{}).(AuditContext)
 	return v
 }
+
+type browserSessionKey struct{}
+
+// WithBrowserSession carries server-verified issuance facts through the
+// module call. The action is still resolved inside Execute.
+func WithBrowserSession(ctx context.Context, p Principal) context.Context {
+	return context.WithValue(ctx, browserSessionKey{}, p)
+}
+func BrowserSession(ctx context.Context) (Principal, bool) {
+	p, ok := ctx.Value(browserSessionKey{}).(Principal)
+	return p, ok
+}

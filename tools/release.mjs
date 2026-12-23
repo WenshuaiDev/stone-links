@@ -2,17 +2,37 @@ import {preview} from "./access.mjs"
 import {run,rows,login,check,send} from "./http.mjs"
 await run(async()=>{
  const a=await login("ops.release")
- check(a.user.platformAdmin && a.user.username==="ops.release","CLI administrator login")
- const roles=await send("GET","/roles",undefined,a)
- check(roles.value.roles.length===2&&roles.value.roles.every(x=>x.type==="ROLE_TYPE_BUILTIN"),"builtins")
- const permissions=await send("GET","/permissions?pageSize=100",undefined,a)
- check(permissions.value.permissions.length===29&&permissions.value.permissions.every(p=>p.module==="identity"),"base catalog")
+ check(a.user.username==="ops.release","CLI first login")
+ const catalog=async path=>{
+  const values=[]
+  for(let page=1;;page++){
+   const {value}=await send("GET","/"+path+"?pageSize=100&page="+page,undefined,a)
+   check(value[path].length,"empty directory page")
+   values.push(...value[path])
+   if(BigInt(values.length)>=BigInt(value.total))return values
+  }
+ }
+ const roles=await catalog("roles"),permissions=await catalog("permissions")
+ const stored=await rows(`select r.id,r.version,r.code,array_agg(p.code order by p.code) as actions
+ from roles r join role_permissions rp on rp.role_id=r.id and rp.retired_at is null
+ join permissions p on p.id=rp.permission_id and p.status='ACTIVE'
+ where r.type='BUILTIN' and r.status='ENABLED' group by r.id`)
+ check(stored.length===roles.length&&roles.every(x=>x.type==="ROLE_TYPE_BUILTIN"),"installed definitions")
+ for(const expected of stored){
+  const {value}=await send("GET","/roles/"+expected.id+"/permissions",undefined,a)
+  check(value.role.code===expected.code&&value.role.version===expected.version&&
+   JSON.stringify(value.permissions.map(p=>p.code).sort())===JSON.stringify(expected.actions.sort()),"role associations")
+ }
+ const defined=await rows("select code from permissions where status='ACTIVE'")
+ check(permissions.length===defined.length&&permissions.every(p=>p.module==="identity"&&defined.some(x=>x.code===p.code)),"base catalog")
  const [counts]=await rows(`select (select count(*) from users)::int as users,
-  (select count(*) from grants g join roles r on r.id=g.role_id where g.user_id=$1 and g.kind='ADMIN'
-   and g.status='ACTIVE' and g.valid_until is null and r.code='identity.admin')::int as admins,
+  (select count(*) from grants g join roles r on r.id=g.role_id where g.user_id=$1 and r.status='ENABLED'
+   and g.status='ACTIVE' and g.valid_until is null and g.accepted_role_version=r.version)::int as bindings,
   (select count(*) from audit_logs where target_id=$1 and source='CLI' and action='BootstrapAdmin'
    and category='AUTHORIZATION' and result='SUCCESS')::int as audits`,[a.user.id])
- check(counts.users===1&&counts.admins===1&&counts.audits===1,"CLI role and audit")
+ check(counts.users===1&&counts.bindings>0&&counts.bindings===a.user.roles.length&&counts.audits===1,"CLI bindings and audit")
+ const effective=(await send("GET","/auth/me",undefined,a)).value.session.permissions
+ for(const code of ["identity.user.read","identity.grant.create","identity.grant.manage_protected"])check(effective.includes(code),"maintenance capability")
  const isolated=(await send("POST","/roles",{name:"目录隔离核验"},a)).value.role
  for(const module of ["sample_a","sample_b"]){
   await preview(a,"SetRolePermissions",isolated.id,{expectedVersion:isolated.version,permissionCodes:[module+".record.read"],reason:"未登记权限"},400)
@@ -22,5 +42,5 @@ await run(async()=>{
  }
  const after=(await send("GET","/roles/"+isolated.id,undefined,a)).value.role
  check(after.version==="1"&&after.permissionCount===0,"unknown permission changed state")
- console.log("P03 P04 P05 P06 live release 29 actions, 2 roles, 1 administrator, 0 fixture endpoints")
+ console.log("P03 P04 P05 P06 live release",permissions.length,"actions",roles.length,"roles",counts.bindings,"initial bindings, 0 fixture endpoints")
 })

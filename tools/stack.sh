@@ -31,7 +31,7 @@ init_volumes(){
 # Each job uses its own credentials. A failed sync stops deployment before serve.
 migrate_and_sync(){
   compose run -T --rm --no-deps migrate
-  compose run -T --rm --no-deps catalog
+  compose run -T --rm --no-deps -e "RETIRE_MODULES=${RETIRE_MODULES:-}" -e "RETIRE_ROLES=${RETIRE_ROLES:-}" catalog
 }
 database_up(){
   init_volumes

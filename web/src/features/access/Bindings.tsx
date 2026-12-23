@@ -6,21 +6,22 @@ import { api, useIdentityKey } from '@/app/session'
 import { Problem } from '@/components/Feedback'
 import { Button } from '@/components/ui'
 import { BindingMode, BindingSchema, type Binding } from '@/gen/identity/v1/grant_pb'
-import { ParameterType, RiskLevel, type Permission, type SubjectSummary } from '@/gen/identity/v1/permission_pb'
-import { ConditionGroupSchema, ConditionSchema, ParametersSchema, type Condition, type Intent, type ScopeDefinition } from '@/gen/identity/v1/scope_pb'
+import type { BindingCandidate } from '@/gen/identity/v1/role_pb'
+import { ParameterType, SubjectKind, type SubjectSummary } from '@/gen/identity/v1/permission_pb'
+import { ConditionGroupSchema, ConditionSchema, ParametersSchema, type Condition, type ScopeDefinition } from '@/gen/identity/v1/scope_pb'
 import { routes } from '@/lib/client'
-import { ParameterEditor } from './Editors'
+import { ParameterEditor, type BindingIntent } from './Editors'
 import { collect } from './Shared'
-import { describe, subjectRef, supported, validParameters } from './values'
+import { describe, selection, subjectRef, supported, validParameters } from './values'
 
-export function useDefinitions(permissions: Permission[], intent: Intent) {
+export function useDefinitions(permissions: BindingCandidate[], purpose: BindingIntent) {
   const identity = useIdentityKey()
   const scoped = permissions.filter(p => p.scopeRequired)
   const queries = useQueries({
     queries: scoped.map(({ code }) => ({
-      queryKey: ['definitions', ...identity, code, intent],
+      queryKey: ['definitions', ...identity, code, purpose],
       queryFn: ({ signal }: { signal: AbortSignal }) => collect<ScopeDefinition>(async page => {
-        const data = await api(routes.listScopeDefinitions, { page, pageSize: 100, intent, permissionCode: code }, signal, true)
+        const data = await api(routes.listScopeDefinitions, { page, pageSize: 100, ...purpose, permissionCode: code }, signal, true)
         return { items: data.definitions, total: data.total }
       }),
     })),
@@ -33,21 +34,39 @@ function blank() {
   return create(ConditionGroupSchema, { conditions: [{}] })
 }
 
-export function buildBindings(permissions: Permission[], initial: Binding[] = []) {
+export function buildBindings(permissions: BindingCandidate[], initial: Binding[] = []) {
   return permissions.map(permission => {
-    const old = initial.find(b => b.permissionCode === permission.code)
+    const old = initial.find(b => b.rolePermissionId === permission.rolePermissionId && b.permissionCode === permission.code)
     return old ?? create(BindingSchema, {
-      permissionCode: permission.code, mode: permission.scopeRequired ? BindingMode.SCOPED : BindingMode.UNSPECIFIED,
+      rolePermissionId: permission.rolePermissionId, permissionCode: permission.code,
+      mode: permission.scopeRequired ? BindingMode.SCOPED : BindingMode.GLOBAL,
       groups: permission.scopeRequired ? [blank()] : [],
     })
   })
 }
 
-export function validBindings(permissions: Permission[], bindings: Binding[], definitions: Map<string, ScopeDefinition[]>) {
+// The draft carries only scoped association IDs and their restrictions.
+// Action codes, global permissions and versions come from the chosen role.
+export function draftScopes(bindings: Binding[]) {
+  return bindings.filter(b => b.mode === BindingMode.SCOPED)
+    .map(({ rolePermissionId, groups }) => ({ rolePermissionId, groups }))
+}
+
+// R27 cannot infer the receiver(s) of a new grant. Do not put them in
+// the shared options cache or send them as additional request fields.
+export function recipientRestrictions(subjects: SubjectSummary[]) {
+  const users = new Set(subjects.filter(s => s.kind === SubjectKind.USER && s.issuer === 'identity').map(s => s.id))
+  return (scopeCode: string) => scopeCode === 'identity.user.by_id' ? users : undefined
+}
+
+type Restrictions = ReturnType<typeof recipientRestrictions>
+
+export function validBindings(permissions: BindingCandidate[], bindings: Binding[], definitions: Map<string, ScopeDefinition[]>,
+  restricted?: Restrictions) {
   if (!bindings.length || bindings.length !== permissions.length) return false
   return bindings.every((b, i) => {
     const permission = permissions[i]
-    if (!permission || permission.code !== b.permissionCode) return false
+    if (!permission || !b.rolePermissionId || permission.rolePermissionId !== b.rolePermissionId || permission.code !== b.permissionCode) return false
     if (!permission.scopeRequired) return b.mode === BindingMode.GLOBAL && b.groups.length === 0
     const defs = definitions.get(permission.code)
     return b.mode === BindingMode.SCOPED && b.groups.length > 0 && b.groups.length <= 10 && b.groups.every(group =>
@@ -55,12 +74,14 @@ export function validBindings(permissions: Permission[], bindings: Binding[], de
       new Set(group.conditions.map(c => c.scopeCode)).size === group.conditions.length &&
       group.conditions.every(c => {
         const d = defs?.find(d => d.code === c.scopeCode && d.version === c.scopeVersion)
+        const unavailable = restricted?.(c.scopeCode)
+        if (unavailable && selection(c.parameters).some(id => unavailable.has(id))) return false
         return !!d && supported(d) && validParameters(d.parameterType, c.parameters, d)
       }))
   })
 }
 
-export async function validateBindings(bindings: Binding[], intent: Intent, subjects: SubjectSummary[],
+export async function validateBindings(bindings: Binding[], purpose: BindingIntent, subjects: SubjectSummary[],
   failed: (location: string, error: unknown) => void, signal: AbortSignal) {
   // R28 gives field-level feedback. R39 validates the entire batch, including
   // every receiver and each dependency against a single consistent state.
@@ -72,7 +93,7 @@ export async function validateBindings(bindings: Binding[], intent: Intent, subj
         const location = binding.permissionCode + ' · 第 ' + (groupIndex + 1) + ' 组 · 条件 ' + (index + 1)
         try {
           const response = await api(routes.validateScope, { code: leaf.scopeCode, change: {
-            intent, permissionCode: binding.permissionCode, scopeVersion: leaf.scopeVersion, parameters: leaf.parameters, subject,
+            ...purpose, permissionCode: binding.permissionCode, scopeVersion: leaf.scopeVersion, parameters: leaf.parameters, subject,
           } }, signal)
           descriptions.push([location, response.description, ...response.warnings].join('　'))
         } catch (e) {
@@ -95,9 +116,9 @@ export function BindingSummary({ bindings }: { bindings: Binding[] }) {
   </div>
 }
 
-function ConditionEditor({ leaf, index, definitions, taken, code, intent, change, remove }: {
+function ConditionEditor({ leaf, index, definitions, taken, code, purpose, unavailable, change, remove }: {
   leaf: Condition; index: number; definitions: ScopeDefinition[]; taken: string[]
-  code: string; intent: Intent; change(v: Condition): void; remove(): void
+  code: string; purpose: BindingIntent; unavailable?: ReadonlySet<string>; change(v: Condition): void; remove(): void
 }) {
   const errorId = useId()
   const definition = definitions.find(d => d.code === leaf.scopeCode && d.version === leaf.scopeVersion)
@@ -123,16 +144,16 @@ function ConditionEditor({ leaf, index, definitions, taken, code, intent, change
     {definition && <>
       <p className="hint">{definition.description}{definition.dynamic && ' 将来符合条件的新对象也会匹配。'}</p>
       <ParameterEditor key={definition.code} definition={definition} value={leaf.parameters}
-        change={parameters => change({ ...leaf, parameters })} permissionCode={code} intent={intent} />
+        change={parameters => change({ ...leaf, parameters })} permissionCode={code} purpose={purpose} unavailable={unavailable} />
       {leaf.parameters && !validParameters(definition.parameterType, leaf.parameters, definition) &&
         <p className="note">参数不符合范围要求，请检查数量、格式和上下界。</p>}
     </>}
   </div>
 }
 
-export function BindingEditor({ permissions, bindings, intent, definitions, change }: {
-  permissions: Permission[]; bindings: Binding[]; intent: Intent
-  definitions: ReturnType<typeof useDefinitions>; change(values: Binding[]): void
+export function BindingEditor({ permissions, bindings, purpose, definitions, restricted, change }: {
+  permissions: BindingCandidate[]; bindings: Binding[]; purpose: BindingIntent
+  definitions: ReturnType<typeof useDefinitions>; restricted?: Restrictions; change(values: Binding[]): void
 }) {
   const [reuse, setReuse] = useState<Record<string, string>>({})
   const update = (index: number, binding: Binding) => change(bindings.map((b, i) => i === index ? binding : b))
@@ -147,11 +168,9 @@ export function BindingEditor({ permissions, bindings, intent, definitions, chan
         update(i, { ...binding, groups: binding.groups.map((g, j) => index === j ? { ...g, conditions } : g) })
       const sources = permissions.filter(op => op.code !== p.code && p.scopeDomain && op.scopeDomain === p.scopeDomain)
       return <fieldset key={p.code} aria-label={p.code} className="grant-binding space-y-4 rounded-2xl border p-3">
-        <legend className="px-2 font-semibold">{p.name}　{p.riskLevel !== RiskLevel.NORMAL && <span className="tag bg-red-50 text-destructive">高风险</span>}</legend>
-        <p className="hint">{p.code} · {p.scopeDomain || '全局'}{p.dependencies.length ? ' · 依赖 ' + p.dependencies.join('、') : ''}</p>
-        {!p.scopeRequired ? <label className="choice"><input type="checkbox" checked={binding.mode === BindingMode.GLOBAL}
-          onChange={e => update(i, { ...binding, mode: e.target.checked ? BindingMode.GLOBAL : BindingMode.UNSPECIFIED })} />
-          允许此全局操作</label> : <>
+        <legend className="px-2 font-semibold">{p.name}</legend>
+        <p className="hint">{p.code} · {p.scopeDomain || '全局操作，随角色一并授予'}</p>
+        {p.scopeRequired && <>
           {!!sources.length && <div className="flex flex-wrap items-center gap-2">
             <select className="w-auto max-w-full" aria-label="复用范围来源" value={reuse[p.code] ?? ''}
               onChange={e => setReuse({ ...reuse, [p.code]: e.target.value })}>
@@ -166,7 +185,8 @@ export function BindingEditor({ permissions, bindings, intent, definitions, chan
           {binding.groups.map((g, j) => <div className="space-y-2" key={j}>
             <div className="toolbar"><h3>{j ? '或 · ' : ''}第 {j + 1} 组</h3>
               <Button size="sm" variant="link" className="text-destructive" onClick={() => update(i, { ...binding, groups: binding.groups.filter((_, n) => n !== j) })}>删除组</Button></div>
-            {g.conditions.map((leaf, k) => <ConditionEditor leaf={leaf} index={k} definitions={defs} code={p.code} intent={intent} key={k}
+            {g.conditions.map((leaf, k) => <ConditionEditor leaf={leaf} index={k} definitions={defs} code={p.code} purpose={purpose} key={k}
+              unavailable={restricted?.(leaf.scopeCode)}
               taken={g.conditions.filter((_, n) => n !== k).map(c => c.scopeCode)}
               change={v => updateGroup(j, g.conditions.map((c, n) => n === k ? v : c))}
               remove={() => updateGroup(j, g.conditions.filter((_, n) => n !== k))} />)}

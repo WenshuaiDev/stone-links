@@ -5,7 +5,8 @@ import { idPattern } from './client'
 export function requirement(path: string): string[] | undefined {
   if (path === '/' || path === '/account') return ['identity.self.read']
   if (path === '/account/permissions') return ['identity.self.permissions']
-  if (path === '/system/grants/inspect') return ['identity.grant.simulate']
+  if (path === '/system/grants/inspect') return ['identity.grant.simulate', 'identity.grant.inspect']
+  if (path === '/system/roles/new') return ['identity.role.create']
   if (path === '/system/grants/new') return ['identity.grant.create']
   const [, section, module, id, action, ...rest] = path.split('/')
   if (!path.startsWith('/') || rest.length || (id !== undefined && !idPattern.test(id))) return
@@ -14,7 +15,7 @@ export function requirement(path: string): string[] | undefined {
     if (entry) return [entry.permission]
   }
   if (section !== 'system') return
-  if (module === 'grants' && action === 'edit') return ['identity.grant.update']
+  if (module === 'grants' && action === 'edit') return ['identity.grant.read', 'identity.grant.update']
   if (action !== undefined) return
   switch (module) {
     case 'users': return ['identity.user.read']
@@ -25,9 +26,16 @@ export function requirement(path: string): string[] | undefined {
 }
 
 export const protectedPath = (path: string) => !!requirement(path)
-export const permitted = (path: string, permissions: readonly string[]) =>
-  requirement(path)?.some(op => permissions.includes(op)) ?? false
+export function permitted(path: string, permissions: readonly string[]) {
+  const required = requirement(path)
+  if (!required) return false
+  const has = (code: string) => permissions.includes(code)
+  return path.endsWith('/edit') ? required.every(has) : required.some(has)
+}
 
 export function landingPath(returnTo: string | null, permissions: readonly string[]) {
-  return returnTo && permitted(returnTo, permissions) ? returnTo : '/'
+  if (returnTo && permitted(returnTo, permissions)) return returnTo
+  return ['/', '/system/users', '/system/roles', '/system/roles/new', '/system/grants', '/system/grants/new',
+    '/system/grants/inspect', '/system/audits', '/account/permissions', ...extensions().map(e => '/extensions/' + e.namespace)]
+    .find(path => permitted(path, permissions))
 }

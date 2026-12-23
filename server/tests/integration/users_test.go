@@ -10,6 +10,7 @@ import (
 
 	"github.com/google/uuid"
 
+	"stone-links/server/internal/access"
 	"stone-links/server/internal/modules/identity/domain"
 	in "stone-links/server/internal/modules/identity/port/inbound"
 )
@@ -17,13 +18,9 @@ import (
 func TestU01U02U03U05Users(t *testing.T) {
 	f := newFixture(t)
 	f.bootstrap()
-	for _, role := range []string{domain.Member, domain.Admin} {
-		name := "member"
-		if role == domain.Admin {
-			name = "other-admin"
-		}
-		u, token := f.create("  "+strings.ToUpper(name)+"  ", role)
-		if u.Username != name || u.Role != role || u.Status != domain.Enabled || u.PasswordSet || u.Email != "" || u.Phone != "" || len(token) != 43 {
+	for _, name := range []string{"member", "other-admin"} {
+		u, token := f.create("  " + strings.ToUpper(name) + "  ")
+		if u.Username != name || u.Status != domain.Enabled || u.PasswordSet || u.Email != "" || u.Phone != "" || len(token) != 43 {
 			t.Fatal("wrong create state")
 		}
 		f.versions(u.ID, 1, 1)
@@ -42,7 +39,7 @@ func TestU01U02U03U05Users(t *testing.T) {
 		f.login(name, initialPassword)
 		_, err = f.service.DisableUser(ctx, next(f.admin), u.ID, 2)
 		check(t, err)
-		_, grant, err := f.createWithIdentity(next(f.admin), in.Create{Username: strings.ToUpper(name), DisplayName: "重复", Role: role})
+		_, grant, err := f.service.CreateUser(ctx, next(f.admin), in.Create{Username: strings.ToUpper(name), DisplayName: "重复"})
 		expect(t, err, "USERNAME_TAKEN")
 		if grant.Token != "" {
 			t.Fatal("duplicate issued token")
@@ -56,7 +53,7 @@ func TestU01U02U03U05Users(t *testing.T) {
 		{"    ", "甲", "INVALID_ARGUMENT"}, {"empty", "", "INVALID_ARGUMENT"}, {"long", strings.Repeat("李", 65), "INVALID_ARGUMENT"},
 		{"bad", "王\n", "INVALID_ARGUMENT"},
 	} {
-		_, _, err := f.service.CreateUser(ctx, next(f.admin), in.Create{Username: v.name, DisplayName: v.display, Role: domain.Member})
+		_, _, err := f.service.CreateUser(ctx, next(f.admin), in.Create{Username: v.name, DisplayName: v.display})
 		expect(t, err, v.want)
 	}
 }
@@ -167,22 +164,14 @@ func TestU09U10U11StatusAndRoles(t *testing.T) {
 	f.versions(f.u.ID, 3, 2)
 	f.invalid(f.member)
 	f.member = f.login(f.u.Username, initialPassword)
-	for i, role := range []string{domain.Admin, domain.Member} {
-		_, err = f.setAdmin(next(f.admin), f.u.ID, int64(i+3), role)
-		check(t, err)
-		f.versions(f.u.ID, int64(i+4), int64(i+3))
-		f.invalid(f.member)
-		f.member = f.login(f.u.Username, initialPassword)
-		if f.member.Principal.User.Role != role {
-			t.Fatal("wrong role")
-		}
-		_, err = f.service.Authenticate(ctx, f.member, in.ListUsers, "")
-		if i == 0 {
-			check(t, err)
-		} else {
-			expect(t, err, "FORBIDDEN")
-		}
-	}
+	role := f.role("观察权限", access.UserRead)
+	bound := f.commit(grantTo(role, f.u.ID, usersBy(access.UserRead, access.AllUsers))).Grant
+	f.auth(f.member, in.ListUsers, "")
+	check(t, f.revokeAs(next(f.admin), bound.ID))
+	f.versions(f.u.ID, 3, 2)
+	f.auth(f.member, in.GetMe, "")
+	_, err = f.service.Authenticate(ctx, next(f.member), in.ListUsers, "")
+	expect(t, err, "FORBIDDEN")
 	_, err = f.service.DisableUser(ctx, next(f.admin), f.p.ID, 1)
 	check(t, err)
 	expect(t, f.service.SetPassword(ctx, meta(), f.grant, initialPassword), "INVALID_PASSWORD_TOKEN")
@@ -199,7 +188,7 @@ func TestU09U10U11StatusAndRoles(t *testing.T) {
 func TestU12S01S02S03S11Authorization(t *testing.T) {
 	f := d1(t)
 	for _, target := range []string{f.a.ID, f.d.ID, f.u.ID, uuid.NewString()} {
-		for _, action := range []string{in.GetUser, in.ListUsers, in.CreateUser, in.UpdateUser, in.ResetPassword, in.SetPlatformAdmin, in.EnableUser, in.DisableUser, in.RevokeUserSessions, "Unregistered"} {
+		for _, action := range []string{in.GetUser, in.ListUsers, in.CreateUser, in.UpdateUser, in.ResetPassword, in.EnableUser, in.DisableUser, in.RevokeUserSessions, "Unregistered"} {
 			for _, m := range []in.Meta{meta(), {SID: random()}} {
 				_, err := f.service.Authenticate(ctx, m, action, target)
 				expect(t, err, "SESSION_INVALID")
@@ -212,21 +201,21 @@ func TestU12S01S02S03S11Authorization(t *testing.T) {
 			}
 		}
 	}
-	for _, action := range []string{in.ResetPassword, in.SetPlatformAdmin, in.EnableUser, in.DisableUser} {
-		_, err := f.service.Authenticate(ctx, next(f.admin), action, f.a.ID)
-		expect(t, err, "SELF_OPERATION_FORBIDDEN")
-	}
+	_, selfErr := f.service.DisableUser(ctx, next(f.admin), f.a.ID, 1)
+	expect(t, selfErr, "SELF_OPERATION_FORBIDDEN")
+	_, _, selfErr = f.service.ResetPassword(ctx, next(f.admin), f.a.ID, 1)
+	expect(t, selfErr, "SELF_OPERATION_FORBIDDEN")
+	_, selfErr = f.enable(next(f.admin), f.a.ID, 1)
+	expect(t, selfErr, "SELF_OPERATION_FORBIDDEN")
 	_, err := f.enable(next(f.admin), f.u.ID, 1)
 	expect(t, err, "INVALID_USER_STATE")
 	_, err = f.service.DisableUser(ctx, next(f.admin), f.d.ID, 1)
 	expect(t, err, "INVALID_USER_STATE")
 	_, err = f.service.DisableUser(ctx, next(f.admin), f.d.ID, 2)
 	expect(t, err, "VERSION_CONFLICT")
-	_, err = f.setAdmin(next(f.admin), f.u.ID, 1, domain.Member)
-	expect(t, err, "INVALID_USER_STATE")
 	for _, u := range []in.User{f.p, f.h, f.d, f.n} {
-		_, err = f.setAdmin(next(f.admin), u.ID, 1, domain.Admin)
-		expect(t, err, "INVALID_USER_STATE")
+		_, err = f.preview(next(f.admin), grantTo(f.role("临时角色"+u.Username, access.SelfRead), u.ID))
+		expect(t, err, "INVALID_GRANT_STATE")
 		_, err = f.service.RevokeUserSessions(ctx, next(f.admin), u.ID, 1)
 		expect(t, err, "INVALID_USER_STATE")
 		if u.Status == domain.Disabled {
@@ -235,7 +224,7 @@ func TestU12S01S02S03S11Authorization(t *testing.T) {
 		}
 		f.versions(u.ID, 1, 1)
 	}
-	expect(t, domain.ProtectAdmins(0), "LAST_ADMIN")
+
 	f.expectCount(0, "SELECT count(*) FROM users WHERE version<>1 OR auth_version<>1")
 }
 
@@ -294,7 +283,7 @@ func TestU02InvisibleDisplayNames(t *testing.T) {
 	successes := f.count("SELECT count(*) FROM audit_logs WHERE result='SUCCESS'")
 	invalid := []string{"\u034f", "\ufe0f", "\u0301", "\u115f", "\u1160", "\u3164", "\uffa0", "\u2800", "\u034f \ufe0f"}
 	for _, name := range invalid {
-		created, g, err := f.service.CreateUser(ctx, next(f.admin), in.Create{Username: "visible", DisplayName: name, Role: domain.Member})
+		created, g, err := f.service.CreateUser(ctx, next(f.admin), in.Create{Username: "visible", DisplayName: name})
 		expect(t, err, "INVALID_ARGUMENT")
 		if created.ID != "" || g.Token != "" {
 			t.Fatal("rejected name returned a user or credential")
@@ -311,7 +300,7 @@ func TestU02InvisibleDisplayNames(t *testing.T) {
 		t.Fatal("invalid name changed profile")
 	}
 	f.auth(f.member, in.GetMe, "")
-	created, g, err := f.service.CreateUser(ctx, next(f.admin), in.Create{Username: "visible", DisplayName: "e\u0301", Role: domain.Member})
+	created, g, err := f.service.CreateUser(ctx, next(f.admin), in.Create{Username: "visible", DisplayName: "e\u0301"})
 	check(t, err)
 	if created.DisplayName != "e\u0301" || g.Token == "" {
 		t.Fatal("valid combining sequence rejected")
@@ -334,7 +323,7 @@ func TestUS07R10ProjectedIdentity(t *testing.T) {
 		check(t, e)
 		p, e := f.service.Manage(ctx, next(f.admin), "PreviewChange", in.Request{Operation: in.EnableUser, ID: u.ID, ExpectedVersion: disabled.Version})
 		check(t, e)
-		if p.Preview == nil || !slices.Contains(p.Preview.Added, "identity.self.read") || slices.Contains(p.Preview.Added, "identity.user.manage_admin") != (u.Role == domain.Admin) {
+		if p.Preview == nil || !slices.Contains(p.Preview.EffectiveAdded, access.SelfRead) || slices.Contains(p.Preview.EffectiveAdded, access.GrantCreate) != (u.ID == f.b.ID) {
 			t.Fatal("prospective privileges are incorrect")
 		}
 		f.versions(u.ID, 2, 2)
@@ -342,7 +331,7 @@ func TestUS07R10ProjectedIdentity(t *testing.T) {
 		m.PreviewToken = p.Preview.PreviewToken
 		enabled, e := f.service.EnableUser(ctx, m, u.ID, disabled.Version)
 		check(t, e)
-		if enabled.Role != u.Role || enabled.Status != domain.Enabled {
+		if enabled.Status != domain.Enabled {
 			t.Fatal("identity changed on enable")
 		}
 		f.versions(u.ID, 3, 2)

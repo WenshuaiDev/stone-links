@@ -58,7 +58,7 @@ func TestXC01ConcurrentRoleAndGrant(t *testing.T) {
 		}
 		t.Logf("%s winners=%v", op, results)
 	}
-	f.expectCount(1, "SELECT count(*) FROM grants WHERE kind='CUSTOM'")
+	f.expectCount(1, "SELECT count(*) FROM grants WHERE role_id IN (SELECT id FROM roles WHERE type='CUSTOM')")
 	f.expectCount(rev+1, "SELECT revision FROM authorization_state")
 }
 func TestXC02SameVersionRoleGrant(t *testing.T) {
@@ -74,7 +74,7 @@ func TestXC02SameVersionRoleGrant(t *testing.T) {
 		f.expectCount(3, "SELECT version FROM roles WHERE id=?", role.ID)
 		ro := f.role("记录竞争", access.UserRead)
 		g := f.commit(grantTo(ro, f.u.ID, usersBy(access.UserRead, access.AllUsers))).Grant
-		a = f.writeRequest(next(f.admin), f.confirm(in.Request{Operation: "ReplaceGrant", ID: g.ID, ExpectedVersion: 1, Draft: d.Draft{RoleID: ro.ID, ExpectedRoleVersion: 2, ValidFrom: &g.ValidFrom, Bindings: []d.Binding{usersBy(access.UserRead, access.CreatedUsers)}}}))
+		a = f.writeRequest(next(f.admin), f.confirm(in.Request{Operation: "ReplaceGrant", ID: g.ID, ExpectedVersion: 1, Draft: d.Draft{RoleID: ro.ID, ExpectedRoleVersion: 2, ValidFrom: &g.ValidFrom, Scopes: scopesFor(ro, usersBy(access.UserRead, access.CreatedUsers))}}))
 		b = f.writeRequest(next(f.admin), f.confirm(in.Request{Operation: "RevokeGrant", ID: g.ID, ExpectedVersion: 1}))
 		if swap {
 			a, b = b, a
@@ -87,7 +87,7 @@ func TestXC04XC05XC06LockOrder(t *testing.T) {
 	for _, first := range []bool{false, true} {
 		f := d1(t)
 		rw := f.role("并发编辑", access.UserRead, updateCode)
-		x := f.seed("target", d.Member, d.Enabled, true)
+		x := f.seed("target", false, d.Enabled, true)
 		g := f.commit(grantTo(rw, f.u.ID, selected(access.UserRead, x.ID), selected(updateCode, x.ID))).Grant
 		actor := f.auth(f.member, in.UpdateUser, x.ID)
 		edit := func() error {
@@ -110,7 +110,7 @@ func TestXC04XC05XC06LockOrder(t *testing.T) {
 	for _, change := range []string{"expiry", "disable", "role", "target"} {
 		f := d1(t)
 		rw := f.role("锁后重读", access.UserRead, updateCode)
-		x := f.seed("target", d.Member, d.Enabled, true)
+		x := f.seed("target", false, d.Enabled, true)
 		g := f.commit(grantTo(rw, f.u.ID, selected(access.UserRead, x.ID), selected(updateCode, x.ID))).Grant
 		actor := f.auth(f.member, in.UpdateUser, x.ID)
 		blocker := owner.Begin()
@@ -137,7 +137,7 @@ func TestXC04XC05XC06LockOrder(t *testing.T) {
 		case "role":
 			check(t, blocker.Exec("UPDATE roles SET status='DISABLED',version=version+1 WHERE id=?", rw.ID).Error)
 		case "target":
-			check(t, blocker.Exec("INSERT INTO grants(subject_kind,issuer,subject_id,user_id,role_id,kind,status) SELECT 'USER','identity',?,?,id,'ADMIN','ACTIVE' FROM roles WHERE code='identity.admin'", x.ID, x.ID).Error)
+			check(t, blocker.Exec("INSERT INTO grants(subject_kind,issuer,subject_id,user_id,role_id,accepted_role_version,status,remark) SELECT 'USER','identity',?,?,r.id,r.version,'ACTIVE','目标保护' FROM roles r JOIN role_permissions rp ON rp.role_id=r.id JOIN permissions p ON p.id=rp.permission_id WHERE p.protect_target AND rp.retired_at IS NULL LIMIT 1", x.ID, x.ID).Error)
 		}
 		check(t, blocker.Commit().Error)
 		expect(t, <-done, want)
@@ -185,7 +185,7 @@ func TestXC10FaultsAndGR11GR12Batch(t *testing.T) {
 	ro := f.role("批量测试", access.UserRead)
 	var subjects []in.Subject
 	for i := range 50 {
-		u := f.seed(fmt.Sprintf("batch-%03d", i), d.Member, d.Enabled, true)
+		u := f.seed(fmt.Sprintf("batch-%03d", i), false, d.Enabled, true)
 		subjects = append(subjects, d.UserSubject(u.ID))
 	}
 	q := grantTo(ro, f.u.ID, usersBy(access.UserRead, access.AllUsers))
@@ -210,8 +210,8 @@ func TestXC10FaultsAndGR11GR12Batch(t *testing.T) {
 		_, e := f.service.Manage(ctx, next(f.admin), q.Operation, ticket)
 		restore()
 		expect(t, e, "DEPENDENCY_UNAVAILABLE")
-		f.expectCount(0, "SELECT count(*) FROM grants WHERE kind='CUSTOM'")
-		f.expectCount(0, "SELECT count(*) FROM grant_scope_groups")
+		f.expectCount(0, "SELECT count(*) FROM grants WHERE role_id IN (SELECT id FROM roles WHERE type='CUSTOM')")
+		f.expectCount(0, "SELECT count(*) FROM grant_scope_groups x JOIN roles r ON r.id=x.role_id WHERE r.type='CUSTOM'")
 		f.expectCount(0, "SELECT count(*) FROM audit_logs WHERE action='BatchCreateGrants' AND result='SUCCESS'")
 		f.expectCount(start, "SELECT revision FROM authorization_state")
 		t.Logf("fault=%s all rows rolled back revision=%d", fault.table, start)
@@ -241,10 +241,10 @@ func TestXC10FaultsAndGR11GR12Batch(t *testing.T) {
 	revoke := in.Request{Operation: "BatchRevokeGrants", Items: items, Reason: "撤销测试"}
 	revoke.Items[49].ExpectedVersion = 2
 	f.manage(f.admin, "PreviewChange", revoke, "VERSION_CONFLICT")
-	f.expectCount(50, "SELECT count(*) FROM grants WHERE kind='CUSTOM' AND status='ACTIVE'")
+	f.expectCount(50, "SELECT count(*) FROM grants WHERE role_id IN (SELECT id FROM roles WHERE type='CUSTOM') AND status='ACTIVE'")
 	revoke.Items[49].ExpectedVersion = 1
 	result := f.commit(revoke)
-	f.expectCount(50, "SELECT count(*) FROM grants WHERE kind='CUSTOM' AND status='REVOKED' AND version=2")
+	f.expectCount(50, "SELECT count(*) FROM grants WHERE role_id IN (SELECT id FROM roles WHERE type='CUSTOM') AND status='REVOKED' AND version=2")
 	f.expectCount(50, "SELECT count(*) FROM audit_logs WHERE batch_id=?", result.BatchID)
 	f.expectCount(start+2, "SELECT revision FROM authorization_state")
 }
@@ -285,7 +285,7 @@ func TestXC11PreviewLossAndPassiveTTL(t *testing.T) {
 		check(t, redisClient.Del(ctx, key).Err())
 	}
 	f.manage(f.admin, ticket.Operation, ticket, "PREVIEW_STALE")
-	f.expectCount(0, "SELECT count(*) FROM grants WHERE kind='CUSTOM'")
+	f.expectCount(0, "SELECT count(*) FROM grants WHERE role_id IN (SELECT id FROM roles WHERE type='CUSTOM')")
 	key := f.sessionKey(f.member)
 	check(t, redisClient.PExpire(ctx, key, 5*time.Second).Err())
 	m := next(f.member)
@@ -303,7 +303,7 @@ func TestXC11PreviewLossAndPassiveTTL(t *testing.T) {
 func TestXC06XC07RevocationInsideReadSnapshot(t *testing.T) {
 	f := d1(t)
 	role := f.role("读快照", access.UserRead, updateCode)
-	x := f.seed("snapshot", d.Member, d.Enabled, true)
+	x := f.seed("snapshot", false, d.Enabled, true)
 	g := f.commit(grantTo(role, f.u.ID, selected(access.UserRead, x.ID), selected(updateCode, x.ID))).Grant
 	actor := f.auth(f.member, in.ListUsers, "")
 	db := openORM(appSQL)
@@ -341,13 +341,10 @@ func TestXC06XC07RevocationInsideReadSnapshot(t *testing.T) {
 	t.Log("count and row actions agree before revocation, next read denied with same session, pending credential consumed")
 }
 func TestXC08ConcurrentLoginAndPrivilegeChange(t *testing.T) {
-	for _, action := range []string{"CreateGrant", "RevokeGrant", in.ResetPassword, in.SetPlatformAdmin, in.RevokeUserSessions} {
+	for _, action := range []string{"CreateGrant", "RevokeGrant", in.ResetPassword, in.RevokeUserSessions} {
 		f := d1(t)
 		role := f.role("登录竞争", access.UserRead)
 		user := f.u
-		if action == in.SetPlatformAdmin {
-			user = f.b
-		}
 		var old *d.GrantRecord
 		if action == "RevokeGrant" {
 			old = f.commit(grantTo(role, user.ID, usersBy(access.UserRead, access.AllUsers))).Grant
@@ -372,8 +369,6 @@ func TestXC08ConcurrentLoginAndPrivilegeChange(t *testing.T) {
 			f.commit(grantTo(role, user.ID, usersBy(access.UserRead, access.AllUsers)))
 		case "RevokeGrant":
 			f.commit(in.Request{Operation: "RevokeGrant", ID: old.ID, ExpectedVersion: 1})
-		case in.SetPlatformAdmin:
-			_, err = f.setAdmin(next(f.admin), user.ID, 1, d.Member)
 		case in.RevokeUserSessions:
 			_, err = f.service.RevokeUserSessions(ctx, next(f.admin), user.ID, 1)
 		case in.ResetPassword:

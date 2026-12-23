@@ -5,6 +5,7 @@ package identity.v1;
 import "google/api/annotations.proto";
 import "google/protobuf/timestamp.proto";
 import "identity/v1/permission.proto";
+import "identity/v1/scope.proto";
 
 option go_package = "stone-links/server/gen/identity/v1;identityv1";
 
@@ -41,6 +42,7 @@ message Role {
   int64 effective_grant_count = 11;
   google.protobuf.Timestamp created_at = 12;
   google.protobuf.Timestamp updated_at = 13;
+  repeated string allowed_actions = 14;
 }
 
 service RoleService {
@@ -103,9 +105,27 @@ message ListRolesRequest {
   optional string keyword = 3;
   optional RoleType type = 4;
   optional RoleStatus status = 5;
+  optional Intent intent = 6;
+  optional SubjectKind kind = 7;
+}
+
+message RoleCandidate {
+  string id = 1;
+  string name = 2;
+  int64 version = 3;
+}
+
+message BindingCandidate {
+  string role_permission_id = 1;
+  string code = 2;
+  string name = 3;
+  string scope_domain = 4;
+  bool scope_required = 5;
+  int32 version = 6;
 }
 
 message ListRolesResponse {
+  repeated RoleCandidate candidates = 5;
   repeated Role roles = 1;
   int64 total = 2;
   int32 page = 3;
@@ -146,10 +166,15 @@ message UpdateRoleResponse {
 
 message GetRolePermissionsRequest {
   string id = 1;
+  optional Intent intent = 2;
+  optional string grant_id = 3;
+  optional SubjectKind kind = 4;
 }
 
 message GetRolePermissionsResponse {
-  Role role = 1;
+  optional Role role = 1;
+  optional RoleCandidate candidate = 4;
+  repeated BindingCandidate candidates = 5;
   repeated Permission permissions = 2;
   repeated string retired_codes = 3;
 }

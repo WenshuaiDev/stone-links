@@ -61,7 +61,7 @@ func TestX08Rollback(t *testing.T) {
 			f.expectCount(0, "SELECT count(*) FROM password_tokens WHERE user_id=?", f.u.ID)
 			f.expectCount(0, "SELECT count(*) FROM audit_logs WHERE request_id=? AND result='SUCCESS'", m.RequestID)
 			f.expectCount(1, "SELECT count(*) FROM audit_logs WHERE request_id=? AND result='FAILURE'", m.RequestID)
-			_, _, err = f.createWithIdentity(next(f.admin), in.Create{Username: "aborted", DisplayName: "回滚", Role: domain.Admin})
+			_, _, err = f.service.CreateUser(ctx, next(f.admin), in.Create{Username: "aborted", DisplayName: "回滚"})
 			expect(t, err, "DEPENDENCY_UNAVAILABLE")
 			f.expectCount(0, "SELECT count(*) FROM users WHERE username='aborted'")
 			t.Logf("trigger=%s request=%s state=1/1 grants=0 success=0", table, m.RequestID)
@@ -173,6 +173,9 @@ func (c loseReplyConn) BeginTx(ctx context.Context, options driver.TxOptions) (d
 	if err != nil {
 		return nil, err
 	}
+	if options.ReadOnly {
+		return tx, nil
+	}
 	return loseReplyTx{tx}, nil
 }
 func (tx loseReplyTx) Commit() error {
@@ -260,7 +263,7 @@ func TestX10X11LostCommitReplyNoAutomaticReplay(t *testing.T) {
 		t.Logf("%s request=%s operation=%s committed=1 acknowledgement=unknown", action, m.RequestID, m.ClientRequestID)
 	}
 	m := next(f.admin)
-	u, g, err := uncertain.CreateUser(ctx, m, in.Create{Username: "uncertain", DisplayName: "待核对", Role: domain.Member})
+	u, g, err := uncertain.CreateUser(ctx, m, in.Create{Username: "uncertain", DisplayName: "待核对"})
 	if g.Token != "" || u.ID != "" {
 		t.Fatal("revealed unconfirmed result")
 	}

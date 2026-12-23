@@ -16,7 +16,7 @@ var version = "dev"
 
 const help = `Stone Links 运维工具
 
-  stone create admin    在服务就绪且没有用户时创建首位平台管理员
+  stone create admin    在服务就绪且没有用户时创建首位维护账号
   stone help            显示帮助
   stone version         显示版本
 
@@ -50,7 +50,7 @@ func run(args []string, out io.Writer) error {
 		if err != nil {
 			return err
 		}
-		return app.CreateAdmin(context.Background(), username, name)
+		return app.CreateAdmin(context.Background(), username, name, app.DefaultAssembly())
 	}
 	return errors.New("命令无效，请运行 stone help 查看用法")
 }

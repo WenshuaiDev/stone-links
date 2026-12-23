@@ -3,9 +3,10 @@ import { timestampFromDate } from '@bufbuild/protobuf/wkt'
 import { expect, it, vi } from 'vitest'
 import { ParameterType as T, PermissionSchema, SubjectKind, SubjectSummarySchema } from '@/gen/identity/v1/permission_pb'
 import { ConditionGroupSchema, ParametersSchema, ScopeDefinitionSchema, type Parameters } from '@/gen/identity/v1/scope_pb'
+import { BindingCandidateSchema } from '@/gen/identity/v1/role_pb'
 import { BindingMode } from '@/gen/identity/v1/grant_pb'
 import { ChangeOperation } from '@/gen/identity/v1/authorization_pb'
-import { buildBindings, validBindings } from '@/features/access/Bindings'
+import { buildBindings, draftScopes, validBindings } from '@/features/access/Bindings'
 import { linkedSelection } from '@/features/access/Roles'
 import { validReason } from '@/features/access/Review'
 import { choice, decimal, instant, localTime, standardKey, subjectKey, supported, validParameters } from '@/features/access/values'
@@ -72,7 +73,7 @@ it('CT06 GR07 · 上海时间、截止日次日零点和原始微秒精度', () 
 
 it('UI03 RL07 · 101 项操作跨页载入，逐级增删依赖并阻止未登记操作', async () => {
   const items = Array.from({ length: 101 }, (_, i) => create(PermissionSchema, {
-    code: 'test.' + i, assignable: true, dependencies: i ? ['test.' + (i - 1)] : [],
+    code: 'test.' + i, dependencies: i ? ['test.' + (i - 1)] : [],
   }))
   const fetch = vi.fn(async (page: number) => ({ items: items.slice((page - 1) * 100, page * 100), total: 101n }))
   const permissions = await collect(fetch)
@@ -86,7 +87,7 @@ it('UI03 RL07 · 101 项操作跨页载入，逐级增删依赖并阻止未登�
 })
 
 it('UI04 UI05 GR04 · 复用条件必须全部匹配有效定义，缺失编辑器和超限不能提交', () => {
-  const permission = create(PermissionSchema, { code: 'test.read', scopeRequired: true })
+  const permission = create(BindingCandidateSchema, { rolePermissionId: crypto.randomUUID(), code: 'test.read', scopeRequired: true })
   const def = create(ScopeDefinitionSchema, { code: 'test.all', version: 1, editorKey: 'identity.none', parameterType: T.NONE })
   const definitions = new Map([[permission.code, [def]]])
   const blank = buildBindings([permission])[0]!
@@ -102,12 +103,15 @@ it('UI04 UI05 GR04 · 复用条件必须全部匹配有效定义，缺失编辑�
   definitions.set(permission.code, [{ ...def, version: 2 }])
   expect(validBindings([permission], [valid], definitions)).toBe(false)
   const global = { ...permission, scopeRequired: false }
-  const unconfirmed = buildBindings([global])[0]!
-  expect(validBindings([global], [unconfirmed], definitions)).toBe(false)
-  expect(validBindings([global], [{ ...unconfirmed, mode: BindingMode.GLOBAL }], definitions)).toBe(true)
+  const fixed = buildBindings([global])[0]!
+  expect(validBindings([global], [fixed], definitions)).toBe(true)
+  expect(draftScopes([fixed, valid])).toEqual([{ rolePermissionId: permission.rolePermissionId, groups: [group] }])
+  const next = { ...permission, rolePermissionId: crypto.randomUUID() }
+  expect(validBindings([next], [valid], definitions)).toBe(false)
+  expect(buildBindings([next], [valid])[0]?.groups).not.toEqual(valid.groups)
 })
 
-it('CT06 UI08 · 授权预览含显式 false 与大版本，读操作不误报写入，自动复查为被动请求', async () => {
+it('CT06 UI08 · 仅改期限不回传角色配置，大版本不丢失，自动复查为被动请求', async () => {
   const calls: RequestInit[] = []
   const beforeChange = vi.fn(async () => {})
   const request = makeClient({
@@ -115,10 +119,12 @@ it('CT06 UI08 · 授权预览含显式 false 与大版本，读操作不误报�
     fetch: async (_, init) => { calls.push(init!); throw new Error('offline') },
   })
   const id = crypto.randomUUID()
-  await expect(request(routes.previewChange, { operation: ChangeOperation.SET_PLATFORM_ADMIN,
-    input: { case: 'setPlatformAdmin', value: { id, change: { expectedVersion: 9007199254740993n, enabled: false, reason: '核验' } } },
+  await expect(request(routes.previewChange, { operation: ChangeOperation.REPLACE_GRANT,
+    input: { case: 'replaceGrant', value: { id, change: { expectedVersion: 9007199254740993n, replacement: { case: 'validity', value: { validFrom: zero } }, reason: '核验' } } },
   })).rejects.toMatchObject({ uncertain: false })
-  expect(JSON.parse(String(calls[0]!.body)).setPlatformAdmin.change).toEqual({ enabled: false, expectedVersion: '9007199254740993', reason: '核验' })
+  expect(JSON.parse(String(calls[0]!.body)).replaceGrant.change).toEqual({
+    validity: { validFrom: '2026-01-01T00:00:00Z' }, expectedVersion: '9007199254740993', reason: '核验',
+  })
   expect(beforeChange).not.toHaveBeenCalled()
   await expect(request(routes.getMe, {}, undefined, true)).rejects.toThrow()
   expect(new Headers(calls[1]!.headers).get('X-Session-Refresh')).toBe('passive')

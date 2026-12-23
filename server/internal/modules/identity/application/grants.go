@@ -28,6 +28,29 @@ func (v *view) findGrant(id string) (d.GrantRecord, error) {
 	}
 	return rows[0], nil
 }
+
+// UPDATE helpers are scoped to the original assignment. In particular
+// the grant identifier is not a capability to browse other roles or people.
+func (c *change) editableGrant() (d.GrantRecord, error) {
+	g, err := c.findGrant(c.req.GrantID)
+	if err != nil {
+		return g, err
+	}
+	if g.Subject.Subject == c.actor.subject.Subject || g.RoleStatus != d.RoleEnabled || len(g.Current) == 0 {
+		return g, d.Fail("TARGET_NOT_FOUND")
+	}
+	if g.Subject.Kind == d.ApplicationKind {
+		g.Subject, err = c.lookup(g.Subject.Subject)
+		if err != nil {
+			return g, err
+		}
+	}
+	if !slices.Contains(c.grantActions(g), access.GrantUpdate) {
+		return g, d.Fail("PROTECTED_OPERATION")
+	}
+	return g, nil
+}
+
 func (c *change) readGrants(r *in.Response) error {
 	q := c.req
 	if q.Operation == "GetGrant" {
@@ -41,6 +64,7 @@ func (c *change) readGrants(r *in.Response) error {
 		if _, e = c.evaluate(&g); e != nil {
 			return e
 		}
+		g.AllowedActions = c.grantActions(g)
 		r.Grant = &g
 		return nil
 	}
@@ -82,9 +106,7 @@ func (c *change) readGrants(r *in.Response) error {
 			}
 		}
 		g.ScopeSummary = strings.Join(parts, "、")
-		if g.Kind == d.AdminGrant {
-			g.ScopeSummary = "受保护的永久管理员资格"
-		}
+		g.AllowedActions = c.grantActions(g)
 		g.Bindings = nil
 		r.Grants = append(r.Grants, g)
 	}
@@ -93,58 +115,103 @@ func (c *change) readGrants(r *in.Response) error {
 	}
 	return nil
 }
-func (c *change) draft(role d.Role, sub d.Subject, input d.Draft) ([]d.Binding, error) {
+
+func (c *change) grantActions(g d.GrantRecord) []string {
+	if g.Protected && !c.actor.allows(access.GrantManageProtected) {
+		return nil
+	}
+	var actions []string
+	add := func(code string) {
+		if c.actor.allows(code) {
+			actions = append(actions, code)
+		}
+	}
+	if g.RoleStatus == d.RoleEnabled && len(g.Current) > 0 {
+		add(access.GrantCreate)
+	}
+	if g.Status == d.Revoked || g.Subject.Subject == c.actor.subject.Subject {
+		return actions
+	}
+	add(access.GrantRevoke)
+	if g.ValidUntil != nil && !c.state.At.Before(*g.ValidUntil) {
+		return actions
+	}
+	if g.Status == d.Active {
+		add(access.GrantSuspend)
+		if g.Subject.Available {
+			add(access.GrantUpdate)
+		}
+	} else if g.Status == d.Suspended && g.Subject.Available && g.RoleStatus == d.RoleEnabled && len(g.Current) > 0 && len(g.MissingPermissions) == 0 && !slices.Contains(g.Causes, "INVALID_SCOPE") {
+		add(access.GrantResume)
+	}
+	return actions
+}
+
+// Expand every association from the locked role. Only scope restrictions
+// come from the caller. No subset of the role can be confirmed.
+func (v *view) draft(role d.Role, actor, sub d.Subject, input d.Draft, protected bool) ([]d.Binding, error) {
 	if !subValidForRole(role, input) {
 		return nil, d.Fail("INVALID_ROLE_STATE")
 	}
-	if len(input.Bindings) == 0 || len(input.Bindings) != len(role.Associations) || len(input.Bindings) > 100 {
-		return nil, d.Invalid("draft.bindings")
+	if role.Protected && !protected {
+		return nil, d.Fail("PROTECTED_OPERATION")
 	}
-	byCode := map[string]d.Binding{}
-	for i, b := range input.Bindings {
-		prefix := fmt.Sprintf("draft.bindings[%d]", i)
-		gen := role.Associations[b.PermissionCode]
-		p := c.policy.Catalog.Permissions[b.PermissionCode]
-		if gen == "" || byCode[b.PermissionCode].PermissionCode != "" {
-			return nil, d.Invalid(prefix + ".permissionCode")
+	indices := map[string]int{}
+	for i, item := range input.Scopes {
+		if _, seen := indices[item.RolePermissionID]; seen || !d.ValidID(item.RolePermissionID) {
+			return nil, d.Invalid(fmt.Sprintf("draft.scopes[%d].rolePermissionId", i))
 		}
-		if !slices.Contains(p.SubjectKinds, sub.Kind) {
-			return nil, d.Fail("PROTECTED_OPERATION")
-		}
-		normalized, e := c.policy.Catalog.NormalizeBinding(b)
-		if e != nil {
-			var detail *d.Error
-			if errors.As(e, &detail) {
-				return nil, &d.Error{Reason: detail.Reason, Field: prefix + "." + detail.Field}
-			}
-			return nil, e
-		}
-		normalized.Generation = gen
-		byCode[b.PermissionCode] = normalized
+		indices[item.RolePermissionID] = i
 	}
-	keys := slices.Sorted(maps.Keys(byCode))
-	if err := c.policy.Catalog.ValidateRole(keys); err != nil {
+	codes := slices.Sorted(maps.Keys(role.Associations))
+	if err := v.policy.Catalog.ValidateRole(codes); err != nil {
 		return nil, err
 	}
-	if _, ok := byCode[access.UserCreate]; ok && !d.HasCreateRead(byCode[access.UserRead]) {
-		return nil, d.Invalid("draft.bindings")
-	}
 	var bindings []d.Binding
-	for _, code := range keys {
-		bindings = append(bindings, byCode[code])
+	var read d.Binding
+	for _, code := range codes {
+		p := v.policy.Catalog.Permissions[code]
+		if !slices.Contains(p.SubjectKinds, sub.Kind) || p.RiskLevel == access.RiskProtected && !protected {
+			return nil, d.Fail("PROTECTED_OPERATION")
+		}
+		b := d.Binding{PermissionCode: code, Generation: role.Associations[code], Mode: d.Global, Groups: []d.Group{}}
+		if p.ScopeRequired {
+			i, ok := indices[b.Generation]
+			if !ok {
+				return nil, d.Invalid("draft.scopes")
+			}
+			b.Mode = d.Scoped
+			b.Groups = input.Scopes[i].Groups
+			normalized, e := v.policy.Catalog.NormalizeBinding(b)
+			if e != nil {
+				var detail *d.Error
+				if errors.As(e, &detail) {
+					return nil, &d.Error{Reason: detail.Reason, Field: fmt.Sprintf("draft.scopes[%d].%s", i, detail.Field)}
+				}
+				return nil, e
+			}
+			b = normalized
+			delete(indices, b.Generation)
+		}
+		if code == access.UserRead {
+			read = b
+		}
+		bindings = append(bindings, b)
 	}
-	if e := c.prepare([]d.GrantRecord{{Bindings: bindings}}); e != nil {
+	if len(indices) > 0 || role.Associations[access.UserCreate] != "" && !d.HasCreateRead(read) {
+		return nil, d.Invalid("draft.scopes")
+	}
+	if e := v.prepare([]d.GrantRecord{{Bindings: bindings}}); e != nil {
 		return nil, e
 	}
-	for i, b := range bindings {
-		for j, g := range b.Groups {
-			for k, v := range g.Conditions {
-				if _, _, err := c.validate(d.UserSubject(c.m.Principal.User.ID), sub, v, true); err != nil {
-					var issue *d.Error
-					if errors.As(err, &issue) {
-						return nil, &d.Error{Reason: issue.Reason, Field: fmt.Sprintf("draft.bindings[%d].groups[%d].conditions[%d].parameters", i, j, k)}
-					}
-					return nil, err
+	for _, b := range bindings {
+		for _, group := range b.Groups {
+			for _, cond := range group.Conditions {
+				if cond.ScopeCode == access.AllAccounts && !protected {
+					return nil, d.Fail("PROTECTED_OPERATION")
+				}
+				if _, _, e := v.validate(actor, sub, cond, true); e != nil {
+					return nil, e
 				}
 			}
 		}
@@ -152,8 +219,50 @@ func (c *change) draft(role d.Role, sub d.Subject, input d.Draft) ([]d.Binding, 
 	return bindings, nil
 }
 func subValidForRole(role d.Role, input d.Draft) bool {
-	return role.Type == d.Custom && role.Status == d.RoleEnabled && len(role.Associations) > 0 && input.RoleID == role.ID
+	return role.Status == d.RoleEnabled && len(role.Associations) > 0 && input.RoleID == role.ID
 }
+
+// Both enrollment paths persist ordinary grants, in the account transaction.
+func (v *view) initial(u d.User, actor string, templates []access.InitialGrant, audit *out.Audit) error {
+	var issued []map[string]any
+	for _, template := range templates {
+		roles, _, err := v.tx.Roles(out.RoleQuery{Code: template.RoleCode, At: v.state.At, Page: out.Page{Limit: 1}})
+		if err != nil {
+			return err
+		}
+		if len(roles) != 1 || roles[0].Code != template.RoleCode || roles[0].Status != d.RoleEnabled ||
+			!slices.Equal(slices.Sorted(maps.Keys(roles[0].Associations)), v.policy.Catalog.Roles[template.RoleCode].Permissions) {
+			return d.Fail("DEPENDENCY_UNAVAILABLE")
+		}
+		role := roles[0]
+		draft := d.Draft{RoleID: role.ID, ExpectedRoleVersion: role.Version}
+		for code, id := range role.Associations {
+			p := v.policy.Catalog.Permissions[code]
+			if !p.ScopeRequired {
+				continue
+			}
+			if !template.AllAccounts || p.ScopeDomain != access.UserDomain {
+				return d.Fail("DEPENDENCY_UNAVAILABLE")
+			}
+			cond := d.Condition{ScopeCode: access.AllAccounts, ScopeVersion: v.policy.Catalog.Scopes[access.AllAccounts].Version, Parameters: d.Parameters{None: &struct{}{}}}
+			draft.Scopes = append(draft.Scopes, d.GrantScope{RolePermissionID: id, Groups: []d.Group{{Conditions: []d.Condition{cond}}}})
+		}
+		bindings, err := v.draft(role, d.UserSubject(actor), d.UserSubject(u.ID), draft, true)
+		if err != nil {
+			return err
+		}
+		record := d.GrantRecord{ID: newID(), Role: role.RoleRef, Subject: summary(u), Status: d.Active, Version: 1, CreatedAt: u.CreatedAt, UpdatedAt: u.CreatedAt, ValidFrom: u.CreatedAt, CreatedBy: actor, Bindings: bindings, AcceptedRoleVersion: role.Version, CurrentRoleVersion: role.Version, Current: role.Associations, Introduced: role.Introduced, Remark: "开户初始绑定"}
+		if err = v.tx.SaveGrant(record, actor, true); err != nil {
+			return err
+		}
+		issued = append(issued, map[string]any{"grantId": record.ID, "roleId": role.ID, "roleVersion": role.Version})
+	}
+	audit.Summary["initialGrants"] = issued
+	audit.RevisionBefore = v.state.Revision
+	audit.RevisionAfter = v.state.Revision + 1
+	return nil
+}
+
 func sameTime(a, b *time.Time) bool {
 	return a == nil && b == nil || a != nil && b != nil && a.Equal(*b)
 }
@@ -163,7 +272,11 @@ func (c *change) grants(r *in.Response) error {
 	at := c.state.At
 	actor := c.m.Principal.User.ID
 	create := op == "CreateGrant" || op == "BatchCreateGrants"
-	rebind := create || op == "ReplaceGrant"
+	rebind := create || op == "ReplaceGrant" && q.Validity == nil
+	protected := c.actor.allows(access.GrantManageProtected)
+	if q.Validity != nil && (op != "ReplaceGrant" || q.Draft.RoleID != "" || q.Draft.ExpectedRoleVersion != 0 || q.Draft.Scopes != nil || q.Draft.ValidFrom != nil || q.Draft.ValidUntil != nil) {
+		return d.Invalid("validity")
+	}
 	batch := op == "BatchCreateGrants" || op == "BatchRevokeGrants"
 	var subjects []d.Subject
 	var items []in.GrantVersion
@@ -192,37 +305,49 @@ func (c *change) grants(r *in.Response) error {
 			return d.Fail("SELF_OPERATION_FORBIDDEN")
 		}
 		seen[sub] = true
-		records = append(records, d.GrantRecord{ID: newID(), Kind: d.CustomGrant, Status: d.Active, Version: 1, Subject: d.SubjectSummary{Subject: sub}, CreatedBy: actor, CreatedAt: at, UpdatedAt: at})
+		records = append(records, d.GrantRecord{ID: newID(), Status: d.Active, Version: 1, Subject: d.SubjectSummary{Subject: sub}, CreatedBy: actor, CreatedAt: at, UpdatedAt: at})
 	}
 	for i, item := range items {
 		if ids[item.ID] || !d.ValidID(item.ID) || item.ExpectedVersion < 1 {
 			return d.Invalid(fmt.Sprintf("items[%d]", i))
 		}
 		ids[item.ID] = true
-		g, e := c.findGrant(item.ID)
-		if e != nil {
-			if batch && failureReason(e) == "TARGET_NOT_FOUND" {
-				return d.Fail("FORBIDDEN")
+	}
+	if len(items) > 0 {
+		rows, _, err := c.tx.Grants(out.GrantQuery{IDs: slices.Sorted(maps.Keys(ids)), At: at})
+		if err != nil {
+			return err
+		}
+		byID := make(map[string]d.GrantRecord, len(rows))
+		for _, g := range rows {
+			byID[g.ID] = g
+		}
+		for _, item := range items {
+			g, ok := byID[item.ID]
+			if !ok {
+				if batch {
+					return d.Fail("FORBIDDEN")
+				}
+				return d.Fail("TARGET_NOT_FOUND")
 			}
-			return e
+			if g.Protected && !protected {
+				return d.Fail("PROTECTED_OPERATION")
+			}
+			if g.Subject.Subject == d.UserSubject(actor) {
+				return d.Fail("SELF_OPERATION_FORBIDDEN")
+			}
+			if g.Version != item.ExpectedVersion {
+				return d.Fail("VERSION_CONFLICT")
+			}
+			if g.Version == math.MaxInt64 {
+				return d.Fail("VERSION_EXHAUSTED")
+			}
+			g.Version++
+			g.UpdatedAt = at
+			g.BatchID = ""
+			records = append(records, g)
+			seen[g.Subject.Subject] = true
 		}
-		if g.Kind != d.CustomGrant {
-			return d.Fail("PROTECTED_OPERATION")
-		}
-		if g.Subject.Subject == d.UserSubject(actor) {
-			return d.Fail("SELF_OPERATION_FORBIDDEN")
-		}
-		if g.Version != item.ExpectedVersion {
-			return d.Fail("VERSION_CONFLICT")
-		}
-		if g.Version == math.MaxInt64 {
-			return d.Fail("VERSION_EXHAUSTED")
-		}
-		g.Version++
-		g.UpdatedAt = at
-		g.BatchID = ""
-		records = append(records, g)
-		seen[g.Subject.Subject] = true
 	}
 	if batch {
 		r.BatchID = newID()
@@ -242,7 +367,7 @@ func (c *change) grants(r *in.Response) error {
 		if e != nil {
 			return e
 		}
-		if role.Type != d.Custom {
+		if role.Protected && !protected {
 			return d.Fail("PROTECTED_OPERATION")
 		}
 		if role.Version != q.Draft.ExpectedRoleVersion {
@@ -252,11 +377,24 @@ func (c *change) grants(r *in.Response) error {
 			return d.Fail("INVALID_ROLE_STATE")
 		}
 		c.facts["role"] = d.Digest([]any{role.Version, role.Associations})
-		if !create && q.Draft.ValidFrom == nil {
-			return d.Invalid("draft.validFrom")
-		}
+
 		c.limit(q.Draft.ValidFrom)
 		c.limit(q.Draft.ValidUntil)
+	}
+	var users map[string]d.User
+	if batch && create {
+		var keys []string
+		for _, subject := range subjects {
+			if subject.Kind == d.UserKind {
+				keys = append(keys, subject.ID)
+			}
+		}
+		if len(keys) > 0 {
+			users, e = c.tx.ReadUsers(keys...)
+			if e != nil {
+				return e
+			}
+		}
 	}
 	noExpiry := false
 	before := slices.Clone(records)
@@ -275,10 +413,18 @@ func (c *change) grants(r *in.Response) error {
 		if op != "RevokeGrant" && op != "BatchRevokeGrants" && expired {
 			return d.Fail("INVALID_GRANT_STATE")
 		}
-		if rebind || op == "ResumeGrant" {
-			g.Subject, e = c.lookup(sub)
-			if e != nil {
-				return e
+		if op == "ReplaceGrant" || rebind || op == "ResumeGrant" {
+			if users != nil && sub.Kind == d.UserKind {
+				user, ok := users[sub.ID]
+				if !ok {
+					return d.Fail("FORBIDDEN")
+				}
+				g.Subject = summary(user)
+			} else {
+				g.Subject, e = c.lookup(sub)
+				if e != nil {
+					return e
+				}
 			}
 			if !g.Subject.Available {
 				if batch {
@@ -294,40 +440,51 @@ func (c *change) grants(r *in.Response) error {
 		}
 		switch op {
 		case "CreateGrant", "BatchCreateGrants", "ReplaceGrant":
-			if !create && (g.Role.ID != role.ID || g.Status != d.Active) {
+			if !create && (rebind && g.Role.ID != role.ID || g.Status != d.Active) {
 				return d.Fail("INVALID_GRANT_STATE")
 			}
-			from := at
-			if q.Draft.ValidFrom != nil {
-				from = q.Draft.ValidFrom.UTC()
+			start, until := q.Draft.ValidFrom, q.Draft.ValidUntil
+			if q.Validity != nil {
+				start, until = q.Validity.ValidFrom, q.Validity.ValidUntil
 			}
-			until := q.Draft.ValidUntil
+			from := at
+			if !create {
+				from = g.ValidFrom
+			}
+			if start != nil {
+				from = start.UTC()
+			}
+			c.limit(start)
+			c.limit(until)
 			if from.Year() < 1 || from.Nanosecond()%1000 != 0 || until != nil && (!from.Before(*until) || !at.Before(*until) || until.Nanosecond()%1000 != 0) {
 				return d.Invalid("draft.validUntil")
 			}
 			if until == nil {
 				noExpiry = true
 			}
-			bindings, err := c.draft(role, sub, q.Draft)
-			if err != nil {
-				return err
+			bindings := g.Bindings
+			if rebind {
+				var err error
+				bindings, err = c.draft(role, d.UserSubject(actor), sub, q.Draft, protected)
+				if err != nil {
+					return err
+				}
+				g.Role = role.RoleRef
+				g.RoleStatus = role.Status
+				g.Current = role.Associations
+				g.Introduced = role.Introduced
+				g.AcceptedRoleVersion = role.Version
+				g.CurrentRoleVersion = role.Version
+				g.Protected = role.Protected
 			}
 			if !create && g.ValidFrom.Equal(from) && sameTime(g.ValidUntil, until) && d.Overlap(g.Bindings, bindings) {
 				return d.Invalid("draft")
 			}
-			g.Role = role.RoleRef
-			g.RoleStatus = role.Status
-			g.Current = role.Associations
 			g.Bindings = bindings
 			g.ValidFrom = from
 			g.ValidUntil = until
-			g.Remark = safeReason(c.req.Reason)
-			duplicate, err := c.tx.Duplicate(*g)
-			if err != nil {
-				return err
-			}
-			if duplicate {
-				return d.Fail("DUPLICATE_GRANT")
+			if rebind {
+				g.Remark = safeReason(c.req.Reason)
 			}
 		case "SuspendGrant":
 			if g.Status != d.Active {
@@ -353,7 +510,13 @@ func (c *change) grants(r *in.Response) error {
 			if len(g.Bindings) != len(role.Associations) {
 				return d.Fail("SCOPE_STALE")
 			}
-			if _, err = c.draft(role, sub, d.Draft{RoleID: g.Role.ID, Bindings: g.Bindings}); err != nil {
+			draft := d.Draft{RoleID: g.Role.ID}
+			for _, b := range g.Bindings {
+				if b.Mode == d.Scoped {
+					draft.Scopes = append(draft.Scopes, d.GrantScope{RolePermissionID: b.Generation, Groups: b.Groups})
+				}
+			}
+			if _, err = c.draft(role, d.UserSubject(actor), sub, draft, protected); err != nil {
 				return err
 			}
 			g.Status = d.Active
@@ -363,6 +526,15 @@ func (c *change) grants(r *in.Response) error {
 			g.RevokedBy = actor
 		default:
 			return d.Fail("FORBIDDEN")
+		}
+	}
+	if create || op == "ReplaceGrant" {
+		duplicate, err := c.tx.Duplicate(records)
+		if err != nil {
+			return err
+		}
+		if duplicate {
+			return d.Fail("DUPLICATE_GRANT")
 		}
 	}
 	diffs, e := c.grantImpact(before, records)
@@ -395,7 +567,17 @@ func (c *change) grants(r *in.Response) error {
 		audit.BatchID = r.BatchID
 		audit.Summary["roleId"] = g.Role.ID
 		audit.Summary["status"] = g.Status
+		audit.Summary["roleVersion"] = g.CurrentRoleVersion
+		audit.Summary["previousRoleVersion"] = before[i].AcceptedRoleVersion
+		audit.Summary["acceptedRoleVersion"] = g.AcceptedRoleVersion
+		var generations []string
+		for _, b := range g.Bindings {
+			generations = append(generations, b.Generation)
+		}
+		audit.Summary["associationIds"] = generations
 		audit.Summary["added"] = diffs[i].added
+		audit.Summary["effectiveAdded"] = diffs[i].effectiveAdded
+		audit.Summary["effectiveRemoved"] = diffs[i].effectiveRemoved
 		audit.Summary["removed"] = diffs[i].removed
 		audit.Summary["bindingsBefore"] = d.Digest(before[i].Bindings)
 		audit.Summary["bindingsAfter"] = d.Digest(g.Bindings)
@@ -422,6 +604,8 @@ func (c *change) grants(r *in.Response) error {
 	if e = c.tx.Advance(); e != nil {
 		return e
 	}
+	// A change can make a selected account sensitive within this transaction.
+	c.validIDs, c.checked = nil, nil
 	if e = c.prepare(records); e != nil {
 		return e
 	}
@@ -429,6 +613,7 @@ func (c *change) grants(r *in.Response) error {
 		if _, e = c.evaluate(&records[i]); e != nil {
 			return e
 		}
+		records[i].AllowedActions = c.grantActions(records[i])
 	}
 	if batch {
 		r.Grants = records

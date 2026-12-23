@@ -57,7 +57,7 @@ def descriptors(graph):
         raise ValueError("base descriptor set changed")
 
 def sql_boundaries(text,fixture):
-    forbidden=r"(?:roles|permissions|role_permissions|permission_dependencies|scope_versions|grants|grant_scope_groups|grant_scope_conditions|authorization_state|users|password_tokens|audit_logs)" if fixture else r"(?:sample_[a-z0-9_]*|fixture_[a-z0-9_]*)"
+    forbidden=r"(?:roles|permissions|role_permissions|permission_dependencies|scope_versions|grants|grant_scope_groups|grant_scope_conditions|authorization_state|maintenance_facts|maintenance_required|users|password_tokens|audit_logs|authorization_audits|identity_guard)" if fixture else r"(?:sample_[a-z0-9_]*|fixture_[a-z0-9_]*)"
     if re.search(r'\b(?:FROM|INTO|UPDATE|JOIN|TABLE)\s+(?:[a-z0-9_]+\.)?'+forbidden+r'\b',text.replace('"',''),re.I):
         raise ValueError("foreign table")
 
@@ -68,7 +68,34 @@ def fail_if_accepted(fn,*args):
         return
     raise ValueError("negative control was accepted")
 
+def role_shortcuts(text, definition=False):
+    legacy = r"platform_?admin|initial_?identity|user_?manage_?admin|grant_?kind|admin_?grant|is_?(admin|root|super_?user)|has_?admin_?role|admin_?role_?(code|id)|member_?role_?code"
+    fixed = r"""(?:role_?id|role\.(?:name|id|code))\s*[!=]+\s*['"][^'"]+['"]"""
+    if re.search(legacy, text, re.I) or re.search(fixed,text,re.I):
+        raise ValueError("identity shortcut")
+    if not definition and re.search(r"RoleType\.(?:BUILTIN|CUSTOM)|role\.type\s*={2,3}|identity\.(?:admin|member)\b|平台管理员",text):
+        raise ValueError("role-origin shortcut")
+
+def rpc_policies():
+    expected=set()
+    for path in (ROOT/"api/identity/v1").glob("*.proto"):
+        expected.update(re.findall(r"\brpc\s+(\w+)\s*\(",path.read_text()))
+    source=(ROOT/"server/internal/modules/identity/application/authenticate.go").read_text()
+    table=source.split("var methodPermissions = ",1)[1].split("\n}",1)[0]
+    actions=set(re.findall(r'^\s*(?:in\.|")(\w+)"?:',table,re.M))
+    if actions | {"Login","SetPassword"} != expected or actions & {"Login","SetPassword"}:
+        raise ValueError("RPC authorization policy mismatch")
+
 def check(files):
+    rpc_policies()
+    for key in files:
+        if key.startswith("web/src/") and not key.startswith("web/src/gen/") and key.endswith((".ts",".tsx")):
+            role_shortcuts((ROOT/key).read_text(),key=="web/src/features/access/Roles.tsx")
+        if key.startswith("server/migrations/") and key.endswith(".sql"):
+            role_shortcuts((ROOT/key).read_text())
+    for sample in ("const alias = user.platformAdmin", "const hidden = user.isRoot", "role.type === RoleType.BUILTIN", "role_id='00000000-0000-4000-8000-000000000002'"):
+        fail_if_accepted(role_shortcuts,sample)
+    role_shortcuts("roles.filter(role => role.id === roleId).map(role => role.name)")
     graph=imports(ROOT/"api")
     descriptors(graph)
     for path in files:

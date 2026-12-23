@@ -69,7 +69,7 @@ export async function setPassword(page: Page, token: string, password: string, s
   await button(page, '设置密码').click()
   expect((await response).status()).toBe(success ? 200 : 400)
   if (success) await expect(heading(page, '登录工作台')).toBeVisible()
-  else await expect(page.getByText('凭证无效或已过期，请联系管理员重发').first()).toBeVisible()
+  else await expect(page.getByText('凭证无效或已过期，请联系账号维护人员重发').first()).toBeVisible()
 }
 
 export async function submitReview(page: Page) {
@@ -103,8 +103,7 @@ export async function operation(page: Page, name: string, expectedUsername: stri
     expect(writes).toBe(0)
   }
   await action()
-  const reviewed = ['启用账号', '设为管理员', '降为普通用户'].includes(name)
-  if (reviewed && name !== '启用账号') await field(page, '变更事由').fill('授权审核记录')
+  const reviewed = name === '启用账号'
   const done = page.waitForResponse(r => !r.url().endsWith('/authorization/preview')
     && ['POST', 'PUT', 'PATCH'].includes(r.request().method()))
   if (reviewed) await review(page)
@@ -118,13 +117,69 @@ export async function operation(page: Page, name: string, expectedUsername: stri
 
 export async function state(username: string, version: number, authVersion: number) {
   const result = await db.query(
-    "SELECT version, auth_version, EXISTS(SELECT 1 FROM grants g WHERE g.user_id=users.id AND g.kind='ADMIN' AND g.status='ACTIVE') AS platform_admin, status, password_hash IS NOT NULL AS ready FROM users WHERE username=$1",
+    "SELECT version, auth_version, (SELECT count(*) FROM grants g WHERE g.user_id=users.id AND g.status='ACTIVE') AS role_bindings, status, password_hash IS NOT NULL AS ready FROM users WHERE username=$1",
     [username],
   )
   expect(result.rowCount).toBe(1)
+  expect(Number(result.rows[0].role_bindings)).toBeGreaterThan(0)
   expect(result.rows[0].version).toBe(String(version))
   expect(result.rows[0].auth_version).toBe(String(authVersion))
   record('browser-versions', { actor: username, ...result.rows[0] })
+}
+
+// Ordinary signup, role configuration and binding use the published UI. The
+// test explicitly names the requested actions, not a privileged role.
+export async function assignRole(page: Page, username: string, name: string, codes: string[]) {
+  await page.goto('/system/roles')
+  await button(page, '新增角色').click()
+  await page.getByRole('dialog').getByLabel('角色名称', { exact: true }).fill(name)
+  await button(page, '保存角色').click()
+  await expect(heading(page, '角色详情')).toBeVisible()
+  for (const code of codes) await page.getByRole('checkbox', { name: code, exact: true }).check()
+  await field(page, '变更事由').fill('核验最小操作集')
+  await review(page)
+  await expect(page.getByText('功能权限已更新', { exact: true })).toBeVisible()
+  await page.goto('/system/grants/new')
+  const user = page.getByRole('searchbox', { name: '搜索主体' })
+  await user.fill(username)
+  await user.press('Enter')
+  await page.getByRole('checkbox', { name: new RegExp(username) }).check()
+  await button(page, '下一步，选择角色').click()
+  const role = page.getByRole('searchbox', { name: '搜索角色' })
+  await role.fill(name)
+  await role.press('Enter')
+  await page.getByRole('radio', { name, exact: true }).check()
+  await button(page, '下一步，配置范围').click()
+  for (const code of codes) {
+    const group = page.getByRole('group', { name: code, exact: true })
+    await expect(group).toBeVisible()
+    if (code === 'identity.user.read' || code === 'identity.user.revoke_sessions') {
+      await group.getByRole('combobox', { name: '条件 1' }).selectOption('identity.user.all')
+    } else await expect(group.getByRole('checkbox')).toHaveCount(0)
+  }
+  await field(page, '变更事由').fill('核验多角色绑定')
+  await button(page, '下一步，核对授权').click()
+  await review(page)
+  await expect(heading(page, '授权详情')).toBeVisible()
+  return new URL(page.url()).pathname
+}
+
+// Seed a large browser dataset from an actual initial role assignment,
+// independently of role names and the number of configured defaults.
+export async function initialBindings(page: Page, username: string, ids: string[]) {
+  const session = await page.request.get('/api/v1/auth/me', { headers: { Accept: 'application/protojson' } })
+  const signup = await page.request.post('/api/v1/users', {
+    headers: {
+      Origin: origin, 'X-Client-Request-Id': crypto.randomUUID(), 'X-CSRF-Token': (await session.json()).session.csrfToken,
+      Accept: 'application/protojson', 'Content-Type': 'application/protojson',
+    }, data: { username, displayName: '开户样本' },
+  })
+  expect(signup.status()).toBe(200)
+  const source = (await signup.json()).user.id
+  const result = await db.query(`INSERT INTO grants(subject_kind,issuer,subject_id,user_id,role_id,accepted_role_version,status,remark)
+    SELECT 'USER','identity',uid::text,uid,g.role_id,g.accepted_role_version,'ACTIVE','批量验收数据'
+    FROM unnest($1::uuid[]) uid CROSS JOIN grants g WHERE g.user_id=$2`, [ids, source])
+  expect(result.rowCount).toBeGreaterThanOrEqual(ids.length)
 }
 
 export async function invalidated(page: Page) {

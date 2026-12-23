@@ -19,8 +19,6 @@ const (
 	Active          = "GRANT_STATUS_ACTIVE"
 	Suspended       = "GRANT_STATUS_SUSPENDED"
 	Revoked         = "GRANT_STATUS_REVOKED"
-	AdminGrant      = "GRANT_KIND_ADMIN"
-	CustomGrant     = "GRANT_KIND_CUSTOM"
 )
 
 type Subject struct {
@@ -43,6 +41,12 @@ type RoleRef struct {
 	Name string `json:"name"`
 }
 type Role struct {
+	HasProtectedGrants bool             `json:"-"`
+	HeldByActor        bool             `json:"-"`
+	Referenced         bool             `json:"-"`
+	Introduced         map[string]int64 `json:"-"`
+	Protected          bool             `json:"-"`
+	AllowedActions     []string         `json:"allowedActions"`
 	RoleRef
 	Type                string            `json:"type"`
 	Status              string            `json:"status"`
@@ -90,38 +94,50 @@ type Binding struct {
 	PermissionCode string  `json:"permissionCode"`
 	Mode           string  `json:"mode"`
 	Groups         []Group `json:"groups"`
-	Generation     string  `json:"-"`
+	Generation     string  `json:"rolePermissionId"`
+}
+type GrantScope struct {
+	RolePermissionID string  `json:"rolePermissionId"`
+	Groups           []Group `json:"groups"`
+}
+type Validity struct {
+	ValidFrom  *time.Time `json:"validFrom,omitempty"`
+	ValidUntil *time.Time `json:"validUntil,omitempty"`
 }
 type Draft struct {
-	RoleID              string     `json:"roleId"`
-	ExpectedRoleVersion int64      `json:"expectedRoleVersion,string"`
-	Bindings            []Binding  `json:"bindings"`
-	ValidFrom           *time.Time `json:"validFrom,omitempty"`
-	ValidUntil          *time.Time `json:"validUntil,omitempty"`
+	RoleID              string       `json:"roleId"`
+	ExpectedRoleVersion int64        `json:"expectedRoleVersion,string"`
+	Scopes              []GrantScope `json:"scopes"`
+	ValidFrom           *time.Time   `json:"validFrom,omitempty"`
+	ValidUntil          *time.Time   `json:"validUntil,omitempty"`
 }
 type GrantRecord struct {
-	RoleStatus         string            `json:"-"`
-	Current            map[string]string `json:"-"`
-	ID                 string            `json:"id"`
-	Subject            SubjectSummary    `json:"subject"`
-	Role               RoleRef           `json:"role"`
-	Kind               string            `json:"kind"`
-	Status             string            `json:"status"`
-	EffectiveState     string            `json:"effectiveState"`
-	Causes             []string          `json:"causes"`
-	Version            int64             `json:"version,string"`
-	ValidFrom          time.Time         `json:"validFrom"`
-	ValidUntil         *time.Time        `json:"validUntil,omitempty"`
-	CreatedBy          string            `json:"createdBy"`
-	CreatedAt          time.Time         `json:"createdAt"`
-	UpdatedAt          time.Time         `json:"updatedAt"`
-	RevokedBy          string            `json:"revokedBy,omitempty"`
-	RevokedAt          *time.Time        `json:"revokedAt,omitempty"`
-	Remark             string            `json:"remark"`
-	Bindings           []Binding         `json:"bindings,omitempty"`
-	MissingPermissions []string          `json:"missingPermissions"`
-	ScopeSummary       string            `json:"scopeSummary,omitempty"`
-	BatchID            string            `json:"-"`
+	RoleStatus          string            `json:"-"`
+	Current             map[string]string `json:"-"`
+	ID                  string            `json:"id"`
+	Subject             SubjectSummary    `json:"subject"`
+	Role                RoleRef           `json:"role"`
+	AcceptedRoleVersion int64             `json:"acceptedRoleVersion,string"`
+	CurrentRoleVersion  int64             `json:"currentRoleVersion,string"`
+	Introduced          map[string]int64  `json:"-"`
+	Protected           bool              `json:"-"`
+	AllowedActions      []string          `json:"allowedActions"`
+	Status              string            `json:"status"`
+	EffectiveState      string            `json:"effectiveState"`
+	Causes              []string          `json:"causes"`
+	Version             int64             `json:"version,string"`
+	ValidFrom           time.Time         `json:"validFrom"`
+	ValidUntil          *time.Time        `json:"validUntil,omitempty"`
+	CreatedBy           string            `json:"createdBy"`
+	CreatedAt           time.Time         `json:"createdAt"`
+	UpdatedAt           time.Time         `json:"updatedAt"`
+	RevokedBy           string            `json:"revokedBy,omitempty"`
+	RevokedAt           *time.Time        `json:"revokedAt,omitempty"`
+	Remark              string            `json:"remark"`
+	Bindings            []Binding         `json:"bindings,omitempty"`
+	MissingPermissions  []string          `json:"missingPermissions"`
+	ScopeSummary        string            `json:"scopeSummary,omitempty"`
+	BatchID             string            `json:"-"`
 }
 type TargetRef struct {
 	Domain string `json:"domain"`

@@ -93,7 +93,7 @@ func (p Parameters) Normalize(s access.ScopeDefinition) (Parameters, error) {
 }
 func (c Catalog) NormalizeBinding(b Binding) (Binding, error) {
 	p, ok := c.Permissions[b.PermissionCode]
-	if !ok || !p.Assignable {
+	if !ok {
 		return Binding{}, Invalid("permissionCode")
 	}
 	if !p.ScopeRequired {
@@ -143,7 +143,7 @@ func (c Catalog) NormalizeBinding(b Binding) (Binding, error) {
 }
 func HasCreateRead(b Binding) bool {
 	for _, g := range b.Groups {
-		if len(g.Conditions) == 1 && (g.Conditions[0].ScopeCode == access.CreatedUsers || g.Conditions[0].ScopeCode == access.AllUsers) {
+		if len(g.Conditions) == 1 && (g.Conditions[0].ScopeCode == access.CreatedUsers || g.Conditions[0].ScopeCode == access.AllUsers || g.Conditions[0].ScopeCode == access.AllAccounts) {
 			return true
 		}
 	}

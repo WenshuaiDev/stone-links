@@ -7,7 +7,7 @@ import { enumDesc, fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf
 import { file_google_api_annotations } from "../../google/api/annotations_pb";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
 import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
-import type { ParameterType, Permission, SubjectKind, SubjectRef, SubjectSummary } from "./permission_pb";
+import type { ContextField, InspectionMode, ParameterType, Permission, SubjectKind, SubjectRef, SubjectSummary } from "./permission_pb";
 import { file_identity_v1_permission } from "./permission_pb";
 import type { Message, UnknownEnum } from "@bufbuild/protobuf";
 
@@ -15,7 +15,7 @@ import type { Message, UnknownEnum } from "@bufbuild/protobuf";
  * Describes the file identity/v1/scope.proto.
  */
 export const file_identity_v1_scope: GenFile = /*@__PURE__*/
-  fileDesc("ChdpZGVudGl0eS92MS9zY29wZS5wcm90bxILaWRlbnRpdHkudjEiKwoLU2NvcGVPcHRpb24SDQoFdmFsdWUYASABKAkSDQoFbGFiZWwYAiABKAkiiQEKEFNjb3BlQ29uc3RyYWludHMSFQoNbWluaW11bV9jb3VudBgBIAEoBRIVCg1tYXhpbXVtX2NvdW50GAIgASgFEhEKCXByZWNpc2lvbhgDIAEoBRIPCgdtaW5pbXVtGAQgASgJEg8KB21heGltdW0YBSABKAkSEgoKc2VhcmNoYWJsZRgGIAEoCCLBAgoPU2NvcGVEZWZpbml0aW9uEgwKBGNvZGUYASABKAkSDgoGbW9kdWxlGAIgASgJEg4KBmRvbWFpbhgDIAEoCRIMCgRuYW1lGAQgASgJEhMKC2Rlc2NyaXB0aW9uGAUgASgJEg8KB3ZlcnNpb24YBiABKAUSMgoOcGFyYW1ldGVyX3R5cGUYByABKA4yGi5pZGVudGl0eS52MS5QYXJhbWV0ZXJUeXBlEhIKCmVkaXRvcl9rZXkYCCABKAkSDwoHZHluYW1pYxgJIAEoCBIUCgxjYXBhYmlsaXRpZXMYCiADKAkSMgoLY29uc3RyYWludHMYCyABKAsyHS5pZGVudGl0eS52MS5TY29wZUNvbnN0cmFpbnRzEikKB29wdGlvbnMYDCADKAsyGC5pZGVudGl0eS52MS5TY29wZU9wdGlvbiIOCgxOb1BhcmFtZXRlcnMiGAoGVmFsdWVzEg4KBnZhbHVlcxgBIAMoCSIqCgtOdW1iZXJSYW5nZRIMCgRmcm9tGAEgASgJEg0KBXVudGlsGAIgASgJImAKCVRpbWVSYW5nZRIoCgRmcm9tGAEgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIpCgV1bnRpbBgCIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAijwMKClBhcmFtZXRlcnMSKQoEbm9uZRgBIAEoCzIZLmlkZW50aXR5LnYxLk5vUGFyYW1ldGVyc0gAEhQKCmlkZW50aWZpZXIYAiABKAlIABIuCg9pZGVudGlmaWVyX2xpc3QYAyABKAsyEy5pZGVudGl0eS52MS5WYWx1ZXNIABIWCgxzdHJpbmdfdmFsdWUYBCABKAlIABIqCgtzdHJpbmdfbGlzdBgFIAEoCzITLmlkZW50aXR5LnYxLlZhbHVlc0gAEhAKBm51bWJlchgGIAEoCUgAEjAKDG51bWJlcl9yYW5nZRgHIAEoCzIYLmlkZW50aXR5LnYxLk51bWJlclJhbmdlSAASEQoHYm9vbGVhbhgIIAEoCEgAEhQKCmVudW1fdmFsdWUYCSABKAlIABIoCgllbnVtX2xpc3QYCiABKAsyEy5pZGVudGl0eS52MS5WYWx1ZXNIABIsCgp0aW1lX3JhbmdlGAsgASgLMhYuaWRlbnRpdHkudjEuVGltZVJhbmdlSABCBwoFdmFsdWUiYwoJQ29uZGl0aW9uEhIKCnNjb3BlX2NvZGUYASABKAkSFQoNc2NvcGVfdmVyc2lvbhgCIAEoBRIrCgpwYXJhbWV0ZXJzGAMgASgLMhcuaWRlbnRpdHkudjEuUGFyYW1ldGVycyI8Cg5Db25kaXRpb25Hcm91cBIqCgpjb25kaXRpb25zGAEgAygLMhYuaWRlbnRpdHkudjEuQ29uZGl0aW9uIvABChZMaXN0UGVybWlzc2lvbnNSZXF1ZXN0EhEKBHBhZ2UYASABKAVIAIgBARIWCglwYWdlX3NpemUYAiABKAVIAYgBARIUCgdrZXl3b3JkGAMgASgJSAKIAQESEwoGbW9kdWxlGAQgASgJSAOIAQESGQoMc2NvcGVfZG9tYWluGAUgASgJSASIAQESFwoKYXNzaWduYWJsZRgGIAEoCEgFiAEBQgcKBV9wYWdlQgwKCl9wYWdlX3NpemVCCgoIX2tleXdvcmRCCQoHX21vZHVsZUIPCg1fc2NvcGVfZG9tYWluQg0KC19hc3NpZ25hYmxlIncKF0xpc3RQZXJtaXNzaW9uc1Jlc3BvbnNlEiwKC3Blcm1pc3Npb25zGAEgAygLMhcuaWRlbnRpdHkudjEuUGVybWlzc2lvbhINCgV0b3RhbBgCIAEoAxIMCgRwYWdlGAMgASgFEhEKCXBhZ2Vfc2l6ZRgEIAEoBSK/AQobTGlzdFNjb3BlRGVmaW5pdGlvbnNSZXF1ZXN0EhEKBHBhZ2UYASABKAVIAIgBARIWCglwYWdlX3NpemUYAiABKAVIAYgBARIUCgdrZXl3b3JkGAMgASgJSAKIAQESFwoPcGVybWlzc2lvbl9jb2RlGAQgASgJEiMKBmludGVudBgFIAEoDjITLmlkZW50aXR5LnYxLkludGVudEIHCgVfcGFnZUIMCgpfcGFnZV9zaXplQgoKCF9rZXl3b3JkIoEBChxMaXN0U2NvcGVEZWZpbml0aW9uc1Jlc3BvbnNlEjEKC2RlZmluaXRpb25zGAEgAygLMhwuaWRlbnRpdHkudjEuU2NvcGVEZWZpbml0aW9uEg0KBXRvdGFsGAIgASgDEgwKBHBhZ2UYAyABKAUSEQoJcGFnZV9zaXplGAQgASgFIuABChdMaXN0U2NvcGVPcHRpb25zUmVxdWVzdBIRCgRwYWdlGAEgASgFSACIAQESFgoJcGFnZV9zaXplGAIgASgFSAGIAQESFAoHa2V5d29yZBgDIAEoCUgCiAEBEgwKBGNvZGUYBCABKAkSFQoNc2NvcGVfdmVyc2lvbhgFIAEoBRIXCg9wZXJtaXNzaW9uX2NvZGUYBiABKAkSIwoGaW50ZW50GAcgASgOMhMuaWRlbnRpdHkudjEuSW50ZW50QgcKBV9wYWdlQgwKCl9wYWdlX3NpemVCCgoIX2tleXdvcmQidQoYTGlzdFNjb3BlT3B0aW9uc1Jlc3BvbnNlEikKB29wdGlvbnMYASADKAsyGC5pZGVudGl0eS52MS5TY29wZU9wdGlvbhINCgV0b3RhbBgCIAEoAxIMCgRwYWdlGAMgASgFEhEKCXBhZ2Vfc2l6ZRgEIAEoBSLSAQoTVmFsaWRhdGVTY29wZUNoYW5nZRIVCg1zY29wZV92ZXJzaW9uGAEgASgFEhcKD3Blcm1pc3Npb25fY29kZRgCIAEoCRIjCgZpbnRlbnQYAyABKA4yEy5pZGVudGl0eS52MS5JbnRlbnQSLQoHc3ViamVjdBgEIAEoCzIXLmlkZW50aXR5LnYxLlN1YmplY3RSZWZIAIgBARIrCgpwYXJhbWV0ZXJzGAUgASgLMhcuaWRlbnRpdHkudjEuUGFyYW1ldGVyc0IKCghfc3ViamVjdCJWChRWYWxpZGF0ZVNjb3BlUmVxdWVzdBIMCgRjb2RlGAEgASgJEjAKBmNoYW5nZRgCIAEoCzIgLmlkZW50aXR5LnYxLlZhbGlkYXRlU2NvcGVDaGFuZ2UiagoVVmFsaWRhdGVTY29wZVJlc3BvbnNlEioKCm5vcm1hbGl6ZWQYASABKAsyFi5pZGVudGl0eS52MS5Db25kaXRpb24SEwoLZGVzY3JpcHRpb24YAiABKAkSEAoId2FybmluZ3MYAyADKAki6wEKGExpc3RHcmFudFN1YmplY3RzUmVxdWVzdBIRCgRwYWdlGAEgASgFSACIAQESFgoJcGFnZV9zaXplGAIgASgFSAGIAQESFAoHa2V5d29yZBgDIAEoCUgCiAEBEiYKBGtpbmQYBCABKA4yGC5pZGVudGl0eS52MS5TdWJqZWN0S2luZBITCgZpc3N1ZXIYBSABKAlIA4gBARIjCgZpbnRlbnQYBiABKA4yEy5pZGVudGl0eS52MS5JbnRlbnRCBwoFX3BhZ2VCDAoKX3BhZ2Vfc2l6ZUIKCghfa2V5d29yZEIJCgdfaXNzdWVyInoKGUxpc3RHcmFudFN1YmplY3RzUmVzcG9uc2USLQoIc3ViamVjdHMYASADKAsyGy5pZGVudGl0eS52MS5TdWJqZWN0U3VtbWFyeRINCgV0b3RhbBgCIAEoAxIMCgRwYWdlGAMgASgFEhEKCXBhZ2Vfc2l6ZRgEIAEoBSpaCgZJbnRlbnQSFgoSSU5URU5UX1VOU1BFQ0lGSUVEEAASEQoNSU5URU5UX0NSRUFURRABEhEKDUlOVEVOVF9VUERBVEUQAhISCg5JTlRFTlRfSU5TUEVDVBADMskFCg5DYXRhbG9nU2VydmljZRJ5Cg9MaXN0UGVybWlzc2lvbnMSIy5pZGVudGl0eS52MS5MaXN0UGVybWlzc2lvbnNSZXF1ZXN0GiQuaWRlbnRpdHkudjEuTGlzdFBlcm1pc3Npb25zUmVzcG9uc2UiG4LT5JMCFRITL2FwaS92MS9wZXJtaXNzaW9ucxKOAQoUTGlzdFNjb3BlRGVmaW5pdGlvbnMSKC5pZGVudGl0eS52MS5MaXN0U2NvcGVEZWZpbml0aW9uc1JlcXVlc3QaKS5pZGVudGl0eS52MS5MaXN0U2NvcGVEZWZpbml0aW9uc1Jlc3BvbnNlIiGC0+STAhsSGS9hcGkvdjEvc2NvcGUtZGVmaW5pdGlvbnMSkQEKEExpc3RTY29wZU9wdGlvbnMSJC5pZGVudGl0eS52MS5MaXN0U2NvcGVPcHRpb25zUmVxdWVzdBolLmlkZW50aXR5LnYxLkxpc3RTY29wZU9wdGlvbnNSZXNwb25zZSIwgtPkkwIqEigvYXBpL3YxL3Njb3BlLWRlZmluaXRpb25zL3tjb2RlfS9vcHRpb25zEpEBCg1WYWxpZGF0ZVNjb3BlEiEuaWRlbnRpdHkudjEuVmFsaWRhdGVTY29wZVJlcXVlc3QaIi5pZGVudGl0eS52MS5WYWxpZGF0ZVNjb3BlUmVzcG9uc2UiOYLT5JMCMzoGY2hhbmdlIikvYXBpL3YxL3Njb3BlLWRlZmluaXRpb25zL3tjb2RlfS92YWxpZGF0ZRKCAQoRTGlzdEdyYW50U3ViamVjdHMSJS5pZGVudGl0eS52MS5MaXN0R3JhbnRTdWJqZWN0c1JlcXVlc3QaJi5pZGVudGl0eS52MS5MaXN0R3JhbnRTdWJqZWN0c1Jlc3BvbnNlIh6C0+STAhgSFi9hcGkvdjEvZ3JhbnQtc3ViamVjdHNCL1otc3RvbmUtbGlua3Mvc2VydmVyL2dlbi9pZGVudGl0eS92MTtpZGVudGl0eXYxYgZwcm90bzM", [file_google_api_annotations, file_google_protobuf_timestamp, file_identity_v1_permission]);
+  fileDesc("ChdpZGVudGl0eS92MS9zY29wZS5wcm90bxILaWRlbnRpdHkudjEiKwoLU2NvcGVPcHRpb24SDQoFdmFsdWUYASABKAkSDQoFbGFiZWwYAiABKAkiiQEKEFNjb3BlQ29uc3RyYWludHMSFQoNbWluaW11bV9jb3VudBgBIAEoBRIVCg1tYXhpbXVtX2NvdW50GAIgASgFEhEKCXByZWNpc2lvbhgDIAEoBRIPCgdtaW5pbXVtGAQgASgJEg8KB21heGltdW0YBSABKAkSEgoKc2VhcmNoYWJsZRgGIAEoCCLBAgoPU2NvcGVEZWZpbml0aW9uEgwKBGNvZGUYASABKAkSDgoGbW9kdWxlGAIgASgJEg4KBmRvbWFpbhgDIAEoCRIMCgRuYW1lGAQgASgJEhMKC2Rlc2NyaXB0aW9uGAUgASgJEg8KB3ZlcnNpb24YBiABKAUSMgoOcGFyYW1ldGVyX3R5cGUYByABKA4yGi5pZGVudGl0eS52MS5QYXJhbWV0ZXJUeXBlEhIKCmVkaXRvcl9rZXkYCCABKAkSDwoHZHluYW1pYxgJIAEoCBIUCgxjYXBhYmlsaXRpZXMYCiADKAkSMgoLY29uc3RyYWludHMYCyABKAsyHS5pZGVudGl0eS52MS5TY29wZUNvbnN0cmFpbnRzEikKB29wdGlvbnMYDCADKAsyGC5pZGVudGl0eS52MS5TY29wZU9wdGlvbiIOCgxOb1BhcmFtZXRlcnMiGAoGVmFsdWVzEg4KBnZhbHVlcxgBIAMoCSIqCgtOdW1iZXJSYW5nZRIMCgRmcm9tGAEgASgJEg0KBXVudGlsGAIgASgJImAKCVRpbWVSYW5nZRIoCgRmcm9tGAEgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIpCgV1bnRpbBgCIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAijwMKClBhcmFtZXRlcnMSKQoEbm9uZRgBIAEoCzIZLmlkZW50aXR5LnYxLk5vUGFyYW1ldGVyc0gAEhQKCmlkZW50aWZpZXIYAiABKAlIABIuCg9pZGVudGlmaWVyX2xpc3QYAyABKAsyEy5pZGVudGl0eS52MS5WYWx1ZXNIABIWCgxzdHJpbmdfdmFsdWUYBCABKAlIABIqCgtzdHJpbmdfbGlzdBgFIAEoCzITLmlkZW50aXR5LnYxLlZhbHVlc0gAEhAKBm51bWJlchgGIAEoCUgAEjAKDG51bWJlcl9yYW5nZRgHIAEoCzIYLmlkZW50aXR5LnYxLk51bWJlclJhbmdlSAASEQoHYm9vbGVhbhgIIAEoCEgAEhQKCmVudW1fdmFsdWUYCSABKAlIABIoCgllbnVtX2xpc3QYCiABKAsyEy5pZGVudGl0eS52MS5WYWx1ZXNIABIsCgp0aW1lX3JhbmdlGAsgASgLMhYuaWRlbnRpdHkudjEuVGltZVJhbmdlSABCBwoFdmFsdWUiYwoJQ29uZGl0aW9uEhIKCnNjb3BlX2NvZGUYASABKAkSFQoNc2NvcGVfdmVyc2lvbhgCIAEoBRIrCgpwYXJhbWV0ZXJzGAMgASgLMhcuaWRlbnRpdHkudjEuUGFyYW1ldGVycyI8Cg5Db25kaXRpb25Hcm91cBIqCgpjb25kaXRpb25zGAEgAygLMhYuaWRlbnRpdHkudjEuQ29uZGl0aW9uIrMCChZMaXN0UGVybWlzc2lvbnNSZXF1ZXN0EhEKBHBhZ2UYASABKAVIAIgBARIWCglwYWdlX3NpemUYAiABKAVIAYgBARIUCgdrZXl3b3JkGAMgASgJSAKIAQESEwoGbW9kdWxlGAQgASgJSAOIAQESGQoMc2NvcGVfZG9tYWluGAUgASgJSASIAQESKAoGaW50ZW50GAYgASgOMhMuaWRlbnRpdHkudjEuSW50ZW50SAWIAQESKwoEa2luZBgHIAEoDjIYLmlkZW50aXR5LnYxLlN1YmplY3RLaW5kSAaIAQFCBwoFX3BhZ2VCDAoKX3BhZ2Vfc2l6ZUIKCghfa2V5d29yZEIJCgdfbW9kdWxlQg8KDV9zY29wZV9kb21haW5CCQoHX2ludGVudEIHCgVfa2luZCLIAQoTU2ltdWxhdGlvbkNhbmRpZGF0ZRIMCgRjb2RlGAEgASgJEgwKBG5hbWUYAiABKAkSFAoMc2NvcGVfZG9tYWluGAMgASgJEjQKD2luc3BlY3Rpb25fbW9kZRgEIAEoDjIbLmlkZW50aXR5LnYxLkluc3BlY3Rpb25Nb2RlEjEKDmNvbnRleHRfZmllbGRzGAUgAygLMhkuaWRlbnRpdHkudjEuQ29udGV4dEZpZWxkEhYKDnNjb3BlX3JlcXVpcmVkGAYgASgIIq0BChdMaXN0UGVybWlzc2lvbnNSZXNwb25zZRI0CgpjYW5kaWRhdGVzGAUgAygLMiAuaWRlbnRpdHkudjEuU2ltdWxhdGlvbkNhbmRpZGF0ZRIsCgtwZXJtaXNzaW9ucxgBIAMoCzIXLmlkZW50aXR5LnYxLlBlcm1pc3Npb24SDQoFdG90YWwYAiABKAMSDAoEcGFnZRgDIAEoBRIRCglwYWdlX3NpemUYBCABKAUi4wEKG0xpc3RTY29wZURlZmluaXRpb25zUmVxdWVzdBIRCgRwYWdlGAEgASgFSACIAQESFgoJcGFnZV9zaXplGAIgASgFSAGIAQESFAoHa2V5d29yZBgDIAEoCUgCiAEBEhcKD3Blcm1pc3Npb25fY29kZRgEIAEoCRIjCgZpbnRlbnQYBSABKA4yEy5pZGVudGl0eS52MS5JbnRlbnQSFQoIZ3JhbnRfaWQYBiABKAlIA4gBAUIHCgVfcGFnZUIMCgpfcGFnZV9zaXplQgoKCF9rZXl3b3JkQgsKCV9ncmFudF9pZCKBAQocTGlzdFNjb3BlRGVmaW5pdGlvbnNSZXNwb25zZRIxCgtkZWZpbml0aW9ucxgBIAMoCzIcLmlkZW50aXR5LnYxLlNjb3BlRGVmaW5pdGlvbhINCgV0b3RhbBgCIAEoAxIMCgRwYWdlGAMgASgFEhEKCXBhZ2Vfc2l6ZRgEIAEoBSKEAgoXTGlzdFNjb3BlT3B0aW9uc1JlcXVlc3QSEQoEcGFnZRgBIAEoBUgAiAEBEhYKCXBhZ2Vfc2l6ZRgCIAEoBUgBiAEBEhQKB2tleXdvcmQYAyABKAlIAogBARIMCgRjb2RlGAQgASgJEhUKDXNjb3BlX3ZlcnNpb24YBSABKAUSFwoPcGVybWlzc2lvbl9jb2RlGAYgASgJEiMKBmludGVudBgHIAEoDjITLmlkZW50aXR5LnYxLkludGVudBIVCghncmFudF9pZBgIIAEoCUgDiAEBQgcKBV9wYWdlQgwKCl9wYWdlX3NpemVCCgoIX2tleXdvcmRCCwoJX2dyYW50X2lkInUKGExpc3RTY29wZU9wdGlvbnNSZXNwb25zZRIpCgdvcHRpb25zGAEgAygLMhguaWRlbnRpdHkudjEuU2NvcGVPcHRpb24SDQoFdG90YWwYAiABKAMSDAoEcGFnZRgDIAEoBRIRCglwYWdlX3NpemUYBCABKAUi9gEKE1ZhbGlkYXRlU2NvcGVDaGFuZ2USFQoNc2NvcGVfdmVyc2lvbhgBIAEoBRIXCg9wZXJtaXNzaW9uX2NvZGUYAiABKAkSIwoGaW50ZW50GAMgASgOMhMuaWRlbnRpdHkudjEuSW50ZW50Ei0KB3N1YmplY3QYBCABKAsyFy5pZGVudGl0eS52MS5TdWJqZWN0UmVmSACIAQESKwoKcGFyYW1ldGVycxgFIAEoCzIXLmlkZW50aXR5LnYxLlBhcmFtZXRlcnMSFQoIZ3JhbnRfaWQYBiABKAlIAYgBAUIKCghfc3ViamVjdEILCglfZ3JhbnRfaWQiVgoUVmFsaWRhdGVTY29wZVJlcXVlc3QSDAoEY29kZRgBIAEoCRIwCgZjaGFuZ2UYAiABKAsyIC5pZGVudGl0eS52MS5WYWxpZGF0ZVNjb3BlQ2hhbmdlImoKFVZhbGlkYXRlU2NvcGVSZXNwb25zZRIqCgpub3JtYWxpemVkGAEgASgLMhYuaWRlbnRpdHkudjEuQ29uZGl0aW9uEhMKC2Rlc2NyaXB0aW9uGAIgASgJEhAKCHdhcm5pbmdzGAMgAygJIo8CChhMaXN0R3JhbnRTdWJqZWN0c1JlcXVlc3QSEQoEcGFnZRgBIAEoBUgAiAEBEhYKCXBhZ2Vfc2l6ZRgCIAEoBUgBiAEBEhQKB2tleXdvcmQYAyABKAlIAogBARImCgRraW5kGAQgASgOMhguaWRlbnRpdHkudjEuU3ViamVjdEtpbmQSEwoGaXNzdWVyGAUgASgJSAOIAQESIwoGaW50ZW50GAYgASgOMhMuaWRlbnRpdHkudjEuSW50ZW50EhUKCGdyYW50X2lkGAcgASgJSASIAQFCBwoFX3BhZ2VCDAoKX3BhZ2Vfc2l6ZUIKCghfa2V5d29yZEIJCgdfaXNzdWVyQgsKCV9ncmFudF9pZCJ6ChlMaXN0R3JhbnRTdWJqZWN0c1Jlc3BvbnNlEi0KCHN1YmplY3RzGAEgAygLMhsuaWRlbnRpdHkudjEuU3ViamVjdFN1bW1hcnkSDQoFdG90YWwYAiABKAMSDAoEcGFnZRgDIAEoBRIRCglwYWdlX3NpemUYBCABKAUqbwoGSW50ZW50EhYKEklOVEVOVF9VTlNQRUNJRklFRBAAEhEKDUlOVEVOVF9DUkVBVEUQARIRCg1JTlRFTlRfVVBEQVRFEAISEgoOSU5URU5UX0lOU1BFQ1QQAxITCg9JTlRFTlRfU0lNVUxBVEUQBDLJBQoOQ2F0YWxvZ1NlcnZpY2USeQoPTGlzdFBlcm1pc3Npb25zEiMuaWRlbnRpdHkudjEuTGlzdFBlcm1pc3Npb25zUmVxdWVzdBokLmlkZW50aXR5LnYxLkxpc3RQZXJtaXNzaW9uc1Jlc3BvbnNlIhuC0+STAhUSEy9hcGkvdjEvcGVybWlzc2lvbnMSjgEKFExpc3RTY29wZURlZmluaXRpb25zEiguaWRlbnRpdHkudjEuTGlzdFNjb3BlRGVmaW5pdGlvbnNSZXF1ZXN0GikuaWRlbnRpdHkudjEuTGlzdFNjb3BlRGVmaW5pdGlvbnNSZXNwb25zZSIhgtPkkwIbEhkvYXBpL3YxL3Njb3BlLWRlZmluaXRpb25zEpEBChBMaXN0U2NvcGVPcHRpb25zEiQuaWRlbnRpdHkudjEuTGlzdFNjb3BlT3B0aW9uc1JlcXVlc3QaJS5pZGVudGl0eS52MS5MaXN0U2NvcGVPcHRpb25zUmVzcG9uc2UiMILT5JMCKhIoL2FwaS92MS9zY29wZS1kZWZpbml0aW9ucy97Y29kZX0vb3B0aW9ucxKRAQoNVmFsaWRhdGVTY29wZRIhLmlkZW50aXR5LnYxLlZhbGlkYXRlU2NvcGVSZXF1ZXN0GiIuaWRlbnRpdHkudjEuVmFsaWRhdGVTY29wZVJlc3BvbnNlIjmC0+STAjM6BmNoYW5nZSIpL2FwaS92MS9zY29wZS1kZWZpbml0aW9ucy97Y29kZX0vdmFsaWRhdGUSggEKEUxpc3RHcmFudFN1YmplY3RzEiUuaWRlbnRpdHkudjEuTGlzdEdyYW50U3ViamVjdHNSZXF1ZXN0GiYuaWRlbnRpdHkudjEuTGlzdEdyYW50U3ViamVjdHNSZXNwb25zZSIegtPkkwIYEhYvYXBpL3YxL2dyYW50LXN1YmplY3RzQi9aLXN0b25lLWxpbmtzL3NlcnZlci9nZW4vaWRlbnRpdHkvdjE7aWRlbnRpdHl2MWIGcHJvdG8z", [file_google_api_annotations, file_google_protobuf_timestamp, file_identity_v1_permission]);
 
 /**
  * @generated from message identity.v1.ScopeOption
@@ -384,9 +384,14 @@ export type ListPermissionsRequest = Message<"identity.v1.ListPermissionsRequest
   scopeDomain?: string | undefined;
 
   /**
-   * @generated from field: optional bool assignable = 6;
+   * @generated from field: optional identity.v1.Intent intent = 6;
    */
-  assignable?: boolean | undefined;
+  intent?: Intent | undefined;
+
+  /**
+   * @generated from field: optional identity.v1.SubjectKind kind = 7;
+   */
+  kind?: SubjectKind | undefined;
 };
 
 /**
@@ -397,9 +402,56 @@ export const ListPermissionsRequestSchema: GenMessage<ListPermissionsRequest> = 
   messageDesc(file_identity_v1_scope, 10);
 
 /**
+ * @generated from message identity.v1.SimulationCandidate
+ */
+export type SimulationCandidate = Message<"identity.v1.SimulationCandidate"> & {
+  /**
+   * @generated from field: string code = 1;
+   */
+  code: string;
+
+  /**
+   * @generated from field: string name = 2;
+   */
+  name: string;
+
+  /**
+   * @generated from field: string scope_domain = 3;
+   */
+  scopeDomain: string;
+
+  /**
+   * @generated from field: identity.v1.InspectionMode inspection_mode = 4;
+   */
+  inspectionMode: InspectionMode;
+
+  /**
+   * @generated from field: repeated identity.v1.ContextField context_fields = 5;
+   */
+  contextFields: ContextField[];
+
+  /**
+   * @generated from field: bool scope_required = 6;
+   */
+  scopeRequired: boolean;
+};
+
+/**
+ * Describes the message identity.v1.SimulationCandidate.
+ * Use `create(SimulationCandidateSchema)` to create a new message.
+ */
+export const SimulationCandidateSchema: GenMessage<SimulationCandidate> = /*@__PURE__*/
+  messageDesc(file_identity_v1_scope, 11);
+
+/**
  * @generated from message identity.v1.ListPermissionsResponse
  */
 export type ListPermissionsResponse = Message<"identity.v1.ListPermissionsResponse"> & {
+  /**
+   * @generated from field: repeated identity.v1.SimulationCandidate candidates = 5;
+   */
+  candidates: SimulationCandidate[];
+
   /**
    * @generated from field: repeated identity.v1.Permission permissions = 1;
    */
@@ -426,7 +478,7 @@ export type ListPermissionsResponse = Message<"identity.v1.ListPermissionsRespon
  * Use `create(ListPermissionsResponseSchema)` to create a new message.
  */
 export const ListPermissionsResponseSchema: GenMessage<ListPermissionsResponse> = /*@__PURE__*/
-  messageDesc(file_identity_v1_scope, 11);
+  messageDesc(file_identity_v1_scope, 12);
 
 /**
  * @generated from message identity.v1.ListScopeDefinitionsRequest
@@ -456,6 +508,11 @@ export type ListScopeDefinitionsRequest = Message<"identity.v1.ListScopeDefiniti
    * @generated from field: identity.v1.Intent intent = 5;
    */
   intent: Intent;
+
+  /**
+   * @generated from field: optional string grant_id = 6;
+   */
+  grantId?: string | undefined;
 };
 
 /**
@@ -463,7 +520,7 @@ export type ListScopeDefinitionsRequest = Message<"identity.v1.ListScopeDefiniti
  * Use `create(ListScopeDefinitionsRequestSchema)` to create a new message.
  */
 export const ListScopeDefinitionsRequestSchema: GenMessage<ListScopeDefinitionsRequest> = /*@__PURE__*/
-  messageDesc(file_identity_v1_scope, 12);
+  messageDesc(file_identity_v1_scope, 13);
 
 /**
  * @generated from message identity.v1.ListScopeDefinitionsResponse
@@ -495,7 +552,7 @@ export type ListScopeDefinitionsResponse = Message<"identity.v1.ListScopeDefinit
  * Use `create(ListScopeDefinitionsResponseSchema)` to create a new message.
  */
 export const ListScopeDefinitionsResponseSchema: GenMessage<ListScopeDefinitionsResponse> = /*@__PURE__*/
-  messageDesc(file_identity_v1_scope, 13);
+  messageDesc(file_identity_v1_scope, 14);
 
 /**
  * @generated from message identity.v1.ListScopeOptionsRequest
@@ -535,6 +592,11 @@ export type ListScopeOptionsRequest = Message<"identity.v1.ListScopeOptionsReque
    * @generated from field: identity.v1.Intent intent = 7;
    */
   intent: Intent;
+
+  /**
+   * @generated from field: optional string grant_id = 8;
+   */
+  grantId?: string | undefined;
 };
 
 /**
@@ -542,7 +604,7 @@ export type ListScopeOptionsRequest = Message<"identity.v1.ListScopeOptionsReque
  * Use `create(ListScopeOptionsRequestSchema)` to create a new message.
  */
 export const ListScopeOptionsRequestSchema: GenMessage<ListScopeOptionsRequest> = /*@__PURE__*/
-  messageDesc(file_identity_v1_scope, 14);
+  messageDesc(file_identity_v1_scope, 15);
 
 /**
  * @generated from message identity.v1.ListScopeOptionsResponse
@@ -574,7 +636,7 @@ export type ListScopeOptionsResponse = Message<"identity.v1.ListScopeOptionsResp
  * Use `create(ListScopeOptionsResponseSchema)` to create a new message.
  */
 export const ListScopeOptionsResponseSchema: GenMessage<ListScopeOptionsResponse> = /*@__PURE__*/
-  messageDesc(file_identity_v1_scope, 15);
+  messageDesc(file_identity_v1_scope, 16);
 
 /**
  * @generated from message identity.v1.ValidateScopeChange
@@ -604,6 +666,11 @@ export type ValidateScopeChange = Message<"identity.v1.ValidateScopeChange"> & {
    * @generated from field: identity.v1.Parameters parameters = 5;
    */
   parameters?: Parameters | undefined;
+
+  /**
+   * @generated from field: optional string grant_id = 6;
+   */
+  grantId?: string | undefined;
 };
 
 /**
@@ -611,7 +678,7 @@ export type ValidateScopeChange = Message<"identity.v1.ValidateScopeChange"> & {
  * Use `create(ValidateScopeChangeSchema)` to create a new message.
  */
 export const ValidateScopeChangeSchema: GenMessage<ValidateScopeChange> = /*@__PURE__*/
-  messageDesc(file_identity_v1_scope, 16);
+  messageDesc(file_identity_v1_scope, 17);
 
 /**
  * @generated from message identity.v1.ValidateScopeRequest
@@ -633,7 +700,7 @@ export type ValidateScopeRequest = Message<"identity.v1.ValidateScopeRequest"> &
  * Use `create(ValidateScopeRequestSchema)` to create a new message.
  */
 export const ValidateScopeRequestSchema: GenMessage<ValidateScopeRequest> = /*@__PURE__*/
-  messageDesc(file_identity_v1_scope, 17);
+  messageDesc(file_identity_v1_scope, 18);
 
 /**
  * @generated from message identity.v1.ValidateScopeResponse
@@ -660,7 +727,7 @@ export type ValidateScopeResponse = Message<"identity.v1.ValidateScopeResponse">
  * Use `create(ValidateScopeResponseSchema)` to create a new message.
  */
 export const ValidateScopeResponseSchema: GenMessage<ValidateScopeResponse> = /*@__PURE__*/
-  messageDesc(file_identity_v1_scope, 18);
+  messageDesc(file_identity_v1_scope, 19);
 
 /**
  * @generated from message identity.v1.ListGrantSubjectsRequest
@@ -695,6 +762,11 @@ export type ListGrantSubjectsRequest = Message<"identity.v1.ListGrantSubjectsReq
    * @generated from field: identity.v1.Intent intent = 6;
    */
   intent: Intent;
+
+  /**
+   * @generated from field: optional string grant_id = 7;
+   */
+  grantId?: string | undefined;
 };
 
 /**
@@ -702,7 +774,7 @@ export type ListGrantSubjectsRequest = Message<"identity.v1.ListGrantSubjectsReq
  * Use `create(ListGrantSubjectsRequestSchema)` to create a new message.
  */
 export const ListGrantSubjectsRequestSchema: GenMessage<ListGrantSubjectsRequest> = /*@__PURE__*/
-  messageDesc(file_identity_v1_scope, 19);
+  messageDesc(file_identity_v1_scope, 20);
 
 /**
  * @generated from message identity.v1.ListGrantSubjectsResponse
@@ -734,7 +806,7 @@ export type ListGrantSubjectsResponse = Message<"identity.v1.ListGrantSubjectsRe
  * Use `create(ListGrantSubjectsResponseSchema)` to create a new message.
  */
 export const ListGrantSubjectsResponseSchema: GenMessage<ListGrantSubjectsResponse> = /*@__PURE__*/
-  messageDesc(file_identity_v1_scope, 20);
+  messageDesc(file_identity_v1_scope, 21);
 
 /**
  * @generated from enum identity.v1.Intent
@@ -759,6 +831,11 @@ export const Intent = {
    * @generated from enum value: INTENT_INSPECT = 3;
    */
   INSPECT: 3,
+
+  /**
+   * @generated from enum value: INTENT_SIMULATE = 4;
+   */
+  SIMULATE: 4,
 } as const;
 
 /**

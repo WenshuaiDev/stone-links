@@ -6,6 +6,7 @@ import (
 	"math"
 	"regexp"
 	"slices"
+	"stone-links/server/internal/access"
 	d "stone-links/server/internal/modules/identity/domain"
 	in "stone-links/server/internal/modules/identity/port/inbound"
 	out "stone-links/server/internal/modules/identity/port/outbound"
@@ -27,7 +28,7 @@ func validReason(reason string) bool {
 }
 func confirmable(op string) bool {
 	switch op {
-	case in.CreateUser, in.EnableUser, in.SetPlatformAdmin, "SetRolePermissions", "EnableRole", "DisableRole", "DeleteRole", "CreateGrant", "BatchCreateGrants", "ReplaceGrant", "SuspendGrant", "ResumeGrant", "RevokeGrant", "BatchRevokeGrants":
+	case in.EnableUser, "SetRolePermissions", "EnableRole", "DisableRole", "DeleteRole", "CreateGrant", "BatchCreateGrants", "ReplaceGrant", "SuspendGrant", "ResumeGrant", "RevokeGrant", "BatchRevokeGrants":
 		return true
 	}
 	return false
@@ -38,6 +39,7 @@ type proof struct {
 	Until         time.Time
 }
 type change struct {
+	actor resolved
 	*view
 	m       in.Meta
 	req     in.Request
@@ -75,13 +77,16 @@ func (c *change) bind() error {
 		return d.Fail("VERSION_EXHAUSTED")
 	}
 	c.facts = map[string]string{}
-	fp := d.Digest([]any{c.req, c.m.Principal.User.ID, c.m.Principal.AuthVersion, c.state.Revision, c.state.CatalogDigest})
+	fp := d.Digest([]any{c.actor.revision, c.req, c.m.Principal.User.ID, c.m.Principal.AuthVersion, c.state.Revision, c.state.CatalogDigest})
 	if c.preview {
 		c.proof.Input = fp
 		c.proof.Until = c.state.At.Add(5 * time.Minute)
 	} else if c.proof.Input != fp || !c.state.At.Before(c.proof.Until) {
 		return d.Fail("PREVIEW_STALE")
 	}
+	c.limit(c.actor.next)
+	c.limit(c.state.SensitiveUntil)
+	c.limit(&c.m.Principal.AbsoluteExpiresAt)
 	return nil
 }
 func (c *change) limit(at *time.Time) {
@@ -119,7 +124,7 @@ func (c *change) event(target, kind string, version int64, effect bool) out.Audi
 	if effect {
 		ev.RevisionAfter++
 	}
-	ev.Summary = map[string]any{"added": c.impact.Added, "removed": c.impact.Removed, "requiresRebind": c.impact.RequiresRebind, "affectedSubjects": c.impact.AffectedSubjects, "affectedGrants": c.impact.AffectedGrants, "revisionBefore": ev.RevisionBefore, "revisionAfter": ev.RevisionAfter, "versionBefore": ev.VersionBefore, "versionAfter": ev.VersionAfter}
+	ev.Summary = map[string]any{"effectiveAdded": c.impact.EffectiveAdded, "effectiveRemoved": c.impact.EffectiveRemoved, "added": c.impact.Added, "removed": c.impact.Removed, "requiresRebind": c.impact.RequiresRebind, "affectedSubjects": c.impact.AffectedSubjects, "affectedGrants": c.impact.AffectedGrants, "revisionBefore": ev.RevisionBefore, "revisionAfter": ev.RevisionAfter, "versionBefore": ev.VersionBefore, "versionAfter": ev.VersionAfter}
 	return ev
 }
 func page(q in.Request) out.Page {
@@ -131,6 +136,37 @@ func pageOf[T any](all []T, q in.Request, r *in.Response) []T {
 	start := min(p.Offset, r.Total)
 	return all[start:min(start+int64(p.Limit), r.Total)]
 }
+
+// Resolve indirect targets in the database under the authorization guard.
+// Grant mutations lock only their own subjects, not every holder of a role.
+func lockChange(tx out.Tx, actor string, req in.Request) (d.User, error) {
+	var users, roles, grants []string
+	roleChange := false
+	switch req.Operation {
+	case "CreateGrant", "BatchCreateGrants":
+		for _, sub := range append(slices.Clone(req.Subjects), req.Subject) {
+			if sub.Kind == d.UserKind && d.ValidID(sub.ID) {
+				users = append(users, sub.ID)
+			}
+		}
+		if d.ValidID(req.Draft.RoleID) {
+			roles = []string{req.Draft.RoleID}
+		}
+	case "ReplaceGrant", "SuspendGrant", "ResumeGrant", "RevokeGrant":
+		grants = []string{req.ID}
+	case "BatchRevokeGrants":
+		for _, item := range req.Items {
+			if d.ValidID(item.ID) {
+				grants = append(grants, item.ID)
+			}
+		}
+	case "UpdateRole", "SetRolePermissions", "EnableRole", "DisableRole", "DeleteRole", "CopyRole":
+		roleChange = req.Operation != "CopyRole"
+		roles = []string{req.ID}
+	}
+	return tx.LockAuthorization(actor, users, roles, grants, roleChange)
+}
+
 func (s *Service) Manage(ctx context.Context, m in.Meta, action string, req in.Request) (result in.Response, err error) {
 	defer s.failed(ctx, m, action, req.ID, &err)
 	if ctx.Value(resolving{}) != nil {
@@ -148,7 +184,7 @@ func (s *Service) Manage(ctx context.Context, m in.Meta, action string, req in.R
 		req.Operation = action
 	}
 	op := req.Operation
-	if err = s.authorize(m.Principal, op, req.ID); err != nil {
+	if err = checkPrincipal(m.Principal, op); err != nil {
 		return result, err
 	}
 	if strings.HasPrefix(op, "List") {
@@ -186,27 +222,20 @@ func (s *Service) Manage(ctx context.Context, m in.Meta, action string, req in.R
 		if readOnly || preview {
 			u, e = tx.ReadUser(m.Principal.User.ID)
 		} else {
-			ids := []string{m.Principal.User.ID}
-			for _, sub := range append(slices.Clone(req.Subjects), req.Subject) {
-				if sub.Kind == d.UserKind && d.ValidID(sub.ID) {
-					ids = append(ids, sub.ID)
-				}
-			}
-			users, lockErr := tx.LockUsers(ids...)
-			u = users[m.Principal.User.ID]
-			e = lockErr
+			u, e = lockChange(tx, m.Principal.User.ID, req)
 		}
 		if e != nil {
 			return e
 		}
-		if !u.Ready() || u.AuthVersion != m.Principal.AuthVersion {
-			return d.Fail("SESSION_INVALID")
-		}
-		if !u.Admin() && op != "GetMyPermissions" && !(preview && op == in.EnableUser) {
-			return d.Fail("FORBIDDEN")
-		}
 		c.view, e = s.open(ctx, tx)
 		if e != nil {
+			return e
+		}
+		c.actor, e = c.browser(m.Principal, u)
+		if e != nil {
+			return e
+		}
+		if e = c.permit(); e != nil {
 			return e
 		}
 		c.m.Principal.User = public(u)
@@ -223,11 +252,11 @@ func (s *Service) Manage(ctx context.Context, m in.Meta, action string, req in.R
 			return c.inspect(&result)
 		case "ListAuthorizationAudits", "GetAuthorizationAudit":
 			return c.audits(&result)
-		case in.CreateUser, in.SetPlatformAdmin, in.EnableUser:
+		case in.EnableUser:
 			if !preview {
 				return d.Fail("FORBIDDEN")
 			}
-			return c.userImpact(u)
+			return c.userImpact()
 		}
 		return d.Fail("FORBIDDEN")
 	})
@@ -266,4 +295,79 @@ func (s *Service) Manage(ctx context.Context, m in.Meta, action string, req in.R
 		s.log.Info("audit projection read", "requestId", m.RequestID, "actor", m.Principal.User.ID, "category", req.Category, "action", op)
 	}
 	return result, nil
+}
+
+// Only the decoded request decides which candidate view is being used.
+// A preview passes through exactly this same policy with its nested operation.
+func (c *change) permit() error {
+	q := c.req
+	code, ok := methodPermissions[q.Operation]
+	if !ok {
+		return d.Fail("FORBIDDEN")
+	}
+	switch q.Operation {
+	case "ListRoles", "GetRolePermissions", "ListPermissions":
+		if q.Intent == "" {
+			if q.GrantID != "" || q.Kind != "" {
+				return d.Invalid("intent")
+			}
+			code = access.RoleRead
+		} else {
+			if q.Type != "" || q.Status != "" || q.Kind != "" && q.Kind != d.UserKind && q.Kind != d.ApplicationKind {
+				return d.Invalid("kind")
+			}
+			switch {
+			case q.Operation == "ListPermissions" && q.Intent == "INTENT_SIMULATE":
+				code = access.GrantSimulate
+			case q.Operation != "ListPermissions" && q.Intent == "INTENT_CREATE" && q.GrantID == "":
+				code = access.GrantCreate
+			case q.Operation == "GetRolePermissions" && q.Intent == "INTENT_UPDATE" && d.ValidID(q.GrantID):
+				code = access.GrantUpdate
+			default:
+				return d.Invalid("intent")
+			}
+		}
+	case "ListScopeDefinitions", "ListScopeOptions", "ValidateScope", "ListGrantSubjects":
+		if q.Intent == "INTENT_UPDATE" && !d.ValidID(q.GrantID) || q.Intent != "INTENT_UPDATE" && q.GrantID != "" {
+			return d.Invalid("grantId")
+		}
+		switch q.Intent {
+		case "INTENT_CREATE":
+			code = access.GrantCreate
+		case "INTENT_UPDATE":
+			code = access.GrantUpdate
+		case "INTENT_INSPECT":
+			code = access.GrantInspect
+		case "INTENT_SIMULATE":
+			code = access.GrantSimulate
+		default:
+			return d.Invalid("intent")
+		}
+	case "GetAuthorizationAudit":
+		if c.actor.allows(access.AuditAuthorizationRead) || c.actor.allows(access.AuditSecurityRead) {
+			return nil
+		}
+	case "ListAuthorizationAudits":
+		code = auditPermission(q.Category)
+		if code == "" {
+			return d.Invalid("category")
+		}
+	case "CopyRole":
+		if !c.actor.allows(access.RoleRead) || !c.actor.allows(access.RoleConfigure) {
+			return d.Fail("FORBIDDEN")
+		}
+	}
+	if code == "" || !c.actor.allows(code) {
+		return d.Fail("FORBIDDEN")
+	}
+	return nil
+}
+func auditPermission(category string) string {
+	switch category {
+	case "AUDIT_CATEGORY_AUTHORIZATION":
+		return access.AuditAuthorizationRead
+	case "AUDIT_CATEGORY_SECURITY":
+		return access.AuditSecurityRead
+	}
+	return ""
 }

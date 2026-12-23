@@ -63,7 +63,7 @@ function clearFilters() {
 function filterOwner(identity?: SessionInfo) {
   const expires = identity?.absoluteExpiresAt
   if (!identity?.user || !identity.permissions.includes('identity.user.read') || !expires) return
-  return `${identity.user.id}:${expires.seconds}:${expires.nanos}`
+  return `${identity.user.id}:${expires.seconds}:${expires.nanos}:${identity.accessRevision}`
 }
 
 export function readFilters(identity = current.identity): unknown {
@@ -106,7 +106,7 @@ export const api = makeClient({
   passive: () => automatic,
   async beforeChange() {
     const epoch = current.epoch
-    if (!await recheck({ passive: true })) throw new ApiFailure({})
+    if (!await recheck({ passive: true, submitting: true })) throw new ApiFailure({})
     if (epoch !== current.epoch) throw new DOMException('已取消', 'AbortError')
   },
   observe({ revision, forbidden, changed }) {
@@ -168,7 +168,7 @@ export function useIdentityKey() {
   return [location.origin, user.id, epoch, revision] as const
 }
 type FilterSnapshot = { owner: string; filters: unknown }
-export async function recheck(options: { protect?: boolean; warning?: unknown; restore?: FilterSnapshot; passive?: boolean } = {}): Promise<boolean> {
+export async function recheck(options: { protect?: boolean; warning?: unknown; restore?: FilterSnapshot; passive?: boolean; submitting?: boolean } = {}): Promise<boolean> {
   const request = ++verification
   const epoch = current.epoch
   if (options.protect || options.warning) {
@@ -181,10 +181,10 @@ export async function recheck(options: { protect?: boolean; warning?: unknown; r
     if (!current.identity && options.warning) {
       replaceIdentity({ identity: session, warning: options.warning })
     } else if (current.identity && (current.identity.csrfToken !== session!.csrfToken
-        || current.identity.user?.id !== session?.user?.id || current.identity.user?.platformAdmin !== session.user?.platformAdmin)) {
+        || current.identity.user?.id !== session?.user?.id)) {
       replaceIdentity({ identity: session }, false)
     } else {
-      // A restored tab may have missed every broadcast, and a member landing
+      // A restored tab may have missed every broadcast, and a user landing
       // on a 403 will never mount the list that normally reads these filters.
       if (!current.identity) {
         const saved = options.restore
@@ -192,17 +192,26 @@ export async function recheck(options: { protect?: boolean; warning?: unknown; r
         else readFilters(session)
       }
       const prev = current.identity
-      const changed = prev && prev.accessRevision !== session.accessRevision
+      const changed = prev && (prev.accessRevision !== session.accessRevision ||
+        prev.permissions.length !== session.permissions.length || prev.permissions.some(p => !session.permissions.includes(p)))
       let remount = false
       if (changed) {
         if (options.passive) automatic = true
         generation++
         queryClient.clear()
         listDrafts.clear()
-        // An administrator keeps open versioned drafts and a just issued
-        // password grant. Scoped actors must discard all previously seen rows.
-        remount = (!refreshingWrite && !session.user?.platformAdmin) || prev.permissions.some(p => !session.permissions.includes(p))
+        // Global revisions also change when a different user finishes setup.
+        // Re-fetch the current query set without unmounting a pending form,
+        // or a credential just issued by this tab. The API checks the target
+        // and its version again at commit. Losing a capability always closes it.
+        const revoked = prev.permissions.some(p => !session.permissions.includes(p))
+        remount = (!refreshingWrite && !options.submitting) || revoked
+        // Submitted search criteria can be re-applied to the new, independently
+        // authorized query. Never carry result rows or selections across revisions.
+        const saved = !revoked && readFilters(prev)
         if (remount) clearFilters()
+        const owner = filterOwner(session)
+        if (owner && saved) storeFilters(owner, saved)
       }
       refreshingWrite = false
       update({ ...current, epoch: epoch + Number(remount), identity: session, checking: false, unavailable: undefined })
@@ -220,7 +229,7 @@ export async function recheck(options: { protect?: boolean; warning?: unknown; r
 
 let loggingOut = false
 export async function logout() {
-  if (loggingOut) return
+  if (loggingOut || !current.identity?.permissions.includes('identity.self.logout')) return
   loggingOut = true
   const epoch = current.epoch
   update({ ...current, logoutPending: true, checking: true, unavailable: undefined })
@@ -259,7 +268,7 @@ export function startIdentity() {
     const next = previous.nextChangeAt
     const bound = next ? Number(next.seconds) * 1000 + next.nanos / 1e6 - Date.now() : Infinity
     timer = setTimeout(() => {
-      if (!document.hidden && !loggingOut && !current.checking) void recheck({ passive: true })
+      if (!document.hidden && !loggingOut && !current.checking) void verifyForeground()
     }, Math.max(1000, Math.min(29_000, bound)))
   })
   const foreground = () => { if (!document.hidden) void verifyForeground() }

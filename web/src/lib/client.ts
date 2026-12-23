@@ -46,7 +46,6 @@ export const routes = {
   updateUser: route(services.updateUser),
   enableUser: route(services.enableUser),
   disableUser: route(services.disableUser),
-  setPlatformAdmin: route(services.setPlatformAdmin),
   resetPassword: route(services.resetPassword),
   revokeUserSessions: route(services.revokeUserSessions),
   listRoles: route(services.listRoles),
@@ -96,7 +95,7 @@ for (const [status, reasons] of [
   [409, [ErrorReason.USERNAME_TAKEN, ErrorReason.VERSION_CONFLICT, ErrorReason.INVALID_USER_STATE,
     ErrorReason.PREVIEW_STALE, ErrorReason.ROLE_NAME_TAKEN, ErrorReason.ROLE_IN_USE, ErrorReason.INVALID_ROLE_STATE,
     ErrorReason.INVALID_GRANT_STATE, ErrorReason.DUPLICATE_GRANT, ErrorReason.SCOPE_STALE,
-    ErrorReason.LAST_ADMIN, ErrorReason.ALREADY_SIGNED_IN, ErrorReason.VERSION_EXHAUSTED]],
+    ErrorReason.LAST_MAINTAINER, ErrorReason.ALREADY_SIGNED_IN, ErrorReason.VERSION_EXHAUSTED]],
   [413, [ErrorReason.PAYLOAD_TOO_LARGE]],
   [415, [ErrorReason.UNSUPPORTED_MEDIA_TYPE]],
   [429, [ErrorReason.RATE_LIMITED]],
@@ -143,11 +142,11 @@ function verifyShape(schema: DescMessage, value: JsonValue) {
       if (typeof raw !== (numeric ? 'number' : f.scalar === ScalarType.BOOL ? 'boolean' : 'string')) throw new Error()
       const text = String(raw)
       if (['batchId', 'deletedId'].includes(kind) && !idPattern.test(text)) throw new Error()
-      if (kind === 'id' && ['User', 'Role', 'RoleRef', 'Grant', 'GrantSummary', 'AuditEvent'].includes(schema.name)
+      if (kind === 'id' && ['User', 'Role', 'RoleCandidate', 'RoleRef', 'Grant', 'GrantSummary', 'AuditEvent'].includes(schema.name)
         && !idPattern.test(text)) throw new Error()
       if (['token', 'csrfToken'].includes(kind) && !tokenPattern.test(text)) throw new Error()
       if (f.scalar === ScalarType.INT64 && (!/^(0|[1-9]\d*)$/.test(text) || BigInt(text) > 9223372036854775807n)) throw new Error()
-      if (['version', 'authorizationVersion', 'scopeVersion', 'page', 'pageSize'].includes(kind) && text === '0') throw new Error()
+      if (['version', 'acceptedRoleVersion', 'currentRoleVersion', 'authorizationVersion', 'scopeVersion', 'page', 'pageSize'].includes(kind) && text === '0') throw new Error()
       if (['id', 'username', 'displayName', 'previewToken', 'accessRevision', 'requestId', 'code'].includes(kind) && !text) throw new Error()
       if (numeric && !Number.isSafeInteger(raw)) throw new Error()
     }
@@ -248,7 +247,9 @@ export function makeClient(bridge: SessionBridge) {
       if (response.status === 200) {
         verifyShape(rpc.output, raw)
         if (path.includes('{id}') && object(raw)) {
-          const target = raw.user ?? raw.role ?? raw.grant ?? raw.event
+          const target = raw.user ?? raw.role ?? raw.candidate ?? raw.grant ?? raw.event
+          if (Object.is(rpc, RoleService.method.getRolePermissions) &&
+            (fields.intent ? !raw.candidate || raw.role : !raw.role || raw.candidate)) throw new Error()
           const returned = object(target) ? target.id : raw.deletedId
           if (Object.is(rpc, RoleService.method.copyRole) ? returned === fields.id : returned !== fields.id) throw new Error()
         }
@@ -269,7 +270,7 @@ export function makeClient(bridge: SessionBridge) {
     }
     if (started !== bridge.epoch() || signal?.aborted) throw new DOMException('已取消', 'AbortError')
     if (!anonymous && !Object.is(rpc, AuthService.method.getMe) && !Object.is(rpc, AuthService.method.logout)) {
-      const fresh = bridge.observe?.({ revision, forbidden: issue?.code === 403, changed: !read && !!result })
+      const fresh = bridge.observe?.({ revision, forbidden: issue?.code === 403, changed: !read && (!issue || issue.reason === ErrorReason.OUTCOME_UNKNOWN) })
       if (read && result && fresh === false) throw new DOMException('已取消', 'AbortError')
     }
     if (result) return result

@@ -2,8 +2,7 @@ import { randomUUID, randomBytes, createHash } from "node:crypto"
 import { createConnection } from "node:net"
 import { setTimeout as delay } from "node:timers/promises"
 import { check,send,login,rows,run,password,base } from "./http.mjs"
-const member="INITIAL_IDENTITY_MEMBER", admin="INITIAL_IDENTITY_ADMIN"
-const input={username:"member",initialIdentity:member,displayName:"<b title='姓名'>张三</b>"}
+const input={username:"member",displayName:"<b title='姓名'>张三</b>"}
 const create=(data,s)=>send("POST","/users",data,s)
 const random=()=>randomBytes(32).toString("base64url")
 // Only integer replies on the disposable verify instance. Never print a key.
@@ -62,7 +61,7 @@ await run(async()=>{
      ["GET","/users?keyword=%25",undefined],["GET",path,undefined],
      ["POST","/users",{...input,username:"forbidden"}],
      ["PATCH",path,{...action,email:""}],["POST",path+"/enable",{...action,previewToken:random()}],
-     ["POST",path+"/disable",action],["PUT",path+"/platform-admin",{...action,enabled:true,reason:"测试",previewToken:random()}],
+     ["POST",path+"/disable",action],
      ["POST",path+"/reset-password",action],["POST",path+"/revoke-sessions",action],
    ]
  }
@@ -75,18 +74,19 @@ await run(async()=>{
    }
  }
  for (const target of [id,other.value.user.id,a.user.id,randomUUID()]){
-    for (const op of operations(target).slice(3)){
-       await send(...op,u,{"X-Role":admin,"X-Actor-Id":a.user.id},403,"FORBIDDEN");probes++
+    for (const op of operations(target).filter(([,path])=>path.startsWith("/users"))){
+       await send(...op,u,{"X-Role":"admin","X-Actor-Id":a.user.id},403,"FORBIDDEN");probes++
     }
  }
- for (const op of operations(a.user.id).slice(7,11))await send(...op,a,{},403,"SELF_OPERATION_FORBIDDEN")
+ for (const op of operations(a.user.id).filter(([,path])=>/\/(enable|disable|reset-password)$/.test(path)))await send(...op,a,{},403,"SELF_OPERATION_FORBIDDEN")
  await send("GET","/auth/me?id="+id,undefined,a,{},400,"INVALID_ARGUMENT")
  await send("POST","/auth/change-password",{currentPassword:first,newPassword:random(),id},u,{},400,"INVALID_ARGUMENT")
- console.log("S01-S03 anonymous/member denied="+probes+"; self=4; forged fields=2")
+ console.log("S01-S03 anonymous/member denied="+probes+"; self=3; forged fields=2")
  const fresh=await login("member",first,expired)
  check(fresh.cookie!==expired.cookie&&fresh.csrf!==expired.csrf,"A09 expired cookie reuse")
  const publicOps=[["POST","/auth/login",{username:"admin",password}],["POST","/auth/set-password",{token:other.value.grant.token,newPassword:random()}]]
- for (const op of [...publicOps,...operations(id).filter(v=>v[0]!=="GET")]){
+ const writes=operations(id).filter(v=>v[0]!=="GET")
+ for (const op of [...publicOps,...writes]){
    const loggedIn=!publicOps.includes(op)
    for (const origin of [null,"null","https://foreign.invalid","https://web.evil","https://web:8443"]){
       await send(...op,loggedIn?a:{},{Origin:origin},403,"CSRF_REJECTED")
@@ -97,11 +97,15 @@ await run(async()=>{
      for(const value of [null,random(),b.csrf])await send(...op,a,{"X-CSRF-Token":value},403,"CSRF_REJECTED")
    }else await send(...op,{},{"X-Stone-Client":null},403,"CSRF_REJECTED")
  }
+ await send("PUT","/users/"+id+"/platform-admin",{},a,{},404,"ROUTE_NOT_FOUND")
+ for (const injected of [{permissions:[]},{initialIdentity:"INITIAL_IDENTITY_ADMIN"},{platformAdmin:true},{roles:[]},{previewToken:random()}]) {
+   await send("POST","/users",{...input,username:"injected",...injected},a,{},400)
+ }
  check(state===await before(),"security probes modified rows")
- console.log("S04-S07 origin=55 preflight=11 csrf=27 client=2 cookie attributes and distinct sessions")
+ console.log(`S04-S07 origin=${(writes.length+publicOps.length)*5} preflight=${writes.length+publicOps.length} csrf=${writes.length*3} client=${publicOps.length} cookie attributes and distinct sessions`)
  const detail=await send("GET","/users/"+id,undefined,a)
  const user=detail.value.user
- check(user.displayName===input.displayName&&Object.keys(user).sort().join(",")==="allowedActions,createdAt,displayName,email,id,lastLoginAt,passwordSet,phone,platformAdmin,roles,status,updatedAt,username,version","S09/S10 user whitelist")
+ check(user.displayName===input.displayName&&Object.keys(user).sort().join(",")==="allowedActions,createdAt,displayName,email,id,lastLoginAt,passwordSet,phone,roles,status,updatedAt,username,version","S09/S10 user whitelist")
  for (const keyword of ["%","_","' OR '1'='1","\\","+"]){
     const r=await send("GET","/users?keyword="+encodeURIComponent(keyword),undefined,a)
     check(r.value.total==="0","literal keyword")

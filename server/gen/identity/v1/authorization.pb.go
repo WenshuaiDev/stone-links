@@ -128,9 +128,7 @@ type ChangeOperation int32
 
 const (
 	ChangeOperation_CHANGE_OPERATION_UNSPECIFIED          ChangeOperation = 0
-	ChangeOperation_CHANGE_OPERATION_CREATE_USER          ChangeOperation = 1
 	ChangeOperation_CHANGE_OPERATION_ENABLE_USER          ChangeOperation = 2
-	ChangeOperation_CHANGE_OPERATION_SET_PLATFORM_ADMIN   ChangeOperation = 3
 	ChangeOperation_CHANGE_OPERATION_SET_ROLE_PERMISSIONS ChangeOperation = 4
 	ChangeOperation_CHANGE_OPERATION_ENABLE_ROLE          ChangeOperation = 5
 	ChangeOperation_CHANGE_OPERATION_DISABLE_ROLE         ChangeOperation = 6
@@ -148,9 +146,7 @@ const (
 var (
 	ChangeOperation_name = map[int32]string{
 		0:  "CHANGE_OPERATION_UNSPECIFIED",
-		1:  "CHANGE_OPERATION_CREATE_USER",
 		2:  "CHANGE_OPERATION_ENABLE_USER",
-		3:  "CHANGE_OPERATION_SET_PLATFORM_ADMIN",
 		4:  "CHANGE_OPERATION_SET_ROLE_PERMISSIONS",
 		5:  "CHANGE_OPERATION_ENABLE_ROLE",
 		6:  "CHANGE_OPERATION_DISABLE_ROLE",
@@ -165,9 +161,7 @@ var (
 	}
 	ChangeOperation_value = map[string]int32{
 		"CHANGE_OPERATION_UNSPECIFIED":          0,
-		"CHANGE_OPERATION_CREATE_USER":          1,
 		"CHANGE_OPERATION_ENABLE_USER":          2,
-		"CHANGE_OPERATION_SET_PLATFORM_ADMIN":   3,
 		"CHANGE_OPERATION_SET_ROLE_PERMISSIONS": 4,
 		"CHANGE_OPERATION_ENABLE_ROLE":          5,
 		"CHANGE_OPERATION_DISABLE_ROLE":         6,
@@ -729,6 +723,8 @@ type Preview struct {
 	AffectedObjects      *int64                 `protobuf:"varint,8,opt,name=affected_objects,json=affectedObjects,proto3,oneof" json:"affected_objects,omitempty"`
 	Warnings             []string               `protobuf:"bytes,9,rep,name=warnings,proto3" json:"warnings,omitempty"`
 	RequiresRebind       []string               `protobuf:"bytes,10,rep,name=requires_rebind,json=requiresRebind,proto3" json:"requires_rebind,omitempty"`
+	EffectiveAdded       []string               `protobuf:"bytes,11,rep,name=effective_added,json=effectiveAdded,proto3" json:"effective_added,omitempty"`
+	EffectiveRemoved     []string               `protobuf:"bytes,12,rep,name=effective_removed,json=effectiveRemoved,proto3" json:"effective_removed,omitempty"`
 	unknownFields        protoimpl.UnknownFields
 	sizeCache            protoimpl.SizeCache
 }
@@ -833,88 +829,18 @@ func (x *Preview) GetRequiresRebind() []string {
 	return nil
 }
 
-type PreviewCreateUser struct {
-	state           protoimpl.MessageState `protogen:"open.v1"`
-	Username        string                 `protobuf:"bytes,1,opt,name=username,proto3" json:"username,omitempty"`
-	DisplayName     string                 `protobuf:"bytes,2,opt,name=display_name,json=displayName,proto3" json:"display_name,omitempty"`
-	InitialIdentity InitialIdentity        `protobuf:"varint,3,opt,name=initial_identity,json=initialIdentity,proto3,enum=identity.v1.InitialIdentity" json:"initial_identity,omitempty"`
-	Email           *string                `protobuf:"bytes,4,opt,name=email,proto3,oneof" json:"email,omitempty"`
-	Phone           *string                `protobuf:"bytes,5,opt,name=phone,proto3,oneof" json:"phone,omitempty"`
-	Reason          string                 `protobuf:"bytes,6,opt,name=reason,proto3" json:"reason,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
-}
-
-func (x *PreviewCreateUser) Reset() {
-	*x = PreviewCreateUser{}
-	mi := &file_identity_v1_authorization_proto_msgTypes[8]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PreviewCreateUser) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PreviewCreateUser) ProtoMessage() {}
-
-func (x *PreviewCreateUser) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_authorization_proto_msgTypes[8]
+func (x *Preview) GetEffectiveAdded() []string {
 	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
+		return x.EffectiveAdded
 	}
-	return mi.MessageOf(x)
+	return nil
 }
 
-// Deprecated: Use PreviewCreateUser.ProtoReflect.Descriptor instead.
-func (*PreviewCreateUser) Descriptor() ([]byte, []int) {
-	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{8}
-}
-
-func (x *PreviewCreateUser) GetUsername() string {
+func (x *Preview) GetEffectiveRemoved() []string {
 	if x != nil {
-		return x.Username
+		return x.EffectiveRemoved
 	}
-	return ""
-}
-
-func (x *PreviewCreateUser) GetDisplayName() string {
-	if x != nil {
-		return x.DisplayName
-	}
-	return ""
-}
-
-func (x *PreviewCreateUser) GetInitialIdentity() InitialIdentity {
-	if x != nil {
-		return x.InitialIdentity
-	}
-	return InitialIdentity_INITIAL_IDENTITY_UNSPECIFIED
-}
-
-func (x *PreviewCreateUser) GetEmail() string {
-	if x != nil && x.Email != nil {
-		return *x.Email
-	}
-	return ""
-}
-
-func (x *PreviewCreateUser) GetPhone() string {
-	if x != nil && x.Phone != nil {
-		return *x.Phone
-	}
-	return ""
-}
-
-func (x *PreviewCreateUser) GetReason() string {
-	if x != nil {
-		return x.Reason
-	}
-	return ""
+	return nil
 }
 
 type PreviewEnableUserChange struct {
@@ -926,7 +852,7 @@ type PreviewEnableUserChange struct {
 
 func (x *PreviewEnableUserChange) Reset() {
 	*x = PreviewEnableUserChange{}
-	mi := &file_identity_v1_authorization_proto_msgTypes[9]
+	mi := &file_identity_v1_authorization_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -938,7 +864,7 @@ func (x *PreviewEnableUserChange) String() string {
 func (*PreviewEnableUserChange) ProtoMessage() {}
 
 func (x *PreviewEnableUserChange) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_authorization_proto_msgTypes[9]
+	mi := &file_identity_v1_authorization_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -951,7 +877,7 @@ func (x *PreviewEnableUserChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewEnableUserChange.ProtoReflect.Descriptor instead.
 func (*PreviewEnableUserChange) Descriptor() ([]byte, []int) {
-	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{9}
+	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *PreviewEnableUserChange) GetExpectedVersion() int64 {
@@ -971,7 +897,7 @@ type PreviewEnableUser struct {
 
 func (x *PreviewEnableUser) Reset() {
 	*x = PreviewEnableUser{}
-	mi := &file_identity_v1_authorization_proto_msgTypes[10]
+	mi := &file_identity_v1_authorization_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -983,7 +909,7 @@ func (x *PreviewEnableUser) String() string {
 func (*PreviewEnableUser) ProtoMessage() {}
 
 func (x *PreviewEnableUser) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_authorization_proto_msgTypes[10]
+	mi := &file_identity_v1_authorization_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -996,7 +922,7 @@ func (x *PreviewEnableUser) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewEnableUser.ProtoReflect.Descriptor instead.
 func (*PreviewEnableUser) Descriptor() ([]byte, []int) {
-	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{10}
+	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *PreviewEnableUser) GetId() string {
@@ -1007,118 +933,6 @@ func (x *PreviewEnableUser) GetId() string {
 }
 
 func (x *PreviewEnableUser) GetChange() *PreviewEnableUserChange {
-	if x != nil {
-		return x.Change
-	}
-	return nil
-}
-
-type PreviewSetPlatformAdminChange struct {
-	state           protoimpl.MessageState `protogen:"open.v1"`
-	ExpectedVersion int64                  `protobuf:"varint,1,opt,name=expected_version,json=expectedVersion,proto3" json:"expected_version,omitempty"`
-	Enabled         bool                   `protobuf:"varint,2,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	Reason          string                 `protobuf:"bytes,3,opt,name=reason,proto3" json:"reason,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
-}
-
-func (x *PreviewSetPlatformAdminChange) Reset() {
-	*x = PreviewSetPlatformAdminChange{}
-	mi := &file_identity_v1_authorization_proto_msgTypes[11]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PreviewSetPlatformAdminChange) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PreviewSetPlatformAdminChange) ProtoMessage() {}
-
-func (x *PreviewSetPlatformAdminChange) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_authorization_proto_msgTypes[11]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PreviewSetPlatformAdminChange.ProtoReflect.Descriptor instead.
-func (*PreviewSetPlatformAdminChange) Descriptor() ([]byte, []int) {
-	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{11}
-}
-
-func (x *PreviewSetPlatformAdminChange) GetExpectedVersion() int64 {
-	if x != nil {
-		return x.ExpectedVersion
-	}
-	return 0
-}
-
-func (x *PreviewSetPlatformAdminChange) GetEnabled() bool {
-	if x != nil {
-		return x.Enabled
-	}
-	return false
-}
-
-func (x *PreviewSetPlatformAdminChange) GetReason() string {
-	if x != nil {
-		return x.Reason
-	}
-	return ""
-}
-
-type PreviewSetPlatformAdmin struct {
-	state         protoimpl.MessageState         `protogen:"open.v1"`
-	Id            string                         `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Change        *PreviewSetPlatformAdminChange `protobuf:"bytes,2,opt,name=change,proto3" json:"change,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *PreviewSetPlatformAdmin) Reset() {
-	*x = PreviewSetPlatformAdmin{}
-	mi := &file_identity_v1_authorization_proto_msgTypes[12]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *PreviewSetPlatformAdmin) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*PreviewSetPlatformAdmin) ProtoMessage() {}
-
-func (x *PreviewSetPlatformAdmin) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_authorization_proto_msgTypes[12]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use PreviewSetPlatformAdmin.ProtoReflect.Descriptor instead.
-func (*PreviewSetPlatformAdmin) Descriptor() ([]byte, []int) {
-	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{12}
-}
-
-func (x *PreviewSetPlatformAdmin) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *PreviewSetPlatformAdmin) GetChange() *PreviewSetPlatformAdminChange {
 	if x != nil {
 		return x.Change
 	}
@@ -1136,7 +950,7 @@ type PreviewSetRolePermissionsChange struct {
 
 func (x *PreviewSetRolePermissionsChange) Reset() {
 	*x = PreviewSetRolePermissionsChange{}
-	mi := &file_identity_v1_authorization_proto_msgTypes[13]
+	mi := &file_identity_v1_authorization_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1148,7 +962,7 @@ func (x *PreviewSetRolePermissionsChange) String() string {
 func (*PreviewSetRolePermissionsChange) ProtoMessage() {}
 
 func (x *PreviewSetRolePermissionsChange) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_authorization_proto_msgTypes[13]
+	mi := &file_identity_v1_authorization_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1161,7 +975,7 @@ func (x *PreviewSetRolePermissionsChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewSetRolePermissionsChange.ProtoReflect.Descriptor instead.
 func (*PreviewSetRolePermissionsChange) Descriptor() ([]byte, []int) {
-	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{13}
+	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *PreviewSetRolePermissionsChange) GetExpectedVersion() int64 {
@@ -1195,7 +1009,7 @@ type PreviewSetRolePermissions struct {
 
 func (x *PreviewSetRolePermissions) Reset() {
 	*x = PreviewSetRolePermissions{}
-	mi := &file_identity_v1_authorization_proto_msgTypes[14]
+	mi := &file_identity_v1_authorization_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1207,7 +1021,7 @@ func (x *PreviewSetRolePermissions) String() string {
 func (*PreviewSetRolePermissions) ProtoMessage() {}
 
 func (x *PreviewSetRolePermissions) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_authorization_proto_msgTypes[14]
+	mi := &file_identity_v1_authorization_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1220,7 +1034,7 @@ func (x *PreviewSetRolePermissions) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewSetRolePermissions.ProtoReflect.Descriptor instead.
 func (*PreviewSetRolePermissions) Descriptor() ([]byte, []int) {
-	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{14}
+	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *PreviewSetRolePermissions) GetId() string {
@@ -1247,7 +1061,7 @@ type PreviewEnableRoleChange struct {
 
 func (x *PreviewEnableRoleChange) Reset() {
 	*x = PreviewEnableRoleChange{}
-	mi := &file_identity_v1_authorization_proto_msgTypes[15]
+	mi := &file_identity_v1_authorization_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1259,7 +1073,7 @@ func (x *PreviewEnableRoleChange) String() string {
 func (*PreviewEnableRoleChange) ProtoMessage() {}
 
 func (x *PreviewEnableRoleChange) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_authorization_proto_msgTypes[15]
+	mi := &file_identity_v1_authorization_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1272,7 +1086,7 @@ func (x *PreviewEnableRoleChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewEnableRoleChange.ProtoReflect.Descriptor instead.
 func (*PreviewEnableRoleChange) Descriptor() ([]byte, []int) {
-	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{15}
+	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *PreviewEnableRoleChange) GetExpectedVersion() int64 {
@@ -1299,7 +1113,7 @@ type PreviewEnableRole struct {
 
 func (x *PreviewEnableRole) Reset() {
 	*x = PreviewEnableRole{}
-	mi := &file_identity_v1_authorization_proto_msgTypes[16]
+	mi := &file_identity_v1_authorization_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1311,7 +1125,7 @@ func (x *PreviewEnableRole) String() string {
 func (*PreviewEnableRole) ProtoMessage() {}
 
 func (x *PreviewEnableRole) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_authorization_proto_msgTypes[16]
+	mi := &file_identity_v1_authorization_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1324,7 +1138,7 @@ func (x *PreviewEnableRole) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewEnableRole.ProtoReflect.Descriptor instead.
 func (*PreviewEnableRole) Descriptor() ([]byte, []int) {
-	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{16}
+	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *PreviewEnableRole) GetId() string {
@@ -1351,7 +1165,7 @@ type PreviewDisableRoleChange struct {
 
 func (x *PreviewDisableRoleChange) Reset() {
 	*x = PreviewDisableRoleChange{}
-	mi := &file_identity_v1_authorization_proto_msgTypes[17]
+	mi := &file_identity_v1_authorization_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1363,7 +1177,7 @@ func (x *PreviewDisableRoleChange) String() string {
 func (*PreviewDisableRoleChange) ProtoMessage() {}
 
 func (x *PreviewDisableRoleChange) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_authorization_proto_msgTypes[17]
+	mi := &file_identity_v1_authorization_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1376,7 +1190,7 @@ func (x *PreviewDisableRoleChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewDisableRoleChange.ProtoReflect.Descriptor instead.
 func (*PreviewDisableRoleChange) Descriptor() ([]byte, []int) {
-	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{17}
+	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *PreviewDisableRoleChange) GetExpectedVersion() int64 {
@@ -1403,7 +1217,7 @@ type PreviewDisableRole struct {
 
 func (x *PreviewDisableRole) Reset() {
 	*x = PreviewDisableRole{}
-	mi := &file_identity_v1_authorization_proto_msgTypes[18]
+	mi := &file_identity_v1_authorization_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1415,7 +1229,7 @@ func (x *PreviewDisableRole) String() string {
 func (*PreviewDisableRole) ProtoMessage() {}
 
 func (x *PreviewDisableRole) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_authorization_proto_msgTypes[18]
+	mi := &file_identity_v1_authorization_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1428,7 +1242,7 @@ func (x *PreviewDisableRole) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewDisableRole.ProtoReflect.Descriptor instead.
 func (*PreviewDisableRole) Descriptor() ([]byte, []int) {
-	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{18}
+	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *PreviewDisableRole) GetId() string {
@@ -1455,7 +1269,7 @@ type PreviewDeleteRoleChange struct {
 
 func (x *PreviewDeleteRoleChange) Reset() {
 	*x = PreviewDeleteRoleChange{}
-	mi := &file_identity_v1_authorization_proto_msgTypes[19]
+	mi := &file_identity_v1_authorization_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1467,7 +1281,7 @@ func (x *PreviewDeleteRoleChange) String() string {
 func (*PreviewDeleteRoleChange) ProtoMessage() {}
 
 func (x *PreviewDeleteRoleChange) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_authorization_proto_msgTypes[19]
+	mi := &file_identity_v1_authorization_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1480,7 +1294,7 @@ func (x *PreviewDeleteRoleChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewDeleteRoleChange.ProtoReflect.Descriptor instead.
 func (*PreviewDeleteRoleChange) Descriptor() ([]byte, []int) {
-	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{19}
+	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *PreviewDeleteRoleChange) GetExpectedVersion() int64 {
@@ -1507,7 +1321,7 @@ type PreviewDeleteRole struct {
 
 func (x *PreviewDeleteRole) Reset() {
 	*x = PreviewDeleteRole{}
-	mi := &file_identity_v1_authorization_proto_msgTypes[20]
+	mi := &file_identity_v1_authorization_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1519,7 +1333,7 @@ func (x *PreviewDeleteRole) String() string {
 func (*PreviewDeleteRole) ProtoMessage() {}
 
 func (x *PreviewDeleteRole) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_authorization_proto_msgTypes[20]
+	mi := &file_identity_v1_authorization_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1532,7 +1346,7 @@ func (x *PreviewDeleteRole) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewDeleteRole.ProtoReflect.Descriptor instead.
 func (*PreviewDeleteRole) Descriptor() ([]byte, []int) {
-	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{20}
+	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *PreviewDeleteRole) GetId() string {
@@ -1560,7 +1374,7 @@ type PreviewCreateGrant struct {
 
 func (x *PreviewCreateGrant) Reset() {
 	*x = PreviewCreateGrant{}
-	mi := &file_identity_v1_authorization_proto_msgTypes[21]
+	mi := &file_identity_v1_authorization_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1572,7 +1386,7 @@ func (x *PreviewCreateGrant) String() string {
 func (*PreviewCreateGrant) ProtoMessage() {}
 
 func (x *PreviewCreateGrant) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_authorization_proto_msgTypes[21]
+	mi := &file_identity_v1_authorization_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1585,7 +1399,7 @@ func (x *PreviewCreateGrant) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewCreateGrant.ProtoReflect.Descriptor instead.
 func (*PreviewCreateGrant) Descriptor() ([]byte, []int) {
-	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{21}
+	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *PreviewCreateGrant) GetSubject() *SubjectRef {
@@ -1620,7 +1434,7 @@ type PreviewBatchCreateGrants struct {
 
 func (x *PreviewBatchCreateGrants) Reset() {
 	*x = PreviewBatchCreateGrants{}
-	mi := &file_identity_v1_authorization_proto_msgTypes[22]
+	mi := &file_identity_v1_authorization_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1632,7 +1446,7 @@ func (x *PreviewBatchCreateGrants) String() string {
 func (*PreviewBatchCreateGrants) ProtoMessage() {}
 
 func (x *PreviewBatchCreateGrants) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_authorization_proto_msgTypes[22]
+	mi := &file_identity_v1_authorization_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1645,7 +1459,7 @@ func (x *PreviewBatchCreateGrants) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewBatchCreateGrants.ProtoReflect.Descriptor instead.
 func (*PreviewBatchCreateGrants) Descriptor() ([]byte, []int) {
-	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{22}
+	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *PreviewBatchCreateGrants) GetSubjects() []*SubjectRef {
@@ -1672,15 +1486,19 @@ func (x *PreviewBatchCreateGrants) GetReason() string {
 type PreviewReplaceGrantChange struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
 	ExpectedVersion int64                  `protobuf:"varint,1,opt,name=expected_version,json=expectedVersion,proto3" json:"expected_version,omitempty"`
-	Draft           *GrantDraft            `protobuf:"bytes,2,opt,name=draft,proto3" json:"draft,omitempty"`
-	Reason          string                 `protobuf:"bytes,3,opt,name=reason,proto3" json:"reason,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	// Types that are valid to be assigned to Replacement:
+	//
+	//	*PreviewReplaceGrantChange_Draft
+	//	*PreviewReplaceGrantChange_Validity
+	Replacement   isPreviewReplaceGrantChange_Replacement `protobuf_oneof:"replacement"`
+	Reason        string                                  `protobuf:"bytes,3,opt,name=reason,proto3" json:"reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *PreviewReplaceGrantChange) Reset() {
 	*x = PreviewReplaceGrantChange{}
-	mi := &file_identity_v1_authorization_proto_msgTypes[23]
+	mi := &file_identity_v1_authorization_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1692,7 +1510,7 @@ func (x *PreviewReplaceGrantChange) String() string {
 func (*PreviewReplaceGrantChange) ProtoMessage() {}
 
 func (x *PreviewReplaceGrantChange) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_authorization_proto_msgTypes[23]
+	mi := &file_identity_v1_authorization_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1705,7 +1523,7 @@ func (x *PreviewReplaceGrantChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewReplaceGrantChange.ProtoReflect.Descriptor instead.
 func (*PreviewReplaceGrantChange) Descriptor() ([]byte, []int) {
-	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{23}
+	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *PreviewReplaceGrantChange) GetExpectedVersion() int64 {
@@ -1715,9 +1533,27 @@ func (x *PreviewReplaceGrantChange) GetExpectedVersion() int64 {
 	return 0
 }
 
+func (x *PreviewReplaceGrantChange) GetReplacement() isPreviewReplaceGrantChange_Replacement {
+	if x != nil {
+		return x.Replacement
+	}
+	return nil
+}
+
 func (x *PreviewReplaceGrantChange) GetDraft() *GrantDraft {
 	if x != nil {
-		return x.Draft
+		if x, ok := x.Replacement.(*PreviewReplaceGrantChange_Draft); ok {
+			return x.Draft
+		}
+	}
+	return nil
+}
+
+func (x *PreviewReplaceGrantChange) GetValidity() *GrantValidity {
+	if x != nil {
+		if x, ok := x.Replacement.(*PreviewReplaceGrantChange_Validity); ok {
+			return x.Validity
+		}
 	}
 	return nil
 }
@@ -1729,6 +1565,22 @@ func (x *PreviewReplaceGrantChange) GetReason() string {
 	return ""
 }
 
+type isPreviewReplaceGrantChange_Replacement interface {
+	isPreviewReplaceGrantChange_Replacement()
+}
+
+type PreviewReplaceGrantChange_Draft struct {
+	Draft *GrantDraft `protobuf:"bytes,2,opt,name=draft,proto3,oneof"`
+}
+
+type PreviewReplaceGrantChange_Validity struct {
+	Validity *GrantValidity `protobuf:"bytes,5,opt,name=validity,proto3,oneof"`
+}
+
+func (*PreviewReplaceGrantChange_Draft) isPreviewReplaceGrantChange_Replacement() {}
+
+func (*PreviewReplaceGrantChange_Validity) isPreviewReplaceGrantChange_Replacement() {}
+
 type PreviewReplaceGrant struct {
 	state         protoimpl.MessageState     `protogen:"open.v1"`
 	Id            string                     `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -1739,7 +1591,7 @@ type PreviewReplaceGrant struct {
 
 func (x *PreviewReplaceGrant) Reset() {
 	*x = PreviewReplaceGrant{}
-	mi := &file_identity_v1_authorization_proto_msgTypes[24]
+	mi := &file_identity_v1_authorization_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1751,7 +1603,7 @@ func (x *PreviewReplaceGrant) String() string {
 func (*PreviewReplaceGrant) ProtoMessage() {}
 
 func (x *PreviewReplaceGrant) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_authorization_proto_msgTypes[24]
+	mi := &file_identity_v1_authorization_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1764,7 +1616,7 @@ func (x *PreviewReplaceGrant) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewReplaceGrant.ProtoReflect.Descriptor instead.
 func (*PreviewReplaceGrant) Descriptor() ([]byte, []int) {
-	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{24}
+	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *PreviewReplaceGrant) GetId() string {
@@ -1791,7 +1643,7 @@ type PreviewSuspendGrantChange struct {
 
 func (x *PreviewSuspendGrantChange) Reset() {
 	*x = PreviewSuspendGrantChange{}
-	mi := &file_identity_v1_authorization_proto_msgTypes[25]
+	mi := &file_identity_v1_authorization_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1803,7 +1655,7 @@ func (x *PreviewSuspendGrantChange) String() string {
 func (*PreviewSuspendGrantChange) ProtoMessage() {}
 
 func (x *PreviewSuspendGrantChange) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_authorization_proto_msgTypes[25]
+	mi := &file_identity_v1_authorization_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1816,7 +1668,7 @@ func (x *PreviewSuspendGrantChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewSuspendGrantChange.ProtoReflect.Descriptor instead.
 func (*PreviewSuspendGrantChange) Descriptor() ([]byte, []int) {
-	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{25}
+	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *PreviewSuspendGrantChange) GetExpectedVersion() int64 {
@@ -1843,7 +1695,7 @@ type PreviewSuspendGrant struct {
 
 func (x *PreviewSuspendGrant) Reset() {
 	*x = PreviewSuspendGrant{}
-	mi := &file_identity_v1_authorization_proto_msgTypes[26]
+	mi := &file_identity_v1_authorization_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1855,7 +1707,7 @@ func (x *PreviewSuspendGrant) String() string {
 func (*PreviewSuspendGrant) ProtoMessage() {}
 
 func (x *PreviewSuspendGrant) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_authorization_proto_msgTypes[26]
+	mi := &file_identity_v1_authorization_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1868,7 +1720,7 @@ func (x *PreviewSuspendGrant) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewSuspendGrant.ProtoReflect.Descriptor instead.
 func (*PreviewSuspendGrant) Descriptor() ([]byte, []int) {
-	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{26}
+	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *PreviewSuspendGrant) GetId() string {
@@ -1895,7 +1747,7 @@ type PreviewResumeGrantChange struct {
 
 func (x *PreviewResumeGrantChange) Reset() {
 	*x = PreviewResumeGrantChange{}
-	mi := &file_identity_v1_authorization_proto_msgTypes[27]
+	mi := &file_identity_v1_authorization_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1907,7 +1759,7 @@ func (x *PreviewResumeGrantChange) String() string {
 func (*PreviewResumeGrantChange) ProtoMessage() {}
 
 func (x *PreviewResumeGrantChange) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_authorization_proto_msgTypes[27]
+	mi := &file_identity_v1_authorization_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1920,7 +1772,7 @@ func (x *PreviewResumeGrantChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewResumeGrantChange.ProtoReflect.Descriptor instead.
 func (*PreviewResumeGrantChange) Descriptor() ([]byte, []int) {
-	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{27}
+	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *PreviewResumeGrantChange) GetExpectedVersion() int64 {
@@ -1947,7 +1799,7 @@ type PreviewResumeGrant struct {
 
 func (x *PreviewResumeGrant) Reset() {
 	*x = PreviewResumeGrant{}
-	mi := &file_identity_v1_authorization_proto_msgTypes[28]
+	mi := &file_identity_v1_authorization_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1959,7 +1811,7 @@ func (x *PreviewResumeGrant) String() string {
 func (*PreviewResumeGrant) ProtoMessage() {}
 
 func (x *PreviewResumeGrant) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_authorization_proto_msgTypes[28]
+	mi := &file_identity_v1_authorization_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1972,7 +1824,7 @@ func (x *PreviewResumeGrant) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewResumeGrant.ProtoReflect.Descriptor instead.
 func (*PreviewResumeGrant) Descriptor() ([]byte, []int) {
-	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{28}
+	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *PreviewResumeGrant) GetId() string {
@@ -1999,7 +1851,7 @@ type PreviewRevokeGrantChange struct {
 
 func (x *PreviewRevokeGrantChange) Reset() {
 	*x = PreviewRevokeGrantChange{}
-	mi := &file_identity_v1_authorization_proto_msgTypes[29]
+	mi := &file_identity_v1_authorization_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2011,7 +1863,7 @@ func (x *PreviewRevokeGrantChange) String() string {
 func (*PreviewRevokeGrantChange) ProtoMessage() {}
 
 func (x *PreviewRevokeGrantChange) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_authorization_proto_msgTypes[29]
+	mi := &file_identity_v1_authorization_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2024,7 +1876,7 @@ func (x *PreviewRevokeGrantChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewRevokeGrantChange.ProtoReflect.Descriptor instead.
 func (*PreviewRevokeGrantChange) Descriptor() ([]byte, []int) {
-	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{29}
+	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *PreviewRevokeGrantChange) GetExpectedVersion() int64 {
@@ -2051,7 +1903,7 @@ type PreviewRevokeGrant struct {
 
 func (x *PreviewRevokeGrant) Reset() {
 	*x = PreviewRevokeGrant{}
-	mi := &file_identity_v1_authorization_proto_msgTypes[30]
+	mi := &file_identity_v1_authorization_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2063,7 +1915,7 @@ func (x *PreviewRevokeGrant) String() string {
 func (*PreviewRevokeGrant) ProtoMessage() {}
 
 func (x *PreviewRevokeGrant) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_authorization_proto_msgTypes[30]
+	mi := &file_identity_v1_authorization_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2076,7 +1928,7 @@ func (x *PreviewRevokeGrant) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewRevokeGrant.ProtoReflect.Descriptor instead.
 func (*PreviewRevokeGrant) Descriptor() ([]byte, []int) {
-	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{30}
+	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *PreviewRevokeGrant) GetId() string {
@@ -2103,7 +1955,7 @@ type PreviewBatchRevokeGrants struct {
 
 func (x *PreviewBatchRevokeGrants) Reset() {
 	*x = PreviewBatchRevokeGrants{}
-	mi := &file_identity_v1_authorization_proto_msgTypes[31]
+	mi := &file_identity_v1_authorization_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2115,7 +1967,7 @@ func (x *PreviewBatchRevokeGrants) String() string {
 func (*PreviewBatchRevokeGrants) ProtoMessage() {}
 
 func (x *PreviewBatchRevokeGrants) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_authorization_proto_msgTypes[31]
+	mi := &file_identity_v1_authorization_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2128,7 +1980,7 @@ func (x *PreviewBatchRevokeGrants) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewBatchRevokeGrants.ProtoReflect.Descriptor instead.
 func (*PreviewBatchRevokeGrants) Descriptor() ([]byte, []int) {
-	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{31}
+	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *PreviewBatchRevokeGrants) GetItems() []*GrantVersion {
@@ -2150,9 +2002,7 @@ type PreviewChangeRequest struct {
 	Operation ChangeOperation        `protobuf:"varint,1,opt,name=operation,proto3,enum=identity.v1.ChangeOperation" json:"operation,omitempty"`
 	// Types that are valid to be assigned to Input:
 	//
-	//	*PreviewChangeRequest_CreateUser
 	//	*PreviewChangeRequest_EnableUser
-	//	*PreviewChangeRequest_SetPlatformAdmin
 	//	*PreviewChangeRequest_SetRolePermissions
 	//	*PreviewChangeRequest_EnableRole
 	//	*PreviewChangeRequest_DisableRole
@@ -2171,7 +2021,7 @@ type PreviewChangeRequest struct {
 
 func (x *PreviewChangeRequest) Reset() {
 	*x = PreviewChangeRequest{}
-	mi := &file_identity_v1_authorization_proto_msgTypes[32]
+	mi := &file_identity_v1_authorization_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2183,7 +2033,7 @@ func (x *PreviewChangeRequest) String() string {
 func (*PreviewChangeRequest) ProtoMessage() {}
 
 func (x *PreviewChangeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_authorization_proto_msgTypes[32]
+	mi := &file_identity_v1_authorization_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2196,7 +2046,7 @@ func (x *PreviewChangeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewChangeRequest.ProtoReflect.Descriptor instead.
 func (*PreviewChangeRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{32}
+	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *PreviewChangeRequest) GetOperation() ChangeOperation {
@@ -2213,28 +2063,10 @@ func (x *PreviewChangeRequest) GetInput() isPreviewChangeRequest_Input {
 	return nil
 }
 
-func (x *PreviewChangeRequest) GetCreateUser() *PreviewCreateUser {
-	if x != nil {
-		if x, ok := x.Input.(*PreviewChangeRequest_CreateUser); ok {
-			return x.CreateUser
-		}
-	}
-	return nil
-}
-
 func (x *PreviewChangeRequest) GetEnableUser() *PreviewEnableUser {
 	if x != nil {
 		if x, ok := x.Input.(*PreviewChangeRequest_EnableUser); ok {
 			return x.EnableUser
-		}
-	}
-	return nil
-}
-
-func (x *PreviewChangeRequest) GetSetPlatformAdmin() *PreviewSetPlatformAdmin {
-	if x != nil {
-		if x, ok := x.Input.(*PreviewChangeRequest_SetPlatformAdmin); ok {
-			return x.SetPlatformAdmin
 		}
 	}
 	return nil
@@ -2343,16 +2175,8 @@ type isPreviewChangeRequest_Input interface {
 	isPreviewChangeRequest_Input()
 }
 
-type PreviewChangeRequest_CreateUser struct {
-	CreateUser *PreviewCreateUser `protobuf:"bytes,2,opt,name=create_user,json=createUser,proto3,oneof"`
-}
-
 type PreviewChangeRequest_EnableUser struct {
 	EnableUser *PreviewEnableUser `protobuf:"bytes,3,opt,name=enable_user,json=enableUser,proto3,oneof"`
-}
-
-type PreviewChangeRequest_SetPlatformAdmin struct {
-	SetPlatformAdmin *PreviewSetPlatformAdmin `protobuf:"bytes,4,opt,name=set_platform_admin,json=setPlatformAdmin,proto3,oneof"`
 }
 
 type PreviewChangeRequest_SetRolePermissions struct {
@@ -2399,11 +2223,7 @@ type PreviewChangeRequest_BatchRevokeGrants struct {
 	BatchRevokeGrants *PreviewBatchRevokeGrants `protobuf:"bytes,15,opt,name=batch_revoke_grants,json=batchRevokeGrants,proto3,oneof"`
 }
 
-func (*PreviewChangeRequest_CreateUser) isPreviewChangeRequest_Input() {}
-
 func (*PreviewChangeRequest_EnableUser) isPreviewChangeRequest_Input() {}
-
-func (*PreviewChangeRequest_SetPlatformAdmin) isPreviewChangeRequest_Input() {}
 
 func (*PreviewChangeRequest_SetRolePermissions) isPreviewChangeRequest_Input() {}
 
@@ -2436,7 +2256,7 @@ type PreviewChangeResponse struct {
 
 func (x *PreviewChangeResponse) Reset() {
 	*x = PreviewChangeResponse{}
-	mi := &file_identity_v1_authorization_proto_msgTypes[33]
+	mi := &file_identity_v1_authorization_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2448,7 +2268,7 @@ func (x *PreviewChangeResponse) String() string {
 func (*PreviewChangeResponse) ProtoMessage() {}
 
 func (x *PreviewChangeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_authorization_proto_msgTypes[33]
+	mi := &file_identity_v1_authorization_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2461,7 +2281,7 @@ func (x *PreviewChangeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewChangeResponse.ProtoReflect.Descriptor instead.
 func (*PreviewChangeResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{33}
+	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *PreviewChangeResponse) GetPreview() *Preview {
@@ -2479,7 +2299,7 @@ type GetMyPermissionsRequest struct {
 
 func (x *GetMyPermissionsRequest) Reset() {
 	*x = GetMyPermissionsRequest{}
-	mi := &file_identity_v1_authorization_proto_msgTypes[34]
+	mi := &file_identity_v1_authorization_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2491,7 +2311,7 @@ func (x *GetMyPermissionsRequest) String() string {
 func (*GetMyPermissionsRequest) ProtoMessage() {}
 
 func (x *GetMyPermissionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_authorization_proto_msgTypes[34]
+	mi := &file_identity_v1_authorization_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2504,7 +2324,7 @@ func (x *GetMyPermissionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMyPermissionsRequest.ProtoReflect.Descriptor instead.
 func (*GetMyPermissionsRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{34}
+	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{31}
 }
 
 type GetMyPermissionsResponse struct {
@@ -2516,7 +2336,7 @@ type GetMyPermissionsResponse struct {
 
 func (x *GetMyPermissionsResponse) Reset() {
 	*x = GetMyPermissionsResponse{}
-	mi := &file_identity_v1_authorization_proto_msgTypes[35]
+	mi := &file_identity_v1_authorization_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2528,7 +2348,7 @@ func (x *GetMyPermissionsResponse) String() string {
 func (*GetMyPermissionsResponse) ProtoMessage() {}
 
 func (x *GetMyPermissionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_authorization_proto_msgTypes[35]
+	mi := &file_identity_v1_authorization_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2541,7 +2361,7 @@ func (x *GetMyPermissionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMyPermissionsResponse.ProtoReflect.Descriptor instead.
 func (*GetMyPermissionsResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{35}
+	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *GetMyPermissionsResponse) GetAccess() *EffectiveAccess {
@@ -2562,7 +2382,7 @@ type GetEffectivePermissionsRequest struct {
 
 func (x *GetEffectivePermissionsRequest) Reset() {
 	*x = GetEffectivePermissionsRequest{}
-	mi := &file_identity_v1_authorization_proto_msgTypes[36]
+	mi := &file_identity_v1_authorization_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2574,7 +2394,7 @@ func (x *GetEffectivePermissionsRequest) String() string {
 func (*GetEffectivePermissionsRequest) ProtoMessage() {}
 
 func (x *GetEffectivePermissionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_authorization_proto_msgTypes[36]
+	mi := &file_identity_v1_authorization_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2587,7 +2407,7 @@ func (x *GetEffectivePermissionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetEffectivePermissionsRequest.ProtoReflect.Descriptor instead.
 func (*GetEffectivePermissionsRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{36}
+	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *GetEffectivePermissionsRequest) GetKind() SubjectKind {
@@ -2620,7 +2440,7 @@ type GetEffectivePermissionsResponse struct {
 
 func (x *GetEffectivePermissionsResponse) Reset() {
 	*x = GetEffectivePermissionsResponse{}
-	mi := &file_identity_v1_authorization_proto_msgTypes[37]
+	mi := &file_identity_v1_authorization_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2632,7 +2452,7 @@ func (x *GetEffectivePermissionsResponse) String() string {
 func (*GetEffectivePermissionsResponse) ProtoMessage() {}
 
 func (x *GetEffectivePermissionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_authorization_proto_msgTypes[37]
+	mi := &file_identity_v1_authorization_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2645,7 +2465,7 @@ func (x *GetEffectivePermissionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetEffectivePermissionsResponse.ProtoReflect.Descriptor instead.
 func (*GetEffectivePermissionsResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{37}
+	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *GetEffectivePermissionsResponse) GetAccess() *EffectiveAccess {
@@ -2667,7 +2487,7 @@ type InspectAccessRequest struct {
 
 func (x *InspectAccessRequest) Reset() {
 	*x = InspectAccessRequest{}
-	mi := &file_identity_v1_authorization_proto_msgTypes[38]
+	mi := &file_identity_v1_authorization_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2679,7 +2499,7 @@ func (x *InspectAccessRequest) String() string {
 func (*InspectAccessRequest) ProtoMessage() {}
 
 func (x *InspectAccessRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_authorization_proto_msgTypes[38]
+	mi := &file_identity_v1_authorization_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2692,7 +2512,7 @@ func (x *InspectAccessRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InspectAccessRequest.ProtoReflect.Descriptor instead.
 func (*InspectAccessRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{38}
+	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *InspectAccessRequest) GetSubject() *SubjectRef {
@@ -2732,7 +2552,7 @@ type InspectAccessResponse struct {
 
 func (x *InspectAccessResponse) Reset() {
 	*x = InspectAccessResponse{}
-	mi := &file_identity_v1_authorization_proto_msgTypes[39]
+	mi := &file_identity_v1_authorization_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2744,7 +2564,7 @@ func (x *InspectAccessResponse) String() string {
 func (*InspectAccessResponse) ProtoMessage() {}
 
 func (x *InspectAccessResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_authorization_proto_msgTypes[39]
+	mi := &file_identity_v1_authorization_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2757,7 +2577,7 @@ func (x *InspectAccessResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use InspectAccessResponse.ProtoReflect.Descriptor instead.
 func (*InspectAccessResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{39}
+	return file_identity_v1_authorization_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *InspectAccessResponse) GetInspection() *Inspection {
@@ -2771,7 +2591,7 @@ var File_identity_v1_authorization_proto protoreflect.FileDescriptor
 
 const file_identity_v1_authorization_proto_rawDesc = "" +
 	"\n" +
-	"\x1fidentity/v1/authorization.proto\x12\videntity.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x17identity/v1/grant.proto\x1a\x1cidentity/v1/permission.proto\x1a\x16identity/v1/role.proto\x1a\x17identity/v1/scope.proto\x1a\x16identity/v1/user.proto\"\xa3\x02\n" +
+	"\x1fidentity/v1/authorization.proto\x12\videntity.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x17identity/v1/grant.proto\x1a\x1cidentity/v1/permission.proto\x1a\x16identity/v1/role.proto\x1a\x17identity/v1/scope.proto\"\xa3\x02\n" +
 	"\fAccessSource\x12(\n" +
 	"\x04role\x18\x01 \x01(\v2\x14.identity.v1.RoleRefR\x04role\x12\x1e\n" +
 	"\bgrant_id\x18\x02 \x01(\tH\x00R\agrantId\x88\x01\x01\x12>\n" +
@@ -2819,7 +2639,7 @@ const file_identity_v1_authorization_proto_rawDesc = "" +
 	"\freason_codes\x18\x03 \x03(\tR\vreasonCodes\x12B\n" +
 	"\x0fmatched_sources\x18\x04 \x03(\v2\x19.identity.v1.AccessSourceR\x0ematchedSources\x12+\n" +
 	"\x11failed_conditions\x18\x05 \x03(\tR\x10failedConditions\x12'\n" +
-	"\x0faccess_revision\x18\x06 \x01(\tR\x0eaccessRevision\"\xae\x03\n" +
+	"\x0faccess_revision\x18\x06 \x01(\tR\x0eaccessRevision\"\x84\x04\n" +
 	"\aPreview\x12#\n" +
 	"\rpreview_token\x18\x01 \x01(\tR\fpreviewToken\x129\n" +
 	"\n" +
@@ -2832,29 +2652,15 @@ const file_identity_v1_authorization_proto_rawDesc = "" +
 	"\x10affected_objects\x18\b \x01(\x03H\x00R\x0faffectedObjects\x88\x01\x01\x12\x1a\n" +
 	"\bwarnings\x18\t \x03(\tR\bwarnings\x12'\n" +
 	"\x0frequires_rebind\x18\n" +
-	" \x03(\tR\x0erequiresRebindB\x13\n" +
-	"\x11_affected_objects\"\xfd\x01\n" +
-	"\x11PreviewCreateUser\x12\x1a\n" +
-	"\busername\x18\x01 \x01(\tR\busername\x12!\n" +
-	"\fdisplay_name\x18\x02 \x01(\tR\vdisplayName\x12G\n" +
-	"\x10initial_identity\x18\x03 \x01(\x0e2\x1c.identity.v1.InitialIdentityR\x0finitialIdentity\x12\x19\n" +
-	"\x05email\x18\x04 \x01(\tH\x00R\x05email\x88\x01\x01\x12\x19\n" +
-	"\x05phone\x18\x05 \x01(\tH\x01R\x05phone\x88\x01\x01\x12\x16\n" +
-	"\x06reason\x18\x06 \x01(\tR\x06reasonB\b\n" +
-	"\x06_emailB\b\n" +
-	"\x06_phone\"D\n" +
+	" \x03(\tR\x0erequiresRebind\x12'\n" +
+	"\x0feffective_added\x18\v \x03(\tR\x0eeffectiveAdded\x12+\n" +
+	"\x11effective_removed\x18\f \x03(\tR\x10effectiveRemovedB\x13\n" +
+	"\x11_affected_objects\"D\n" +
 	"\x17PreviewEnableUserChange\x12)\n" +
 	"\x10expected_version\x18\x01 \x01(\x03R\x0fexpectedVersion\"a\n" +
 	"\x11PreviewEnableUser\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12<\n" +
-	"\x06change\x18\x02 \x01(\v2$.identity.v1.PreviewEnableUserChangeR\x06change\"|\n" +
-	"\x1dPreviewSetPlatformAdminChange\x12)\n" +
-	"\x10expected_version\x18\x01 \x01(\x03R\x0fexpectedVersion\x12\x18\n" +
-	"\aenabled\x18\x02 \x01(\bR\aenabled\x12\x16\n" +
-	"\x06reason\x18\x03 \x01(\tR\x06reason\"m\n" +
-	"\x17PreviewSetPlatformAdmin\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12B\n" +
-	"\x06change\x18\x02 \x01(\v2*.identity.v1.PreviewSetPlatformAdminChangeR\x06change\"\x8f\x01\n" +
+	"\x06change\x18\x02 \x01(\v2$.identity.v1.PreviewEnableUserChangeR\x06change\"\x8f\x01\n" +
 	"\x1fPreviewSetRolePermissionsChange\x12)\n" +
 	"\x10expected_version\x18\x01 \x01(\x03R\x0fexpectedVersion\x12)\n" +
 	"\x10permission_codes\x18\x02 \x03(\tR\x0fpermissionCodes\x12\x16\n" +
@@ -2887,11 +2693,13 @@ const file_identity_v1_authorization_proto_rawDesc = "" +
 	"\x18PreviewBatchCreateGrants\x123\n" +
 	"\bsubjects\x18\x01 \x03(\v2\x17.identity.v1.SubjectRefR\bsubjects\x12-\n" +
 	"\x05draft\x18\x02 \x01(\v2\x17.identity.v1.GrantDraftR\x05draft\x12\x16\n" +
-	"\x06reason\x18\x03 \x01(\tR\x06reason\"\x8d\x01\n" +
+	"\x06reason\x18\x03 \x01(\tR\x06reason\"\xd8\x01\n" +
 	"\x19PreviewReplaceGrantChange\x12)\n" +
-	"\x10expected_version\x18\x01 \x01(\x03R\x0fexpectedVersion\x12-\n" +
-	"\x05draft\x18\x02 \x01(\v2\x17.identity.v1.GrantDraftR\x05draft\x12\x16\n" +
-	"\x06reason\x18\x03 \x01(\tR\x06reason\"e\n" +
+	"\x10expected_version\x18\x01 \x01(\x03R\x0fexpectedVersion\x12/\n" +
+	"\x05draft\x18\x02 \x01(\v2\x17.identity.v1.GrantDraftH\x00R\x05draft\x128\n" +
+	"\bvalidity\x18\x05 \x01(\v2\x1a.identity.v1.GrantValidityH\x00R\bvalidity\x12\x16\n" +
+	"\x06reason\x18\x03 \x01(\tR\x06reasonB\r\n" +
+	"\vreplacement\"e\n" +
 	"\x13PreviewReplaceGrant\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12>\n" +
 	"\x06change\x18\x02 \x01(\v2&.identity.v1.PreviewReplaceGrantChangeR\x06change\"^\n" +
@@ -2915,14 +2723,11 @@ const file_identity_v1_authorization_proto_rawDesc = "" +
 	"\x06change\x18\x02 \x01(\v2%.identity.v1.PreviewRevokeGrantChangeR\x06change\"c\n" +
 	"\x18PreviewBatchRevokeGrants\x12/\n" +
 	"\x05items\x18\x01 \x03(\v2\x19.identity.v1.GrantVersionR\x05items\x12\x16\n" +
-	"\x06reason\x18\x02 \x01(\tR\x06reason\"\xf5\b\n" +
+	"\x06reason\x18\x02 \x01(\tR\x06reason\"\xdc\a\n" +
 	"\x14PreviewChangeRequest\x12:\n" +
 	"\toperation\x18\x01 \x01(\x0e2\x1c.identity.v1.ChangeOperationR\toperation\x12A\n" +
-	"\vcreate_user\x18\x02 \x01(\v2\x1e.identity.v1.PreviewCreateUserH\x00R\n" +
-	"createUser\x12A\n" +
 	"\venable_user\x18\x03 \x01(\v2\x1e.identity.v1.PreviewEnableUserH\x00R\n" +
-	"enableUser\x12T\n" +
-	"\x12set_platform_admin\x18\x04 \x01(\v2$.identity.v1.PreviewSetPlatformAdminH\x00R\x10setPlatformAdmin\x12Z\n" +
+	"enableUser\x12Z\n" +
 	"\x14set_role_permissions\x18\x05 \x01(\v2&.identity.v1.PreviewSetRolePermissionsH\x00R\x12setRolePermissions\x12A\n" +
 	"\venable_role\x18\x06 \x01(\v2\x1e.identity.v1.PreviewEnableRoleH\x00R\n" +
 	"enableRole\x12D\n" +
@@ -2969,12 +2774,10 @@ const file_identity_v1_authorization_proto_rawDesc = "" +
 	"\x12InspectionDecision\x12#\n" +
 	"\x1fINSPECTION_DECISION_UNSPECIFIED\x10\x00\x12\x1c\n" +
 	"\x18INSPECTION_DECISION_DENY\x10\x01\x12\x1d\n" +
-	"\x19INSPECTION_DECISION_ALLOW\x10\x02*\xb7\x04\n" +
+	"\x19INSPECTION_DECISION_ALLOW\x10\x02*\xec\x03\n" +
 	"\x0fChangeOperation\x12 \n" +
 	"\x1cCHANGE_OPERATION_UNSPECIFIED\x10\x00\x12 \n" +
-	"\x1cCHANGE_OPERATION_CREATE_USER\x10\x01\x12 \n" +
-	"\x1cCHANGE_OPERATION_ENABLE_USER\x10\x02\x12'\n" +
-	"#CHANGE_OPERATION_SET_PLATFORM_ADMIN\x10\x03\x12)\n" +
+	"\x1cCHANGE_OPERATION_ENABLE_USER\x10\x02\x12)\n" +
 	"%CHANGE_OPERATION_SET_ROLE_PERMISSIONS\x10\x04\x12 \n" +
 	"\x1cCHANGE_OPERATION_ENABLE_ROLE\x10\x05\x12!\n" +
 	"\x1dCHANGE_OPERATION_DISABLE_ROLE\x10\x06\x12 \n" +
@@ -3006,7 +2809,7 @@ func file_identity_v1_authorization_proto_rawDescGZIP() []byte {
 }
 
 var file_identity_v1_authorization_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_identity_v1_authorization_proto_msgTypes = make([]protoimpl.MessageInfo, 40)
+var file_identity_v1_authorization_proto_msgTypes = make([]protoimpl.MessageInfo, 37)
 var file_identity_v1_authorization_proto_goTypes = []any{
 	(Decision)(0),                           // 0: identity.v1.Decision
 	(InspectionDecision)(0),                 // 1: identity.v1.InspectionDecision
@@ -3019,119 +2822,113 @@ var file_identity_v1_authorization_proto_goTypes = []any{
 	(*ContextValue)(nil),                    // 8: identity.v1.ContextValue
 	(*Inspection)(nil),                      // 9: identity.v1.Inspection
 	(*Preview)(nil),                         // 10: identity.v1.Preview
-	(*PreviewCreateUser)(nil),               // 11: identity.v1.PreviewCreateUser
-	(*PreviewEnableUserChange)(nil),         // 12: identity.v1.PreviewEnableUserChange
-	(*PreviewEnableUser)(nil),               // 13: identity.v1.PreviewEnableUser
-	(*PreviewSetPlatformAdminChange)(nil),   // 14: identity.v1.PreviewSetPlatformAdminChange
-	(*PreviewSetPlatformAdmin)(nil),         // 15: identity.v1.PreviewSetPlatformAdmin
-	(*PreviewSetRolePermissionsChange)(nil), // 16: identity.v1.PreviewSetRolePermissionsChange
-	(*PreviewSetRolePermissions)(nil),       // 17: identity.v1.PreviewSetRolePermissions
-	(*PreviewEnableRoleChange)(nil),         // 18: identity.v1.PreviewEnableRoleChange
-	(*PreviewEnableRole)(nil),               // 19: identity.v1.PreviewEnableRole
-	(*PreviewDisableRoleChange)(nil),        // 20: identity.v1.PreviewDisableRoleChange
-	(*PreviewDisableRole)(nil),              // 21: identity.v1.PreviewDisableRole
-	(*PreviewDeleteRoleChange)(nil),         // 22: identity.v1.PreviewDeleteRoleChange
-	(*PreviewDeleteRole)(nil),               // 23: identity.v1.PreviewDeleteRole
-	(*PreviewCreateGrant)(nil),              // 24: identity.v1.PreviewCreateGrant
-	(*PreviewBatchCreateGrants)(nil),        // 25: identity.v1.PreviewBatchCreateGrants
-	(*PreviewReplaceGrantChange)(nil),       // 26: identity.v1.PreviewReplaceGrantChange
-	(*PreviewReplaceGrant)(nil),             // 27: identity.v1.PreviewReplaceGrant
-	(*PreviewSuspendGrantChange)(nil),       // 28: identity.v1.PreviewSuspendGrantChange
-	(*PreviewSuspendGrant)(nil),             // 29: identity.v1.PreviewSuspendGrant
-	(*PreviewResumeGrantChange)(nil),        // 30: identity.v1.PreviewResumeGrantChange
-	(*PreviewResumeGrant)(nil),              // 31: identity.v1.PreviewResumeGrant
-	(*PreviewRevokeGrantChange)(nil),        // 32: identity.v1.PreviewRevokeGrantChange
-	(*PreviewRevokeGrant)(nil),              // 33: identity.v1.PreviewRevokeGrant
-	(*PreviewBatchRevokeGrants)(nil),        // 34: identity.v1.PreviewBatchRevokeGrants
-	(*PreviewChangeRequest)(nil),            // 35: identity.v1.PreviewChangeRequest
-	(*PreviewChangeResponse)(nil),           // 36: identity.v1.PreviewChangeResponse
-	(*GetMyPermissionsRequest)(nil),         // 37: identity.v1.GetMyPermissionsRequest
-	(*GetMyPermissionsResponse)(nil),        // 38: identity.v1.GetMyPermissionsResponse
-	(*GetEffectivePermissionsRequest)(nil),  // 39: identity.v1.GetEffectivePermissionsRequest
-	(*GetEffectivePermissionsResponse)(nil), // 40: identity.v1.GetEffectivePermissionsResponse
-	(*InspectAccessRequest)(nil),            // 41: identity.v1.InspectAccessRequest
-	(*InspectAccessResponse)(nil),           // 42: identity.v1.InspectAccessResponse
-	(*RoleRef)(nil),                         // 43: identity.v1.RoleRef
-	(*timestamppb.Timestamp)(nil),           // 44: google.protobuf.Timestamp
-	(*Condition)(nil),                       // 45: identity.v1.Condition
-	(*SubjectSummary)(nil),                  // 46: identity.v1.SubjectSummary
-	(*Parameters)(nil),                      // 47: identity.v1.Parameters
-	(InitialIdentity)(0),                    // 48: identity.v1.InitialIdentity
-	(*SubjectRef)(nil),                      // 49: identity.v1.SubjectRef
-	(*GrantDraft)(nil),                      // 50: identity.v1.GrantDraft
-	(*GrantVersion)(nil),                    // 51: identity.v1.GrantVersion
-	(SubjectKind)(0),                        // 52: identity.v1.SubjectKind
+	(*PreviewEnableUserChange)(nil),         // 11: identity.v1.PreviewEnableUserChange
+	(*PreviewEnableUser)(nil),               // 12: identity.v1.PreviewEnableUser
+	(*PreviewSetRolePermissionsChange)(nil), // 13: identity.v1.PreviewSetRolePermissionsChange
+	(*PreviewSetRolePermissions)(nil),       // 14: identity.v1.PreviewSetRolePermissions
+	(*PreviewEnableRoleChange)(nil),         // 15: identity.v1.PreviewEnableRoleChange
+	(*PreviewEnableRole)(nil),               // 16: identity.v1.PreviewEnableRole
+	(*PreviewDisableRoleChange)(nil),        // 17: identity.v1.PreviewDisableRoleChange
+	(*PreviewDisableRole)(nil),              // 18: identity.v1.PreviewDisableRole
+	(*PreviewDeleteRoleChange)(nil),         // 19: identity.v1.PreviewDeleteRoleChange
+	(*PreviewDeleteRole)(nil),               // 20: identity.v1.PreviewDeleteRole
+	(*PreviewCreateGrant)(nil),              // 21: identity.v1.PreviewCreateGrant
+	(*PreviewBatchCreateGrants)(nil),        // 22: identity.v1.PreviewBatchCreateGrants
+	(*PreviewReplaceGrantChange)(nil),       // 23: identity.v1.PreviewReplaceGrantChange
+	(*PreviewReplaceGrant)(nil),             // 24: identity.v1.PreviewReplaceGrant
+	(*PreviewSuspendGrantChange)(nil),       // 25: identity.v1.PreviewSuspendGrantChange
+	(*PreviewSuspendGrant)(nil),             // 26: identity.v1.PreviewSuspendGrant
+	(*PreviewResumeGrantChange)(nil),        // 27: identity.v1.PreviewResumeGrantChange
+	(*PreviewResumeGrant)(nil),              // 28: identity.v1.PreviewResumeGrant
+	(*PreviewRevokeGrantChange)(nil),        // 29: identity.v1.PreviewRevokeGrantChange
+	(*PreviewRevokeGrant)(nil),              // 30: identity.v1.PreviewRevokeGrant
+	(*PreviewBatchRevokeGrants)(nil),        // 31: identity.v1.PreviewBatchRevokeGrants
+	(*PreviewChangeRequest)(nil),            // 32: identity.v1.PreviewChangeRequest
+	(*PreviewChangeResponse)(nil),           // 33: identity.v1.PreviewChangeResponse
+	(*GetMyPermissionsRequest)(nil),         // 34: identity.v1.GetMyPermissionsRequest
+	(*GetMyPermissionsResponse)(nil),        // 35: identity.v1.GetMyPermissionsResponse
+	(*GetEffectivePermissionsRequest)(nil),  // 36: identity.v1.GetEffectivePermissionsRequest
+	(*GetEffectivePermissionsResponse)(nil), // 37: identity.v1.GetEffectivePermissionsResponse
+	(*InspectAccessRequest)(nil),            // 38: identity.v1.InspectAccessRequest
+	(*InspectAccessResponse)(nil),           // 39: identity.v1.InspectAccessResponse
+	(*RoleRef)(nil),                         // 40: identity.v1.RoleRef
+	(*timestamppb.Timestamp)(nil),           // 41: google.protobuf.Timestamp
+	(*Condition)(nil),                       // 42: identity.v1.Condition
+	(*SubjectSummary)(nil),                  // 43: identity.v1.SubjectSummary
+	(*Parameters)(nil),                      // 44: identity.v1.Parameters
+	(*SubjectRef)(nil),                      // 45: identity.v1.SubjectRef
+	(*GrantDraft)(nil),                      // 46: identity.v1.GrantDraft
+	(*GrantValidity)(nil),                   // 47: identity.v1.GrantValidity
+	(*GrantVersion)(nil),                    // 48: identity.v1.GrantVersion
+	(SubjectKind)(0),                        // 49: identity.v1.SubjectKind
 }
 var file_identity_v1_authorization_proto_depIdxs = []int32{
-	43, // 0: identity.v1.AccessSource.role:type_name -> identity.v1.RoleRef
-	44, // 1: identity.v1.AccessSource.valid_from:type_name -> google.protobuf.Timestamp
-	44, // 2: identity.v1.AccessSource.valid_until:type_name -> google.protobuf.Timestamp
-	45, // 3: identity.v1.AccessGroup.conditions:type_name -> identity.v1.Condition
+	40, // 0: identity.v1.AccessSource.role:type_name -> identity.v1.RoleRef
+	41, // 1: identity.v1.AccessSource.valid_from:type_name -> google.protobuf.Timestamp
+	41, // 2: identity.v1.AccessSource.valid_until:type_name -> google.protobuf.Timestamp
+	42, // 3: identity.v1.AccessGroup.conditions:type_name -> identity.v1.Condition
 	0,  // 4: identity.v1.AccessAction.decision:type_name -> identity.v1.Decision
 	4,  // 5: identity.v1.AccessAction.groups:type_name -> identity.v1.AccessGroup
 	3,  // 6: identity.v1.AccessAction.sources:type_name -> identity.v1.AccessSource
-	46, // 7: identity.v1.EffectiveAccess.subject:type_name -> identity.v1.SubjectSummary
-	44, // 8: identity.v1.EffectiveAccess.as_of:type_name -> google.protobuf.Timestamp
-	44, // 9: identity.v1.EffectiveAccess.next_change_at:type_name -> google.protobuf.Timestamp
+	43, // 7: identity.v1.EffectiveAccess.subject:type_name -> identity.v1.SubjectSummary
+	41, // 8: identity.v1.EffectiveAccess.as_of:type_name -> google.protobuf.Timestamp
+	41, // 9: identity.v1.EffectiveAccess.next_change_at:type_name -> google.protobuf.Timestamp
 	5,  // 10: identity.v1.EffectiveAccess.actions:type_name -> identity.v1.AccessAction
-	47, // 11: identity.v1.ContextValue.value:type_name -> identity.v1.Parameters
-	44, // 12: identity.v1.Inspection.as_of:type_name -> google.protobuf.Timestamp
+	44, // 11: identity.v1.ContextValue.value:type_name -> identity.v1.Parameters
+	41, // 12: identity.v1.Inspection.as_of:type_name -> google.protobuf.Timestamp
 	1,  // 13: identity.v1.Inspection.decision:type_name -> identity.v1.InspectionDecision
 	3,  // 14: identity.v1.Inspection.matched_sources:type_name -> identity.v1.AccessSource
-	44, // 15: identity.v1.Preview.expires_at:type_name -> google.protobuf.Timestamp
-	48, // 16: identity.v1.PreviewCreateUser.initial_identity:type_name -> identity.v1.InitialIdentity
-	12, // 17: identity.v1.PreviewEnableUser.change:type_name -> identity.v1.PreviewEnableUserChange
-	14, // 18: identity.v1.PreviewSetPlatformAdmin.change:type_name -> identity.v1.PreviewSetPlatformAdminChange
-	16, // 19: identity.v1.PreviewSetRolePermissions.change:type_name -> identity.v1.PreviewSetRolePermissionsChange
-	18, // 20: identity.v1.PreviewEnableRole.change:type_name -> identity.v1.PreviewEnableRoleChange
-	20, // 21: identity.v1.PreviewDisableRole.change:type_name -> identity.v1.PreviewDisableRoleChange
-	22, // 22: identity.v1.PreviewDeleteRole.change:type_name -> identity.v1.PreviewDeleteRoleChange
-	49, // 23: identity.v1.PreviewCreateGrant.subject:type_name -> identity.v1.SubjectRef
-	50, // 24: identity.v1.PreviewCreateGrant.draft:type_name -> identity.v1.GrantDraft
-	49, // 25: identity.v1.PreviewBatchCreateGrants.subjects:type_name -> identity.v1.SubjectRef
-	50, // 26: identity.v1.PreviewBatchCreateGrants.draft:type_name -> identity.v1.GrantDraft
-	50, // 27: identity.v1.PreviewReplaceGrantChange.draft:type_name -> identity.v1.GrantDraft
-	26, // 28: identity.v1.PreviewReplaceGrant.change:type_name -> identity.v1.PreviewReplaceGrantChange
-	28, // 29: identity.v1.PreviewSuspendGrant.change:type_name -> identity.v1.PreviewSuspendGrantChange
-	30, // 30: identity.v1.PreviewResumeGrant.change:type_name -> identity.v1.PreviewResumeGrantChange
-	32, // 31: identity.v1.PreviewRevokeGrant.change:type_name -> identity.v1.PreviewRevokeGrantChange
-	51, // 32: identity.v1.PreviewBatchRevokeGrants.items:type_name -> identity.v1.GrantVersion
-	2,  // 33: identity.v1.PreviewChangeRequest.operation:type_name -> identity.v1.ChangeOperation
-	11, // 34: identity.v1.PreviewChangeRequest.create_user:type_name -> identity.v1.PreviewCreateUser
-	13, // 35: identity.v1.PreviewChangeRequest.enable_user:type_name -> identity.v1.PreviewEnableUser
-	15, // 36: identity.v1.PreviewChangeRequest.set_platform_admin:type_name -> identity.v1.PreviewSetPlatformAdmin
-	17, // 37: identity.v1.PreviewChangeRequest.set_role_permissions:type_name -> identity.v1.PreviewSetRolePermissions
-	19, // 38: identity.v1.PreviewChangeRequest.enable_role:type_name -> identity.v1.PreviewEnableRole
-	21, // 39: identity.v1.PreviewChangeRequest.disable_role:type_name -> identity.v1.PreviewDisableRole
-	23, // 40: identity.v1.PreviewChangeRequest.delete_role:type_name -> identity.v1.PreviewDeleteRole
-	24, // 41: identity.v1.PreviewChangeRequest.create_grant:type_name -> identity.v1.PreviewCreateGrant
-	25, // 42: identity.v1.PreviewChangeRequest.batch_create_grants:type_name -> identity.v1.PreviewBatchCreateGrants
-	27, // 43: identity.v1.PreviewChangeRequest.replace_grant:type_name -> identity.v1.PreviewReplaceGrant
-	29, // 44: identity.v1.PreviewChangeRequest.suspend_grant:type_name -> identity.v1.PreviewSuspendGrant
-	31, // 45: identity.v1.PreviewChangeRequest.resume_grant:type_name -> identity.v1.PreviewResumeGrant
-	33, // 46: identity.v1.PreviewChangeRequest.revoke_grant:type_name -> identity.v1.PreviewRevokeGrant
-	34, // 47: identity.v1.PreviewChangeRequest.batch_revoke_grants:type_name -> identity.v1.PreviewBatchRevokeGrants
-	10, // 48: identity.v1.PreviewChangeResponse.preview:type_name -> identity.v1.Preview
-	6,  // 49: identity.v1.GetMyPermissionsResponse.access:type_name -> identity.v1.EffectiveAccess
-	52, // 50: identity.v1.GetEffectivePermissionsRequest.kind:type_name -> identity.v1.SubjectKind
-	6,  // 51: identity.v1.GetEffectivePermissionsResponse.access:type_name -> identity.v1.EffectiveAccess
-	49, // 52: identity.v1.InspectAccessRequest.subject:type_name -> identity.v1.SubjectRef
-	7,  // 53: identity.v1.InspectAccessRequest.target_ref:type_name -> identity.v1.TargetRef
-	8,  // 54: identity.v1.InspectAccessRequest.context:type_name -> identity.v1.ContextValue
-	9,  // 55: identity.v1.InspectAccessResponse.inspection:type_name -> identity.v1.Inspection
-	35, // 56: identity.v1.AuthorizationService.PreviewChange:input_type -> identity.v1.PreviewChangeRequest
-	37, // 57: identity.v1.AuthorizationService.GetMyPermissions:input_type -> identity.v1.GetMyPermissionsRequest
-	39, // 58: identity.v1.AuthorizationService.GetEffectivePermissions:input_type -> identity.v1.GetEffectivePermissionsRequest
-	41, // 59: identity.v1.AuthorizationService.InspectAccess:input_type -> identity.v1.InspectAccessRequest
-	36, // 60: identity.v1.AuthorizationService.PreviewChange:output_type -> identity.v1.PreviewChangeResponse
-	38, // 61: identity.v1.AuthorizationService.GetMyPermissions:output_type -> identity.v1.GetMyPermissionsResponse
-	40, // 62: identity.v1.AuthorizationService.GetEffectivePermissions:output_type -> identity.v1.GetEffectivePermissionsResponse
-	42, // 63: identity.v1.AuthorizationService.InspectAccess:output_type -> identity.v1.InspectAccessResponse
-	60, // [60:64] is the sub-list for method output_type
-	56, // [56:60] is the sub-list for method input_type
-	56, // [56:56] is the sub-list for extension type_name
-	56, // [56:56] is the sub-list for extension extendee
-	0,  // [0:56] is the sub-list for field type_name
+	41, // 15: identity.v1.Preview.expires_at:type_name -> google.protobuf.Timestamp
+	11, // 16: identity.v1.PreviewEnableUser.change:type_name -> identity.v1.PreviewEnableUserChange
+	13, // 17: identity.v1.PreviewSetRolePermissions.change:type_name -> identity.v1.PreviewSetRolePermissionsChange
+	15, // 18: identity.v1.PreviewEnableRole.change:type_name -> identity.v1.PreviewEnableRoleChange
+	17, // 19: identity.v1.PreviewDisableRole.change:type_name -> identity.v1.PreviewDisableRoleChange
+	19, // 20: identity.v1.PreviewDeleteRole.change:type_name -> identity.v1.PreviewDeleteRoleChange
+	45, // 21: identity.v1.PreviewCreateGrant.subject:type_name -> identity.v1.SubjectRef
+	46, // 22: identity.v1.PreviewCreateGrant.draft:type_name -> identity.v1.GrantDraft
+	45, // 23: identity.v1.PreviewBatchCreateGrants.subjects:type_name -> identity.v1.SubjectRef
+	46, // 24: identity.v1.PreviewBatchCreateGrants.draft:type_name -> identity.v1.GrantDraft
+	46, // 25: identity.v1.PreviewReplaceGrantChange.draft:type_name -> identity.v1.GrantDraft
+	47, // 26: identity.v1.PreviewReplaceGrantChange.validity:type_name -> identity.v1.GrantValidity
+	23, // 27: identity.v1.PreviewReplaceGrant.change:type_name -> identity.v1.PreviewReplaceGrantChange
+	25, // 28: identity.v1.PreviewSuspendGrant.change:type_name -> identity.v1.PreviewSuspendGrantChange
+	27, // 29: identity.v1.PreviewResumeGrant.change:type_name -> identity.v1.PreviewResumeGrantChange
+	29, // 30: identity.v1.PreviewRevokeGrant.change:type_name -> identity.v1.PreviewRevokeGrantChange
+	48, // 31: identity.v1.PreviewBatchRevokeGrants.items:type_name -> identity.v1.GrantVersion
+	2,  // 32: identity.v1.PreviewChangeRequest.operation:type_name -> identity.v1.ChangeOperation
+	12, // 33: identity.v1.PreviewChangeRequest.enable_user:type_name -> identity.v1.PreviewEnableUser
+	14, // 34: identity.v1.PreviewChangeRequest.set_role_permissions:type_name -> identity.v1.PreviewSetRolePermissions
+	16, // 35: identity.v1.PreviewChangeRequest.enable_role:type_name -> identity.v1.PreviewEnableRole
+	18, // 36: identity.v1.PreviewChangeRequest.disable_role:type_name -> identity.v1.PreviewDisableRole
+	20, // 37: identity.v1.PreviewChangeRequest.delete_role:type_name -> identity.v1.PreviewDeleteRole
+	21, // 38: identity.v1.PreviewChangeRequest.create_grant:type_name -> identity.v1.PreviewCreateGrant
+	22, // 39: identity.v1.PreviewChangeRequest.batch_create_grants:type_name -> identity.v1.PreviewBatchCreateGrants
+	24, // 40: identity.v1.PreviewChangeRequest.replace_grant:type_name -> identity.v1.PreviewReplaceGrant
+	26, // 41: identity.v1.PreviewChangeRequest.suspend_grant:type_name -> identity.v1.PreviewSuspendGrant
+	28, // 42: identity.v1.PreviewChangeRequest.resume_grant:type_name -> identity.v1.PreviewResumeGrant
+	30, // 43: identity.v1.PreviewChangeRequest.revoke_grant:type_name -> identity.v1.PreviewRevokeGrant
+	31, // 44: identity.v1.PreviewChangeRequest.batch_revoke_grants:type_name -> identity.v1.PreviewBatchRevokeGrants
+	10, // 45: identity.v1.PreviewChangeResponse.preview:type_name -> identity.v1.Preview
+	6,  // 46: identity.v1.GetMyPermissionsResponse.access:type_name -> identity.v1.EffectiveAccess
+	49, // 47: identity.v1.GetEffectivePermissionsRequest.kind:type_name -> identity.v1.SubjectKind
+	6,  // 48: identity.v1.GetEffectivePermissionsResponse.access:type_name -> identity.v1.EffectiveAccess
+	45, // 49: identity.v1.InspectAccessRequest.subject:type_name -> identity.v1.SubjectRef
+	7,  // 50: identity.v1.InspectAccessRequest.target_ref:type_name -> identity.v1.TargetRef
+	8,  // 51: identity.v1.InspectAccessRequest.context:type_name -> identity.v1.ContextValue
+	9,  // 52: identity.v1.InspectAccessResponse.inspection:type_name -> identity.v1.Inspection
+	32, // 53: identity.v1.AuthorizationService.PreviewChange:input_type -> identity.v1.PreviewChangeRequest
+	34, // 54: identity.v1.AuthorizationService.GetMyPermissions:input_type -> identity.v1.GetMyPermissionsRequest
+	36, // 55: identity.v1.AuthorizationService.GetEffectivePermissions:input_type -> identity.v1.GetEffectivePermissionsRequest
+	38, // 56: identity.v1.AuthorizationService.InspectAccess:input_type -> identity.v1.InspectAccessRequest
+	33, // 57: identity.v1.AuthorizationService.PreviewChange:output_type -> identity.v1.PreviewChangeResponse
+	35, // 58: identity.v1.AuthorizationService.GetMyPermissions:output_type -> identity.v1.GetMyPermissionsResponse
+	37, // 59: identity.v1.AuthorizationService.GetEffectivePermissions:output_type -> identity.v1.GetEffectivePermissionsResponse
+	39, // 60: identity.v1.AuthorizationService.InspectAccess:output_type -> identity.v1.InspectAccessResponse
+	57, // [57:61] is the sub-list for method output_type
+	53, // [53:57] is the sub-list for method input_type
+	53, // [53:53] is the sub-list for extension type_name
+	53, // [53:53] is the sub-list for extension extendee
+	0,  // [0:53] is the sub-list for field type_name
 }
 
 func init() { file_identity_v1_authorization_proto_init() }
@@ -3143,15 +2940,15 @@ func file_identity_v1_authorization_proto_init() {
 	file_identity_v1_permission_proto_init()
 	file_identity_v1_role_proto_init()
 	file_identity_v1_scope_proto_init()
-	file_identity_v1_user_proto_init()
 	file_identity_v1_authorization_proto_msgTypes[0].OneofWrappers = []any{}
 	file_identity_v1_authorization_proto_msgTypes[3].OneofWrappers = []any{}
 	file_identity_v1_authorization_proto_msgTypes[7].OneofWrappers = []any{}
-	file_identity_v1_authorization_proto_msgTypes[8].OneofWrappers = []any{}
-	file_identity_v1_authorization_proto_msgTypes[32].OneofWrappers = []any{
-		(*PreviewChangeRequest_CreateUser)(nil),
+	file_identity_v1_authorization_proto_msgTypes[20].OneofWrappers = []any{
+		(*PreviewReplaceGrantChange_Draft)(nil),
+		(*PreviewReplaceGrantChange_Validity)(nil),
+	}
+	file_identity_v1_authorization_proto_msgTypes[29].OneofWrappers = []any{
 		(*PreviewChangeRequest_EnableUser)(nil),
-		(*PreviewChangeRequest_SetPlatformAdmin)(nil),
 		(*PreviewChangeRequest_SetRolePermissions)(nil),
 		(*PreviewChangeRequest_EnableRole)(nil),
 		(*PreviewChangeRequest_DisableRole)(nil),
@@ -3164,14 +2961,14 @@ func file_identity_v1_authorization_proto_init() {
 		(*PreviewChangeRequest_RevokeGrant)(nil),
 		(*PreviewChangeRequest_BatchRevokeGrants)(nil),
 	}
-	file_identity_v1_authorization_proto_msgTypes[38].OneofWrappers = []any{}
+	file_identity_v1_authorization_proto_msgTypes[35].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_identity_v1_authorization_proto_rawDesc), len(file_identity_v1_authorization_proto_rawDesc)),
 			NumEnums:      3,
-			NumMessages:   40,
+			NumMessages:   37,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -4,6 +4,7 @@ import (
 	"maps"
 	"math"
 	"slices"
+	"stone-links/server/internal/access"
 	d "stone-links/server/internal/modules/identity/domain"
 	in "stone-links/server/internal/modules/identity/port/inbound"
 	out "stone-links/server/internal/modules/identity/port/outbound"
@@ -12,11 +13,11 @@ import (
 	"unicode/utf8"
 )
 
-func (v *view) findRole(id string) (d.Role, error) {
+func (v *change) findRole(id string) (d.Role, error) {
 	if !d.ValidID(id) {
 		return d.Role{}, d.Invalid("id")
 	}
-	roles, _, e := v.tx.Roles(out.RoleQuery{ID: id, Page: out.Page{Limit: 1}, At: v.state.At})
+	roles, _, e := v.tx.Roles(out.RoleQuery{ID: id, ActorID: v.actor.subject.ID, Page: out.Page{Limit: 1}, At: v.state.At})
 	if e != nil {
 		return d.Role{}, e
 	}
@@ -31,11 +32,17 @@ func (v *view) findRole(id string) (d.Role, error) {
 func (c *change) role(r *in.Response) error {
 	req := c.req
 	op := req.Operation
+	if req.Intent != "" {
+		return c.roleCandidates(r)
+	}
 	if op == "ListRoles" {
 		var err error
-		r.Roles, r.Total, err = c.tx.Roles(out.RoleQuery{Page: page(req), At: c.state.At, Type: req.Type, Status: req.Status})
+		r.Roles, r.Total, err = c.tx.Roles(out.RoleQuery{ActorID: c.actor.subject.ID, Page: page(req), At: c.state.At, Type: req.Type, Status: req.Status})
 		if err != nil {
 			return err
+		}
+		for i := range r.Roles {
+			r.Roles[i].AllowedActions = c.roleActions(r.Roles[i])
 		}
 		return c.countEffective(r.Roles)
 	}
@@ -48,10 +55,11 @@ func (c *change) role(r *in.Response) error {
 			return err
 		}
 		if op == "GetRole" || op == "GetRolePermissions" {
+			role.AllowedActions = c.roleActions(role)
 			r.Role = &role
 			if op == "GetRolePermissions" {
 				for _, code := range slices.Sorted(maps.Keys(role.Associations)) {
-					r.Permissions = append(r.Permissions, c.policy.Catalog.Permissions[code])
+					r.Permissions = append(r.Permissions, in.RolePermission{Permission: c.policy.Catalog.Permissions[code], RolePermissionID: role.Associations[code]})
 				}
 				r.RetiredCodes = role.Retired
 			}
@@ -59,6 +67,11 @@ func (c *change) role(r *in.Response) error {
 		}
 		if role.Type == d.Builtin {
 			return d.Fail("PROTECTED_OPERATION")
+		}
+		if op != "UpdateRole" && !c.actor.allows(access.GrantManageProtected) {
+			if role.Protected || role.HasProtectedGrants || slices.ContainsFunc(req.PermissionCodes, func(code string) bool { return c.policy.Catalog.Permissions[code].RiskLevel == access.RiskProtected }) {
+				return d.Fail("PROTECTED_OPERATION")
+			}
 		}
 		if confirmable(op) {
 			own, err := c.tx.OwnsRole(a, role.ID, c.state.At)
@@ -114,7 +127,7 @@ func (c *change) role(r *in.Response) error {
 		if !d.ValidText(*req.Name) {
 			return d.Invalid("name")
 		}
-		name := c.store.NormalizeRoleName(strings.Join(strings.Fields(*req.Name), " "))
+		name := access.NormalizeRoleName(*req.Name)
 		if _, err = d.DisplayName(name); err != nil {
 			return d.Invalid("name")
 		}
@@ -131,12 +144,12 @@ func (c *change) role(r *in.Response) error {
 	collectLosses := func(g d.GrantRecord) {
 		var lost []string
 		for code := range activeBindings(g) {
-			if slices.Contains(c.impact.Removed, code) {
+			if slices.Contains(c.impact.Removed, code) || op == "EnableRole" {
 				lost = append(lost, code)
 			}
 		}
 		if len(lost) > 0 {
-			sourceChecks = append(sourceChecks, sourceCheck{record: g, codes: lost})
+			sourceChecks = append(sourceChecks, sourceCheck{record: g, codes: lost, addition: op == "EnableRole"})
 		}
 	}
 	switch op {
@@ -195,9 +208,7 @@ func (c *change) role(r *in.Response) error {
 		boundary, err = c.effective(out.GrantQuery{RoleID: role.ID}, true, func(g d.GrantRecord) {
 			c.impact.AffectedGrants++
 			subjects[g.Subject.Subject] = true
-			if op == "DisableRole" {
-				collectLosses(g)
-			}
+			collectLosses(g)
 		})
 		c.impact.AffectedSubjects = int64(len(subjects))
 		c.limit(boundary)
@@ -258,11 +269,98 @@ func (c *change) role(r *in.Response) error {
 	if err != nil {
 		return err
 	}
+	after.AllowedActions = c.roleActions(after)
 	r.Role = &after
 	if op == "SetRolePermissions" {
 		for _, code := range slices.Sorted(maps.Keys(after.Associations)) {
-			r.Permissions = append(r.Permissions, c.policy.Catalog.Permissions[code])
+			r.Permissions = append(r.Permissions, in.RolePermission{Permission: c.policy.Catalog.Permissions[code], RolePermissionID: after.Associations[code]})
 		}
 	}
+	return nil
+}
+
+func (c *change) roleActions(role d.Role) []string {
+	var actions []string
+	add := func(code string) {
+		if c.actor.allows(code) {
+			actions = append(actions, code)
+		}
+	}
+	if role.Type == d.Custom {
+		add(access.RoleUpdate)
+	}
+	if role.Protected && !c.actor.allows(access.GrantManageProtected) {
+		return actions
+	}
+	if role.Status == d.RoleEnabled && len(role.Associations) > 0 {
+		add(access.GrantCreate)
+	}
+	if role.Type == d.Custom {
+		if role.HasProtectedGrants && !c.actor.allows(access.GrantManageProtected) {
+			return actions
+		}
+		if c.actor.allows(access.RoleRead) && c.actor.allows(access.RoleCreate) && c.actor.allows(access.RoleConfigure) && len(role.Retired) == 0 {
+			actions = append(actions, "identity.role.copy")
+		}
+		if role.HeldByActor {
+			return actions
+		}
+		add(access.RoleConfigure)
+		if role.Status == d.RoleEnabled {
+			add(access.RoleDisable)
+		} else {
+			add(access.RoleEnable)
+			if !role.Referenced {
+				add(access.RoleDelete)
+			}
+		}
+	}
+	return actions
+}
+
+func (c *change) roleCandidates(r *in.Response) error {
+	q := c.req
+	kind := q.Kind
+	if q.Intent == "INTENT_UPDATE" {
+		g, e := c.editableGrant()
+		if e != nil {
+			return e
+		}
+		if g.Role.ID != q.ID || kind != "" && kind != g.Subject.Kind {
+			return d.Fail("TARGET_NOT_FOUND")
+		}
+		kind = g.Subject.Kind
+	}
+	if kind == "" {
+		kind = d.UserKind
+	}
+	filter := page(q)
+	if q.Operation == "GetRolePermissions" {
+		filter = out.Page{Limit: 1}
+	}
+	rows, total, e := c.tx.Roles(out.RoleQuery{ID: q.ID, At: c.state.At, Page: filter, Status: d.RoleEnabled, EligibleKind: kind, Protected: c.actor.allows(access.GrantManageProtected)})
+	if e != nil {
+		return e
+	}
+	if q.Operation == "ListRoles" {
+		var candidates []in.RoleCandidate
+		for _, role := range rows {
+			candidates = append(candidates, in.RoleCandidate{ID: role.ID, Name: role.Name, Version: role.Version})
+		}
+		r.Total = total
+		r.Candidates = candidates
+		return nil
+	}
+	if len(rows) != 1 {
+		return d.Fail("TARGET_NOT_FOUND")
+	}
+	role := rows[0]
+	r.Candidate = &in.RoleCandidate{ID: role.ID, Name: role.Name, Version: role.Version}
+	var candidates []in.BindingCandidate
+	for _, code := range slices.Sorted(maps.Keys(role.Associations)) {
+		p := c.policy.Catalog.Permissions[code]
+		candidates = append(candidates, in.BindingCandidate{RolePermissionID: role.Associations[code], Code: code, Name: p.Name, ScopeDomain: p.ScopeDomain, ScopeRequired: p.ScopeRequired, Version: p.Version})
+	}
+	r.Candidates = candidates
 	return nil
 }

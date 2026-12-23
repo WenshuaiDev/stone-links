@@ -51,32 +51,14 @@ func TestFields(t *testing.T) {
 	}
 }
 
-func TestVersionAndLastAdmin(t *testing.T) {
-	u := User{Role: Admin, Status: Enabled, Version: 1, AuthVersion: 1}
-	if u.Admin() || u.Ready() {
-		t.Fatal("unprovisioned administrator counted")
-	}
-	if err := ProtectAdmins(0); err == nil || err.Error() != "LAST_ADMIN" {
-		t.Fatal("missing last admin protection")
+func TestReadinessAndVersions(t *testing.T) {
+	u := User{Status: Enabled, Version: 1, AuthVersion: 1}
+	if u.Ready() {
+		t.Fatal("missing password")
 	}
 	u.PasswordHash = "present"
-	if !u.Admin() || ProtectAdmins(1) != nil {
-		t.Fatal("enabled admin not counted")
-	}
-	if err := u.SetStatus(Disabled); err != nil || u.Admin() {
-		t.Fatal("disabled counted")
-	}
-	if u.SetRole(Member) == nil || u.SetStatus(Disabled) == nil {
-		t.Fatal("invalid transition")
-	}
-	if err := u.SetStatus(Enabled); err != nil {
-		t.Fatal(err)
-	}
-	if u.SetRole(Admin) == nil || u.SetRole("UNKNOWN") == nil {
-		t.Fatal("invalid role accepted")
-	}
-	if err := u.SetRole(Member); err != nil {
-		t.Fatal(err)
+	if !u.Ready() || u.SetStatus(Disabled) != nil || u.Ready() || u.SetStatus(Disabled) == nil || u.SetStatus(Enabled) != nil {
+		t.Fatal("invalid readiness or transition")
 	}
 	if err := u.Bump(true, time.Now()); err != nil || u.Version != 2 || u.AuthVersion != 2 {
 		t.Fatal("version mismatch")

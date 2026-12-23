@@ -2,7 +2,6 @@ package postgres
 
 import (
 	"strings"
-	"time"
 
 	"stone-links/server/internal/access"
 	"stone-links/server/internal/modules/identity/domain"
@@ -25,73 +24,99 @@ func join(op string) func([]predicate) predicate {
 		return predicate{"(" + strings.Join(terms, op) + ")", args}
 	}
 }
-func userPredicate(p domain.Plan) (predicate, error) {
+func (t transaction) userPredicate(p domain.Plan) (predicate, error) {
 	if p.Subject.Kind != domain.UserKind || !strings.HasPrefix(p.PermissionCode, access.UserDomain+".") {
 		return predicate{}, domain.Fail("FORBIDDEN")
 	}
-	pred, err := domain.Filter(p, func(c domain.Condition) (predicate, error) {
+	return domain.Filter(p, func(c domain.Condition) (predicate, error) {
+		if c.ScopeCode == access.AllAccounts {
+			return predicate{expr: "TRUE"}, nil
+		}
+		term := "users.id<>? AND NOT " + sensitive
+		args := []any{p.Subject.ID, t.asOf()}
 		switch c.ScopeCode {
 		case access.AllUsers:
-			return predicate{expr: "TRUE"}, nil
 		case access.CreatedUsers:
-			return predicate{"users.created_by=?", []any{p.Subject.ID}}, nil
+			term += " AND users.created_by=?"
+			args = append(args, p.Subject.ID)
 		case access.SelectedUsers:
-			if c.Parameters.IdentifierList != nil && len(c.Parameters.IdentifierList.Values) > 0 {
-				return predicate{"users.id=ANY(?::uuid[])", []any{"{" + strings.Join(c.Parameters.IdentifierList.Values, ",") + "}"}}, nil
+			if c.Parameters.IdentifierList == nil || len(c.Parameters.IdentifierList.Values) == 0 {
+				return predicate{}, domain.Fail("DEPENDENCY_UNAVAILABLE")
+			}
+			term += " AND users.id=ANY(?::uuid[])"
+			args = append(args, "{"+strings.Join(c.Parameters.IdentifierList.Values, ",")+"}")
+		default:
+			return predicate{}, domain.Fail("DEPENDENCY_UNAVAILABLE")
+		}
+		return predicate{"(" + term + ")", args}, nil
+	}, join(" AND "), join(" OR "))
+}
+
+// Compare whole plans against the same rows as the user directory. A NULL
+// creator does not satisfy "created by me" and cannot hide an uncovered row.
+func (t transaction) coverageDifference(c outbound.CoverageComparison) (predicate, error) {
+	source, err := t.userPredicate(c.From)
+	if err != nil {
+		return predicate{}, err
+	}
+	remaining := predicate{expr: "FALSE"}
+	if len(c.Other.Branches) != 0 {
+		if c.From.Subject != c.Other.Subject || c.From.PermissionCode != c.Other.PermissionCode {
+			return predicate{}, domain.Fail("FORBIDDEN")
+		}
+		remaining, err = t.userPredicate(c.Other)
+		if err != nil {
+			return predicate{}, err
+		}
+	}
+	return predicate{
+		expr: "EXISTS(SELECT 1 FROM users WHERE (" + source.expr + ") AND NOT COALESCE((" + remaining.expr + "),FALSE))",
+		args: append(source.args, remaining.args...),
+	}, nil
+}
+
+// Each result column corresponds to one comparison, in input order. Bound
+// the width, parameter count and SQL size without splitting a plan's union.
+func (t transaction) Uncovered(comparisons []outbound.CoverageComparison) ([]bool, error) {
+	const maxColumns, maxArgs, maxSQL = 128, 32000, 1 << 20
+	results := make([]bool, len(comparisons))
+	var expressions []string
+	var args, dest []any
+	var size int
+	flush := func() error {
+		if len(dest) == 0 {
+			return nil
+		}
+		err := t.db.Raw("SELECT "+strings.Join(expressions, ","), args...).Row().Scan(dest...)
+		expressions, args, dest, size = nil, nil, nil, 0
+		return dbError(err)
+	}
+	for i, comparison := range comparisons {
+		diff, err := t.coverageDifference(comparison)
+		if err != nil {
+			return nil, err
+		}
+		if len(diff.args) > maxArgs || len(diff.expr) > maxSQL {
+			return nil, domain.Fail("DEPENDENCY_UNAVAILABLE")
+		}
+		if len(dest) == maxColumns || len(args)+len(diff.args) > maxArgs || size+len(diff.expr) > maxSQL {
+			if err := flush(); err != nil {
+				return nil, err
 			}
 		}
-		return predicate{}, domain.Fail("DEPENDENCY_UNAVAILABLE")
-	}, join(" AND "), join(" OR "))
-	if err != nil {
-		return pred, err
+		expressions = append(expressions, diff.expr)
+		size += len(diff.expr) + 1
+		args = append(args, diff.args...)
+		dest = append(dest, &results[i])
 	}
-	return predicate{"(users.id<>? AND NOT " + adminExists + " AND " + pred.expr + ")", append([]any{p.Subject.ID}, pred.args...)}, nil
+	if err := flush(); err != nil {
+		return nil, err
+	}
+	return results, nil
 }
+
 func (t transaction) ReadUser(id string) (domain.User, error) {
-	return one(t.db.Raw("SELECT "+columns+" FROM users WHERE id=?", id))
-}
-func (t transaction) UserExists(name string) (bool, error) {
-	var yes bool
-	err := t.db.Raw("SELECT EXISTS(SELECT 1 FROM users WHERE username=?)", name).Row().Scan(&yes)
-	return yes, dbError(err)
-}
-func (t transaction) SetAdmin(id, actor string, enabled bool, reason string) error {
-	if enabled {
-		r := t.db.Exec(`INSERT INTO grants(subject_kind,issuer,subject_id,user_id,role_id,kind,status,created_by,updated_by,remark)
- SELECT 'USER','identity',?,?,id,'ADMIN','ACTIVE',?,?,? FROM roles WHERE code=?`, id, id, nullable(actor), nullable(actor), reason, access.AdminRole)
-		if r.Error != nil || r.RowsAffected != 1 {
-			return domain.Fail("DEPENDENCY_UNAVAILABLE")
-		}
-		return nil
-	}
-	r := t.db.Exec(`UPDATE grants SET status='REVOKED',revoked_at=clock_timestamp(),revoked_by=?,updated_at=clock_timestamp(),updated_by=?,version=version+1
- WHERE user_id=? AND kind='ADMIN' AND status='ACTIVE' AND version<9223372036854775807`, actor, actor, id)
-	if r.Error != nil {
-		return dbError(r.Error)
-	}
-	if r.RowsAffected != 1 {
-		return domain.Fail("VERSION_EXHAUSTED")
-	}
-	return nil
-}
-
-// The SQL path projects only protected, built-in roles. Dynamic grants
-// are resolved in bulk against the same read view as other access checks.
-const activeRole = `r.status='ENABLED' AND ((r.code='` + access.MemberRole + `' AND users.status='USER_STATUS_ENABLED' AND users.password_hash IS NOT NULL)
- OR (r.code='` + access.AdminRole + `' AND ` + adminExists + `))`
-const hasRole = "EXISTS(SELECT 1 FROM roles r WHERE r.id=? AND " + activeRole + ")"
-
-func (t transaction) UserRoles(ids []string, at time.Time) (map[string][]domain.RoleRef, error) {
-	result := map[string][]domain.RoleRef{}
-	if len(ids) == 0 {
-		return result, nil
-	}
-	var rows []struct{ UserID, ID, Code, Name string }
-	err := t.db.Raw("SELECT users.id AS user_id,r.id,r.code,r.name FROM users CROSS JOIN roles r WHERE users.id IN ? AND "+activeRole+" ORDER BY r.type,r.code", ids).Scan(&rows).Error
-	for _, x := range rows {
-		result[x.UserID] = append(result[x.UserID], domain.RoleRef{ID: x.ID, Code: x.Code, Name: x.Name})
-	}
-	return result, dbError(err)
+	return one(t.db.Raw("SELECT "+columns+" FROM users WHERE id=?", t.asOf(), id))
 }
 func (t transaction) VisibleUsers(ids []string) (map[string]bool, error) {
 	valid := map[string]bool{}
@@ -99,7 +124,7 @@ func (t transaction) VisibleUsers(ids []string) (map[string]bool, error) {
 		return valid, nil
 	}
 	var found []string
-	err := t.db.Raw("SELECT id FROM users WHERE id=ANY(?::uuid[]) AND NOT "+adminExists, "{"+strings.Join(ids, ",")+"}").Scan(&found).Error
+	err := t.db.Raw("SELECT id FROM users WHERE id=ANY(?::uuid[]) AND NOT "+sensitive, "{"+strings.Join(ids, ",")+"}", t.asOf()).Scan(&found).Error
 	for _, id := range found {
 		valid[id] = true
 	}
@@ -109,7 +134,8 @@ func (t transaction) Subjects(q outbound.Page, actor string, options, inspect bo
 	where := " FROM users WHERE TRUE"
 	var args []any
 	if options {
-		where += " AND NOT " + adminExists
+		where += " AND NOT " + sensitive + " AND id::text<>?"
+		args = append(args, t.asOf(), actor)
 	}
 	if q.Keyword != "" {
 		where += " AND (strpos(lower(username),lower(?))>0 OR strpos(lower(display_name),lower(?))>0 OR id::text=?)"
@@ -129,10 +155,4 @@ func (t transaction) Subjects(q outbound.Page, actor string, options, inspect bo
 		out = append(out, domain.SubjectSummary{Subject: domain.UserSubject(r.ID), Label: r.Label, Available: options || inspect || r.Ready && r.ID != actor})
 	}
 	return out, total, dbError(err)
-}
-
-func (t transaction) Builtins() ([]domain.RoleRef, error) {
-	var refs []domain.RoleRef
-	err := t.db.Raw("SELECT id,code,name FROM roles WHERE type='BUILTIN' AND status='ENABLED' ORDER BY code").Scan(&refs).Error
-	return refs, dbError(err)
 }

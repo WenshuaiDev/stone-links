@@ -78,13 +78,33 @@ func (s *Service) Login(ctx context.Context, m in.Meta, username, password strin
 		return session, err
 	}
 	sid := secret()
-	now := s.now()
-	state := out.Session{UserID: snapshot.ID, AuthVersion: snapshot.AuthVersion, CSRF: secret(),
-		IssuedAt: now.UnixMilli(), AbsoluteExpiresAt: now.Add(s.policy.AbsoluteTTL).UnixMilli()}
-	if err = s.cache.Create(ctx, sid, state, s.policy.IdleTTL); err != nil {
-		return session, err
+	// Reserve a bounded SID before acquiring write locks. A failed write
+	// cannot expose the SID and cleanup never deletes an unowned key.
+	state := out.Session{UserID: snapshot.ID, AuthVersion: snapshot.AuthVersion, CSRF: secret()}
+	err = s.store.View(ctx, func(tx out.Tx) error {
+		v, e := s.open(ctx, tx)
+		if e != nil {
+			return e
+		}
+		r, e := v.resolveModule(summary(snapshot), "identity")
+		if e != nil {
+			return e
+		}
+		provisional := in.Session{AbsoluteExpiresAt: v.state.At.Add(s.policy.AbsoluteTTL)}
+		if e = v.projectSession(snapshot, r, &provisional); e != nil {
+			return e
+		}
+		state.IssuedAt = v.state.At.UnixMilli()
+		state.IssuedRevision = v.state.Revision
+		state.AbsoluteExpiresAt = provisional.AbsoluteExpiresAt.UnixMilli()
+		return nil
+	})
+	if err != nil {
+		return in.Session{}, err
 	}
-	var loggedIn domain.User
+	if err = s.cache.Create(ctx, sid, state, s.policy.IdleTTL); err != nil {
+		return in.Session{}, err
+	}
 	err = s.store.LoginTx(ctx, func(tx out.Tx) error {
 		users, e := tx.LockUsers(snapshot.ID)
 		if e != nil {
@@ -99,13 +119,19 @@ func (s *Service) Login(ctx context.Context, m in.Meta, username, password strin
 			return e
 		}
 		u.LastLoginAt = &at
-		loggedIn = u
 		v, e := s.open(ctx, tx)
 		if e != nil {
 			return e
 		}
+		if state.IssuedRevision < v.state.BrowserMinRevision || v.state.At.UnixMilli() >= state.AbsoluteExpiresAt {
+			return domain.Fail("SESSION_INVALID")
+		}
+		session.AbsoluteExpiresAt = time.UnixMilli(state.AbsoluteExpiresAt).UTC()
 		if e = v.session(u, &session); e != nil {
 			return e
+		}
+		if session.AbsoluteExpiresAt.UnixMilli() != state.AbsoluteExpiresAt {
+			return domain.Fail("SESSION_INVALID")
 		}
 		audit := event(m, in.Login, u.ID)
 		audit.ActorID = u.ID
@@ -113,13 +139,11 @@ func (s *Service) Login(ctx context.Context, m in.Meta, username, password strin
 		return tx.Append(ctx, audit)
 	})
 	if err != nil {
-		// Only clean up a key that we created with a confirmed NX result.
 		if cleanup := s.cache.Delete(context.WithoutCancel(ctx), sid); cleanup != nil {
 			s.log.Error("orphan session awaiting expiry", "requestId", m.RequestID)
 		}
-		return session, err
+		return in.Session{}, err
 	}
-	session.User.LastLoginAt = loggedIn.LastLoginAt
 	session.SID = sid
 	session.CSRF = state.CSRF
 	session.AbsoluteExpiresAt = time.UnixMilli(state.AbsoluteExpiresAt).UTC()

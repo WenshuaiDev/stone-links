@@ -4,6 +4,7 @@ package integration
 
 import (
 	"errors"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -37,20 +38,20 @@ func TestMG07AX10RuntimeStorageBoundary(t *testing.T) {
 		{"insert authorization state", "INSERT INTO authorization_state(id,revision,catalog_digest) VALUES(1,1,repeat('a',64))", "42501", nil},
 		{"delete authorization state", "DELETE FROM authorization_state WHERE id=1", "42501", nil},
 		{"rewind authorization state", "UPDATE authorization_state SET revision=1 WHERE id=1", "23514", nil},
-		{"insert built-in marker", "INSERT INTO roles(code,name,normalized_name,type,builtin_kind,status) VALUES('forged','forged','forged','BUILTIN','ADMIN','ENABLED')", "42501", nil},
+		{"browser floor", "UPDATE authorization_state SET browser_min_revision=1 WHERE id=1", "42501", nil},
 		{"create built-in role", "INSERT INTO roles(code,name,normalized_name,type,status) VALUES('forged','forged','forged','BUILTIN','ENABLED')", "23514", nil},
-		{"insert built-in link", "INSERT INTO role_permissions(role_id,permission_id) SELECT r.id,p.id FROM roles r CROSS JOIN permissions p WHERE r.builtin_kind='MEMBER' AND p.code='identity.user.read'", "23514", nil},
+		{"insert built-in link", "INSERT INTO role_permissions(role_id,permission_id,introduced_version) SELECT r.id,p.id,r.version FROM roles r CROSS JOIN permissions p WHERE r.type='BUILTIN' AND p.code='identity.user.read'", "23514", nil},
 		{"retire built-in link", "UPDATE role_permissions SET retired_at=clock_timestamp() WHERE role_id IN (SELECT id FROM roles WHERE type='BUILTIN')", "23514", nil},
 		{"role version", "UPDATE roles SET version=0 WHERE id=?", "23514", []any{role.ID}},
 		{"role status", "UPDATE roles SET status='BAD',version=version+1 WHERE id=?", "23514", []any{role.ID}},
-		{"role protected", "UPDATE roles SET name='x',version=version+1 WHERE code='identity.admin'", "23514", nil},
+		{"role protected", "UPDATE roles SET name='x',version=version+1 WHERE type='BUILTIN'", "23514", nil},
 		{"grant status", "UPDATE grants SET status='BAD',version=version+1 WHERE id=?", "23514", []any{g.ID}},
 		{"grant interval", "UPDATE grants SET valid_until=valid_from,version=version+1 WHERE id=?", "23514", []any{g.ID}},
 		{"grant version", "UPDATE grants SET version=0 WHERE id=?", "23514", []any{g.ID}},
 		{"grant terminal fields", "UPDATE grants SET status='REVOKED',version=version+1 WHERE id=?", "23514", []any{g.ID}},
-		{"duplicate protected", "INSERT INTO grants(subject_kind,issuer,subject_id,user_id,role_id,kind,status) SELECT 'USER','identity',?,?,id,'ADMIN','ACTIVE' FROM roles WHERE code='identity.admin'", "23505", []any{f.a.ID, f.a.ID}},
-		{"orphan grant", "INSERT INTO grants(subject_kind,issuer,subject_id,user_id,role_id,kind,status) SELECT 'USER','identity',?::text,?::uuid,id,'ADMIN','ACTIVE' FROM roles WHERE code='identity.admin'", "23503", []any{"aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa", "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa"}},
-		{"cross-role group", "INSERT INTO grant_scope_groups(grant_id,role_id,role_permission_id,permission_id,mode,scope_domain,position) SELECT ?,role_id,id,permission_id,'SCOPED','identity.user',2 FROM role_permissions WHERE role_id=?", "23514", []any{g.ID, other.ID}},
+		{"unconfirmed version", "UPDATE grants SET accepted_role_version=accepted_role_version+1,version=version+1 WHERE id=?", "23514", []any{g.ID}},
+		{"orphan grant", "INSERT INTO grants(subject_kind,issuer,subject_id,user_id,role_id,accepted_role_version,status,remark) SELECT 'USER','identity',?::text,?::uuid,id,version,'ACTIVE','orphan' FROM roles WHERE id=?", "23503", []any{"aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa", "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa", role.ID}},
+		{"cross-role group", "INSERT INTO grant_scope_groups(grant_id,role_id,role_permission_id,permission_id,scope_domain,position) SELECT ?,role_id,id,permission_id,'identity.user',2 FROM role_permissions WHERE role_id=?", "23514", []any{g.ID, other.ID}},
 		{"orphan leaf", "INSERT INTO grant_scope_conditions(group_id,scope_code,scope_version,parameters,position) VALUES(gen_random_uuid(),'identity.user.all',1,'{\"none\":{}}',1)", "23514", nil},
 	}
 	for _, tc := range cases {
@@ -69,6 +70,48 @@ func TestMG07AX10RuntimeStorageBoundary(t *testing.T) {
 	check(t, app.Raw("SELECT count(*) FROM authorization_audits").Row().Scan(&rows))
 	if rows == 0 {
 		t.Fatal("projection unavailable")
+	}
+}
+
+func TestA14AuthorizationTargetLocks(t *testing.T) {
+	f := d1(t)
+	role := f.role("行锁核对", access.UserRead)
+	grant := f.commit(grantTo(role, f.u.ID, usersBy(access.UserRead, access.AllUsers))).Grant
+	probe := func(table, id string, locked bool) {
+		t.Helper()
+		err := owner.Exec("SELECT id FROM "+table+" WHERE id=? FOR UPDATE NOWAIT", id).Error
+		if !locked {
+			check(t, err)
+			return
+		}
+		var pg *pgconn.PgError
+		if !errors.As(err, &pg) || pg.Code != "55P03" {
+			t.Fatalf("expected row lock on %s", table)
+		}
+	}
+	for _, change := range []struct {
+		roles, grants []string
+		editRole      bool
+	}{
+		{roles: []string{role.ID}, editRole: true},
+		{grants: []string{grant.ID}},
+		{roles: []string{role.ID}},
+	} {
+		check(t, f.store.Guarded(ctx, func(tx out.Tx) error {
+			actor, err := tx.LockAuthorization(f.a.ID, nil, change.roles, change.grants, change.editRole)
+			if err != nil {
+				return err
+			}
+			if actor.ID != f.a.ID {
+				t.Fatal("wrong authorization actor")
+			}
+			existing := change.editRole || len(change.grants) != 0
+			probe("users", f.a.ID, true)
+			probe("users", f.u.ID, existing)
+			probe("roles", role.ID, true)
+			probe("grants", grant.ID, existing)
+			return nil
+		}))
 	}
 }
 
@@ -141,8 +184,8 @@ func TestXC10StorageMetrics(t *testing.T) {
 
 func TestAX03AX04AX05UserSimulation(t *testing.T) {
 	f := d1(t)
-	x := f.seed("allowed", d.Member, d.Enabled, true)
-	y := f.seed("outside", d.Member, d.Enabled, true)
+	x := f.seed("allowed", false, d.Enabled, true)
+	y := f.seed("outside", false, d.Enabled, true)
 	device := f.device(x)
 	const force = "identity.user.revoke_sessions"
 	role := f.role("检查权限", access.UserRead, updateCode, force)
@@ -213,7 +256,7 @@ func TestAX07ConfirmedChangeTrail(t *testing.T) {
 	name := "审计角色"
 	created := f.manage(f.admin, "CreateRole", in.Request{Name: &name}, "").Role
 	var grantID string
-	for _, op := range []string{"SetRolePermissions", "CreateGrant", in.SetPlatformAdmin, "RevokeGrant"} {
+	for _, op := range []string{"SetRolePermissions", "CreateGrant", "RevokeGrant"} {
 		q := in.Request{ID: created.ID, Operation: op, ExpectedVersion: 1, Reason: "核对前后版本", PermissionCodes: []string{access.UserRead}}
 		wantVersion := int64(2)
 		switch op {
@@ -221,8 +264,6 @@ func TestAX07ConfirmedChangeTrail(t *testing.T) {
 			role := f.manage(f.admin, "GetRole", in.Request{ID: created.ID}, "").Role
 			q = grantTo(*role, f.u.ID, usersBy(access.UserRead, access.AllUsers))
 			wantVersion = 1
-		case in.SetPlatformAdmin:
-			q = in.Request{ID: f.u.ID, ExpectedVersion: 1, Operation: op, Enabled: true, Reason: "调整管理员"}
 		case "RevokeGrant":
 			q = in.Request{ID: grantID, ExpectedVersion: 1, Operation: op, Reason: "撤销"}
 		}
@@ -235,17 +276,11 @@ func TestAX07ConfirmedChangeTrail(t *testing.T) {
 		q.PreviewToken = response.Preview.PreviewToken
 		m := next(f.admin)
 		target := q.ID
-		if op == in.SetPlatformAdmin {
-			m.PreviewToken = q.PreviewToken
-			m.Reason = q.Reason
-			_, err = f.service.SetPlatformAdmin(ctx, m, q.ID, 1, true)
-		} else {
-			reply, e := f.service.Manage(ctx, m, op, q)
-			err = e
-			if op == "CreateGrant" && reply.Grant != nil {
-				grantID = reply.Grant.ID
-				target = grantID
-			}
+		reply, e := f.service.Manage(ctx, m, op, q)
+		err = e
+		if op == "CreateGrant" && reply.Grant != nil {
+			grantID = reply.Grant.ID
+			target = grantID
 		}
 		check(t, err)
 		f.expectCount(1, `SELECT count(*) FROM audit_logs WHERE request_id=? AND client_request_id=? AND actor_id=? AND target_id=? AND action=? AND category='AUTHORIZATION' AND reason=? AND result='SUCCESS' AND revision_before=? AND revision_after=? AND version_after=?`, m.RequestID, m.ClientRequestID, f.a.ID, target, op, q.Reason, base, base+1, wantVersion)
@@ -253,11 +288,278 @@ func TestAX07ConfirmedChangeTrail(t *testing.T) {
 		if len(audit.Events) != 1 || audit.Events[0].TargetID != target || audit.Events[0].VersionAfter == nil || *audit.Events[0].VersionAfter != wantVersion || strings.Contains(audit.Events[0].ChangeSummary, q.PreviewToken) {
 			t.Fatal("incomplete or unsafe audit")
 		}
-		for _, key := range map[string][]string{"SetRolePermissions": {"added", "roleName"}, "CreateGrant": {"bindingsAfter", "scopes"}, "RevokeGrant": {"removed", "scopes"}, in.SetPlatformAdmin: {"roleBefore", "roleAfter"}}[op] {
+		for _, key := range map[string][]string{"SetRolePermissions": {"added", "roleName"}, "CreateGrant": {"bindingsAfter", "scopes"}, "RevokeGrant": {"removed", "scopes"}}[op] {
 			if !strings.Contains(audit.Events[0].ChangeSummary, key) {
 				t.Fatal("missing change field", op, key)
 			}
 		}
 		t.Logf("AX07 action=%s target=%s revision=%d->%d version=%d previewSuccessEvents=0 request=%s client=%s", op, target, base, base+1, wantVersion, m.RequestID, m.ClientRequestID)
+	}
+}
+
+func TestA05ScopedHistoryRemainsReadOnly(t *testing.T) {
+	f := d1(t)
+	role := f.role("范围代次", access.UserRead, access.RoleRead)
+	grant := f.commit(grantTo(role, f.u.ID, usersBy(access.UserRead, access.AllUsers))).Grant
+	checkRejected := func(query string, args ...any) {
+		t.Helper()
+		tx := app.Begin()
+		err := tx.Exec(query, args...).Error
+		tx.Rollback()
+		var pg *pgconn.PgError
+		if !errors.As(err, &pg) || pg.Code != "23514" {
+			t.Fatal("scope generation guard failed")
+		}
+	}
+	checkRejected(`INSERT INTO grant_scope_groups(grant_id,role_id,role_permission_id,permission_id,scope_domain,position)
+  SELECT ?,role_id,id,permission_id,'',1 FROM role_permissions WHERE id=?`, grant.ID, role.Associations[access.RoleRead])
+	f.commit(in.Request{Operation: "SetRolePermissions", ID: role.ID, ExpectedVersion: role.Version, PermissionCodes: []string{access.RoleRead}})
+	f.expectCount(1, `SELECT count(*) FROM grant_scope_groups x
+  JOIN role_permissions rp ON x.role_permission_id=rp.id JOIN grant_scope_conditions c ON c.group_id=x.id
+  WHERE x.grant_id=? AND rp.retired_at IS NOT NULL AND c.scope_code=?`, grant.ID, access.AllUsers)
+	checkRejected(`INSERT INTO grant_scope_conditions(group_id,scope_code,scope_version,parameters,position)
+  SELECT id,?,2,'{"none":{}}',2 FROM grant_scope_groups WHERE grant_id=?`, access.CreatedUsers, grant.ID)
+	checkRejected(`INSERT INTO grant_scope_groups(grant_id,role_id,role_permission_id,permission_id,scope_domain,position)
+  SELECT ?,role_id,id,permission_id,?,2 FROM role_permissions WHERE id=?`, grant.ID, access.UserDomain, role.Associations[access.UserRead])
+	live := f.manage(f.admin, "GetGrant", in.Request{ID: grant.ID}, "").Grant
+	if len(live.Bindings) != 1 || live.Bindings[0].PermissionCode != access.RoleRead {
+		t.Fatal("retired scope exposed as an accepted association")
+	}
+}
+
+func TestA07UncoveredDynamicUserScopes(t *testing.T) {
+	f := d1(t)
+	plan := func(bindings ...d.Binding) d.Plan {
+		p := d.Plan{Subject: d.UserSubject(f.a.ID), PermissionCode: access.UserRead}
+		for _, b := range bindings {
+			p.Branches = append(p.Branches, d.Branch{Required: []d.Binding{b}})
+		}
+		return p
+	}
+	created := usersBy(access.UserRead, access.CreatedUsers)
+	unowned := selected(access.UserRead, f.u.ID)
+	assigned := selected(access.UserRead, f.p.ID, f.u.ID)
+	check(t, f.store.View(ctx, func(tx out.Tx) error {
+		if _, err := tx.State(); err != nil {
+			return err
+		}
+		cases := []out.CoverageComparison{
+			{From: plan(assigned), Other: plan(created)}, // f.u.created_by is NULL.
+			{From: plan(assigned), Other: plan(created, unowned)},
+			{From: plan(created, unowned), Other: plan(assigned)},
+			{From: plan(created)},
+			{From: plan(selected(access.UserRead, f.b.ID))}, // sensitive
+		}
+		expected := []bool{true, false, false, true, false}
+		for _, n := range []int{0, 50, 133} {
+			// Deliberately cross a batch boundary mid-pattern.
+			in := make([]out.CoverageComparison, n)
+			want := make([]bool, n)
+			for i := range in {
+				in[i], want[i] = cases[i%len(cases)], expected[i%len(expected)]
+			}
+			got, err := tx.Uncovered(in)
+			if err != nil {
+				return err
+			}
+			if !slices.Equal(got, want) {
+				t.Fatalf("user scope differences got %v, want %v", got, want)
+			}
+		}
+		wrongSubject := plan(created)
+		wrongSubject.Subject = d.UserSubject(f.u.ID)
+		wrongAction := plan(usersBy(access.UserUpdate, access.AllUsers))
+		wrongAction.PermissionCode = access.UserUpdate
+		for _, invalid := range []out.CoverageComparison{
+			{From: plan()},
+			{From: plan(assigned), Other: wrongSubject},
+			{From: plan(assigned), Other: wrongAction},
+			{From: plan(assigned), Other: plan(d.Binding{PermissionCode: access.UserRead, Mode: d.Scoped})},
+		} {
+			got, err := tx.Uncovered([]out.CoverageComparison{cases[0], invalid})
+			expect(t, err, "FORBIDDEN")
+			if got != nil {
+				t.Fatal("partial coverage returned for an invalid comparison")
+			}
+		}
+		return nil
+	}))
+}
+
+func TestA11SensitiveExpiryAndBatchReads(t *testing.T) {
+	f := d1(t)
+	at := time.Now().UTC().Truncate(time.Second)
+	from, until := at.Add(time.Hour), at.Add(2*time.Hour)
+	sooner := at.Add(30 * time.Minute)
+	control := f.role("限时控制授权", access.RoleConfigure)
+	future := grantTo(control, f.u.ID)
+	future.Draft.ValidFrom, future.Draft.ValidUntil = &from, &until
+	full := f.commit(future).Grant
+	ordinary := grantTo(f.role("限时查看", access.AuditAuthorizationRead), f.u.ID)
+	ordinary.Draft.ValidUntil = &sooner
+	read := f.commit(ordinary).Grant
+	assert := func(when *time.Time) {
+		t.Helper()
+		check(t, f.store.View(ctx, func(tx out.Tx) error {
+			state, err := tx.State()
+			if err != nil {
+				return err
+			}
+			if (when == nil) != (state.SensitiveUntil == nil) || when != nil && !state.SensitiveUntil.Equal(*when) {
+				t.Fatalf("sensitive expiry got %v, want %v", state.SensitiveUntil, when)
+			}
+			users, err := tx.ReadUsers(f.u.ID, f.b.ID)
+			if err != nil {
+				return err
+			}
+			if len(users) != 2 || users[f.u.ID].Sensitive != (when != nil) {
+				t.Fatal("sensitive flag disagrees with the remaining control grant")
+			}
+			grants, _, err := tx.Grants(out.GrantQuery{IDs: []string{full.ID, read.ID}, Subjects: []d.Subject{d.UserSubject(f.u.ID), d.UserSubject(f.b.ID)}})
+			if err != nil {
+				return err
+			}
+			if len(grants) != 2 {
+				t.Fatal("batched grant selection")
+			}
+			return nil
+		}))
+	}
+	assert(&until)
+	f.commit(in.Request{Operation: "SuspendGrant", ID: full.ID, ExpectedVersion: full.Version})
+	assert(&until)
+	f.commit(in.Request{Operation: "RevokeGrant", ID: full.ID, ExpectedVersion: full.Version + 1})
+	assert(nil)
+}
+
+func TestA11RoleChangesRespectProtectedGrants(t *testing.T) {
+	f := d1(t)
+	f.commit(grantTo(f.role("仅停用角色", access.RoleDisable), f.u.ID))
+	reader := f.role("分范围查阅", access.UserRead)
+	full := f.commit(grantTo(reader, f.b.ID, usersBy(access.UserRead, access.AllAccounts))).Grant
+	disable := in.Request{Operation: "DisableRole", ID: reader.ID, ExpectedVersion: reader.Version, Reason: "停用查阅"}
+	rev := f.revision()
+	f.manage(f.member, "PreviewChange", disable, "PROTECTED_OPERATION")
+	f.expectCount(rev, "SELECT revision FROM authorization_state")
+
+	// A protected grant to another person must not make the definition
+	// itself protected or prevent delegation with ordinary restrictions.
+	f.commit(grantTo(f.role("查阅与委派", access.RoleRead, access.GrantCreate, access.RoleConfigure, access.RoleEnable), f.u.ID))
+	rows := f.manage(f.member, "ListRoles", in.Request{Keyword: reader.Name}, "").Roles
+	if len(rows) != 1 || rows[0].Protected || !rows[0].HasProtectedGrants ||
+		!slices.Contains(rows[0].AllowedActions, access.GrantCreate) || slices.Contains(rows[0].AllowedActions, access.RoleDisable) ||
+		slices.Contains(rows[0].AllowedActions, access.RoleConfigure) {
+		t.Fatal("role actions did not distinguish grant protection from definition protection")
+	}
+	recipient := f.seed("restricted-reader", false, d.Enabled, true)
+	draft := grantTo(reader, recipient.ID, usersBy(access.UserRead, access.AllUsers))
+	draft.PreviewToken = f.manage(f.member, "PreviewChange", draft, "").Preview.PreviewToken
+	f.manage(f.member, draft.Operation, draft, "")
+	f.manage(f.member, "PreviewChange", grantTo(reader, recipient.ID, usersBy(access.UserRead, access.AllAccounts)), "PROTECTED_OPERATION")
+
+	f.commit(in.Request{Operation: "SuspendGrant", ID: full.ID, ExpectedVersion: full.Version})
+	f.manage(f.member, "PreviewChange", disable, "PROTECTED_OPERATION")
+	disabled := f.commit(disable).Role
+	enable := in.Request{Operation: "EnableRole", ID: reader.ID, ExpectedVersion: disabled.Version, Reason: "恢复查阅"}
+	f.manage(f.member, "PreviewChange", enable, "PROTECTED_OPERATION")
+	enabled := f.commit(enable).Role
+	edit := in.Request{Operation: "SetRolePermissions", ID: reader.ID, ExpectedVersion: enabled.Version, Reason: "替换权限", PermissionCodes: []string{access.SelfPermissions}}
+	f.manage(f.member, "PreviewChange", edit, "PROTECTED_OPERATION")
+	disable.ExpectedVersion = f.commit(edit).Role.Version
+	f.manage(f.member, "PreviewChange", disable, "PROTECTED_OPERATION")
+	f.commit(in.Request{Operation: "RevokeGrant", ID: full.ID, ExpectedVersion: full.Version + 1})
+	disable.PreviewToken = f.manage(f.member, "PreviewChange", disable, "").Preview.PreviewToken
+	f.manage(f.member, disable.Operation, disable, "")
+}
+
+func TestA11RoleProtectionWindowAndRetiredAction(t *testing.T) {
+	f := d1(t)
+	reader := f.role("定时完整目录", access.UserRead)
+	auditor := f.role("历史敏感关联", access.AuditAuthorizationRead, access.SelfPermissions)
+	from := time.Now().UTC().Add(time.Hour).Truncate(time.Second)
+	until := from.Add(time.Hour)
+	for _, draft := range []in.Request{grantTo(reader, f.b.ID, usersBy(access.UserRead, access.AllAccounts)), grantTo(auditor, f.b.ID)} {
+		draft.Draft.ValidFrom, draft.Draft.ValidUntil = &from, &until
+		f.commit(draft)
+	}
+	f.commit(in.Request{Operation: "SetRolePermissions", ID: auditor.ID, ExpectedVersion: auditor.Version, PermissionCodes: []string{access.SelfPermissions}})
+	check(t, f.store.View(ctx, func(tx out.Tx) error {
+		for _, at := range []time.Time{from.Add(-time.Minute), from, until} {
+			roles, _, err := tx.Roles(out.RoleQuery{Page: out.Page{Limit: 20}, Type: d.Custom, At: at})
+			if err != nil {
+				return err
+			}
+			if len(roles) != 2 {
+				t.Fatal("expected both custom roles")
+			}
+			for _, role := range roles {
+				if role.Protected || role.HasProtectedGrants != at.Before(until) {
+					t.Fatalf("incorrect grant protection for role %s at %s", role.Name, at)
+				}
+			}
+		}
+		return nil
+	}))
+}
+
+func TestA12SplitPermanentCoverage(t *testing.T) {
+	f := newFixture(t)
+	f.bootstrap()
+	x := f.seed("candidate-x", false, d.Enabled, true)
+	y := f.seed("candidate-y", false, d.Enabled, true)
+	user := f.role("建立接替账号", access.UserCreate, access.UserRead)
+	controls := f.role("交接权限", access.RoleRead, access.GrantRead, access.GrantCreate, access.GrantUpdate, access.GrantRevoke, access.GrantManageProtected)
+	assert := func(want ...string) {
+		t.Helper()
+		_, n, err := f.service.Status(ctx)
+		check(t, err)
+		if n != int64(len(want)) {
+			t.Fatalf("qualified count %d, expected %d", n, len(want))
+		}
+		check(t, f.store.View(ctx, func(tx out.Tx) error {
+			for _, id := range []string{f.a.ID, x.ID, y.ID} {
+				ok, err := tx.Maintainer(id)
+				if err != nil {
+					return err
+				}
+				if ok != slices.Contains(want, id) {
+					t.Fatalf("unexpected maintenance qualification for %s", id)
+				}
+			}
+			return nil
+		}))
+	}
+	f.commit(grantTo(user, x.ID, usersBy(access.UserRead, access.AllUsers)))
+	f.commit(grantTo(controls, y.ID))
+	assert(f.a.ID) // Different people cannot pool permissions.
+	until := time.Now().UTC().Add(time.Hour).Truncate(time.Second)
+	temp := grantTo(user, y.ID, usersBy(access.UserRead, access.AllAccounts))
+	temp.Draft.ValidUntil = &until
+	f.commit(temp)
+	assert(f.a.ID) // The recipient has all actions, but only temporarily.
+	f.commit(grantTo(controls, x.ID))
+	assert(f.a.ID) // A permanent restricted directory still does not suffice.
+	full := f.commit(grantTo(user, x.ID, usersBy(access.UserRead, access.AllAccounts))).Grant
+	assert(f.a.ID, x.ID)
+	// Remove one necessary source of the first account. Only the recipient with
+	// a complete set of permanent grants can now keep the system maintainable.
+	var source string
+	check(t, owner.Raw(`SELECT g.id FROM grants g JOIN role_permissions rp ON rp.role_id=g.role_id
+  JOIN permissions p ON p.id=rp.permission_id WHERE g.user_id=? AND p.code=? AND rp.retired_at IS NULL LIMIT 1`, f.a.ID, access.GrantRevoke).Row().Scan(&source))
+	f.admin = f.device(y)
+	f.commit(in.Request{ID: source, Operation: "RevokeGrant", ExpectedVersion: 1})
+	assert(x.ID)
+	replacement := grantTo(user, x.ID, usersBy(access.UserRead, access.CreatedUsers))
+	for _, q := range []in.Request{
+		{ID: full.ID, Operation: "RevokeGrant", ExpectedVersion: 1},
+		{ID: full.ID, Operation: "ReplaceGrant", ExpectedVersion: 1, Validity: &d.Validity{ValidUntil: &until}},
+		{ID: full.ID, Operation: "ReplaceGrant", ExpectedVersion: 1, Draft: replacement.Draft},
+	} {
+		revision := f.revision()
+		ticket := f.confirm(q)
+		f.manage(f.admin, q.Operation, ticket, "LAST_MAINTAINER")
+		assert(x.ID)
+		f.expectCount(revision, "SELECT revision FROM authorization_state")
+		f.expectCount(1, "SELECT version FROM grants WHERE id=? AND status='ACTIVE' AND valid_until IS NULL", full.ID)
 	}
 }

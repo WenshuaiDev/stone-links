@@ -36,20 +36,12 @@ func (c *change) inspect(r *in.Response) error {
 	if sub.Label == "" && sub.AuthVersion == 0 {
 		return d.Fail("TARGET_NOT_FOUND")
 	}
-	admin := false
-	if ref.Kind == d.UserKind {
-		u, e := c.tx.ReadUser(ref.ID)
-		if e != nil {
-			return e
-		}
-		admin = u.Admin()
-	}
-	effective, e := c.resolve(sub, admin)
+	effective, e := c.resolve(sub)
 	if e != nil {
 		return e
 	}
 	if q.Operation == "InspectAccess" {
-		return c.match(effective, admin, r)
+		return c.match(effective, r)
 	}
 	a := in.Access{Subject: sub, AsOf: c.state.At, AuthorizationVersion: c.state.Revision, AccessRevision: effective.revision, NextChangeAt: effective.next}
 	for _, code := range slices.Sorted(maps.Keys(effective.plans)) {
@@ -75,7 +67,7 @@ func (c *change) inspect(r *in.Response) error {
 					var labels []string
 					for _, condition := range g.Conditions {
 						def := c.policy.Catalog.Scopes[condition.ScopeCode]
-						if len(g.Conditions) == 1 && slices.Contains(def.Capabilities, "ALL") {
+						if len(g.Conditions) == 1 && slices.Contains(def.Capabilities, "ALL") && condition.ScopeCode != access.AllUsers {
 							unrestricted = true
 						}
 						labels = append(labels, def.Name)
@@ -97,7 +89,7 @@ func (c *change) inspect(r *in.Response) error {
 	r.Access = &a
 	return nil
 }
-func (c *change) match(a resolved, admin bool, r *in.Response) error {
+func (c *change) match(a resolved, r *in.Response) error {
 	q := c.req
 	p, ok := c.policy.Catalog.Permissions[q.PermissionCode]
 	if !ok {
@@ -147,7 +139,7 @@ func (c *change) match(a resolved, admin bool, r *in.Response) error {
 		if e != nil && failureReason(e) != "USER_NOT_FOUND" {
 			return e
 		}
-		if !a.target(p.Code, user, admin, true) {
+		if !a.target(p.Code, user, true) {
 			inspect.ReasonCodes = []string{"TARGET_UNAVAILABLE"}
 			inspect.FailedConditions = []string{"目标不可用或不在可操作范围内"}
 			return nil

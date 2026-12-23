@@ -23,55 +23,6 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type GrantKind int32
-
-const (
-	GrantKind_GRANT_KIND_UNSPECIFIED GrantKind = 0
-	GrantKind_GRANT_KIND_CUSTOM      GrantKind = 1
-	GrantKind_GRANT_KIND_ADMIN       GrantKind = 2
-)
-
-// Enum value maps for GrantKind.
-var (
-	GrantKind_name = map[int32]string{
-		0: "GRANT_KIND_UNSPECIFIED",
-		1: "GRANT_KIND_CUSTOM",
-		2: "GRANT_KIND_ADMIN",
-	}
-	GrantKind_value = map[string]int32{
-		"GRANT_KIND_UNSPECIFIED": 0,
-		"GRANT_KIND_CUSTOM":      1,
-		"GRANT_KIND_ADMIN":       2,
-	}
-)
-
-func (x GrantKind) Enum() *GrantKind {
-	p := new(GrantKind)
-	*p = x
-	return p
-}
-
-func (x GrantKind) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (GrantKind) Descriptor() protoreflect.EnumDescriptor {
-	return file_identity_v1_grant_proto_enumTypes[0].Descriptor()
-}
-
-func (GrantKind) Type() protoreflect.EnumType {
-	return &file_identity_v1_grant_proto_enumTypes[0]
-}
-
-func (x GrantKind) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use GrantKind.Descriptor instead.
-func (GrantKind) EnumDescriptor() ([]byte, []int) {
-	return file_identity_v1_grant_proto_rawDescGZIP(), []int{0}
-}
-
 type GrantStatus int32
 
 const (
@@ -108,11 +59,11 @@ func (x GrantStatus) String() string {
 }
 
 func (GrantStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_identity_v1_grant_proto_enumTypes[1].Descriptor()
+	return file_identity_v1_grant_proto_enumTypes[0].Descriptor()
 }
 
 func (GrantStatus) Type() protoreflect.EnumType {
-	return &file_identity_v1_grant_proto_enumTypes[1]
+	return &file_identity_v1_grant_proto_enumTypes[0]
 }
 
 func (x GrantStatus) Number() protoreflect.EnumNumber {
@@ -121,7 +72,7 @@ func (x GrantStatus) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use GrantStatus.Descriptor instead.
 func (GrantStatus) EnumDescriptor() ([]byte, []int) {
-	return file_identity_v1_grant_proto_rawDescGZIP(), []int{1}
+	return file_identity_v1_grant_proto_rawDescGZIP(), []int{0}
 }
 
 type EffectiveState int32
@@ -178,11 +129,11 @@ func (x EffectiveState) String() string {
 }
 
 func (EffectiveState) Descriptor() protoreflect.EnumDescriptor {
-	return file_identity_v1_grant_proto_enumTypes[2].Descriptor()
+	return file_identity_v1_grant_proto_enumTypes[1].Descriptor()
 }
 
 func (EffectiveState) Type() protoreflect.EnumType {
-	return &file_identity_v1_grant_proto_enumTypes[2]
+	return &file_identity_v1_grant_proto_enumTypes[1]
 }
 
 func (x EffectiveState) Number() protoreflect.EnumNumber {
@@ -191,7 +142,7 @@ func (x EffectiveState) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use EffectiveState.Descriptor instead.
 func (EffectiveState) EnumDescriptor() ([]byte, []int) {
-	return file_identity_v1_grant_proto_rawDescGZIP(), []int{2}
+	return file_identity_v1_grant_proto_rawDescGZIP(), []int{1}
 }
 
 type BindingMode int32
@@ -227,11 +178,11 @@ func (x BindingMode) String() string {
 }
 
 func (BindingMode) Descriptor() protoreflect.EnumDescriptor {
-	return file_identity_v1_grant_proto_enumTypes[3].Descriptor()
+	return file_identity_v1_grant_proto_enumTypes[2].Descriptor()
 }
 
 func (BindingMode) Type() protoreflect.EnumType {
-	return &file_identity_v1_grant_proto_enumTypes[3]
+	return &file_identity_v1_grant_proto_enumTypes[2]
 }
 
 func (x BindingMode) Number() protoreflect.EnumNumber {
@@ -240,16 +191,17 @@ func (x BindingMode) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use BindingMode.Descriptor instead.
 func (BindingMode) EnumDescriptor() ([]byte, []int) {
-	return file_identity_v1_grant_proto_rawDescGZIP(), []int{3}
+	return file_identity_v1_grant_proto_rawDescGZIP(), []int{2}
 }
 
 type Binding struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	PermissionCode string                 `protobuf:"bytes,1,opt,name=permission_code,json=permissionCode,proto3" json:"permission_code,omitempty"`
-	Mode           BindingMode            `protobuf:"varint,2,opt,name=mode,proto3,enum=identity.v1.BindingMode" json:"mode,omitempty"`
-	Groups         []*ConditionGroup      `protobuf:"bytes,3,rep,name=groups,proto3" json:"groups,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	PermissionCode   string                 `protobuf:"bytes,1,opt,name=permission_code,json=permissionCode,proto3" json:"permission_code,omitempty"`
+	Mode             BindingMode            `protobuf:"varint,2,opt,name=mode,proto3,enum=identity.v1.BindingMode" json:"mode,omitempty"`
+	Groups           []*ConditionGroup      `protobuf:"bytes,3,rep,name=groups,proto3" json:"groups,omitempty"`
+	RolePermissionId string                 `protobuf:"bytes,4,opt,name=role_permission_id,json=rolePermissionId,proto3" json:"role_permission_id,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
 }
 
 func (x *Binding) Reset() {
@@ -303,11 +255,122 @@ func (x *Binding) GetGroups() []*ConditionGroup {
 	return nil
 }
 
+func (x *Binding) GetRolePermissionId() string {
+	if x != nil {
+		return x.RolePermissionId
+	}
+	return ""
+}
+
+type GrantScope struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	RolePermissionId string                 `protobuf:"bytes,1,opt,name=role_permission_id,json=rolePermissionId,proto3" json:"role_permission_id,omitempty"`
+	Groups           []*ConditionGroup      `protobuf:"bytes,2,rep,name=groups,proto3" json:"groups,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *GrantScope) Reset() {
+	*x = GrantScope{}
+	mi := &file_identity_v1_grant_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GrantScope) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GrantScope) ProtoMessage() {}
+
+func (x *GrantScope) ProtoReflect() protoreflect.Message {
+	mi := &file_identity_v1_grant_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GrantScope.ProtoReflect.Descriptor instead.
+func (*GrantScope) Descriptor() ([]byte, []int) {
+	return file_identity_v1_grant_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *GrantScope) GetRolePermissionId() string {
+	if x != nil {
+		return x.RolePermissionId
+	}
+	return ""
+}
+
+func (x *GrantScope) GetGroups() []*ConditionGroup {
+	if x != nil {
+		return x.Groups
+	}
+	return nil
+}
+
+type GrantValidity struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ValidFrom     *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=valid_from,json=validFrom,proto3,oneof" json:"valid_from,omitempty"`
+	ValidUntil    *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=valid_until,json=validUntil,proto3,oneof" json:"valid_until,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GrantValidity) Reset() {
+	*x = GrantValidity{}
+	mi := &file_identity_v1_grant_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GrantValidity) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GrantValidity) ProtoMessage() {}
+
+func (x *GrantValidity) ProtoReflect() protoreflect.Message {
+	mi := &file_identity_v1_grant_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GrantValidity.ProtoReflect.Descriptor instead.
+func (*GrantValidity) Descriptor() ([]byte, []int) {
+	return file_identity_v1_grant_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *GrantValidity) GetValidFrom() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ValidFrom
+	}
+	return nil
+}
+
+func (x *GrantValidity) GetValidUntil() *timestamppb.Timestamp {
+	if x != nil {
+		return x.ValidUntil
+	}
+	return nil
+}
+
 type GrantDraft struct {
 	state               protoimpl.MessageState `protogen:"open.v1"`
 	RoleId              string                 `protobuf:"bytes,1,opt,name=role_id,json=roleId,proto3" json:"role_id,omitempty"`
 	ExpectedRoleVersion int64                  `protobuf:"varint,2,opt,name=expected_role_version,json=expectedRoleVersion,proto3" json:"expected_role_version,omitempty"`
-	Bindings            []*Binding             `protobuf:"bytes,3,rep,name=bindings,proto3" json:"bindings,omitempty"`
+	Scopes              []*GrantScope          `protobuf:"bytes,3,rep,name=scopes,proto3" json:"scopes,omitempty"`
 	ValidFrom           *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=valid_from,json=validFrom,proto3,oneof" json:"valid_from,omitempty"`
 	ValidUntil          *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=valid_until,json=validUntil,proto3,oneof" json:"valid_until,omitempty"`
 	unknownFields       protoimpl.UnknownFields
@@ -316,7 +379,7 @@ type GrantDraft struct {
 
 func (x *GrantDraft) Reset() {
 	*x = GrantDraft{}
-	mi := &file_identity_v1_grant_proto_msgTypes[1]
+	mi := &file_identity_v1_grant_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -328,7 +391,7 @@ func (x *GrantDraft) String() string {
 func (*GrantDraft) ProtoMessage() {}
 
 func (x *GrantDraft) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_grant_proto_msgTypes[1]
+	mi := &file_identity_v1_grant_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -341,7 +404,7 @@ func (x *GrantDraft) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GrantDraft.ProtoReflect.Descriptor instead.
 func (*GrantDraft) Descriptor() ([]byte, []int) {
-	return file_identity_v1_grant_proto_rawDescGZIP(), []int{1}
+	return file_identity_v1_grant_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *GrantDraft) GetRoleId() string {
@@ -358,9 +421,9 @@ func (x *GrantDraft) GetExpectedRoleVersion() int64 {
 	return 0
 }
 
-func (x *GrantDraft) GetBindings() []*Binding {
+func (x *GrantDraft) GetScopes() []*GrantScope {
 	if x != nil {
-		return x.Bindings
+		return x.Scopes
 	}
 	return nil
 }
@@ -389,7 +452,7 @@ type GrantVersion struct {
 
 func (x *GrantVersion) Reset() {
 	*x = GrantVersion{}
-	mi := &file_identity_v1_grant_proto_msgTypes[2]
+	mi := &file_identity_v1_grant_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -401,7 +464,7 @@ func (x *GrantVersion) String() string {
 func (*GrantVersion) ProtoMessage() {}
 
 func (x *GrantVersion) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_grant_proto_msgTypes[2]
+	mi := &file_identity_v1_grant_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -414,7 +477,7 @@ func (x *GrantVersion) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GrantVersion.ProtoReflect.Descriptor instead.
 func (*GrantVersion) Descriptor() ([]byte, []int) {
-	return file_identity_v1_grant_proto_rawDescGZIP(), []int{2}
+	return file_identity_v1_grant_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *GrantVersion) GetId() string {
@@ -432,32 +495,34 @@ func (x *GrantVersion) GetExpectedVersion() int64 {
 }
 
 type Grant struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	Id                 string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Subject            *SubjectSummary        `protobuf:"bytes,2,opt,name=subject,proto3" json:"subject,omitempty"`
-	Role               *RoleRef               `protobuf:"bytes,3,opt,name=role,proto3" json:"role,omitempty"`
-	Kind               GrantKind              `protobuf:"varint,4,opt,name=kind,proto3,enum=identity.v1.GrantKind" json:"kind,omitempty"`
-	Status             GrantStatus            `protobuf:"varint,5,opt,name=status,proto3,enum=identity.v1.GrantStatus" json:"status,omitempty"`
-	EffectiveState     EffectiveState         `protobuf:"varint,6,opt,name=effective_state,json=effectiveState,proto3,enum=identity.v1.EffectiveState" json:"effective_state,omitempty"`
-	Causes             []string               `protobuf:"bytes,7,rep,name=causes,proto3" json:"causes,omitempty"`
-	Version            int64                  `protobuf:"varint,8,opt,name=version,proto3" json:"version,omitempty"`
-	ValidFrom          *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=valid_from,json=validFrom,proto3" json:"valid_from,omitempty"`
-	ValidUntil         *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=valid_until,json=validUntil,proto3,oneof" json:"valid_until,omitempty"`
-	CreatedBy          string                 `protobuf:"bytes,11,opt,name=created_by,json=createdBy,proto3" json:"created_by,omitempty"`
-	CreatedAt          *timestamppb.Timestamp `protobuf:"bytes,12,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
-	UpdatedAt          *timestamppb.Timestamp `protobuf:"bytes,13,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
-	RevokedBy          *string                `protobuf:"bytes,14,opt,name=revoked_by,json=revokedBy,proto3,oneof" json:"revoked_by,omitempty"`
-	RevokedAt          *timestamppb.Timestamp `protobuf:"bytes,15,opt,name=revoked_at,json=revokedAt,proto3,oneof" json:"revoked_at,omitempty"`
-	Remark             string                 `protobuf:"bytes,16,opt,name=remark,proto3" json:"remark,omitempty"`
-	MissingPermissions []string               `protobuf:"bytes,17,rep,name=missing_permissions,json=missingPermissions,proto3" json:"missing_permissions,omitempty"`
-	Bindings           []*Binding             `protobuf:"bytes,18,rep,name=bindings,proto3" json:"bindings,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	Id                  string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Subject             *SubjectSummary        `protobuf:"bytes,2,opt,name=subject,proto3" json:"subject,omitempty"`
+	Role                *RoleRef               `protobuf:"bytes,3,opt,name=role,proto3" json:"role,omitempty"`
+	Status              GrantStatus            `protobuf:"varint,5,opt,name=status,proto3,enum=identity.v1.GrantStatus" json:"status,omitempty"`
+	EffectiveState      EffectiveState         `protobuf:"varint,6,opt,name=effective_state,json=effectiveState,proto3,enum=identity.v1.EffectiveState" json:"effective_state,omitempty"`
+	Causes              []string               `protobuf:"bytes,7,rep,name=causes,proto3" json:"causes,omitempty"`
+	Version             int64                  `protobuf:"varint,8,opt,name=version,proto3" json:"version,omitempty"`
+	ValidFrom           *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=valid_from,json=validFrom,proto3" json:"valid_from,omitempty"`
+	ValidUntil          *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=valid_until,json=validUntil,proto3,oneof" json:"valid_until,omitempty"`
+	CreatedBy           string                 `protobuf:"bytes,11,opt,name=created_by,json=createdBy,proto3" json:"created_by,omitempty"`
+	CreatedAt           *timestamppb.Timestamp `protobuf:"bytes,12,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	UpdatedAt           *timestamppb.Timestamp `protobuf:"bytes,13,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	RevokedBy           *string                `protobuf:"bytes,14,opt,name=revoked_by,json=revokedBy,proto3,oneof" json:"revoked_by,omitempty"`
+	RevokedAt           *timestamppb.Timestamp `protobuf:"bytes,15,opt,name=revoked_at,json=revokedAt,proto3,oneof" json:"revoked_at,omitempty"`
+	Remark              string                 `protobuf:"bytes,16,opt,name=remark,proto3" json:"remark,omitempty"`
+	MissingPermissions  []string               `protobuf:"bytes,17,rep,name=missing_permissions,json=missingPermissions,proto3" json:"missing_permissions,omitempty"`
+	Bindings            []*Binding             `protobuf:"bytes,18,rep,name=bindings,proto3" json:"bindings,omitempty"`
+	AcceptedRoleVersion int64                  `protobuf:"varint,19,opt,name=accepted_role_version,json=acceptedRoleVersion,proto3" json:"accepted_role_version,omitempty"`
+	CurrentRoleVersion  int64                  `protobuf:"varint,20,opt,name=current_role_version,json=currentRoleVersion,proto3" json:"current_role_version,omitempty"`
+	AllowedActions      []string               `protobuf:"bytes,21,rep,name=allowed_actions,json=allowedActions,proto3" json:"allowed_actions,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
 }
 
 func (x *Grant) Reset() {
 	*x = Grant{}
-	mi := &file_identity_v1_grant_proto_msgTypes[3]
+	mi := &file_identity_v1_grant_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -469,7 +534,7 @@ func (x *Grant) String() string {
 func (*Grant) ProtoMessage() {}
 
 func (x *Grant) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_grant_proto_msgTypes[3]
+	mi := &file_identity_v1_grant_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -482,7 +547,7 @@ func (x *Grant) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Grant.ProtoReflect.Descriptor instead.
 func (*Grant) Descriptor() ([]byte, []int) {
-	return file_identity_v1_grant_proto_rawDescGZIP(), []int{3}
+	return file_identity_v1_grant_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *Grant) GetId() string {
@@ -504,13 +569,6 @@ func (x *Grant) GetRole() *RoleRef {
 		return x.Role
 	}
 	return nil
-}
-
-func (x *Grant) GetKind() GrantKind {
-	if x != nil {
-		return x.Kind
-	}
-	return GrantKind_GRANT_KIND_UNSPECIFIED
 }
 
 func (x *Grant) GetStatus() GrantStatus {
@@ -611,33 +669,56 @@ func (x *Grant) GetBindings() []*Binding {
 	return nil
 }
 
+func (x *Grant) GetAcceptedRoleVersion() int64 {
+	if x != nil {
+		return x.AcceptedRoleVersion
+	}
+	return 0
+}
+
+func (x *Grant) GetCurrentRoleVersion() int64 {
+	if x != nil {
+		return x.CurrentRoleVersion
+	}
+	return 0
+}
+
+func (x *Grant) GetAllowedActions() []string {
+	if x != nil {
+		return x.AllowedActions
+	}
+	return nil
+}
+
 type GrantSummary struct {
-	state              protoimpl.MessageState `protogen:"open.v1"`
-	Id                 string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Subject            *SubjectSummary        `protobuf:"bytes,2,opt,name=subject,proto3" json:"subject,omitempty"`
-	Role               *RoleRef               `protobuf:"bytes,3,opt,name=role,proto3" json:"role,omitempty"`
-	Kind               GrantKind              `protobuf:"varint,4,opt,name=kind,proto3,enum=identity.v1.GrantKind" json:"kind,omitempty"`
-	Status             GrantStatus            `protobuf:"varint,5,opt,name=status,proto3,enum=identity.v1.GrantStatus" json:"status,omitempty"`
-	EffectiveState     EffectiveState         `protobuf:"varint,6,opt,name=effective_state,json=effectiveState,proto3,enum=identity.v1.EffectiveState" json:"effective_state,omitempty"`
-	Causes             []string               `protobuf:"bytes,7,rep,name=causes,proto3" json:"causes,omitempty"`
-	Version            int64                  `protobuf:"varint,8,opt,name=version,proto3" json:"version,omitempty"`
-	ValidFrom          *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=valid_from,json=validFrom,proto3" json:"valid_from,omitempty"`
-	ValidUntil         *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=valid_until,json=validUntil,proto3,oneof" json:"valid_until,omitempty"`
-	CreatedBy          string                 `protobuf:"bytes,11,opt,name=created_by,json=createdBy,proto3" json:"created_by,omitempty"`
-	CreatedAt          *timestamppb.Timestamp `protobuf:"bytes,12,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
-	UpdatedAt          *timestamppb.Timestamp `protobuf:"bytes,13,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
-	RevokedBy          *string                `protobuf:"bytes,14,opt,name=revoked_by,json=revokedBy,proto3,oneof" json:"revoked_by,omitempty"`
-	RevokedAt          *timestamppb.Timestamp `protobuf:"bytes,15,opt,name=revoked_at,json=revokedAt,proto3,oneof" json:"revoked_at,omitempty"`
-	Remark             string                 `protobuf:"bytes,16,opt,name=remark,proto3" json:"remark,omitempty"`
-	MissingPermissions []string               `protobuf:"bytes,17,rep,name=missing_permissions,json=missingPermissions,proto3" json:"missing_permissions,omitempty"`
-	ScopeSummary       string                 `protobuf:"bytes,18,opt,name=scope_summary,json=scopeSummary,proto3" json:"scope_summary,omitempty"`
-	unknownFields      protoimpl.UnknownFields
-	sizeCache          protoimpl.SizeCache
+	state               protoimpl.MessageState `protogen:"open.v1"`
+	Id                  string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Subject             *SubjectSummary        `protobuf:"bytes,2,opt,name=subject,proto3" json:"subject,omitempty"`
+	Role                *RoleRef               `protobuf:"bytes,3,opt,name=role,proto3" json:"role,omitempty"`
+	Status              GrantStatus            `protobuf:"varint,5,opt,name=status,proto3,enum=identity.v1.GrantStatus" json:"status,omitempty"`
+	EffectiveState      EffectiveState         `protobuf:"varint,6,opt,name=effective_state,json=effectiveState,proto3,enum=identity.v1.EffectiveState" json:"effective_state,omitempty"`
+	Causes              []string               `protobuf:"bytes,7,rep,name=causes,proto3" json:"causes,omitempty"`
+	Version             int64                  `protobuf:"varint,8,opt,name=version,proto3" json:"version,omitempty"`
+	ValidFrom           *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=valid_from,json=validFrom,proto3" json:"valid_from,omitempty"`
+	ValidUntil          *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=valid_until,json=validUntil,proto3,oneof" json:"valid_until,omitempty"`
+	CreatedBy           string                 `protobuf:"bytes,11,opt,name=created_by,json=createdBy,proto3" json:"created_by,omitempty"`
+	CreatedAt           *timestamppb.Timestamp `protobuf:"bytes,12,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	UpdatedAt           *timestamppb.Timestamp `protobuf:"bytes,13,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	RevokedBy           *string                `protobuf:"bytes,14,opt,name=revoked_by,json=revokedBy,proto3,oneof" json:"revoked_by,omitempty"`
+	RevokedAt           *timestamppb.Timestamp `protobuf:"bytes,15,opt,name=revoked_at,json=revokedAt,proto3,oneof" json:"revoked_at,omitempty"`
+	Remark              string                 `protobuf:"bytes,16,opt,name=remark,proto3" json:"remark,omitempty"`
+	MissingPermissions  []string               `protobuf:"bytes,17,rep,name=missing_permissions,json=missingPermissions,proto3" json:"missing_permissions,omitempty"`
+	ScopeSummary        string                 `protobuf:"bytes,18,opt,name=scope_summary,json=scopeSummary,proto3" json:"scope_summary,omitempty"`
+	AcceptedRoleVersion int64                  `protobuf:"varint,19,opt,name=accepted_role_version,json=acceptedRoleVersion,proto3" json:"accepted_role_version,omitempty"`
+	CurrentRoleVersion  int64                  `protobuf:"varint,20,opt,name=current_role_version,json=currentRoleVersion,proto3" json:"current_role_version,omitempty"`
+	AllowedActions      []string               `protobuf:"bytes,21,rep,name=allowed_actions,json=allowedActions,proto3" json:"allowed_actions,omitempty"`
+	unknownFields       protoimpl.UnknownFields
+	sizeCache           protoimpl.SizeCache
 }
 
 func (x *GrantSummary) Reset() {
 	*x = GrantSummary{}
-	mi := &file_identity_v1_grant_proto_msgTypes[4]
+	mi := &file_identity_v1_grant_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -649,7 +730,7 @@ func (x *GrantSummary) String() string {
 func (*GrantSummary) ProtoMessage() {}
 
 func (x *GrantSummary) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_grant_proto_msgTypes[4]
+	mi := &file_identity_v1_grant_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -662,7 +743,7 @@ func (x *GrantSummary) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GrantSummary.ProtoReflect.Descriptor instead.
 func (*GrantSummary) Descriptor() ([]byte, []int) {
-	return file_identity_v1_grant_proto_rawDescGZIP(), []int{4}
+	return file_identity_v1_grant_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *GrantSummary) GetId() string {
@@ -684,13 +765,6 @@ func (x *GrantSummary) GetRole() *RoleRef {
 		return x.Role
 	}
 	return nil
-}
-
-func (x *GrantSummary) GetKind() GrantKind {
-	if x != nil {
-		return x.Kind
-	}
-	return GrantKind_GRANT_KIND_UNSPECIFIED
 }
 
 func (x *GrantSummary) GetStatus() GrantStatus {
@@ -791,6 +865,27 @@ func (x *GrantSummary) GetScopeSummary() string {
 	return ""
 }
 
+func (x *GrantSummary) GetAcceptedRoleVersion() int64 {
+	if x != nil {
+		return x.AcceptedRoleVersion
+	}
+	return 0
+}
+
+func (x *GrantSummary) GetCurrentRoleVersion() int64 {
+	if x != nil {
+		return x.CurrentRoleVersion
+	}
+	return 0
+}
+
+func (x *GrantSummary) GetAllowedActions() []string {
+	if x != nil {
+		return x.AllowedActions
+	}
+	return nil
+}
+
 type ListGrantsRequest struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
 	Page           *int32                 `protobuf:"varint,1,opt,name=page,proto3,oneof" json:"page,omitempty"`
@@ -813,7 +908,7 @@ type ListGrantsRequest struct {
 
 func (x *ListGrantsRequest) Reset() {
 	*x = ListGrantsRequest{}
-	mi := &file_identity_v1_grant_proto_msgTypes[5]
+	mi := &file_identity_v1_grant_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -825,7 +920,7 @@ func (x *ListGrantsRequest) String() string {
 func (*ListGrantsRequest) ProtoMessage() {}
 
 func (x *ListGrantsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_grant_proto_msgTypes[5]
+	mi := &file_identity_v1_grant_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -838,7 +933,7 @@ func (x *ListGrantsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListGrantsRequest.ProtoReflect.Descriptor instead.
 func (*ListGrantsRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_grant_proto_rawDescGZIP(), []int{5}
+	return file_identity_v1_grant_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *ListGrantsRequest) GetPage() int32 {
@@ -951,7 +1046,7 @@ type ListGrantsResponse struct {
 
 func (x *ListGrantsResponse) Reset() {
 	*x = ListGrantsResponse{}
-	mi := &file_identity_v1_grant_proto_msgTypes[6]
+	mi := &file_identity_v1_grant_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -963,7 +1058,7 @@ func (x *ListGrantsResponse) String() string {
 func (*ListGrantsResponse) ProtoMessage() {}
 
 func (x *ListGrantsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_grant_proto_msgTypes[6]
+	mi := &file_identity_v1_grant_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -976,7 +1071,7 @@ func (x *ListGrantsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListGrantsResponse.ProtoReflect.Descriptor instead.
 func (*ListGrantsResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_grant_proto_rawDescGZIP(), []int{6}
+	return file_identity_v1_grant_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *ListGrantsResponse) GetGrants() []*GrantSummary {
@@ -1016,7 +1111,7 @@ type GetGrantRequest struct {
 
 func (x *GetGrantRequest) Reset() {
 	*x = GetGrantRequest{}
-	mi := &file_identity_v1_grant_proto_msgTypes[7]
+	mi := &file_identity_v1_grant_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1028,7 +1123,7 @@ func (x *GetGrantRequest) String() string {
 func (*GetGrantRequest) ProtoMessage() {}
 
 func (x *GetGrantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_grant_proto_msgTypes[7]
+	mi := &file_identity_v1_grant_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1041,7 +1136,7 @@ func (x *GetGrantRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetGrantRequest.ProtoReflect.Descriptor instead.
 func (*GetGrantRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_grant_proto_rawDescGZIP(), []int{7}
+	return file_identity_v1_grant_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *GetGrantRequest) GetId() string {
@@ -1060,7 +1155,7 @@ type GetGrantResponse struct {
 
 func (x *GetGrantResponse) Reset() {
 	*x = GetGrantResponse{}
-	mi := &file_identity_v1_grant_proto_msgTypes[8]
+	mi := &file_identity_v1_grant_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1072,7 +1167,7 @@ func (x *GetGrantResponse) String() string {
 func (*GetGrantResponse) ProtoMessage() {}
 
 func (x *GetGrantResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_grant_proto_msgTypes[8]
+	mi := &file_identity_v1_grant_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1085,7 +1180,7 @@ func (x *GetGrantResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetGrantResponse.ProtoReflect.Descriptor instead.
 func (*GetGrantResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_grant_proto_rawDescGZIP(), []int{8}
+	return file_identity_v1_grant_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *GetGrantResponse) GetGrant() *Grant {
@@ -1107,7 +1202,7 @@ type CreateGrantRequest struct {
 
 func (x *CreateGrantRequest) Reset() {
 	*x = CreateGrantRequest{}
-	mi := &file_identity_v1_grant_proto_msgTypes[9]
+	mi := &file_identity_v1_grant_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1119,7 +1214,7 @@ func (x *CreateGrantRequest) String() string {
 func (*CreateGrantRequest) ProtoMessage() {}
 
 func (x *CreateGrantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_grant_proto_msgTypes[9]
+	mi := &file_identity_v1_grant_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1132,7 +1227,7 @@ func (x *CreateGrantRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateGrantRequest.ProtoReflect.Descriptor instead.
 func (*CreateGrantRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_grant_proto_rawDescGZIP(), []int{9}
+	return file_identity_v1_grant_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *CreateGrantRequest) GetSubject() *SubjectRef {
@@ -1172,7 +1267,7 @@ type CreateGrantResponse struct {
 
 func (x *CreateGrantResponse) Reset() {
 	*x = CreateGrantResponse{}
-	mi := &file_identity_v1_grant_proto_msgTypes[10]
+	mi := &file_identity_v1_grant_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1184,7 +1279,7 @@ func (x *CreateGrantResponse) String() string {
 func (*CreateGrantResponse) ProtoMessage() {}
 
 func (x *CreateGrantResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_grant_proto_msgTypes[10]
+	mi := &file_identity_v1_grant_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1197,7 +1292,7 @@ func (x *CreateGrantResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateGrantResponse.ProtoReflect.Descriptor instead.
 func (*CreateGrantResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_grant_proto_rawDescGZIP(), []int{10}
+	return file_identity_v1_grant_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *CreateGrantResponse) GetGrant() *Grant {
@@ -1219,7 +1314,7 @@ type BatchCreateGrantsRequest struct {
 
 func (x *BatchCreateGrantsRequest) Reset() {
 	*x = BatchCreateGrantsRequest{}
-	mi := &file_identity_v1_grant_proto_msgTypes[11]
+	mi := &file_identity_v1_grant_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1231,7 +1326,7 @@ func (x *BatchCreateGrantsRequest) String() string {
 func (*BatchCreateGrantsRequest) ProtoMessage() {}
 
 func (x *BatchCreateGrantsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_grant_proto_msgTypes[11]
+	mi := &file_identity_v1_grant_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1244,7 +1339,7 @@ func (x *BatchCreateGrantsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchCreateGrantsRequest.ProtoReflect.Descriptor instead.
 func (*BatchCreateGrantsRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_grant_proto_rawDescGZIP(), []int{11}
+	return file_identity_v1_grant_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *BatchCreateGrantsRequest) GetSubjects() []*SubjectRef {
@@ -1285,7 +1380,7 @@ type BatchCreateGrantsResponse struct {
 
 func (x *BatchCreateGrantsResponse) Reset() {
 	*x = BatchCreateGrantsResponse{}
-	mi := &file_identity_v1_grant_proto_msgTypes[12]
+	mi := &file_identity_v1_grant_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1297,7 +1392,7 @@ func (x *BatchCreateGrantsResponse) String() string {
 func (*BatchCreateGrantsResponse) ProtoMessage() {}
 
 func (x *BatchCreateGrantsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_grant_proto_msgTypes[12]
+	mi := &file_identity_v1_grant_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1310,7 +1405,7 @@ func (x *BatchCreateGrantsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchCreateGrantsResponse.ProtoReflect.Descriptor instead.
 func (*BatchCreateGrantsResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_grant_proto_rawDescGZIP(), []int{12}
+	return file_identity_v1_grant_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *BatchCreateGrantsResponse) GetBatchId() string {
@@ -1330,16 +1425,20 @@ func (x *BatchCreateGrantsResponse) GetGrants() []*Grant {
 type ReplaceGrantChange struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
 	ExpectedVersion int64                  `protobuf:"varint,1,opt,name=expected_version,json=expectedVersion,proto3" json:"expected_version,omitempty"`
-	Draft           *GrantDraft            `protobuf:"bytes,2,opt,name=draft,proto3" json:"draft,omitempty"`
-	Reason          string                 `protobuf:"bytes,3,opt,name=reason,proto3" json:"reason,omitempty"`
-	PreviewToken    string                 `protobuf:"bytes,4,opt,name=preview_token,json=previewToken,proto3" json:"preview_token,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	// Types that are valid to be assigned to Replacement:
+	//
+	//	*ReplaceGrantChange_Draft
+	//	*ReplaceGrantChange_Validity
+	Replacement   isReplaceGrantChange_Replacement `protobuf_oneof:"replacement"`
+	Reason        string                           `protobuf:"bytes,3,opt,name=reason,proto3" json:"reason,omitempty"`
+	PreviewToken  string                           `protobuf:"bytes,4,opt,name=preview_token,json=previewToken,proto3" json:"preview_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ReplaceGrantChange) Reset() {
 	*x = ReplaceGrantChange{}
-	mi := &file_identity_v1_grant_proto_msgTypes[13]
+	mi := &file_identity_v1_grant_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1351,7 +1450,7 @@ func (x *ReplaceGrantChange) String() string {
 func (*ReplaceGrantChange) ProtoMessage() {}
 
 func (x *ReplaceGrantChange) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_grant_proto_msgTypes[13]
+	mi := &file_identity_v1_grant_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1364,7 +1463,7 @@ func (x *ReplaceGrantChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReplaceGrantChange.ProtoReflect.Descriptor instead.
 func (*ReplaceGrantChange) Descriptor() ([]byte, []int) {
-	return file_identity_v1_grant_proto_rawDescGZIP(), []int{13}
+	return file_identity_v1_grant_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *ReplaceGrantChange) GetExpectedVersion() int64 {
@@ -1374,9 +1473,27 @@ func (x *ReplaceGrantChange) GetExpectedVersion() int64 {
 	return 0
 }
 
+func (x *ReplaceGrantChange) GetReplacement() isReplaceGrantChange_Replacement {
+	if x != nil {
+		return x.Replacement
+	}
+	return nil
+}
+
 func (x *ReplaceGrantChange) GetDraft() *GrantDraft {
 	if x != nil {
-		return x.Draft
+		if x, ok := x.Replacement.(*ReplaceGrantChange_Draft); ok {
+			return x.Draft
+		}
+	}
+	return nil
+}
+
+func (x *ReplaceGrantChange) GetValidity() *GrantValidity {
+	if x != nil {
+		if x, ok := x.Replacement.(*ReplaceGrantChange_Validity); ok {
+			return x.Validity
+		}
 	}
 	return nil
 }
@@ -1395,6 +1512,22 @@ func (x *ReplaceGrantChange) GetPreviewToken() string {
 	return ""
 }
 
+type isReplaceGrantChange_Replacement interface {
+	isReplaceGrantChange_Replacement()
+}
+
+type ReplaceGrantChange_Draft struct {
+	Draft *GrantDraft `protobuf:"bytes,2,opt,name=draft,proto3,oneof"`
+}
+
+type ReplaceGrantChange_Validity struct {
+	Validity *GrantValidity `protobuf:"bytes,5,opt,name=validity,proto3,oneof"`
+}
+
+func (*ReplaceGrantChange_Draft) isReplaceGrantChange_Replacement() {}
+
+func (*ReplaceGrantChange_Validity) isReplaceGrantChange_Replacement() {}
+
 type ReplaceGrantRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
@@ -1405,7 +1538,7 @@ type ReplaceGrantRequest struct {
 
 func (x *ReplaceGrantRequest) Reset() {
 	*x = ReplaceGrantRequest{}
-	mi := &file_identity_v1_grant_proto_msgTypes[14]
+	mi := &file_identity_v1_grant_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1417,7 +1550,7 @@ func (x *ReplaceGrantRequest) String() string {
 func (*ReplaceGrantRequest) ProtoMessage() {}
 
 func (x *ReplaceGrantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_grant_proto_msgTypes[14]
+	mi := &file_identity_v1_grant_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1430,7 +1563,7 @@ func (x *ReplaceGrantRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReplaceGrantRequest.ProtoReflect.Descriptor instead.
 func (*ReplaceGrantRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_grant_proto_rawDescGZIP(), []int{14}
+	return file_identity_v1_grant_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *ReplaceGrantRequest) GetId() string {
@@ -1456,7 +1589,7 @@ type ReplaceGrantResponse struct {
 
 func (x *ReplaceGrantResponse) Reset() {
 	*x = ReplaceGrantResponse{}
-	mi := &file_identity_v1_grant_proto_msgTypes[15]
+	mi := &file_identity_v1_grant_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1468,7 +1601,7 @@ func (x *ReplaceGrantResponse) String() string {
 func (*ReplaceGrantResponse) ProtoMessage() {}
 
 func (x *ReplaceGrantResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_grant_proto_msgTypes[15]
+	mi := &file_identity_v1_grant_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1481,7 +1614,7 @@ func (x *ReplaceGrantResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ReplaceGrantResponse.ProtoReflect.Descriptor instead.
 func (*ReplaceGrantResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_grant_proto_rawDescGZIP(), []int{15}
+	return file_identity_v1_grant_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *ReplaceGrantResponse) GetGrant() *Grant {
@@ -1502,7 +1635,7 @@ type SuspendGrantChange struct {
 
 func (x *SuspendGrantChange) Reset() {
 	*x = SuspendGrantChange{}
-	mi := &file_identity_v1_grant_proto_msgTypes[16]
+	mi := &file_identity_v1_grant_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1514,7 +1647,7 @@ func (x *SuspendGrantChange) String() string {
 func (*SuspendGrantChange) ProtoMessage() {}
 
 func (x *SuspendGrantChange) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_grant_proto_msgTypes[16]
+	mi := &file_identity_v1_grant_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1527,7 +1660,7 @@ func (x *SuspendGrantChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SuspendGrantChange.ProtoReflect.Descriptor instead.
 func (*SuspendGrantChange) Descriptor() ([]byte, []int) {
-	return file_identity_v1_grant_proto_rawDescGZIP(), []int{16}
+	return file_identity_v1_grant_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *SuspendGrantChange) GetExpectedVersion() int64 {
@@ -1561,7 +1694,7 @@ type SuspendGrantRequest struct {
 
 func (x *SuspendGrantRequest) Reset() {
 	*x = SuspendGrantRequest{}
-	mi := &file_identity_v1_grant_proto_msgTypes[17]
+	mi := &file_identity_v1_grant_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1573,7 +1706,7 @@ func (x *SuspendGrantRequest) String() string {
 func (*SuspendGrantRequest) ProtoMessage() {}
 
 func (x *SuspendGrantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_grant_proto_msgTypes[17]
+	mi := &file_identity_v1_grant_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1586,7 +1719,7 @@ func (x *SuspendGrantRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SuspendGrantRequest.ProtoReflect.Descriptor instead.
 func (*SuspendGrantRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_grant_proto_rawDescGZIP(), []int{17}
+	return file_identity_v1_grant_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *SuspendGrantRequest) GetId() string {
@@ -1612,7 +1745,7 @@ type SuspendGrantResponse struct {
 
 func (x *SuspendGrantResponse) Reset() {
 	*x = SuspendGrantResponse{}
-	mi := &file_identity_v1_grant_proto_msgTypes[18]
+	mi := &file_identity_v1_grant_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1624,7 +1757,7 @@ func (x *SuspendGrantResponse) String() string {
 func (*SuspendGrantResponse) ProtoMessage() {}
 
 func (x *SuspendGrantResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_grant_proto_msgTypes[18]
+	mi := &file_identity_v1_grant_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1637,7 +1770,7 @@ func (x *SuspendGrantResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SuspendGrantResponse.ProtoReflect.Descriptor instead.
 func (*SuspendGrantResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_grant_proto_rawDescGZIP(), []int{18}
+	return file_identity_v1_grant_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *SuspendGrantResponse) GetGrant() *Grant {
@@ -1658,7 +1791,7 @@ type ResumeGrantChange struct {
 
 func (x *ResumeGrantChange) Reset() {
 	*x = ResumeGrantChange{}
-	mi := &file_identity_v1_grant_proto_msgTypes[19]
+	mi := &file_identity_v1_grant_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1670,7 +1803,7 @@ func (x *ResumeGrantChange) String() string {
 func (*ResumeGrantChange) ProtoMessage() {}
 
 func (x *ResumeGrantChange) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_grant_proto_msgTypes[19]
+	mi := &file_identity_v1_grant_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1683,7 +1816,7 @@ func (x *ResumeGrantChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResumeGrantChange.ProtoReflect.Descriptor instead.
 func (*ResumeGrantChange) Descriptor() ([]byte, []int) {
-	return file_identity_v1_grant_proto_rawDescGZIP(), []int{19}
+	return file_identity_v1_grant_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *ResumeGrantChange) GetExpectedVersion() int64 {
@@ -1717,7 +1850,7 @@ type ResumeGrantRequest struct {
 
 func (x *ResumeGrantRequest) Reset() {
 	*x = ResumeGrantRequest{}
-	mi := &file_identity_v1_grant_proto_msgTypes[20]
+	mi := &file_identity_v1_grant_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1729,7 +1862,7 @@ func (x *ResumeGrantRequest) String() string {
 func (*ResumeGrantRequest) ProtoMessage() {}
 
 func (x *ResumeGrantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_grant_proto_msgTypes[20]
+	mi := &file_identity_v1_grant_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1742,7 +1875,7 @@ func (x *ResumeGrantRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResumeGrantRequest.ProtoReflect.Descriptor instead.
 func (*ResumeGrantRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_grant_proto_rawDescGZIP(), []int{20}
+	return file_identity_v1_grant_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *ResumeGrantRequest) GetId() string {
@@ -1768,7 +1901,7 @@ type ResumeGrantResponse struct {
 
 func (x *ResumeGrantResponse) Reset() {
 	*x = ResumeGrantResponse{}
-	mi := &file_identity_v1_grant_proto_msgTypes[21]
+	mi := &file_identity_v1_grant_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1780,7 +1913,7 @@ func (x *ResumeGrantResponse) String() string {
 func (*ResumeGrantResponse) ProtoMessage() {}
 
 func (x *ResumeGrantResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_grant_proto_msgTypes[21]
+	mi := &file_identity_v1_grant_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1793,7 +1926,7 @@ func (x *ResumeGrantResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResumeGrantResponse.ProtoReflect.Descriptor instead.
 func (*ResumeGrantResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_grant_proto_rawDescGZIP(), []int{21}
+	return file_identity_v1_grant_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *ResumeGrantResponse) GetGrant() *Grant {
@@ -1814,7 +1947,7 @@ type RevokeGrantChange struct {
 
 func (x *RevokeGrantChange) Reset() {
 	*x = RevokeGrantChange{}
-	mi := &file_identity_v1_grant_proto_msgTypes[22]
+	mi := &file_identity_v1_grant_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1826,7 +1959,7 @@ func (x *RevokeGrantChange) String() string {
 func (*RevokeGrantChange) ProtoMessage() {}
 
 func (x *RevokeGrantChange) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_grant_proto_msgTypes[22]
+	mi := &file_identity_v1_grant_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1839,7 +1972,7 @@ func (x *RevokeGrantChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeGrantChange.ProtoReflect.Descriptor instead.
 func (*RevokeGrantChange) Descriptor() ([]byte, []int) {
-	return file_identity_v1_grant_proto_rawDescGZIP(), []int{22}
+	return file_identity_v1_grant_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *RevokeGrantChange) GetExpectedVersion() int64 {
@@ -1873,7 +2006,7 @@ type RevokeGrantRequest struct {
 
 func (x *RevokeGrantRequest) Reset() {
 	*x = RevokeGrantRequest{}
-	mi := &file_identity_v1_grant_proto_msgTypes[23]
+	mi := &file_identity_v1_grant_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1885,7 +2018,7 @@ func (x *RevokeGrantRequest) String() string {
 func (*RevokeGrantRequest) ProtoMessage() {}
 
 func (x *RevokeGrantRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_grant_proto_msgTypes[23]
+	mi := &file_identity_v1_grant_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1898,7 +2031,7 @@ func (x *RevokeGrantRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeGrantRequest.ProtoReflect.Descriptor instead.
 func (*RevokeGrantRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_grant_proto_rawDescGZIP(), []int{23}
+	return file_identity_v1_grant_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *RevokeGrantRequest) GetId() string {
@@ -1924,7 +2057,7 @@ type RevokeGrantResponse struct {
 
 func (x *RevokeGrantResponse) Reset() {
 	*x = RevokeGrantResponse{}
-	mi := &file_identity_v1_grant_proto_msgTypes[24]
+	mi := &file_identity_v1_grant_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1936,7 +2069,7 @@ func (x *RevokeGrantResponse) String() string {
 func (*RevokeGrantResponse) ProtoMessage() {}
 
 func (x *RevokeGrantResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_grant_proto_msgTypes[24]
+	mi := &file_identity_v1_grant_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1949,7 +2082,7 @@ func (x *RevokeGrantResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeGrantResponse.ProtoReflect.Descriptor instead.
 func (*RevokeGrantResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_grant_proto_rawDescGZIP(), []int{24}
+	return file_identity_v1_grant_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *RevokeGrantResponse) GetGrant() *Grant {
@@ -1970,7 +2103,7 @@ type BatchRevokeGrantsRequest struct {
 
 func (x *BatchRevokeGrantsRequest) Reset() {
 	*x = BatchRevokeGrantsRequest{}
-	mi := &file_identity_v1_grant_proto_msgTypes[25]
+	mi := &file_identity_v1_grant_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1982,7 +2115,7 @@ func (x *BatchRevokeGrantsRequest) String() string {
 func (*BatchRevokeGrantsRequest) ProtoMessage() {}
 
 func (x *BatchRevokeGrantsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_grant_proto_msgTypes[25]
+	mi := &file_identity_v1_grant_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1995,7 +2128,7 @@ func (x *BatchRevokeGrantsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchRevokeGrantsRequest.ProtoReflect.Descriptor instead.
 func (*BatchRevokeGrantsRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_grant_proto_rawDescGZIP(), []int{25}
+	return file_identity_v1_grant_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *BatchRevokeGrantsRequest) GetItems() []*GrantVersion {
@@ -2029,7 +2162,7 @@ type BatchRevokeGrantsResponse struct {
 
 func (x *BatchRevokeGrantsResponse) Reset() {
 	*x = BatchRevokeGrantsResponse{}
-	mi := &file_identity_v1_grant_proto_msgTypes[26]
+	mi := &file_identity_v1_grant_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2041,7 +2174,7 @@ func (x *BatchRevokeGrantsResponse) String() string {
 func (*BatchRevokeGrantsResponse) ProtoMessage() {}
 
 func (x *BatchRevokeGrantsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_grant_proto_msgTypes[26]
+	mi := &file_identity_v1_grant_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2054,7 +2187,7 @@ func (x *BatchRevokeGrantsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use BatchRevokeGrantsResponse.ProtoReflect.Descriptor instead.
 func (*BatchRevokeGrantsResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_grant_proto_rawDescGZIP(), []int{26}
+	return file_identity_v1_grant_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *BatchRevokeGrantsResponse) GetBatchId() string {
@@ -2075,16 +2208,28 @@ var File_identity_v1_grant_proto protoreflect.FileDescriptor
 
 const file_identity_v1_grant_proto_rawDesc = "" +
 	"\n" +
-	"\x17identity/v1/grant.proto\x12\videntity.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1cidentity/v1/permission.proto\x1a\x16identity/v1/role.proto\x1a\x17identity/v1/scope.proto\"\x95\x01\n" +
+	"\x17identity/v1/grant.proto\x12\videntity.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1cidentity/v1/permission.proto\x1a\x16identity/v1/role.proto\x1a\x17identity/v1/scope.proto\"\xc3\x01\n" +
 	"\aBinding\x12'\n" +
 	"\x0fpermission_code\x18\x01 \x01(\tR\x0epermissionCode\x12,\n" +
 	"\x04mode\x18\x02 \x01(\x0e2\x18.identity.v1.BindingModeR\x04mode\x123\n" +
-	"\x06groups\x18\x03 \x03(\v2\x1b.identity.v1.ConditionGroupR\x06groups\"\xac\x02\n" +
+	"\x06groups\x18\x03 \x03(\v2\x1b.identity.v1.ConditionGroupR\x06groups\x12,\n" +
+	"\x12role_permission_id\x18\x04 \x01(\tR\x10rolePermissionId\"o\n" +
+	"\n" +
+	"GrantScope\x12,\n" +
+	"\x12role_permission_id\x18\x01 \x01(\tR\x10rolePermissionId\x123\n" +
+	"\x06groups\x18\x02 \x03(\v2\x1b.identity.v1.ConditionGroupR\x06groups\"\xb0\x01\n" +
+	"\rGrantValidity\x12>\n" +
+	"\n" +
+	"valid_from\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampH\x00R\tvalidFrom\x88\x01\x01\x12@\n" +
+	"\vvalid_until\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampH\x01R\n" +
+	"validUntil\x88\x01\x01B\r\n" +
+	"\v_valid_fromB\x0e\n" +
+	"\f_valid_until\"\xab\x02\n" +
 	"\n" +
 	"GrantDraft\x12\x17\n" +
 	"\arole_id\x18\x01 \x01(\tR\x06roleId\x122\n" +
-	"\x15expected_role_version\x18\x02 \x01(\x03R\x13expectedRoleVersion\x120\n" +
-	"\bbindings\x18\x03 \x03(\v2\x14.identity.v1.BindingR\bbindings\x12>\n" +
+	"\x15expected_role_version\x18\x02 \x01(\x03R\x13expectedRoleVersion\x12/\n" +
+	"\x06scopes\x18\x03 \x03(\v2\x17.identity.v1.GrantScopeR\x06scopes\x12>\n" +
 	"\n" +
 	"valid_from\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampH\x00R\tvalidFrom\x88\x01\x01\x12@\n" +
 	"\vvalid_until\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampH\x01R\n" +
@@ -2093,12 +2238,11 @@ const file_identity_v1_grant_proto_rawDesc = "" +
 	"\f_valid_until\"I\n" +
 	"\fGrantVersion\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12)\n" +
-	"\x10expected_version\x18\x02 \x01(\x03R\x0fexpectedVersion\"\xed\x06\n" +
+	"\x10expected_version\x18\x02 \x01(\x03R\x0fexpectedVersion\"\xd0\a\n" +
 	"\x05Grant\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x125\n" +
 	"\asubject\x18\x02 \x01(\v2\x1b.identity.v1.SubjectSummaryR\asubject\x12(\n" +
-	"\x04role\x18\x03 \x01(\v2\x14.identity.v1.RoleRefR\x04role\x12*\n" +
-	"\x04kind\x18\x04 \x01(\x0e2\x16.identity.v1.GrantKindR\x04kind\x120\n" +
+	"\x04role\x18\x03 \x01(\v2\x14.identity.v1.RoleRefR\x04role\x120\n" +
 	"\x06status\x18\x05 \x01(\x0e2\x18.identity.v1.GrantStatusR\x06status\x12D\n" +
 	"\x0feffective_state\x18\x06 \x01(\x0e2\x1b.identity.v1.EffectiveStateR\x0eeffectiveState\x12\x16\n" +
 	"\x06causes\x18\a \x03(\tR\x06causes\x12\x18\n" +
@@ -2120,15 +2264,17 @@ const file_identity_v1_grant_proto_rawDesc = "" +
 	"revoked_at\x18\x0f \x01(\v2\x1a.google.protobuf.TimestampH\x02R\trevokedAt\x88\x01\x01\x12\x16\n" +
 	"\x06remark\x18\x10 \x01(\tR\x06remark\x12/\n" +
 	"\x13missing_permissions\x18\x11 \x03(\tR\x12missingPermissions\x120\n" +
-	"\bbindings\x18\x12 \x03(\v2\x14.identity.v1.BindingR\bbindingsB\x0e\n" +
+	"\bbindings\x18\x12 \x03(\v2\x14.identity.v1.BindingR\bbindings\x122\n" +
+	"\x15accepted_role_version\x18\x13 \x01(\x03R\x13acceptedRoleVersion\x120\n" +
+	"\x14current_role_version\x18\x14 \x01(\x03R\x12currentRoleVersion\x12'\n" +
+	"\x0fallowed_actions\x18\x15 \x03(\tR\x0eallowedActionsB\x0e\n" +
 	"\f_valid_untilB\r\n" +
 	"\v_revoked_byB\r\n" +
-	"\v_revoked_at\"\xe7\x06\n" +
+	"\v_revoked_at\"\xca\a\n" +
 	"\fGrantSummary\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x125\n" +
 	"\asubject\x18\x02 \x01(\v2\x1b.identity.v1.SubjectSummaryR\asubject\x12(\n" +
-	"\x04role\x18\x03 \x01(\v2\x14.identity.v1.RoleRefR\x04role\x12*\n" +
-	"\x04kind\x18\x04 \x01(\x0e2\x16.identity.v1.GrantKindR\x04kind\x120\n" +
+	"\x04role\x18\x03 \x01(\v2\x14.identity.v1.RoleRefR\x04role\x120\n" +
 	"\x06status\x18\x05 \x01(\x0e2\x18.identity.v1.GrantStatusR\x06status\x12D\n" +
 	"\x0feffective_state\x18\x06 \x01(\x0e2\x1b.identity.v1.EffectiveStateR\x0eeffectiveState\x12\x16\n" +
 	"\x06causes\x18\a \x03(\tR\x06causes\x12\x18\n" +
@@ -2150,7 +2296,10 @@ const file_identity_v1_grant_proto_rawDesc = "" +
 	"revoked_at\x18\x0f \x01(\v2\x1a.google.protobuf.TimestampH\x02R\trevokedAt\x88\x01\x01\x12\x16\n" +
 	"\x06remark\x18\x10 \x01(\tR\x06remark\x12/\n" +
 	"\x13missing_permissions\x18\x11 \x03(\tR\x12missingPermissions\x12#\n" +
-	"\rscope_summary\x18\x12 \x01(\tR\fscopeSummaryB\x0e\n" +
+	"\rscope_summary\x18\x12 \x01(\tR\fscopeSummary\x122\n" +
+	"\x15accepted_role_version\x18\x13 \x01(\x03R\x13acceptedRoleVersion\x120\n" +
+	"\x14current_role_version\x18\x14 \x01(\x03R\x12currentRoleVersion\x12'\n" +
+	"\x0fallowed_actions\x18\x15 \x03(\tR\x0eallowedActionsB\x0e\n" +
 	"\f_valid_untilB\r\n" +
 	"\v_revoked_byB\r\n" +
 	"\v_revoked_at\"\xa7\x06\n" +
@@ -2213,12 +2362,14 @@ const file_identity_v1_grant_proto_rawDesc = "" +
 	"\rpreview_token\x18\x04 \x01(\tR\fpreviewToken\"b\n" +
 	"\x19BatchCreateGrantsResponse\x12\x19\n" +
 	"\bbatch_id\x18\x01 \x01(\tR\abatchId\x12*\n" +
-	"\x06grants\x18\x02 \x03(\v2\x12.identity.v1.GrantR\x06grants\"\xab\x01\n" +
+	"\x06grants\x18\x02 \x03(\v2\x12.identity.v1.GrantR\x06grants\"\xf6\x01\n" +
 	"\x12ReplaceGrantChange\x12)\n" +
-	"\x10expected_version\x18\x01 \x01(\x03R\x0fexpectedVersion\x12-\n" +
-	"\x05draft\x18\x02 \x01(\v2\x17.identity.v1.GrantDraftR\x05draft\x12\x16\n" +
+	"\x10expected_version\x18\x01 \x01(\x03R\x0fexpectedVersion\x12/\n" +
+	"\x05draft\x18\x02 \x01(\v2\x17.identity.v1.GrantDraftH\x00R\x05draft\x128\n" +
+	"\bvalidity\x18\x05 \x01(\v2\x1a.identity.v1.GrantValidityH\x00R\bvalidity\x12\x16\n" +
 	"\x06reason\x18\x03 \x01(\tR\x06reason\x12#\n" +
-	"\rpreview_token\x18\x04 \x01(\tR\fpreviewToken\"^\n" +
+	"\rpreview_token\x18\x04 \x01(\tR\fpreviewTokenB\r\n" +
+	"\vreplacement\"^\n" +
 	"\x13ReplaceGrantRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x127\n" +
 	"\x06change\x18\x02 \x01(\v2\x1f.identity.v1.ReplaceGrantChangeR\x06change\"@\n" +
@@ -2257,11 +2408,7 @@ const file_identity_v1_grant_proto_rawDesc = "" +
 	"\rpreview_token\x18\x03 \x01(\tR\fpreviewToken\"b\n" +
 	"\x19BatchRevokeGrantsResponse\x12\x19\n" +
 	"\bbatch_id\x18\x01 \x01(\tR\abatchId\x12*\n" +
-	"\x06grants\x18\x02 \x03(\v2\x12.identity.v1.GrantR\x06grants*T\n" +
-	"\tGrantKind\x12\x1a\n" +
-	"\x16GRANT_KIND_UNSPECIFIED\x10\x00\x12\x15\n" +
-	"\x11GRANT_KIND_CUSTOM\x10\x01\x12\x14\n" +
-	"\x10GRANT_KIND_ADMIN\x10\x02*z\n" +
+	"\x06grants\x18\x02 \x03(\v2\x12.identity.v1.GrantR\x06grants*z\n" +
 	"\vGrantStatus\x12\x1c\n" +
 	"\x18GRANT_STATUS_UNSPECIFIED\x10\x00\x12\x17\n" +
 	"\x13GRANT_STATUS_ACTIVE\x10\x01\x12\x1a\n" +
@@ -2306,122 +2453,125 @@ func file_identity_v1_grant_proto_rawDescGZIP() []byte {
 	return file_identity_v1_grant_proto_rawDescData
 }
 
-var file_identity_v1_grant_proto_enumTypes = make([]protoimpl.EnumInfo, 4)
-var file_identity_v1_grant_proto_msgTypes = make([]protoimpl.MessageInfo, 27)
+var file_identity_v1_grant_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
+var file_identity_v1_grant_proto_msgTypes = make([]protoimpl.MessageInfo, 29)
 var file_identity_v1_grant_proto_goTypes = []any{
-	(GrantKind)(0),                    // 0: identity.v1.GrantKind
-	(GrantStatus)(0),                  // 1: identity.v1.GrantStatus
-	(EffectiveState)(0),               // 2: identity.v1.EffectiveState
-	(BindingMode)(0),                  // 3: identity.v1.BindingMode
-	(*Binding)(nil),                   // 4: identity.v1.Binding
-	(*GrantDraft)(nil),                // 5: identity.v1.GrantDraft
-	(*GrantVersion)(nil),              // 6: identity.v1.GrantVersion
-	(*Grant)(nil),                     // 7: identity.v1.Grant
-	(*GrantSummary)(nil),              // 8: identity.v1.GrantSummary
-	(*ListGrantsRequest)(nil),         // 9: identity.v1.ListGrantsRequest
-	(*ListGrantsResponse)(nil),        // 10: identity.v1.ListGrantsResponse
-	(*GetGrantRequest)(nil),           // 11: identity.v1.GetGrantRequest
-	(*GetGrantResponse)(nil),          // 12: identity.v1.GetGrantResponse
-	(*CreateGrantRequest)(nil),        // 13: identity.v1.CreateGrantRequest
-	(*CreateGrantResponse)(nil),       // 14: identity.v1.CreateGrantResponse
-	(*BatchCreateGrantsRequest)(nil),  // 15: identity.v1.BatchCreateGrantsRequest
-	(*BatchCreateGrantsResponse)(nil), // 16: identity.v1.BatchCreateGrantsResponse
-	(*ReplaceGrantChange)(nil),        // 17: identity.v1.ReplaceGrantChange
-	(*ReplaceGrantRequest)(nil),       // 18: identity.v1.ReplaceGrantRequest
-	(*ReplaceGrantResponse)(nil),      // 19: identity.v1.ReplaceGrantResponse
-	(*SuspendGrantChange)(nil),        // 20: identity.v1.SuspendGrantChange
-	(*SuspendGrantRequest)(nil),       // 21: identity.v1.SuspendGrantRequest
-	(*SuspendGrantResponse)(nil),      // 22: identity.v1.SuspendGrantResponse
-	(*ResumeGrantChange)(nil),         // 23: identity.v1.ResumeGrantChange
-	(*ResumeGrantRequest)(nil),        // 24: identity.v1.ResumeGrantRequest
-	(*ResumeGrantResponse)(nil),       // 25: identity.v1.ResumeGrantResponse
-	(*RevokeGrantChange)(nil),         // 26: identity.v1.RevokeGrantChange
-	(*RevokeGrantRequest)(nil),        // 27: identity.v1.RevokeGrantRequest
-	(*RevokeGrantResponse)(nil),       // 28: identity.v1.RevokeGrantResponse
-	(*BatchRevokeGrantsRequest)(nil),  // 29: identity.v1.BatchRevokeGrantsRequest
-	(*BatchRevokeGrantsResponse)(nil), // 30: identity.v1.BatchRevokeGrantsResponse
-	(*ConditionGroup)(nil),            // 31: identity.v1.ConditionGroup
-	(*timestamppb.Timestamp)(nil),     // 32: google.protobuf.Timestamp
-	(*SubjectSummary)(nil),            // 33: identity.v1.SubjectSummary
-	(*RoleRef)(nil),                   // 34: identity.v1.RoleRef
-	(SubjectKind)(0),                  // 35: identity.v1.SubjectKind
-	(*SubjectRef)(nil),                // 36: identity.v1.SubjectRef
+	(GrantStatus)(0),                  // 0: identity.v1.GrantStatus
+	(EffectiveState)(0),               // 1: identity.v1.EffectiveState
+	(BindingMode)(0),                  // 2: identity.v1.BindingMode
+	(*Binding)(nil),                   // 3: identity.v1.Binding
+	(*GrantScope)(nil),                // 4: identity.v1.GrantScope
+	(*GrantValidity)(nil),             // 5: identity.v1.GrantValidity
+	(*GrantDraft)(nil),                // 6: identity.v1.GrantDraft
+	(*GrantVersion)(nil),              // 7: identity.v1.GrantVersion
+	(*Grant)(nil),                     // 8: identity.v1.Grant
+	(*GrantSummary)(nil),              // 9: identity.v1.GrantSummary
+	(*ListGrantsRequest)(nil),         // 10: identity.v1.ListGrantsRequest
+	(*ListGrantsResponse)(nil),        // 11: identity.v1.ListGrantsResponse
+	(*GetGrantRequest)(nil),           // 12: identity.v1.GetGrantRequest
+	(*GetGrantResponse)(nil),          // 13: identity.v1.GetGrantResponse
+	(*CreateGrantRequest)(nil),        // 14: identity.v1.CreateGrantRequest
+	(*CreateGrantResponse)(nil),       // 15: identity.v1.CreateGrantResponse
+	(*BatchCreateGrantsRequest)(nil),  // 16: identity.v1.BatchCreateGrantsRequest
+	(*BatchCreateGrantsResponse)(nil), // 17: identity.v1.BatchCreateGrantsResponse
+	(*ReplaceGrantChange)(nil),        // 18: identity.v1.ReplaceGrantChange
+	(*ReplaceGrantRequest)(nil),       // 19: identity.v1.ReplaceGrantRequest
+	(*ReplaceGrantResponse)(nil),      // 20: identity.v1.ReplaceGrantResponse
+	(*SuspendGrantChange)(nil),        // 21: identity.v1.SuspendGrantChange
+	(*SuspendGrantRequest)(nil),       // 22: identity.v1.SuspendGrantRequest
+	(*SuspendGrantResponse)(nil),      // 23: identity.v1.SuspendGrantResponse
+	(*ResumeGrantChange)(nil),         // 24: identity.v1.ResumeGrantChange
+	(*ResumeGrantRequest)(nil),        // 25: identity.v1.ResumeGrantRequest
+	(*ResumeGrantResponse)(nil),       // 26: identity.v1.ResumeGrantResponse
+	(*RevokeGrantChange)(nil),         // 27: identity.v1.RevokeGrantChange
+	(*RevokeGrantRequest)(nil),        // 28: identity.v1.RevokeGrantRequest
+	(*RevokeGrantResponse)(nil),       // 29: identity.v1.RevokeGrantResponse
+	(*BatchRevokeGrantsRequest)(nil),  // 30: identity.v1.BatchRevokeGrantsRequest
+	(*BatchRevokeGrantsResponse)(nil), // 31: identity.v1.BatchRevokeGrantsResponse
+	(*ConditionGroup)(nil),            // 32: identity.v1.ConditionGroup
+	(*timestamppb.Timestamp)(nil),     // 33: google.protobuf.Timestamp
+	(*SubjectSummary)(nil),            // 34: identity.v1.SubjectSummary
+	(*RoleRef)(nil),                   // 35: identity.v1.RoleRef
+	(SubjectKind)(0),                  // 36: identity.v1.SubjectKind
+	(*SubjectRef)(nil),                // 37: identity.v1.SubjectRef
 }
 var file_identity_v1_grant_proto_depIdxs = []int32{
-	3,  // 0: identity.v1.Binding.mode:type_name -> identity.v1.BindingMode
-	31, // 1: identity.v1.Binding.groups:type_name -> identity.v1.ConditionGroup
-	4,  // 2: identity.v1.GrantDraft.bindings:type_name -> identity.v1.Binding
-	32, // 3: identity.v1.GrantDraft.valid_from:type_name -> google.protobuf.Timestamp
-	32, // 4: identity.v1.GrantDraft.valid_until:type_name -> google.protobuf.Timestamp
-	33, // 5: identity.v1.Grant.subject:type_name -> identity.v1.SubjectSummary
-	34, // 6: identity.v1.Grant.role:type_name -> identity.v1.RoleRef
-	0,  // 7: identity.v1.Grant.kind:type_name -> identity.v1.GrantKind
-	1,  // 8: identity.v1.Grant.status:type_name -> identity.v1.GrantStatus
-	2,  // 9: identity.v1.Grant.effective_state:type_name -> identity.v1.EffectiveState
-	32, // 10: identity.v1.Grant.valid_from:type_name -> google.protobuf.Timestamp
-	32, // 11: identity.v1.Grant.valid_until:type_name -> google.protobuf.Timestamp
-	32, // 12: identity.v1.Grant.created_at:type_name -> google.protobuf.Timestamp
-	32, // 13: identity.v1.Grant.updated_at:type_name -> google.protobuf.Timestamp
-	32, // 14: identity.v1.Grant.revoked_at:type_name -> google.protobuf.Timestamp
-	4,  // 15: identity.v1.Grant.bindings:type_name -> identity.v1.Binding
-	33, // 16: identity.v1.GrantSummary.subject:type_name -> identity.v1.SubjectSummary
-	34, // 17: identity.v1.GrantSummary.role:type_name -> identity.v1.RoleRef
-	0,  // 18: identity.v1.GrantSummary.kind:type_name -> identity.v1.GrantKind
-	1,  // 19: identity.v1.GrantSummary.status:type_name -> identity.v1.GrantStatus
-	2,  // 20: identity.v1.GrantSummary.effective_state:type_name -> identity.v1.EffectiveState
-	32, // 21: identity.v1.GrantSummary.valid_from:type_name -> google.protobuf.Timestamp
-	32, // 22: identity.v1.GrantSummary.valid_until:type_name -> google.protobuf.Timestamp
-	32, // 23: identity.v1.GrantSummary.created_at:type_name -> google.protobuf.Timestamp
-	32, // 24: identity.v1.GrantSummary.updated_at:type_name -> google.protobuf.Timestamp
-	32, // 25: identity.v1.GrantSummary.revoked_at:type_name -> google.protobuf.Timestamp
-	35, // 26: identity.v1.ListGrantsRequest.kind:type_name -> identity.v1.SubjectKind
-	1,  // 27: identity.v1.ListGrantsRequest.status:type_name -> identity.v1.GrantStatus
-	2,  // 28: identity.v1.ListGrantsRequest.effective_state:type_name -> identity.v1.EffectiveState
-	32, // 29: identity.v1.ListGrantsRequest.from:type_name -> google.protobuf.Timestamp
-	32, // 30: identity.v1.ListGrantsRequest.until:type_name -> google.protobuf.Timestamp
-	32, // 31: identity.v1.ListGrantsRequest.expires_before:type_name -> google.protobuf.Timestamp
-	8,  // 32: identity.v1.ListGrantsResponse.grants:type_name -> identity.v1.GrantSummary
-	7,  // 33: identity.v1.GetGrantResponse.grant:type_name -> identity.v1.Grant
-	36, // 34: identity.v1.CreateGrantRequest.subject:type_name -> identity.v1.SubjectRef
-	5,  // 35: identity.v1.CreateGrantRequest.draft:type_name -> identity.v1.GrantDraft
-	7,  // 36: identity.v1.CreateGrantResponse.grant:type_name -> identity.v1.Grant
-	36, // 37: identity.v1.BatchCreateGrantsRequest.subjects:type_name -> identity.v1.SubjectRef
-	5,  // 38: identity.v1.BatchCreateGrantsRequest.draft:type_name -> identity.v1.GrantDraft
-	7,  // 39: identity.v1.BatchCreateGrantsResponse.grants:type_name -> identity.v1.Grant
-	5,  // 40: identity.v1.ReplaceGrantChange.draft:type_name -> identity.v1.GrantDraft
-	17, // 41: identity.v1.ReplaceGrantRequest.change:type_name -> identity.v1.ReplaceGrantChange
-	7,  // 42: identity.v1.ReplaceGrantResponse.grant:type_name -> identity.v1.Grant
-	20, // 43: identity.v1.SuspendGrantRequest.change:type_name -> identity.v1.SuspendGrantChange
-	7,  // 44: identity.v1.SuspendGrantResponse.grant:type_name -> identity.v1.Grant
-	23, // 45: identity.v1.ResumeGrantRequest.change:type_name -> identity.v1.ResumeGrantChange
-	7,  // 46: identity.v1.ResumeGrantResponse.grant:type_name -> identity.v1.Grant
-	26, // 47: identity.v1.RevokeGrantRequest.change:type_name -> identity.v1.RevokeGrantChange
-	7,  // 48: identity.v1.RevokeGrantResponse.grant:type_name -> identity.v1.Grant
-	6,  // 49: identity.v1.BatchRevokeGrantsRequest.items:type_name -> identity.v1.GrantVersion
-	7,  // 50: identity.v1.BatchRevokeGrantsResponse.grants:type_name -> identity.v1.Grant
-	9,  // 51: identity.v1.GrantService.ListGrants:input_type -> identity.v1.ListGrantsRequest
-	11, // 52: identity.v1.GrantService.GetGrant:input_type -> identity.v1.GetGrantRequest
-	13, // 53: identity.v1.GrantService.CreateGrant:input_type -> identity.v1.CreateGrantRequest
-	15, // 54: identity.v1.GrantService.BatchCreateGrants:input_type -> identity.v1.BatchCreateGrantsRequest
-	18, // 55: identity.v1.GrantService.ReplaceGrant:input_type -> identity.v1.ReplaceGrantRequest
-	21, // 56: identity.v1.GrantService.SuspendGrant:input_type -> identity.v1.SuspendGrantRequest
-	24, // 57: identity.v1.GrantService.ResumeGrant:input_type -> identity.v1.ResumeGrantRequest
-	27, // 58: identity.v1.GrantService.RevokeGrant:input_type -> identity.v1.RevokeGrantRequest
-	29, // 59: identity.v1.GrantService.BatchRevokeGrants:input_type -> identity.v1.BatchRevokeGrantsRequest
-	10, // 60: identity.v1.GrantService.ListGrants:output_type -> identity.v1.ListGrantsResponse
-	12, // 61: identity.v1.GrantService.GetGrant:output_type -> identity.v1.GetGrantResponse
-	14, // 62: identity.v1.GrantService.CreateGrant:output_type -> identity.v1.CreateGrantResponse
-	16, // 63: identity.v1.GrantService.BatchCreateGrants:output_type -> identity.v1.BatchCreateGrantsResponse
-	19, // 64: identity.v1.GrantService.ReplaceGrant:output_type -> identity.v1.ReplaceGrantResponse
-	22, // 65: identity.v1.GrantService.SuspendGrant:output_type -> identity.v1.SuspendGrantResponse
-	25, // 66: identity.v1.GrantService.ResumeGrant:output_type -> identity.v1.ResumeGrantResponse
-	28, // 67: identity.v1.GrantService.RevokeGrant:output_type -> identity.v1.RevokeGrantResponse
-	30, // 68: identity.v1.GrantService.BatchRevokeGrants:output_type -> identity.v1.BatchRevokeGrantsResponse
-	60, // [60:69] is the sub-list for method output_type
-	51, // [51:60] is the sub-list for method input_type
-	51, // [51:51] is the sub-list for extension type_name
-	51, // [51:51] is the sub-list for extension extendee
-	0,  // [0:51] is the sub-list for field type_name
+	2,  // 0: identity.v1.Binding.mode:type_name -> identity.v1.BindingMode
+	32, // 1: identity.v1.Binding.groups:type_name -> identity.v1.ConditionGroup
+	32, // 2: identity.v1.GrantScope.groups:type_name -> identity.v1.ConditionGroup
+	33, // 3: identity.v1.GrantValidity.valid_from:type_name -> google.protobuf.Timestamp
+	33, // 4: identity.v1.GrantValidity.valid_until:type_name -> google.protobuf.Timestamp
+	4,  // 5: identity.v1.GrantDraft.scopes:type_name -> identity.v1.GrantScope
+	33, // 6: identity.v1.GrantDraft.valid_from:type_name -> google.protobuf.Timestamp
+	33, // 7: identity.v1.GrantDraft.valid_until:type_name -> google.protobuf.Timestamp
+	34, // 8: identity.v1.Grant.subject:type_name -> identity.v1.SubjectSummary
+	35, // 9: identity.v1.Grant.role:type_name -> identity.v1.RoleRef
+	0,  // 10: identity.v1.Grant.status:type_name -> identity.v1.GrantStatus
+	1,  // 11: identity.v1.Grant.effective_state:type_name -> identity.v1.EffectiveState
+	33, // 12: identity.v1.Grant.valid_from:type_name -> google.protobuf.Timestamp
+	33, // 13: identity.v1.Grant.valid_until:type_name -> google.protobuf.Timestamp
+	33, // 14: identity.v1.Grant.created_at:type_name -> google.protobuf.Timestamp
+	33, // 15: identity.v1.Grant.updated_at:type_name -> google.protobuf.Timestamp
+	33, // 16: identity.v1.Grant.revoked_at:type_name -> google.protobuf.Timestamp
+	3,  // 17: identity.v1.Grant.bindings:type_name -> identity.v1.Binding
+	34, // 18: identity.v1.GrantSummary.subject:type_name -> identity.v1.SubjectSummary
+	35, // 19: identity.v1.GrantSummary.role:type_name -> identity.v1.RoleRef
+	0,  // 20: identity.v1.GrantSummary.status:type_name -> identity.v1.GrantStatus
+	1,  // 21: identity.v1.GrantSummary.effective_state:type_name -> identity.v1.EffectiveState
+	33, // 22: identity.v1.GrantSummary.valid_from:type_name -> google.protobuf.Timestamp
+	33, // 23: identity.v1.GrantSummary.valid_until:type_name -> google.protobuf.Timestamp
+	33, // 24: identity.v1.GrantSummary.created_at:type_name -> google.protobuf.Timestamp
+	33, // 25: identity.v1.GrantSummary.updated_at:type_name -> google.protobuf.Timestamp
+	33, // 26: identity.v1.GrantSummary.revoked_at:type_name -> google.protobuf.Timestamp
+	36, // 27: identity.v1.ListGrantsRequest.kind:type_name -> identity.v1.SubjectKind
+	0,  // 28: identity.v1.ListGrantsRequest.status:type_name -> identity.v1.GrantStatus
+	1,  // 29: identity.v1.ListGrantsRequest.effective_state:type_name -> identity.v1.EffectiveState
+	33, // 30: identity.v1.ListGrantsRequest.from:type_name -> google.protobuf.Timestamp
+	33, // 31: identity.v1.ListGrantsRequest.until:type_name -> google.protobuf.Timestamp
+	33, // 32: identity.v1.ListGrantsRequest.expires_before:type_name -> google.protobuf.Timestamp
+	9,  // 33: identity.v1.ListGrantsResponse.grants:type_name -> identity.v1.GrantSummary
+	8,  // 34: identity.v1.GetGrantResponse.grant:type_name -> identity.v1.Grant
+	37, // 35: identity.v1.CreateGrantRequest.subject:type_name -> identity.v1.SubjectRef
+	6,  // 36: identity.v1.CreateGrantRequest.draft:type_name -> identity.v1.GrantDraft
+	8,  // 37: identity.v1.CreateGrantResponse.grant:type_name -> identity.v1.Grant
+	37, // 38: identity.v1.BatchCreateGrantsRequest.subjects:type_name -> identity.v1.SubjectRef
+	6,  // 39: identity.v1.BatchCreateGrantsRequest.draft:type_name -> identity.v1.GrantDraft
+	8,  // 40: identity.v1.BatchCreateGrantsResponse.grants:type_name -> identity.v1.Grant
+	6,  // 41: identity.v1.ReplaceGrantChange.draft:type_name -> identity.v1.GrantDraft
+	5,  // 42: identity.v1.ReplaceGrantChange.validity:type_name -> identity.v1.GrantValidity
+	18, // 43: identity.v1.ReplaceGrantRequest.change:type_name -> identity.v1.ReplaceGrantChange
+	8,  // 44: identity.v1.ReplaceGrantResponse.grant:type_name -> identity.v1.Grant
+	21, // 45: identity.v1.SuspendGrantRequest.change:type_name -> identity.v1.SuspendGrantChange
+	8,  // 46: identity.v1.SuspendGrantResponse.grant:type_name -> identity.v1.Grant
+	24, // 47: identity.v1.ResumeGrantRequest.change:type_name -> identity.v1.ResumeGrantChange
+	8,  // 48: identity.v1.ResumeGrantResponse.grant:type_name -> identity.v1.Grant
+	27, // 49: identity.v1.RevokeGrantRequest.change:type_name -> identity.v1.RevokeGrantChange
+	8,  // 50: identity.v1.RevokeGrantResponse.grant:type_name -> identity.v1.Grant
+	7,  // 51: identity.v1.BatchRevokeGrantsRequest.items:type_name -> identity.v1.GrantVersion
+	8,  // 52: identity.v1.BatchRevokeGrantsResponse.grants:type_name -> identity.v1.Grant
+	10, // 53: identity.v1.GrantService.ListGrants:input_type -> identity.v1.ListGrantsRequest
+	12, // 54: identity.v1.GrantService.GetGrant:input_type -> identity.v1.GetGrantRequest
+	14, // 55: identity.v1.GrantService.CreateGrant:input_type -> identity.v1.CreateGrantRequest
+	16, // 56: identity.v1.GrantService.BatchCreateGrants:input_type -> identity.v1.BatchCreateGrantsRequest
+	19, // 57: identity.v1.GrantService.ReplaceGrant:input_type -> identity.v1.ReplaceGrantRequest
+	22, // 58: identity.v1.GrantService.SuspendGrant:input_type -> identity.v1.SuspendGrantRequest
+	25, // 59: identity.v1.GrantService.ResumeGrant:input_type -> identity.v1.ResumeGrantRequest
+	28, // 60: identity.v1.GrantService.RevokeGrant:input_type -> identity.v1.RevokeGrantRequest
+	30, // 61: identity.v1.GrantService.BatchRevokeGrants:input_type -> identity.v1.BatchRevokeGrantsRequest
+	11, // 62: identity.v1.GrantService.ListGrants:output_type -> identity.v1.ListGrantsResponse
+	13, // 63: identity.v1.GrantService.GetGrant:output_type -> identity.v1.GetGrantResponse
+	15, // 64: identity.v1.GrantService.CreateGrant:output_type -> identity.v1.CreateGrantResponse
+	17, // 65: identity.v1.GrantService.BatchCreateGrants:output_type -> identity.v1.BatchCreateGrantsResponse
+	20, // 66: identity.v1.GrantService.ReplaceGrant:output_type -> identity.v1.ReplaceGrantResponse
+	23, // 67: identity.v1.GrantService.SuspendGrant:output_type -> identity.v1.SuspendGrantResponse
+	26, // 68: identity.v1.GrantService.ResumeGrant:output_type -> identity.v1.ResumeGrantResponse
+	29, // 69: identity.v1.GrantService.RevokeGrant:output_type -> identity.v1.RevokeGrantResponse
+	31, // 70: identity.v1.GrantService.BatchRevokeGrants:output_type -> identity.v1.BatchRevokeGrantsResponse
+	62, // [62:71] is the sub-list for method output_type
+	53, // [53:62] is the sub-list for method input_type
+	53, // [53:53] is the sub-list for extension type_name
+	53, // [53:53] is the sub-list for extension extendee
+	0,  // [0:53] is the sub-list for field type_name
 }
 
 func init() { file_identity_v1_grant_proto_init() }
@@ -2432,17 +2582,22 @@ func file_identity_v1_grant_proto_init() {
 	file_identity_v1_permission_proto_init()
 	file_identity_v1_role_proto_init()
 	file_identity_v1_scope_proto_init()
-	file_identity_v1_grant_proto_msgTypes[1].OneofWrappers = []any{}
+	file_identity_v1_grant_proto_msgTypes[2].OneofWrappers = []any{}
 	file_identity_v1_grant_proto_msgTypes[3].OneofWrappers = []any{}
-	file_identity_v1_grant_proto_msgTypes[4].OneofWrappers = []any{}
 	file_identity_v1_grant_proto_msgTypes[5].OneofWrappers = []any{}
+	file_identity_v1_grant_proto_msgTypes[6].OneofWrappers = []any{}
+	file_identity_v1_grant_proto_msgTypes[7].OneofWrappers = []any{}
+	file_identity_v1_grant_proto_msgTypes[15].OneofWrappers = []any{
+		(*ReplaceGrantChange_Draft)(nil),
+		(*ReplaceGrantChange_Validity)(nil),
+	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_identity_v1_grant_proto_rawDesc), len(file_identity_v1_grant_proto_rawDesc)),
-			NumEnums:      4,
-			NumMessages:   27,
+			NumEnums:      3,
+			NumMessages:   29,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

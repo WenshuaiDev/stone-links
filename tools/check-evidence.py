@@ -9,7 +9,7 @@ root = Path("/out")
 expected = set()
 for proto in Path("/tree/api/identity/v1").glob("*.proto"):
     expected.update(re.findall(r"\brpc\s+(\w+)\s*\(", proto.read_text()))
-if len(expected) != 44:
+if not expected:
     sys.exit("unexpected RPC inventory")
 def records(path):
     rows = [json.loads(row) for row in (root / path).read_text().splitlines()]
@@ -53,7 +53,9 @@ for browser in ("chromium","webkit"):
         tests=records(group+"/browser-results.ndjson")
         if any(t["status"]!="passed" or t["project"]!=browser for t in tests):
             sys.exit("incomplete "+group)
-        minimum={"":8,"rbac-":2,"layout-":3}[prefix]
+        if prefix=="rbac-" and not any("A09 A10" in t["title"] for t in tests):
+            sys.exit("missing isolated permission flows "+browser)
+        minimum={"":8,"rbac-":3,"layout-":3}[prefix]
         if len(tests)<minimum or not list((root/group).glob("*.png")):
             sys.exit("missing browser evidence "+group)
         records(group+"/browser-"+browser+".ndjson")

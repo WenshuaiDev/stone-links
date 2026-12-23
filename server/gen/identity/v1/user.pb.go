@@ -23,55 +23,6 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type InitialIdentity int32
-
-const (
-	InitialIdentity_INITIAL_IDENTITY_UNSPECIFIED InitialIdentity = 0
-	InitialIdentity_INITIAL_IDENTITY_ADMIN       InitialIdentity = 1
-	InitialIdentity_INITIAL_IDENTITY_MEMBER      InitialIdentity = 2
-)
-
-// Enum value maps for InitialIdentity.
-var (
-	InitialIdentity_name = map[int32]string{
-		0: "INITIAL_IDENTITY_UNSPECIFIED",
-		1: "INITIAL_IDENTITY_ADMIN",
-		2: "INITIAL_IDENTITY_MEMBER",
-	}
-	InitialIdentity_value = map[string]int32{
-		"INITIAL_IDENTITY_UNSPECIFIED": 0,
-		"INITIAL_IDENTITY_ADMIN":       1,
-		"INITIAL_IDENTITY_MEMBER":      2,
-	}
-)
-
-func (x InitialIdentity) Enum() *InitialIdentity {
-	p := new(InitialIdentity)
-	*p = x
-	return p
-}
-
-func (x InitialIdentity) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (InitialIdentity) Descriptor() protoreflect.EnumDescriptor {
-	return file_identity_v1_user_proto_enumTypes[0].Descriptor()
-}
-
-func (InitialIdentity) Type() protoreflect.EnumType {
-	return &file_identity_v1_user_proto_enumTypes[0]
-}
-
-func (x InitialIdentity) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use InitialIdentity.Descriptor instead.
-func (InitialIdentity) EnumDescriptor() ([]byte, []int) {
-	return file_identity_v1_user_proto_rawDescGZIP(), []int{0}
-}
-
 type UserStatus int32
 
 const (
@@ -105,11 +56,11 @@ func (x UserStatus) String() string {
 }
 
 func (UserStatus) Descriptor() protoreflect.EnumDescriptor {
-	return file_identity_v1_user_proto_enumTypes[1].Descriptor()
+	return file_identity_v1_user_proto_enumTypes[0].Descriptor()
 }
 
 func (UserStatus) Type() protoreflect.EnumType {
-	return &file_identity_v1_user_proto_enumTypes[1]
+	return &file_identity_v1_user_proto_enumTypes[0]
 }
 
 func (x UserStatus) Number() protoreflect.EnumNumber {
@@ -118,7 +69,7 @@ func (x UserStatus) Number() protoreflect.EnumNumber {
 
 // Deprecated: Use UserStatus.Descriptor instead.
 func (UserStatus) EnumDescriptor() ([]byte, []int) {
-	return file_identity_v1_user_proto_rawDescGZIP(), []int{1}
+	return file_identity_v1_user_proto_rawDescGZIP(), []int{0}
 }
 
 type User struct {
@@ -134,7 +85,6 @@ type User struct {
 	CreatedAt      *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	UpdatedAt      *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
 	LastLoginAt    *timestamppb.Timestamp `protobuf:"bytes,11,opt,name=last_login_at,json=lastLoginAt,proto3" json:"last_login_at,omitempty"`
-	PlatformAdmin  bool                   `protobuf:"varint,12,opt,name=platform_admin,json=platformAdmin,proto3" json:"platform_admin,omitempty"`
 	Roles          []*RoleRef             `protobuf:"bytes,13,rep,name=roles,proto3" json:"roles,omitempty"`
 	AllowedActions []string               `protobuf:"bytes,14,rep,name=allowed_actions,json=allowedActions,proto3" json:"allowed_actions,omitempty"`
 	unknownFields  protoimpl.UnknownFields
@@ -248,13 +198,6 @@ func (x *User) GetLastLoginAt() *timestamppb.Timestamp {
 	return nil
 }
 
-func (x *User) GetPlatformAdmin() bool {
-	if x != nil {
-		return x.PlatformAdmin
-	}
-	return false
-}
-
 func (x *User) GetRoles() []*RoleRef {
 	if x != nil {
 		return x.Roles
@@ -329,7 +272,6 @@ type ListUsersRequest struct {
 	Keyword       *string                `protobuf:"bytes,3,opt,name=keyword,proto3,oneof" json:"keyword,omitempty"`
 	Status        *UserStatus            `protobuf:"varint,4,opt,name=status,proto3,enum=identity.v1.UserStatus,oneof" json:"status,omitempty"`
 	RoleId        *string                `protobuf:"bytes,5,opt,name=role_id,json=roleId,proto3,oneof" json:"role_id,omitempty"`
-	PlatformAdmin *bool                  `protobuf:"varint,6,opt,name=platform_admin,json=platformAdmin,proto3,oneof" json:"platform_admin,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -397,13 +339,6 @@ func (x *ListUsersRequest) GetRoleId() string {
 		return *x.RoleId
 	}
 	return ""
-}
-
-func (x *ListUsersRequest) GetPlatformAdmin() bool {
-	if x != nil && x.PlatformAdmin != nil {
-		return *x.PlatformAdmin
-	}
-	return false
 }
 
 type ListUsersResponse struct {
@@ -563,16 +498,13 @@ func (x *GetUserResponse) GetUser() *User {
 }
 
 type CreateUserRequest struct {
-	state           protoimpl.MessageState `protogen:"open.v1"`
-	Username        string                 `protobuf:"bytes,1,opt,name=username,proto3" json:"username,omitempty"`
-	DisplayName     string                 `protobuf:"bytes,2,opt,name=display_name,json=displayName,proto3" json:"display_name,omitempty"`
-	InitialIdentity InitialIdentity        `protobuf:"varint,3,opt,name=initial_identity,json=initialIdentity,proto3,enum=identity.v1.InitialIdentity" json:"initial_identity,omitempty"`
-	Email           *string                `protobuf:"bytes,4,opt,name=email,proto3,oneof" json:"email,omitempty"`
-	Phone           *string                `protobuf:"bytes,5,opt,name=phone,proto3,oneof" json:"phone,omitempty"`
-	Reason          *string                `protobuf:"bytes,6,opt,name=reason,proto3,oneof" json:"reason,omitempty"`
-	PreviewToken    *string                `protobuf:"bytes,7,opt,name=preview_token,json=previewToken,proto3,oneof" json:"preview_token,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Username      string                 `protobuf:"bytes,1,opt,name=username,proto3" json:"username,omitempty"`
+	DisplayName   string                 `protobuf:"bytes,2,opt,name=display_name,json=displayName,proto3" json:"display_name,omitempty"`
+	Email         *string                `protobuf:"bytes,4,opt,name=email,proto3,oneof" json:"email,omitempty"`
+	Phone         *string                `protobuf:"bytes,5,opt,name=phone,proto3,oneof" json:"phone,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
 }
 
 func (x *CreateUserRequest) Reset() {
@@ -619,13 +551,6 @@ func (x *CreateUserRequest) GetDisplayName() string {
 	return ""
 }
 
-func (x *CreateUserRequest) GetInitialIdentity() InitialIdentity {
-	if x != nil {
-		return x.InitialIdentity
-	}
-	return InitialIdentity_INITIAL_IDENTITY_UNSPECIFIED
-}
-
 func (x *CreateUserRequest) GetEmail() string {
 	if x != nil && x.Email != nil {
 		return *x.Email
@@ -636,20 +561,6 @@ func (x *CreateUserRequest) GetEmail() string {
 func (x *CreateUserRequest) GetPhone() string {
 	if x != nil && x.Phone != nil {
 		return *x.Phone
-	}
-	return ""
-}
-
-func (x *CreateUserRequest) GetReason() string {
-	if x != nil && x.Reason != nil {
-		return *x.Reason
-	}
-	return ""
-}
-
-func (x *CreateUserRequest) GetPreviewToken() string {
-	if x != nil && x.PreviewToken != nil {
-		return *x.PreviewToken
 	}
 	return ""
 }
@@ -1158,170 +1069,6 @@ func (x *DisableUserResponse) GetUser() *User {
 	return nil
 }
 
-type SetPlatformAdminChange struct {
-	state           protoimpl.MessageState `protogen:"open.v1"`
-	ExpectedVersion int64                  `protobuf:"varint,1,opt,name=expected_version,json=expectedVersion,proto3" json:"expected_version,omitempty"`
-	Enabled         bool                   `protobuf:"varint,2,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	Reason          string                 `protobuf:"bytes,3,opt,name=reason,proto3" json:"reason,omitempty"`
-	PreviewToken    string                 `protobuf:"bytes,4,opt,name=preview_token,json=previewToken,proto3" json:"preview_token,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
-}
-
-func (x *SetPlatformAdminChange) Reset() {
-	*x = SetPlatformAdminChange{}
-	mi := &file_identity_v1_user_proto_msgTypes[17]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *SetPlatformAdminChange) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*SetPlatformAdminChange) ProtoMessage() {}
-
-func (x *SetPlatformAdminChange) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_user_proto_msgTypes[17]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use SetPlatformAdminChange.ProtoReflect.Descriptor instead.
-func (*SetPlatformAdminChange) Descriptor() ([]byte, []int) {
-	return file_identity_v1_user_proto_rawDescGZIP(), []int{17}
-}
-
-func (x *SetPlatformAdminChange) GetExpectedVersion() int64 {
-	if x != nil {
-		return x.ExpectedVersion
-	}
-	return 0
-}
-
-func (x *SetPlatformAdminChange) GetEnabled() bool {
-	if x != nil {
-		return x.Enabled
-	}
-	return false
-}
-
-func (x *SetPlatformAdminChange) GetReason() string {
-	if x != nil {
-		return x.Reason
-	}
-	return ""
-}
-
-func (x *SetPlatformAdminChange) GetPreviewToken() string {
-	if x != nil {
-		return x.PreviewToken
-	}
-	return ""
-}
-
-type SetPlatformAdminRequest struct {
-	state         protoimpl.MessageState  `protogen:"open.v1"`
-	Id            string                  `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	Change        *SetPlatformAdminChange `protobuf:"bytes,2,opt,name=change,proto3" json:"change,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *SetPlatformAdminRequest) Reset() {
-	*x = SetPlatformAdminRequest{}
-	mi := &file_identity_v1_user_proto_msgTypes[18]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *SetPlatformAdminRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*SetPlatformAdminRequest) ProtoMessage() {}
-
-func (x *SetPlatformAdminRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_user_proto_msgTypes[18]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use SetPlatformAdminRequest.ProtoReflect.Descriptor instead.
-func (*SetPlatformAdminRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_user_proto_rawDescGZIP(), []int{18}
-}
-
-func (x *SetPlatformAdminRequest) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *SetPlatformAdminRequest) GetChange() *SetPlatformAdminChange {
-	if x != nil {
-		return x.Change
-	}
-	return nil
-}
-
-type SetPlatformAdminResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	User          *User                  `protobuf:"bytes,1,opt,name=user,proto3" json:"user,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *SetPlatformAdminResponse) Reset() {
-	*x = SetPlatformAdminResponse{}
-	mi := &file_identity_v1_user_proto_msgTypes[19]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *SetPlatformAdminResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*SetPlatformAdminResponse) ProtoMessage() {}
-
-func (x *SetPlatformAdminResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_user_proto_msgTypes[19]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use SetPlatformAdminResponse.ProtoReflect.Descriptor instead.
-func (*SetPlatformAdminResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_user_proto_rawDescGZIP(), []int{19}
-}
-
-func (x *SetPlatformAdminResponse) GetUser() *User {
-	if x != nil {
-		return x.User
-	}
-	return nil
-}
-
 type ResetPasswordChange struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
 	ExpectedVersion int64                  `protobuf:"varint,1,opt,name=expected_version,json=expectedVersion,proto3" json:"expected_version,omitempty"`
@@ -1331,7 +1078,7 @@ type ResetPasswordChange struct {
 
 func (x *ResetPasswordChange) Reset() {
 	*x = ResetPasswordChange{}
-	mi := &file_identity_v1_user_proto_msgTypes[20]
+	mi := &file_identity_v1_user_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1343,7 +1090,7 @@ func (x *ResetPasswordChange) String() string {
 func (*ResetPasswordChange) ProtoMessage() {}
 
 func (x *ResetPasswordChange) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_user_proto_msgTypes[20]
+	mi := &file_identity_v1_user_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1356,7 +1103,7 @@ func (x *ResetPasswordChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResetPasswordChange.ProtoReflect.Descriptor instead.
 func (*ResetPasswordChange) Descriptor() ([]byte, []int) {
-	return file_identity_v1_user_proto_rawDescGZIP(), []int{20}
+	return file_identity_v1_user_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *ResetPasswordChange) GetExpectedVersion() int64 {
@@ -1376,7 +1123,7 @@ type ResetPasswordRequest struct {
 
 func (x *ResetPasswordRequest) Reset() {
 	*x = ResetPasswordRequest{}
-	mi := &file_identity_v1_user_proto_msgTypes[21]
+	mi := &file_identity_v1_user_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1388,7 +1135,7 @@ func (x *ResetPasswordRequest) String() string {
 func (*ResetPasswordRequest) ProtoMessage() {}
 
 func (x *ResetPasswordRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_user_proto_msgTypes[21]
+	mi := &file_identity_v1_user_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1401,7 +1148,7 @@ func (x *ResetPasswordRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResetPasswordRequest.ProtoReflect.Descriptor instead.
 func (*ResetPasswordRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_user_proto_rawDescGZIP(), []int{21}
+	return file_identity_v1_user_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *ResetPasswordRequest) GetId() string {
@@ -1428,7 +1175,7 @@ type ResetPasswordResponse struct {
 
 func (x *ResetPasswordResponse) Reset() {
 	*x = ResetPasswordResponse{}
-	mi := &file_identity_v1_user_proto_msgTypes[22]
+	mi := &file_identity_v1_user_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1440,7 +1187,7 @@ func (x *ResetPasswordResponse) String() string {
 func (*ResetPasswordResponse) ProtoMessage() {}
 
 func (x *ResetPasswordResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_user_proto_msgTypes[22]
+	mi := &file_identity_v1_user_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1453,7 +1200,7 @@ func (x *ResetPasswordResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResetPasswordResponse.ProtoReflect.Descriptor instead.
 func (*ResetPasswordResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_user_proto_rawDescGZIP(), []int{22}
+	return file_identity_v1_user_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *ResetPasswordResponse) GetUser() *User {
@@ -1479,7 +1226,7 @@ type RevokeUserSessionsChange struct {
 
 func (x *RevokeUserSessionsChange) Reset() {
 	*x = RevokeUserSessionsChange{}
-	mi := &file_identity_v1_user_proto_msgTypes[23]
+	mi := &file_identity_v1_user_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1491,7 +1238,7 @@ func (x *RevokeUserSessionsChange) String() string {
 func (*RevokeUserSessionsChange) ProtoMessage() {}
 
 func (x *RevokeUserSessionsChange) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_user_proto_msgTypes[23]
+	mi := &file_identity_v1_user_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1504,7 +1251,7 @@ func (x *RevokeUserSessionsChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeUserSessionsChange.ProtoReflect.Descriptor instead.
 func (*RevokeUserSessionsChange) Descriptor() ([]byte, []int) {
-	return file_identity_v1_user_proto_rawDescGZIP(), []int{23}
+	return file_identity_v1_user_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *RevokeUserSessionsChange) GetExpectedVersion() int64 {
@@ -1524,7 +1271,7 @@ type RevokeUserSessionsRequest struct {
 
 func (x *RevokeUserSessionsRequest) Reset() {
 	*x = RevokeUserSessionsRequest{}
-	mi := &file_identity_v1_user_proto_msgTypes[24]
+	mi := &file_identity_v1_user_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1536,7 +1283,7 @@ func (x *RevokeUserSessionsRequest) String() string {
 func (*RevokeUserSessionsRequest) ProtoMessage() {}
 
 func (x *RevokeUserSessionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_user_proto_msgTypes[24]
+	mi := &file_identity_v1_user_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1549,7 +1296,7 @@ func (x *RevokeUserSessionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeUserSessionsRequest.ProtoReflect.Descriptor instead.
 func (*RevokeUserSessionsRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_user_proto_rawDescGZIP(), []int{24}
+	return file_identity_v1_user_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *RevokeUserSessionsRequest) GetId() string {
@@ -1575,7 +1322,7 @@ type RevokeUserSessionsResponse struct {
 
 func (x *RevokeUserSessionsResponse) Reset() {
 	*x = RevokeUserSessionsResponse{}
-	mi := &file_identity_v1_user_proto_msgTypes[25]
+	mi := &file_identity_v1_user_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1587,7 +1334,7 @@ func (x *RevokeUserSessionsResponse) String() string {
 func (*RevokeUserSessionsResponse) ProtoMessage() {}
 
 func (x *RevokeUserSessionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_user_proto_msgTypes[25]
+	mi := &file_identity_v1_user_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1600,7 +1347,7 @@ func (x *RevokeUserSessionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RevokeUserSessionsResponse.ProtoReflect.Descriptor instead.
 func (*RevokeUserSessionsResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_user_proto_rawDescGZIP(), []int{25}
+	return file_identity_v1_user_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *RevokeUserSessionsResponse) GetUser() *User {
@@ -1614,7 +1361,7 @@ var File_identity_v1_user_proto protoreflect.FileDescriptor
 
 const file_identity_v1_user_proto_rawDesc = "" +
 	"\n" +
-	"\x16identity/v1/user.proto\x12\videntity.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x16identity/v1/role.proto\"\xa1\x04\n" +
+	"\x16identity/v1/user.proto\x12\videntity.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x16identity/v1/role.proto\"\xfa\x03\n" +
 	"\x04User\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x1a\n" +
 	"\busername\x18\x02 \x01(\tR\busername\x12!\n" +
@@ -1629,21 +1376,19 @@ const file_identity_v1_user_proto_rawDesc = "" +
 	"\n" +
 	"updated_at\x18\n" +
 	" \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12>\n" +
-	"\rlast_login_at\x18\v \x01(\v2\x1a.google.protobuf.TimestampR\vlastLoginAt\x12%\n" +
-	"\x0eplatform_admin\x18\f \x01(\bR\rplatformAdmin\x12*\n" +
+	"\rlast_login_at\x18\v \x01(\v2\x1a.google.protobuf.TimestampR\vlastLoginAt\x12*\n" +
 	"\x05roles\x18\r \x03(\v2\x14.identity.v1.RoleRefR\x05roles\x12'\n" +
 	"\x0fallowed_actions\x18\x0e \x03(\tR\x0eallowedActions\"`\n" +
 	"\rPasswordGrant\x12\x14\n" +
 	"\x05token\x18\x01 \x01(\tR\x05token\x129\n" +
 	"\n" +
-	"expires_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\"\xb9\x02\n" +
+	"expires_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\"\xfa\x01\n" +
 	"\x10ListUsersRequest\x12\x17\n" +
 	"\x04page\x18\x01 \x01(\x05H\x00R\x04page\x88\x01\x01\x12 \n" +
 	"\tpage_size\x18\x02 \x01(\x05H\x01R\bpageSize\x88\x01\x01\x12\x1d\n" +
 	"\akeyword\x18\x03 \x01(\tH\x02R\akeyword\x88\x01\x01\x124\n" +
 	"\x06status\x18\x04 \x01(\x0e2\x17.identity.v1.UserStatusH\x03R\x06status\x88\x01\x01\x12\x1c\n" +
-	"\arole_id\x18\x05 \x01(\tH\x04R\x06roleId\x88\x01\x01\x12*\n" +
-	"\x0eplatform_admin\x18\x06 \x01(\bH\x05R\rplatformAdmin\x88\x01\x01B\a\n" +
+	"\arole_id\x18\x05 \x01(\tH\x04R\x06roleId\x88\x01\x01B\a\n" +
 	"\x05_pageB\f\n" +
 	"\n" +
 	"_page_sizeB\n" +
@@ -1651,8 +1396,7 @@ const file_identity_v1_user_proto_rawDesc = "" +
 	"\b_keywordB\t\n" +
 	"\a_statusB\n" +
 	"\n" +
-	"\b_role_idB\x11\n" +
-	"\x0f_platform_admin\"\x83\x01\n" +
+	"\b_role_id\"\x83\x01\n" +
 	"\x11ListUsersResponse\x12'\n" +
 	"\x05users\x18\x01 \x03(\v2\x11.identity.v1.UserR\x05users\x12\x14\n" +
 	"\x05total\x18\x02 \x01(\x03R\x05total\x12\x12\n" +
@@ -1661,19 +1405,14 @@ const file_identity_v1_user_proto_rawDesc = "" +
 	"\x0eGetUserRequest\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\"8\n" +
 	"\x0fGetUserResponse\x12%\n" +
-	"\x04user\x18\x01 \x01(\v2\x11.identity.v1.UserR\x04user\"\xc9\x02\n" +
+	"\x04user\x18\x01 \x01(\v2\x11.identity.v1.UserR\x04user\"\x9c\x01\n" +
 	"\x11CreateUserRequest\x12\x1a\n" +
 	"\busername\x18\x01 \x01(\tR\busername\x12!\n" +
-	"\fdisplay_name\x18\x02 \x01(\tR\vdisplayName\x12G\n" +
-	"\x10initial_identity\x18\x03 \x01(\x0e2\x1c.identity.v1.InitialIdentityR\x0finitialIdentity\x12\x19\n" +
+	"\fdisplay_name\x18\x02 \x01(\tR\vdisplayName\x12\x19\n" +
 	"\x05email\x18\x04 \x01(\tH\x00R\x05email\x88\x01\x01\x12\x19\n" +
-	"\x05phone\x18\x05 \x01(\tH\x01R\x05phone\x88\x01\x01\x12\x1b\n" +
-	"\x06reason\x18\x06 \x01(\tH\x02R\x06reason\x88\x01\x01\x12(\n" +
-	"\rpreview_token\x18\a \x01(\tH\x03R\fpreviewToken\x88\x01\x01B\b\n" +
+	"\x05phone\x18\x05 \x01(\tH\x01R\x05phone\x88\x01\x01B\b\n" +
 	"\x06_emailB\b\n" +
-	"\x06_phoneB\t\n" +
-	"\a_reasonB\x10\n" +
-	"\x0e_preview_token\"m\n" +
+	"\x06_phone\"m\n" +
 	"\x12CreateUserResponse\x12%\n" +
 	"\x04user\x18\x01 \x01(\v2\x11.identity.v1.UserR\x04user\x120\n" +
 	"\x05grant\x18\x02 \x01(\v2\x1a.identity.v1.PasswordGrantR\x05grant\"\xc0\x01\n" +
@@ -1704,16 +1443,6 @@ const file_identity_v1_user_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x126\n" +
 	"\x06change\x18\x02 \x01(\v2\x1e.identity.v1.DisableUserChangeR\x06change\"<\n" +
 	"\x13DisableUserResponse\x12%\n" +
-	"\x04user\x18\x01 \x01(\v2\x11.identity.v1.UserR\x04user\"\x9a\x01\n" +
-	"\x16SetPlatformAdminChange\x12)\n" +
-	"\x10expected_version\x18\x01 \x01(\x03R\x0fexpectedVersion\x12\x18\n" +
-	"\aenabled\x18\x02 \x01(\bR\aenabled\x12\x16\n" +
-	"\x06reason\x18\x03 \x01(\tR\x06reason\x12#\n" +
-	"\rpreview_token\x18\x04 \x01(\tR\fpreviewToken\"f\n" +
-	"\x17SetPlatformAdminRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12;\n" +
-	"\x06change\x18\x02 \x01(\v2#.identity.v1.SetPlatformAdminChangeR\x06change\"A\n" +
-	"\x18SetPlatformAdminResponse\x12%\n" +
 	"\x04user\x18\x01 \x01(\v2\x11.identity.v1.UserR\x04user\"@\n" +
 	"\x13ResetPasswordChange\x12)\n" +
 	"\x10expected_version\x18\x01 \x01(\x03R\x0fexpectedVersion\"`\n" +
@@ -1729,16 +1458,12 @@ const file_identity_v1_user_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12=\n" +
 	"\x06change\x18\x02 \x01(\v2%.identity.v1.RevokeUserSessionsChangeR\x06change\"C\n" +
 	"\x1aRevokeUserSessionsResponse\x12%\n" +
-	"\x04user\x18\x01 \x01(\v2\x11.identity.v1.UserR\x04user*l\n" +
-	"\x0fInitialIdentity\x12 \n" +
-	"\x1cINITIAL_IDENTITY_UNSPECIFIED\x10\x00\x12\x1a\n" +
-	"\x16INITIAL_IDENTITY_ADMIN\x10\x01\x12\x1b\n" +
-	"\x17INITIAL_IDENTITY_MEMBER\x10\x02*\\\n" +
+	"\x04user\x18\x01 \x01(\v2\x11.identity.v1.UserR\x04user*\\\n" +
 	"\n" +
 	"UserStatus\x12\x1b\n" +
 	"\x17USER_STATUS_UNSPECIFIED\x10\x00\x12\x17\n" +
 	"\x13USER_STATUS_ENABLED\x10\x01\x12\x18\n" +
-	"\x14USER_STATUS_DISABLED\x10\x022\xe3\b\n" +
+	"\x14USER_STATUS_DISABLED\x10\x022\xce\a\n" +
 	"\vUserService\x12a\n" +
 	"\tListUsers\x12\x1d.identity.v1.ListUsersRequest\x1a\x1e.identity.v1.ListUsersResponse\"\x15\x82\xd3\xe4\x93\x02\x0f\x12\r/api/v1/users\x12`\n" +
 	"\aGetUser\x12\x1b.identity.v1.GetUserRequest\x1a\x1c.identity.v1.GetUserResponse\"\x1a\x82\xd3\xe4\x93\x02\x14\x12\x12/api/v1/users/{id}\x12g\n" +
@@ -1748,8 +1473,7 @@ const file_identity_v1_user_proto_rawDesc = "" +
 	"UpdateUser\x12\x1e.identity.v1.UpdateUserRequest\x1a\x1f.identity.v1.UpdateUserResponse\"\"\x82\xd3\xe4\x93\x02\x1c:\x06change2\x12/api/v1/users/{id}\x12x\n" +
 	"\n" +
 	"EnableUser\x12\x1e.identity.v1.EnableUserRequest\x1a\x1f.identity.v1.EnableUserResponse\")\x82\xd3\xe4\x93\x02#:\x06change\"\x19/api/v1/users/{id}/enable\x12|\n" +
-	"\vDisableUser\x12\x1f.identity.v1.DisableUserRequest\x1a .identity.v1.DisableUserResponse\"*\x82\xd3\xe4\x93\x02$:\x06change\"\x1a/api/v1/users/{id}/disable\x12\x92\x01\n" +
-	"\x10SetPlatformAdmin\x12$.identity.v1.SetPlatformAdminRequest\x1a%.identity.v1.SetPlatformAdminResponse\"1\x82\xd3\xe4\x93\x02+:\x06change\x1a!/api/v1/users/{id}/platform-admin\x12\x89\x01\n" +
+	"\vDisableUser\x12\x1f.identity.v1.DisableUserRequest\x1a .identity.v1.DisableUserResponse\"*\x82\xd3\xe4\x93\x02$:\x06change\"\x1a/api/v1/users/{id}/disable\x12\x89\x01\n" +
 	"\rResetPassword\x12!.identity.v1.ResetPasswordRequest\x1a\".identity.v1.ResetPasswordResponse\"1\x82\xd3\xe4\x93\x02+:\x06change\"!/api/v1/users/{id}/reset-password\x12\x99\x01\n" +
 	"\x12RevokeUserSessions\x12&.identity.v1.RevokeUserSessionsRequest\x1a'.identity.v1.RevokeUserSessionsResponse\"2\x82\xd3\xe4\x93\x02,:\x06change\"\"/api/v1/users/{id}/revoke-sessionsB/Z-stone-links/server/gen/identity/v1;identityv1b\x06proto3"
 
@@ -1765,89 +1489,80 @@ func file_identity_v1_user_proto_rawDescGZIP() []byte {
 	return file_identity_v1_user_proto_rawDescData
 }
 
-var file_identity_v1_user_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_identity_v1_user_proto_msgTypes = make([]protoimpl.MessageInfo, 26)
+var file_identity_v1_user_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_identity_v1_user_proto_msgTypes = make([]protoimpl.MessageInfo, 23)
 var file_identity_v1_user_proto_goTypes = []any{
-	(InitialIdentity)(0),               // 0: identity.v1.InitialIdentity
-	(UserStatus)(0),                    // 1: identity.v1.UserStatus
-	(*User)(nil),                       // 2: identity.v1.User
-	(*PasswordGrant)(nil),              // 3: identity.v1.PasswordGrant
-	(*ListUsersRequest)(nil),           // 4: identity.v1.ListUsersRequest
-	(*ListUsersResponse)(nil),          // 5: identity.v1.ListUsersResponse
-	(*GetUserRequest)(nil),             // 6: identity.v1.GetUserRequest
-	(*GetUserResponse)(nil),            // 7: identity.v1.GetUserResponse
-	(*CreateUserRequest)(nil),          // 8: identity.v1.CreateUserRequest
-	(*CreateUserResponse)(nil),         // 9: identity.v1.CreateUserResponse
-	(*UpdateUserChange)(nil),           // 10: identity.v1.UpdateUserChange
-	(*UpdateUserRequest)(nil),          // 11: identity.v1.UpdateUserRequest
-	(*UpdateUserResponse)(nil),         // 12: identity.v1.UpdateUserResponse
-	(*EnableUserChange)(nil),           // 13: identity.v1.EnableUserChange
-	(*EnableUserRequest)(nil),          // 14: identity.v1.EnableUserRequest
-	(*EnableUserResponse)(nil),         // 15: identity.v1.EnableUserResponse
-	(*DisableUserChange)(nil),          // 16: identity.v1.DisableUserChange
-	(*DisableUserRequest)(nil),         // 17: identity.v1.DisableUserRequest
-	(*DisableUserResponse)(nil),        // 18: identity.v1.DisableUserResponse
-	(*SetPlatformAdminChange)(nil),     // 19: identity.v1.SetPlatformAdminChange
-	(*SetPlatformAdminRequest)(nil),    // 20: identity.v1.SetPlatformAdminRequest
-	(*SetPlatformAdminResponse)(nil),   // 21: identity.v1.SetPlatformAdminResponse
-	(*ResetPasswordChange)(nil),        // 22: identity.v1.ResetPasswordChange
-	(*ResetPasswordRequest)(nil),       // 23: identity.v1.ResetPasswordRequest
-	(*ResetPasswordResponse)(nil),      // 24: identity.v1.ResetPasswordResponse
-	(*RevokeUserSessionsChange)(nil),   // 25: identity.v1.RevokeUserSessionsChange
-	(*RevokeUserSessionsRequest)(nil),  // 26: identity.v1.RevokeUserSessionsRequest
-	(*RevokeUserSessionsResponse)(nil), // 27: identity.v1.RevokeUserSessionsResponse
-	(*timestamppb.Timestamp)(nil),      // 28: google.protobuf.Timestamp
-	(*RoleRef)(nil),                    // 29: identity.v1.RoleRef
+	(UserStatus)(0),                    // 0: identity.v1.UserStatus
+	(*User)(nil),                       // 1: identity.v1.User
+	(*PasswordGrant)(nil),              // 2: identity.v1.PasswordGrant
+	(*ListUsersRequest)(nil),           // 3: identity.v1.ListUsersRequest
+	(*ListUsersResponse)(nil),          // 4: identity.v1.ListUsersResponse
+	(*GetUserRequest)(nil),             // 5: identity.v1.GetUserRequest
+	(*GetUserResponse)(nil),            // 6: identity.v1.GetUserResponse
+	(*CreateUserRequest)(nil),          // 7: identity.v1.CreateUserRequest
+	(*CreateUserResponse)(nil),         // 8: identity.v1.CreateUserResponse
+	(*UpdateUserChange)(nil),           // 9: identity.v1.UpdateUserChange
+	(*UpdateUserRequest)(nil),          // 10: identity.v1.UpdateUserRequest
+	(*UpdateUserResponse)(nil),         // 11: identity.v1.UpdateUserResponse
+	(*EnableUserChange)(nil),           // 12: identity.v1.EnableUserChange
+	(*EnableUserRequest)(nil),          // 13: identity.v1.EnableUserRequest
+	(*EnableUserResponse)(nil),         // 14: identity.v1.EnableUserResponse
+	(*DisableUserChange)(nil),          // 15: identity.v1.DisableUserChange
+	(*DisableUserRequest)(nil),         // 16: identity.v1.DisableUserRequest
+	(*DisableUserResponse)(nil),        // 17: identity.v1.DisableUserResponse
+	(*ResetPasswordChange)(nil),        // 18: identity.v1.ResetPasswordChange
+	(*ResetPasswordRequest)(nil),       // 19: identity.v1.ResetPasswordRequest
+	(*ResetPasswordResponse)(nil),      // 20: identity.v1.ResetPasswordResponse
+	(*RevokeUserSessionsChange)(nil),   // 21: identity.v1.RevokeUserSessionsChange
+	(*RevokeUserSessionsRequest)(nil),  // 22: identity.v1.RevokeUserSessionsRequest
+	(*RevokeUserSessionsResponse)(nil), // 23: identity.v1.RevokeUserSessionsResponse
+	(*timestamppb.Timestamp)(nil),      // 24: google.protobuf.Timestamp
+	(*RoleRef)(nil),                    // 25: identity.v1.RoleRef
 }
 var file_identity_v1_user_proto_depIdxs = []int32{
-	1,  // 0: identity.v1.User.status:type_name -> identity.v1.UserStatus
-	28, // 1: identity.v1.User.created_at:type_name -> google.protobuf.Timestamp
-	28, // 2: identity.v1.User.updated_at:type_name -> google.protobuf.Timestamp
-	28, // 3: identity.v1.User.last_login_at:type_name -> google.protobuf.Timestamp
-	29, // 4: identity.v1.User.roles:type_name -> identity.v1.RoleRef
-	28, // 5: identity.v1.PasswordGrant.expires_at:type_name -> google.protobuf.Timestamp
-	1,  // 6: identity.v1.ListUsersRequest.status:type_name -> identity.v1.UserStatus
-	2,  // 7: identity.v1.ListUsersResponse.users:type_name -> identity.v1.User
-	2,  // 8: identity.v1.GetUserResponse.user:type_name -> identity.v1.User
-	0,  // 9: identity.v1.CreateUserRequest.initial_identity:type_name -> identity.v1.InitialIdentity
-	2,  // 10: identity.v1.CreateUserResponse.user:type_name -> identity.v1.User
-	3,  // 11: identity.v1.CreateUserResponse.grant:type_name -> identity.v1.PasswordGrant
-	10, // 12: identity.v1.UpdateUserRequest.change:type_name -> identity.v1.UpdateUserChange
-	2,  // 13: identity.v1.UpdateUserResponse.user:type_name -> identity.v1.User
-	13, // 14: identity.v1.EnableUserRequest.change:type_name -> identity.v1.EnableUserChange
-	2,  // 15: identity.v1.EnableUserResponse.user:type_name -> identity.v1.User
-	16, // 16: identity.v1.DisableUserRequest.change:type_name -> identity.v1.DisableUserChange
-	2,  // 17: identity.v1.DisableUserResponse.user:type_name -> identity.v1.User
-	19, // 18: identity.v1.SetPlatformAdminRequest.change:type_name -> identity.v1.SetPlatformAdminChange
-	2,  // 19: identity.v1.SetPlatformAdminResponse.user:type_name -> identity.v1.User
-	22, // 20: identity.v1.ResetPasswordRequest.change:type_name -> identity.v1.ResetPasswordChange
-	2,  // 21: identity.v1.ResetPasswordResponse.user:type_name -> identity.v1.User
-	3,  // 22: identity.v1.ResetPasswordResponse.grant:type_name -> identity.v1.PasswordGrant
-	25, // 23: identity.v1.RevokeUserSessionsRequest.change:type_name -> identity.v1.RevokeUserSessionsChange
-	2,  // 24: identity.v1.RevokeUserSessionsResponse.user:type_name -> identity.v1.User
-	4,  // 25: identity.v1.UserService.ListUsers:input_type -> identity.v1.ListUsersRequest
-	6,  // 26: identity.v1.UserService.GetUser:input_type -> identity.v1.GetUserRequest
-	8,  // 27: identity.v1.UserService.CreateUser:input_type -> identity.v1.CreateUserRequest
-	11, // 28: identity.v1.UserService.UpdateUser:input_type -> identity.v1.UpdateUserRequest
-	14, // 29: identity.v1.UserService.EnableUser:input_type -> identity.v1.EnableUserRequest
-	17, // 30: identity.v1.UserService.DisableUser:input_type -> identity.v1.DisableUserRequest
-	20, // 31: identity.v1.UserService.SetPlatformAdmin:input_type -> identity.v1.SetPlatformAdminRequest
-	23, // 32: identity.v1.UserService.ResetPassword:input_type -> identity.v1.ResetPasswordRequest
-	26, // 33: identity.v1.UserService.RevokeUserSessions:input_type -> identity.v1.RevokeUserSessionsRequest
-	5,  // 34: identity.v1.UserService.ListUsers:output_type -> identity.v1.ListUsersResponse
-	7,  // 35: identity.v1.UserService.GetUser:output_type -> identity.v1.GetUserResponse
-	9,  // 36: identity.v1.UserService.CreateUser:output_type -> identity.v1.CreateUserResponse
-	12, // 37: identity.v1.UserService.UpdateUser:output_type -> identity.v1.UpdateUserResponse
-	15, // 38: identity.v1.UserService.EnableUser:output_type -> identity.v1.EnableUserResponse
-	18, // 39: identity.v1.UserService.DisableUser:output_type -> identity.v1.DisableUserResponse
-	21, // 40: identity.v1.UserService.SetPlatformAdmin:output_type -> identity.v1.SetPlatformAdminResponse
-	24, // 41: identity.v1.UserService.ResetPassword:output_type -> identity.v1.ResetPasswordResponse
-	27, // 42: identity.v1.UserService.RevokeUserSessions:output_type -> identity.v1.RevokeUserSessionsResponse
-	34, // [34:43] is the sub-list for method output_type
-	25, // [25:34] is the sub-list for method input_type
-	25, // [25:25] is the sub-list for extension type_name
-	25, // [25:25] is the sub-list for extension extendee
-	0,  // [0:25] is the sub-list for field type_name
+	0,  // 0: identity.v1.User.status:type_name -> identity.v1.UserStatus
+	24, // 1: identity.v1.User.created_at:type_name -> google.protobuf.Timestamp
+	24, // 2: identity.v1.User.updated_at:type_name -> google.protobuf.Timestamp
+	24, // 3: identity.v1.User.last_login_at:type_name -> google.protobuf.Timestamp
+	25, // 4: identity.v1.User.roles:type_name -> identity.v1.RoleRef
+	24, // 5: identity.v1.PasswordGrant.expires_at:type_name -> google.protobuf.Timestamp
+	0,  // 6: identity.v1.ListUsersRequest.status:type_name -> identity.v1.UserStatus
+	1,  // 7: identity.v1.ListUsersResponse.users:type_name -> identity.v1.User
+	1,  // 8: identity.v1.GetUserResponse.user:type_name -> identity.v1.User
+	1,  // 9: identity.v1.CreateUserResponse.user:type_name -> identity.v1.User
+	2,  // 10: identity.v1.CreateUserResponse.grant:type_name -> identity.v1.PasswordGrant
+	9,  // 11: identity.v1.UpdateUserRequest.change:type_name -> identity.v1.UpdateUserChange
+	1,  // 12: identity.v1.UpdateUserResponse.user:type_name -> identity.v1.User
+	12, // 13: identity.v1.EnableUserRequest.change:type_name -> identity.v1.EnableUserChange
+	1,  // 14: identity.v1.EnableUserResponse.user:type_name -> identity.v1.User
+	15, // 15: identity.v1.DisableUserRequest.change:type_name -> identity.v1.DisableUserChange
+	1,  // 16: identity.v1.DisableUserResponse.user:type_name -> identity.v1.User
+	18, // 17: identity.v1.ResetPasswordRequest.change:type_name -> identity.v1.ResetPasswordChange
+	1,  // 18: identity.v1.ResetPasswordResponse.user:type_name -> identity.v1.User
+	2,  // 19: identity.v1.ResetPasswordResponse.grant:type_name -> identity.v1.PasswordGrant
+	21, // 20: identity.v1.RevokeUserSessionsRequest.change:type_name -> identity.v1.RevokeUserSessionsChange
+	1,  // 21: identity.v1.RevokeUserSessionsResponse.user:type_name -> identity.v1.User
+	3,  // 22: identity.v1.UserService.ListUsers:input_type -> identity.v1.ListUsersRequest
+	5,  // 23: identity.v1.UserService.GetUser:input_type -> identity.v1.GetUserRequest
+	7,  // 24: identity.v1.UserService.CreateUser:input_type -> identity.v1.CreateUserRequest
+	10, // 25: identity.v1.UserService.UpdateUser:input_type -> identity.v1.UpdateUserRequest
+	13, // 26: identity.v1.UserService.EnableUser:input_type -> identity.v1.EnableUserRequest
+	16, // 27: identity.v1.UserService.DisableUser:input_type -> identity.v1.DisableUserRequest
+	19, // 28: identity.v1.UserService.ResetPassword:input_type -> identity.v1.ResetPasswordRequest
+	22, // 29: identity.v1.UserService.RevokeUserSessions:input_type -> identity.v1.RevokeUserSessionsRequest
+	4,  // 30: identity.v1.UserService.ListUsers:output_type -> identity.v1.ListUsersResponse
+	6,  // 31: identity.v1.UserService.GetUser:output_type -> identity.v1.GetUserResponse
+	8,  // 32: identity.v1.UserService.CreateUser:output_type -> identity.v1.CreateUserResponse
+	11, // 33: identity.v1.UserService.UpdateUser:output_type -> identity.v1.UpdateUserResponse
+	14, // 34: identity.v1.UserService.EnableUser:output_type -> identity.v1.EnableUserResponse
+	17, // 35: identity.v1.UserService.DisableUser:output_type -> identity.v1.DisableUserResponse
+	20, // 36: identity.v1.UserService.ResetPassword:output_type -> identity.v1.ResetPasswordResponse
+	23, // 37: identity.v1.UserService.RevokeUserSessions:output_type -> identity.v1.RevokeUserSessionsResponse
+	30, // [30:38] is the sub-list for method output_type
+	22, // [22:30] is the sub-list for method input_type
+	22, // [22:22] is the sub-list for extension type_name
+	22, // [22:22] is the sub-list for extension extendee
+	0,  // [0:22] is the sub-list for field type_name
 }
 
 func init() { file_identity_v1_user_proto_init() }
@@ -1864,8 +1579,8 @@ func file_identity_v1_user_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_identity_v1_user_proto_rawDesc), len(file_identity_v1_user_proto_rawDesc)),
-			NumEnums:      2,
-			NumMessages:   26,
+			NumEnums:      1,
+			NumMessages:   23,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

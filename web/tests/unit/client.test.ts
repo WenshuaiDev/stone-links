@@ -80,10 +80,10 @@ it('UI09 · 迟到的授权列表、403、401 和修订过期结果不会刷新�
   const expired = vi.fn()
   const observe = vi.fn(() => false)
   const send = vi.fn()
-    .mockResolvedValueOnce(response('{"roles":[],"page":1,"pageSize":20,"total":"0"}'))
+    .mockResolvedValueOnce(response('{"roles":[],"candidates":[],"page":1,"pageSize":20,"total":"0"}'))
     .mockResolvedValueOnce(response(JSON.stringify({ code: 403, reason: 'ERROR_REASON_FORBIDDEN', message: 'x', requestId: id, violations: [] }), 403))
     .mockResolvedValueOnce(response(JSON.stringify({ code: 401, reason: 'ERROR_REASON_SESSION_INVALID', message: 'x', requestId: id, violations: [] }), 401))
-    .mockResolvedValueOnce(response('{"roles":[],"page":1,"pageSize":20,"total":"0"}'))
+    .mockResolvedValueOnce(response('{"roles":[],"candidates":[],"page":1,"pageSize":20,"total":"0"}'))
   const call = makeClient({ ...base, epoch: () => epoch, fetch: send, expired, observe })
   const pending = [call(routes.listRoles, {}), call(routes.listRoles, {}), call(routes.listRoles, {})]
   epoch++

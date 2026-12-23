@@ -7,8 +7,7 @@ function retain(code,label,reply){
 }
 await run(async()=>{
  const a=await login()
- const role="INITIAL_IDENTITY_MEMBER"
- const input={username:"sample.probe",initialIdentity:role,displayName:"同名_应%加+反\\"}
+ const input={username:"sample.probe",displayName:"同名_应%加+反\\"}
  const record=await send("POST","/users",input,a)
  const id=record.value.user.id
  const path="/users/"+id
@@ -17,7 +16,7 @@ await run(async()=>{
    const label="U+"+value.toString(16).toUpperCase().padStart(4,"0")
    const displayName=String.fromCodePoint(value)
    for(const [op,target,payload] of [
-     ["POST","/users",{username:"empty.name",initialIdentity:role,displayName}],
+     ["POST","/users",{username:"empty.name",displayName}],
      ["PATCH",path,{expectedVersion:"1",displayName}]
    ]){
      const reply=await send(op,target,payload,a,{},400,"INVALID_ARGUMENT")
@@ -29,7 +28,7 @@ await run(async()=>{
    (select count(*) from password_tokens)::int grants,
    (select count(*) from audit_logs where result='SUCCESS' and action in ('CreateUser','UpdateUser'))::int writes`)
  check(state.users===2 && state.grants===1 && state.writes===1,"U02 unexpected write")
- const control=await send("POST","/users",{username:"visible.name",displayName:"甲\ufe0f",initialIdentity:role},a)
+ const control=await send("POST","/users",{username:"visible.name",displayName:"甲\ufe0f"},a)
  retain("U02","POST visible base and variation selector",control)
  retain("U02","PATCH combining sequence",await send("PATCH","/users/"+control.value.user.id,{expectedVersion:"1",displayName:"e\u0301"},a))
  for(const [query,page,size,expected] of [["",1,20,3],["page=1&pageSize=1",1,1,1],["page=1000000&pageSize=100",1000000,100,0]]){
@@ -43,13 +42,13 @@ await run(async()=>{
       retain("Q02",key+"="+value,await send("GET","/users?"+key+"="+value,undefined,a,{},400,"INVALID_ARGUMENT"))
    }
  }
- for(const v of ["extra=1","role=1","role=USER_ROLE_UNSPECIFIED","status=USER_STATUS_UNSPECIFIED","role=","status=",
+ for(const v of ["extra=1","platformAdmin=false","role=1","role=USER_ROLE_UNSPECIFIED","status=USER_STATUS_UNSPECIFIED","role=","status=",
    "status=1","role=ADMIN","keyword=%FF","keyword=%FG","keyword=x&keyword=y","status=USER_STATUS_ENABLED&status=USER_STATUS_DISABLED"]){
    retain("Q02-Q04",v,await send("GET","/users?"+v,undefined,a,{},400,"INVALID_ARGUMENT"))
  }
  for (const word of ["%","_","+","\\","同名","SaMpLe.PrObE","中".repeat(64)," "]){
-   const r=await send("GET","/users?keyword="+encodeURIComponent(word)+"&platformAdmin=false&status=USER_STATUS_ENABLED",undefined,a)
-   check(r.value.total===(word.length===64?"0":word===" "?"2":"1"),"Q03-Q04 literal filter")
+   const r=await send("GET","/users?keyword="+encodeURIComponent(word)+"&status=USER_STATUS_ENABLED",undefined,a)
+   check(r.value.total===(word.length===64?"0":word===" "?"3":"1"),"Q03-Q04 literal filter")
    retain("Q03-Q04",word.length===64?"64":word,r)
  }
  retain("Q03","65",await send("GET","/users?keyword="+encodeURIComponent("中".repeat(65)),undefined,a,{},400,"INVALID_ARGUMENT"))

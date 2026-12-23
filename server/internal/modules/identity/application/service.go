@@ -44,7 +44,7 @@ func New(store out.Store, cache out.Cache, passwords out.PasswordHasher, clock o
 }
 
 func public(u domain.User) in.User {
-	return in.User{ID: u.ID, Username: u.Username, DisplayName: u.DisplayName, Role: u.Role,
+	return in.User{ID: u.ID, Username: u.Username, DisplayName: u.DisplayName,
 		Status: u.Status, Email: u.Email, Phone: u.Phone, PasswordSet: u.PasswordHash != "",
 		Version: u.Version, CreatedAt: u.CreatedAt, UpdatedAt: u.UpdatedAt, LastLoginAt: u.LastLoginAt}
 }
@@ -85,17 +85,13 @@ func (s *Service) Cleanup(ctx context.Context) (int64, error) {
 }
 
 // Status reports counts only to the deployment CLI. A populated store with
-// zero eligible administrators must stop rollout and enter controlled recovery.
-func (s *Service) Status(ctx context.Context) (users int64, admins int64, err error) {
+// zero permanent maintainers must stop rollout and enter controlled recovery.
+func (s *Service) Status(ctx context.Context) (users int64, maintainers int64, err error) {
 	return s.store.Status(ctx)
 }
 
 func (s *Service) CatalogReady(ctx context.Context) bool {
 	ctx, cancel := context.WithTimeout(ctx, 2*time.Second)
 	defer cancel()
-	if !s.store.CatalogReady(ctx, s.policy.Catalog) {
-		return false
-	}
-	total, admins, err := s.store.Status(ctx)
-	return err == nil && (total == 0 || admins > 0)
+	return s.store.CatalogReady(ctx, s.policy.Catalog)
 }

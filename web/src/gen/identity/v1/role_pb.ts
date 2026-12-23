@@ -7,15 +7,17 @@ import { enumDesc, fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf
 import { file_google_api_annotations } from "../../google/api/annotations_pb";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
 import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
-import type { Permission } from "./permission_pb";
+import type { Permission, SubjectKind } from "./permission_pb";
 import { file_identity_v1_permission } from "./permission_pb";
+import type { Intent } from "./scope_pb";
+import { file_identity_v1_scope } from "./scope_pb";
 import type { Message, UnknownEnum } from "@bufbuild/protobuf";
 
 /**
  * Describes the file identity/v1/role.proto.
  */
 export const file_identity_v1_role: GenFile = /*@__PURE__*/
-  fileDesc("ChZpZGVudGl0eS92MS9yb2xlLnByb3RvEgtpZGVudGl0eS52MSIxCgdSb2xlUmVmEgoKAmlkGAEgASgJEgwKBGNvZGUYAiABKAkSDAoEbmFtZRgDIAEoCSLnAgoEUm9sZRIKCgJpZBgBIAEoCRIMCgRjb2RlGAIgASgJEgwKBG5hbWUYAyABKAkSIwoEdHlwZRgEIAEoDjIVLmlkZW50aXR5LnYxLlJvbGVUeXBlEicKBnN0YXR1cxgFIAEoDjIXLmlkZW50aXR5LnYxLlJvbGVTdGF0dXMSEwoLZGVzY3JpcHRpb24YBiABKAkSDwoHdmVyc2lvbhgHIAEoAxIYChBwZXJtaXNzaW9uX2NvdW50GAggASgFEhUKDXN1YmplY3RfY291bnQYCSABKAMSEwoLZ3JhbnRfY291bnQYCiABKAMSHQoVZWZmZWN0aXZlX2dyYW50X2NvdW50GAsgASgDEi4KCmNyZWF0ZWRfYXQYDCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEi4KCnVwZGF0ZWRfYXQYDSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIuIBChBMaXN0Um9sZXNSZXF1ZXN0EhEKBHBhZ2UYASABKAVIAIgBARIWCglwYWdlX3NpemUYAiABKAVIAYgBARIUCgdrZXl3b3JkGAMgASgJSAKIAQESKAoEdHlwZRgEIAEoDjIVLmlkZW50aXR5LnYxLlJvbGVUeXBlSAOIAQESLAoGc3RhdHVzGAUgASgOMhcuaWRlbnRpdHkudjEuUm9sZVN0YXR1c0gEiAEBQgcKBV9wYWdlQgwKCl9wYWdlX3NpemVCCgoIX2tleXdvcmRCBwoFX3R5cGVCCQoHX3N0YXR1cyJlChFMaXN0Um9sZXNSZXNwb25zZRIgCgVyb2xlcxgBIAMoCzIRLmlkZW50aXR5LnYxLlJvbGUSDQoFdG90YWwYAiABKAMSDAoEcGFnZRgDIAEoBRIRCglwYWdlX3NpemUYBCABKAUiHAoOR2V0Um9sZVJlcXVlc3QSCgoCaWQYASABKAkiMgoPR2V0Um9sZVJlc3BvbnNlEh8KBHJvbGUYASABKAsyES5pZGVudGl0eS52MS5Sb2xlIksKEUNyZWF0ZVJvbGVSZXF1ZXN0EgwKBG5hbWUYASABKAkSGAoLZGVzY3JpcHRpb24YAiABKAlIAIgBAUIOCgxfZGVzY3JpcHRpb24iNQoSQ3JlYXRlUm9sZVJlc3BvbnNlEh8KBHJvbGUYASABKAsyES5pZGVudGl0eS52MS5Sb2xlInIKEFVwZGF0ZVJvbGVDaGFuZ2USGAoQZXhwZWN0ZWRfdmVyc2lvbhgBIAEoAxIRCgRuYW1lGAIgASgJSACIAQESGAoLZGVzY3JpcHRpb24YAyABKAlIAYgBAUIHCgVfbmFtZUIOCgxfZGVzY3JpcHRpb24iTgoRVXBkYXRlUm9sZVJlcXVlc3QSCgoCaWQYASABKAkSLQoGY2hhbmdlGAIgASgLMh0uaWRlbnRpdHkudjEuVXBkYXRlUm9sZUNoYW5nZSI1ChJVcGRhdGVSb2xlUmVzcG9uc2USHwoEcm9sZRgBIAEoCzIRLmlkZW50aXR5LnYxLlJvbGUiJwoZR2V0Um9sZVBlcm1pc3Npb25zUmVxdWVzdBIKCgJpZBgBIAEoCSKCAQoaR2V0Um9sZVBlcm1pc3Npb25zUmVzcG9uc2USHwoEcm9sZRgBIAEoCzIRLmlkZW50aXR5LnYxLlJvbGUSLAoLcGVybWlzc2lvbnMYAiADKAsyFy5pZGVudGl0eS52MS5QZXJtaXNzaW9uEhUKDXJldGlyZWRfY29kZXMYAyADKAkidQoYU2V0Um9sZVBlcm1pc3Npb25zQ2hhbmdlEhgKEGV4cGVjdGVkX3ZlcnNpb24YASABKAMSGAoQcGVybWlzc2lvbl9jb2RlcxgCIAMoCRIOCgZyZWFzb24YAyABKAkSFQoNcHJldmlld190b2tlbhgEIAEoCSJeChlTZXRSb2xlUGVybWlzc2lvbnNSZXF1ZXN0EgoKAmlkGAEgASgJEjUKBmNoYW5nZRgCIAEoCzIlLmlkZW50aXR5LnYxLlNldFJvbGVQZXJtaXNzaW9uc0NoYW5nZSJrChpTZXRSb2xlUGVybWlzc2lvbnNSZXNwb25zZRIfCgRyb2xlGAEgASgLMhEuaWRlbnRpdHkudjEuUm9sZRIsCgtwZXJtaXNzaW9ucxgCIAMoCzIXLmlkZW50aXR5LnYxLlBlcm1pc3Npb24iOAoOQ29weVJvbGVDaGFuZ2USGAoQZXhwZWN0ZWRfdmVyc2lvbhgBIAEoAxIMCgRuYW1lGAIgASgJIkoKD0NvcHlSb2xlUmVxdWVzdBIKCgJpZBgBIAEoCRIrCgZjaGFuZ2UYAiABKAsyGy5pZGVudGl0eS52MS5Db3B5Um9sZUNoYW5nZSIzChBDb3B5Um9sZVJlc3BvbnNlEh8KBHJvbGUYASABKAsyES5pZGVudGl0eS52MS5Sb2xlIlMKEEVuYWJsZVJvbGVDaGFuZ2USGAoQZXhwZWN0ZWRfdmVyc2lvbhgBIAEoAxIOCgZyZWFzb24YAiABKAkSFQoNcHJldmlld190b2tlbhgDIAEoCSJOChFFbmFibGVSb2xlUmVxdWVzdBIKCgJpZBgBIAEoCRItCgZjaGFuZ2UYAiABKAsyHS5pZGVudGl0eS52MS5FbmFibGVSb2xlQ2hhbmdlIjUKEkVuYWJsZVJvbGVSZXNwb25zZRIfCgRyb2xlGAEgASgLMhEuaWRlbnRpdHkudjEuUm9sZSJUChFEaXNhYmxlUm9sZUNoYW5nZRIYChBleHBlY3RlZF92ZXJzaW9uGAEgASgDEg4KBnJlYXNvbhgCIAEoCRIVCg1wcmV2aWV3X3Rva2VuGAMgASgJIlAKEkRpc2FibGVSb2xlUmVxdWVzdBIKCgJpZBgBIAEoCRIuCgZjaGFuZ2UYAiABKAsyHi5pZGVudGl0eS52MS5EaXNhYmxlUm9sZUNoYW5nZSI2ChNEaXNhYmxlUm9sZVJlc3BvbnNlEh8KBHJvbGUYASABKAsyES5pZGVudGl0eS52MS5Sb2xlIlMKEERlbGV0ZVJvbGVDaGFuZ2USGAoQZXhwZWN0ZWRfdmVyc2lvbhgBIAEoAxIOCgZyZWFzb24YAiABKAkSFQoNcHJldmlld190b2tlbhgDIAEoCSJOChFEZWxldGVSb2xlUmVxdWVzdBIKCgJpZBgBIAEoCRItCgZjaGFuZ2UYAiABKAsyHS5pZGVudGl0eS52MS5EZWxldGVSb2xlQ2hhbmdlIjkKEkRlbGV0ZVJvbGVSZXNwb25zZRISCgpkZWxldGVkX2lkGAEgASgJEg8KB3ZlcnNpb24YAiABKAMqUgoIUm9sZVR5cGUSGQoVUk9MRV9UWVBFX1VOU1BFQ0lGSUVEEAASFQoRUk9MRV9UWVBFX0JVSUxUSU4QARIUChBST0xFX1RZUEVfQ1VTVE9NEAIqdQoKUm9sZVN0YXR1cxIbChdST0xFX1NUQVRVU19VTlNQRUNJRklFRBAAEhcKE1JPTEVfU1RBVFVTX0VOQUJMRUQQARIYChRST0xFX1NUQVRVU19ESVNBQkxFRBACEhcKE1JPTEVfU1RBVFVTX0RFTEVURUQQAzK6CQoLUm9sZVNlcnZpY2USYQoJTGlzdFJvbGVzEh0uaWRlbnRpdHkudjEuTGlzdFJvbGVzUmVxdWVzdBoeLmlkZW50aXR5LnYxLkxpc3RSb2xlc1Jlc3BvbnNlIhWC0+STAg8SDS9hcGkvdjEvcm9sZXMSYAoHR2V0Um9sZRIbLmlkZW50aXR5LnYxLkdldFJvbGVSZXF1ZXN0GhwuaWRlbnRpdHkudjEuR2V0Um9sZVJlc3BvbnNlIhqC0+STAhQSEi9hcGkvdjEvcm9sZXMve2lkfRJnCgpDcmVhdGVSb2xlEh4uaWRlbnRpdHkudjEuQ3JlYXRlUm9sZVJlcXVlc3QaHy5pZGVudGl0eS52MS5DcmVhdGVSb2xlUmVzcG9uc2UiGILT5JMCEjoBKiINL2FwaS92MS9yb2xlcxJxCgpVcGRhdGVSb2xlEh4uaWRlbnRpdHkudjEuVXBkYXRlUm9sZVJlcXVlc3QaHy5pZGVudGl0eS52MS5VcGRhdGVSb2xlUmVzcG9uc2UiIoLT5JMCHDoGY2hhbmdlMhIvYXBpL3YxL3JvbGVzL3tpZH0SjQEKEkdldFJvbGVQZXJtaXNzaW9ucxImLmlkZW50aXR5LnYxLkdldFJvbGVQZXJtaXNzaW9uc1JlcXVlc3QaJy5pZGVudGl0eS52MS5HZXRSb2xlUGVybWlzc2lvbnNSZXNwb25zZSImgtPkkwIgEh4vYXBpL3YxL3JvbGVzL3tpZH0vcGVybWlzc2lvbnMSlQEKElNldFJvbGVQZXJtaXNzaW9ucxImLmlkZW50aXR5LnYxLlNldFJvbGVQZXJtaXNzaW9uc1JlcXVlc3QaJy5pZGVudGl0eS52MS5TZXRSb2xlUGVybWlzc2lvbnNSZXNwb25zZSIugtPkkwIoOgZjaGFuZ2UaHi9hcGkvdjEvcm9sZXMve2lkfS9wZXJtaXNzaW9ucxJwCghDb3B5Um9sZRIcLmlkZW50aXR5LnYxLkNvcHlSb2xlUmVxdWVzdBodLmlkZW50aXR5LnYxLkNvcHlSb2xlUmVzcG9uc2UiJ4LT5JMCIToGY2hhbmdlIhcvYXBpL3YxL3JvbGVzL3tpZH0vY29weRJ4CgpFbmFibGVSb2xlEh4uaWRlbnRpdHkudjEuRW5hYmxlUm9sZVJlcXVlc3QaHy5pZGVudGl0eS52MS5FbmFibGVSb2xlUmVzcG9uc2UiKYLT5JMCIzoGY2hhbmdlIhkvYXBpL3YxL3JvbGVzL3tpZH0vZW5hYmxlEnwKC0Rpc2FibGVSb2xlEh8uaWRlbnRpdHkudjEuRGlzYWJsZVJvbGVSZXF1ZXN0GiAuaWRlbnRpdHkudjEuRGlzYWJsZVJvbGVSZXNwb25zZSIqgtPkkwIkOgZjaGFuZ2UiGi9hcGkvdjEvcm9sZXMve2lkfS9kaXNhYmxlEngKCkRlbGV0ZVJvbGUSHi5pZGVudGl0eS52MS5EZWxldGVSb2xlUmVxdWVzdBofLmlkZW50aXR5LnYxLkRlbGV0ZVJvbGVSZXNwb25zZSIpgtPkkwIjOgZjaGFuZ2UiGS9hcGkvdjEvcm9sZXMve2lkfS9kZWxldGVCL1otc3RvbmUtbGlua3Mvc2VydmVyL2dlbi9pZGVudGl0eS92MTtpZGVudGl0eXYxYgZwcm90bzM", [file_google_api_annotations, file_google_protobuf_timestamp, file_identity_v1_permission]);
+  fileDesc("ChZpZGVudGl0eS92MS9yb2xlLnByb3RvEgtpZGVudGl0eS52MSIxCgdSb2xlUmVmEgoKAmlkGAEgASgJEgwKBGNvZGUYAiABKAkSDAoEbmFtZRgDIAEoCSKAAwoEUm9sZRIKCgJpZBgBIAEoCRIMCgRjb2RlGAIgASgJEgwKBG5hbWUYAyABKAkSIwoEdHlwZRgEIAEoDjIVLmlkZW50aXR5LnYxLlJvbGVUeXBlEicKBnN0YXR1cxgFIAEoDjIXLmlkZW50aXR5LnYxLlJvbGVTdGF0dXMSEwoLZGVzY3JpcHRpb24YBiABKAkSDwoHdmVyc2lvbhgHIAEoAxIYChBwZXJtaXNzaW9uX2NvdW50GAggASgFEhUKDXN1YmplY3RfY291bnQYCSABKAMSEwoLZ3JhbnRfY291bnQYCiABKAMSHQoVZWZmZWN0aXZlX2dyYW50X2NvdW50GAsgASgDEi4KCmNyZWF0ZWRfYXQYDCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEi4KCnVwZGF0ZWRfYXQYDSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhcKD2FsbG93ZWRfYWN0aW9ucxgOIAMoCSLNAgoQTGlzdFJvbGVzUmVxdWVzdBIRCgRwYWdlGAEgASgFSACIAQESFgoJcGFnZV9zaXplGAIgASgFSAGIAQESFAoHa2V5d29yZBgDIAEoCUgCiAEBEigKBHR5cGUYBCABKA4yFS5pZGVudGl0eS52MS5Sb2xlVHlwZUgDiAEBEiwKBnN0YXR1cxgFIAEoDjIXLmlkZW50aXR5LnYxLlJvbGVTdGF0dXNIBIgBARIoCgZpbnRlbnQYBiABKA4yEy5pZGVudGl0eS52MS5JbnRlbnRIBYgBARIrCgRraW5kGAcgASgOMhguaWRlbnRpdHkudjEuU3ViamVjdEtpbmRIBogBAUIHCgVfcGFnZUIMCgpfcGFnZV9zaXplQgoKCF9rZXl3b3JkQgcKBV90eXBlQgkKB19zdGF0dXNCCQoHX2ludGVudEIHCgVfa2luZCI6Cg1Sb2xlQ2FuZGlkYXRlEgoKAmlkGAEgASgJEgwKBG5hbWUYAiABKAkSDwoHdmVyc2lvbhgDIAEoAyKJAQoQQmluZGluZ0NhbmRpZGF0ZRIaChJyb2xlX3Blcm1pc3Npb25faWQYASABKAkSDAoEY29kZRgCIAEoCRIMCgRuYW1lGAMgASgJEhQKDHNjb3BlX2RvbWFpbhgEIAEoCRIWCg5zY29wZV9yZXF1aXJlZBgFIAEoCBIPCgd2ZXJzaW9uGAYgASgFIpUBChFMaXN0Um9sZXNSZXNwb25zZRIuCgpjYW5kaWRhdGVzGAUgAygLMhouaWRlbnRpdHkudjEuUm9sZUNhbmRpZGF0ZRIgCgVyb2xlcxgBIAMoCzIRLmlkZW50aXR5LnYxLlJvbGUSDQoFdG90YWwYAiABKAMSDAoEcGFnZRgDIAEoBRIRCglwYWdlX3NpemUYBCABKAUiHAoOR2V0Um9sZVJlcXVlc3QSCgoCaWQYASABKAkiMgoPR2V0Um9sZVJlc3BvbnNlEh8KBHJvbGUYASABKAsyES5pZGVudGl0eS52MS5Sb2xlIksKEUNyZWF0ZVJvbGVSZXF1ZXN0EgwKBG5hbWUYASABKAkSGAoLZGVzY3JpcHRpb24YAiABKAlIAIgBAUIOCgxfZGVzY3JpcHRpb24iNQoSQ3JlYXRlUm9sZVJlc3BvbnNlEh8KBHJvbGUYASABKAsyES5pZGVudGl0eS52MS5Sb2xlInIKEFVwZGF0ZVJvbGVDaGFuZ2USGAoQZXhwZWN0ZWRfdmVyc2lvbhgBIAEoAxIRCgRuYW1lGAIgASgJSACIAQESGAoLZGVzY3JpcHRpb24YAyABKAlIAYgBAUIHCgVfbmFtZUIOCgxfZGVzY3JpcHRpb24iTgoRVXBkYXRlUm9sZVJlcXVlc3QSCgoCaWQYASABKAkSLQoGY2hhbmdlGAIgASgLMh0uaWRlbnRpdHkudjEuVXBkYXRlUm9sZUNoYW5nZSI1ChJVcGRhdGVSb2xlUmVzcG9uc2USHwoEcm9sZRgBIAEoCzIRLmlkZW50aXR5LnYxLlJvbGUitgEKGUdldFJvbGVQZXJtaXNzaW9uc1JlcXVlc3QSCgoCaWQYASABKAkSKAoGaW50ZW50GAIgASgOMhMuaWRlbnRpdHkudjEuSW50ZW50SACIAQESFQoIZ3JhbnRfaWQYAyABKAlIAYgBARIrCgRraW5kGAQgASgOMhguaWRlbnRpdHkudjEuU3ViamVjdEtpbmRIAogBAUIJCgdfaW50ZW50QgsKCV9ncmFudF9pZEIHCgVfa2luZCKFAgoaR2V0Um9sZVBlcm1pc3Npb25zUmVzcG9uc2USJAoEcm9sZRgBIAEoCzIRLmlkZW50aXR5LnYxLlJvbGVIAIgBARIyCgljYW5kaWRhdGUYBCABKAsyGi5pZGVudGl0eS52MS5Sb2xlQ2FuZGlkYXRlSAGIAQESMQoKY2FuZGlkYXRlcxgFIAMoCzIdLmlkZW50aXR5LnYxLkJpbmRpbmdDYW5kaWRhdGUSLAoLcGVybWlzc2lvbnMYAiADKAsyFy5pZGVudGl0eS52MS5QZXJtaXNzaW9uEhUKDXJldGlyZWRfY29kZXMYAyADKAlCBwoFX3JvbGVCDAoKX2NhbmRpZGF0ZSJ1ChhTZXRSb2xlUGVybWlzc2lvbnNDaGFuZ2USGAoQZXhwZWN0ZWRfdmVyc2lvbhgBIAEoAxIYChBwZXJtaXNzaW9uX2NvZGVzGAIgAygJEg4KBnJlYXNvbhgDIAEoCRIVCg1wcmV2aWV3X3Rva2VuGAQgASgJIl4KGVNldFJvbGVQZXJtaXNzaW9uc1JlcXVlc3QSCgoCaWQYASABKAkSNQoGY2hhbmdlGAIgASgLMiUuaWRlbnRpdHkudjEuU2V0Um9sZVBlcm1pc3Npb25zQ2hhbmdlImsKGlNldFJvbGVQZXJtaXNzaW9uc1Jlc3BvbnNlEh8KBHJvbGUYASABKAsyES5pZGVudGl0eS52MS5Sb2xlEiwKC3Blcm1pc3Npb25zGAIgAygLMhcuaWRlbnRpdHkudjEuUGVybWlzc2lvbiI4Cg5Db3B5Um9sZUNoYW5nZRIYChBleHBlY3RlZF92ZXJzaW9uGAEgASgDEgwKBG5hbWUYAiABKAkiSgoPQ29weVJvbGVSZXF1ZXN0EgoKAmlkGAEgASgJEisKBmNoYW5nZRgCIAEoCzIbLmlkZW50aXR5LnYxLkNvcHlSb2xlQ2hhbmdlIjMKEENvcHlSb2xlUmVzcG9uc2USHwoEcm9sZRgBIAEoCzIRLmlkZW50aXR5LnYxLlJvbGUiUwoQRW5hYmxlUm9sZUNoYW5nZRIYChBleHBlY3RlZF92ZXJzaW9uGAEgASgDEg4KBnJlYXNvbhgCIAEoCRIVCg1wcmV2aWV3X3Rva2VuGAMgASgJIk4KEUVuYWJsZVJvbGVSZXF1ZXN0EgoKAmlkGAEgASgJEi0KBmNoYW5nZRgCIAEoCzIdLmlkZW50aXR5LnYxLkVuYWJsZVJvbGVDaGFuZ2UiNQoSRW5hYmxlUm9sZVJlc3BvbnNlEh8KBHJvbGUYASABKAsyES5pZGVudGl0eS52MS5Sb2xlIlQKEURpc2FibGVSb2xlQ2hhbmdlEhgKEGV4cGVjdGVkX3ZlcnNpb24YASABKAMSDgoGcmVhc29uGAIgASgJEhUKDXByZXZpZXdfdG9rZW4YAyABKAkiUAoSRGlzYWJsZVJvbGVSZXF1ZXN0EgoKAmlkGAEgASgJEi4KBmNoYW5nZRgCIAEoCzIeLmlkZW50aXR5LnYxLkRpc2FibGVSb2xlQ2hhbmdlIjYKE0Rpc2FibGVSb2xlUmVzcG9uc2USHwoEcm9sZRgBIAEoCzIRLmlkZW50aXR5LnYxLlJvbGUiUwoQRGVsZXRlUm9sZUNoYW5nZRIYChBleHBlY3RlZF92ZXJzaW9uGAEgASgDEg4KBnJlYXNvbhgCIAEoCRIVCg1wcmV2aWV3X3Rva2VuGAMgASgJIk4KEURlbGV0ZVJvbGVSZXF1ZXN0EgoKAmlkGAEgASgJEi0KBmNoYW5nZRgCIAEoCzIdLmlkZW50aXR5LnYxLkRlbGV0ZVJvbGVDaGFuZ2UiOQoSRGVsZXRlUm9sZVJlc3BvbnNlEhIKCmRlbGV0ZWRfaWQYASABKAkSDwoHdmVyc2lvbhgCIAEoAypSCghSb2xlVHlwZRIZChVST0xFX1RZUEVfVU5TUEVDSUZJRUQQABIVChFST0xFX1RZUEVfQlVJTFRJThABEhQKEFJPTEVfVFlQRV9DVVNUT00QAip1CgpSb2xlU3RhdHVzEhsKF1JPTEVfU1RBVFVTX1VOU1BFQ0lGSUVEEAASFwoTUk9MRV9TVEFUVVNfRU5BQkxFRBABEhgKFFJPTEVfU1RBVFVTX0RJU0FCTEVEEAISFwoTUk9MRV9TVEFUVVNfREVMRVRFRBADMroJCgtSb2xlU2VydmljZRJhCglMaXN0Um9sZXMSHS5pZGVudGl0eS52MS5MaXN0Um9sZXNSZXF1ZXN0Gh4uaWRlbnRpdHkudjEuTGlzdFJvbGVzUmVzcG9uc2UiFYLT5JMCDxINL2FwaS92MS9yb2xlcxJgCgdHZXRSb2xlEhsuaWRlbnRpdHkudjEuR2V0Um9sZVJlcXVlc3QaHC5pZGVudGl0eS52MS5HZXRSb2xlUmVzcG9uc2UiGoLT5JMCFBISL2FwaS92MS9yb2xlcy97aWR9EmcKCkNyZWF0ZVJvbGUSHi5pZGVudGl0eS52MS5DcmVhdGVSb2xlUmVxdWVzdBofLmlkZW50aXR5LnYxLkNyZWF0ZVJvbGVSZXNwb25zZSIYgtPkkwISOgEqIg0vYXBpL3YxL3JvbGVzEnEKClVwZGF0ZVJvbGUSHi5pZGVudGl0eS52MS5VcGRhdGVSb2xlUmVxdWVzdBofLmlkZW50aXR5LnYxLlVwZGF0ZVJvbGVSZXNwb25zZSIigtPkkwIcOgZjaGFuZ2UyEi9hcGkvdjEvcm9sZXMve2lkfRKNAQoSR2V0Um9sZVBlcm1pc3Npb25zEiYuaWRlbnRpdHkudjEuR2V0Um9sZVBlcm1pc3Npb25zUmVxdWVzdBonLmlkZW50aXR5LnYxLkdldFJvbGVQZXJtaXNzaW9uc1Jlc3BvbnNlIiaC0+STAiASHi9hcGkvdjEvcm9sZXMve2lkfS9wZXJtaXNzaW9ucxKVAQoSU2V0Um9sZVBlcm1pc3Npb25zEiYuaWRlbnRpdHkudjEuU2V0Um9sZVBlcm1pc3Npb25zUmVxdWVzdBonLmlkZW50aXR5LnYxLlNldFJvbGVQZXJtaXNzaW9uc1Jlc3BvbnNlIi6C0+STAig6BmNoYW5nZRoeL2FwaS92MS9yb2xlcy97aWR9L3Blcm1pc3Npb25zEnAKCENvcHlSb2xlEhwuaWRlbnRpdHkudjEuQ29weVJvbGVSZXF1ZXN0Gh0uaWRlbnRpdHkudjEuQ29weVJvbGVSZXNwb25zZSIngtPkkwIhOgZjaGFuZ2UiFy9hcGkvdjEvcm9sZXMve2lkfS9jb3B5EngKCkVuYWJsZVJvbGUSHi5pZGVudGl0eS52MS5FbmFibGVSb2xlUmVxdWVzdBofLmlkZW50aXR5LnYxLkVuYWJsZVJvbGVSZXNwb25zZSIpgtPkkwIjOgZjaGFuZ2UiGS9hcGkvdjEvcm9sZXMve2lkfS9lbmFibGUSfAoLRGlzYWJsZVJvbGUSHy5pZGVudGl0eS52MS5EaXNhYmxlUm9sZVJlcXVlc3QaIC5pZGVudGl0eS52MS5EaXNhYmxlUm9sZVJlc3BvbnNlIiqC0+STAiQ6BmNoYW5nZSIaL2FwaS92MS9yb2xlcy97aWR9L2Rpc2FibGUSeAoKRGVsZXRlUm9sZRIeLmlkZW50aXR5LnYxLkRlbGV0ZVJvbGVSZXF1ZXN0Gh8uaWRlbnRpdHkudjEuRGVsZXRlUm9sZVJlc3BvbnNlIimC0+STAiM6BmNoYW5nZSIZL2FwaS92MS9yb2xlcy97aWR9L2RlbGV0ZUIvWi1zdG9uZS1saW5rcy9zZXJ2ZXIvZ2VuL2lkZW50aXR5L3YxO2lkZW50aXR5djFiBnByb3RvMw", [file_google_api_annotations, file_google_protobuf_timestamp, file_identity_v1_permission, file_identity_v1_scope]);
 
 /**
  * @generated from message identity.v1.RoleRef
@@ -112,6 +114,11 @@ export type Role = Message<"identity.v1.Role"> & {
    * @generated from field: google.protobuf.Timestamp updated_at = 13;
    */
   updatedAt?: Timestamp | undefined;
+
+  /**
+   * @generated from field: repeated string allowed_actions = 14;
+   */
+  allowedActions: string[];
 };
 
 /**
@@ -149,6 +156,16 @@ export type ListRolesRequest = Message<"identity.v1.ListRolesRequest"> & {
    * @generated from field: optional identity.v1.RoleStatus status = 5;
    */
   status?: RoleStatus | undefined;
+
+  /**
+   * @generated from field: optional identity.v1.Intent intent = 6;
+   */
+  intent?: Intent | undefined;
+
+  /**
+   * @generated from field: optional identity.v1.SubjectKind kind = 7;
+   */
+  kind?: SubjectKind | undefined;
 };
 
 /**
@@ -159,9 +176,83 @@ export const ListRolesRequestSchema: GenMessage<ListRolesRequest> = /*@__PURE__*
   messageDesc(file_identity_v1_role, 2);
 
 /**
+ * @generated from message identity.v1.RoleCandidate
+ */
+export type RoleCandidate = Message<"identity.v1.RoleCandidate"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: string name = 2;
+   */
+  name: string;
+
+  /**
+   * @generated from field: int64 version = 3;
+   */
+  version: bigint;
+};
+
+/**
+ * Describes the message identity.v1.RoleCandidate.
+ * Use `create(RoleCandidateSchema)` to create a new message.
+ */
+export const RoleCandidateSchema: GenMessage<RoleCandidate> = /*@__PURE__*/
+  messageDesc(file_identity_v1_role, 3);
+
+/**
+ * @generated from message identity.v1.BindingCandidate
+ */
+export type BindingCandidate = Message<"identity.v1.BindingCandidate"> & {
+  /**
+   * @generated from field: string role_permission_id = 1;
+   */
+  rolePermissionId: string;
+
+  /**
+   * @generated from field: string code = 2;
+   */
+  code: string;
+
+  /**
+   * @generated from field: string name = 3;
+   */
+  name: string;
+
+  /**
+   * @generated from field: string scope_domain = 4;
+   */
+  scopeDomain: string;
+
+  /**
+   * @generated from field: bool scope_required = 5;
+   */
+  scopeRequired: boolean;
+
+  /**
+   * @generated from field: int32 version = 6;
+   */
+  version: number;
+};
+
+/**
+ * Describes the message identity.v1.BindingCandidate.
+ * Use `create(BindingCandidateSchema)` to create a new message.
+ */
+export const BindingCandidateSchema: GenMessage<BindingCandidate> = /*@__PURE__*/
+  messageDesc(file_identity_v1_role, 4);
+
+/**
  * @generated from message identity.v1.ListRolesResponse
  */
 export type ListRolesResponse = Message<"identity.v1.ListRolesResponse"> & {
+  /**
+   * @generated from field: repeated identity.v1.RoleCandidate candidates = 5;
+   */
+  candidates: RoleCandidate[];
+
   /**
    * @generated from field: repeated identity.v1.Role roles = 1;
    */
@@ -188,7 +279,7 @@ export type ListRolesResponse = Message<"identity.v1.ListRolesResponse"> & {
  * Use `create(ListRolesResponseSchema)` to create a new message.
  */
 export const ListRolesResponseSchema: GenMessage<ListRolesResponse> = /*@__PURE__*/
-  messageDesc(file_identity_v1_role, 3);
+  messageDesc(file_identity_v1_role, 5);
 
 /**
  * @generated from message identity.v1.GetRoleRequest
@@ -205,7 +296,7 @@ export type GetRoleRequest = Message<"identity.v1.GetRoleRequest"> & {
  * Use `create(GetRoleRequestSchema)` to create a new message.
  */
 export const GetRoleRequestSchema: GenMessage<GetRoleRequest> = /*@__PURE__*/
-  messageDesc(file_identity_v1_role, 4);
+  messageDesc(file_identity_v1_role, 6);
 
 /**
  * @generated from message identity.v1.GetRoleResponse
@@ -222,7 +313,7 @@ export type GetRoleResponse = Message<"identity.v1.GetRoleResponse"> & {
  * Use `create(GetRoleResponseSchema)` to create a new message.
  */
 export const GetRoleResponseSchema: GenMessage<GetRoleResponse> = /*@__PURE__*/
-  messageDesc(file_identity_v1_role, 5);
+  messageDesc(file_identity_v1_role, 7);
 
 /**
  * @generated from message identity.v1.CreateRoleRequest
@@ -244,7 +335,7 @@ export type CreateRoleRequest = Message<"identity.v1.CreateRoleRequest"> & {
  * Use `create(CreateRoleRequestSchema)` to create a new message.
  */
 export const CreateRoleRequestSchema: GenMessage<CreateRoleRequest> = /*@__PURE__*/
-  messageDesc(file_identity_v1_role, 6);
+  messageDesc(file_identity_v1_role, 8);
 
 /**
  * @generated from message identity.v1.CreateRoleResponse
@@ -261,7 +352,7 @@ export type CreateRoleResponse = Message<"identity.v1.CreateRoleResponse"> & {
  * Use `create(CreateRoleResponseSchema)` to create a new message.
  */
 export const CreateRoleResponseSchema: GenMessage<CreateRoleResponse> = /*@__PURE__*/
-  messageDesc(file_identity_v1_role, 7);
+  messageDesc(file_identity_v1_role, 9);
 
 /**
  * @generated from message identity.v1.UpdateRoleChange
@@ -288,7 +379,7 @@ export type UpdateRoleChange = Message<"identity.v1.UpdateRoleChange"> & {
  * Use `create(UpdateRoleChangeSchema)` to create a new message.
  */
 export const UpdateRoleChangeSchema: GenMessage<UpdateRoleChange> = /*@__PURE__*/
-  messageDesc(file_identity_v1_role, 8);
+  messageDesc(file_identity_v1_role, 10);
 
 /**
  * @generated from message identity.v1.UpdateRoleRequest
@@ -310,7 +401,7 @@ export type UpdateRoleRequest = Message<"identity.v1.UpdateRoleRequest"> & {
  * Use `create(UpdateRoleRequestSchema)` to create a new message.
  */
 export const UpdateRoleRequestSchema: GenMessage<UpdateRoleRequest> = /*@__PURE__*/
-  messageDesc(file_identity_v1_role, 9);
+  messageDesc(file_identity_v1_role, 11);
 
 /**
  * @generated from message identity.v1.UpdateRoleResponse
@@ -327,7 +418,7 @@ export type UpdateRoleResponse = Message<"identity.v1.UpdateRoleResponse"> & {
  * Use `create(UpdateRoleResponseSchema)` to create a new message.
  */
 export const UpdateRoleResponseSchema: GenMessage<UpdateRoleResponse> = /*@__PURE__*/
-  messageDesc(file_identity_v1_role, 10);
+  messageDesc(file_identity_v1_role, 12);
 
 /**
  * @generated from message identity.v1.GetRolePermissionsRequest
@@ -337,6 +428,21 @@ export type GetRolePermissionsRequest = Message<"identity.v1.GetRolePermissionsR
    * @generated from field: string id = 1;
    */
   id: string;
+
+  /**
+   * @generated from field: optional identity.v1.Intent intent = 2;
+   */
+  intent?: Intent | undefined;
+
+  /**
+   * @generated from field: optional string grant_id = 3;
+   */
+  grantId?: string | undefined;
+
+  /**
+   * @generated from field: optional identity.v1.SubjectKind kind = 4;
+   */
+  kind?: SubjectKind | undefined;
 };
 
 /**
@@ -344,16 +450,26 @@ export type GetRolePermissionsRequest = Message<"identity.v1.GetRolePermissionsR
  * Use `create(GetRolePermissionsRequestSchema)` to create a new message.
  */
 export const GetRolePermissionsRequestSchema: GenMessage<GetRolePermissionsRequest> = /*@__PURE__*/
-  messageDesc(file_identity_v1_role, 11);
+  messageDesc(file_identity_v1_role, 13);
 
 /**
  * @generated from message identity.v1.GetRolePermissionsResponse
  */
 export type GetRolePermissionsResponse = Message<"identity.v1.GetRolePermissionsResponse"> & {
   /**
-   * @generated from field: identity.v1.Role role = 1;
+   * @generated from field: optional identity.v1.Role role = 1;
    */
   role?: Role | undefined;
+
+  /**
+   * @generated from field: optional identity.v1.RoleCandidate candidate = 4;
+   */
+  candidate?: RoleCandidate | undefined;
+
+  /**
+   * @generated from field: repeated identity.v1.BindingCandidate candidates = 5;
+   */
+  candidates: BindingCandidate[];
 
   /**
    * @generated from field: repeated identity.v1.Permission permissions = 2;
@@ -371,7 +487,7 @@ export type GetRolePermissionsResponse = Message<"identity.v1.GetRolePermissions
  * Use `create(GetRolePermissionsResponseSchema)` to create a new message.
  */
 export const GetRolePermissionsResponseSchema: GenMessage<GetRolePermissionsResponse> = /*@__PURE__*/
-  messageDesc(file_identity_v1_role, 12);
+  messageDesc(file_identity_v1_role, 14);
 
 /**
  * @generated from message identity.v1.SetRolePermissionsChange
@@ -403,7 +519,7 @@ export type SetRolePermissionsChange = Message<"identity.v1.SetRolePermissionsCh
  * Use `create(SetRolePermissionsChangeSchema)` to create a new message.
  */
 export const SetRolePermissionsChangeSchema: GenMessage<SetRolePermissionsChange> = /*@__PURE__*/
-  messageDesc(file_identity_v1_role, 13);
+  messageDesc(file_identity_v1_role, 15);
 
 /**
  * @generated from message identity.v1.SetRolePermissionsRequest
@@ -425,7 +541,7 @@ export type SetRolePermissionsRequest = Message<"identity.v1.SetRolePermissionsR
  * Use `create(SetRolePermissionsRequestSchema)` to create a new message.
  */
 export const SetRolePermissionsRequestSchema: GenMessage<SetRolePermissionsRequest> = /*@__PURE__*/
-  messageDesc(file_identity_v1_role, 14);
+  messageDesc(file_identity_v1_role, 16);
 
 /**
  * @generated from message identity.v1.SetRolePermissionsResponse
@@ -447,7 +563,7 @@ export type SetRolePermissionsResponse = Message<"identity.v1.SetRolePermissions
  * Use `create(SetRolePermissionsResponseSchema)` to create a new message.
  */
 export const SetRolePermissionsResponseSchema: GenMessage<SetRolePermissionsResponse> = /*@__PURE__*/
-  messageDesc(file_identity_v1_role, 15);
+  messageDesc(file_identity_v1_role, 17);
 
 /**
  * @generated from message identity.v1.CopyRoleChange
@@ -469,7 +585,7 @@ export type CopyRoleChange = Message<"identity.v1.CopyRoleChange"> & {
  * Use `create(CopyRoleChangeSchema)` to create a new message.
  */
 export const CopyRoleChangeSchema: GenMessage<CopyRoleChange> = /*@__PURE__*/
-  messageDesc(file_identity_v1_role, 16);
+  messageDesc(file_identity_v1_role, 18);
 
 /**
  * @generated from message identity.v1.CopyRoleRequest
@@ -491,7 +607,7 @@ export type CopyRoleRequest = Message<"identity.v1.CopyRoleRequest"> & {
  * Use `create(CopyRoleRequestSchema)` to create a new message.
  */
 export const CopyRoleRequestSchema: GenMessage<CopyRoleRequest> = /*@__PURE__*/
-  messageDesc(file_identity_v1_role, 17);
+  messageDesc(file_identity_v1_role, 19);
 
 /**
  * @generated from message identity.v1.CopyRoleResponse
@@ -508,7 +624,7 @@ export type CopyRoleResponse = Message<"identity.v1.CopyRoleResponse"> & {
  * Use `create(CopyRoleResponseSchema)` to create a new message.
  */
 export const CopyRoleResponseSchema: GenMessage<CopyRoleResponse> = /*@__PURE__*/
-  messageDesc(file_identity_v1_role, 18);
+  messageDesc(file_identity_v1_role, 20);
 
 /**
  * @generated from message identity.v1.EnableRoleChange
@@ -535,7 +651,7 @@ export type EnableRoleChange = Message<"identity.v1.EnableRoleChange"> & {
  * Use `create(EnableRoleChangeSchema)` to create a new message.
  */
 export const EnableRoleChangeSchema: GenMessage<EnableRoleChange> = /*@__PURE__*/
-  messageDesc(file_identity_v1_role, 19);
+  messageDesc(file_identity_v1_role, 21);
 
 /**
  * @generated from message identity.v1.EnableRoleRequest
@@ -557,7 +673,7 @@ export type EnableRoleRequest = Message<"identity.v1.EnableRoleRequest"> & {
  * Use `create(EnableRoleRequestSchema)` to create a new message.
  */
 export const EnableRoleRequestSchema: GenMessage<EnableRoleRequest> = /*@__PURE__*/
-  messageDesc(file_identity_v1_role, 20);
+  messageDesc(file_identity_v1_role, 22);
 
 /**
  * @generated from message identity.v1.EnableRoleResponse
@@ -574,7 +690,7 @@ export type EnableRoleResponse = Message<"identity.v1.EnableRoleResponse"> & {
  * Use `create(EnableRoleResponseSchema)` to create a new message.
  */
 export const EnableRoleResponseSchema: GenMessage<EnableRoleResponse> = /*@__PURE__*/
-  messageDesc(file_identity_v1_role, 21);
+  messageDesc(file_identity_v1_role, 23);
 
 /**
  * @generated from message identity.v1.DisableRoleChange
@@ -601,7 +717,7 @@ export type DisableRoleChange = Message<"identity.v1.DisableRoleChange"> & {
  * Use `create(DisableRoleChangeSchema)` to create a new message.
  */
 export const DisableRoleChangeSchema: GenMessage<DisableRoleChange> = /*@__PURE__*/
-  messageDesc(file_identity_v1_role, 22);
+  messageDesc(file_identity_v1_role, 24);
 
 /**
  * @generated from message identity.v1.DisableRoleRequest
@@ -623,7 +739,7 @@ export type DisableRoleRequest = Message<"identity.v1.DisableRoleRequest"> & {
  * Use `create(DisableRoleRequestSchema)` to create a new message.
  */
 export const DisableRoleRequestSchema: GenMessage<DisableRoleRequest> = /*@__PURE__*/
-  messageDesc(file_identity_v1_role, 23);
+  messageDesc(file_identity_v1_role, 25);
 
 /**
  * @generated from message identity.v1.DisableRoleResponse
@@ -640,7 +756,7 @@ export type DisableRoleResponse = Message<"identity.v1.DisableRoleResponse"> & {
  * Use `create(DisableRoleResponseSchema)` to create a new message.
  */
 export const DisableRoleResponseSchema: GenMessage<DisableRoleResponse> = /*@__PURE__*/
-  messageDesc(file_identity_v1_role, 24);
+  messageDesc(file_identity_v1_role, 26);
 
 /**
  * @generated from message identity.v1.DeleteRoleChange
@@ -667,7 +783,7 @@ export type DeleteRoleChange = Message<"identity.v1.DeleteRoleChange"> & {
  * Use `create(DeleteRoleChangeSchema)` to create a new message.
  */
 export const DeleteRoleChangeSchema: GenMessage<DeleteRoleChange> = /*@__PURE__*/
-  messageDesc(file_identity_v1_role, 25);
+  messageDesc(file_identity_v1_role, 27);
 
 /**
  * @generated from message identity.v1.DeleteRoleRequest
@@ -689,7 +805,7 @@ export type DeleteRoleRequest = Message<"identity.v1.DeleteRoleRequest"> & {
  * Use `create(DeleteRoleRequestSchema)` to create a new message.
  */
 export const DeleteRoleRequestSchema: GenMessage<DeleteRoleRequest> = /*@__PURE__*/
-  messageDesc(file_identity_v1_role, 26);
+  messageDesc(file_identity_v1_role, 28);
 
 /**
  * @generated from message identity.v1.DeleteRoleResponse
@@ -711,7 +827,7 @@ export type DeleteRoleResponse = Message<"identity.v1.DeleteRoleResponse"> & {
  * Use `create(DeleteRoleResponseSchema)` to create a new message.
  */
 export const DeleteRoleResponseSchema: GenMessage<DeleteRoleResponse> = /*@__PURE__*/
-  messageDesc(file_identity_v1_role, 27);
+  messageDesc(file_identity_v1_role, 29);
 
 /**
  * @generated from enum identity.v1.RoleType

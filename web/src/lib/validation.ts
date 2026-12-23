@@ -42,7 +42,6 @@ const visibleCharacter = /(?![\u115f\u1160\u3164\uffa0\u2800])[\p{L}\p{N}\p{P}\p
 export const userSchema = z.object({
   username,
   displayName: trimmed.refine(v => length(v) <= 64 && visibleCharacter.test(v), '请输入 1–64 个字符，至少包含一个可见字符'),
-  role: z.enum(['member', 'admin']),
   email: trimmed.refine(validEmail, '请输入有效的邮箱地址，最长 254 个字符').transform(v => v.replace(/@.*/, part => part.toLowerCase())),
   phone: trimmed.refine(v => !v || /^\+?\d{7,15}$/.test(v), '请输入 7–15 位数字，可在开头加 +'),
 })

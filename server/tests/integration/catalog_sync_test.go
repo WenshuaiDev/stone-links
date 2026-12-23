@@ -20,7 +20,7 @@ func TestCatalogAtomicInstallAndReadiness(t *testing.T) {
 	def, err := domain.Freeze(nil)
 	check(t, err)
 	store := postgres.New(runtime, time.Second)
-	syncCatalog := func() error { return identity.SyncCatalog(ctx, installer, nil, nil) }
+	syncCatalog := func() error { return identity.SyncCatalog(ctx, installer, nil, nil, nil) }
 	if store.CatalogReady(ctx, def) {
 		t.Fatal("schema without catalog became ready")
 	}
@@ -61,11 +61,11 @@ func TestCatalogLifecycleAndCustomGrants(t *testing.T) {
 	ext := in.Extension{Definition: access.Module{
 		Module: "library", Version: 1,
 		Permissions: []access.Permission{
-			{Module: "library", Code: code, Name: "查阅", Version: 1, SubjectKinds: []string{access.UserKind}, Assignable: true},
+			{Module: "library", Code: code, Name: "查阅", Version: 1, SubjectKinds: []string{access.UserKind}},
 		},
 		RPCs: map[string]string{"/library.v1.Items/List": code},
 	}}
-	syncCatalog := func() error { return identity.SyncCatalog(ctx, installer, []in.Extension{ext}, nil) }
+	syncCatalog := func() error { return identity.SyncCatalog(ctx, installer, []in.Extension{ext}, nil, nil) }
 	install := func() {
 		t.Helper()
 		check(t, syncCatalog())
@@ -76,14 +76,14 @@ func TestCatalogLifecycleAndCustomGrants(t *testing.T) {
 		}
 	}
 	install()
-	f.a = f.seed("catalog-admin", domain.Admin, domain.Enabled, true)
-	f.u = f.seed("catalog-user", domain.Member, domain.Enabled, true)
+	f.a = f.seed("catalog-admin", true, domain.Enabled, true)
+	f.u = f.seed("catalog-user", false, domain.Enabled, true)
 	f.admin, f.member = f.device(f.a), f.device(f.u)
-	if slices.Contains(f.admin.Principal.Permissions, code) || len(f.admin.Principal.Permissions) != 29 || len(f.member.Principal.Permissions) != 4 {
+	if slices.Contains(f.admin.Principal.Permissions, code) || slices.Contains(f.member.Principal.Permissions, code) || !slices.Contains(f.admin.Principal.Permissions, access.GrantCreate) {
 		t.Fatal("business permission leaked into a built-in role")
 	}
 	role := f.role("查阅员", code)
-	g := f.commit(grantTo(role, f.u.ID, domain.Binding{PermissionCode: code, Mode: domain.Global})).Grant
+	g := f.commit(grantTo(role, f.u.ID)).Grant
 	assertAccess := func(want bool) {
 		t.Helper()
 		got := slices.Contains(f.auth(f.member, in.GetMe, "").Principal.Permissions, code)
@@ -96,8 +96,9 @@ func TestCatalogLifecycleAndCustomGrants(t *testing.T) {
 	assertAccess(true)
 	// Even a legitimate catalog update cannot edit a custom role or create grants.
 	for _, q := range []string{
+		"SELECT * FROM users LIMIT 0", "SELECT * FROM grants LIMIT 0", "SELECT * FROM password_tokens LIMIT 0", "SELECT * FROM grant_scope_groups LIMIT 0",
 		"UPDATE roles SET name='forged',version=version+1 WHERE type='CUSTOM'",
-		"INSERT INTO role_permissions(role_id,permission_id) SELECT r.id,p.id FROM roles r CROSS JOIN permissions p WHERE r.type='CUSTOM' AND p.code='identity.user.read'",
+		"INSERT INTO role_permissions(role_id,permission_id,introduced_version) SELECT r.id,p.id,r.version FROM roles r CROSS JOIN permissions p WHERE r.type='CUSTOM' AND p.code='identity.user.read'",
 		"UPDATE role_permissions SET retired_at=clock_timestamp() WHERE role_id IN (SELECT id FROM roles WHERE type='CUSTOM')",
 	} {
 		if installer.Exec(q).Error == nil {
@@ -135,7 +136,7 @@ func TestCatalogLifecycleAndCustomGrants(t *testing.T) {
 	f.expectCount(1, "SELECT count(*) FROM permissions WHERE code=? AND name=? AND description=? AND sort_order=42", code, p.Name, p.Description)
 	assertAccess(true)
 	for _, modules := range [][]string{nil, {"other"}, {"library", "library"}, {"identity"}, {"library", "other"}} {
-		if err := identity.SyncCatalog(ctx, installer, nil, modules); err == nil {
+		if err := identity.SyncCatalog(ctx, installer, nil, modules, nil); err == nil {
 			t.Fatalf("invalid retirement accepted %v", modules)
 		}
 	}
@@ -148,17 +149,34 @@ func TestCatalogLifecycleAndCustomGrants(t *testing.T) {
 	p.Version++
 	install()
 	assertAccess(false)
-	f.expectCount(1, `SELECT count(*) FROM grant_scope_groups sg JOIN role_permissions rp ON rp.id=sg.role_permission_id
-		JOIN permissions p ON p.id=rp.permission_id WHERE sg.grant_id=? AND rp.retired_at IS NOT NULL AND p.status='RETIRED' AND p.definition_version=1`, g.ID)
+	f.expectCount(0, "SELECT count(*) FROM grant_scope_groups WHERE grant_id=?", g.ID)
+	f.expectCount(1, `SELECT count(*) FROM role_permissions rp JOIN permissions p ON p.id=rp.permission_id
+ WHERE rp.role_id=? AND rp.retired_at IS NOT NULL AND p.status='RETIRED' AND p.definition_version=1`, role.ID)
 	f.expectCount(1, "SELECT count(*) FROM permissions WHERE code=? AND status='ACTIVE' AND definition_version=2", code)
 	p.Version--
 	if syncCatalog() == nil {
 		t.Fatal("downgrade accepted")
 	}
 	p.Version++
-	check(t, identity.SyncCatalog(ctx, installer, nil, []string{"library"}))
+	check(t, identity.SyncCatalog(ctx, installer, nil, []string{"library"}, nil))
 	install()
 	assertAccess(false)
+	// The old generation stays retired across an uninstall and reinstall.
+	configured := f.commit(in.Request{Operation: "SetRolePermissions", ID: role.ID, ExpectedVersion: role.Version, PermissionCodes: []string{code}}).Role
+	if configured.Associations[code] == role.Associations[code] {
+		t.Fatal("reopened an old generation")
+	}
+	if slices.Contains(f.auth(f.member, in.GetMe, "").Principal.Permissions, code) {
+		t.Fatal("role reconfiguration revived a grant")
+	}
+	rebind := grantTo(*configured, f.u.ID)
+	rebind.Operation = "ReplaceGrant"
+	rebind.ID = g.ID
+	rebind.ExpectedVersion = g.Version
+	result := f.commit(rebind).Grant
+	if result.AcceptedRoleVersion != configured.Version || !slices.Contains(f.auth(f.member, in.GetMe, "").Principal.Permissions, code) {
+		t.Fatal("whole role confirmation did not restore access")
+	}
 }
 
 func TestCatalogBuiltinPermissionRemoval(t *testing.T) {
@@ -169,18 +187,26 @@ func TestCatalogBuiltinPermissionRemoval(t *testing.T) {
 	next, err := domain.Freeze(nil)
 	check(t, err)
 	const removed = access.AuditSecurityRead
-	admin := next.Roles[access.AdminRole]
-	admin.Permissions = slices.DeleteFunc(admin.Permissions, func(code string) bool { return code == removed })
-	next.Roles[access.AdminRole] = admin
-	delete(next.Permissions, removed)
-	delete(next.Digests, removed)
+	var changed string
+	for _, g := range next.First {
+		r := next.Roles[g.RoleCode]
+		if slices.Contains(r.Permissions, removed) {
+			r.Permissions = slices.DeleteFunc(r.Permissions, func(code string) bool { return code == removed })
+			next.Roles[g.RoleCode] = r
+			changed = g.RoleCode
+			break
+		}
+	}
+	if changed == "" {
+		t.Fatal("test expects an initial source of security audit read")
+	}
 	next.Digest = domain.Digest(next.Catalog)
 
 	for range 2 {
-		check(t, postgres.SyncCatalog(ctx, installer, next, nil))
-		f.expectCount(2, "SELECT version FROM roles WHERE code=?", access.AdminRole)
-		f.expectCount(1, "SELECT version FROM roles WHERE code=?", access.MemberRole)
-		f.expectCount(1, "SELECT count(*) FROM role_permissions rp JOIN permissions p ON p.id=rp.permission_id WHERE p.code=? AND p.status='RETIRED' AND rp.retired_at IS NOT NULL", removed)
+		check(t, postgres.SyncCatalog(ctx, installer, next, nil, nil))
+		f.expectCount(2, "SELECT version FROM roles WHERE code=?", changed)
+		f.expectCount(0, "SELECT count(*) FROM roles WHERE code<>? AND version<>1", changed)
+		f.expectCount(1, "SELECT count(*) FROM role_permissions rp JOIN permissions p ON p.id=rp.permission_id JOIN roles r ON r.id=rp.role_id WHERE p.code=? AND r.code=? AND p.status='ACTIVE' AND rp.retired_at IS NOT NULL", removed, changed)
 		f.expectCount(2, "SELECT revision FROM authorization_state")
 		f.expectCount(1, "SELECT count(*) FROM audit_logs WHERE action='SyncCatalog'")
 	}
@@ -196,18 +222,18 @@ func TestCatalogDependencyUpgrade(t *testing.T) {
 	f.config.Extensions = []in.Extension{{Definition: access.Module{
 		Module: "library", Version: 1,
 		Permissions: []access.Permission{
-			{Module: "library", Code: read, Name: "查看", Version: 1, Assignable: true, SubjectKinds: []string{access.UserKind}},
-			{Module: "library", Code: edit, Name: "编辑", Version: 1, Assignable: true, SubjectKinds: []string{access.UserKind}, Dependencies: []string{read}},
+			{Module: "library", Code: read, Name: "查看", Version: 1, SubjectKinds: []string{access.UserKind}},
+			{Module: "library", Code: edit, Name: "编辑", Version: 1, SubjectKinds: []string{access.UserKind}, Dependencies: []string{read}},
 		}, RPCs: map[string]string{"/library.v1.Items/List": read, "/library.v1.Items/Update": edit},
 	}}}
-	syncCatalog := func() error { return identity.SyncCatalog(ctx, installer, f.config.Extensions, nil) }
+	syncCatalog := func() error { return identity.SyncCatalog(ctx, installer, f.config.Extensions, nil, nil) }
 	check(t, syncCatalog())
 	f.service = f.makeService(runtime, redisClient)
-	f.a = f.seed("dependency-admin", domain.Admin, domain.Enabled, true)
-	f.u = f.seed("dependency-user", domain.Member, domain.Enabled, true)
+	f.a = f.seed("dependency-admin", true, domain.Enabled, true)
+	f.u = f.seed("dependency-user", false, domain.Enabled, true)
 	f.admin, f.member = f.device(f.a), f.device(f.u)
 	role := f.role("查阅编辑", read, edit)
-	grant := f.commit(grantTo(role, f.u.ID, domain.Binding{PermissionCode: read, Mode: domain.Global}, domain.Binding{PermissionCode: edit, Mode: domain.Global})).Grant
+	grant := f.commit(grantTo(role, f.u.ID)).Grant
 	rev := f.revision()
 	actions := f.config.Extensions[0].Definition.Permissions
 	actions[0].RiskLevel = access.RiskHigh
@@ -241,7 +267,7 @@ func TestCatalogScopeVersionHistory(t *testing.T) {
 			m.Permissions[i].Version++
 		}
 	}
-	syncCatalog := func() error { return identity.SyncCatalog(ctx, installer, f.config.Extensions, nil) }
+	syncCatalog := func() error { return identity.SyncCatalog(ctx, installer, f.config.Extensions, nil, nil) }
 	for _, q := range []string{"DELETE FROM scope_versions WHERE FALSE", "UPDATE scope_versions SET definition_version=2 WHERE FALSE"} {
 		if installer.Exec(q).Error == nil {
 			t.Fatal("installer allowed to rewrite scope history")
@@ -264,7 +290,7 @@ func TestCatalogScopeVersionHistory(t *testing.T) {
 	if !f.service.CatalogReady(ctx) {
 		t.Fatal("versioned scope change not ready")
 	}
-	check(t, identity.SyncCatalog(ctx, installer, nil, []string{"capacity"}))
+	check(t, identity.SyncCatalog(ctx, installer, nil, []string{"capacity"}, nil))
 	advanceActions()
 	scope.Version--
 	scope.Constraints.MaximumCount = 100
@@ -280,4 +306,181 @@ func TestCatalogScopeVersionHistory(t *testing.T) {
 	if f.service.CatalogReady(ctx) || syncCatalog() == nil {
 		t.Fatal("scope digest tampering was ignored")
 	}
+}
+
+// A role name cannot make an omitted permission effective. Materialize two
+// role sets in isolation while keeping the very same session and user rows.
+func TestCatalogA03PermissionSources(t *testing.T) {
+	db, runtime, installer := newMigratedSchema(t)
+	f := newFixtureIn(t, db, runtime)
+	f.bootstrap()
+	f.u = f.seed("catalog-auditor", false, domain.Enabled, true)
+	f.member = f.device(f.u)
+	const audit = access.AuditAuthorizationRead
+	auditRole := f.role("独立授权审计", audit)
+	f.commit(grantTo(auditRole, f.u.ID))
+	trimmed, err := domain.Freeze(nil)
+	check(t, err)
+	for _, template := range trimmed.First {
+		r := trimmed.Roles[template.RoleCode]
+		r.Permissions = slices.DeleteFunc(r.Permissions, func(code string) bool { return code == audit })
+		trimmed.Roles[r.Code] = r
+	}
+	trimmed.Digest = domain.Digest(trimmed.Catalog)
+	check(t, postgres.SyncCatalog(ctx, installer, trimmed, nil, nil))
+	f.policy.Catalog = trimmed
+	f.service = f.withPorts(f.store, f.cache)
+	query := in.Request{Category: "AUDIT_CATEGORY_AUTHORIZATION"}
+	f.manage(f.admin, "ListAuthorizationAudits", query, "FORBIDDEN")
+	rows := f.manage(f.member, "ListAuthorizationAudits", query, "")
+	if len(rows.Events) == 0 {
+		t.Fatal("audit source lost")
+	}
+	f.manage(f.member, "GetAuthorizationAudit", in.Request{ID: rows.Events[0].ID}, "")
+	f.manage(f.member, "ListAuthorizationAudits", in.Request{Category: "AUDIT_CATEGORY_SECURITY"}, "FORBIDDEN")
+	// A reintroduced global action is pending confirmation for all older grants.
+	check(t, identity.SyncCatalog(ctx, installer, nil, nil, nil))
+	f.service = f.makeService(runtime, redisClient)
+	f.manage(f.admin, "ListAuthorizationAudits", query, "FORBIDDEN")
+	f.manage(f.member, "ListAuthorizationAudits", query, "")
+}
+
+func TestCatalogA02ReplaceCodeKeepingDisplayName(t *testing.T) {
+	db, runtime, installer := newMigratedSchema(t)
+	f := newFixtureIn(t, db, runtime)
+	f.bootstrap()
+	f.u = f.seed("replacement-reader", false, domain.Enabled, true)
+	f.member = f.device(f.u)
+	c, err := domain.Freeze(nil)
+	check(t, err)
+	role := access.Role{Code: "identity.first_reader", Name: "目录校核员", Permissions: []string{access.AuditSecurityRead}}
+	install := func(retire ...string) domain.Role {
+		t.Helper()
+		c.Roles[role.Code] = role
+		c.Digest = domain.Digest(c.Catalog)
+		check(t, postgres.SyncCatalog(ctx, installer, c, nil, retire))
+		f.policy.Catalog = c
+		f.service = f.withPorts(f.store, f.cache)
+		roles := f.manage(f.admin, "ListRoles", in.Request{Keyword: role.Name, Status: domain.RoleEnabled}, "").Roles
+		if len(roles) != 1 || roles[0].Code != role.Code {
+			t.Fatal("expected one current role with the original display name")
+		}
+		return roles[0]
+	}
+	old := install()
+	grant := f.commit(grantTo(old, f.u.ID)).Grant
+	canRead := func() bool {
+		return slices.Contains(f.auth(f.member, in.GetMe, "").Principal.Permissions, access.AuditSecurityRead)
+	}
+	if !canRead() {
+		t.Fatal("old grant unavailable")
+	}
+	delete(c.Roles, old.Code)
+	role.Code = "identity.replacement_reader"
+	next := install(old.Code)
+	if old.ID == next.ID || old.Associations[access.AuditSecurityRead] == next.Associations[access.AuditSecurityRead] || canRead() {
+		t.Fatal("a new role code must have independent associations and grants")
+	}
+	f.expectCount(1, "SELECT count(*) FROM roles WHERE id=? AND name=? AND status='DISABLED'", old.ID, role.Name)
+	f.expectCount(1, "SELECT count(*) FROM grants WHERE id=? AND role_id=?", grant.ID, old.ID)
+	f.commit(grantTo(next, f.u.ID))
+	if !canRead() {
+		t.Fatal("explicit grant of replacement failed")
+	}
+	check(t, identity.SyncCatalog(ctx, installer, nil, nil, []string{next.Code}))
+	f.service = f.makeService(runtime, redisClient)
+	f.manage(f.admin, "CreateRole", in.Request{Name: &role.Name}, "ROLE_NAME_TAKEN")
+}
+
+func TestCatalogA12PermanentCoverage(t *testing.T) {
+	db, runtime, installer := newMigratedSchema(t)
+	f := newFixtureIn(t, db, runtime)
+	f.bootstrap()
+	before := f.revision()
+	weakened, err := domain.Freeze(nil)
+	check(t, err)
+	// Changing the initial account template cannot grant the replacement role
+	// to existing users. The sole maintenance holder would lose the action.
+	const key = "identity.maintenance_handoff"
+	for _, template := range weakened.First {
+		r := weakened.Roles[template.RoleCode]
+		r.Permissions = slices.DeleteFunc(r.Permissions, func(code string) bool { return code == access.GrantRevoke })
+		weakened.Roles[r.Code] = r
+	}
+	weakened.Roles[key] = access.Role{Code: key, Name: "交接", Permissions: []string{access.GrantRevoke}}
+	weakened.First = append(weakened.First, access.InitialGrant{RoleCode: key})
+	weakened.Digest = domain.Digest(weakened.Catalog)
+	expect(t, postgres.SyncCatalog(ctx, installer, weakened, nil, nil), "LAST_MAINTAINER")
+	f.expectCount(before, "SELECT revision FROM authorization_state")
+	f.expectCount(0, "SELECT count(*) FROM roles WHERE code=?", key)
+	f.expectCount(0, "SELECT count(*) FROM audit_logs WHERE action='SyncCatalog'")
+	if !f.service.CatalogReady(ctx) {
+		t.Fatal("rejected transition changed readiness")
+	}
+}
+
+func TestCatalogA18RetirementAndReinstall(t *testing.T) {
+	db, runtime, installer := newMigratedSchema(t)
+	f := newFixtureIn(t, db, runtime)
+	f.bootstrap()
+	f.u = f.seed("catalog-reader", false, domain.Enabled, true)
+	f.member = f.device(f.u)
+	before := f.revision()
+	c, err := domain.Freeze(nil)
+	check(t, err)
+	const key = "identity.retirement_check"
+	c.Roles[key] = access.Role{Code: key, Name: "退役检查", Permissions: []string{access.SelfRead, access.AuditSecurityRead}}
+	c.Digest = domain.Digest(c.Catalog)
+	// A role-only addition must reuse the installed permissions and their
+	// dependencies, not delete and recreate them behind stable IDs.
+	restore := f.reject("permissions", "")
+	f.exec("CREATE TRIGGER forbid_dependency_write BEFORE INSERT OR UPDATE OR DELETE ON permission_dependencies FOR EACH ROW EXECUTE FUNCTION test_fault()")
+	for range 2 {
+		check(t, postgres.SyncCatalog(ctx, installer, c, nil, nil))
+	}
+	f.exec("DROP TRIGGER forbid_dependency_write ON permission_dependencies")
+	restore()
+	f.expectCount(0, "SELECT count(*) FROM grants WHERE role_id=(SELECT id FROM roles WHERE code=?)", key)
+	f.expectCount(before+1, "SELECT revision FROM authorization_state")
+	f.expectCount(1, "SELECT browser_min_revision FROM authorization_state")
+	f.policy.Catalog = c
+	f.service = f.withPorts(f.store, f.cache)
+	items := f.manage(f.admin, "ListRoles", in.Request{Keyword: "退役检查"}, "").Roles
+	if len(items) != 1 {
+		t.Fatal("new role not available")
+	}
+	role := items[0]
+	g := f.commit(grantTo(role, f.u.ID)).Grant
+	if !slices.Contains(f.auth(f.member, in.GetMe, "").Principal.Permissions, access.AuditSecurityRead) {
+		t.Fatal("new role not effective")
+	}
+	rev := f.revision()
+	for _, bad := range [][]string{nil, {"identity.missing"}, {key, key}, {key, "identity.missing"}} {
+		if err := identity.SyncCatalog(ctx, installer, nil, nil, bad); err == nil {
+			t.Fatal("incorrect retirement set", bad)
+		}
+		f.expectCount(rev, "SELECT revision FROM authorization_state")
+	}
+	check(t, identity.SyncCatalog(ctx, installer, nil, nil, []string{key}))
+	f.expectCount(rev+1, "SELECT browser_min_revision FROM authorization_state")
+	f.expectCount(1, "SELECT count(*) FROM roles WHERE id=? AND status='DISABLED' AND version=?", role.ID, role.Version+1)
+	f.expectCount(0, "SELECT count(*) FROM role_permissions WHERE role_id=? AND retired_at IS NULL", role.ID)
+	f.service = f.makeService(runtime, redisClient)
+	f.invalid(f.admin)
+	f.invalid(f.member)
+	f.admin = f.device(f.a)
+	f.member = f.device(f.u)
+	check(t, postgres.SyncCatalog(ctx, installer, c, nil, nil))
+	f.expectCount(rev+1, "SELECT browser_min_revision FROM authorization_state")
+	f.service = f.withPorts(f.store, f.cache)
+	f.expectCount(1, "SELECT count(*) FROM roles WHERE id=? AND status='ENABLED' AND version=?", role.ID, role.Version+2)
+	f.expectCount(int64(len(role.Associations)), "SELECT count(*) FROM role_permissions WHERE role_id=? AND introduced_version=? AND retired_at IS NULL", role.ID, role.Version+2)
+	if slices.Contains(f.auth(f.member, in.GetMe, "").Principal.Permissions, access.AuditSecurityRead) {
+		t.Fatal("reinstalled role revived an old grant")
+	}
+	detail := f.manage(f.admin, "GetGrant", in.Request{ID: g.ID}, "").Grant
+	if detail.EffectiveState != "EFFECTIVE_STATE_INCOMPLETE" || detail.AcceptedRoleVersion != role.Version {
+		t.Fatal("old grant not marked incomplete")
+	}
+	f.commit(in.Request{Operation: "RevokeGrant", ID: g.ID, ExpectedVersion: g.Version})
 }

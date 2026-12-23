@@ -28,7 +28,7 @@ type console struct {
 const (
 	readyURL    = "http://127.0.0.1:8080/readyz"
 	notReady    = "服务未就绪，请检查服务、数据库迁移、权限目录和 Redis"
-	initialized = "系统已经完成管理员初始化，请通过管理后台创建或授权其他管理员"
+	initialized = "系统已经完成首位账号初始化，请通过管理后台创建用户和绑定角色"
 )
 
 // Probe the running process in this container, including its migration,
@@ -62,7 +62,7 @@ func (a *CreateAdmin) readAccount(c console, env string, users int64) error {
 		}
 		return nil
 	}
-	fmt.Fprintf(c.prompt, "Stone Links · 创建首位平台管理员\n当前环境    %s\n当前用户数  %d\n\n", env, users)
+	fmt.Fprintf(c.prompt, "Stone Links · 创建首位维护账号\n当前环境    %s\n当前用户数  %d\n\n", env, users)
 	if a.Username == "" && a.DisplayName == "" {
 		reader := bufio.NewReader(c.input)
 		for _, field := range []struct {
@@ -84,15 +84,15 @@ func (a *CreateAdmin) readAccount(c console, env string, users int64) error {
 func (a CreateAdmin) run(ctx context.Context, service inbound.Service, env, url string, c console) error {
 	meta := inbound.Meta{RequestID: uuid.NewString()}
 	check, cancel := context.WithTimeout(ctx, 5*time.Second)
-	users, admins, err := service.Status(check)
+	users, maintainers, err := service.Status(check)
 	cancel()
 	if err != nil {
 		return errors.New(notReady)
 	}
 	if users > 0 {
 		service.RecordFailure(ctx, meta, inbound.BootstrapAdmin, "", "INVALID_USER_STATE")
-		if admins == 0 {
-			return fmt.Errorf("已有用户但没有可用管理员，请停止开通并按运维手册恢复。request_id=%s", meta.RequestID)
+		if maintainers == 0 {
+			return fmt.Errorf("已有用户但没有可用维护账号，请停止开通并按运维手册恢复。request_id=%s", meta.RequestID)
 		}
 		return fmt.Errorf("%s。request_id=%s", initialized, meta.RequestID)
 	}
@@ -119,7 +119,7 @@ func (a CreateAdmin) run(ctx context.Context, service inbound.Service, env, url 
 	if err != nil {
 		return createError(err, meta.RequestID)
 	}
-	fmt.Fprintf(c.output, "✓ 已创建用户 %s（%s）并授予平台管理员角色\n状态  已启用\n✓ 审计记录已保存\naccount_id=%s request_id=%s\n请通过管理后台登录。\n",
+	fmt.Fprintf(c.output, "✓ 已创建用户 %s（%s）并完成初始角色绑定\n状态  已启用\n✓ 审计记录已保存\naccount_id=%s request_id=%s\n请通过管理后台登录。\n",
 		user.Username, user.DisplayName, user.ID, meta.RequestID)
 	return nil
 }

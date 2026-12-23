@@ -11,22 +11,68 @@ func TestBuiltinRolesAndDependencies(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(c.Roles) != 2 || len(c.Permissions) != 29 || len(c.Scopes) != 3 {
-		t.Fatalf("got %d roles, %d actions and %d scopes", len(c.Roles), len(c.Permissions), len(c.Scopes))
-	}
-	member, admin := c.Roles[MemberRole], c.Roles[AdminRole]
-	if member.Kind != MemberKind || admin.Kind != AdminKind || len(admin.Permissions) != 25 ||
-		!slices.Equal(member.Permissions, []string{SelfRead, SelfPermissions, SelfChangePassword, SelfLogout}) {
-		t.Fatalf("unexpected roles %+v", c.Roles)
-	}
-	assignable := []string{UserRead, UserUpdate, UserCreate, UserEnable, UserDisable, UserRevokeSessions}
-	for code, p := range c.Permissions {
-		if p.Assignable != slices.Contains(assignable, code) || len(c.Digests[code]) != 64 || admin.Allows(code) == member.Allows(code) {
-			t.Fatalf("incorrect action %s", code)
+	for _, role := range c.Roles {
+		if !slices.IsSorted(role.Permissions) {
+			t.Fatal("unnormalized role")
 		}
-		if p.Assignable && code != UserRead && !slices.Equal(p.Dependencies, []string{UserRead}) {
-			t.Fatalf("missing user.read dependency for %s", code)
+		for _, code := range role.Permissions {
+			for _, dep := range c.Permissions[code].Dependencies {
+				if !slices.Contains(role.Permissions, dep) {
+					t.Fatal("dependency missing", code)
+				}
+			}
 		}
+	}
+	if c.Permissions[AuditAuthorizationRead].ProtectTarget || !c.Permissions[GrantCreate].ProtectTarget ||
+		!slices.Equal(c.Permissions[UserResetPassword].Dependencies, []string{UserRead}) {
+		t.Fatal("account-control semantics")
+	}
+	for code := range c.Permissions {
+		if len(c.Digests[code]) != 64 {
+			t.Fatal("missing semantic digest", code)
+		}
+	}
+}
+
+func TestSharedAndUnassignedActions(t *testing.T) {
+	m := optionalModule("alpha")
+	roles := append(builtinRoles(), Role{Code: "alpha.reader", Name: "读者", Permissions: []string{AuditAuthorizationRead, "alpha.read"}},
+		Role{Code: "alpha.audit", Name: "审查员", Permissions: []string{AuditAuthorizationRead}})
+	m.Permissions = append(m.Permissions, Permission{Code: "alpha.unused", Name: "未分配", Module: "alpha", Version: 1, SubjectKinds: []string{UserKind}})
+	c, err := build([]Module{identityModule(), m}, roles)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, r := range c.Roles {
+		if slices.Contains(r.Permissions, "alpha.unused") {
+			t.Fatal("unused permission assigned")
+		}
+	}
+	for _, r := range roles {
+		slices.Reverse(r.Permissions)
+	}
+	slices.Reverse(roles)
+	reordered, err := build([]Module{identityModule(), m}, roles)
+	if err != nil || reordered.Digest != c.Digest {
+		t.Fatal("ordering changed catalog", err)
+	}
+	m.Roles = []Role{{Code: "alpha.chosen", Name: "按模块装配", Permissions: []string{"alpha.read"}}}
+	selected, err := Freeze([]Module{m})
+	if err != nil || selected.Roles["alpha.chosen"].Code == "" {
+		t.Fatal("missing selected role", err)
+	}
+	m.Roles[0].Permissions = append(m.Roles[0].Permissions, "alpha.unknown")
+	if _, err := Freeze([]Module{m}); err == nil {
+		t.Fatal("truncated optional role")
+	}
+	m.Roles = nil
+	m.Permissions[0].SubjectKinds = []string{ApplicationKind}
+	if _, err := build([]Module{identityModule(), m}, roles); err == nil {
+		t.Fatal("disjoint subject kinds")
+	}
+	m.Permissions[0].Dependencies = []string{"alpha.read"}
+	if _, err := Freeze([]Module{m}); err == nil {
+		t.Fatal("cycle")
 	}
 }
 
@@ -35,7 +81,7 @@ func optionalModule(namespace string) Module {
 	return Module{
 		Module: namespace, Version: 1,
 		Permissions: []Permission{{
-			Code: code, Module: namespace, Name: "读取", Version: 1, Assignable: true, SubjectKinds: []string{UserKind},
+			Code: code, Module: namespace, Name: "读取", Version: 1, SubjectKinds: []string{UserKind},
 		}},
 		RPCs: map[string]string{"/" + namespace + ".v1.Data/Get": code},
 	}
@@ -52,47 +98,56 @@ func TestSelectedModulesAreIsolated(t *testing.T) {
 		t.Fatalf("assembly order changed the catalog: %v", err)
 	}
 	for _, r := range first.Roles {
-		if r.Allows("alpha.read") || r.Allows("beta.read") {
+		if slices.Contains(r.Permissions, "alpha.read") || slices.Contains(r.Permissions, "beta.read") {
 			t.Fatal("optional action granted to built-in role")
 		}
 	}
 	a.Permissions[0].SubjectKinds[0] = ApplicationKind
 	a.RPCs["/alpha.v1.Data/Get"] = "beta.read"
-	first.Roles[AdminRole].Permissions[0] = "alpha.read"
-	if first.Permissions["alpha.read"].SubjectKinds[0] != UserKind || first.RPCs["/alpha.v1.Data/Get"] != "alpha.read" || second.Roles[AdminRole].Allows("alpha.read") {
+	first.Roles[maintenanceRole].Permissions[0] = "alpha.read"
+	if first.Permissions["alpha.read"].SubjectKinds[0] != UserKind || first.RPCs["/alpha.v1.Data/Get"] != "alpha.read" || slices.Contains(second.Roles[maintenanceRole].Permissions, "alpha.read") {
 		t.Fatal("mutable input or shared built-in definitions")
 	}
 	single, err := Freeze([]Module{b})
-	if err != nil || len(single.Permissions) != 30 || single.Permissions["alpha.read"].Code != "" {
+	if err != nil || single.Permissions["alpha.read"].Code != "" {
 		t.Fatal("unselected module present", err)
 	}
 }
 
 func TestInvalidBuiltinAssignments(t *testing.T) {
-	for name, edit := range map[string]func([]Role){
-		"duplicate role":            func(r []Role) { r[1] = r[0] },
-		"duplicate name":            func(r []Role) { r[1].Name = r[0].Name },
-		"mismatched kind":           func(r []Role) { r[0].Kind = AdminKind },
-		"unknown permission":        func(r []Role) { r[1].Permissions = append(r[1].Permissions, "identity.unknown") },
-		"missing action":            func(r []Role) { r[1].Permissions = r[1].Permissions[1:] },
-		"duplicate action":          func(r []Role) { r[1].Permissions = append(r[1].Permissions, SelfRead) },
-		"unrelated business action": func(r []Role) { r[1].Permissions = append(r[1].Permissions, "alpha.read") },
-		"protected member action": func(r []Role) {
-			i := slices.Index(r[1].Permissions, UserResetPassword)
-			r[1].Permissions = slices.Delete(r[1].Permissions, i, i+1)
-			r[0].Permissions = append(r[0].Permissions, UserResetPassword)
-		},
+	for name, edit := range map[string]func(*Role){
+		"duplicate role":     func(r *Role) { r.Code = "alpha.sample" },
+		"duplicate name":     func(r *Role) { r.Name = "Cafe\u0301  Reader" },
+		"reserved namespace": func(r *Role) { r.Code = "custom.forged" },
+		"unknown permission": func(r *Role) { r.Permissions = []string{"identity.unknown"} },
+		"missing dependency": func(r *Role) { r.Permissions = []string{UserUpdate} },
+		"duplicate action":   func(r *Role) { r.Permissions = []string{UserRead, UserRead} },
 	} {
 		t.Run(name, func(t *testing.T) {
-			roles := builtinRoles()
-			edit(roles)
+			role := Role{Code: "alpha.reader", Name: "数据查阅", Permissions: []string{UserRead}}
+			edit(&role)
+			roles := append(builtinRoles(), Role{Code: "alpha.sample", Name: "Café reader", Permissions: []string{UserRead}}, role)
 			if _, err := build([]Module{identityModule(), optionalModule("alpha")}, roles); err == nil {
 				t.Fatal("unsafe role accepted")
 			}
 		})
 	}
-	if _, err := build([]Module{identityModule()}, builtinRoles()[:1]); err == nil {
-		t.Fatal("missing administrator role accepted")
+	ordinary, _ := initialGrants()
+	roles := builtinRoles()
+	for i := range roles {
+		roles[i].Permissions = slices.DeleteFunc(roles[i].Permissions, func(k string) bool { return k == GrantCreate })
+	}
+	if _, err := build([]Module{identityModule()}, roles); err == nil {
+		t.Fatal("missing maintenance action accepted")
+	}
+	roles = builtinRoles()
+	idx := slices.IndexFunc(roles, func(r Role) bool { return r.Code == ordinary[0].RoleCode })
+	roles[idx].Permissions = append(roles[idx].Permissions, AuditAuthorizationRead)
+	if _, err := build([]Module{identityModule()}, roles); err == nil {
+		t.Fatal("protected ordinary grant accepted")
+	}
+	if _, err := build([]Module{identityModule()}, slices.Delete(roles, idx, idx+1)); err == nil {
+		t.Fatal("incomplete initial roles accepted")
 	}
 }
 
@@ -106,10 +161,10 @@ func TestSemanticAndFullDigests(t *testing.T) {
 		"description": func(m Module, _ []Role) { m.Permissions[1].Description = "本人现有权限" },
 		"order":       func(m Module, _ []Role) { m.Permissions[2].SortOrder = 100 },
 		"scope name":  func(m Module, _ []Role) { m.Scopes[0].Name = "所有目标" },
-		"role":        func(_ Module, r []Role) { r[0].Name = "普通成员" },
+		"role":        func(_ Module, r []Role) { r[0].Name = "重命名样例" },
 		"assignment": func(_ Module, r []Role) {
-			r[0].Permissions = r[0].Permissions[1:]
-			r[1].Permissions = append(r[1].Permissions, SelfRead)
+			idx := slices.IndexFunc(r, func(role Role) bool { return role.Code == maintenanceRole })
+			r[idx].Permissions = append(r[idx].Permissions, SelfRead)
 		},
 	} {
 		t.Run(name, func(t *testing.T) {

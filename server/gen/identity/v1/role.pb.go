@@ -199,6 +199,7 @@ type Role struct {
 	EffectiveGrantCount int64                  `protobuf:"varint,11,opt,name=effective_grant_count,json=effectiveGrantCount,proto3" json:"effective_grant_count,omitempty"`
 	CreatedAt           *timestamppb.Timestamp `protobuf:"bytes,12,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
 	UpdatedAt           *timestamppb.Timestamp `protobuf:"bytes,13,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	AllowedActions      []string               `protobuf:"bytes,14,rep,name=allowed_actions,json=allowedActions,proto3" json:"allowed_actions,omitempty"`
 	unknownFields       protoimpl.UnknownFields
 	sizeCache           protoimpl.SizeCache
 }
@@ -324,6 +325,13 @@ func (x *Role) GetUpdatedAt() *timestamppb.Timestamp {
 	return nil
 }
 
+func (x *Role) GetAllowedActions() []string {
+	if x != nil {
+		return x.AllowedActions
+	}
+	return nil
+}
+
 type ListRolesRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Page          *int32                 `protobuf:"varint,1,opt,name=page,proto3,oneof" json:"page,omitempty"`
@@ -331,6 +339,8 @@ type ListRolesRequest struct {
 	Keyword       *string                `protobuf:"bytes,3,opt,name=keyword,proto3,oneof" json:"keyword,omitempty"`
 	Type          *RoleType              `protobuf:"varint,4,opt,name=type,proto3,enum=identity.v1.RoleType,oneof" json:"type,omitempty"`
 	Status        *RoleStatus            `protobuf:"varint,5,opt,name=status,proto3,enum=identity.v1.RoleStatus,oneof" json:"status,omitempty"`
+	Intent        *Intent                `protobuf:"varint,6,opt,name=intent,proto3,enum=identity.v1.Intent,oneof" json:"intent,omitempty"`
+	Kind          *SubjectKind           `protobuf:"varint,7,opt,name=kind,proto3,enum=identity.v1.SubjectKind,oneof" json:"kind,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -400,8 +410,167 @@ func (x *ListRolesRequest) GetStatus() RoleStatus {
 	return RoleStatus_ROLE_STATUS_UNSPECIFIED
 }
 
+func (x *ListRolesRequest) GetIntent() Intent {
+	if x != nil && x.Intent != nil {
+		return *x.Intent
+	}
+	return Intent_INTENT_UNSPECIFIED
+}
+
+func (x *ListRolesRequest) GetKind() SubjectKind {
+	if x != nil && x.Kind != nil {
+		return *x.Kind
+	}
+	return SubjectKind_SUBJECT_KIND_UNSPECIFIED
+}
+
+type RoleCandidate struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	Version       int64                  `protobuf:"varint,3,opt,name=version,proto3" json:"version,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *RoleCandidate) Reset() {
+	*x = RoleCandidate{}
+	mi := &file_identity_v1_role_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *RoleCandidate) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*RoleCandidate) ProtoMessage() {}
+
+func (x *RoleCandidate) ProtoReflect() protoreflect.Message {
+	mi := &file_identity_v1_role_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use RoleCandidate.ProtoReflect.Descriptor instead.
+func (*RoleCandidate) Descriptor() ([]byte, []int) {
+	return file_identity_v1_role_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *RoleCandidate) GetId() string {
+	if x != nil {
+		return x.Id
+	}
+	return ""
+}
+
+func (x *RoleCandidate) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *RoleCandidate) GetVersion() int64 {
+	if x != nil {
+		return x.Version
+	}
+	return 0
+}
+
+type BindingCandidate struct {
+	state            protoimpl.MessageState `protogen:"open.v1"`
+	RolePermissionId string                 `protobuf:"bytes,1,opt,name=role_permission_id,json=rolePermissionId,proto3" json:"role_permission_id,omitempty"`
+	Code             string                 `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
+	Name             string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	ScopeDomain      string                 `protobuf:"bytes,4,opt,name=scope_domain,json=scopeDomain,proto3" json:"scope_domain,omitempty"`
+	ScopeRequired    bool                   `protobuf:"varint,5,opt,name=scope_required,json=scopeRequired,proto3" json:"scope_required,omitempty"`
+	Version          int32                  `protobuf:"varint,6,opt,name=version,proto3" json:"version,omitempty"`
+	unknownFields    protoimpl.UnknownFields
+	sizeCache        protoimpl.SizeCache
+}
+
+func (x *BindingCandidate) Reset() {
+	*x = BindingCandidate{}
+	mi := &file_identity_v1_role_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BindingCandidate) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BindingCandidate) ProtoMessage() {}
+
+func (x *BindingCandidate) ProtoReflect() protoreflect.Message {
+	mi := &file_identity_v1_role_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BindingCandidate.ProtoReflect.Descriptor instead.
+func (*BindingCandidate) Descriptor() ([]byte, []int) {
+	return file_identity_v1_role_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *BindingCandidate) GetRolePermissionId() string {
+	if x != nil {
+		return x.RolePermissionId
+	}
+	return ""
+}
+
+func (x *BindingCandidate) GetCode() string {
+	if x != nil {
+		return x.Code
+	}
+	return ""
+}
+
+func (x *BindingCandidate) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *BindingCandidate) GetScopeDomain() string {
+	if x != nil {
+		return x.ScopeDomain
+	}
+	return ""
+}
+
+func (x *BindingCandidate) GetScopeRequired() bool {
+	if x != nil {
+		return x.ScopeRequired
+	}
+	return false
+}
+
+func (x *BindingCandidate) GetVersion() int32 {
+	if x != nil {
+		return x.Version
+	}
+	return 0
+}
+
 type ListRolesResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	Candidates    []*RoleCandidate       `protobuf:"bytes,5,rep,name=candidates,proto3" json:"candidates,omitempty"`
 	Roles         []*Role                `protobuf:"bytes,1,rep,name=roles,proto3" json:"roles,omitempty"`
 	Total         int64                  `protobuf:"varint,2,opt,name=total,proto3" json:"total,omitempty"`
 	Page          int32                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
@@ -412,7 +581,7 @@ type ListRolesResponse struct {
 
 func (x *ListRolesResponse) Reset() {
 	*x = ListRolesResponse{}
-	mi := &file_identity_v1_role_proto_msgTypes[3]
+	mi := &file_identity_v1_role_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -424,7 +593,7 @@ func (x *ListRolesResponse) String() string {
 func (*ListRolesResponse) ProtoMessage() {}
 
 func (x *ListRolesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_role_proto_msgTypes[3]
+	mi := &file_identity_v1_role_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -437,7 +606,14 @@ func (x *ListRolesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRolesResponse.ProtoReflect.Descriptor instead.
 func (*ListRolesResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_role_proto_rawDescGZIP(), []int{3}
+	return file_identity_v1_role_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *ListRolesResponse) GetCandidates() []*RoleCandidate {
+	if x != nil {
+		return x.Candidates
+	}
+	return nil
 }
 
 func (x *ListRolesResponse) GetRoles() []*Role {
@@ -477,7 +653,7 @@ type GetRoleRequest struct {
 
 func (x *GetRoleRequest) Reset() {
 	*x = GetRoleRequest{}
-	mi := &file_identity_v1_role_proto_msgTypes[4]
+	mi := &file_identity_v1_role_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -489,7 +665,7 @@ func (x *GetRoleRequest) String() string {
 func (*GetRoleRequest) ProtoMessage() {}
 
 func (x *GetRoleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_role_proto_msgTypes[4]
+	mi := &file_identity_v1_role_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -502,7 +678,7 @@ func (x *GetRoleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRoleRequest.ProtoReflect.Descriptor instead.
 func (*GetRoleRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_role_proto_rawDescGZIP(), []int{4}
+	return file_identity_v1_role_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *GetRoleRequest) GetId() string {
@@ -521,7 +697,7 @@ type GetRoleResponse struct {
 
 func (x *GetRoleResponse) Reset() {
 	*x = GetRoleResponse{}
-	mi := &file_identity_v1_role_proto_msgTypes[5]
+	mi := &file_identity_v1_role_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -533,7 +709,7 @@ func (x *GetRoleResponse) String() string {
 func (*GetRoleResponse) ProtoMessage() {}
 
 func (x *GetRoleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_role_proto_msgTypes[5]
+	mi := &file_identity_v1_role_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -546,7 +722,7 @@ func (x *GetRoleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRoleResponse.ProtoReflect.Descriptor instead.
 func (*GetRoleResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_role_proto_rawDescGZIP(), []int{5}
+	return file_identity_v1_role_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *GetRoleResponse) GetRole() *Role {
@@ -566,7 +742,7 @@ type CreateRoleRequest struct {
 
 func (x *CreateRoleRequest) Reset() {
 	*x = CreateRoleRequest{}
-	mi := &file_identity_v1_role_proto_msgTypes[6]
+	mi := &file_identity_v1_role_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -578,7 +754,7 @@ func (x *CreateRoleRequest) String() string {
 func (*CreateRoleRequest) ProtoMessage() {}
 
 func (x *CreateRoleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_role_proto_msgTypes[6]
+	mi := &file_identity_v1_role_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -591,7 +767,7 @@ func (x *CreateRoleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateRoleRequest.ProtoReflect.Descriptor instead.
 func (*CreateRoleRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_role_proto_rawDescGZIP(), []int{6}
+	return file_identity_v1_role_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *CreateRoleRequest) GetName() string {
@@ -617,7 +793,7 @@ type CreateRoleResponse struct {
 
 func (x *CreateRoleResponse) Reset() {
 	*x = CreateRoleResponse{}
-	mi := &file_identity_v1_role_proto_msgTypes[7]
+	mi := &file_identity_v1_role_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -629,7 +805,7 @@ func (x *CreateRoleResponse) String() string {
 func (*CreateRoleResponse) ProtoMessage() {}
 
 func (x *CreateRoleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_role_proto_msgTypes[7]
+	mi := &file_identity_v1_role_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -642,7 +818,7 @@ func (x *CreateRoleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateRoleResponse.ProtoReflect.Descriptor instead.
 func (*CreateRoleResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_role_proto_rawDescGZIP(), []int{7}
+	return file_identity_v1_role_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *CreateRoleResponse) GetRole() *Role {
@@ -663,7 +839,7 @@ type UpdateRoleChange struct {
 
 func (x *UpdateRoleChange) Reset() {
 	*x = UpdateRoleChange{}
-	mi := &file_identity_v1_role_proto_msgTypes[8]
+	mi := &file_identity_v1_role_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -675,7 +851,7 @@ func (x *UpdateRoleChange) String() string {
 func (*UpdateRoleChange) ProtoMessage() {}
 
 func (x *UpdateRoleChange) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_role_proto_msgTypes[8]
+	mi := &file_identity_v1_role_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -688,7 +864,7 @@ func (x *UpdateRoleChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateRoleChange.ProtoReflect.Descriptor instead.
 func (*UpdateRoleChange) Descriptor() ([]byte, []int) {
-	return file_identity_v1_role_proto_rawDescGZIP(), []int{8}
+	return file_identity_v1_role_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *UpdateRoleChange) GetExpectedVersion() int64 {
@@ -722,7 +898,7 @@ type UpdateRoleRequest struct {
 
 func (x *UpdateRoleRequest) Reset() {
 	*x = UpdateRoleRequest{}
-	mi := &file_identity_v1_role_proto_msgTypes[9]
+	mi := &file_identity_v1_role_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -734,7 +910,7 @@ func (x *UpdateRoleRequest) String() string {
 func (*UpdateRoleRequest) ProtoMessage() {}
 
 func (x *UpdateRoleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_role_proto_msgTypes[9]
+	mi := &file_identity_v1_role_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -747,7 +923,7 @@ func (x *UpdateRoleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateRoleRequest.ProtoReflect.Descriptor instead.
 func (*UpdateRoleRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_role_proto_rawDescGZIP(), []int{9}
+	return file_identity_v1_role_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *UpdateRoleRequest) GetId() string {
@@ -773,7 +949,7 @@ type UpdateRoleResponse struct {
 
 func (x *UpdateRoleResponse) Reset() {
 	*x = UpdateRoleResponse{}
-	mi := &file_identity_v1_role_proto_msgTypes[10]
+	mi := &file_identity_v1_role_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -785,7 +961,7 @@ func (x *UpdateRoleResponse) String() string {
 func (*UpdateRoleResponse) ProtoMessage() {}
 
 func (x *UpdateRoleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_role_proto_msgTypes[10]
+	mi := &file_identity_v1_role_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -798,7 +974,7 @@ func (x *UpdateRoleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateRoleResponse.ProtoReflect.Descriptor instead.
 func (*UpdateRoleResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_role_proto_rawDescGZIP(), []int{10}
+	return file_identity_v1_role_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *UpdateRoleResponse) GetRole() *Role {
@@ -811,13 +987,16 @@ func (x *UpdateRoleResponse) GetRole() *Role {
 type GetRolePermissionsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
+	Intent        *Intent                `protobuf:"varint,2,opt,name=intent,proto3,enum=identity.v1.Intent,oneof" json:"intent,omitempty"`
+	GrantId       *string                `protobuf:"bytes,3,opt,name=grant_id,json=grantId,proto3,oneof" json:"grant_id,omitempty"`
+	Kind          *SubjectKind           `protobuf:"varint,4,opt,name=kind,proto3,enum=identity.v1.SubjectKind,oneof" json:"kind,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *GetRolePermissionsRequest) Reset() {
 	*x = GetRolePermissionsRequest{}
-	mi := &file_identity_v1_role_proto_msgTypes[11]
+	mi := &file_identity_v1_role_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -829,7 +1008,7 @@ func (x *GetRolePermissionsRequest) String() string {
 func (*GetRolePermissionsRequest) ProtoMessage() {}
 
 func (x *GetRolePermissionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_role_proto_msgTypes[11]
+	mi := &file_identity_v1_role_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -842,7 +1021,7 @@ func (x *GetRolePermissionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRolePermissionsRequest.ProtoReflect.Descriptor instead.
 func (*GetRolePermissionsRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_role_proto_rawDescGZIP(), []int{11}
+	return file_identity_v1_role_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *GetRolePermissionsRequest) GetId() string {
@@ -852,9 +1031,32 @@ func (x *GetRolePermissionsRequest) GetId() string {
 	return ""
 }
 
+func (x *GetRolePermissionsRequest) GetIntent() Intent {
+	if x != nil && x.Intent != nil {
+		return *x.Intent
+	}
+	return Intent_INTENT_UNSPECIFIED
+}
+
+func (x *GetRolePermissionsRequest) GetGrantId() string {
+	if x != nil && x.GrantId != nil {
+		return *x.GrantId
+	}
+	return ""
+}
+
+func (x *GetRolePermissionsRequest) GetKind() SubjectKind {
+	if x != nil && x.Kind != nil {
+		return *x.Kind
+	}
+	return SubjectKind_SUBJECT_KIND_UNSPECIFIED
+}
+
 type GetRolePermissionsResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Role          *Role                  `protobuf:"bytes,1,opt,name=role,proto3" json:"role,omitempty"`
+	Role          *Role                  `protobuf:"bytes,1,opt,name=role,proto3,oneof" json:"role,omitempty"`
+	Candidate     *RoleCandidate         `protobuf:"bytes,4,opt,name=candidate,proto3,oneof" json:"candidate,omitempty"`
+	Candidates    []*BindingCandidate    `protobuf:"bytes,5,rep,name=candidates,proto3" json:"candidates,omitempty"`
 	Permissions   []*Permission          `protobuf:"bytes,2,rep,name=permissions,proto3" json:"permissions,omitempty"`
 	RetiredCodes  []string               `protobuf:"bytes,3,rep,name=retired_codes,json=retiredCodes,proto3" json:"retired_codes,omitempty"`
 	unknownFields protoimpl.UnknownFields
@@ -863,7 +1065,7 @@ type GetRolePermissionsResponse struct {
 
 func (x *GetRolePermissionsResponse) Reset() {
 	*x = GetRolePermissionsResponse{}
-	mi := &file_identity_v1_role_proto_msgTypes[12]
+	mi := &file_identity_v1_role_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -875,7 +1077,7 @@ func (x *GetRolePermissionsResponse) String() string {
 func (*GetRolePermissionsResponse) ProtoMessage() {}
 
 func (x *GetRolePermissionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_role_proto_msgTypes[12]
+	mi := &file_identity_v1_role_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -888,12 +1090,26 @@ func (x *GetRolePermissionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetRolePermissionsResponse.ProtoReflect.Descriptor instead.
 func (*GetRolePermissionsResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_role_proto_rawDescGZIP(), []int{12}
+	return file_identity_v1_role_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *GetRolePermissionsResponse) GetRole() *Role {
 	if x != nil {
 		return x.Role
+	}
+	return nil
+}
+
+func (x *GetRolePermissionsResponse) GetCandidate() *RoleCandidate {
+	if x != nil {
+		return x.Candidate
+	}
+	return nil
+}
+
+func (x *GetRolePermissionsResponse) GetCandidates() []*BindingCandidate {
+	if x != nil {
+		return x.Candidates
 	}
 	return nil
 }
@@ -924,7 +1140,7 @@ type SetRolePermissionsChange struct {
 
 func (x *SetRolePermissionsChange) Reset() {
 	*x = SetRolePermissionsChange{}
-	mi := &file_identity_v1_role_proto_msgTypes[13]
+	mi := &file_identity_v1_role_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -936,7 +1152,7 @@ func (x *SetRolePermissionsChange) String() string {
 func (*SetRolePermissionsChange) ProtoMessage() {}
 
 func (x *SetRolePermissionsChange) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_role_proto_msgTypes[13]
+	mi := &file_identity_v1_role_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -949,7 +1165,7 @@ func (x *SetRolePermissionsChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetRolePermissionsChange.ProtoReflect.Descriptor instead.
 func (*SetRolePermissionsChange) Descriptor() ([]byte, []int) {
-	return file_identity_v1_role_proto_rawDescGZIP(), []int{13}
+	return file_identity_v1_role_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *SetRolePermissionsChange) GetExpectedVersion() int64 {
@@ -990,7 +1206,7 @@ type SetRolePermissionsRequest struct {
 
 func (x *SetRolePermissionsRequest) Reset() {
 	*x = SetRolePermissionsRequest{}
-	mi := &file_identity_v1_role_proto_msgTypes[14]
+	mi := &file_identity_v1_role_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1002,7 +1218,7 @@ func (x *SetRolePermissionsRequest) String() string {
 func (*SetRolePermissionsRequest) ProtoMessage() {}
 
 func (x *SetRolePermissionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_role_proto_msgTypes[14]
+	mi := &file_identity_v1_role_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1015,7 +1231,7 @@ func (x *SetRolePermissionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetRolePermissionsRequest.ProtoReflect.Descriptor instead.
 func (*SetRolePermissionsRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_role_proto_rawDescGZIP(), []int{14}
+	return file_identity_v1_role_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *SetRolePermissionsRequest) GetId() string {
@@ -1042,7 +1258,7 @@ type SetRolePermissionsResponse struct {
 
 func (x *SetRolePermissionsResponse) Reset() {
 	*x = SetRolePermissionsResponse{}
-	mi := &file_identity_v1_role_proto_msgTypes[15]
+	mi := &file_identity_v1_role_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1054,7 +1270,7 @@ func (x *SetRolePermissionsResponse) String() string {
 func (*SetRolePermissionsResponse) ProtoMessage() {}
 
 func (x *SetRolePermissionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_role_proto_msgTypes[15]
+	mi := &file_identity_v1_role_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1067,7 +1283,7 @@ func (x *SetRolePermissionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetRolePermissionsResponse.ProtoReflect.Descriptor instead.
 func (*SetRolePermissionsResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_role_proto_rawDescGZIP(), []int{15}
+	return file_identity_v1_role_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *SetRolePermissionsResponse) GetRole() *Role {
@@ -1094,7 +1310,7 @@ type CopyRoleChange struct {
 
 func (x *CopyRoleChange) Reset() {
 	*x = CopyRoleChange{}
-	mi := &file_identity_v1_role_proto_msgTypes[16]
+	mi := &file_identity_v1_role_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1106,7 +1322,7 @@ func (x *CopyRoleChange) String() string {
 func (*CopyRoleChange) ProtoMessage() {}
 
 func (x *CopyRoleChange) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_role_proto_msgTypes[16]
+	mi := &file_identity_v1_role_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1119,7 +1335,7 @@ func (x *CopyRoleChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CopyRoleChange.ProtoReflect.Descriptor instead.
 func (*CopyRoleChange) Descriptor() ([]byte, []int) {
-	return file_identity_v1_role_proto_rawDescGZIP(), []int{16}
+	return file_identity_v1_role_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *CopyRoleChange) GetExpectedVersion() int64 {
@@ -1146,7 +1362,7 @@ type CopyRoleRequest struct {
 
 func (x *CopyRoleRequest) Reset() {
 	*x = CopyRoleRequest{}
-	mi := &file_identity_v1_role_proto_msgTypes[17]
+	mi := &file_identity_v1_role_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1158,7 +1374,7 @@ func (x *CopyRoleRequest) String() string {
 func (*CopyRoleRequest) ProtoMessage() {}
 
 func (x *CopyRoleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_role_proto_msgTypes[17]
+	mi := &file_identity_v1_role_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1171,7 +1387,7 @@ func (x *CopyRoleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CopyRoleRequest.ProtoReflect.Descriptor instead.
 func (*CopyRoleRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_role_proto_rawDescGZIP(), []int{17}
+	return file_identity_v1_role_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *CopyRoleRequest) GetId() string {
@@ -1197,7 +1413,7 @@ type CopyRoleResponse struct {
 
 func (x *CopyRoleResponse) Reset() {
 	*x = CopyRoleResponse{}
-	mi := &file_identity_v1_role_proto_msgTypes[18]
+	mi := &file_identity_v1_role_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1209,7 +1425,7 @@ func (x *CopyRoleResponse) String() string {
 func (*CopyRoleResponse) ProtoMessage() {}
 
 func (x *CopyRoleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_role_proto_msgTypes[18]
+	mi := &file_identity_v1_role_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1222,7 +1438,7 @@ func (x *CopyRoleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CopyRoleResponse.ProtoReflect.Descriptor instead.
 func (*CopyRoleResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_role_proto_rawDescGZIP(), []int{18}
+	return file_identity_v1_role_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *CopyRoleResponse) GetRole() *Role {
@@ -1243,7 +1459,7 @@ type EnableRoleChange struct {
 
 func (x *EnableRoleChange) Reset() {
 	*x = EnableRoleChange{}
-	mi := &file_identity_v1_role_proto_msgTypes[19]
+	mi := &file_identity_v1_role_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1255,7 +1471,7 @@ func (x *EnableRoleChange) String() string {
 func (*EnableRoleChange) ProtoMessage() {}
 
 func (x *EnableRoleChange) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_role_proto_msgTypes[19]
+	mi := &file_identity_v1_role_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1268,7 +1484,7 @@ func (x *EnableRoleChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnableRoleChange.ProtoReflect.Descriptor instead.
 func (*EnableRoleChange) Descriptor() ([]byte, []int) {
-	return file_identity_v1_role_proto_rawDescGZIP(), []int{19}
+	return file_identity_v1_role_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *EnableRoleChange) GetExpectedVersion() int64 {
@@ -1302,7 +1518,7 @@ type EnableRoleRequest struct {
 
 func (x *EnableRoleRequest) Reset() {
 	*x = EnableRoleRequest{}
-	mi := &file_identity_v1_role_proto_msgTypes[20]
+	mi := &file_identity_v1_role_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1314,7 +1530,7 @@ func (x *EnableRoleRequest) String() string {
 func (*EnableRoleRequest) ProtoMessage() {}
 
 func (x *EnableRoleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_role_proto_msgTypes[20]
+	mi := &file_identity_v1_role_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1327,7 +1543,7 @@ func (x *EnableRoleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnableRoleRequest.ProtoReflect.Descriptor instead.
 func (*EnableRoleRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_role_proto_rawDescGZIP(), []int{20}
+	return file_identity_v1_role_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *EnableRoleRequest) GetId() string {
@@ -1353,7 +1569,7 @@ type EnableRoleResponse struct {
 
 func (x *EnableRoleResponse) Reset() {
 	*x = EnableRoleResponse{}
-	mi := &file_identity_v1_role_proto_msgTypes[21]
+	mi := &file_identity_v1_role_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1365,7 +1581,7 @@ func (x *EnableRoleResponse) String() string {
 func (*EnableRoleResponse) ProtoMessage() {}
 
 func (x *EnableRoleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_role_proto_msgTypes[21]
+	mi := &file_identity_v1_role_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1378,7 +1594,7 @@ func (x *EnableRoleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnableRoleResponse.ProtoReflect.Descriptor instead.
 func (*EnableRoleResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_role_proto_rawDescGZIP(), []int{21}
+	return file_identity_v1_role_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *EnableRoleResponse) GetRole() *Role {
@@ -1399,7 +1615,7 @@ type DisableRoleChange struct {
 
 func (x *DisableRoleChange) Reset() {
 	*x = DisableRoleChange{}
-	mi := &file_identity_v1_role_proto_msgTypes[22]
+	mi := &file_identity_v1_role_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1411,7 +1627,7 @@ func (x *DisableRoleChange) String() string {
 func (*DisableRoleChange) ProtoMessage() {}
 
 func (x *DisableRoleChange) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_role_proto_msgTypes[22]
+	mi := &file_identity_v1_role_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1424,7 +1640,7 @@ func (x *DisableRoleChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DisableRoleChange.ProtoReflect.Descriptor instead.
 func (*DisableRoleChange) Descriptor() ([]byte, []int) {
-	return file_identity_v1_role_proto_rawDescGZIP(), []int{22}
+	return file_identity_v1_role_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *DisableRoleChange) GetExpectedVersion() int64 {
@@ -1458,7 +1674,7 @@ type DisableRoleRequest struct {
 
 func (x *DisableRoleRequest) Reset() {
 	*x = DisableRoleRequest{}
-	mi := &file_identity_v1_role_proto_msgTypes[23]
+	mi := &file_identity_v1_role_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1470,7 +1686,7 @@ func (x *DisableRoleRequest) String() string {
 func (*DisableRoleRequest) ProtoMessage() {}
 
 func (x *DisableRoleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_role_proto_msgTypes[23]
+	mi := &file_identity_v1_role_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1483,7 +1699,7 @@ func (x *DisableRoleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DisableRoleRequest.ProtoReflect.Descriptor instead.
 func (*DisableRoleRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_role_proto_rawDescGZIP(), []int{23}
+	return file_identity_v1_role_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *DisableRoleRequest) GetId() string {
@@ -1509,7 +1725,7 @@ type DisableRoleResponse struct {
 
 func (x *DisableRoleResponse) Reset() {
 	*x = DisableRoleResponse{}
-	mi := &file_identity_v1_role_proto_msgTypes[24]
+	mi := &file_identity_v1_role_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1521,7 +1737,7 @@ func (x *DisableRoleResponse) String() string {
 func (*DisableRoleResponse) ProtoMessage() {}
 
 func (x *DisableRoleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_role_proto_msgTypes[24]
+	mi := &file_identity_v1_role_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1534,7 +1750,7 @@ func (x *DisableRoleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DisableRoleResponse.ProtoReflect.Descriptor instead.
 func (*DisableRoleResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_role_proto_rawDescGZIP(), []int{24}
+	return file_identity_v1_role_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *DisableRoleResponse) GetRole() *Role {
@@ -1555,7 +1771,7 @@ type DeleteRoleChange struct {
 
 func (x *DeleteRoleChange) Reset() {
 	*x = DeleteRoleChange{}
-	mi := &file_identity_v1_role_proto_msgTypes[25]
+	mi := &file_identity_v1_role_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1567,7 +1783,7 @@ func (x *DeleteRoleChange) String() string {
 func (*DeleteRoleChange) ProtoMessage() {}
 
 func (x *DeleteRoleChange) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_role_proto_msgTypes[25]
+	mi := &file_identity_v1_role_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1580,7 +1796,7 @@ func (x *DeleteRoleChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteRoleChange.ProtoReflect.Descriptor instead.
 func (*DeleteRoleChange) Descriptor() ([]byte, []int) {
-	return file_identity_v1_role_proto_rawDescGZIP(), []int{25}
+	return file_identity_v1_role_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *DeleteRoleChange) GetExpectedVersion() int64 {
@@ -1614,7 +1830,7 @@ type DeleteRoleRequest struct {
 
 func (x *DeleteRoleRequest) Reset() {
 	*x = DeleteRoleRequest{}
-	mi := &file_identity_v1_role_proto_msgTypes[26]
+	mi := &file_identity_v1_role_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1626,7 +1842,7 @@ func (x *DeleteRoleRequest) String() string {
 func (*DeleteRoleRequest) ProtoMessage() {}
 
 func (x *DeleteRoleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_role_proto_msgTypes[26]
+	mi := &file_identity_v1_role_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1639,7 +1855,7 @@ func (x *DeleteRoleRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteRoleRequest.ProtoReflect.Descriptor instead.
 func (*DeleteRoleRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_role_proto_rawDescGZIP(), []int{26}
+	return file_identity_v1_role_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *DeleteRoleRequest) GetId() string {
@@ -1666,7 +1882,7 @@ type DeleteRoleResponse struct {
 
 func (x *DeleteRoleResponse) Reset() {
 	*x = DeleteRoleResponse{}
-	mi := &file_identity_v1_role_proto_msgTypes[27]
+	mi := &file_identity_v1_role_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1678,7 +1894,7 @@ func (x *DeleteRoleResponse) String() string {
 func (*DeleteRoleResponse) ProtoMessage() {}
 
 func (x *DeleteRoleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_role_proto_msgTypes[27]
+	mi := &file_identity_v1_role_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1691,7 +1907,7 @@ func (x *DeleteRoleResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteRoleResponse.ProtoReflect.Descriptor instead.
 func (*DeleteRoleResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_role_proto_rawDescGZIP(), []int{27}
+	return file_identity_v1_role_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *DeleteRoleResponse) GetDeletedId() string {
@@ -1712,11 +1928,11 @@ var File_identity_v1_role_proto protoreflect.FileDescriptor
 
 const file_identity_v1_role_proto_rawDesc = "" +
 	"\n" +
-	"\x16identity/v1/role.proto\x12\videntity.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1cidentity/v1/permission.proto\"A\n" +
+	"\x16identity/v1/role.proto\x12\videntity.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1cidentity/v1/permission.proto\x1a\x17identity/v1/scope.proto\"A\n" +
 	"\aRoleRef\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04code\x18\x02 \x01(\tR\x04code\x12\x12\n" +
-	"\x04name\x18\x03 \x01(\tR\x04name\"\xf1\x03\n" +
+	"\x04name\x18\x03 \x01(\tR\x04name\"\x9a\x04\n" +
 	"\x04Role\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
 	"\x04code\x18\x02 \x01(\tR\x04code\x12\x12\n" +
@@ -1734,21 +1950,40 @@ const file_identity_v1_role_proto_rawDesc = "" +
 	"\n" +
 	"created_at\x18\f \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
-	"updated_at\x18\r \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\"\x89\x02\n" +
+	"updated_at\x18\r \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12'\n" +
+	"\x0fallowed_actions\x18\x0e \x03(\tR\x0eallowedActions\"\x82\x03\n" +
 	"\x10ListRolesRequest\x12\x17\n" +
 	"\x04page\x18\x01 \x01(\x05H\x00R\x04page\x88\x01\x01\x12 \n" +
 	"\tpage_size\x18\x02 \x01(\x05H\x01R\bpageSize\x88\x01\x01\x12\x1d\n" +
 	"\akeyword\x18\x03 \x01(\tH\x02R\akeyword\x88\x01\x01\x12.\n" +
 	"\x04type\x18\x04 \x01(\x0e2\x15.identity.v1.RoleTypeH\x03R\x04type\x88\x01\x01\x124\n" +
-	"\x06status\x18\x05 \x01(\x0e2\x17.identity.v1.RoleStatusH\x04R\x06status\x88\x01\x01B\a\n" +
+	"\x06status\x18\x05 \x01(\x0e2\x17.identity.v1.RoleStatusH\x04R\x06status\x88\x01\x01\x120\n" +
+	"\x06intent\x18\x06 \x01(\x0e2\x13.identity.v1.IntentH\x05R\x06intent\x88\x01\x01\x121\n" +
+	"\x04kind\x18\a \x01(\x0e2\x18.identity.v1.SubjectKindH\x06R\x04kind\x88\x01\x01B\a\n" +
 	"\x05_pageB\f\n" +
 	"\n" +
 	"_page_sizeB\n" +
 	"\n" +
 	"\b_keywordB\a\n" +
 	"\x05_typeB\t\n" +
-	"\a_status\"\x83\x01\n" +
-	"\x11ListRolesResponse\x12'\n" +
+	"\a_statusB\t\n" +
+	"\a_intentB\a\n" +
+	"\x05_kind\"M\n" +
+	"\rRoleCandidate\x12\x0e\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12\x18\n" +
+	"\aversion\x18\x03 \x01(\x03R\aversion\"\xcc\x01\n" +
+	"\x10BindingCandidate\x12,\n" +
+	"\x12role_permission_id\x18\x01 \x01(\tR\x10rolePermissionId\x12\x12\n" +
+	"\x04code\x18\x02 \x01(\tR\x04code\x12\x12\n" +
+	"\x04name\x18\x03 \x01(\tR\x04name\x12!\n" +
+	"\fscope_domain\x18\x04 \x01(\tR\vscopeDomain\x12%\n" +
+	"\x0escope_required\x18\x05 \x01(\bR\rscopeRequired\x12\x18\n" +
+	"\aversion\x18\x06 \x01(\x05R\aversion\"\xbf\x01\n" +
+	"\x11ListRolesResponse\x12:\n" +
+	"\n" +
+	"candidates\x18\x05 \x03(\v2\x1a.identity.v1.RoleCandidateR\n" +
+	"candidates\x12'\n" +
 	"\x05roles\x18\x01 \x03(\v2\x11.identity.v1.RoleR\x05roles\x12\x14\n" +
 	"\x05total\x18\x02 \x01(\x03R\x05total\x12\x12\n" +
 	"\x04page\x18\x03 \x01(\x05R\x04page\x12\x1b\n" +
@@ -1773,13 +2008,26 @@ const file_identity_v1_role_proto_rawDesc = "" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x125\n" +
 	"\x06change\x18\x02 \x01(\v2\x1d.identity.v1.UpdateRoleChangeR\x06change\";\n" +
 	"\x12UpdateRoleResponse\x12%\n" +
-	"\x04role\x18\x01 \x01(\v2\x11.identity.v1.RoleR\x04role\"+\n" +
+	"\x04role\x18\x01 \x01(\v2\x11.identity.v1.RoleR\x04role\"\xd1\x01\n" +
 	"\x19GetRolePermissionsRequest\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\"\xa3\x01\n" +
-	"\x1aGetRolePermissionsResponse\x12%\n" +
-	"\x04role\x18\x01 \x01(\v2\x11.identity.v1.RoleR\x04role\x129\n" +
+	"\x02id\x18\x01 \x01(\tR\x02id\x120\n" +
+	"\x06intent\x18\x02 \x01(\x0e2\x13.identity.v1.IntentH\x00R\x06intent\x88\x01\x01\x12\x1e\n" +
+	"\bgrant_id\x18\x03 \x01(\tH\x01R\agrantId\x88\x01\x01\x121\n" +
+	"\x04kind\x18\x04 \x01(\x0e2\x18.identity.v1.SubjectKindH\x02R\x04kind\x88\x01\x01B\t\n" +
+	"\a_intentB\v\n" +
+	"\t_grant_idB\a\n" +
+	"\x05_kind\"\xbd\x02\n" +
+	"\x1aGetRolePermissionsResponse\x12*\n" +
+	"\x04role\x18\x01 \x01(\v2\x11.identity.v1.RoleH\x00R\x04role\x88\x01\x01\x12=\n" +
+	"\tcandidate\x18\x04 \x01(\v2\x1a.identity.v1.RoleCandidateH\x01R\tcandidate\x88\x01\x01\x12=\n" +
+	"\n" +
+	"candidates\x18\x05 \x03(\v2\x1d.identity.v1.BindingCandidateR\n" +
+	"candidates\x129\n" +
 	"\vpermissions\x18\x02 \x03(\v2\x17.identity.v1.PermissionR\vpermissions\x12#\n" +
-	"\rretired_codes\x18\x03 \x03(\tR\fretiredCodes\"\xad\x01\n" +
+	"\rretired_codes\x18\x03 \x03(\tR\fretiredCodesB\a\n" +
+	"\x05_roleB\f\n" +
+	"\n" +
+	"_candidate\"\xad\x01\n" +
 	"\x18SetRolePermissionsChange\x12)\n" +
 	"\x10expected_version\x18\x01 \x01(\x03R\x0fexpectedVersion\x12)\n" +
 	"\x10permission_codes\x18\x02 \x03(\tR\x0fpermissionCodes\x12\x16\n" +
@@ -1867,90 +2115,101 @@ func file_identity_v1_role_proto_rawDescGZIP() []byte {
 }
 
 var file_identity_v1_role_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_identity_v1_role_proto_msgTypes = make([]protoimpl.MessageInfo, 28)
+var file_identity_v1_role_proto_msgTypes = make([]protoimpl.MessageInfo, 30)
 var file_identity_v1_role_proto_goTypes = []any{
 	(RoleType)(0),                      // 0: identity.v1.RoleType
 	(RoleStatus)(0),                    // 1: identity.v1.RoleStatus
 	(*RoleRef)(nil),                    // 2: identity.v1.RoleRef
 	(*Role)(nil),                       // 3: identity.v1.Role
 	(*ListRolesRequest)(nil),           // 4: identity.v1.ListRolesRequest
-	(*ListRolesResponse)(nil),          // 5: identity.v1.ListRolesResponse
-	(*GetRoleRequest)(nil),             // 6: identity.v1.GetRoleRequest
-	(*GetRoleResponse)(nil),            // 7: identity.v1.GetRoleResponse
-	(*CreateRoleRequest)(nil),          // 8: identity.v1.CreateRoleRequest
-	(*CreateRoleResponse)(nil),         // 9: identity.v1.CreateRoleResponse
-	(*UpdateRoleChange)(nil),           // 10: identity.v1.UpdateRoleChange
-	(*UpdateRoleRequest)(nil),          // 11: identity.v1.UpdateRoleRequest
-	(*UpdateRoleResponse)(nil),         // 12: identity.v1.UpdateRoleResponse
-	(*GetRolePermissionsRequest)(nil),  // 13: identity.v1.GetRolePermissionsRequest
-	(*GetRolePermissionsResponse)(nil), // 14: identity.v1.GetRolePermissionsResponse
-	(*SetRolePermissionsChange)(nil),   // 15: identity.v1.SetRolePermissionsChange
-	(*SetRolePermissionsRequest)(nil),  // 16: identity.v1.SetRolePermissionsRequest
-	(*SetRolePermissionsResponse)(nil), // 17: identity.v1.SetRolePermissionsResponse
-	(*CopyRoleChange)(nil),             // 18: identity.v1.CopyRoleChange
-	(*CopyRoleRequest)(nil),            // 19: identity.v1.CopyRoleRequest
-	(*CopyRoleResponse)(nil),           // 20: identity.v1.CopyRoleResponse
-	(*EnableRoleChange)(nil),           // 21: identity.v1.EnableRoleChange
-	(*EnableRoleRequest)(nil),          // 22: identity.v1.EnableRoleRequest
-	(*EnableRoleResponse)(nil),         // 23: identity.v1.EnableRoleResponse
-	(*DisableRoleChange)(nil),          // 24: identity.v1.DisableRoleChange
-	(*DisableRoleRequest)(nil),         // 25: identity.v1.DisableRoleRequest
-	(*DisableRoleResponse)(nil),        // 26: identity.v1.DisableRoleResponse
-	(*DeleteRoleChange)(nil),           // 27: identity.v1.DeleteRoleChange
-	(*DeleteRoleRequest)(nil),          // 28: identity.v1.DeleteRoleRequest
-	(*DeleteRoleResponse)(nil),         // 29: identity.v1.DeleteRoleResponse
-	(*timestamppb.Timestamp)(nil),      // 30: google.protobuf.Timestamp
-	(*Permission)(nil),                 // 31: identity.v1.Permission
+	(*RoleCandidate)(nil),              // 5: identity.v1.RoleCandidate
+	(*BindingCandidate)(nil),           // 6: identity.v1.BindingCandidate
+	(*ListRolesResponse)(nil),          // 7: identity.v1.ListRolesResponse
+	(*GetRoleRequest)(nil),             // 8: identity.v1.GetRoleRequest
+	(*GetRoleResponse)(nil),            // 9: identity.v1.GetRoleResponse
+	(*CreateRoleRequest)(nil),          // 10: identity.v1.CreateRoleRequest
+	(*CreateRoleResponse)(nil),         // 11: identity.v1.CreateRoleResponse
+	(*UpdateRoleChange)(nil),           // 12: identity.v1.UpdateRoleChange
+	(*UpdateRoleRequest)(nil),          // 13: identity.v1.UpdateRoleRequest
+	(*UpdateRoleResponse)(nil),         // 14: identity.v1.UpdateRoleResponse
+	(*GetRolePermissionsRequest)(nil),  // 15: identity.v1.GetRolePermissionsRequest
+	(*GetRolePermissionsResponse)(nil), // 16: identity.v1.GetRolePermissionsResponse
+	(*SetRolePermissionsChange)(nil),   // 17: identity.v1.SetRolePermissionsChange
+	(*SetRolePermissionsRequest)(nil),  // 18: identity.v1.SetRolePermissionsRequest
+	(*SetRolePermissionsResponse)(nil), // 19: identity.v1.SetRolePermissionsResponse
+	(*CopyRoleChange)(nil),             // 20: identity.v1.CopyRoleChange
+	(*CopyRoleRequest)(nil),            // 21: identity.v1.CopyRoleRequest
+	(*CopyRoleResponse)(nil),           // 22: identity.v1.CopyRoleResponse
+	(*EnableRoleChange)(nil),           // 23: identity.v1.EnableRoleChange
+	(*EnableRoleRequest)(nil),          // 24: identity.v1.EnableRoleRequest
+	(*EnableRoleResponse)(nil),         // 25: identity.v1.EnableRoleResponse
+	(*DisableRoleChange)(nil),          // 26: identity.v1.DisableRoleChange
+	(*DisableRoleRequest)(nil),         // 27: identity.v1.DisableRoleRequest
+	(*DisableRoleResponse)(nil),        // 28: identity.v1.DisableRoleResponse
+	(*DeleteRoleChange)(nil),           // 29: identity.v1.DeleteRoleChange
+	(*DeleteRoleRequest)(nil),          // 30: identity.v1.DeleteRoleRequest
+	(*DeleteRoleResponse)(nil),         // 31: identity.v1.DeleteRoleResponse
+	(*timestamppb.Timestamp)(nil),      // 32: google.protobuf.Timestamp
+	(Intent)(0),                        // 33: identity.v1.Intent
+	(SubjectKind)(0),                   // 34: identity.v1.SubjectKind
+	(*Permission)(nil),                 // 35: identity.v1.Permission
 }
 var file_identity_v1_role_proto_depIdxs = []int32{
 	0,  // 0: identity.v1.Role.type:type_name -> identity.v1.RoleType
 	1,  // 1: identity.v1.Role.status:type_name -> identity.v1.RoleStatus
-	30, // 2: identity.v1.Role.created_at:type_name -> google.protobuf.Timestamp
-	30, // 3: identity.v1.Role.updated_at:type_name -> google.protobuf.Timestamp
+	32, // 2: identity.v1.Role.created_at:type_name -> google.protobuf.Timestamp
+	32, // 3: identity.v1.Role.updated_at:type_name -> google.protobuf.Timestamp
 	0,  // 4: identity.v1.ListRolesRequest.type:type_name -> identity.v1.RoleType
 	1,  // 5: identity.v1.ListRolesRequest.status:type_name -> identity.v1.RoleStatus
-	3,  // 6: identity.v1.ListRolesResponse.roles:type_name -> identity.v1.Role
-	3,  // 7: identity.v1.GetRoleResponse.role:type_name -> identity.v1.Role
-	3,  // 8: identity.v1.CreateRoleResponse.role:type_name -> identity.v1.Role
-	10, // 9: identity.v1.UpdateRoleRequest.change:type_name -> identity.v1.UpdateRoleChange
-	3,  // 10: identity.v1.UpdateRoleResponse.role:type_name -> identity.v1.Role
-	3,  // 11: identity.v1.GetRolePermissionsResponse.role:type_name -> identity.v1.Role
-	31, // 12: identity.v1.GetRolePermissionsResponse.permissions:type_name -> identity.v1.Permission
-	15, // 13: identity.v1.SetRolePermissionsRequest.change:type_name -> identity.v1.SetRolePermissionsChange
-	3,  // 14: identity.v1.SetRolePermissionsResponse.role:type_name -> identity.v1.Role
-	31, // 15: identity.v1.SetRolePermissionsResponse.permissions:type_name -> identity.v1.Permission
-	18, // 16: identity.v1.CopyRoleRequest.change:type_name -> identity.v1.CopyRoleChange
-	3,  // 17: identity.v1.CopyRoleResponse.role:type_name -> identity.v1.Role
-	21, // 18: identity.v1.EnableRoleRequest.change:type_name -> identity.v1.EnableRoleChange
-	3,  // 19: identity.v1.EnableRoleResponse.role:type_name -> identity.v1.Role
-	24, // 20: identity.v1.DisableRoleRequest.change:type_name -> identity.v1.DisableRoleChange
-	3,  // 21: identity.v1.DisableRoleResponse.role:type_name -> identity.v1.Role
-	27, // 22: identity.v1.DeleteRoleRequest.change:type_name -> identity.v1.DeleteRoleChange
-	4,  // 23: identity.v1.RoleService.ListRoles:input_type -> identity.v1.ListRolesRequest
-	6,  // 24: identity.v1.RoleService.GetRole:input_type -> identity.v1.GetRoleRequest
-	8,  // 25: identity.v1.RoleService.CreateRole:input_type -> identity.v1.CreateRoleRequest
-	11, // 26: identity.v1.RoleService.UpdateRole:input_type -> identity.v1.UpdateRoleRequest
-	13, // 27: identity.v1.RoleService.GetRolePermissions:input_type -> identity.v1.GetRolePermissionsRequest
-	16, // 28: identity.v1.RoleService.SetRolePermissions:input_type -> identity.v1.SetRolePermissionsRequest
-	19, // 29: identity.v1.RoleService.CopyRole:input_type -> identity.v1.CopyRoleRequest
-	22, // 30: identity.v1.RoleService.EnableRole:input_type -> identity.v1.EnableRoleRequest
-	25, // 31: identity.v1.RoleService.DisableRole:input_type -> identity.v1.DisableRoleRequest
-	28, // 32: identity.v1.RoleService.DeleteRole:input_type -> identity.v1.DeleteRoleRequest
-	5,  // 33: identity.v1.RoleService.ListRoles:output_type -> identity.v1.ListRolesResponse
-	7,  // 34: identity.v1.RoleService.GetRole:output_type -> identity.v1.GetRoleResponse
-	9,  // 35: identity.v1.RoleService.CreateRole:output_type -> identity.v1.CreateRoleResponse
-	12, // 36: identity.v1.RoleService.UpdateRole:output_type -> identity.v1.UpdateRoleResponse
-	14, // 37: identity.v1.RoleService.GetRolePermissions:output_type -> identity.v1.GetRolePermissionsResponse
-	17, // 38: identity.v1.RoleService.SetRolePermissions:output_type -> identity.v1.SetRolePermissionsResponse
-	20, // 39: identity.v1.RoleService.CopyRole:output_type -> identity.v1.CopyRoleResponse
-	23, // 40: identity.v1.RoleService.EnableRole:output_type -> identity.v1.EnableRoleResponse
-	26, // 41: identity.v1.RoleService.DisableRole:output_type -> identity.v1.DisableRoleResponse
-	29, // 42: identity.v1.RoleService.DeleteRole:output_type -> identity.v1.DeleteRoleResponse
-	33, // [33:43] is the sub-list for method output_type
-	23, // [23:33] is the sub-list for method input_type
-	23, // [23:23] is the sub-list for extension type_name
-	23, // [23:23] is the sub-list for extension extendee
-	0,  // [0:23] is the sub-list for field type_name
+	33, // 6: identity.v1.ListRolesRequest.intent:type_name -> identity.v1.Intent
+	34, // 7: identity.v1.ListRolesRequest.kind:type_name -> identity.v1.SubjectKind
+	5,  // 8: identity.v1.ListRolesResponse.candidates:type_name -> identity.v1.RoleCandidate
+	3,  // 9: identity.v1.ListRolesResponse.roles:type_name -> identity.v1.Role
+	3,  // 10: identity.v1.GetRoleResponse.role:type_name -> identity.v1.Role
+	3,  // 11: identity.v1.CreateRoleResponse.role:type_name -> identity.v1.Role
+	12, // 12: identity.v1.UpdateRoleRequest.change:type_name -> identity.v1.UpdateRoleChange
+	3,  // 13: identity.v1.UpdateRoleResponse.role:type_name -> identity.v1.Role
+	33, // 14: identity.v1.GetRolePermissionsRequest.intent:type_name -> identity.v1.Intent
+	34, // 15: identity.v1.GetRolePermissionsRequest.kind:type_name -> identity.v1.SubjectKind
+	3,  // 16: identity.v1.GetRolePermissionsResponse.role:type_name -> identity.v1.Role
+	5,  // 17: identity.v1.GetRolePermissionsResponse.candidate:type_name -> identity.v1.RoleCandidate
+	6,  // 18: identity.v1.GetRolePermissionsResponse.candidates:type_name -> identity.v1.BindingCandidate
+	35, // 19: identity.v1.GetRolePermissionsResponse.permissions:type_name -> identity.v1.Permission
+	17, // 20: identity.v1.SetRolePermissionsRequest.change:type_name -> identity.v1.SetRolePermissionsChange
+	3,  // 21: identity.v1.SetRolePermissionsResponse.role:type_name -> identity.v1.Role
+	35, // 22: identity.v1.SetRolePermissionsResponse.permissions:type_name -> identity.v1.Permission
+	20, // 23: identity.v1.CopyRoleRequest.change:type_name -> identity.v1.CopyRoleChange
+	3,  // 24: identity.v1.CopyRoleResponse.role:type_name -> identity.v1.Role
+	23, // 25: identity.v1.EnableRoleRequest.change:type_name -> identity.v1.EnableRoleChange
+	3,  // 26: identity.v1.EnableRoleResponse.role:type_name -> identity.v1.Role
+	26, // 27: identity.v1.DisableRoleRequest.change:type_name -> identity.v1.DisableRoleChange
+	3,  // 28: identity.v1.DisableRoleResponse.role:type_name -> identity.v1.Role
+	29, // 29: identity.v1.DeleteRoleRequest.change:type_name -> identity.v1.DeleteRoleChange
+	4,  // 30: identity.v1.RoleService.ListRoles:input_type -> identity.v1.ListRolesRequest
+	8,  // 31: identity.v1.RoleService.GetRole:input_type -> identity.v1.GetRoleRequest
+	10, // 32: identity.v1.RoleService.CreateRole:input_type -> identity.v1.CreateRoleRequest
+	13, // 33: identity.v1.RoleService.UpdateRole:input_type -> identity.v1.UpdateRoleRequest
+	15, // 34: identity.v1.RoleService.GetRolePermissions:input_type -> identity.v1.GetRolePermissionsRequest
+	18, // 35: identity.v1.RoleService.SetRolePermissions:input_type -> identity.v1.SetRolePermissionsRequest
+	21, // 36: identity.v1.RoleService.CopyRole:input_type -> identity.v1.CopyRoleRequest
+	24, // 37: identity.v1.RoleService.EnableRole:input_type -> identity.v1.EnableRoleRequest
+	27, // 38: identity.v1.RoleService.DisableRole:input_type -> identity.v1.DisableRoleRequest
+	30, // 39: identity.v1.RoleService.DeleteRole:input_type -> identity.v1.DeleteRoleRequest
+	7,  // 40: identity.v1.RoleService.ListRoles:output_type -> identity.v1.ListRolesResponse
+	9,  // 41: identity.v1.RoleService.GetRole:output_type -> identity.v1.GetRoleResponse
+	11, // 42: identity.v1.RoleService.CreateRole:output_type -> identity.v1.CreateRoleResponse
+	14, // 43: identity.v1.RoleService.UpdateRole:output_type -> identity.v1.UpdateRoleResponse
+	16, // 44: identity.v1.RoleService.GetRolePermissions:output_type -> identity.v1.GetRolePermissionsResponse
+	19, // 45: identity.v1.RoleService.SetRolePermissions:output_type -> identity.v1.SetRolePermissionsResponse
+	22, // 46: identity.v1.RoleService.CopyRole:output_type -> identity.v1.CopyRoleResponse
+	25, // 47: identity.v1.RoleService.EnableRole:output_type -> identity.v1.EnableRoleResponse
+	28, // 48: identity.v1.RoleService.DisableRole:output_type -> identity.v1.DisableRoleResponse
+	31, // 49: identity.v1.RoleService.DeleteRole:output_type -> identity.v1.DeleteRoleResponse
+	40, // [40:50] is the sub-list for method output_type
+	30, // [30:40] is the sub-list for method input_type
+	30, // [30:30] is the sub-list for extension type_name
+	30, // [30:30] is the sub-list for extension extendee
+	0,  // [0:30] is the sub-list for field type_name
 }
 
 func init() { file_identity_v1_role_proto_init() }
@@ -1959,16 +2218,19 @@ func file_identity_v1_role_proto_init() {
 		return
 	}
 	file_identity_v1_permission_proto_init()
+	file_identity_v1_scope_proto_init()
 	file_identity_v1_role_proto_msgTypes[2].OneofWrappers = []any{}
-	file_identity_v1_role_proto_msgTypes[6].OneofWrappers = []any{}
 	file_identity_v1_role_proto_msgTypes[8].OneofWrappers = []any{}
+	file_identity_v1_role_proto_msgTypes[10].OneofWrappers = []any{}
+	file_identity_v1_role_proto_msgTypes[13].OneofWrappers = []any{}
+	file_identity_v1_role_proto_msgTypes[14].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_identity_v1_role_proto_rawDesc), len(file_identity_v1_role_proto_rawDesc)),
 			NumEnums:      2,
-			NumMessages:   28,
+			NumMessages:   30,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

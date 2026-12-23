@@ -21,9 +21,9 @@ import (
 	"stone-links/server/internal/platform/logging"
 )
 
-func Run(ctx context.Context, command string) error {
-	return RunWith(ctx, command, Assembly{})
-}
+// DefaultAssembly selects the same modules for the service, its maintenance
+// commands and the separate first-account executable.
+func DefaultAssembly() Assembly { return Assembly{} }
 
 func RunWith(ctx context.Context, command string, assembly Assembly) error {
 	return run(ctx, command, assembly, nil)
@@ -31,8 +31,8 @@ func RunWith(ctx context.Context, command string, assembly Assembly) error {
 
 // CreateAdmin is available only to the stone executable. No server command
 // string or HTTP route can select this operation.
-func CreateAdmin(ctx context.Context, username, displayName string) error {
-	return run(ctx, "", Assembly{}, &cli.CreateAdmin{Username: username, DisplayName: displayName})
+func CreateAdmin(ctx context.Context, username, displayName string, assembly Assembly) error {
+	return run(ctx, "", assembly, &cli.CreateAdmin{Username: username, DisplayName: displayName})
 }
 
 func run(ctx context.Context, command string, assembly Assembly, create *cli.CreateAdmin) error {
@@ -54,11 +54,14 @@ func run(ctx context.Context, command string, assembly Assembly, create *cli.Cre
 		if !database.Ready(ctx, pool) {
 			return errors.New("required base migrations missing")
 		}
-		var retire []string
+		var retire, roles []string
 		if names := os.Getenv("RETIRE_MODULES"); names != "" {
 			retire = strings.Split(names, ",")
 		}
-		return identity.SyncCatalog(ctx, db, extensions, retire)
+		if names := os.Getenv("RETIRE_ROLES"); names != "" {
+			roles = strings.Split(names, ",")
+		}
+		return identity.SyncCatalog(ctx, db, extensions, retire, roles)
 	}
 	if command == "migrate" {
 		if database.Migrate(ctx, pool) != nil {
@@ -106,7 +109,7 @@ func run(ctx context.Context, command string, assembly Assembly, create *cli.Cre
 		catalogOK := dbOK && s.CatalogReady(r.Context())
 		if dbOK && !catalogOK {
 			mismatch.Add(1)
-			log.Error("readiness failed: verify catalog, base roles and administrator availability")
+			log.Error("readiness failed: verify catalog, permanent maintainer coverage")
 		}
 		if draining.Load() || !catalogOK || !cache.Ready(r.Context(), client, cfg.Cache) {
 			w.WriteHeader(503)

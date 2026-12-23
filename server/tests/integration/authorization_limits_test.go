@@ -29,7 +29,7 @@ func limitsCatalog() in.Extension {
 	x := access.Module{Module: "capacity", Version: 1, RPCs: map[string]string{}}
 	for i := 1; i <= 101; i++ {
 		code := fmt.Sprintf("capacity.item.op_%03d", i)
-		x.Permissions = append(x.Permissions, access.Permission{Code: code, Name: code, Module: x.Module, ScopeDomain: "capacity.item", ScopeRequired: true, Assignable: true, SubjectKinds: []string{in.UserKind}, Version: 1, SortOrder: int32(i)})
+		x.Permissions = append(x.Permissions, access.Permission{Code: code, Name: code, Module: x.Module, ScopeDomain: "capacity.item", ScopeRequired: true, SubjectKinds: []string{in.UserKind}, Version: 1, SortOrder: int32(i)})
 		x.RPCs[fmt.Sprintf("/capacity.v1.Items/Apply%03d", i)] = code
 	}
 	for i := 1; i <= 9; i++ {
@@ -104,10 +104,10 @@ func isolatedCatalog(t *testing.T) (*fixture, *gorm.DB, *gorm.DB) {
 	f.exec("GRANT SELECT ON choices,ownership TO stone_app")
 	f.exec("GRANT UPDATE(holder,revision) ON ownership TO stone_app")
 	f.config.Extensions = []in.Extension{limitsCatalog()}
-	check(t, identity.SyncCatalog(ctx, catalog, f.config.Extensions, nil))
+	check(t, identity.SyncCatalog(ctx, catalog, f.config.Extensions, nil, nil))
 	f.service = f.makeService(runtime, redisClient)
-	f.a = f.seed("limit-admin", d.Admin, d.Enabled, true)
-	f.u = f.seed("limit-member", d.Member, d.Enabled, true)
+	f.a = f.seed("limit-admin", true, d.Enabled, true)
+	f.u = f.seed("limit-member", false, d.Enabled, true)
 	f.admin = f.device(f.a)
 	f.member = f.device(f.u)
 	if !f.service.CatalogReady(ctx) {
@@ -213,9 +213,9 @@ func TestRL07GR04IsolatedQuantityLimits(t *testing.T) {
 	f.manage(f.admin, "PreviewChange", grantTo(one, f.u.ID, duplicate), "INVALID_ARGUMENT")
 	if err := identity.SyncCatalog(ctx, catalog, []in.Extension{func() in.Extension {
 		other := limitsCatalog()
-		other.Definition.Permissions[0].Assignable = false
+		other.Definition.Permissions[0].RiskLevel = access.RiskProtected
 		return other
-	}()}, nil); err == nil {
+	}()}, nil, nil); err == nil {
 		t.Fatal("same-version drift allowed")
 	}
 	if !f.service.CatalogReady(ctx) {
@@ -258,13 +258,13 @@ func TestRL07GR04IsolatedQuantityLimits(t *testing.T) {
 	checkAccess("001", true)
 	nextScope := quantityBinding(subjectAction, 1, 1, 1)
 	nextScope.Groups[0].Conditions[0].Parameters.IdentifierList.Values = []string{"002"}
-	f.commit(in.Request{Operation: "ReplaceGrant", ID: first.ID, ExpectedVersion: 1, Draft: d.Draft{RoleID: one.ID, ExpectedRoleVersion: one.Version, ValidFrom: &first.ValidFrom, Bindings: []d.Binding{nextScope}}})
+	f.commit(in.Request{Operation: "ReplaceGrant", ID: first.ID, ExpectedVersion: 1, Draft: d.Draft{RoleID: one.ID, ExpectedRoleVersion: one.Version, ValidFrom: &first.ValidFrom, Scopes: scopesFor(one, nextScope)}})
 	checkAccess("001", false)
 	checkAccess("002", true)
-	if err := identity.SyncCatalog(ctx, catalog, nil, nil); err == nil || !f.service.CatalogReady(ctx) {
+	if err := identity.SyncCatalog(ctx, catalog, nil, nil, nil); err == nil || !f.service.CatalogReady(ctx) {
 		t.Fatal("missing module must not implicitly retire active permissions")
 	}
-	check(t, identity.SyncCatalog(ctx, catalog, nil, []string{"capacity"}))
+	check(t, identity.SyncCatalog(ctx, catalog, nil, []string{"capacity"}, nil))
 	f.expectCount(0, "SELECT count(*) FROM permissions WHERE module='capacity' AND status='ACTIVE'")
 	f.expectCount(101, "SELECT count(*) FROM permissions WHERE module='capacity' AND status='RETIRED'")
 	if f.service.CatalogReady(ctx) {
@@ -276,8 +276,8 @@ func TestRL07GR04IsolatedQuantityLimits(t *testing.T) {
 		t.Fatal("base not ready after removal")
 	}
 	before := f.manage(f.admin, "GetGrant", in.Request{ID: first.ID}, "").Grant
-	if !slices.Contains(before.Causes, "ROLE_UNAVAILABLE") || len(before.Bindings) != 1 {
-		t.Fatal("lost retired source")
+	if !slices.Contains(before.Causes, "ROLE_UNAVAILABLE") || len(before.Bindings) != 0 || before.AcceptedRoleVersion != one.Version {
+		t.Fatal("retired generation contributed or lost accepted version")
 	}
 	history := f.manage(f.admin, "GetRolePermissions", in.Request{ID: one.ID}, "")
 	if !slices.Contains(history.RetiredCodes, subjectAction) {
@@ -300,8 +300,8 @@ func TestXC14BatchTransferAndDisable(t *testing.T) {
 	const secondAction = "capacity.item.op_002"
 	second := f.role("批量操作", secondAction)
 	for round := range 20 {
-		u := f.seed(fmt.Sprintf("owner-%02d", round), d.Member, d.Enabled, true)
-		dst := f.seed(fmt.Sprintf("destination-%02d", round), d.Member, d.Enabled, true)
+		u := f.seed(fmt.Sprintf("owner-%02d", round), false, d.Enabled, true)
+		dst := f.seed(fmt.Sprintf("destination-%02d", round), false, d.Enabled, true)
 		f.exec("UPDATE ownership SET holder=?,revision=revision+1 WHERE id=1", u.ID)
 		start := f.count("SELECT revision FROM ownership WHERE id=1")
 		f.commit(grantTo(first, u.ID, quantityBinding(subjectAction, 1, 1, 2)))

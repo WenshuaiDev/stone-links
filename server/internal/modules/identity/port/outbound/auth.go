@@ -14,6 +14,7 @@ type PasswordHasher interface {
 }
 
 type Session struct {
+	IssuedRevision    int64  `json:"issuedRevision,string"`
 	UserID            string `json:"userId"`
 	AuthVersion       int64  `json:"authVersion,string"`
 	CSRF              string `json:"csrfToken"`

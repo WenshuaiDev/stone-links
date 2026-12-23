@@ -22,7 +22,7 @@ func (c *change) directory(r *in.Response) error {
 	if q.Operation == "ListPermissions" {
 		var all []access.Permission
 		for _, p := range catalog.Permissions {
-			if q.Module != "" && q.Module != p.Module || q.ScopeDomain != "" && q.ScopeDomain != p.ScopeDomain || q.Assignable != nil && *q.Assignable != p.Assignable || !keyword(p.Name+" "+p.Code+" "+p.Description, q.Keyword) {
+			if q.Kind != "" && !slices.Contains(p.SubjectKinds, q.Kind) || q.Module != "" && q.Module != p.Module || q.ScopeDomain != "" && q.ScopeDomain != p.ScopeDomain || !keyword(p.Name+" "+p.Code+" "+p.Description, q.Keyword) {
 				continue
 			}
 			all = append(all, p)
@@ -30,13 +30,54 @@ func (c *change) directory(r *in.Response) error {
 		slices.SortFunc(all, func(a, b access.Permission) int {
 			return cmp.Or(cmp.Compare(a.SortOrder, b.SortOrder), strings.Compare(a.Code, b.Code))
 		})
-		r.Permissions = pageOf(all, q, r)
+		rows := pageOf(all, q, r)
+		if q.Intent != "" {
+			var candidates []in.SimulationCandidate
+			for _, p := range rows {
+				candidates = append(candidates, in.SimulationCandidate{Code: p.Code, Name: p.Name, ScopeDomain: p.ScopeDomain, InspectionMode: p.InspectionMode, ContextFields: p.ContextFields, ScopeRequired: p.ScopeRequired})
+			}
+			r.Candidates = candidates
+		} else {
+			for _, p := range rows {
+				r.Permissions = append(r.Permissions, in.RolePermission{Permission: p})
+			}
+		}
 		return nil
 	}
-	if !slices.Contains([]string{"INTENT_INSPECT", "INTENT_CREATE", "INTENT_UPDATE"}, q.Intent) {
-		return d.Invalid("intent")
-	}
+	configuring := q.Intent == "INTENT_CREATE" || q.Intent == "INTENT_UPDATE"
+	restricted := configuring && !c.actor.allows(access.GrantManageProtected)
 	actor := d.UserSubject(c.m.Principal.User.ID)
+	excludedUser := actor.ID
+	if q.Intent == "INTENT_UPDATE" {
+		original, err := c.editableGrant()
+		if err != nil {
+			return err
+		}
+		subject := original.Subject
+		// A restricted user scope is relative to its recipient, just as
+		// in validation and execution. The editor may be a different user.
+		if subject.Kind == d.UserKind {
+			excludedUser = subject.ID
+		}
+		if q.Operation == "ListGrantSubjects" {
+			if q.Kind != subject.Kind || q.Issuer != "" && q.Issuer != subject.Issuer || q.Kind == d.ApplicationKind && q.Issuer == "" {
+				return d.Invalid("kind")
+			}
+			var items []d.SubjectSummary
+			if keyword(subject.Label, q.Keyword) {
+				items = append(items, subject)
+			}
+			r.Subjects = pageOf(items, q, r)
+			return nil
+		}
+		perm := catalog.Permissions[q.PermissionCode]
+		if original.Current[q.PermissionCode] == "" || !perm.ScopeRequired || !slices.Contains(perm.SubjectKinds, subject.Kind) {
+			return d.Fail("TARGET_NOT_FOUND")
+		}
+		if q.Operation == "ValidateScope" && q.Subject != subject.Subject {
+			return d.Invalid("subject")
+		}
+	}
 	if q.Operation == "ListGrantSubjects" {
 		var e error
 		switch q.Kind {
@@ -44,7 +85,7 @@ func (c *change) directory(r *in.Response) error {
 			if q.Issuer != "" && q.Issuer != "identity" {
 				return d.Invalid("issuer")
 			}
-			r.Subjects, r.Total, e = c.tx.Subjects(page(q), actor.ID, false, q.Intent == "INTENT_INSPECT")
+			r.Subjects, r.Total, e = c.tx.Subjects(page(q), actor.ID, false, !configuring)
 		case d.ApplicationKind:
 			provider := c.policy.Providers[q.Issuer]
 			if provider == nil {
@@ -65,12 +106,15 @@ func (c *change) directory(r *in.Response) error {
 	if !ok {
 		return d.Invalid("permissionCode")
 	}
-	if q.Intent != "INTENT_INSPECT" && !perm.Assignable {
+	if restricted && (perm.RiskLevel == access.RiskProtected || q.Code == access.AllAccounts) {
 		return d.Fail("PROTECTED_OPERATION")
 	}
 	if q.Operation == "ListScopeDefinitions" {
 		var defs []access.ScopeDefinition
 		for _, def := range catalog.Scopes {
+			if restricted && def.Code == access.AllAccounts {
+				continue
+			}
 			if def.Domain == perm.ScopeDomain && keyword(def.Code+" "+def.Name+" "+def.Description, q.Keyword) {
 				defs = append(defs, def)
 			}
@@ -98,7 +142,7 @@ func (c *change) directory(r *in.Response) error {
 			return nil
 		}
 		if def.Module == "identity" {
-			users, n, e := c.tx.Subjects(page(q), actor.ID, true, false)
+			users, n, e := c.tx.Subjects(page(q), excludedUser, true, false)
 			if e != nil {
 				return e
 			}
@@ -126,7 +170,7 @@ func (c *change) directory(r *in.Response) error {
 		if !sub.Available {
 			return d.Fail("SCOPE_STALE")
 		}
-		if sub.Subject == actor && q.Intent != "INTENT_INSPECT" {
+		if sub.Subject == actor && configuring {
 			return d.Fail("SELF_OPERATION_FORBIDDEN")
 		}
 	}
@@ -171,7 +215,7 @@ func (c *change) audits(r *in.Response) error {
 		if e != nil {
 			return e
 		}
-		if len(rows) == 0 {
+		if len(rows) == 0 || !c.actor.allows(auditPermission(rows[0].Category)) {
 			return d.Fail("TARGET_NOT_FOUND")
 		}
 		r.Event = &rows[0]

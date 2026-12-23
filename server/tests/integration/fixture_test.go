@@ -31,6 +31,7 @@ import (
 	"gorm.io/gorm"
 	"gorm.io/gorm/logger"
 
+	"stone-links/server/internal/access"
 	"stone-links/server/internal/modules/identity"
 	"stone-links/server/internal/modules/identity/adapter/outbound/password"
 	"stone-links/server/internal/modules/identity/adapter/outbound/postgres"
@@ -105,7 +106,7 @@ func TestMain(m *testing.M) {
 	catalogConfig := cfg.Copy()
 	catalogConfig.RuntimeParams["role"] = "stone_catalog"
 	catalogSQL := stdlib.OpenDB(*catalogConfig)
-	if err = identity.SyncCatalog(ctx, openORM(catalogSQL), nil, nil); err != nil {
+	if err = identity.SyncCatalog(ctx, openORM(catalogSQL), nil, nil, nil); err != nil {
 		panic(err)
 	}
 	catalogSQL.Close()
@@ -274,9 +275,9 @@ func (f *fixture) invalid(m in.Meta) {
 	expect(f.t, err, "SESSION_INVALID")
 }
 
-func (f *fixture) create(name, role string) (in.User, string) {
+func (f *fixture) create(name string) (in.User, string) {
 	f.t.Helper()
-	u, g, err := f.createWithIdentity(f.auth(f.admin, in.CreateUser, ""), in.Create{Username: name, Role: role, DisplayName: name})
+	u, g, err := f.service.CreateUser(ctx, f.auth(f.admin, in.CreateUser, ""), in.Create{Username: name, DisplayName: name})
 	check(f.t, err)
 	return u, g.Token
 }
@@ -288,7 +289,7 @@ func (f *fixture) bootstrap() {
 	f.admin = f.login(f.a.Username, initialPassword)
 }
 
-func (f *fixture) seed(name, role, status string, ready bool) in.User {
+func (f *fixture) seed(name string, first bool, status string, ready bool) in.User {
 	f.t.Helper()
 	id := uuid.NewString()
 	var hash any
@@ -296,10 +297,25 @@ func (f *fixture) seed(name, role, status string, ready bool) in.User {
 		hash = initialHash
 	}
 	f.exec("INSERT INTO users (id,username,display_name,status,password_hash) VALUES (?,?,?,?,?)", id, name, name, status, hash)
-	if role == domain.Admin {
-		f.exec("INSERT INTO grants(subject_kind,issuer,subject_id,user_id,role_id,kind,status) SELECT 'USER','identity',?,?,id,'ADMIN','ACTIVE' FROM roles WHERE code='identity.admin'", id, id)
+	c, e := access.Freeze(nil)
+	check(f.t, e)
+	templates := c.Ordinary
+	if first {
+		templates = c.First
 	}
-	return in.User{ID: id, Username: name, DisplayName: name, Role: role, Status: status, PasswordSet: ready, Version: 1}
+	for _, template := range templates {
+		gid := uuid.NewString()
+		f.exec("INSERT INTO grants(id,subject_kind,issuer,subject_id,user_id,role_id,status,accepted_role_version,remark,created_by) SELECT ?,'USER','identity',?,?,id,'ACTIVE',version,'开户初始绑定',? FROM roles WHERE code=?", gid, id, id, id, template.RoleCode)
+		if template.AllAccounts {
+			f.exec(`WITH groups AS (
+                INSERT INTO grant_scope_groups(grant_id,role_id,role_permission_id,permission_id,scope_domain,position)
+                SELECT g.id,g.role_id,rp.id,p.id,p.scope_domain,1 FROM grants g JOIN role_permissions rp ON rp.role_id=g.role_id
+                JOIN permissions p ON p.id=rp.permission_id WHERE g.id=? AND rp.retired_at IS NULL AND p.scope_required RETURNING id)
+                INSERT INTO grant_scope_conditions(group_id,scope_code,scope_version,parameters,position)
+                SELECT id,?,?,'{"none":{}}',1 FROM groups`, gid, access.AllAccounts, c.Scopes[access.AllAccounts].Version)
+		}
+	}
+	return in.User{ID: id, Username: name, DisplayName: name, Status: status, PasswordSet: ready, Version: 1}
 }
 
 // Deterministic D1/D3 users. Seed sessions via the production store. Requests
@@ -309,7 +325,7 @@ func (f *fixture) device(u in.User) in.Meta {
 	m := meta()
 	now := time.Now()
 	m.SID, m.CSRF = random(), random()
-	state := out.Session{UserID: u.ID, AuthVersion: f.state(u.ID).AuthVersion, CSRF: m.CSRF,
+	state := out.Session{IssuedRevision: f.count("select revision from authorization_state"), UserID: u.ID, AuthVersion: f.state(u.ID).AuthVersion, CSRF: m.CSRF,
 		IssuedAt: now.UnixMilli(), AbsoluteExpiresAt: now.Add(f.config.AbsoluteTTL).UnixMilli()}
 	check(f.t, f.cache.Create(ctx, m.SID, state, f.config.IdleTTL))
 	return f.auth(m, in.GetMe, "")
@@ -317,16 +333,16 @@ func (f *fixture) device(u in.User) in.Meta {
 func d1(t *testing.T) *fixture {
 	t.Helper()
 	f := newFixture(t)
-	f.a = f.seed("admin-a", domain.Admin, domain.Enabled, true)
-	f.b = f.seed("admin-b", domain.Admin, domain.Enabled, true)
-	f.u = f.seed("member", domain.Member, domain.Enabled, true)
-	f.d = f.seed("disabled", domain.Member, domain.Disabled, true)
-	f.n = f.seed("disabled-pending", domain.Member, domain.Disabled, false)
-	f.h = f.seed("admin-pending", domain.Admin, domain.Enabled, false)
+	f.a = f.seed("admin-a", true, domain.Enabled, true)
+	f.b = f.seed("admin-b", true, domain.Enabled, true)
+	f.u = f.seed("member", false, domain.Enabled, true)
+	f.d = f.seed("disabled", false, domain.Disabled, true)
+	f.n = f.seed("disabled-pending", false, domain.Disabled, false)
+	f.h = f.seed("admin-pending", true, domain.Enabled, false)
 	f.admin = f.device(f.a)
 	f.second = f.device(f.b)
 	f.member = f.device(f.u)
-	f.p, f.grant = f.create("pending", domain.Member)
+	f.p, f.grant = f.create("pending")
 	return f
 }
 func (f *fixture) sessionKey(m in.Meta) string {
@@ -348,14 +364,6 @@ func (f *fixture) preview(m in.Meta, q in.Request) (in.Meta, error) {
 	m.Reason = q.Reason
 	return m, nil
 }
-func (f *fixture) setAdmin(m in.Meta, id string, version int64, role string) (in.User, error) {
-	on := role == domain.Admin
-	proof, e := f.preview(m, in.Request{Operation: in.SetPlatformAdmin, ID: id, ExpectedVersion: version, Enabled: on, Reason: "管理员身份调整"})
-	if e != nil {
-		return in.User{}, e
-	}
-	return f.service.SetPlatformAdmin(ctx, proof, id, version, on)
-}
 func (f *fixture) enable(m in.Meta, id string, version int64) (in.User, error) {
 	proof, e := f.preview(m, in.Request{Operation: in.EnableUser, ID: id, ExpectedVersion: version})
 	if e != nil {
@@ -363,13 +371,28 @@ func (f *fixture) enable(m in.Meta, id string, version int64) (in.User, error) {
 	}
 	return f.service.EnableUser(ctx, proof, id, version)
 }
-func (f *fixture) createWithIdentity(m in.Meta, x in.Create) (in.User, in.Grant, error) {
-	if x.Role == domain.Admin {
-		var e error
-		m, e = f.preview(m, in.Request{Operation: in.CreateUser, Username: x.Username, DisplayName: x.DisplayName, InitialIdentity: "INITIAL_IDENTITY_ADMIN", Reason: "新增备用管理员", Email: x.Email, Phone: x.Phone})
-		if e != nil {
-			return in.User{}, in.Grant{}, e
-		}
+
+func initialCatalog(t *testing.T) access.Catalog {
+	t.Helper()
+	c, e := access.Freeze(nil)
+	check(t, e)
+	return c
+}
+func (f *fixture) grantOf(id, code string) string {
+	f.t.Helper()
+	var gid string
+	check(f.t, f.maintenance.Raw(`select g.id from grants g join role_permissions rp on rp.role_id=g.role_id
+    join permissions p on p.id=rp.permission_id where g.user_id=? and p.code=? and g.status='ACTIVE'
+    and rp.retired_at is null and rp.introduced_version<=g.accepted_role_version limit 1`, id, code).Row().Scan(&gid))
+	return gid
+}
+func (f *fixture) revokeAs(m in.Meta, id string) error {
+	q := in.Request{Operation: "RevokeGrant", ID: id, ExpectedVersion: 1, Reason: "撤销交接授权"}
+	p, e := f.preview(m, q)
+	if e != nil {
+		return e
 	}
-	return f.service.CreateUser(ctx, m, x)
+	q.PreviewToken = p.PreviewToken
+	_, e = f.service.Manage(ctx, m, q.Operation, q)
+	return e
 }

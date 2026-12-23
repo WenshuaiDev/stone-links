@@ -12,17 +12,24 @@ import (
 	"stone-links/server/internal/modules/identity/port/outbound"
 )
 
-const adminExists = "EXISTS(SELECT 1 FROM grants adm WHERE adm.user_id=users.id AND adm.kind='ADMIN' AND adm.status='ACTIVE')"
-const columns = `id, username, display_name, email, phone, CASE WHEN ` + adminExists + ` THEN 'USER_ROLE_ADMIN' ELSE 'USER_ROLE_MEMBER' END AS role, status,
+// Account protection is derived only from confirmed control permissions.
+// A scheduled or suspended grant and a disabled account remain protected.
+const sensitiveGrants = ` FROM grants sg
+ JOIN role_permissions srp ON srp.role_id=sg.role_id AND srp.retired_at IS NULL AND srp.introduced_version<=sg.accepted_role_version
+ JOIN permissions sp ON sp.id=srp.permission_id AND sp.status='ACTIVE' AND sp.protect_target
+ WHERE sg.user_id IS NOT NULL AND sg.status<>'REVOKED'`
+const sensitive = `EXISTS(SELECT 1` + sensitiveGrants + `
+ AND sg.user_id=users.id AND (sg.valid_until IS NULL OR sg.valid_until>coalesce(?::timestamptz,statement_timestamp())))`
+const columns = `id, username, display_name, email, phone, ` + sensitive + ` AS sensitive, status,
     coalesce(created_by::text,'') AS created_by,
     COALESCE(password_hash, '') AS password_hash, version, auth_version,
     created_at, updated_at, last_login_at`
 
 func (s *Store) ByID(ctx context.Context, id string) (domain.User, error) {
-	return one(s.db.WithContext(ctx).Raw("SELECT "+columns+" FROM users WHERE id=?", id))
+	return one(s.db.WithContext(ctx).Raw("SELECT "+columns+" FROM users WHERE id=?", nil, id))
 }
 func (s *Store) ByName(ctx context.Context, name string) (domain.User, error) {
-	return one(s.db.WithContext(ctx).Raw("SELECT "+columns+" FROM users WHERE username=?", name))
+	return one(s.db.WithContext(ctx).Raw("SELECT "+columns+" FROM users WHERE username=?", nil, name))
 }
 func one(row *gorm.DB) (domain.User, error) {
 	var user domain.User
@@ -52,27 +59,20 @@ func (t transaction) List(f outbound.Filter) ([]domain.User, int64, error) {
 		conditions = append(conditions, "id=?")
 		args = append(args, f.ID)
 	}
-	if !f.Admin {
-		if f.ReadPlan.PermissionCode != access.UserRead || f.ReadPlan.Subject != domain.UserSubject(f.Principal) {
-			return nil, 0, domain.Fail("FORBIDDEN")
-		}
-		pred, err := userPredicate(f.ReadPlan)
-		if err != nil {
-			return nil, 0, err
-		}
-		conditions = append(conditions, pred.expr)
-		args = append(args, pred.args...)
+	if f.ReadPlan.PermissionCode != access.UserRead || f.ReadPlan.Subject != domain.UserSubject(f.Principal) {
+		return nil, 0, domain.Fail("FORBIDDEN")
 	}
-	if f.PlatformAdmin != nil {
-		conditions = append(conditions, adminExists+"=?")
-		args = append(args, *f.PlatformAdmin)
+	pred, err := t.userPredicate(f.ReadPlan)
+	if err != nil {
+		return nil, 0, err
 	}
+	conditions = append(conditions, pred.expr)
+	args = append(args, pred.args...)
 	if f.RoleSubjects != nil {
 		conditions = append(conditions, "users.id=ANY(?::uuid[])")
 		args = append(args, "{"+strings.Join(f.RoleSubjects, ",")+"}")
 	} else if f.RoleID != "" {
-		conditions = append(conditions, hasRole)
-		args = append(args, f.RoleID)
+		return nil, 0, domain.Fail("FORBIDDEN")
 	}
 	if f.Status != "" {
 		conditions = append(conditions, "status=?")
@@ -82,42 +82,100 @@ func (t transaction) List(f outbound.Filter) ([]domain.User, int64, error) {
 	if err := t.db.Raw("SELECT count(*)"+where, args...).Scan(&total).Error; err != nil {
 		return nil, 0, dbError(err)
 	}
-	err := t.db.Raw("SELECT "+columns+where+" ORDER BY created_at DESC,id DESC LIMIT ? OFFSET ?", append(args, f.Limit, f.Offset)...).Scan(&out).Error
+	args = append([]any{t.asOf()}, args...)
+	err = t.db.Raw("SELECT "+columns+where+" ORDER BY created_at DESC,id DESC LIMIT ? OFFSET ?", append(args, f.Limit, f.Offset)...).Scan(&out).Error
 	return out, total, dbError(err)
 }
 
 func (t transaction) LockUsers(ids ...string) (map[string]domain.User, error) {
+	return t.users(ids, true)
+}
+
+func (t transaction) ReadUsers(ids ...string) (map[string]domain.User, error) {
+	return t.users(ids, false)
+}
+
+func (t transaction) users(ids []string, lock bool) (map[string]domain.User, error) {
+	if len(ids) == 0 {
+		return map[string]domain.User{}, nil
+	}
+	query := "SELECT " + columns + " FROM users WHERE id IN ? ORDER BY id"
+	if lock {
+		query += " FOR UPDATE"
+	}
 	users := []domain.User{}
-	result := t.db.Raw("SELECT "+columns+" FROM users WHERE id IN ? ORDER BY id ASC FOR UPDATE", ids).Scan(&users)
+	result := t.db.Raw(query, t.asOf(), ids).Scan(&users)
 	if result.Error != nil {
 		return nil, dbError(result.Error)
 	}
 	m := make(map[string]domain.User, len(users))
 	for _, u := range users {
 		m[u.ID] = u
+		if lock && t.changes != nil && !u.Ready() {
+			if t.changes.lockedUnavailable == nil {
+				t.changes.lockedUnavailable = map[string]bool{}
+			}
+			t.changes.lockedUnavailable[u.ID] = true
+		}
 	}
 	return m, nil
 }
+
+// Guarded already owns the authorization state. Resolve the full set before
+// taking any row lock, so even a mixed batch locks users, roles and grants in
+// that order. A role edit can affect every holder, including suspended grants.
+func (t transaction) LockAuthorization(actor string, userIDs, roleIDs, grantIDs []string, roleChange bool) (domain.User, error) {
+	if t.changes == nil {
+		return domain.User{}, domain.Fail("DEPENDENCY_UNAVAILABLE")
+	}
+	users := append([]string{actor}, userIDs...)
+	for _, ids := range [][]string{users, roleIDs, grantIDs} {
+		for _, id := range ids {
+			if !domain.ValidID(id) {
+				return domain.User{}, domain.Invalid("id")
+			}
+		}
+	}
+	userKeys := "{" + strings.Join(users, ",") + "}"
+	roleKeys := "{" + strings.Join(roleIDs, ",") + "}"
+	grantKeys := "{" + strings.Join(grantIDs, ",") + "}"
+	const affected = " FROM grants WHERE id=ANY(?::uuid[]) OR (? AND role_id=ANY(?::uuid[]))"
+	if err := t.db.Exec(`SELECT id FROM users WHERE id=ANY(?::uuid[]) OR id IN (
+ SELECT user_id`+affected+`) ORDER BY id FOR UPDATE`, userKeys, grantKeys, roleChange, roleKeys).Error; err != nil {
+		return domain.User{}, dbError(err)
+	}
+	if len(roleIDs)+len(grantIDs) > 0 {
+		if err := t.db.Exec(`SELECT id FROM roles WHERE id=ANY(?::uuid[]) OR id IN (
+ SELECT role_id FROM grants WHERE id=ANY(?::uuid[])) ORDER BY id FOR UPDATE`, roleKeys, grantKeys).Error; err != nil {
+			return domain.User{}, dbError(err)
+		}
+	}
+	if len(grantIDs) > 1 && !roleChange {
+		// A batch may include application grants or several grants to one
+		// person. Lock every grant, then load both session horizons once.
+		var holders []string
+		if err := t.db.Raw(`WITH locked AS MATERIALIZED (
+ SELECT user_id FROM grants WHERE id=ANY(?::uuid[]) ORDER BY id FOR UPDATE)
+ SELECT DISTINCT user_id FROM locked WHERE user_id IS NOT NULL`, grantKeys).Scan(&holders).Error; err != nil {
+			return domain.User{}, dbError(err)
+		}
+		if len(holders) != 0 {
+			if err := t.beforeChange(holders...); err != nil {
+				return domain.User{}, err
+			}
+		}
+	} else if len(grantIDs) > 0 || roleChange && len(roleIDs) > 0 {
+		if err := t.db.Exec("SELECT id"+affected+" ORDER BY id FOR UPDATE", grantKeys, roleChange, roleKeys).Error; err != nil {
+			return domain.User{}, dbError(err)
+		}
+	}
+	return t.ReadUser(actor)
+}
+
 func (t transaction) Empty() (bool, error) {
 	var empty bool
 	err := t.db.Raw("SELECT NOT EXISTS(SELECT 1 FROM users)").Scan(&empty).Error
 	return empty, dbError(err)
-}
-
-// Only validated PHC values may be non-null (see users_password_hash_check).
-// Both deployment checks and mutation guards use this same predicate.
-const eligibleAdmin = adminExists + " AND status=? AND password_hash IS NOT NULL"
-
-func (s *Store) Status(ctx context.Context) (users int64, admins int64, err error) {
-	err = s.db.WithContext(ctx).Raw("SELECT count(*), count(*) FILTER (WHERE "+eligibleAdmin+") FROM users",
-		domain.Enabled).Row().Scan(&users, &admins)
-	return users, admins, dbError(err)
-}
-
-func (t transaction) AdminCount() (int64, error) {
-	var n int64
-	err := t.db.Raw("SELECT count(*) FROM users WHERE "+eligibleAdmin, domain.Enabled).Scan(&n).Error
-	return n, dbError(err)
 }
 
 func (t transaction) Insert(u domain.User, creator string) error {
@@ -127,29 +185,36 @@ func (t transaction) Insert(u domain.User, creator string) error {
 		u.Version, u.AuthVersion, u.CreatedAt, u.UpdatedAt, nullable(creator)).Error; err != nil {
 		return dbError(err)
 	}
-	if u.Role == domain.Admin {
-		return t.SetAdmin(u.ID, creator, true, "")
+	if creator == "" {
+		return t.beforeChange()
 	}
 	return nil
 }
 func (t transaction) Update(u domain.User) error {
-	return t.UpdateTarget(u, domain.Plan{}, true)
+	return t.update(u, predicate{expr: "TRUE"})
 }
-func (t transaction) UpdateTarget(u domain.User, p domain.Plan, admin bool) error {
-	where := "id=? AND version=?"
-	args := []any{u.DisplayName, u.Email, u.Phone, u.Status, nullable(u.PasswordHash), u.Version, u.AuthVersion, u.UpdatedAt, u.ID, u.Version - 1}
-	if !admin {
-		pred, err := userPredicate(p)
-		if err != nil {
+func (t transaction) UpdateTarget(u domain.User, p domain.Plan) error {
+	pred, err := t.userPredicate(p)
+	if err != nil {
+		return err
+	}
+	if p.NextChangeAt != nil {
+		pred.expr += " AND clock_timestamp()<?"
+		pred.args = append(pred.args, *p.NextChangeAt)
+	}
+	return t.update(u, pred)
+}
+func (t transaction) update(u domain.User, pred predicate) error {
+	// A pending or disabled account could not contribute to maintenance
+	// before this edit. Only skip the check when that fact was read under lock.
+	if !u.Ready() && (t.changes == nil || !t.changes.lockedUnavailable[u.ID]) {
+		if err := t.beforeChange(); err != nil {
 			return err
 		}
-		where += " AND " + pred.expr
-		args = append(args, pred.args...)
-		if p.NextChangeAt != nil {
-			where += " AND clock_timestamp()<?"
-			args = append(args, *p.NextChangeAt)
-		}
 	}
+	where := "id=? AND version=? AND " + pred.expr
+	args := []any{u.DisplayName, u.Email, u.Phone, u.Status, nullable(u.PasswordHash), u.Version, u.AuthVersion, u.UpdatedAt, u.ID, u.Version - 1}
+	args = append(args, pred.args...)
 	result := t.db.Exec(`UPDATE users SET display_name=?,email=?,phone=?,status=?,password_hash=?,version=?,auth_version=?,updated_at=? WHERE `+where, args...)
 	if result.Error == nil && result.RowsAffected == 0 {
 		return domain.Fail("TARGET_NOT_FOUND")

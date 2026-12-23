@@ -4,6 +4,7 @@ import (
 	"crypto/sha256"
 	"encoding/json"
 	"fmt"
+	"slices"
 
 	"stone-links/server/internal/access"
 )
@@ -45,13 +46,15 @@ func (c Catalog) ValidateRole(codes []string) error {
 		return Invalid("permissionCodes")
 	}
 	set := map[string]bool{}
+	kinds := []string{UserKind, ApplicationKind}
 	for _, code := range codes {
 		p, ok := c.Permissions[code]
 		if !ok || set[code] {
 			return Invalid("permissionCodes")
 		}
-		if !p.Assignable {
-			return Fail("PROTECTED_OPERATION")
+		kinds = slices.DeleteFunc(kinds, func(kind string) bool { return !slices.Contains(p.SubjectKinds, kind) })
+		if len(kinds) == 0 {
+			return Invalid("permissionCodes")
 		}
 		set[code] = true
 	}

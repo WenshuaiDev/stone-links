@@ -10,7 +10,7 @@ import (
 
 func TestCT02ExhaustivePolicies(t *testing.T) {
 	routes := routesFor(registry)
-	if len(routes) != 44 {
+	if len(routes) == 0 || len(routes) != len(registry) {
 		t.Fatal("unregistered RPC")
 	}
 	for _, r := range routes {
@@ -56,7 +56,7 @@ func TestCT02ExhaustivePolicies(t *testing.T) {
 	t.Logf("CT02 %d RPCs, 5 invalid registries each", len(routes))
 }
 func TestCT05CT06NestedInput(t *testing.T) {
-	const sample = `{"operation":"CHANGE_OPERATION_REPLACE_GRANT","replaceGrant":{"id":"00000000-0000-0000-0000-000000000001","change":{"expectedVersion":"9007199254740993","reason":"验证","draft":{"roleId":"00000000-0000-0000-0000-000000000002","expectedRoleVersion":"1","bindings":[{"permissionCode":"identity.user.read","mode":"BINDING_MODE_SCOPED","groups":[{"conditions":[{"scopeCode":"identity.user.all","scopeVersion":1,"parameters":{"none":{}}}]}]}],"validFrom":"2026-12-21T00:00:00.123456Z"}}}}`
+	const sample = `{"operation":"CHANGE_OPERATION_REPLACE_GRANT","replaceGrant":{"id":"00000000-0000-0000-0000-000000000001","change":{"expectedVersion":"9007199254740993","reason":"验证","draft":{"roleId":"00000000-0000-0000-0000-000000000002","expectedRoleVersion":"1","scopes":[{"rolePermissionId":"00000000-0000-4000-8000-000000000003","groups":[{"conditions":[{"scopeCode":"identity.user.all","scopeVersion":1,"parameters":{"none":{}}}]}]}],"validFrom":"2026-12-21T00:00:00.123456Z"}}}}`
 	var req api.PreviewChangeRequest
 	validate := func(s string) error { return validateObject([]byte(s), req.ProtoReflect().Descriptor()) }
 	if err := validate(sample); err != nil {
@@ -77,7 +77,7 @@ func TestCT05CT06NestedInput(t *testing.T) {
 		{`"none":{}`, `"none":{},"boolean":false`}, {`"none":{}`, `"none":{},"none":{}`}, {`"none":{}`, `"none":null`}, {`"none":{}`, ""}, {`"none":{}`, `"none":{"extra":1}`},
 		{"scopeVersion", "scope_version"}, {`"scopeVersion":1`, `"scopeVersion":"1"`}, {`"scopeVersion":1`, `"scopeVersion":1.0`},
 		{`"9007199254740993"`, "9007199254740993"}, {"9007199254740993", "01"}, {"9007199254740993", "9223372036854775808"},
-		{`"BINDING_MODE_SCOPED"`, "2"}, {"123456Z", "1234567Z"}, {"123456Z", "123456+00:00"}, {"123456Z", "123456z"}, {"123456Z", "123456Z\xff"},
+		{"scopes", "bindings"}, {"rolePermissionId", "permissionCode"}, {"rolePermissionId", "permissions"}, {`"draft":`, `"validity":{},"draft":`}, {"123456Z", "1234567Z"}, {"123456Z", "123456+00:00"}, {"123456Z", "123456z"}, {"123456Z", "123456Z\xff"},
 		{`"reason"`, `"reason":"x","reason"`}, {`"groups":[`, `"groups":[null,`},
 	} {
 		bad := strings.Replace(sample, pair[0], pair[1], 1)

@@ -5,7 +5,7 @@ import { GitBranch } from 'lucide-react'
 import { api, useCan, useIdentityKey } from '@/app/session'
 import { Problem } from '@/components/Feedback'
 import { Decision, type AccessAction, type AccessSource } from '@/gen/identity/v1/authorization_pb'
-import { GrantKind, type Grant } from '@/gen/identity/v1/grant_pb'
+import type { Grant } from '@/gen/identity/v1/grant_pb'
 import { routes } from '@/lib/client'
 import { dateTime } from '@/lib/utils'
 import { describe, subjectKey } from './values'
@@ -15,7 +15,7 @@ export function useOtherSources(grant?: Grant) {
   const subject = grant?.subject
   const input = { kind: subject?.kind, issuer: subject?.issuer, subjectId: subject?.id }
   const codes = [...new Set([...(grant?.bindings.map(b => b.permissionCode) ?? []), ...(grant?.missingPermissions ?? [])])]
-  const enabled = allowed && !!subject && grant?.kind === GrantKind.CUSTOM && codes.length > 0
+  const enabled = allowed && !!subject && codes.length > 0
   // One snapshot for the entire subject, including dependencies and time boundaries.
   const query = useQuery({
     queryKey: [routes.getEffectivePermissions.rpc.name, ...useIdentityKey(), input],
@@ -34,7 +34,7 @@ export function useOtherSources(grant?: Grant) {
 function Source({ source, action }: { source: AccessSource; action: AccessAction }) {
   const groups = action.groups.filter(g => g.grantId === (source.grantId ?? '') && source.groupIds.includes(g.id))
   return <li className="space-y-1 rounded-xl bg-muted/70 p-4 text-sm leading-6">
-    <p>{source.role?.name || '系统来源'} · {source.validFrom ? dateTime(source.validFrom) : '随身份生效'} 至 {source.validUntil ? dateTime(source.validUntil) : '长期'}（上海时间）</p>
+    <p>{source.role?.name || '角色来源'} · {source.validFrom ? dateTime(source.validFrom) : '起始时间未记录'} 至 {source.validUntil ? dateTime(source.validUntil) : '长期'}（上海时间）</p>
     {source.grantId && <Link className="subtle-link" to="/system/grants/$id" params={{ id: source.grantId }}>授权 {source.grantId}</Link>}
     {!groups.length && <p>{!source.groupIds.length && action.decision === Decision.ALLOW_ALL ? '范围不限，仍须满足操作限制' : '范围详情暂时无法核实'}</p>}
     {groups.map((group, i) => <div key={i}>
@@ -62,7 +62,6 @@ export function OtherSources({ grant, result }: { grant: Grant; result: ReturnTy
   const simulate = useCan('identity.grant.simulate')
   const { codes, allowed, query } = result
   const access = query.data?.access
-  if (grant.kind !== GrantKind.CUSTOM) return null
   return <section className="box space-y-3 break-all" aria-label="其他有效来源">
     <h2 className="flex items-center gap-2"><GitBranch size={20} className="text-primary" />其他有效来源</h2>
     {!codes.length ? <p className="hint">本条授权没有可比较的操作。</p> :

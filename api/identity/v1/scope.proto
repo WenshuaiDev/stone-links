@@ -13,6 +13,7 @@ enum Intent {
   INTENT_CREATE = 1;
   INTENT_UPDATE = 2;
   INTENT_INSPECT = 3;
+  INTENT_SIMULATE = 4;
 }
 
 message ScopeOption {
@@ -113,10 +114,21 @@ message ListPermissionsRequest {
   optional string keyword = 3;
   optional string module = 4;
   optional string scope_domain = 5;
-  optional bool assignable = 6;
+  optional Intent intent = 6;
+  optional SubjectKind kind = 7;
+}
+
+message SimulationCandidate {
+  string code = 1;
+  string name = 2;
+  string scope_domain = 3;
+  InspectionMode inspection_mode = 4;
+  repeated ContextField context_fields = 5;
+  bool scope_required = 6;
 }
 
 message ListPermissionsResponse {
+  repeated SimulationCandidate candidates = 5;
   repeated Permission permissions = 1;
   int64 total = 2;
   int32 page = 3;
@@ -129,6 +141,7 @@ message ListScopeDefinitionsRequest {
   optional string keyword = 3;
   string permission_code = 4;
   Intent intent = 5;
+  optional string grant_id = 6;
 }
 
 message ListScopeDefinitionsResponse {
@@ -146,6 +159,7 @@ message ListScopeOptionsRequest {
   int32 scope_version = 5;
   string permission_code = 6;
   Intent intent = 7;
+  optional string grant_id = 8;
 }
 
 message ListScopeOptionsResponse {
@@ -161,6 +175,7 @@ message ValidateScopeChange {
   Intent intent = 3;
   optional SubjectRef subject = 4;
   Parameters parameters = 5;
+  optional string grant_id = 6;
 }
 
 message ValidateScopeRequest {
@@ -181,6 +196,7 @@ message ListGrantSubjectsRequest {
   SubjectKind kind = 4;
   optional string issuer = 5;
   Intent intent = 6;
+  optional string grant_id = 7;
 }
 
 message ListGrantSubjectsResponse {

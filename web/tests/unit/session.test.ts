@@ -7,7 +7,7 @@ import { SessionInfoSchema } from '@/gen/identity/v1/auth_pb'
 import { api, filtersKey, logout, PrivateSession, queryClient, recheck, signedIn, signedOut, useIdentity, useListDraft } from '@/app/session'
 import { routes } from '@/lib/client'
 
-const identity = () => create(SessionInfoSchema, { user: { id: crypto.randomUUID() } })
+const identity = () => create(SessionInfoSchema, { permissions: ['identity.self.read', 'identity.self.logout'], user: { id: crypto.randomUUID() } })
 const reject = (code: number) => {
   const requestId = crypto.randomUUID()
   const reason = code === 401 ? 'ERROR_REASON_SESSION_INVALID' : 'ERROR_REASON_DEPENDENCY_UNAVAILABLE'

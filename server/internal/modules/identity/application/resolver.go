@@ -71,6 +71,7 @@ func (v *view) lookup(ref d.Subject) (d.SubjectSummary, error) {
 	return sub, nil
 }
 func (v *view) prepare(rows []d.GrantRecord) error {
+	seen := map[string]bool{}
 	var ids []string
 	for _, g := range rows {
 		for _, b := range g.Bindings {
@@ -78,7 +79,8 @@ func (v *view) prepare(rows []d.GrantRecord) error {
 				for _, c := range grp.Conditions {
 					if c.ScopeCode == access.SelectedUsers && c.Parameters.IdentifierList != nil {
 						for _, id := range c.Parameters.IdentifierList.Values {
-							if d.ValidID(id) {
+							if _, loaded := v.validIDs[id]; !loaded && !seen[id] && d.ValidID(id) {
+								seen[id] = true
 								ids = append(ids, id)
 							}
 						}
@@ -87,9 +89,20 @@ func (v *view) prepare(rows []d.GrantRecord) error {
 			}
 		}
 	}
-	var e error
-	v.validIDs, e = v.tx.VisibleUsers(ids)
-	return e
+	if len(ids) == 0 {
+		return nil
+	}
+	visible, e := v.tx.VisibleUsers(ids)
+	if e != nil {
+		return e
+	}
+	if v.validIDs == nil {
+		v.validIDs = map[string]bool{}
+	}
+	for _, id := range ids {
+		v.validIDs[id] = visible[id]
+	}
+	return nil
 }
 
 type checkedCondition struct {
@@ -176,7 +189,7 @@ func (v *view) evaluate(g *d.GrantRecord) (map[string]d.Branch, error) {
 			continue
 		}
 		perm, ok := v.policy.Catalog.Permissions[code]
-		if !ok || !perm.Assignable || !slices.Contains(perm.SubjectKinds, g.Subject.Kind) {
+		if !ok || !slices.Contains(perm.SubjectKinds, g.Subject.Kind) {
 			stale = true
 			continue
 		}
@@ -234,7 +247,10 @@ type resolved struct {
 	next     *time.Time
 }
 
-func (r *resolved) allows(code string) bool { _, ok := r.plans[code]; return ok }
+func (r resolved) allows(code string) bool { return len(r.plans[code].Branches) > 0 }
+func (r resolved) browserAllowed() bool {
+	return r.allows(access.SelfRead) && r.allows(access.SelfLogout)
+}
 func (r *resolved) boundary(at, timeValue time.Time) {
 	if at.Before(timeValue) && (r.next == nil || timeValue.Before(*r.next)) {
 		r.next = &timeValue
@@ -257,37 +273,25 @@ func (v *view) moduleFacts(sub d.Subject, only string) (map[string]string, error
 	}
 	return facts, nil
 }
-func (v *view) resolve(sub d.SubjectSummary, admin bool) (resolved, error) {
-	return v.resolveModule(sub, admin, "")
+func (v *view) resolve(sub d.SubjectSummary) (resolved, error) {
+	return v.resolveModule(sub, "")
 }
-func (v *view) resolveModule(sub d.SubjectSummary, admin bool, module string) (resolved, error) {
+func (v *view) resolveModule(sub d.SubjectSummary, module string) (resolved, error) {
+	return v.resolveSelected(sub, module, false)
+}
+
+// For user-backed module requests read the two global session conditions
+// and the selected module in one batch, without consulting other providers.
+func (v *view) resolveSelected(sub d.SubjectSummary, module string, requireSession bool) (resolved, error) {
 	r := resolved{subject: sub, plans: map[string]d.Plan{}}
 	roles := map[string]d.RoleRef{}
-	if sub.Available && sub.Kind == d.UserKind && module == "" {
-		refs, e := v.tx.Builtins()
-		if e != nil {
-			return r, e
-		}
-		if len(refs) != len(v.policy.Catalog.Roles) {
-			return r, d.Fail("DEPENDENCY_UNAVAILABLE")
-		}
-		for _, ref := range refs {
-			role, ok := v.policy.Catalog.Roles[ref.Code]
-			if !ok || ref.ID == "" || ref.Name != role.Name {
-				return r, d.Fail("DEPENDENCY_UNAVAILABLE")
-			}
-			if role.Kind != access.MemberKind && !(role.Kind == access.AdminKind && admin) {
-				continue
-			}
-			roles[ref.Code] = ref
-			for _, code := range role.Permissions {
-				r.plans[code] = d.Plan{Subject: sub.Subject, PermissionCode: code, Branches: []d.Branch{{Role: ref}}}
-			}
-		}
-	}
 	var active []string
 	if sub.Available {
-		grants, _, e := v.tx.Grants(out.GrantQuery{Subject: sub.Subject, Current: true, At: v.state.At, Module: module})
+		query := out.GrantQuery{Subject: sub.Subject, Current: true, At: v.state.At, Module: module}
+		if requireSession {
+			query.Module = ""
+		}
+		grants, _, e := v.tx.Grants(query)
 		if e != nil {
 			return r, e
 		}
@@ -297,6 +301,9 @@ func (v *view) resolveModule(sub d.SubjectSummary, admin bool, module string) (r
 			v.checked = make(map[string]checkedCondition)
 			for i := range grants {
 				grants[i].Bindings = slices.DeleteFunc(grants[i].Bindings, func(b d.Binding) bool {
+					if requireSession && (b.PermissionCode == access.SelfRead || b.PermissionCode == access.SelfLogout) {
+						return false
+					}
 					return v.policy.Catalog.Permissions[b.PermissionCode].Module != module
 				})
 			}
@@ -306,9 +313,14 @@ func (v *view) resolveModule(sub d.SubjectSummary, admin bool, module string) (r
 		}
 		for i := range grants {
 			g := &grants[i]
-			g.Subject = sub
-			if g.Kind == d.AdminGrant {
+			if len(g.Bindings) == 0 {
 				continue
+			}
+			g.Subject = sub
+			// A target may cease to be protected when a control grant expires,
+			// even without a new authorization revision. Include stale selections.
+			if v.state.SensitiveUntil != nil && restrictedUsers(g.Bindings) {
+				r.boundary(v.state.At, *v.state.SensitiveUntil)
 			}
 			r.boundary(v.state.At, g.ValidFrom)
 			if g.ValidUntil != nil {
@@ -338,7 +350,7 @@ func (v *view) resolveModule(sub d.SubjectSummary, admin bool, module string) (r
 	if e != nil {
 		return r, e
 	}
-	r.revision = d.Digest([]any{sub.Subject, sub.AuthVersion, v.state.Revision, v.state.CatalogDigest, active, r.next, facts})
+	r.revision = d.Digest([]any{sub.Subject, sub.AuthVersion, v.state.Revision, v.state.CatalogDigest, active, r.next, facts, r.plans})
 	for code, p := range r.plans {
 		p.AccessRevision = r.revision
 		p.NextChangeAt = r.next
@@ -347,37 +359,59 @@ func (v *view) resolveModule(sub d.SubjectSummary, admin bool, module string) (r
 	return r, nil
 }
 func (v *view) session(u d.User, x *in.Session) error {
-	r, e := v.resolve(summary(u), u.Admin())
+	r, e := v.resolve(summary(u))
 	if e != nil {
 		return e
 	}
+	return v.projectSession(u, r, x)
+}
+func (v *view) projectSession(u d.User, r resolved, x *in.Session) error {
+	if !r.browserAllowed() {
+		return d.Fail("FORBIDDEN")
+	}
+	// The latest currently active source for each required permission
+	// sets a cap. A future grant cannot extend a previously issued SID.
+	for _, code := range []string{access.SelfRead, access.SelfLogout} {
+		var last *time.Time
+		for _, b := range r.plans[code].Branches {
+			if b.Until == nil {
+				last = nil
+				break
+			}
+			if last == nil || last.Before(*b.Until) {
+				last = b.Until
+			}
+		}
+		if last != nil && last.Before(x.AbsoluteExpiresAt) {
+			x.AbsoluteExpiresAt = last.UTC()
+		}
+	}
 	x.User = public(u)
 	x.User.Roles = r.roles
-	x.User.AllowedActions = userActions(r, u, u.Admin())
+	x.User.AllowedActions = userActions(r, u)
 	x.Permissions = slices.Sorted(maps.Keys(r.plans))
 	x.AuthorizationVersion = v.state.Revision
 	x.AccessRevision = r.revision
 	x.NextChangeAt = r.next
 	return nil
 }
-func userActions(r resolved, u d.User, admin bool) []string {
+func userActions(r resolved, u d.User) []string {
 	var result []string
-	for _, code := range []string{access.UserRead, access.UserUpdate, access.UserEnable, access.UserDisable, access.UserResetPassword, access.UserRevokeSessions, access.UserManageAdmin} {
-		if r.target(code, u, admin, true) {
+	for _, code := range []string{access.UserRead, access.UserUpdate, access.UserEnable, access.UserDisable, access.UserResetPassword, access.UserRevokeSessions} {
+		if r.target(code, u, true) {
 			result = append(result, code)
 		}
 	}
 	return result
 }
-func (r resolved) target(code string, u d.User, admin, status bool) bool {
+func (r resolved) target(code string, u d.User, status bool) bool {
 	if !r.allows(code) || u.ID == "" {
 		return false
 	}
-	if admin {
-		if r.subject.ID == u.ID && !slices.Contains([]string{access.UserRead, access.UserUpdate, access.UserRevokeSessions}, code) {
-			return false
-		}
-	} else if !r.plans[code].MatchesUser(u) {
+	if !r.plans[code].MatchesUser(u) {
+		return false
+	}
+	if u.ID == r.subject.ID && !slices.Contains([]string{access.UserRead, access.UserUpdate, access.UserRevokeSessions}, code) {
 		return false
 	}
 	if !status {
@@ -388,7 +422,7 @@ func (r resolved) target(code string, u d.User, admin, status bool) bool {
 		return u.Status == d.Enabled
 	case access.UserEnable:
 		return u.Status == d.Disabled
-	case access.UserManageAdmin, access.UserRevokeSessions:
+	case access.UserRevokeSessions:
 		return u.Ready()
 	}
 	return true
@@ -409,9 +443,6 @@ func (v *view) effective(query out.GrantQuery, enable bool, accept func(d.GrantR
 	var bounds resolved
 	for i := range rows {
 		g := &rows[i]
-		if g.Kind != d.CustomGrant {
-			continue
-		}
 		if enable {
 			g.RoleStatus = d.RoleEnabled
 		}
@@ -430,10 +461,11 @@ func (v *view) effective(query out.GrantQuery, enable bool, accept func(d.GrantR
 	return bounds.next, nil
 }
 func (v *view) userRoles(ids []string) (map[string][]d.RoleRef, error) {
-	roles, e := v.tx.UserRoles(ids, v.state.At)
-	if e != nil || len(ids) == 0 {
-		return roles, e
+	roles := map[string][]d.RoleRef{}
+	if len(ids) == 0 {
+		return roles, nil
 	}
+	var e error
 	_, e = v.effective(out.GrantQuery{UserIDs: ids}, false, func(g d.GrantRecord) {
 		if !slices.Contains(roles[g.Subject.ID], g.Role) {
 			roles[g.Subject.ID] = append(roles[g.Subject.ID], g.Role)
@@ -442,14 +474,9 @@ func (v *view) userRoles(ids []string) (map[string][]d.RoleRef, error) {
 	return roles, e
 }
 func (v *view) countEffective(roles []d.Role) error {
-	// With only the built-in user domain the SQL aggregate checks whether
-	// any read group is usable. All assignable account actions depend on read.
-	if len(v.policy.Catalog.Providers) == 0 {
-		return nil
-	}
 	byID := map[string]*d.Role{}
 	for i := range roles {
-		if roles[i].Type == d.Custom && roles[i].GrantCount > 0 {
+		if roles[i].GrantCount > 0 {
 			roles[i].EffectiveGrantCount = 0
 			byID[roles[i].ID] = &roles[i]
 		}
@@ -461,4 +488,18 @@ func (v *view) countEffective(roles []d.Role) error {
 		byID[g.Role.ID].EffectiveGrantCount++
 	})
 	return e
+}
+
+func restrictedUsers(bindings []d.Binding) bool {
+	for _, b := range bindings {
+		for _, grp := range b.Groups {
+			for _, cond := range grp.Conditions {
+				switch cond.ScopeCode {
+				case access.SelectedUsers, access.CreatedUsers, access.AllUsers:
+					return true
+				}
+			}
+		}
+	}
+	return false
 }

@@ -11,7 +11,7 @@ CREATE TABLE users (
     email varchar(254) NOT NULL DEFAULT '',
     phone varchar(16) NOT NULL DEFAULT '',
     status text NOT NULL CHECK (status IN ('USER_STATUS_ENABLED', 'USER_STATUS_DISABLED')),
-    -- Only supported PHC encodings can qualify an administrator. The last
+    -- Only supported PHC encodings can qualify a maintainer. The last
     -- Base64 character also checks unused bits of the salt and hash. Expand
     -- the allow-list in a migration before introducing new hash parameters.
     password_hash text CONSTRAINT users_password_hash_check CHECK (
@@ -49,26 +49,29 @@ CREATE TABLE roles (
  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
  code text NOT NULL UNIQUE,
  name text NOT NULL CHECK(length(btrim(name)) BETWEEN 1 AND 64),
- normalized_name text NOT NULL CONSTRAINT roles_name_key UNIQUE CHECK(btrim(normalized_name)<>''),
+ normalized_name text NOT NULL CHECK(btrim(normalized_name)<>''),
  description text NOT NULL DEFAULT '' CHECK(length(description)<=256),
  type text NOT NULL CHECK(type IN ('BUILTIN','CUSTOM')),
- builtin_kind text UNIQUE CHECK(builtin_kind IN ('MEMBER','ADMIN')),
  status text NOT NULL CHECK(status IN ('ENABLED','DISABLED','DELETED')),
  version bigint NOT NULL DEFAULT 1 CHECK(version>0),
  created_at timestamptz NOT NULL DEFAULT clock_timestamp(),
  updated_at timestamptz NOT NULL DEFAULT clock_timestamp(),
  created_by uuid REFERENCES users(id), updated_by uuid REFERENCES users(id),
  deleted_at timestamptz,
- CONSTRAINT roles_kind CHECK((type='BUILTIN' AND builtin_kind IS NOT NULL AND status='ENABLED') OR
-  (type='CUSTOM' AND builtin_kind IS NULL AND code='custom.'||replace(id::text,'-',''))),
+ CONSTRAINT roles_namespace CHECK((type='BUILTIN' AND status<>'DELETED' AND code NOT LIKE 'custom.%') OR
+   (type='CUSTOM' AND code='custom.'||replace(id::text,'-',''))),
  CONSTRAINT roles_deletion CHECK((status='DELETED')=(deleted_at IS NOT NULL))
 );
+-- A catalog replacement may keep its old display name under a new code.
+-- Custom names, including those of deleted roles, remain reserved.
+CREATE UNIQUE INDEX roles_name_key ON roles(normalized_name)
+ WHERE type='CUSTOM' OR status='ENABLED';
 CREATE INDEX roles_listing ON roles(status,created_at DESC,id DESC);
 
 CREATE TABLE permissions (
  id uuid PRIMARY KEY DEFAULT gen_random_uuid(), code text NOT NULL, module text NOT NULL,
  name text NOT NULL CHECK(btrim(name)<>''), description text NOT NULL,
- scope_domain text NOT NULL, scope_required boolean NOT NULL, assignable boolean NOT NULL,
+ scope_domain text NOT NULL, scope_required boolean NOT NULL, protect_target boolean NOT NULL,
  subject_kinds text[] NOT NULL CHECK(cardinality(subject_kinds)>0 AND subject_kinds <@ ARRAY['USER','APPLICATION']),
  risk_level text NOT NULL CHECK(risk_level IN ('NORMAL','HIGH','PROTECTED')),
  sort_order integer NOT NULL, definition_version integer NOT NULL CHECK(definition_version>0),
@@ -84,6 +87,7 @@ CREATE UNIQUE INDEX permissions_active ON permissions(code) WHERE status='ACTIVE
 -- Scope semantics are independently versioned. Keep entries on uninstall so
 -- a reinstall cannot reinterpret a past grant, even with a newer permission.
 CREATE TABLE scope_versions (
+ scope_domain text NOT NULL CHECK(scope_domain<>''),
  code text NOT NULL CHECK(length(code) BETWEEN 3 AND 128),
  definition_version integer NOT NULL CHECK(definition_version>0),
  definition_digest text NOT NULL CHECK(length(definition_digest)=64),
@@ -99,6 +103,7 @@ CREATE TABLE permission_dependencies (
 CREATE TABLE role_permissions (
  id uuid PRIMARY KEY DEFAULT gen_random_uuid(), role_id uuid NOT NULL REFERENCES roles(id),
  permission_id uuid NOT NULL REFERENCES permissions(id),assigned_at timestamptz NOT NULL DEFAULT clock_timestamp(),
+ introduced_version bigint NOT NULL CHECK(introduced_version>0),
  retired_at timestamptz, assigned_by uuid REFERENCES users(id),
  CHECK(retired_at IS NULL OR retired_at>=assigned_at), UNIQUE(id,role_id,permission_id)
 );
@@ -109,33 +114,33 @@ CREATE TABLE grants (
  id uuid PRIMARY KEY DEFAULT gen_random_uuid(), subject_kind text NOT NULL CHECK(subject_kind IN ('USER','APPLICATION')),
  issuer text NOT NULL CHECK(btrim(issuer)<>''), subject_id text NOT NULL CHECK(length(btrim(subject_id)) BETWEEN 1 AND 128),
  user_id uuid REFERENCES users(id), role_id uuid NOT NULL REFERENCES roles(id),
- kind text NOT NULL CHECK(kind IN ('CUSTOM','ADMIN')), status text NOT NULL CHECK(status IN ('ACTIVE','SUSPENDED','REVOKED')),
+ accepted_role_version bigint NOT NULL CHECK(accepted_role_version>0),
+ status text NOT NULL CHECK(status IN ('ACTIVE','SUSPENDED','REVOKED')),
  valid_from timestamptz NOT NULL DEFAULT clock_timestamp(), valid_until timestamptz,
  version bigint NOT NULL DEFAULT 1 CHECK(version>0),
- remark text NOT NULL DEFAULT '' CHECK(length(remark)<=256),normalized_binding_digest text NOT NULL DEFAULT '',
+ remark text NOT NULL CHECK(length(btrim(remark))>0 AND length(remark)<=256),
  revoked_at timestamptz, revoked_by uuid REFERENCES users(id), batch_id uuid,
  created_at timestamptz NOT NULL DEFAULT clock_timestamp(), updated_at timestamptz NOT NULL DEFAULT clock_timestamp(),
  created_by uuid REFERENCES users(id), updated_by uuid REFERENCES users(id),
  UNIQUE(id,role_id),
  CONSTRAINT grants_subject CHECK((subject_kind='USER' AND user_id IS NOT NULL AND user_id::text=subject_id AND issuer='identity') OR
    (subject_kind='APPLICATION' AND user_id IS NULL AND issuer NOT IN ('identity','common','system'))),
- CONSTRAINT grants_kind CHECK((kind='ADMIN' AND subject_kind='USER' AND status<>'SUSPENDED' AND valid_until IS NULL AND normalized_binding_digest='') OR
-   (kind='CUSTOM' AND length(normalized_binding_digest)=64 AND btrim(remark)<>'')),
  CONSTRAINT grants_interval CHECK(valid_until IS NULL OR valid_until>valid_from),
  CONSTRAINT grants_revocation CHECK((status='REVOKED')=(revoked_at IS NOT NULL) AND (status='REVOKED')=(revoked_by IS NOT NULL))
 );
-CREATE UNIQUE INDEX grants_protected_admin ON grants(user_id) WHERE kind='ADMIN' AND status='ACTIVE';
+CREATE INDEX grants_user_role ON grants(user_id,role_id) WHERE status<>'REVOKED';
 CREATE INDEX grants_subject_state ON grants(subject_kind,issuer,subject_id,status);
 CREATE INDEX grants_role_state ON grants(role_id,status);
-CREATE INDEX grants_expiry ON grants(valid_until);
+CREATE INDEX grants_expiry ON grants(valid_until)
+ INCLUDE (role_id,accepted_role_version,status,user_id) WHERE valid_until IS NOT NULL;
 CREATE INDEX grants_batch ON grants(batch_id);
 CREATE INDEX grants_page ON grants(created_at DESC,id DESC);
 
 CREATE TABLE grant_scope_groups (
  id uuid PRIMARY KEY DEFAULT gen_random_uuid(), grant_id uuid NOT NULL, role_id uuid NOT NULL,
- role_permission_id uuid NOT NULL,permission_id uuid NOT NULL, mode text NOT NULL CHECK(mode IN ('SCOPED','GLOBAL')),
+ role_permission_id uuid NOT NULL,permission_id uuid NOT NULL,
  scope_domain text NOT NULL, position integer NOT NULL CHECK(position BETWEEN 1 AND 10),
- CONSTRAINT groups_mode CHECK((mode='SCOPED' AND scope_domain<>'') OR (mode='GLOBAL' AND scope_domain='' AND position=1)),
+ CONSTRAINT groups_scoped CHECK(scope_domain<>''),
  CONSTRAINT groups_grant FOREIGN KEY(grant_id,role_id) REFERENCES grants(id,role_id),
  CONSTRAINT groups_generation FOREIGN KEY(role_permission_id,role_id,permission_id) REFERENCES role_permissions(id,role_id,permission_id),
  CONSTRAINT groups_permission FOREIGN KEY(permission_id,scope_domain) REFERENCES permissions(id,scope_domain),
@@ -154,6 +159,7 @@ CREATE INDEX conditions_definition ON grant_scope_conditions(scope_code,scope_ve
 
 CREATE TABLE authorization_state (
  id smallint PRIMARY KEY CHECK(id=1), revision bigint NOT NULL CHECK(revision>0),
+ browser_min_revision bigint NOT NULL DEFAULT 1 CHECK(browser_min_revision BETWEEN 1 AND revision),
  catalog_digest text NOT NULL CHECK(length(catalog_digest)=64 OR (catalog_digest='' AND revision=1)),
  updated_at timestamptz NOT NULL DEFAULT clock_timestamp()
 );
@@ -208,10 +214,33 @@ CREATE VIEW authorization_audits WITH (security_barrier=true) AS
        coalesce((SELECT jsonb_object_agg(key,value) FROM jsonb_each(change_summary)
         WHERE key IN ('added','removed','requiresRebind','affectedSubjects','affectedGrants','revisionBefore','revisionAfter',
           'versionBefore','versionAfter','permission','decision','roleId','roleName','previousRoleName','sourceRoleId','status',
-          'bindingsBefore','bindingsAfter','bindingCount','scopes','validFrom','validUntil','source','roleBefore','roleAfter',
+          'bindingsBefore','bindingsAfter','bindingCount','scopes','validFrom','validUntil','source',
+          'initialGrants','roleVersion','acceptedRoleVersion','previousRoleVersion','scopeBefore','scopeAfter',
+          'effectiveAdded','effectiveRemoved','sources','associationIds','retiredRoles','browserSessionsInvalidated',
           'statusBefore','statusAfter','fields','retired','count')), '{}'::jsonb)
     END AS change_summary
  FROM audit_logs;
+
+-- Only permanent credentialed users with active, confirmed associations can
+-- contribute. Expose no names, credentials, bearer tokens or contact details.
+-- Only singleton parameterless groups can satisfy a directory-wide requirement.
+CREATE VIEW maintenance_facts WITH (security_barrier=true) AS
+ SELECT u.id AS subject_key, (u.status='USER_STATUS_ENABLED' AND u.password_hash IS NOT NULL) AS usable,
+    g.id AS binding_key, g.accepted_role_version, rp.introduced_version, p.id AS permission_id,
+    sc.scope_code, sc.scope_version
+ FROM users u
+ JOIN grants g ON g.user_id=u.id AND g.status='ACTIVE' AND g.valid_until IS NULL AND g.valid_from<=statement_timestamp()
+ JOIN roles r ON r.id=g.role_id AND r.status='ENABLED'
+ JOIN role_permissions rp ON rp.role_id=r.id AND rp.retired_at IS NULL AND rp.introduced_version<=g.accepted_role_version
+ JOIN permissions p ON p.id=rp.permission_id AND p.status='ACTIVE' AND 'USER'=ANY(p.subject_kinds)
+ LEFT JOIN LATERAL (
+   SELECT c.scope_code,c.scope_version FROM grant_scope_groups sg
+   JOIN grant_scope_conditions c ON c.group_id=sg.id
+   WHERE sg.grant_id=g.id AND sg.role_permission_id=rp.id AND c.parameters='{"none":{}}'::jsonb
+     AND NOT EXISTS (SELECT 1 FROM grant_scope_conditions other WHERE other.group_id=sg.id AND other.id<>c.id)
+ ) sc ON p.scope_required;
+CREATE VIEW maintenance_required WITH (security_barrier=true) AS
+ SELECT EXISTS (SELECT 1 FROM users) AS populated;
 
 -- The isolated catalog job installs the Go definitions under this row lock.
 -- Empty denotes an uninitialized catalog and can never pass readiness.
@@ -221,16 +250,22 @@ INSERT INTO authorization_state(id,revision,catalog_digest) VALUES(1,1,'');
 CREATE FUNCTION protect_access_records() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
  IF TG_TABLE_NAME='authorization_state' THEN
+   IF NEW.browser_min_revision<OLD.browser_min_revision OR
+     (NEW.browser_min_revision<>OLD.browser_min_revision AND (NEW.browser_min_revision<>NEW.revision OR current_user<>'stone_catalog'))
+   THEN RAISE EXCEPTION 'invalid session floor' USING ERRCODE='23514'; END IF;
    IF OLD.catalog_digest='' THEN
      IF current_user<>'stone_catalog' OR NEW.catalog_digest='' OR NEW.revision<>1
      THEN RAISE EXCEPTION 'invalid catalog initialization' USING ERRCODE='23514'; END IF;
    ELSIF NEW.catalog_digest='' OR (current_user IN ('stone_app','stone_catalog') AND NEW.revision<>OLD.revision+1)
    THEN RAISE EXCEPTION 'invalid authorization revision' USING ERRCODE='23514'; END IF;
  ELSIF TG_TABLE_NAME='grants' THEN
-   IF NOT EXISTS(SELECT 1 FROM roles WHERE id=NEW.role_id AND ((NEW.kind='ADMIN' AND builtin_kind='ADMIN') OR (NEW.kind='CUSTOM' AND type='CUSTOM' AND status<>'DELETED'))) OR
-    (NEW.kind='ADMIN' AND NEW.valid_from>clock_timestamp()) OR
-    (TG_OP='UPDATE' AND (OLD.status='REVOKED' OR NEW.version<>OLD.version+1 OR OLD.kind='ADMIN' AND NEW.status<>'REVOKED' OR
-       (OLD.role_id,OLD.kind,OLD.subject_kind,OLD.issuer,OLD.subject_id) IS DISTINCT FROM (NEW.role_id,NEW.kind,NEW.subject_kind,NEW.issuer,NEW.subject_id)))
+   IF NOT EXISTS(SELECT 1 FROM roles WHERE id=NEW.role_id AND status<>'DELETED' AND version>=NEW.accepted_role_version AND
+       ((status='ENABLED' AND version=NEW.accepted_role_version) OR
+        (TG_OP='UPDATE' AND OLD.accepted_role_version=NEW.accepted_role_version))) OR
+    (TG_OP='INSERT' AND (NEW.version<>1 OR NEW.status<>'ACTIVE')) OR
+    (TG_OP='UPDATE' AND (OLD.status='REVOKED' OR NEW.version<>OLD.version+1 OR
+       (NEW.accepted_role_version<>OLD.accepted_role_version AND (OLD.status<>'ACTIVE' OR NEW.status<>'ACTIVE')) OR
+       (OLD.role_id,OLD.subject_kind,OLD.issuer,OLD.subject_id) IS DISTINCT FROM (NEW.role_id,NEW.subject_kind,NEW.issuer,NEW.subject_id)))
    THEN RAISE EXCEPTION 'invalid protected grant' USING ERRCODE='23514'; END IF;
  ELSIF TG_TABLE_NAME='roles' THEN
    IF NEW.type='BUILTIN' OR current_user='stone_catalog' THEN
@@ -242,8 +277,16 @@ BEGIN
        (NEW.status='DELETED' AND (OLD.status<>'DISABLED' OR EXISTS(SELECT 1 FROM grants WHERE role_id=OLD.id)))
      THEN RAISE EXCEPTION 'invalid role' USING ERRCODE='23514'; END IF;
    END IF;
+   IF NEW.type='CUSTOM' AND EXISTS(SELECT 1 FROM roles WHERE type='BUILTIN'
+       AND status='DISABLED' AND normalized_name=NEW.normalized_name)
+   THEN RAISE EXCEPTION 'reserved role name' USING ERRCODE='23505', CONSTRAINT='roles_name_key'; END IF;
  ELSIF TG_TABLE_NAME='role_permissions' THEN
-   IF TG_OP='UPDATE' AND (OLD.retired_at IS NOT NULL OR NEW.retired_at IS NULL)
+   IF TG_OP='INSERT' AND (NEW.retired_at IS NOT NULL OR NOT EXISTS(
+       SELECT 1 FROM roles WHERE id=NEW.role_id AND version=NEW.introduced_version AND status<>'DELETED'))
+   THEN RAISE EXCEPTION 'invalid association generation' USING ERRCODE='23514'; END IF;
+   IF TG_OP='UPDATE' AND (OLD.retired_at IS NOT NULL OR NEW.retired_at IS NULL OR
+       (NEW.id,NEW.permission_id,NEW.role_id,NEW.introduced_version) IS DISTINCT FROM
+       (OLD.id,OLD.permission_id,OLD.role_id,OLD.introduced_version))
    THEN RAISE EXCEPTION 'invalid role permission retirement' USING ERRCODE='23514'; END IF;
    IF current_user='stone_catalog' THEN
      -- The installer can close a custom link only after retiring its permission.
@@ -253,15 +296,19 @@ BEGIN
            (TG_OP='UPDATE' AND p.status='RETIRED')))
      THEN RAISE EXCEPTION 'invalid catalog association' USING ERRCODE='23514'; END IF;
    ELSIF NOT EXISTS(SELECT 1 FROM roles WHERE id=NEW.role_id AND type='CUSTOM' AND status<>'DELETED') OR
-     (TG_OP='INSERT' AND NOT EXISTS(SELECT 1 FROM permissions WHERE id=NEW.permission_id AND status='ACTIVE' AND assignable))
+     (TG_OP='INSERT' AND NOT EXISTS(SELECT 1 FROM permissions WHERE id=NEW.permission_id AND status='ACTIVE'))
    THEN RAISE EXCEPTION 'invalid role permission' USING ERRCODE='23514'; END IF;
  ELSIF TG_TABLE_NAME='grant_scope_groups' THEN
    IF NOT EXISTS(SELECT 1 FROM grants g JOIN role_permissions rp ON rp.role_id=g.role_id
-     WHERE g.id=NEW.grant_id AND g.kind='CUSTOM' AND g.status='ACTIVE' AND rp.id=NEW.role_permission_id AND rp.retired_at IS NULL)
+     WHERE g.id=NEW.grant_id AND g.status='ACTIVE' AND rp.introduced_version<=g.accepted_role_version AND rp.id=NEW.role_permission_id AND rp.retired_at IS NULL)
    THEN RAISE EXCEPTION 'invalid scope group' USING ERRCODE='23514'; END IF;
  ELSIF TG_TABLE_NAME='grant_scope_conditions' THEN
-   IF NOT EXISTS(SELECT 1 FROM grant_scope_groups WHERE id=NEW.group_id AND mode='SCOPED')
-   THEN RAISE EXCEPTION 'invalid global condition' USING ERRCODE='23514'; END IF;
+   IF NOT EXISTS(SELECT 1 FROM grant_scope_groups x
+      JOIN role_permissions rp ON rp.id=x.role_permission_id AND rp.retired_at IS NULL
+      JOIN grants g ON g.id=x.grant_id AND g.status='ACTIVE' AND rp.introduced_version<=g.accepted_role_version
+      JOIN scope_versions sv ON sv.scope_domain=x.scope_domain AND sv.code=NEW.scope_code AND sv.definition_version=NEW.scope_version
+      WHERE x.id=NEW.group_id)
+   THEN RAISE EXCEPTION 'invalid scoped condition' USING ERRCODE='23514'; END IF;
  END IF;
  RETURN NEW;
 END $$;
@@ -276,10 +323,11 @@ CREATE TRIGGER guard_conditions BEFORE INSERT ON grant_scope_conditions FOR EACH
 -- Goose creates the migration ledger before executing the schema.
 REVOKE ALL ON goose_db_version, identity_guard, users, password_tokens, audit_logs, authorization_audits,
     roles, permissions, scope_versions, role_permissions, permission_dependencies, grants, grant_scope_groups,
-    grant_scope_conditions, authorization_state FROM PUBLIC, stone_app, stone_catalog;
+    grant_scope_conditions, authorization_state, maintenance_facts, maintenance_required FROM PUBLIC, stone_app, stone_catalog;
 REVOKE EXECUTE ON FUNCTION protect_access_records() FROM PUBLIC;
 
 GRANT SELECT (version_id, is_applied) ON goose_db_version TO stone_app, stone_catalog;
+GRANT SELECT ON maintenance_facts, maintenance_required TO stone_app, stone_catalog;
 GRANT SELECT (id), UPDATE (id) ON identity_guard TO stone_app, stone_catalog;
 
 -- Request processing and local account maintenance.
@@ -294,31 +342,31 @@ GRANT INSERT (id, code, name, normalized_name, description, type, status, create
     UPDATE (name, normalized_name, description, status, version, deleted_at, updated_at, updated_by)
     ON roles TO stone_app;
 GRANT INSERT, UPDATE (retired_at) ON role_permissions TO stone_app;
-GRANT INSERT, UPDATE (status, valid_from, valid_until, remark, normalized_binding_digest, version,
+GRANT INSERT, UPDATE (status, valid_from, valid_until, remark, accepted_role_version, version,
     revoked_by, revoked_at, updated_at, updated_by, batch_id) ON grants TO stone_app;
 GRANT INSERT, DELETE ON grant_scope_groups, grant_scope_conditions TO stone_app;
 GRANT UPDATE (revision, updated_at) ON authorization_state TO stone_app;
 
 -- Catalog synchronization runs under a separate database role.
-GRANT SELECT (id, revision, catalog_digest), UPDATE (revision, catalog_digest, updated_at)
+GRANT SELECT (id, revision, catalog_digest, browser_min_revision), UPDATE (revision, catalog_digest, browser_min_revision, updated_at)
     ON authorization_state TO stone_catalog;
 GRANT SELECT,
-    INSERT (code, module, name, description, scope_domain, scope_required, assignable, subject_kinds,
+    INSERT (code, module, name, description, scope_domain, scope_required, protect_target, subject_kinds,
         risk_level, sort_order, definition_version, status, definition_digest),
     UPDATE (status, name, description, sort_order)
     ON permissions TO stone_catalog;
 GRANT SELECT, INSERT ON scope_versions TO stone_catalog;
-GRANT SELECT, INSERT, DELETE ON permission_dependencies TO stone_catalog;
-GRANT SELECT (id, code, type, builtin_kind, status, name, normalized_name, description, version),
-    INSERT (code, type, builtin_kind, status, name, normalized_name, description),
-    UPDATE (name, normalized_name, description, version, updated_at) ON roles TO stone_catalog;
-GRANT SELECT (role_id, permission_id, retired_at), INSERT (role_id, permission_id),
+GRANT SELECT, INSERT ON permission_dependencies TO stone_catalog;
+GRANT SELECT (id, code, type, status, name, normalized_name, description, version),
+    INSERT (code, type, status, name, normalized_name, description),
+    UPDATE (name, normalized_name, description, status, version, updated_at) ON roles TO stone_catalog;
+GRANT SELECT (id, role_id, permission_id, retired_at, introduced_version), INSERT (role_id, permission_id, introduced_version),
     UPDATE (retired_at) ON role_permissions TO stone_catalog;
 GRANT INSERT (request_id, action, result, reason, source, category, change_summary,
     revision_before, revision_after) ON audit_logs TO stone_catalog;
 
 -- +goose Down
-DROP VIEW authorization_audits;
+DROP VIEW authorization_audits, maintenance_facts, maintenance_required;
 DROP TABLE grant_scope_conditions, grant_scope_groups, grants, role_permissions, permission_dependencies,
     permissions, scope_versions, roles, authorization_state, audit_logs, password_tokens, users, identity_guard;
 DROP FUNCTION protect_access_records();

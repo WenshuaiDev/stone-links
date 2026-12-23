@@ -2,7 +2,7 @@ import {extraChecks} from "./authorization-checks.mjs"
 import {appendFileSync} from "node:fs"
 import {randomUUID} from "node:crypto"
 import {send,rows,run,login,check,base} from "./http.mjs"
-import {subject,userAction,scope,binding,selected,draft,preview,commit,role,config,grant,state,revision,seed,member} from "./access.mjs"
+import {subject,userAction,scope,binding,selected,draft,preview,commit,role,config,grant,state,revision,seed} from "./access.mjs"
 const record=(cases,detail)=>appendFileSync("/evidence/scenarios.ndjson",JSON.stringify({cases,detail})+"\n")
 const eq=(got,want,why)=>check(JSON.stringify(got)===JSON.stringify(want),why)
 const get=(s,path,status=200,reason)=>send("GET",path,undefined,s,{},status,reason)
@@ -15,7 +15,7 @@ const inspect=(s,sub,action,id)=>send("POST","/authorization/inspect",{
 },s)
 await run(async()=>{
  const admin=await login()
- const ids=await seed(52,"unit")
+ const ids=await seed(52,"unit",admin)
  const [lin,bai,blocked,pending,...others]=ids.slice(45)
  const u=ids.slice(0,45)
  await rows("update users set status='USER_STATUS_DISABLED' where id=$1",[blocked])
@@ -33,8 +33,16 @@ await run(async()=>{
  const unregistered=await fetch(base+"/api/v2/users",{headers:{Accept:"application/protojson",Cookie:admin.cookie},redirect:"manual"})
  check(unregistered.status===404,"only the v1 identity API may be exposed")
  await send("PUT","/users/"+lin+"/role",{},admin,{},404)
- const roles=(await get(admin,"/roles")).value.roles
- eq(roles.map(x=>x.code).sort(),["identity.admin","identity.member"],"S0 two roles")
+ const roles=[]
+ for(let page=1;;page++){
+  const r=(await get(admin,"/roles?pageSize=100&page="+page)).value
+  roles.push(...r.roles)
+  if(BigInt(roles.length)>=BigInt(r.total))break
+  check(r.roles.length,"missing role page")
+ }
+ const declared=await rows("select id from roles where type='BUILTIN' and status='ENABLED'")
+ check(roles.length>0,"empty catalog")
+ eq(roles.map(x=>x.id).sort(),declared.map(x=>x.id).sort(),"installed roles")
  for(const r of roles){
   await send("PATCH","/roles/"+r.id,{name:"伪造",expectedVersion:r.version},admin,{},403,"PROTECTED_OPERATION")
   await send("POST","/roles/"+r.id+"/copy",{name:"伪造",expectedVersion:r.version},admin,{},403,"PROTECTED_OPERATION")
@@ -71,7 +79,7 @@ await run(async()=>{
   const users=pages.flatMap(p=>p.value.users)
   const changes=users.filter(x=>x.allowedActions.includes(actions[1])).map(x=>x.id)
   eq(changes,[...editable].sort(idSort),"editable "+label)
-  check(users.every(x=>x.roles.length===0&&!x.platformAdmin),"limited user projection")
+  check(users.every(x=>x.roles.length===0&&!("platformAdmin" in x)),"limited user projection")
   record(label,{ids:expected,editable:changes,pages:pages.map(x=>[x.request,x.value.users.length])})
  }
  await list(a,u.slice(0,30),u.slice(0,10),"B09 US01 US10")
@@ -80,7 +88,7 @@ await run(async()=>{
   const r=await get(a,"/users?pageSize=50&status=USER_STATUS_ENABLED&keyword="+encodeURIComponent(text))
   eq(r.value.total,String(total),"US02 search")
  }
- for(const filter of ["platformAdmin=false","roleId="+read.id,"roleId="+roles[0].id])await get(a,"/users?"+filter,403,"FORBIDDEN")
+ for(const filter of ["roleId="+read.id,"roleId="+roles[0].id])await get(a,"/users?"+filter,403,"FORBIDDEN")
  const matches=await inspect(admin,alice,"read",u[4])
  eq(matches.value.inspection.matchedSources.map(x=>x.grantId).sort(),[g1.id,g3.id].sort(),"two read sources")
  for(const [i,status] of [[4,200],[14,404],[34,404],[45,404]]){
@@ -106,8 +114,8 @@ await run(async()=>{
   await preview(admin,"CreateGrant","",{subject:subject(id),draft:draft(read,[selected("read",[u[0]])]),reason},[403,404,409])
  }
  const extra=await role(admin,"新增同事",[actions[0],userAction("create")])
- const own=await grant(admin,alice,draft(extra,[binding(actions[0],[scope("identity.user.created_by_me")]),{permissionCode:userAction("create"),mode:"BINDING_MODE_GLOBAL",groups:[]}]))
- for(const [session,name] of [[a,"v01"],[admin,"v02"]])await send("POST","/users",{username:name,initialIdentity:member,displayName:name},session)
+ const own=await grant(admin,alice,draft(extra,[binding(actions[0],[scope("identity.user.created_by_me")])]))
+ for(const [session,name] of [[a,"v01"],[admin,"v02"]])await send("POST","/users",{username:name,displayName:name},session)
  eq((await get(a,"/users")).value.total,"31","US06 S3")
  eq((await get(a,"/users?keyword=v02")).value.total,"0","US06 unrelated")
  await state(admin,own,"Revoke")
@@ -121,7 +129,7 @@ await run(async()=>{
  await list(b,u.slice(0,30),[],"RL09 no resurrection")
  const partial=(await get(admin,"/grants/"+g1.id)).value.grant
  check(partial.missingPermissions.includes(actions[1]),"incomplete")
- const repaired=(await commit(admin,"ReplaceGrant","PUT","/grants/"+g1.id,g1.id,{reason,expectedVersion:g1.version,draft:draft(maint,g1.bindings,{validFrom:g1.validFrom})})).value.grant
+ const repaired=(await commit(admin,"ReplaceGrant","PUT","/grants/"+g1.id,g1.id,{reason,expectedVersion:g1.version,draft:draft(maint,[selected("read",u.slice(0,10)),selected("update",u.slice(0,10))],{validFrom:g1.validFrom})})).value.grant
  await list(a,u.slice(0,30),u.slice(0,10),"GR08 rebind")
  await state(admin,repaired,"Revoke")
  for(const session of [a,b]){

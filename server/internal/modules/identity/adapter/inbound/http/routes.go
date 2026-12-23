@@ -36,7 +36,6 @@ func policies() map[string]middleware.RPCPolicy {
 		api.OperationUserServiceUpdateUser:                       {Action: "UpdateUser", Verb: "PATCH", Target: "id", Public: false, Limit: defaultLimit},
 		api.OperationUserServiceEnableUser:                       {Action: "EnableUser", Verb: "POST", Target: "id", Public: false, Limit: defaultLimit},
 		api.OperationUserServiceDisableUser:                      {Action: "DisableUser", Verb: "POST", Target: "id", Public: false, Limit: defaultLimit},
-		api.OperationUserServiceSetPlatformAdmin:                 {Action: "SetPlatformAdmin", Verb: "PUT", Target: "id", Public: false, Limit: defaultLimit},
 		api.OperationUserServiceResetPassword:                    {Action: "ResetPassword", Verb: "POST", Target: "id", Public: false, Limit: defaultLimit},
 		api.OperationUserServiceRevokeUserSessions:               {Action: "RevokeUserSessions", Verb: "POST", Target: "id", Public: false, Limit: defaultLimit},
 		api.OperationRoleServiceListRoles:                        {Action: "ListRoles", Verb: "GET", Target: "", Public: false, Limit: defaultLimit},

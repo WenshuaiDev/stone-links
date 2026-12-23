@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
 import { record } from '../isolated'
-import { asAdmin, button, createUser, db, device, field, heading, monitor, nav, navigate, origin, row, screenshot, search } from './ui'
+import { asAdmin, initialBindings, button, createUser, db, device, field, heading, monitor, nav, navigate, origin, row, screenshot, search } from './ui'
 
 test.afterAll(() => db.end())
 
@@ -188,13 +188,15 @@ test('布局 · 窄屏导航、筛选、键盘编辑、横竖切换和敏感操�
 test('布局 · 第 2 页的长姓名、草稿和焦点在旋转及双倍像素密度下保持', async ({ browser }) => {
   const people = await db.query(`INSERT INTO users(username,display_name,status,created_at,password_hash,created_by)
     SELECT 'layout.page'||n,repeat('长',64),'USER_STATUS_ENABLED','2026-01-01T00:00:00Z',u.password_hash,u.id
-    FROM users u CROSS JOIN generate_series(1,11)n WHERE u.username='admin'`)
+    FROM users u CROSS JOIN generate_series(1,11)n WHERE u.username='admin' RETURNING id`)
   expect(people.rowCount).toBe(11)
   // Equivalent CSS space and pixel density of a 1440 × 900 screen at 200%.
   const page = await browser.newPage({ baseURL: origin, ignoreHTTPSErrors: true, locale: 'zh-CN',
     viewport: { width: 720, height: 450 }, deviceScaleFactor: 2 })
   const { errors, samples } = monitor([page], browser)
   await asAdmin(page, '/system/users')
+  await initialBindings(page, 'layout.template', people.rows.map(r => r.id))
+  await page.reload()
   await search(page, 'layout.page')
   await field(page, '每页条数').selectOption('10')
   await expect(page.getByText('第 1 / 2 页', { exact: true })).toBeVisible()

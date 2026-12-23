@@ -27,10 +27,8 @@ type AuditWriter interface {
 type Filter struct {
 	RoleSubjects            []string
 	Keyword, RoleID, Status string
-	PlatformAdmin           *bool
 	ID                      string
 	Principal               string
-	Admin                   bool
 	ReadPlan                domain.Plan
 	At                      time.Time
 	Limit                   int32
@@ -38,7 +36,7 @@ type Filter struct {
 }
 
 type UserRepository interface {
-	Status(ctx context.Context) (users int64, admins int64, err error)
+	Status(ctx context.Context) (users int64, maintainers int64, err error)
 	ByID(ctx context.Context, id string) (domain.User, error)
 	ByName(ctx context.Context, name string) (domain.User, error)
 	CatalogReady(context.Context, domain.Catalog) bool
@@ -50,13 +48,13 @@ type PasswordTokenRepository interface {
 }
 
 // Tx cannot issue remote calls. Call LockUsers before accessing credentials.
-// Every mutating transaction except login first holds the singleton guard.
+// Authorization mutations take the guard before locking authorization_state.
 type Tx interface {
 	AccessTx
 	AuditWriter
 	LockUsers(ids ...string) (map[string]domain.User, error)
 	Empty() (bool, error)
-	AdminCount() (int64, error)
+	Maintainer(id string) (bool, error)
 	Clock() (time.Time, error)
 	Insert(user domain.User, creator string) error
 	Update(user domain.User) error
@@ -72,7 +70,6 @@ type UnitOfWork interface {
 	LoginTx(ctx context.Context, fn func(Tx) error) error
 }
 type Store interface {
-	NormalizeRoleName(name string) string
 	AuditWriter
 	UserRepository
 	PasswordTokenRepository

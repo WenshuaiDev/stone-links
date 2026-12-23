@@ -86,7 +86,10 @@ func Ready(ctx context.Context, db *sql.DB) bool {
 	var ready bool
 	err = db.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM identity_guard WHERE id=1)
  AND EXISTS(SELECT 1 FROM authorization_state WHERE id=1 AND revision>0)
- AND EXISTS(SELECT 1 FROM pg_attribute WHERE attrelid='roles'::regclass AND attname='builtin_kind' AND NOT attisdropped)
+ AND EXISTS(SELECT 1 FROM pg_attribute WHERE attrelid='role_permissions'::regclass AND attname='introduced_version' AND NOT attisdropped)
+ AND EXISTS(SELECT 1 FROM pg_attribute WHERE attrelid='grants'::regclass AND attname='accepted_role_version' AND NOT attisdropped)
+ AND EXISTS(SELECT 1 FROM pg_attribute WHERE attrelid='authorization_state'::regclass AND attname='browser_min_revision' AND NOT attisdropped)
+ AND to_regclass('maintenance_facts') IS NOT NULL
  AND to_regclass('permissions_active') IS NOT NULL
  AND to_regclass('scope_versions') IS NOT NULL
  AND to_regclass('authorization_audits') IS NOT NULL

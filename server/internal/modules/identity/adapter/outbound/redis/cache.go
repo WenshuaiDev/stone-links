@@ -107,7 +107,7 @@ func (c *Cache) Read(ctx context.Context, sid string) (outbound.Session, error) 
 	if err != nil {
 		return s, domain.Fail("DEPENDENCY_UNAVAILABLE")
 	}
-	if json.Unmarshal([]byte(data), &s) != nil || !domain.ValidID(s.UserID) || s.AuthVersion < 1 || s.IssuedAt >= s.AbsoluteExpiresAt {
+	if json.Unmarshal([]byte(data), &s) != nil || !domain.ValidID(s.UserID) || s.AuthVersion < 1 || s.IssuedRevision < 1 || s.IssuedAt >= s.AbsoluteExpiresAt {
 		return s, domain.Fail("SESSION_INVALID")
 	}
 	return s, nil

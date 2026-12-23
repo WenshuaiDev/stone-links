@@ -25,7 +25,7 @@ func event(m in.Meta, action, target string) out.Audit {
 	return e
 }
 
-// Only names of changed fields (never their contents), status/role changes
+// Only names of changed fields (never their contents), status changes
 // and management versions are permitted in a business audit.
 func success(m in.Meta, action string, previous, u domain.User) out.Audit {
 	e := event(m, action, u.ID)
@@ -45,11 +45,6 @@ func success(m in.Meta, action string, previous, u domain.User) out.Audit {
 	if previous.Email != u.Email {
 		fields = append(fields, "email")
 	}
-	if previous.Role != u.Role {
-		fields = append(fields, "role")
-		e.Summary["roleBefore"] = previous.Role
-		e.Summary["roleAfter"] = u.Role
-	}
 	if previous.Status != u.Status {
 		fields = append(fields, "status")
 		e.Summary["statusBefore"] = previous.Status
@@ -67,7 +62,7 @@ func success(m in.Meta, action string, previous, u domain.User) out.Audit {
 	e.Summary["fields"] = fields
 	e.VersionBefore = previous.Version
 	e.VersionAfter = u.Version
-	if action == in.SetPlatformAdmin || action == in.CreateUser && u.Role == domain.Admin || action == in.BootstrapAdmin {
+	if action == in.BootstrapAdmin {
 		e.Category = "AUTHORIZATION"
 		e.Reason = safeReason(m.Reason)
 	}
@@ -100,6 +95,9 @@ func (s *Service) RecordFailure(ctx context.Context, m in.Meta, action, target, 
 }
 func (s *Service) failed(ctx context.Context, m in.Meta, action, target string, err *error) {
 	if *err != nil {
+		if failureReason(*err) == "SESSION_INVALID" && validSecret(m.SID) {
+			_ = s.cache.Delete(context.WithoutCancel(ctx), m.SID)
+		}
 		s.RecordFailure(ctx, m, action, target, failureReason(*err))
 	}
 }

@@ -113,6 +113,7 @@ func (e endpoint) mount(server *kh.Server, s in.Service, origin string, metrics 
 					return nil, &in.Error{Reason: "CSRF_REJECTED"}
 				}
 				actor, version = in.UserSubject(p.User.ID), p.AuthVersion
+				ctx = in.WithBrowserSession(ctx, p)
 			}
 			target := ""
 			if e.target != nil {

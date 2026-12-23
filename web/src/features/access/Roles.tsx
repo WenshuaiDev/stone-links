@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { z } from 'zod'
 import { ArrowLeft, LockKeyhole, Plus, ShieldCheck } from 'lucide-react'
-import { api, notify, queryClient, useCan, useListDraft, usePrivateSession } from '@/app/session'
+import { api, notify, queryClient, useCan, useListDraft } from '@/app/session'
 import { Button, Panel } from '@/components/ui'
 import { FormActions, FormGrid, PageHeader, Refresh } from '@/components/layout'
 import { captureFocus, DataList, Empty, FilterBar, Pagination, RecordActions, usePageCorrection } from '@/components/list'
@@ -35,6 +35,7 @@ function useRolePanel(detail = false) {
   const [view, open] = useState<{ mode: Mode; role?: Role }>()
   const restore = useRef<() => void>(undefined)
   const navigate = useNavigate()
+  const canRead = useCan('identity.role.read')
   const show = (mode: Mode, role?: Role) => {
     restore.current = captureFocus()
     open({ mode, role })
@@ -42,7 +43,7 @@ function useRolePanel(detail = false) {
   const saved = async (message: string, id?: string) => {
     open(undefined)
     notify(message)
-    if (id) await navigate({ to: '/system/roles/$id', params: { id }, ignoreBlocker: true })
+    if (id && canRead) await navigate({ to: '/system/roles/$id', params: { id }, ignoreBlocker: true })
     if (detail && view?.mode === 'delete') await navigate({ to: '/system/roles', ignoreBlocker: true })
     await queryClient.invalidateQueries()
   }
@@ -82,7 +83,7 @@ function RolePanel({ mode, role, close, restore, saved }: {
     setValidation(undefined)
     if (mode === 'new') {
       const result = await api(routes.createRole, parsed.data)
-      await saved('角色已创建，请配置功能权限', result.role!.id)
+      await saved('角色已创建', result.role!.id)
     } else if (copy) {
       const result = await api(routes.copyRole, { id: role!.id, change: { expectedVersion: version, name: parsed.data.name } })
       await saved('副本已创建，当前为停用状态', result.role!.id)
@@ -155,16 +156,15 @@ function RolePanel({ mode, role, close, restore, saved }: {
 }
 
 const operation: Record<Mode, string> = {
-  new: 'create', copy: 'create', edit: 'update', enable: 'enable', disable: 'disable', delete: 'delete',
+  new: 'create', copy: 'copy', edit: 'update', enable: 'enable', disable: 'disable', delete: 'delete',
 }
 
 function RoleActions({ role, show, inList = false }: {
   role: Role; show: (mode: Mode, role: Role) => void; inList?: boolean
 }) {
-  const { permissions } = usePrivateSession()
   const builtIn = role.type === RoleType.BUILTIN
   const modes: Mode[] = builtIn ? [] : ['edit', 'copy', ...(role.status === RoleStatus.ENABLED ? ['disable' as const] : ['enable' as const, 'delete' as const])]
-  const allowed = modes.filter(mode => permissions.includes('identity.role.' + operation[mode]))
+  const allowed = modes.filter(mode => role.allowedActions.includes('identity.role.' + operation[mode]))
   const label = role.name + ' · ' + role.id
   const action = (mode: Mode) => <Button key={mode} variant="link" size="sm"
     aria-label={inList ? titles[mode] + ' ' + label : undefined}
@@ -179,6 +179,16 @@ function RoleActions({ role, show, inList = false }: {
 }
 
 const initial = { ...firstPage, keyword: '', status: '' as '' | 'ENABLED' | 'DISABLED', type: '' as '' | 'BUILTIN' | 'CUSTOM' }
+export function NewRole() {
+  const { show, panel } = useRolePanel()
+  return <>
+    <PageHeader title="新增角色" description="建立一个尚未配置权限的自定义角色。">
+      <Button onClick={() => show('new')}><Plus />新增角色</Button>
+    </PageHeader>
+    {panel}
+  </>
+}
+
 export function Roles() {
   const canCreate = useCan('identity.role.create')
   const [filter, change] = useFilters('identity.roles.list', initial)
@@ -265,7 +275,7 @@ export function linkedSelection(selected: string[], code: string, permissions: P
   const next = new Set(selected)
   for (const item of affected) {
     if (remove) next.delete(item)
-    else if (rules.get(item)?.assignable) next.add(item)
+    else if (rules.has(item)) next.add(item)
   }
   return { remove, next: [...next], extra: [...affected].filter(x => x !== code && selectedSet.has(x) === remove) }
 }
@@ -282,7 +292,8 @@ function PermissionEditor({ id, role, current, retired, reload, form }: {
   form: ReturnType<typeof usePermissionDraft>
 }) {
   const directory = useDirectory()
-  const editable = useCan('identity.role.configure') && role.type === RoleType.CUSTOM
+  const editable = role.allowedActions.includes('identity.role.configure')
+  const manageProtected = useCan('identity.grant.manage_protected')
   const { draft, set, reason, setReason } = form
   const [pending, setPending] = useState<ReturnType<typeof linkedSelection>>()
   const [search, setSearch] = useState('')
@@ -314,16 +325,17 @@ function PermissionEditor({ id, role, current, retired, reload, form }: {
         <option value="">全部模块</option>{[...new Set(permissions.map(p => p.module))].map(m => <option key={m}>{m}</option>)}
       </select>
     </FormGrid>
-    {!editable && <p className="note">系统维护的角色及权限只可查看。</p>}
+    {!editable && <p className="note">{role.type === RoleType.BUILTIN ? '系统维护的角色及权限只可查看。' : '该角色只读。请核对配置资格、受保护权限及本人的绑定。'}</p>}
+    {editable && !manageProtected && <p className="hint">配置受保护操作还需要管理受保护授权权限。</p>}
     {!!retired.length && <p className="note">失效权限　{retired.join('、')}。保存当前有效权限后重新配置关联授权。</p>}
     <Result query={directory}>{() => <div className="space-y-5">
       {[...new Set(shown.map(p => p.module))].map(group => <fieldset key={group}>
         <legend className="mb-2 font-semibold">{group === 'identity' ? '后台管理' : group}</legend>
         <FormGrid>
           {shown.filter(p => p.module === group).map(p => <label className="check" key={p.code}>
-            <input type="checkbox" aria-label={p.code} disabled={!editable || !p.assignable || p.status !== PermissionStatus.ACTIVE}
+            <input type="checkbox" aria-label={p.code} disabled={!editable || (p.riskLevel === RiskLevel.PROTECTED && !manageProtected) || p.status !== PermissionStatus.ACTIVE}
               checked={selected.has(p.code)} onChange={() => toggle(p.code)} />
-            <span className="min-w-0"><strong className="text-base">{p.name}</strong>{!p.assignable ? ' · 受保护' : p.riskLevel !== RiskLevel.NORMAL ? <span className="text-destructive"> · 高风险</span> : ''}
+            <span className="min-w-0"><strong className="text-base">{p.name}</strong>{p.riskLevel === RiskLevel.PROTECTED ? ' · 受保护' : p.riskLevel !== RiskLevel.NORMAL ? <span className="text-destructive"> · 高风险</span> : ''}
               <span className="mt-1 block text-sm text-muted-foreground">{p.code}</span>
               <span className="hint mt-2 block">{p.description} {p.scopeRequired ? '需配置范围' : '全局操作'}</span>
               {!!p.dependencies.length && <span className="mt-1 block text-sm text-primary">依赖 {p.dependencies.map(name).join('、')}</span>}
@@ -384,6 +396,9 @@ export function RoleDetail({ id }: { id: string }) {
           <div className="toolbar"><h2 className="flex flex-wrap items-center gap-3"><ShieldCheck className="text-primary" />{role.name}
             <StateTag tone={role.status === RoleStatus.ENABLED ? 'green' : 'gray'}>{roleType(role)} · {roleStatus(role)}</StateTag></h2>
             <RoleActions role={role} show={show} /></div>
+          {!linked && role.allowedActions.includes('identity.grant.create') && <Button asChild>
+            <Link to="/system/grants/new" search={{ roleId: role.id }}>新增授权</Link>
+          </Button>}
           <p>{role.description || '暂无说明'}</p>
           <p className="hint">{role.code} · 版本 {String(role.version)} · {String(role.subjectCount)} 个主体 · {String(role.grantCount)} 条授权 · {String(role.effectiveGrantCount)} 条可生效</p>
         </section>

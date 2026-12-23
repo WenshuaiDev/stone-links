@@ -9,8 +9,8 @@ deploy(){
 case "$1" in
   migrate)
     deploy run -T --rm --no-deps migrate
-    deploy run -T --rm --no-deps catalog ;;
-  sync-catalog) deploy run -T --rm --no-deps -e "RETIRE_MODULES=${RETIRE_MODULES:-}" catalog ;;
+    deploy run -T --rm --no-deps -e "RETIRE_MODULES=${RETIRE_MODULES:-}" -e "RETIRE_ROLES=${RETIRE_ROLES:-}" catalog ;;
+  sync-catalog) deploy run -T --rm --no-deps -e "RETIRE_MODULES=${RETIRE_MODULES:-}" -e "RETIRE_ROLES=${RETIRE_ROLES:-}" catalog ;;
   status) deploy ps; deploy run -T --rm --no-deps server status ;;
   cleanup) deploy run -T --rm --no-deps server "$1" ;;
   recover-admin)

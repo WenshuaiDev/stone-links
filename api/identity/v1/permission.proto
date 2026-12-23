@@ -76,7 +76,6 @@ message Permission {
   string scope_domain = 5;
   bool scope_required = 6;
   repeated string dependencies = 7;
-  bool assignable = 8;
   RiskLevel risk_level = 9;
   repeated SubjectKind subject_kinds = 10;
   PermissionStatus status = 11;
@@ -84,4 +83,5 @@ message Permission {
   int32 sort_order = 13;
   InspectionMode inspection_mode = 14;
   repeated ContextField context_fields = 15;
+  optional string role_permission_id = 16;
 }

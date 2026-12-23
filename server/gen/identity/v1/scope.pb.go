@@ -30,6 +30,7 @@ const (
 	Intent_INTENT_CREATE      Intent = 1
 	Intent_INTENT_UPDATE      Intent = 2
 	Intent_INTENT_INSPECT     Intent = 3
+	Intent_INTENT_SIMULATE    Intent = 4
 )
 
 // Enum value maps for Intent.
@@ -39,12 +40,14 @@ var (
 		1: "INTENT_CREATE",
 		2: "INTENT_UPDATE",
 		3: "INTENT_INSPECT",
+		4: "INTENT_SIMULATE",
 	}
 	Intent_value = map[string]int32{
 		"INTENT_UNSPECIFIED": 0,
 		"INTENT_CREATE":      1,
 		"INTENT_UPDATE":      2,
 		"INTENT_INSPECT":     3,
+		"INTENT_SIMULATE":    4,
 	}
 )
 
@@ -864,7 +867,8 @@ type ListPermissionsRequest struct {
 	Keyword       *string                `protobuf:"bytes,3,opt,name=keyword,proto3,oneof" json:"keyword,omitempty"`
 	Module        *string                `protobuf:"bytes,4,opt,name=module,proto3,oneof" json:"module,omitempty"`
 	ScopeDomain   *string                `protobuf:"bytes,5,opt,name=scope_domain,json=scopeDomain,proto3,oneof" json:"scope_domain,omitempty"`
-	Assignable    *bool                  `protobuf:"varint,6,opt,name=assignable,proto3,oneof" json:"assignable,omitempty"`
+	Intent        *Intent                `protobuf:"varint,6,opt,name=intent,proto3,enum=identity.v1.Intent,oneof" json:"intent,omitempty"`
+	Kind          *SubjectKind           `protobuf:"varint,7,opt,name=kind,proto3,enum=identity.v1.SubjectKind,oneof" json:"kind,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -934,15 +938,107 @@ func (x *ListPermissionsRequest) GetScopeDomain() string {
 	return ""
 }
 
-func (x *ListPermissionsRequest) GetAssignable() bool {
-	if x != nil && x.Assignable != nil {
-		return *x.Assignable
+func (x *ListPermissionsRequest) GetIntent() Intent {
+	if x != nil && x.Intent != nil {
+		return *x.Intent
+	}
+	return Intent_INTENT_UNSPECIFIED
+}
+
+func (x *ListPermissionsRequest) GetKind() SubjectKind {
+	if x != nil && x.Kind != nil {
+		return *x.Kind
+	}
+	return SubjectKind_SUBJECT_KIND_UNSPECIFIED
+}
+
+type SimulationCandidate struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Code           string                 `protobuf:"bytes,1,opt,name=code,proto3" json:"code,omitempty"`
+	Name           string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
+	ScopeDomain    string                 `protobuf:"bytes,3,opt,name=scope_domain,json=scopeDomain,proto3" json:"scope_domain,omitempty"`
+	InspectionMode InspectionMode         `protobuf:"varint,4,opt,name=inspection_mode,json=inspectionMode,proto3,enum=identity.v1.InspectionMode" json:"inspection_mode,omitempty"`
+	ContextFields  []*ContextField        `protobuf:"bytes,5,rep,name=context_fields,json=contextFields,proto3" json:"context_fields,omitempty"`
+	ScopeRequired  bool                   `protobuf:"varint,6,opt,name=scope_required,json=scopeRequired,proto3" json:"scope_required,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *SimulationCandidate) Reset() {
+	*x = SimulationCandidate{}
+	mi := &file_identity_v1_scope_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SimulationCandidate) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SimulationCandidate) ProtoMessage() {}
+
+func (x *SimulationCandidate) ProtoReflect() protoreflect.Message {
+	mi := &file_identity_v1_scope_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SimulationCandidate.ProtoReflect.Descriptor instead.
+func (*SimulationCandidate) Descriptor() ([]byte, []int) {
+	return file_identity_v1_scope_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *SimulationCandidate) GetCode() string {
+	if x != nil {
+		return x.Code
+	}
+	return ""
+}
+
+func (x *SimulationCandidate) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *SimulationCandidate) GetScopeDomain() string {
+	if x != nil {
+		return x.ScopeDomain
+	}
+	return ""
+}
+
+func (x *SimulationCandidate) GetInspectionMode() InspectionMode {
+	if x != nil {
+		return x.InspectionMode
+	}
+	return InspectionMode_INSPECTION_MODE_UNSPECIFIED
+}
+
+func (x *SimulationCandidate) GetContextFields() []*ContextField {
+	if x != nil {
+		return x.ContextFields
+	}
+	return nil
+}
+
+func (x *SimulationCandidate) GetScopeRequired() bool {
+	if x != nil {
+		return x.ScopeRequired
 	}
 	return false
 }
 
 type ListPermissionsResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	Candidates    []*SimulationCandidate `protobuf:"bytes,5,rep,name=candidates,proto3" json:"candidates,omitempty"`
 	Permissions   []*Permission          `protobuf:"bytes,1,rep,name=permissions,proto3" json:"permissions,omitempty"`
 	Total         int64                  `protobuf:"varint,2,opt,name=total,proto3" json:"total,omitempty"`
 	Page          int32                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
@@ -953,7 +1049,7 @@ type ListPermissionsResponse struct {
 
 func (x *ListPermissionsResponse) Reset() {
 	*x = ListPermissionsResponse{}
-	mi := &file_identity_v1_scope_proto_msgTypes[11]
+	mi := &file_identity_v1_scope_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -965,7 +1061,7 @@ func (x *ListPermissionsResponse) String() string {
 func (*ListPermissionsResponse) ProtoMessage() {}
 
 func (x *ListPermissionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_scope_proto_msgTypes[11]
+	mi := &file_identity_v1_scope_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -978,7 +1074,14 @@ func (x *ListPermissionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListPermissionsResponse.ProtoReflect.Descriptor instead.
 func (*ListPermissionsResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_scope_proto_rawDescGZIP(), []int{11}
+	return file_identity_v1_scope_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *ListPermissionsResponse) GetCandidates() []*SimulationCandidate {
+	if x != nil {
+		return x.Candidates
+	}
+	return nil
 }
 
 func (x *ListPermissionsResponse) GetPermissions() []*Permission {
@@ -1016,13 +1119,14 @@ type ListScopeDefinitionsRequest struct {
 	Keyword        *string                `protobuf:"bytes,3,opt,name=keyword,proto3,oneof" json:"keyword,omitempty"`
 	PermissionCode string                 `protobuf:"bytes,4,opt,name=permission_code,json=permissionCode,proto3" json:"permission_code,omitempty"`
 	Intent         Intent                 `protobuf:"varint,5,opt,name=intent,proto3,enum=identity.v1.Intent" json:"intent,omitempty"`
+	GrantId        *string                `protobuf:"bytes,6,opt,name=grant_id,json=grantId,proto3,oneof" json:"grant_id,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
 
 func (x *ListScopeDefinitionsRequest) Reset() {
 	*x = ListScopeDefinitionsRequest{}
-	mi := &file_identity_v1_scope_proto_msgTypes[12]
+	mi := &file_identity_v1_scope_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1034,7 +1138,7 @@ func (x *ListScopeDefinitionsRequest) String() string {
 func (*ListScopeDefinitionsRequest) ProtoMessage() {}
 
 func (x *ListScopeDefinitionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_scope_proto_msgTypes[12]
+	mi := &file_identity_v1_scope_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1047,7 +1151,7 @@ func (x *ListScopeDefinitionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListScopeDefinitionsRequest.ProtoReflect.Descriptor instead.
 func (*ListScopeDefinitionsRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_scope_proto_rawDescGZIP(), []int{12}
+	return file_identity_v1_scope_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *ListScopeDefinitionsRequest) GetPage() int32 {
@@ -1085,6 +1189,13 @@ func (x *ListScopeDefinitionsRequest) GetIntent() Intent {
 	return Intent_INTENT_UNSPECIFIED
 }
 
+func (x *ListScopeDefinitionsRequest) GetGrantId() string {
+	if x != nil && x.GrantId != nil {
+		return *x.GrantId
+	}
+	return ""
+}
+
 type ListScopeDefinitionsResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Definitions   []*ScopeDefinition     `protobuf:"bytes,1,rep,name=definitions,proto3" json:"definitions,omitempty"`
@@ -1097,7 +1208,7 @@ type ListScopeDefinitionsResponse struct {
 
 func (x *ListScopeDefinitionsResponse) Reset() {
 	*x = ListScopeDefinitionsResponse{}
-	mi := &file_identity_v1_scope_proto_msgTypes[13]
+	mi := &file_identity_v1_scope_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1109,7 +1220,7 @@ func (x *ListScopeDefinitionsResponse) String() string {
 func (*ListScopeDefinitionsResponse) ProtoMessage() {}
 
 func (x *ListScopeDefinitionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_scope_proto_msgTypes[13]
+	mi := &file_identity_v1_scope_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1122,7 +1233,7 @@ func (x *ListScopeDefinitionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListScopeDefinitionsResponse.ProtoReflect.Descriptor instead.
 func (*ListScopeDefinitionsResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_scope_proto_rawDescGZIP(), []int{13}
+	return file_identity_v1_scope_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *ListScopeDefinitionsResponse) GetDefinitions() []*ScopeDefinition {
@@ -1162,13 +1273,14 @@ type ListScopeOptionsRequest struct {
 	ScopeVersion   int32                  `protobuf:"varint,5,opt,name=scope_version,json=scopeVersion,proto3" json:"scope_version,omitempty"`
 	PermissionCode string                 `protobuf:"bytes,6,opt,name=permission_code,json=permissionCode,proto3" json:"permission_code,omitempty"`
 	Intent         Intent                 `protobuf:"varint,7,opt,name=intent,proto3,enum=identity.v1.Intent" json:"intent,omitempty"`
+	GrantId        *string                `protobuf:"bytes,8,opt,name=grant_id,json=grantId,proto3,oneof" json:"grant_id,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
 
 func (x *ListScopeOptionsRequest) Reset() {
 	*x = ListScopeOptionsRequest{}
-	mi := &file_identity_v1_scope_proto_msgTypes[14]
+	mi := &file_identity_v1_scope_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1180,7 +1292,7 @@ func (x *ListScopeOptionsRequest) String() string {
 func (*ListScopeOptionsRequest) ProtoMessage() {}
 
 func (x *ListScopeOptionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_scope_proto_msgTypes[14]
+	mi := &file_identity_v1_scope_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1193,7 +1305,7 @@ func (x *ListScopeOptionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListScopeOptionsRequest.ProtoReflect.Descriptor instead.
 func (*ListScopeOptionsRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_scope_proto_rawDescGZIP(), []int{14}
+	return file_identity_v1_scope_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *ListScopeOptionsRequest) GetPage() int32 {
@@ -1245,6 +1357,13 @@ func (x *ListScopeOptionsRequest) GetIntent() Intent {
 	return Intent_INTENT_UNSPECIFIED
 }
 
+func (x *ListScopeOptionsRequest) GetGrantId() string {
+	if x != nil && x.GrantId != nil {
+		return *x.GrantId
+	}
+	return ""
+}
+
 type ListScopeOptionsResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Options       []*ScopeOption         `protobuf:"bytes,1,rep,name=options,proto3" json:"options,omitempty"`
@@ -1257,7 +1376,7 @@ type ListScopeOptionsResponse struct {
 
 func (x *ListScopeOptionsResponse) Reset() {
 	*x = ListScopeOptionsResponse{}
-	mi := &file_identity_v1_scope_proto_msgTypes[15]
+	mi := &file_identity_v1_scope_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1269,7 +1388,7 @@ func (x *ListScopeOptionsResponse) String() string {
 func (*ListScopeOptionsResponse) ProtoMessage() {}
 
 func (x *ListScopeOptionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_scope_proto_msgTypes[15]
+	mi := &file_identity_v1_scope_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1282,7 +1401,7 @@ func (x *ListScopeOptionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListScopeOptionsResponse.ProtoReflect.Descriptor instead.
 func (*ListScopeOptionsResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_scope_proto_rawDescGZIP(), []int{15}
+	return file_identity_v1_scope_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *ListScopeOptionsResponse) GetOptions() []*ScopeOption {
@@ -1320,13 +1439,14 @@ type ValidateScopeChange struct {
 	Intent         Intent                 `protobuf:"varint,3,opt,name=intent,proto3,enum=identity.v1.Intent" json:"intent,omitempty"`
 	Subject        *SubjectRef            `protobuf:"bytes,4,opt,name=subject,proto3,oneof" json:"subject,omitempty"`
 	Parameters     *Parameters            `protobuf:"bytes,5,opt,name=parameters,proto3" json:"parameters,omitempty"`
+	GrantId        *string                `protobuf:"bytes,6,opt,name=grant_id,json=grantId,proto3,oneof" json:"grant_id,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
 
 func (x *ValidateScopeChange) Reset() {
 	*x = ValidateScopeChange{}
-	mi := &file_identity_v1_scope_proto_msgTypes[16]
+	mi := &file_identity_v1_scope_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1338,7 +1458,7 @@ func (x *ValidateScopeChange) String() string {
 func (*ValidateScopeChange) ProtoMessage() {}
 
 func (x *ValidateScopeChange) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_scope_proto_msgTypes[16]
+	mi := &file_identity_v1_scope_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1351,7 +1471,7 @@ func (x *ValidateScopeChange) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ValidateScopeChange.ProtoReflect.Descriptor instead.
 func (*ValidateScopeChange) Descriptor() ([]byte, []int) {
-	return file_identity_v1_scope_proto_rawDescGZIP(), []int{16}
+	return file_identity_v1_scope_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *ValidateScopeChange) GetScopeVersion() int32 {
@@ -1389,6 +1509,13 @@ func (x *ValidateScopeChange) GetParameters() *Parameters {
 	return nil
 }
 
+func (x *ValidateScopeChange) GetGrantId() string {
+	if x != nil && x.GrantId != nil {
+		return *x.GrantId
+	}
+	return ""
+}
+
 type ValidateScopeRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Code          string                 `protobuf:"bytes,1,opt,name=code,proto3" json:"code,omitempty"`
@@ -1399,7 +1526,7 @@ type ValidateScopeRequest struct {
 
 func (x *ValidateScopeRequest) Reset() {
 	*x = ValidateScopeRequest{}
-	mi := &file_identity_v1_scope_proto_msgTypes[17]
+	mi := &file_identity_v1_scope_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1411,7 +1538,7 @@ func (x *ValidateScopeRequest) String() string {
 func (*ValidateScopeRequest) ProtoMessage() {}
 
 func (x *ValidateScopeRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_scope_proto_msgTypes[17]
+	mi := &file_identity_v1_scope_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1424,7 +1551,7 @@ func (x *ValidateScopeRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ValidateScopeRequest.ProtoReflect.Descriptor instead.
 func (*ValidateScopeRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_scope_proto_rawDescGZIP(), []int{17}
+	return file_identity_v1_scope_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *ValidateScopeRequest) GetCode() string {
@@ -1452,7 +1579,7 @@ type ValidateScopeResponse struct {
 
 func (x *ValidateScopeResponse) Reset() {
 	*x = ValidateScopeResponse{}
-	mi := &file_identity_v1_scope_proto_msgTypes[18]
+	mi := &file_identity_v1_scope_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1464,7 +1591,7 @@ func (x *ValidateScopeResponse) String() string {
 func (*ValidateScopeResponse) ProtoMessage() {}
 
 func (x *ValidateScopeResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_scope_proto_msgTypes[18]
+	mi := &file_identity_v1_scope_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1477,7 +1604,7 @@ func (x *ValidateScopeResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ValidateScopeResponse.ProtoReflect.Descriptor instead.
 func (*ValidateScopeResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_scope_proto_rawDescGZIP(), []int{18}
+	return file_identity_v1_scope_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *ValidateScopeResponse) GetNormalized() *Condition {
@@ -1509,13 +1636,14 @@ type ListGrantSubjectsRequest struct {
 	Kind          SubjectKind            `protobuf:"varint,4,opt,name=kind,proto3,enum=identity.v1.SubjectKind" json:"kind,omitempty"`
 	Issuer        *string                `protobuf:"bytes,5,opt,name=issuer,proto3,oneof" json:"issuer,omitempty"`
 	Intent        Intent                 `protobuf:"varint,6,opt,name=intent,proto3,enum=identity.v1.Intent" json:"intent,omitempty"`
+	GrantId       *string                `protobuf:"bytes,7,opt,name=grant_id,json=grantId,proto3,oneof" json:"grant_id,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *ListGrantSubjectsRequest) Reset() {
 	*x = ListGrantSubjectsRequest{}
-	mi := &file_identity_v1_scope_proto_msgTypes[19]
+	mi := &file_identity_v1_scope_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1527,7 +1655,7 @@ func (x *ListGrantSubjectsRequest) String() string {
 func (*ListGrantSubjectsRequest) ProtoMessage() {}
 
 func (x *ListGrantSubjectsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_scope_proto_msgTypes[19]
+	mi := &file_identity_v1_scope_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1540,7 +1668,7 @@ func (x *ListGrantSubjectsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListGrantSubjectsRequest.ProtoReflect.Descriptor instead.
 func (*ListGrantSubjectsRequest) Descriptor() ([]byte, []int) {
-	return file_identity_v1_scope_proto_rawDescGZIP(), []int{19}
+	return file_identity_v1_scope_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *ListGrantSubjectsRequest) GetPage() int32 {
@@ -1585,6 +1713,13 @@ func (x *ListGrantSubjectsRequest) GetIntent() Intent {
 	return Intent_INTENT_UNSPECIFIED
 }
 
+func (x *ListGrantSubjectsRequest) GetGrantId() string {
+	if x != nil && x.GrantId != nil {
+		return *x.GrantId
+	}
+	return ""
+}
+
 type ListGrantSubjectsResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Subjects      []*SubjectSummary      `protobuf:"bytes,1,rep,name=subjects,proto3" json:"subjects,omitempty"`
@@ -1597,7 +1732,7 @@ type ListGrantSubjectsResponse struct {
 
 func (x *ListGrantSubjectsResponse) Reset() {
 	*x = ListGrantSubjectsResponse{}
-	mi := &file_identity_v1_scope_proto_msgTypes[20]
+	mi := &file_identity_v1_scope_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -1609,7 +1744,7 @@ func (x *ListGrantSubjectsResponse) String() string {
 func (*ListGrantSubjectsResponse) ProtoMessage() {}
 
 func (x *ListGrantSubjectsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_identity_v1_scope_proto_msgTypes[20]
+	mi := &file_identity_v1_scope_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1622,7 +1757,7 @@ func (x *ListGrantSubjectsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListGrantSubjectsResponse.ProtoReflect.Descriptor instead.
 func (*ListGrantSubjectsResponse) Descriptor() ([]byte, []int) {
-	return file_identity_v1_scope_proto_rawDescGZIP(), []int{20}
+	return file_identity_v1_scope_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *ListGrantSubjectsResponse) GetSubjects() []*SubjectSummary {
@@ -1724,45 +1859,57 @@ const file_identity_v1_scope_proto_rawDesc = "" +
 	"\x0eConditionGroup\x126\n" +
 	"\n" +
 	"conditions\x18\x01 \x03(\v2\x16.identity.v1.ConditionR\n" +
-	"conditions\"\xaa\x02\n" +
+	"conditions\"\xef\x02\n" +
 	"\x16ListPermissionsRequest\x12\x17\n" +
 	"\x04page\x18\x01 \x01(\x05H\x00R\x04page\x88\x01\x01\x12 \n" +
 	"\tpage_size\x18\x02 \x01(\x05H\x01R\bpageSize\x88\x01\x01\x12\x1d\n" +
 	"\akeyword\x18\x03 \x01(\tH\x02R\akeyword\x88\x01\x01\x12\x1b\n" +
 	"\x06module\x18\x04 \x01(\tH\x03R\x06module\x88\x01\x01\x12&\n" +
-	"\fscope_domain\x18\x05 \x01(\tH\x04R\vscopeDomain\x88\x01\x01\x12#\n" +
-	"\n" +
-	"assignable\x18\x06 \x01(\bH\x05R\n" +
-	"assignable\x88\x01\x01B\a\n" +
+	"\fscope_domain\x18\x05 \x01(\tH\x04R\vscopeDomain\x88\x01\x01\x120\n" +
+	"\x06intent\x18\x06 \x01(\x0e2\x13.identity.v1.IntentH\x05R\x06intent\x88\x01\x01\x121\n" +
+	"\x04kind\x18\a \x01(\x0e2\x18.identity.v1.SubjectKindH\x06R\x04kind\x88\x01\x01B\a\n" +
 	"\x05_pageB\f\n" +
 	"\n" +
 	"_page_sizeB\n" +
 	"\n" +
 	"\b_keywordB\t\n" +
 	"\a_moduleB\x0f\n" +
-	"\r_scope_domainB\r\n" +
-	"\v_assignable\"\x9b\x01\n" +
-	"\x17ListPermissionsResponse\x129\n" +
+	"\r_scope_domainB\t\n" +
+	"\a_intentB\a\n" +
+	"\x05_kind\"\x8f\x02\n" +
+	"\x13SimulationCandidate\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\tR\x04code\x12\x12\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x12!\n" +
+	"\fscope_domain\x18\x03 \x01(\tR\vscopeDomain\x12D\n" +
+	"\x0finspection_mode\x18\x04 \x01(\x0e2\x1b.identity.v1.InspectionModeR\x0einspectionMode\x12@\n" +
+	"\x0econtext_fields\x18\x05 \x03(\v2\x19.identity.v1.ContextFieldR\rcontextFields\x12%\n" +
+	"\x0escope_required\x18\x06 \x01(\bR\rscopeRequired\"\xdd\x01\n" +
+	"\x17ListPermissionsResponse\x12@\n" +
+	"\n" +
+	"candidates\x18\x05 \x03(\v2 .identity.v1.SimulationCandidateR\n" +
+	"candidates\x129\n" +
 	"\vpermissions\x18\x01 \x03(\v2\x17.identity.v1.PermissionR\vpermissions\x12\x14\n" +
 	"\x05total\x18\x02 \x01(\x03R\x05total\x12\x12\n" +
 	"\x04page\x18\x03 \x01(\x05R\x04page\x12\x1b\n" +
-	"\tpage_size\x18\x04 \x01(\x05R\bpageSize\"\xf0\x01\n" +
+	"\tpage_size\x18\x04 \x01(\x05R\bpageSize\"\x9d\x02\n" +
 	"\x1bListScopeDefinitionsRequest\x12\x17\n" +
 	"\x04page\x18\x01 \x01(\x05H\x00R\x04page\x88\x01\x01\x12 \n" +
 	"\tpage_size\x18\x02 \x01(\x05H\x01R\bpageSize\x88\x01\x01\x12\x1d\n" +
 	"\akeyword\x18\x03 \x01(\tH\x02R\akeyword\x88\x01\x01\x12'\n" +
 	"\x0fpermission_code\x18\x04 \x01(\tR\x0epermissionCode\x12+\n" +
-	"\x06intent\x18\x05 \x01(\x0e2\x13.identity.v1.IntentR\x06intentB\a\n" +
+	"\x06intent\x18\x05 \x01(\x0e2\x13.identity.v1.IntentR\x06intent\x12\x1e\n" +
+	"\bgrant_id\x18\x06 \x01(\tH\x03R\agrantId\x88\x01\x01B\a\n" +
 	"\x05_pageB\f\n" +
 	"\n" +
 	"_page_sizeB\n" +
 	"\n" +
-	"\b_keyword\"\xa5\x01\n" +
+	"\b_keywordB\v\n" +
+	"\t_grant_id\"\xa5\x01\n" +
 	"\x1cListScopeDefinitionsResponse\x12>\n" +
 	"\vdefinitions\x18\x01 \x03(\v2\x1c.identity.v1.ScopeDefinitionR\vdefinitions\x12\x14\n" +
 	"\x05total\x18\x02 \x01(\x03R\x05total\x12\x12\n" +
 	"\x04page\x18\x03 \x01(\x05R\x04page\x12\x1b\n" +
-	"\tpage_size\x18\x04 \x01(\x05R\bpageSize\"\xa5\x02\n" +
+	"\tpage_size\x18\x04 \x01(\x05R\bpageSize\"\xd2\x02\n" +
 	"\x17ListScopeOptionsRequest\x12\x17\n" +
 	"\x04page\x18\x01 \x01(\x05H\x00R\x04page\x88\x01\x01\x12 \n" +
 	"\tpage_size\x18\x02 \x01(\x05H\x01R\bpageSize\x88\x01\x01\x12\x1d\n" +
@@ -1770,17 +1917,19 @@ const file_identity_v1_scope_proto_rawDesc = "" +
 	"\x04code\x18\x04 \x01(\tR\x04code\x12#\n" +
 	"\rscope_version\x18\x05 \x01(\x05R\fscopeVersion\x12'\n" +
 	"\x0fpermission_code\x18\x06 \x01(\tR\x0epermissionCode\x12+\n" +
-	"\x06intent\x18\a \x01(\x0e2\x13.identity.v1.IntentR\x06intentB\a\n" +
+	"\x06intent\x18\a \x01(\x0e2\x13.identity.v1.IntentR\x06intent\x12\x1e\n" +
+	"\bgrant_id\x18\b \x01(\tH\x03R\agrantId\x88\x01\x01B\a\n" +
 	"\x05_pageB\f\n" +
 	"\n" +
 	"_page_sizeB\n" +
 	"\n" +
-	"\b_keyword\"\x95\x01\n" +
+	"\b_keywordB\v\n" +
+	"\t_grant_id\"\x95\x01\n" +
 	"\x18ListScopeOptionsResponse\x122\n" +
 	"\aoptions\x18\x01 \x03(\v2\x18.identity.v1.ScopeOptionR\aoptions\x12\x14\n" +
 	"\x05total\x18\x02 \x01(\x03R\x05total\x12\x12\n" +
 	"\x04page\x18\x03 \x01(\x05R\x04page\x12\x1b\n" +
-	"\tpage_size\x18\x04 \x01(\x05R\bpageSize\"\x8d\x02\n" +
+	"\tpage_size\x18\x04 \x01(\x05R\bpageSize\"\xba\x02\n" +
 	"\x13ValidateScopeChange\x12#\n" +
 	"\rscope_version\x18\x01 \x01(\x05R\fscopeVersion\x12'\n" +
 	"\x0fpermission_code\x18\x02 \x01(\tR\x0epermissionCode\x12+\n" +
@@ -1788,9 +1937,11 @@ const file_identity_v1_scope_proto_rawDesc = "" +
 	"\asubject\x18\x04 \x01(\v2\x17.identity.v1.SubjectRefH\x00R\asubject\x88\x01\x01\x127\n" +
 	"\n" +
 	"parameters\x18\x05 \x01(\v2\x17.identity.v1.ParametersR\n" +
-	"parametersB\n" +
+	"parameters\x12\x1e\n" +
+	"\bgrant_id\x18\x06 \x01(\tH\x01R\agrantId\x88\x01\x01B\n" +
 	"\n" +
-	"\b_subject\"d\n" +
+	"\b_subjectB\v\n" +
+	"\t_grant_id\"d\n" +
 	"\x14ValidateScopeRequest\x12\x12\n" +
 	"\x04code\x18\x01 \x01(\tR\x04code\x128\n" +
 	"\x06change\x18\x02 \x01(\v2 .identity.v1.ValidateScopeChangeR\x06change\"\x8d\x01\n" +
@@ -1799,30 +1950,33 @@ const file_identity_v1_scope_proto_rawDesc = "" +
 	"normalized\x18\x01 \x01(\v2\x16.identity.v1.ConditionR\n" +
 	"normalized\x12 \n" +
 	"\vdescription\x18\x02 \x01(\tR\vdescription\x12\x1a\n" +
-	"\bwarnings\x18\x03 \x03(\tR\bwarnings\"\x9a\x02\n" +
+	"\bwarnings\x18\x03 \x03(\tR\bwarnings\"\xc7\x02\n" +
 	"\x18ListGrantSubjectsRequest\x12\x17\n" +
 	"\x04page\x18\x01 \x01(\x05H\x00R\x04page\x88\x01\x01\x12 \n" +
 	"\tpage_size\x18\x02 \x01(\x05H\x01R\bpageSize\x88\x01\x01\x12\x1d\n" +
 	"\akeyword\x18\x03 \x01(\tH\x02R\akeyword\x88\x01\x01\x12,\n" +
 	"\x04kind\x18\x04 \x01(\x0e2\x18.identity.v1.SubjectKindR\x04kind\x12\x1b\n" +
 	"\x06issuer\x18\x05 \x01(\tH\x03R\x06issuer\x88\x01\x01\x12+\n" +
-	"\x06intent\x18\x06 \x01(\x0e2\x13.identity.v1.IntentR\x06intentB\a\n" +
+	"\x06intent\x18\x06 \x01(\x0e2\x13.identity.v1.IntentR\x06intent\x12\x1e\n" +
+	"\bgrant_id\x18\a \x01(\tH\x04R\agrantId\x88\x01\x01B\a\n" +
 	"\x05_pageB\f\n" +
 	"\n" +
 	"_page_sizeB\n" +
 	"\n" +
 	"\b_keywordB\t\n" +
-	"\a_issuer\"\x9b\x01\n" +
+	"\a_issuerB\v\n" +
+	"\t_grant_id\"\x9b\x01\n" +
 	"\x19ListGrantSubjectsResponse\x127\n" +
 	"\bsubjects\x18\x01 \x03(\v2\x1b.identity.v1.SubjectSummaryR\bsubjects\x12\x14\n" +
 	"\x05total\x18\x02 \x01(\x03R\x05total\x12\x12\n" +
 	"\x04page\x18\x03 \x01(\x05R\x04page\x12\x1b\n" +
-	"\tpage_size\x18\x04 \x01(\x05R\bpageSize*Z\n" +
+	"\tpage_size\x18\x04 \x01(\x05R\bpageSize*o\n" +
 	"\x06Intent\x12\x16\n" +
 	"\x12INTENT_UNSPECIFIED\x10\x00\x12\x11\n" +
 	"\rINTENT_CREATE\x10\x01\x12\x11\n" +
 	"\rINTENT_UPDATE\x10\x02\x12\x12\n" +
-	"\x0eINTENT_INSPECT\x10\x032\xc9\x05\n" +
+	"\x0eINTENT_INSPECT\x10\x03\x12\x13\n" +
+	"\x0fINTENT_SIMULATE\x10\x042\xc9\x05\n" +
 	"\x0eCatalogService\x12y\n" +
 	"\x0fListPermissions\x12#.identity.v1.ListPermissionsRequest\x1a$.identity.v1.ListPermissionsResponse\"\x1b\x82\xd3\xe4\x93\x02\x15\x12\x13/api/v1/permissions\x12\x8e\x01\n" +
 	"\x14ListScopeDefinitions\x12(.identity.v1.ListScopeDefinitionsRequest\x1a).identity.v1.ListScopeDefinitionsResponse\"!\x82\xd3\xe4\x93\x02\x1b\x12\x19/api/v1/scope-definitions\x12\x91\x01\n" +
@@ -1843,7 +1997,7 @@ func file_identity_v1_scope_proto_rawDescGZIP() []byte {
 }
 
 var file_identity_v1_scope_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_identity_v1_scope_proto_msgTypes = make([]protoimpl.MessageInfo, 21)
+var file_identity_v1_scope_proto_msgTypes = make([]protoimpl.MessageInfo, 22)
 var file_identity_v1_scope_proto_goTypes = []any{
 	(Intent)(0),                          // 0: identity.v1.Intent
 	(*ScopeOption)(nil),                  // 1: identity.v1.ScopeOption
@@ -1857,29 +2011,32 @@ var file_identity_v1_scope_proto_goTypes = []any{
 	(*Condition)(nil),                    // 9: identity.v1.Condition
 	(*ConditionGroup)(nil),               // 10: identity.v1.ConditionGroup
 	(*ListPermissionsRequest)(nil),       // 11: identity.v1.ListPermissionsRequest
-	(*ListPermissionsResponse)(nil),      // 12: identity.v1.ListPermissionsResponse
-	(*ListScopeDefinitionsRequest)(nil),  // 13: identity.v1.ListScopeDefinitionsRequest
-	(*ListScopeDefinitionsResponse)(nil), // 14: identity.v1.ListScopeDefinitionsResponse
-	(*ListScopeOptionsRequest)(nil),      // 15: identity.v1.ListScopeOptionsRequest
-	(*ListScopeOptionsResponse)(nil),     // 16: identity.v1.ListScopeOptionsResponse
-	(*ValidateScopeChange)(nil),          // 17: identity.v1.ValidateScopeChange
-	(*ValidateScopeRequest)(nil),         // 18: identity.v1.ValidateScopeRequest
-	(*ValidateScopeResponse)(nil),        // 19: identity.v1.ValidateScopeResponse
-	(*ListGrantSubjectsRequest)(nil),     // 20: identity.v1.ListGrantSubjectsRequest
-	(*ListGrantSubjectsResponse)(nil),    // 21: identity.v1.ListGrantSubjectsResponse
-	(ParameterType)(0),                   // 22: identity.v1.ParameterType
-	(*timestamppb.Timestamp)(nil),        // 23: google.protobuf.Timestamp
-	(*Permission)(nil),                   // 24: identity.v1.Permission
-	(*SubjectRef)(nil),                   // 25: identity.v1.SubjectRef
-	(SubjectKind)(0),                     // 26: identity.v1.SubjectKind
-	(*SubjectSummary)(nil),               // 27: identity.v1.SubjectSummary
+	(*SimulationCandidate)(nil),          // 12: identity.v1.SimulationCandidate
+	(*ListPermissionsResponse)(nil),      // 13: identity.v1.ListPermissionsResponse
+	(*ListScopeDefinitionsRequest)(nil),  // 14: identity.v1.ListScopeDefinitionsRequest
+	(*ListScopeDefinitionsResponse)(nil), // 15: identity.v1.ListScopeDefinitionsResponse
+	(*ListScopeOptionsRequest)(nil),      // 16: identity.v1.ListScopeOptionsRequest
+	(*ListScopeOptionsResponse)(nil),     // 17: identity.v1.ListScopeOptionsResponse
+	(*ValidateScopeChange)(nil),          // 18: identity.v1.ValidateScopeChange
+	(*ValidateScopeRequest)(nil),         // 19: identity.v1.ValidateScopeRequest
+	(*ValidateScopeResponse)(nil),        // 20: identity.v1.ValidateScopeResponse
+	(*ListGrantSubjectsRequest)(nil),     // 21: identity.v1.ListGrantSubjectsRequest
+	(*ListGrantSubjectsResponse)(nil),    // 22: identity.v1.ListGrantSubjectsResponse
+	(ParameterType)(0),                   // 23: identity.v1.ParameterType
+	(*timestamppb.Timestamp)(nil),        // 24: google.protobuf.Timestamp
+	(SubjectKind)(0),                     // 25: identity.v1.SubjectKind
+	(InspectionMode)(0),                  // 26: identity.v1.InspectionMode
+	(*ContextField)(nil),                 // 27: identity.v1.ContextField
+	(*Permission)(nil),                   // 28: identity.v1.Permission
+	(*SubjectRef)(nil),                   // 29: identity.v1.SubjectRef
+	(*SubjectSummary)(nil),               // 30: identity.v1.SubjectSummary
 }
 var file_identity_v1_scope_proto_depIdxs = []int32{
-	22, // 0: identity.v1.ScopeDefinition.parameter_type:type_name -> identity.v1.ParameterType
+	23, // 0: identity.v1.ScopeDefinition.parameter_type:type_name -> identity.v1.ParameterType
 	2,  // 1: identity.v1.ScopeDefinition.constraints:type_name -> identity.v1.ScopeConstraints
 	1,  // 2: identity.v1.ScopeDefinition.options:type_name -> identity.v1.ScopeOption
-	23, // 3: identity.v1.TimeRange.from:type_name -> google.protobuf.Timestamp
-	23, // 4: identity.v1.TimeRange.until:type_name -> google.protobuf.Timestamp
+	24, // 3: identity.v1.TimeRange.from:type_name -> google.protobuf.Timestamp
+	24, // 4: identity.v1.TimeRange.until:type_name -> google.protobuf.Timestamp
 	4,  // 5: identity.v1.Parameters.none:type_name -> identity.v1.NoParameters
 	5,  // 6: identity.v1.Parameters.identifier_list:type_name -> identity.v1.Values
 	5,  // 7: identity.v1.Parameters.string_list:type_name -> identity.v1.Values
@@ -1888,34 +2045,39 @@ var file_identity_v1_scope_proto_depIdxs = []int32{
 	7,  // 10: identity.v1.Parameters.time_range:type_name -> identity.v1.TimeRange
 	8,  // 11: identity.v1.Condition.parameters:type_name -> identity.v1.Parameters
 	9,  // 12: identity.v1.ConditionGroup.conditions:type_name -> identity.v1.Condition
-	24, // 13: identity.v1.ListPermissionsResponse.permissions:type_name -> identity.v1.Permission
-	0,  // 14: identity.v1.ListScopeDefinitionsRequest.intent:type_name -> identity.v1.Intent
-	3,  // 15: identity.v1.ListScopeDefinitionsResponse.definitions:type_name -> identity.v1.ScopeDefinition
-	0,  // 16: identity.v1.ListScopeOptionsRequest.intent:type_name -> identity.v1.Intent
-	1,  // 17: identity.v1.ListScopeOptionsResponse.options:type_name -> identity.v1.ScopeOption
-	0,  // 18: identity.v1.ValidateScopeChange.intent:type_name -> identity.v1.Intent
-	25, // 19: identity.v1.ValidateScopeChange.subject:type_name -> identity.v1.SubjectRef
-	8,  // 20: identity.v1.ValidateScopeChange.parameters:type_name -> identity.v1.Parameters
-	17, // 21: identity.v1.ValidateScopeRequest.change:type_name -> identity.v1.ValidateScopeChange
-	9,  // 22: identity.v1.ValidateScopeResponse.normalized:type_name -> identity.v1.Condition
-	26, // 23: identity.v1.ListGrantSubjectsRequest.kind:type_name -> identity.v1.SubjectKind
-	0,  // 24: identity.v1.ListGrantSubjectsRequest.intent:type_name -> identity.v1.Intent
-	27, // 25: identity.v1.ListGrantSubjectsResponse.subjects:type_name -> identity.v1.SubjectSummary
-	11, // 26: identity.v1.CatalogService.ListPermissions:input_type -> identity.v1.ListPermissionsRequest
-	13, // 27: identity.v1.CatalogService.ListScopeDefinitions:input_type -> identity.v1.ListScopeDefinitionsRequest
-	15, // 28: identity.v1.CatalogService.ListScopeOptions:input_type -> identity.v1.ListScopeOptionsRequest
-	18, // 29: identity.v1.CatalogService.ValidateScope:input_type -> identity.v1.ValidateScopeRequest
-	20, // 30: identity.v1.CatalogService.ListGrantSubjects:input_type -> identity.v1.ListGrantSubjectsRequest
-	12, // 31: identity.v1.CatalogService.ListPermissions:output_type -> identity.v1.ListPermissionsResponse
-	14, // 32: identity.v1.CatalogService.ListScopeDefinitions:output_type -> identity.v1.ListScopeDefinitionsResponse
-	16, // 33: identity.v1.CatalogService.ListScopeOptions:output_type -> identity.v1.ListScopeOptionsResponse
-	19, // 34: identity.v1.CatalogService.ValidateScope:output_type -> identity.v1.ValidateScopeResponse
-	21, // 35: identity.v1.CatalogService.ListGrantSubjects:output_type -> identity.v1.ListGrantSubjectsResponse
-	31, // [31:36] is the sub-list for method output_type
-	26, // [26:31] is the sub-list for method input_type
-	26, // [26:26] is the sub-list for extension type_name
-	26, // [26:26] is the sub-list for extension extendee
-	0,  // [0:26] is the sub-list for field type_name
+	0,  // 13: identity.v1.ListPermissionsRequest.intent:type_name -> identity.v1.Intent
+	25, // 14: identity.v1.ListPermissionsRequest.kind:type_name -> identity.v1.SubjectKind
+	26, // 15: identity.v1.SimulationCandidate.inspection_mode:type_name -> identity.v1.InspectionMode
+	27, // 16: identity.v1.SimulationCandidate.context_fields:type_name -> identity.v1.ContextField
+	12, // 17: identity.v1.ListPermissionsResponse.candidates:type_name -> identity.v1.SimulationCandidate
+	28, // 18: identity.v1.ListPermissionsResponse.permissions:type_name -> identity.v1.Permission
+	0,  // 19: identity.v1.ListScopeDefinitionsRequest.intent:type_name -> identity.v1.Intent
+	3,  // 20: identity.v1.ListScopeDefinitionsResponse.definitions:type_name -> identity.v1.ScopeDefinition
+	0,  // 21: identity.v1.ListScopeOptionsRequest.intent:type_name -> identity.v1.Intent
+	1,  // 22: identity.v1.ListScopeOptionsResponse.options:type_name -> identity.v1.ScopeOption
+	0,  // 23: identity.v1.ValidateScopeChange.intent:type_name -> identity.v1.Intent
+	29, // 24: identity.v1.ValidateScopeChange.subject:type_name -> identity.v1.SubjectRef
+	8,  // 25: identity.v1.ValidateScopeChange.parameters:type_name -> identity.v1.Parameters
+	18, // 26: identity.v1.ValidateScopeRequest.change:type_name -> identity.v1.ValidateScopeChange
+	9,  // 27: identity.v1.ValidateScopeResponse.normalized:type_name -> identity.v1.Condition
+	25, // 28: identity.v1.ListGrantSubjectsRequest.kind:type_name -> identity.v1.SubjectKind
+	0,  // 29: identity.v1.ListGrantSubjectsRequest.intent:type_name -> identity.v1.Intent
+	30, // 30: identity.v1.ListGrantSubjectsResponse.subjects:type_name -> identity.v1.SubjectSummary
+	11, // 31: identity.v1.CatalogService.ListPermissions:input_type -> identity.v1.ListPermissionsRequest
+	14, // 32: identity.v1.CatalogService.ListScopeDefinitions:input_type -> identity.v1.ListScopeDefinitionsRequest
+	16, // 33: identity.v1.CatalogService.ListScopeOptions:input_type -> identity.v1.ListScopeOptionsRequest
+	19, // 34: identity.v1.CatalogService.ValidateScope:input_type -> identity.v1.ValidateScopeRequest
+	21, // 35: identity.v1.CatalogService.ListGrantSubjects:input_type -> identity.v1.ListGrantSubjectsRequest
+	13, // 36: identity.v1.CatalogService.ListPermissions:output_type -> identity.v1.ListPermissionsResponse
+	15, // 37: identity.v1.CatalogService.ListScopeDefinitions:output_type -> identity.v1.ListScopeDefinitionsResponse
+	17, // 38: identity.v1.CatalogService.ListScopeOptions:output_type -> identity.v1.ListScopeOptionsResponse
+	20, // 39: identity.v1.CatalogService.ValidateScope:output_type -> identity.v1.ValidateScopeResponse
+	22, // 40: identity.v1.CatalogService.ListGrantSubjects:output_type -> identity.v1.ListGrantSubjectsResponse
+	36, // [36:41] is the sub-list for method output_type
+	31, // [31:36] is the sub-list for method input_type
+	31, // [31:31] is the sub-list for extension type_name
+	31, // [31:31] is the sub-list for extension extendee
+	0,  // [0:31] is the sub-list for field type_name
 }
 
 func init() { file_identity_v1_scope_proto_init() }
@@ -1938,17 +2100,17 @@ func file_identity_v1_scope_proto_init() {
 		(*Parameters_TimeRange)(nil),
 	}
 	file_identity_v1_scope_proto_msgTypes[10].OneofWrappers = []any{}
-	file_identity_v1_scope_proto_msgTypes[12].OneofWrappers = []any{}
-	file_identity_v1_scope_proto_msgTypes[14].OneofWrappers = []any{}
-	file_identity_v1_scope_proto_msgTypes[16].OneofWrappers = []any{}
-	file_identity_v1_scope_proto_msgTypes[19].OneofWrappers = []any{}
+	file_identity_v1_scope_proto_msgTypes[13].OneofWrappers = []any{}
+	file_identity_v1_scope_proto_msgTypes[15].OneofWrappers = []any{}
+	file_identity_v1_scope_proto_msgTypes[17].OneofWrappers = []any{}
+	file_identity_v1_scope_proto_msgTypes[20].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_identity_v1_scope_proto_rawDesc), len(file_identity_v1_scope_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   21,
+			NumMessages:   22,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

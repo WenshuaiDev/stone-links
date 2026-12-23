@@ -24,7 +24,6 @@ const OperationUserServiceGetUser = "/identity.v1.UserService/GetUser"
 const OperationUserServiceListUsers = "/identity.v1.UserService/ListUsers"
 const OperationUserServiceResetPassword = "/identity.v1.UserService/ResetPassword"
 const OperationUserServiceRevokeUserSessions = "/identity.v1.UserService/RevokeUserSessions"
-const OperationUserServiceSetPlatformAdmin = "/identity.v1.UserService/SetPlatformAdmin"
 const OperationUserServiceUpdateUser = "/identity.v1.UserService/UpdateUser"
 
 type UserServiceHTTPServer interface {
@@ -35,7 +34,6 @@ type UserServiceHTTPServer interface {
 	ListUsers(context.Context, *ListUsersRequest) (*ListUsersResponse, error)
 	ResetPassword(context.Context, *ResetPasswordRequest) (*ResetPasswordResponse, error)
 	RevokeUserSessions(context.Context, *RevokeUserSessionsRequest) (*RevokeUserSessionsResponse, error)
-	SetPlatformAdmin(context.Context, *SetPlatformAdminRequest) (*SetPlatformAdminResponse, error)
 	UpdateUser(context.Context, *UpdateUserRequest) (*UpdateUserResponse, error)
 }
 
@@ -47,7 +45,6 @@ func RegisterUserServiceHTTPServer(s *http.Server, srv UserServiceHTTPServer) {
 	r.Handle("PATCH", "/api/v1/users/{id}", _UserService_UpdateUser0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/v1/users/{id}/enable", _UserService_EnableUser0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/v1/users/{id}/disable", _UserService_DisableUser0_HTTP_Handler(srv))
-	r.Handle("PUT", "/api/v1/users/{id}/platform-admin", _UserService_SetPlatformAdmin0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/v1/users/{id}/reset-password", _UserService_ResetPassword0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/v1/users/{id}/revoke-sessions", _UserService_RevokeUserSessions0_HTTP_Handler(srv))
 }
@@ -187,31 +184,6 @@ func _UserService_DisableUser0_HTTP_Handler(srv UserServiceHTTPServer) func(ctx 
 	}
 }
 
-func _UserService_SetPlatformAdmin0_HTTP_Handler(srv UserServiceHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in SetPlatformAdminRequest
-		if err := ctx.Bind(&in.Change); err != nil {
-			return err
-		}
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		if err := ctx.BindVars(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationUserServiceSetPlatformAdmin)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.SetPlatformAdmin(ctx, req.(*SetPlatformAdminRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*SetPlatformAdminResponse)
-		return ctx.Result(200, reply)
-	}
-}
-
 func _UserService_ResetPassword0_HTTP_Handler(srv UserServiceHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in ResetPasswordRequest
@@ -270,7 +242,6 @@ type UserServiceHTTPClient interface {
 	ListUsers(ctx context.Context, req *ListUsersRequest, opts ...http.CallOption) (rsp *ListUsersResponse, err error)
 	ResetPassword(ctx context.Context, req *ResetPasswordRequest, opts ...http.CallOption) (rsp *ResetPasswordResponse, err error)
 	RevokeUserSessions(ctx context.Context, req *RevokeUserSessionsRequest, opts ...http.CallOption) (rsp *RevokeUserSessionsResponse, err error)
-	SetPlatformAdmin(ctx context.Context, req *SetPlatformAdminRequest, opts ...http.CallOption) (rsp *SetPlatformAdminResponse, err error)
 	UpdateUser(ctx context.Context, req *UpdateUserRequest, opts ...http.CallOption) (rsp *UpdateUserResponse, err error)
 }
 
@@ -393,23 +364,6 @@ func (c *UserServiceHTTPClientImpl) RevokeUserSessions(ctx context.Context, in *
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in.Change, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-func (c *UserServiceHTTPClientImpl) SetPlatformAdmin(ctx context.Context, in *SetPlatformAdminRequest, opts ...http.CallOption) (*SetPlatformAdminResponse, error) {
-	var out SetPlatformAdminResponse
-	pattern := "/api/v1/users/{id}/platform-admin"
-	path := http.BuildPath(pattern, in, http.WithQueryParams(), http.WithOmitFields("change"))
-	opts = append([]http.CallOption{
-		http.Accept("application/protojson"),
-		http.ContentType("application/protojson"),
-		http.Operation(OperationUserServiceSetPlatformAdmin),
-		http.PathTemplate(pattern),
-	}, opts...)
-	err := c.cc.Invoke(ctx, "PUT", path, in.Change, &out, opts...)
 	if err != nil {
 		return nil, err
 	}

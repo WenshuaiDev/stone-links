@@ -36,11 +36,11 @@ success=0
 if wait "$a"; then success=$((success+1)); fi
 if wait "$b"; then success=$((success+1)); fi
 test "$success" -eq 1
-test "$(sql -c "select count(*) from users where version=1 and auth_version=1 and exists(select 1 from grants g where g.user_id=users.id and g.kind='ADMIN' and g.status='ACTIVE')")" = 1
+test "$(sql -c "select count(*) from users where version=1 and auth_version=1 and exists(select 1 from grants g where g.user_id=users.id and g.accepted_role_version>0 and g.status='ACTIVE')")" = 1
 test "$(sql -c "select count(*) from audit_logs where action='BootstrapAdmin' and result='SUCCESS'")" = 1
 for name in admin second; do
  if compose exec -T server /stone create admin --username "$name" --name 演练 </dev/null >"$EVIDENCE_DIR/repeat.log" 2>&1; then exit 1; fi
- grep -q '已经完成管理员初始化' "$EVIDENCE_DIR/repeat.log"
+ grep -q '已经完成首位账号初始化' "$EVIDENCE_DIR/repeat.log"
 done
 echo 'A01 one CLI winner, two repeats rejected'
 recover(){
@@ -51,9 +51,11 @@ sql -c "insert into users(username,display_name,status,password_hash)
  select 'cli-'||kind,kind,
  case when kind='d' then 'USER_STATUS_DISABLED' else 'USER_STATUS_ENABLED' end,
  case when kind<>'h' then password_hash end from users cross join unnest(array['u','d','h']) kind where username='admin';
- insert into grants(subject_kind,issuer,subject_id,user_id,role_id,kind,status)
- select 'USER','identity',u.id::text,u.id,r.id,'ADMIN','ACTIVE'
- from users u cross join roles r where r.code='identity.admin' and u.username='cli-h'"
+ insert into grants(subject_kind,issuer,subject_id,user_id,role_id,accepted_role_version,status,remark)
+ select 'USER','identity',u.id::text,u.id,g.role_id,g.accepted_role_version,'ACTIVE','恢复演练'
+ from users u cross join grants g join users source on source.id=g.user_id
+ where source.username='admin' and u.username like 'cli-%' and (u.username<>'cli-u' or not exists (
+ select 1 from role_permissions rp join permissions p on p.id=rp.permission_id where rp.role_id=g.role_id and p.protect_target))"
 for id in $(sql -c "select id from users where username like 'cli-%' union all select gen_random_uuid()"); do
  if recover "$id" negative; then exit 1;fi
 done
@@ -61,9 +63,9 @@ test "$(sql -c 'select count(*) from users where version=1 and auth_version=1')"
 sql -c "update users set status='USER_STATUS_DISABLED' where username='admin'"
 if compose run --rm -T --no-deps server status;then exit 1;fi
 if compose exec -T server /stone create admin </dev/null >"$EVIDENCE_DIR/no-admin.log" 2>&1; then exit 1; fi
-grep -q '没有可用管理员' "$EVIDENCE_DIR/no-admin.log"
-sql -c "update users set status='USER_STATUS_ENABLED' where username='admin';delete from grants where user_id in(select id from users where username='cli-h');delete from users where username like 'cli-%'"
-echo 'A02 rejected member, disabled, pending admin, unknown; deployment blocked with zero available admins'
+grep -q '没有可用维护账号' "$EVIDENCE_DIR/no-admin.log"
+sql -c "update users set status='USER_STATUS_ENABLED' where username='admin';delete from grants where user_id in(select id from users where username like 'cli-%');delete from users where username like 'cli-%'"
+echo 'A02 rejected member, disabled, pending account, unknown, deployment blocked with no permanent maintainer'
 id=$(sql -c "select id from users")
 if recover "" test || recover "$id" ""; then exit 1;fi
 docker run --rm --network none -v "${PROJECT}_fixtures:/fixture" golang:1.25.5-bookworm sh -ec 'umask 077; cp /fixture/admin /fixture/previous; openssl rand -hex 24 > /fixture/admin'
@@ -89,7 +91,7 @@ resume_client(){
 }
 await_client recover
 recover "$id" "DR-test"
-test "$(sql -c "select version||':'||auth_version from users where exists(select 1 from grants g where g.user_id=users.id and g.kind='ADMIN' and g.status='ACTIVE') and status='USER_STATUS_ENABLED'")" = "2:2"
+test "$(sql -c "select version||':'||auth_version from users where exists(select 1 from grants g where g.user_id=users.id and g.accepted_role_version>0 and g.status='ACTIVE') and status='USER_STATUS_ENABLED'")" = "2:2"
 test "$(sql -c "select count(*) from audit_logs where action='RecoverAdmin' and result='SUCCESS'")" = 1
 resume_client recover
 await_client restart

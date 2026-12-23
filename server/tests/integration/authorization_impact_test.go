@@ -43,14 +43,14 @@ func TestR39AX07GrantDifferencesAndRemainingSources(t *testing.T) {
 	f := d1(t)
 	rw := f.role("维护范围", access.UserRead, updateCode)
 	ro := f.role("只读范围", access.UserRead)
-	x := f.seed("visible-x", d.Member, d.Enabled, true)
-	y := f.seed("visible-y", d.Member, d.Enabled, true)
-	z := f.seed("visible-z", d.Member, d.Enabled, true)
+	x := f.seed("visible-x", false, d.Enabled, true)
+	y := f.seed("visible-y", false, d.Enabled, true)
+	z := f.seed("visible-z", false, d.Enabled, true)
 	g1 := f.commit(grantTo(rw, f.u.ID, selected(access.UserRead, x.ID, y.ID), selected(updateCode, x.ID, y.ID))).Grant
 	g2 := f.commit(grantTo(ro, f.u.ID, selected(access.UserRead, z.ID))).Grant
 	g3 := f.commit(grantTo(ro, f.u.ID, selected(access.UserRead, x.ID))).Grant
 	end := time.Now().UTC().Add(time.Hour).Truncate(time.Microsecond)
-	replace := in.Request{Operation: "ReplaceGrant", ID: g2.ID, ExpectedVersion: 1, Reason: "调整期限", Draft: d.Draft{RoleID: ro.ID, ExpectedRoleVersion: ro.Version, Bindings: g2.Bindings, ValidFrom: &g2.ValidFrom, ValidUntil: &end}}
+	replace := in.Request{Operation: "ReplaceGrant", ID: g2.ID, ExpectedVersion: 1, Reason: "调整期限", Draft: d.Draft{RoleID: ro.ID, ExpectedRoleVersion: ro.Version, Scopes: scopesFor(ro, g2.Bindings...), ValidFrom: &g2.ValidFrom, ValidUntil: &end}}
 	p := f.impact(replace)
 	notes := strings.Join(p.Warnings, "\n")
 	if len(p.Added) != 0 || len(p.Removed) != 0 || !strings.Contains(notes, "有效期变更") || strings.Contains(notes, "范围变更") {
@@ -88,7 +88,7 @@ func TestR39AX07GrantDifferencesAndRemainingSources(t *testing.T) {
 	}
 	replace.PreviewToken = ""
 	replace.ExpectedVersion = 2
-	replace.Draft.Bindings = []d.Binding{selected(access.UserRead, y.ID, z.ID)}
+	replace.Draft.Scopes = scopesFor(ro, selected(access.UserRead, y.ID, z.ID))
 	p = f.impact(replace)
 	notes = strings.Join(p.Warnings, "\n")
 	if len(p.Added) != 0 || len(p.Removed) != 0 || !strings.Contains(notes, "范围变更 · "+access.UserRead+" · 指定用户增加 1 个、移除 0 个") {
@@ -119,9 +119,9 @@ func TestR39AX07UnavailableSourcesAndScopeChange(t *testing.T) {
 	f := d1(t)
 	role := f.role("排除无效来源", access.UserRead)
 	other := f.role("停用来源", access.UserRead)
-	x := f.seed("visible-x", d.Member, d.Enabled, true)
-	y := f.seed("visible-y", d.Member, d.Enabled, true)
-	z := f.seed("visible-z", d.Member, d.Enabled, true)
+	x := f.seed("visible-x", false, d.Enabled, true)
+	y := f.seed("visible-y", false, d.Enabled, true)
+	z := f.seed("visible-z", false, d.Enabled, true)
 	b := selected(access.UserRead, x.ID)
 	g := f.commit(grantTo(role, f.u.ID, b)).Grant
 	paused := f.commit(grantTo(role, f.u.ID, selected(access.UserRead, y.ID))).Grant
@@ -133,7 +133,7 @@ func TestR39AX07UnavailableSourcesAndScopeChange(t *testing.T) {
 	start := time.Now().UTC().Add(time.Minute).Truncate(time.Microsecond)
 	future.Draft.ValidFrom = &start
 	scheduled := f.commit(future).Grant
-	q := in.Request{Operation: "ReplaceGrant", ID: g.ID, ExpectedVersion: 1, Reason: "更换范围", Draft: d.Draft{RoleID: role.ID, ExpectedRoleVersion: role.Version, ValidFrom: &g.ValidFrom, Bindings: []d.Binding{selected(access.UserRead, x.ID, z.ID)}}}
+	q := in.Request{Operation: "ReplaceGrant", ID: g.ID, ExpectedVersion: 1, Reason: "更换范围", Draft: d.Draft{RoleID: role.ID, ExpectedRoleVersion: role.Version, ValidFrom: &g.ValidFrom, Scopes: scopesFor(role, selected(access.UserRead, x.ID, z.ID))}}
 	p := f.impact(q)
 	notes := strings.Join(p.Warnings, "\n")
 	for _, target := range []string{paused.ID, disabled.ID, foreign.ID, scheduled.ID} {

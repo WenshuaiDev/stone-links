@@ -11,13 +11,14 @@ import (
 
 // Catalog is a detached snapshot. Treat its maps as read-only after assembly.
 type Catalog struct {
-	Permissions  map[string]Permission
-	Scopes       map[string]ScopeDefinition
-	RPCs         map[string]string
-	Roles        map[string]Role
-	Digests      map[string]string // authorization semantics by permission
-	ScopeDigests map[string]string // authorization semantics by scope
-	Digest       string            // complete catalog, including display metadata
+	Permissions     map[string]Permission
+	Scopes          map[string]ScopeDefinition
+	RPCs            map[string]string
+	Roles           map[string]Role
+	Ordinary, First []InitialGrant
+	Digests         map[string]string // authorization semantics by permission
+	ScopeDigests    map[string]string // authorization semantics by scope
+	Digest          string            // complete catalog, including display metadata
 }
 
 var segment = regexp.MustCompile("^[a-z][a-z0-9_]{0,31}$")
@@ -71,6 +72,12 @@ func build(modules []Module, roles []Role) (Catalog, error) {
 		editors := slices.Clone(m.Editors)
 		slices.Sort(editors)
 		definitions[m.Module] = moduleInfo{m.Version, editors}
+		for _, role := range m.Roles {
+			if !validCode(role.Code, m.Module) {
+				return Catalog{}, invalid(role.Code)
+			}
+			roles = append(roles, role)
+		}
 		if err := c.register(m); err != nil {
 			return Catalog{}, err
 		}
@@ -79,6 +86,13 @@ func build(modules []Module, roles []Role) (Catalog, error) {
 		return Catalog{}, err
 	}
 	if err := c.registerRoles(roles); err != nil {
+		return Catalog{}, err
+	}
+	c.Ordinary, c.First = initialGrants()
+	if err := c.validateInitial(c.Ordinary, []string{SelfRead, SelfLogout, SelfChangePassword, SelfPermissions}, true); err != nil {
+		return Catalog{}, err
+	}
+	if err := c.validateInitial(c.First, MaintenancePermissions(), false); err != nil {
 		return Catalog{}, err
 	}
 	byDomain := map[string]map[string]string{}
@@ -100,7 +114,7 @@ func build(modules []Module, roles []Role) (Catalog, error) {
 		}
 		c.Digests[code] = semantic
 	}
-	full, err := digest([]any{definitions, c.Permissions, c.Scopes, c.RPCs, c.Roles})
+	full, err := digest([]any{definitions, c.Permissions, c.Scopes, c.RPCs, c.Roles, c.Ordinary, c.First, c.Digests, MaintenancePermissions()})
 	if err != nil {
 		return Catalog{}, err
 	}
@@ -134,6 +148,8 @@ func (c Catalog) register(m Module) error {
 		p.ContextFields = slices.Clone(p.ContextFields)
 		p.Dependencies = slices.Clone(p.Dependencies)
 		p.SubjectKinds = slices.Clone(p.SubjectKinds)
+		slices.Sort(p.SubjectKinds)
+		slices.Sort(p.Dependencies)
 		c.Permissions[p.Code] = p
 	}
 	for rpc, code := range m.RPCs {
@@ -160,7 +176,7 @@ func (c Catalog) checkDependencies() error {
 		seen := map[string]bool{}
 		for _, key := range p.Dependencies {
 			d := c.Permissions[key]
-			if seen[key] || d.Module != p.Module || p.Assignable && !d.Assignable ||
+			if seen[key] || d.Module != p.Module ||
 				slices.ContainsFunc(p.SubjectKinds, func(kind string) bool { return !slices.Contains(d.SubjectKinds, kind) }) ||
 				d.ScopeRequired && d.ScopeDomain != p.ScopeDomain && !(code == UserCreate && key == UserRead) ||
 				!visit(key) {
@@ -202,7 +218,7 @@ func (c Catalog) semanticDigest(p Permission, scopes map[string]string) (string,
 	for _, code := range p.Dependencies {
 		versions[code] = c.Permissions[code].Version
 	}
-	return digest([]any{p, scopes, versions})
+	return digest([]any{p, p.ProtectTarget, scopes, versions})
 }
 
 func digest(v any) (string, error) {

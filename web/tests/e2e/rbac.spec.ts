@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { randomText, record } from '../isolated'
 import {
-  asAdmin, button, createUser, db, device, field, grantField, heading, invalidated,
+  asAdmin, assignRole, initialBindings, button, createUser, db, device, field, grantField, heading, invalidated,
   login, monitor, nav, navigate, operation, read, review, row, screenshot, search, setPassword, submitReview, origin,
 } from './ui'
 
@@ -45,7 +45,7 @@ async function createRole(page: Page, name: string, edit: boolean) {
   await page.getByRole('dialog').getByLabel('角色名称', { exact: true }).fill(name)
   await button(page, '保存角色').click()
   await expect(heading(page, '角色详情')).toBeVisible()
-  await expect(action(page, 'manage_admin')).toBeDisabled()
+  await expect(action(page, 'reset_password')).toBeEnabled()
   if (edit) {
     await action(page, 'update').press('Space')
     await button(page, '确认联动').press('Enter')
@@ -55,7 +55,7 @@ async function createRole(page: Page, name: string, edit: boolean) {
     await button(page, '取消').press('Enter')
     await expect(action(page, 'update')).toBeChecked()
     await field(page, '只看已选').check()
-    await expect(action(page, 'manage_admin')).toHaveCount(0)
+    await expect(action(page, 'reset_password')).toHaveCount(0)
   } else await action(page, 'read').check()
   await explanation(page)
   await review(page)
@@ -71,6 +71,9 @@ async function beginGrant(page: Page, title: string, people = [lin]) {
   await expect(page.getByLabel('主体种类')).toHaveCount(0)
   for (const user of people) await page.getByRole('checkbox', { name: new RegExp(user) }).check()
   await button(page, '下一步，选择角色').click()
+  const match = page.getByRole('searchbox', { name: '搜索角色' })
+  await match.fill(title)
+  await match.press('Enter')
   await page.getByRole('radio', { name: title, exact: true }).check()
   await button(page, '下一步，配置范围').click()
 }
@@ -137,22 +140,21 @@ test('RBAC 11.1 · 双会话、独立来源、撤权、到期、身份失效与�
   }
   const reopen = () => Promise.all(sessions.map(p => login(p, lin, password)))
 
-  await test.step('01 · S0 单一管理员，乙管和四名普通账号完成设密，无授权的林只看本人', async () => {
+  await test.step('01 · S0 首位账号和五名新用户，林仅持有真实的开户绑定', async () => {
     await asAdmin(a, '/system/users')
     await expect(a.getByRole('row')).toHaveCount(2)
     await expect(a).toHaveTitle('管理后台')
     await button(a, '新增用户').click()
     await field(a, '用户名').fill('second.admin')
     await field(a, '姓名').fill('乙管')
-    await a.getByRole('dialog').getByRole('combobox').selectOption('admin')
-    await explanation(a)
-    await review(a)
+    await expect(a.getByRole('dialog').getByRole('combobox')).toHaveCount(0)
+    await button(a, '创建用户').click()
     const token = await grantField(a).inputValue()
     await button(a, '关闭凭证').click()
     const secondPassword = randomText()
     await setPassword(onboarding, token, secondPassword)
     await login(onboarding, 'second.admin', secondPassword)
-    await expect(nav(onboarding, '角色管理')).toBeVisible()
+    await expect(nav(onboarding, '角色管理')).toHaveCount(0)
     await button(onboarding, '退出登录').click()
     await expect(heading(onboarding, '登录工作台')).toBeVisible()
     for (const [name, label] of [[lin, '林'], [first, '甲'], [second, '乙'], [third, '丙']] as const) {
@@ -164,8 +166,9 @@ test('RBAC 11.1 · 双会话、独立来源、撤权、到期、身份失效与�
     alice = users[first]!; bob = users[second]!; hidden = users[third]!; subject = users[lin]!
     expect(new Set([alice, bob, hidden, subject]).size).toBe(4)
     await otherTab.goto('/system/roles')
-    await expect(otherTab.getByRole('row')).toHaveCount(3)
-    await expect(otherTab.getByText('系统保护', { exact: true })).toHaveCount(2)
+    const builtins = await db.query("SELECT id FROM roles WHERE type='BUILTIN' AND status='ENABLED'")
+    expect(builtins.rows.length).toBeGreaterThan(0)
+    await expect(otherTab.getByText('系统保护', { exact: true })).toHaveCount(Math.min(20, builtins.rows.length))
     for (const p of sessions) {
       await p.goto('/login')
       await login(p, lin, password)
@@ -299,7 +302,7 @@ test('RBAC 11.1 · 双会话、独立来源、撤权、到期、身份失效与�
     await transition(a, extra, '恢复')
     await visible(one, false, 1)
     await link(a, '修改授权').click()
-    await button(a, '下一步，配置范围').click()
+    await button(a, '下一步，修改期限').click()
     await field(a, '截止时间').fill(local(14000))
     await explanation(a)
     await button(a, '下一步，核对授权').click()
@@ -333,21 +336,34 @@ test('RBAC 11.1 · 双会话、独立来源、撤权、到期、身份失效与�
     await a.goto(fresh)
     await expect(a.getByText(/待补配/).first()).toBeVisible()
     await link(a, '修改授权').click()
+    await expect(a.getByText(/主体与角色不可更换/)).toBeVisible()
+    await expect(a.getByRole('searchbox', { name: '搜索主体' })).toHaveCount(0)
+    await expect(button(a, '上一步')).toHaveCount(0)
+    const grantId = fresh.split('/').at(-1)!
+    const definitions = a.waitForRequest(r => new URL(r.url()).pathname === '/api/v1/scope-definitions')
+    const options = a.waitForRequest(r => new URL(r.url()).pathname.endsWith('/identity.user.by_id/options'))
+    const validate = a.waitForRequest(r => new URL(r.url()).pathname.endsWith('/identity.user.by_id/validate'))
+    await a.getByRole('radio', { name: /重新确认完整角色/ }).check()
     await button(a, '下一步，配置范围').click()
     await scope(a, 'read', [first])
+    for (const request of await Promise.all([definitions, options])) {
+      expect(Object.fromEntries(new URL(request.url()).searchParams)).toMatchObject({
+        intent: 'INTENT_UPDATE', grantId, permissionCode: 'identity.user.read',
+      })
+    }
     await finishGrant(a)
+    expect((await validate).postDataJSON()).toMatchObject({
+      intent: 'INTENT_UPDATE', grantId, permissionCode: 'identity.user.read',
+      subject: { kind: 'SUBJECT_KIND_USER', issuer: 'identity', id: subject },
+    })
     await visible(two, false, 1)
   })
 
-  await test.step('05 · 升降、禁用、恢复、强退、重置和改密，始终保留可用管理员', async () => {
-    await a.goto('/system/users/' + subject)
-    await operation(a, '设为管理员', lin)
-    await mustLoseSessions()
-    await reopen()
+  await test.step('05 · 多角色合并与撤销不强退，禁用、恢复、强退、重置和改密', async () => {
+    const roleGrant = await assignRole(a, lin, '目录查阅', ['identity.role.read'])
     for (const p of sessions) expect(await read(p, '/roles')).toBe(200)
-    await operation(a, '降为普通用户', lin)
-    await mustLoseSessions()
-    await reopen()
+    await transition(a, roleGrant, '撤销')
+    await a.goto('/system/users/' + subject)
     for (const p of sessions) {
       await visible(p, false, 1)
       expect(await read(p, '/roles')).toBe(403)
@@ -380,8 +396,8 @@ test('RBAC 11.1 · 双会话、独立来源、撤权、到期、身份失效与�
     await nav(a, '用户管理').click()
     await row(a, 'admin').getByRole('link', { name: '详情' }).click()
     await button(a, '账号操作').click()
-    for (const label of ['禁用账号', '降为普通用户', '重置密码']) {
-      await expect(a.getByRole('button', { name: new RegExp(label) })).toBeDisabled()
+    for (const label of ['禁用账号', '重置密码']) {
+      await expect(button(a, label)).toHaveCount(0)
     }
     await a.keyboard.press('Escape')
     expect(await read(a, '/roles')).toBe(200)
@@ -453,7 +469,7 @@ test('RBAC UI02–06 UI11 UI12 · 独立边界样本、并发版本、键盘和 
   const inserted = await db.query(`INSERT INTO users(username,display_name,status,created_at,password_hash,created_by)
     SELECT CASE WHEN n=0 THEN 'anchor.member' ELSE 'bulk.user'||lpad(n::text,2,'0') END,repeat('测试对象',15)||n,'USER_STATUS_ENABLED',
       '2026-01-01T00:00:00Z',u.password_hash,u.id FROM users u CROSS JOIN generate_series(0,51)n
-    WHERE u.username='admin'`)
+    WHERE u.username='admin' RETURNING id`)
   expect(inserted.rowCount).toBe(52)
   const a = await device(browser), other = await device(browser)
   const { samples, errors } = monitor([a, other], browser)
@@ -466,6 +482,8 @@ test('RBAC UI02–06 UI11 UI12 · 独立边界样本、并发版本、键盘和 
   }
   await test.step('UI12 · 键盘新建、关联、预览和取消恢复焦点', async () => {
     await asAdmin(a, '/system/roles')
+    await initialBindings(a, 'bulk.template', inserted.rows.map(r => r.id))
+    await a.reload()
     await button(a, '新增角色').press('Enter')
     await input('角色名称', title)
     await button(a, '保存角色').press('Enter')
@@ -566,7 +584,11 @@ test('RBAC UI02–06 UI11 UI12 · 独立边界样本、并发版本、键盘和 
     await expect(a.getByRole('button', { name: /移除 .*bulk\.user/ })).toHaveCount(50)
     await button(a, '收起已选').press('Enter')
     await button(a, '下一步，选择角色').press('Enter')
+    const role = a.getByRole('searchbox', { name: '搜索角色' })
+    await role.fill(title)
+    await role.press('Enter')
     await a.getByRole('radio', { name: title, exact: true }).press('Space')
+    await expect(button(a, '下一步，配置范围')).toBeEnabled()
     await button(a, '下一步，配置范围').press('Enter')
   })
   await test.step('UI05 UI12 · 仅用键盘搜索候选、移除条件，返回草稿、预览、取消和确认', async () => {
@@ -741,6 +763,7 @@ test('RBAC UI02–06 UI11 UI12 · 独立边界样本、并发版本、键盘和 
     await a.bringToFront()
     await a.evaluate(() => window.dispatchEvent(new Event('focus')))
     await expect(a.getByRole('dialog')).toHaveCount(0)
+    await button(a, '关联授权').click()
     await expect(area.getByText('共 50 条', { exact: true })).toBeVisible()
     await expect(grantChecks(a).first()).not.toBeChecked()
     await expect(field(a, '关键词')).toHaveValue('')
@@ -754,4 +777,106 @@ test('RBAC UI02–06 UI11 UI12 · 独立边界样本、并发版本、键盘和 
   })
   expect(errors).toHaveLength(0)
   await Promise.all([a.close(), other.close()])
+})
+
+test('RBAC A09 A10 · 单独授予创建、检查、模拟和审计权限，限定候选与直达入口', async ({ browser }) => {
+  test.setTimeout(180000)
+  const a = await device(browser), actor = await device(browser)
+  const { samples, errors } = monitor([a, actor], browser)
+  const username = 'matrix.session', target = 'matrix.receiver', pass = randomText()
+  const minimal = ['identity.self.read', 'identity.self.logout']
+  await asAdmin(a, '/system/users')
+  for (const user of [username, target]) {
+    const token = await createUser(a, user, user === username ? '单项操作员' : '接收方')
+    await button(a, '关闭凭证').click()
+    await setPassword(actor, token, user === username ? pass : randomText())
+  }
+  const { rows: initial } = await db.query("SELECT g.id FROM grants g JOIN users u ON g.user_id=u.id WHERE u.username=$1 AND g.status='ACTIVE'", [username])
+  expect(initial.length).toBeGreaterThan(0)
+  await assignRole(a, username, '仅供登录', minimal)
+  for (const item of initial) await transition(a, '/system/grants/' + item.id, '撤销')
+  await login(actor, username, pass)
+  await nav(actor, '个人账号').click()
+  await expect(field(actor, '当前密码')).toHaveCount(0)
+  await expect(link(actor, '我的权限')).toHaveCount(0)
+  await expect(nav(actor, '权限审计')).toHaveCount(0)
+  await actor.goto('/system/audits')
+  await expect(heading(actor, '403 · 无权访问此页面')).toBeVisible()
+  const only = async (code: string, verify: () => Promise<void>) => test.step('仅 ' + code, async () => {
+    const path = await assignRole(a, username, '单项 ' + code, ['identity.' + code])
+    const cursor = samples.length
+    await actor.goto('/')
+    await expect(heading(actor, '工作台')).toBeVisible()
+    const me = await actor.request.get('/api/v1/auth/me', { headers: { Accept: 'application/protojson' } })
+    expect((await me.json()).session.permissions.sort()).toEqual([...minimal, 'identity.' + code].sort())
+    await expect(nav(actor, '用户管理')).toHaveCount(0)
+    await expect(nav(actor, '授权管理')).toHaveCount(0)
+    if (code !== 'role.read') await expect(nav(actor, '角色管理')).toHaveCount(0)
+    await verify()
+    const failed = samples.slice(cursor).filter(s => s.actor === 'D1' && s.status >= 400)
+    expect(failed).toEqual([])
+    await transition(a, path, '撤销')
+  })
+  await only('role.read', async () => {
+    await nav(actor, '角色管理').click()
+    await expect(heading(actor, '角色列表')).toBeVisible()
+    await expect(button(actor, '新增角色')).toHaveCount(0)
+    await expect(button(actor, '复制角色')).toHaveCount(0)
+  })
+  await only('role.create', async () => {
+    await nav(actor, '新增角色').click()
+    await button(actor, '新增角色').click()
+    await actor.getByRole('dialog').getByLabel('角色名称', { exact: true }).fill('单独创建的角色')
+    await button(actor, '保存角色').click()
+    await expect(actor.getByText('角色已创建', { exact: true })).toBeVisible()
+  })
+  await createRole(a, '单项授权对象', false)
+  const selectTarget = async (kind: 'checkbox' | 'radio') => {
+    const search = actor.getByRole('searchbox', { name: '搜索主体' })
+    await search.fill(target)
+    await search.press('Enter')
+    await actor.getByRole(kind, { name: /matrix\.receiver/ }).check()
+  }
+  await only('grant.create', async () => {
+    await nav(actor, '新增授权').click()
+    await selectTarget('checkbox')
+    await button(actor, '下一步，选择角色').click()
+    const role = actor.getByRole('searchbox', { name: '搜索角色' })
+    await role.fill('单项授权对象')
+    await role.press('Enter')
+    await actor.getByRole('radio', { name: '单项授权对象', exact: true }).check()
+    await button(actor, '下一步，配置范围').click()
+    const pick = actor.getByRole('combobox', { name: '条件 1' })
+    await pick.selectOption('identity.user.all')
+    await expect(pick.locator('option[value="identity.user.all_accounts"]')).toHaveCount(0)
+    await explanation(actor)
+    await button(actor, '下一步，核对授权').click()
+    await review(actor)
+    await expect(actor.getByText('授权已创建', { exact: true })).toBeVisible()
+    await expect(heading(actor, '工作台')).toBeVisible()
+  })
+  await only('grant.inspect', async () => {
+    await nav(actor, '权限检查').click()
+    await selectTarget('radio')
+    await expect(actor.getByRole('heading', { name: /权限来源/ })).toBeVisible()
+    await expect(button(actor, '模拟检查')).toHaveCount(0)
+  })
+  await only('grant.simulate', async () => {
+    await nav(actor, '权限检查').click()
+    await selectTarget('radio')
+    await actor.getByRole('combobox', { name: '检查操作' }).selectOption('identity.self.read')
+    await button(actor, '模拟检查').click()
+    await expect(heading(actor, '允许执行')).toBeVisible()
+    await expect(actor.getByRole('heading', { name: /权限来源/ })).toHaveCount(0)
+  })
+  for (const [category, label] of [['security', '安全事件'], ['authorization', '授权变更']] as const) {
+    await only('audit.' + category + '.read', async () => {
+      await nav(actor, '权限审计').click()
+      await expect(actor.getByRole('combobox', { name: '事件类别' }).locator('option')).toHaveText([label])
+      await expect(actor.locator('[data-record-key]').first()).toBeVisible()
+    })
+  }
+  expect(errors).toEqual([])
+  await actor.close()
+  await a.close()
 })

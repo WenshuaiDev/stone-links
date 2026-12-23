@@ -1,30 +1,42 @@
 package access
 
 const (
-	MemberRole = "identity.member"
-	AdminRole  = "identity.admin"
+	personalRole    = "identity.member"
+	maintenanceRole = "identity.admin"
 )
 
-// Membership is additive. Administrators receive member actions separately.
+// The initial grant lists below are independent of the role inventory.
 func builtinRoles() []Role {
 	return []Role{
 		{
-			Code: MemberRole, Kind: MemberKind, Name: "普通用户",
+			Code: personalRole, Name: "个人基础服务",
 			Permissions: []string{
 				SelfRead, SelfPermissions, SelfChangePassword, SelfLogout,
 			},
 		},
 		{
-			Code: AdminRole, Kind: AdminKind, Name: "平台管理员",
+			Code: maintenanceRole, Name: "平台管理员",
 			Permissions: []string{
 				UserRead, UserUpdate, UserCreate, UserEnable, UserDisable,
-				UserRevokeSessions, UserResetPassword, UserManageAdmin,
+				UserRevokeSessions, UserResetPassword,
 				RoleRead, RoleCreate, RoleUpdate, RoleConfigure,
 				RoleEnable, RoleDisable, RoleDelete,
 				GrantRead, GrantCreate, GrantUpdate, GrantSuspend,
-				GrantResume, GrantRevoke, GrantInspect, GrantSimulate,
+				GrantResume, GrantRevoke, GrantInspect, GrantSimulate, GrantManageProtected,
 				AuditAuthorizationRead, AuditSecurityRead,
 			},
 		},
 	}
+}
+
+func initialGrants() (ordinary, first []InitialGrant) {
+	ordinary = []InitialGrant{{RoleCode: personalRole}}
+	first = []InitialGrant{{RoleCode: personalRole}, {RoleCode: maintenanceRole, AllAccounts: true}}
+	return ordinary, first
+}
+
+// MaintenancePermissions is a continuity requirement, never an RPC policy.
+func MaintenancePermissions() []string {
+	return []string{SelfRead, SelfPermissions, SelfChangePassword, SelfLogout,
+		UserCreate, UserRead, RoleRead, GrantRead, GrantCreate, GrantUpdate, GrantRevoke, GrantManageProtected}
 }

@@ -17,6 +17,7 @@ import (
 // unused capabilities makes accidental network/storage access fail the test.
 type memoryStore struct {
 	out.Store
+	tx    *memoryTx
 	user  domain.User
 	audit []out.Audit
 }
@@ -61,11 +62,12 @@ func (h *verifier) Verify(context.Context, string, string) (bool, error) {
 
 func TestG05S11PrincipalAndClock(t *testing.T) {
 	now := time.Unix(10000000, 0)
-	actor := domain.User{ID: newID(), Role: domain.Admin, Status: domain.Enabled, AuthVersion: 7, PasswordHash: "present"}
+	actor := domain.User{ID: newID(), Status: domain.Enabled, AuthVersion: 7, PasswordHash: "present"}
 	store := &memoryStore{user: actor}
 	m := in.Meta{SID: secret(), CSRF: secret(), RequestID: newID()}
-	cache := &memoryCache{session: out.Session{UserID: actor.ID, AuthVersion: 7, CSRF: m.CSRF, AbsoluteExpiresAt: now.UnixMilli() + 1}}
+	cache := &memoryCache{session: out.Session{IssuedRevision: 1, UserID: actor.ID, AuthVersion: 7, CSRF: m.CSRF, AbsoluteExpiresAt: now.UnixMilli() + 1}}
 	svc := New(store, cache, nil, func() time.Time { return now }, slog.New(slog.NewTextHandler(io.Discard, nil)), Policy{})
+	store.tx = &memoryTx{user: actor, digest: svc.policy.Catalog.Digest, now: now}
 	p, err := svc.Authenticate(context.Background(), m, in.ListUsers, "")
 	if err != nil || cache.renewed != 1 || p.User.ID != actor.ID {
 		t.Fatal("authorized read failed")
@@ -73,19 +75,18 @@ func TestG05S11PrincipalAndClock(t *testing.T) {
 	if _, err = svc.Authenticate(context.Background(), m, "UnknownOperation", ""); failureReason(err) != "FORBIDDEN" {
 		t.Fatal("unregistered operation permitted")
 	}
-	unknown := p
-	unknown.User.Role = "UNDOCUMENTED"
-	if svc.authorize(unknown, in.GetMe, "") == nil {
-		t.Fatal("unknown role permitted")
+	p.Permissions = append(p.Permissions, access.UserDisable)
+	v, e := svc.open(context.Background(), store.tx)
+	if e != nil {
+		t.Fatal(e)
 	}
-	m.Principal = p
-	actor.Role = domain.Member
-	if failureReason(svc.recheck(m, map[string]domain.User{actor.ID: actor}, in.DisableUser, newID())) != "FORBIDDEN" {
-		t.Fatal("stale middleware role reused")
+	r, e := v.browser(p, actor)
+	if e != nil || r.allows(access.UserDisable) {
+		t.Fatal("stale request permission trusted")
 	}
 	actor.AuthVersion++
-	if failureReason(svc.recheck(m, map[string]domain.User{actor.ID: actor}, in.DisableUser, newID())) != "SESSION_INVALID" {
-		t.Fatal("stale middleware version reused")
+	if _, e = v.browser(p, actor); failureReason(e) != "SESSION_INVALID" {
+		t.Fatal("stale authentication version")
 	}
 	now = now.Add(time.Millisecond)
 	if _, err = svc.Authenticate(context.Background(), m, in.GetMe, ""); failureReason(err) != "SESSION_INVALID" || cache.renewed != 1 {
@@ -111,27 +112,44 @@ func TestPlaceholderAndInternalFailureRelease(t *testing.T) {
 	}
 }
 
+type memoryTx struct {
+	out.Tx
+	user   domain.User
+	digest string
+	now    time.Time
+}
+
+func (s *memoryStore) View(_ context.Context, fn func(out.Tx) error) error { return fn(s.tx) }
+func (t *memoryTx) State() (out.State, error) {
+	return out.State{At: t.now, Revision: 1, BrowserMinRevision: 1, CatalogDigest: t.digest}, nil
+}
+func (t *memoryTx) ReadUser(string) (domain.User, error)           { return t.user, nil }
+func (t *memoryTx) VisibleUsers([]string) (map[string]bool, error) { return nil, nil }
+func (t *memoryTx) Grants(out.GrantQuery) ([]domain.GrantRecord, int64, error) {
+	g := domain.GrantRecord{ID: "g", AcceptedRoleVersion: 1, Status: domain.Active, RoleStatus: domain.RoleEnabled, Current: map[string]string{}, Introduced: map[string]int64{}}
+	for _, code := range []string{access.SelfRead, access.SelfLogout, access.UserRead} {
+		b := domain.Binding{Mode: domain.Global, Generation: code, PermissionCode: code}
+		if code == access.UserRead {
+			b.Mode = domain.Scoped
+			b.Groups = []domain.Group{{Conditions: []domain.Condition{{ScopeCode: access.AllAccounts, ScopeVersion: 1, Parameters: domain.Parameters{None: &struct{}{}}}}}}
+		}
+		g.Current[code] = code
+		g.Introduced[code] = 1
+		g.Bindings = append(g.Bindings, b)
+	}
+	return []domain.GrantRecord{g}, 1, nil
+}
+func (c *memoryCache) Delete(context.Context, string) error { return nil }
+
 func TestMethodPermissionsUseExplicitRoleGrants(t *testing.T) {
 	svc := New(nil, nil, nil, time.Now, nil, Policy{})
 	for method, code := range methodPermissions {
-		if _, ok := svc.policy.Catalog.Permissions[code]; !ok {
-			t.Fatalf("unregistered action %s for %s", code, method)
+		if code != "" && svc.policy.Catalog.Permissions[code].Code == "" {
+			t.Fatalf("invalid action %s for %s", code, method)
 		}
-	}
-	p := in.Principal{AuthVersion: 1}
-	p.User = in.User{ID: newID(), Role: domain.Admin, Status: domain.Enabled, PasswordSet: true}
-	// An admin without the declared action must never pass by virtue of
-	// administrative status. A stale session cannot grant protected actions.
-	delete(svc.policy.Catalog.Roles, access.AdminRole)
-	p.Permissions = []string{access.RoleRead}
-	if failureReason(svc.authorize(p, "ListRoles", "")) != "FORBIDDEN" {
-		t.Fatal("admin bypassed the declared action list")
-	}
-	if err := svc.authorize(p, in.GetMe, ""); err != nil {
-		t.Fatal("lost the additive member role", err)
-	}
-	delete(svc.policy.Catalog.Roles, access.MemberRole)
-	if failureReason(svc.authorize(p, in.GetMe, "")) != "FORBIDDEN" {
-		t.Fatal("self prefix bypassed role declaration")
+		c := change{req: in.Request{Operation: method}}
+		if c.permit() == nil {
+			t.Fatalf("unbound subject could call %s", method)
+		}
 	}
 }

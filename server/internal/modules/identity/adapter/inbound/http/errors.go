@@ -48,7 +48,7 @@ var reasons = map[string]struct {
 	"USERNAME_TAKEN":           {409, "该用户名已被占用"},
 	"VERSION_CONFLICT":         {409, "资料已更新，请重新核对"},
 	"INVALID_USER_STATE":       {409, "当前账号状态不允许此操作"},
-	"LAST_ADMIN":               {409, "至少需要保留一名可用管理员"},
+	"LAST_MAINTAINER":          {409, "至少保留一名具备永久维护权限的可用账号"},
 	"ALREADY_SIGNED_IN":        {409, "请先退出当前账号"},
 	"VERSION_EXHAUSTED":        {409, "版本已达上限，请联系维护人员"},
 	"RATE_LIMITED":             {429, "操作过于频繁，请稍后重试"},
@@ -95,6 +95,9 @@ func encodeError(w http.ResponseWriter, r *http.Request, err error) {
 	}
 	data, _ := wire.Marshal(reply)
 	w.Header().Del("Set-Cookie")
+	if name := middleware.SessionCookie(r.Context()); reason == "SESSION_INVALID" && name != "" {
+		http.SetCookie(w, &http.Cookie{Name: name, Path: "/", HttpOnly: true, Secure: name != "admin_local_sid", SameSite: http.SameSiteLaxMode, MaxAge: -1})
+	}
 	w.Header().Set("Content-Type", media)
 	w.WriteHeader(info.code)
 	_, _ = w.Write(data)

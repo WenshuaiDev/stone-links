@@ -45,13 +45,13 @@ func readSecret(input *os.File, prompt io.Writer) (string, error) {
 
 func Run(ctx context.Context, s inbound.Service, action string) error {
 	if action == "status" {
-		n, admins, err := s.Status(ctx)
+		n, maintainers, err := s.Status(ctx)
 		if err != nil {
 			return errors.New("cannot check database")
 		}
-		fmt.Printf("users=%d available_admins=%d\n", n, admins)
-		if n > 0 && admins == 0 {
-			return errors.New("no available admin, stop rollout and recover from backup")
+		fmt.Printf("users=%d maintainers=%d\n", n, maintainers)
+		if n > 0 && maintainers == 0 {
+			return errors.New("no permanent maintainer, stop rollout and recover from backup")
 		}
 		return nil
 	}

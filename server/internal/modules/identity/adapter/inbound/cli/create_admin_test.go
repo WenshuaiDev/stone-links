@@ -17,13 +17,13 @@ import (
 
 type adminService struct {
 	inbound.Service
-	users, admins     int64
-	failures, calls   int
-	requestID, secret string
+	users, maintainers int64
+	failures, calls    int
+	requestID, secret  string
 }
 
 func (s *adminService) Status(context.Context) (int64, int64, error) {
-	return s.users, s.admins, nil
+	return s.users, s.maintainers, nil
 }
 func (s *adminService) RecordFailure(_ context.Context, m inbound.Meta, action, target, reason string) {
 	if m.RequestID != "" && action == inbound.BootstrapAdmin && target == "" && reason == "INVALID_USER_STATE" {
@@ -61,15 +61,15 @@ func TestAdminPreflightDoesNotReadPassword(t *testing.T) {
 	}))
 	defer server.Close()
 	for _, test := range []struct {
-		users, admins int64
-		failures      int
-		message       string
+		users, maintainers int64
+		failures           int
+		message            string
 	}{
 		{0, 0, 0, notReady},
 		{1, 1, 1, initialized},
-		{1, 0, 1, "没有可用管理员"},
+		{1, 0, 1, "没有可用维护账号"},
 	} {
-		s := &adminService{users: test.users, admins: test.admins}
+		s := &adminService{users: test.users, maintainers: test.maintainers}
 		input := inputLine(t, "untouched")
 		err := (CreateAdmin{}).run(t.Context(), s, "verify", server.URL, console{input, io.Discard, io.Discard})
 		remaining, readErr := io.ReadAll(input)

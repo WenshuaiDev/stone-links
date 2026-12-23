@@ -15,7 +15,7 @@ import type { Message, UnknownEnum } from "@bufbuild/protobuf";
  * Describes the file identity/v1/user.proto.
  */
 export const file_identity_v1_user: GenFile = /*@__PURE__*/
-  fileDesc("ChZpZGVudGl0eS92MS91c2VyLnByb3RvEgtpZGVudGl0eS52MSKRAwoEVXNlchIKCgJpZBgBIAEoCRIQCgh1c2VybmFtZRgCIAEoCRIUCgxkaXNwbGF5X25hbWUYAyABKAkSDQoFZW1haWwYBCABKAkSDQoFcGhvbmUYBSABKAkSJwoGc3RhdHVzGAYgASgOMhcuaWRlbnRpdHkudjEuVXNlclN0YXR1cxIUCgxwYXNzd29yZF9zZXQYByABKAgSDwoHdmVyc2lvbhgIIAEoAxIuCgpjcmVhdGVkX2F0GAkgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIuCgp1cGRhdGVkX2F0GAogASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIxCg1sYXN0X2xvZ2luX2F0GAsgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIWCg5wbGF0Zm9ybV9hZG1pbhgMIAEoCBIjCgVyb2xlcxgNIAMoCzIULmlkZW50aXR5LnYxLlJvbGVSZWYSFwoPYWxsb3dlZF9hY3Rpb25zGA4gAygJIk4KDVBhc3N3b3JkR3JhbnQSDQoFdG9rZW4YASABKAkSLgoKZXhwaXJlc19hdBgCIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAigQIKEExpc3RVc2Vyc1JlcXVlc3QSEQoEcGFnZRgBIAEoBUgAiAEBEhYKCXBhZ2Vfc2l6ZRgCIAEoBUgBiAEBEhQKB2tleXdvcmQYAyABKAlIAogBARIsCgZzdGF0dXMYBCABKA4yFy5pZGVudGl0eS52MS5Vc2VyU3RhdHVzSAOIAQESFAoHcm9sZV9pZBgFIAEoCUgEiAEBEhsKDnBsYXRmb3JtX2FkbWluGAYgASgISAWIAQFCBwoFX3BhZ2VCDAoKX3BhZ2Vfc2l6ZUIKCghfa2V5d29yZEIJCgdfc3RhdHVzQgoKCF9yb2xlX2lkQhEKD19wbGF0Zm9ybV9hZG1pbiJlChFMaXN0VXNlcnNSZXNwb25zZRIgCgV1c2VycxgBIAMoCzIRLmlkZW50aXR5LnYxLlVzZXISDQoFdG90YWwYAiABKAMSDAoEcGFnZRgDIAEoBRIRCglwYWdlX3NpemUYBCABKAUiHAoOR2V0VXNlclJlcXVlc3QSCgoCaWQYASABKAkiMgoPR2V0VXNlclJlc3BvbnNlEh8KBHVzZXIYASABKAsyES5pZGVudGl0eS52MS5Vc2VyIv0BChFDcmVhdGVVc2VyUmVxdWVzdBIQCgh1c2VybmFtZRgBIAEoCRIUCgxkaXNwbGF5X25hbWUYAiABKAkSNgoQaW5pdGlhbF9pZGVudGl0eRgDIAEoDjIcLmlkZW50aXR5LnYxLkluaXRpYWxJZGVudGl0eRISCgVlbWFpbBgEIAEoCUgAiAEBEhIKBXBob25lGAUgASgJSAGIAQESEwoGcmVhc29uGAYgASgJSAKIAQESGgoNcHJldmlld190b2tlbhgHIAEoCUgDiAEBQggKBl9lbWFpbEIICgZfcGhvbmVCCQoHX3JlYXNvbkIQCg5fcHJldmlld190b2tlbiJgChJDcmVhdGVVc2VyUmVzcG9uc2USHwoEdXNlchgBIAEoCzIRLmlkZW50aXR5LnYxLlVzZXISKQoFZ3JhbnQYAiABKAsyGi5pZGVudGl0eS52MS5QYXNzd29yZEdyYW50IpQBChBVcGRhdGVVc2VyQ2hhbmdlEhgKEGV4cGVjdGVkX3ZlcnNpb24YASABKAMSGQoMZGlzcGxheV9uYW1lGAIgASgJSACIAQESEgoFZW1haWwYAyABKAlIAYgBARISCgVwaG9uZRgEIAEoCUgCiAEBQg8KDV9kaXNwbGF5X25hbWVCCAoGX2VtYWlsQggKBl9waG9uZSJOChFVcGRhdGVVc2VyUmVxdWVzdBIKCgJpZBgBIAEoCRItCgZjaGFuZ2UYAiABKAsyHS5pZGVudGl0eS52MS5VcGRhdGVVc2VyQ2hhbmdlIjUKElVwZGF0ZVVzZXJSZXNwb25zZRIfCgR1c2VyGAEgASgLMhEuaWRlbnRpdHkudjEuVXNlciJDChBFbmFibGVVc2VyQ2hhbmdlEhgKEGV4cGVjdGVkX3ZlcnNpb24YASABKAMSFQoNcHJldmlld190b2tlbhgCIAEoCSJOChFFbmFibGVVc2VyUmVxdWVzdBIKCgJpZBgBIAEoCRItCgZjaGFuZ2UYAiABKAsyHS5pZGVudGl0eS52MS5FbmFibGVVc2VyQ2hhbmdlIjUKEkVuYWJsZVVzZXJSZXNwb25zZRIfCgR1c2VyGAEgASgLMhEuaWRlbnRpdHkudjEuVXNlciItChFEaXNhYmxlVXNlckNoYW5nZRIYChBleHBlY3RlZF92ZXJzaW9uGAEgASgDIlAKEkRpc2FibGVVc2VyUmVxdWVzdBIKCgJpZBgBIAEoCRIuCgZjaGFuZ2UYAiABKAsyHi5pZGVudGl0eS52MS5EaXNhYmxlVXNlckNoYW5nZSI2ChNEaXNhYmxlVXNlclJlc3BvbnNlEh8KBHVzZXIYASABKAsyES5pZGVudGl0eS52MS5Vc2VyImoKFlNldFBsYXRmb3JtQWRtaW5DaGFuZ2USGAoQZXhwZWN0ZWRfdmVyc2lvbhgBIAEoAxIPCgdlbmFibGVkGAIgASgIEg4KBnJlYXNvbhgDIAEoCRIVCg1wcmV2aWV3X3Rva2VuGAQgASgJIloKF1NldFBsYXRmb3JtQWRtaW5SZXF1ZXN0EgoKAmlkGAEgASgJEjMKBmNoYW5nZRgCIAEoCzIjLmlkZW50aXR5LnYxLlNldFBsYXRmb3JtQWRtaW5DaGFuZ2UiOwoYU2V0UGxhdGZvcm1BZG1pblJlc3BvbnNlEh8KBHVzZXIYASABKAsyES5pZGVudGl0eS52MS5Vc2VyIi8KE1Jlc2V0UGFzc3dvcmRDaGFuZ2USGAoQZXhwZWN0ZWRfdmVyc2lvbhgBIAEoAyJUChRSZXNldFBhc3N3b3JkUmVxdWVzdBIKCgJpZBgBIAEoCRIwCgZjaGFuZ2UYAiABKAsyIC5pZGVudGl0eS52MS5SZXNldFBhc3N3b3JkQ2hhbmdlImMKFVJlc2V0UGFzc3dvcmRSZXNwb25zZRIfCgR1c2VyGAEgASgLMhEuaWRlbnRpdHkudjEuVXNlchIpCgVncmFudBgCIAEoCzIaLmlkZW50aXR5LnYxLlBhc3N3b3JkR3JhbnQiNAoYUmV2b2tlVXNlclNlc3Npb25zQ2hhbmdlEhgKEGV4cGVjdGVkX3ZlcnNpb24YASABKAMiXgoZUmV2b2tlVXNlclNlc3Npb25zUmVxdWVzdBIKCgJpZBgBIAEoCRI1CgZjaGFuZ2UYAiABKAsyJS5pZGVudGl0eS52MS5SZXZva2VVc2VyU2Vzc2lvbnNDaGFuZ2UiPQoaUmV2b2tlVXNlclNlc3Npb25zUmVzcG9uc2USHwoEdXNlchgBIAEoCzIRLmlkZW50aXR5LnYxLlVzZXIqbAoPSW5pdGlhbElkZW50aXR5EiAKHElOSVRJQUxfSURFTlRJVFlfVU5TUEVDSUZJRUQQABIaChZJTklUSUFMX0lERU5USVRZX0FETUlOEAESGwoXSU5JVElBTF9JREVOVElUWV9NRU1CRVIQAipcCgpVc2VyU3RhdHVzEhsKF1VTRVJfU1RBVFVTX1VOU1BFQ0lGSUVEEAASFwoTVVNFUl9TVEFUVVNfRU5BQkxFRBABEhgKFFVTRVJfU1RBVFVTX0RJU0FCTEVEEAIy4wgKC1VzZXJTZXJ2aWNlEmEKCUxpc3RVc2VycxIdLmlkZW50aXR5LnYxLkxpc3RVc2Vyc1JlcXVlc3QaHi5pZGVudGl0eS52MS5MaXN0VXNlcnNSZXNwb25zZSIVgtPkkwIPEg0vYXBpL3YxL3VzZXJzEmAKB0dldFVzZXISGy5pZGVudGl0eS52MS5HZXRVc2VyUmVxdWVzdBocLmlkZW50aXR5LnYxLkdldFVzZXJSZXNwb25zZSIagtPkkwIUEhIvYXBpL3YxL3VzZXJzL3tpZH0SZwoKQ3JlYXRlVXNlchIeLmlkZW50aXR5LnYxLkNyZWF0ZVVzZXJSZXF1ZXN0Gh8uaWRlbnRpdHkudjEuQ3JlYXRlVXNlclJlc3BvbnNlIhiC0+STAhI6ASoiDS9hcGkvdjEvdXNlcnMScQoKVXBkYXRlVXNlchIeLmlkZW50aXR5LnYxLlVwZGF0ZVVzZXJSZXF1ZXN0Gh8uaWRlbnRpdHkudjEuVXBkYXRlVXNlclJlc3BvbnNlIiKC0+STAhw6BmNoYW5nZTISL2FwaS92MS91c2Vycy97aWR9EngKCkVuYWJsZVVzZXISHi5pZGVudGl0eS52MS5FbmFibGVVc2VyUmVxdWVzdBofLmlkZW50aXR5LnYxLkVuYWJsZVVzZXJSZXNwb25zZSIpgtPkkwIjOgZjaGFuZ2UiGS9hcGkvdjEvdXNlcnMve2lkfS9lbmFibGUSfAoLRGlzYWJsZVVzZXISHy5pZGVudGl0eS52MS5EaXNhYmxlVXNlclJlcXVlc3QaIC5pZGVudGl0eS52MS5EaXNhYmxlVXNlclJlc3BvbnNlIiqC0+STAiQ6BmNoYW5nZSIaL2FwaS92MS91c2Vycy97aWR9L2Rpc2FibGUSkgEKEFNldFBsYXRmb3JtQWRtaW4SJC5pZGVudGl0eS52MS5TZXRQbGF0Zm9ybUFkbWluUmVxdWVzdBolLmlkZW50aXR5LnYxLlNldFBsYXRmb3JtQWRtaW5SZXNwb25zZSIxgtPkkwIrOgZjaGFuZ2UaIS9hcGkvdjEvdXNlcnMve2lkfS9wbGF0Zm9ybS1hZG1pbhKJAQoNUmVzZXRQYXNzd29yZBIhLmlkZW50aXR5LnYxLlJlc2V0UGFzc3dvcmRSZXF1ZXN0GiIuaWRlbnRpdHkudjEuUmVzZXRQYXNzd29yZFJlc3BvbnNlIjGC0+STAis6BmNoYW5nZSIhL2FwaS92MS91c2Vycy97aWR9L3Jlc2V0LXBhc3N3b3JkEpkBChJSZXZva2VVc2VyU2Vzc2lvbnMSJi5pZGVudGl0eS52MS5SZXZva2VVc2VyU2Vzc2lvbnNSZXF1ZXN0GicuaWRlbnRpdHkudjEuUmV2b2tlVXNlclNlc3Npb25zUmVzcG9uc2UiMoLT5JMCLDoGY2hhbmdlIiIvYXBpL3YxL3VzZXJzL3tpZH0vcmV2b2tlLXNlc3Npb25zQi9aLXN0b25lLWxpbmtzL3NlcnZlci9nZW4vaWRlbnRpdHkvdjE7aWRlbnRpdHl2MWIGcHJvdG8z", [file_google_api_annotations, file_google_protobuf_timestamp, file_identity_v1_role]);
+  fileDesc("ChZpZGVudGl0eS92MS91c2VyLnByb3RvEgtpZGVudGl0eS52MSL5AgoEVXNlchIKCgJpZBgBIAEoCRIQCgh1c2VybmFtZRgCIAEoCRIUCgxkaXNwbGF5X25hbWUYAyABKAkSDQoFZW1haWwYBCABKAkSDQoFcGhvbmUYBSABKAkSJwoGc3RhdHVzGAYgASgOMhcuaWRlbnRpdHkudjEuVXNlclN0YXR1cxIUCgxwYXNzd29yZF9zZXQYByABKAgSDwoHdmVyc2lvbhgIIAEoAxIuCgpjcmVhdGVkX2F0GAkgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIuCgp1cGRhdGVkX2F0GAogASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIxCg1sYXN0X2xvZ2luX2F0GAsgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIjCgVyb2xlcxgNIAMoCzIULmlkZW50aXR5LnYxLlJvbGVSZWYSFwoPYWxsb3dlZF9hY3Rpb25zGA4gAygJIk4KDVBhc3N3b3JkR3JhbnQSDQoFdG9rZW4YASABKAkSLgoKZXhwaXJlc19hdBgCIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAi0QEKEExpc3RVc2Vyc1JlcXVlc3QSEQoEcGFnZRgBIAEoBUgAiAEBEhYKCXBhZ2Vfc2l6ZRgCIAEoBUgBiAEBEhQKB2tleXdvcmQYAyABKAlIAogBARIsCgZzdGF0dXMYBCABKA4yFy5pZGVudGl0eS52MS5Vc2VyU3RhdHVzSAOIAQESFAoHcm9sZV9pZBgFIAEoCUgEiAEBQgcKBV9wYWdlQgwKCl9wYWdlX3NpemVCCgoIX2tleXdvcmRCCQoHX3N0YXR1c0IKCghfcm9sZV9pZCJlChFMaXN0VXNlcnNSZXNwb25zZRIgCgV1c2VycxgBIAMoCzIRLmlkZW50aXR5LnYxLlVzZXISDQoFdG90YWwYAiABKAMSDAoEcGFnZRgDIAEoBRIRCglwYWdlX3NpemUYBCABKAUiHAoOR2V0VXNlclJlcXVlc3QSCgoCaWQYASABKAkiMgoPR2V0VXNlclJlc3BvbnNlEh8KBHVzZXIYASABKAsyES5pZGVudGl0eS52MS5Vc2VyIncKEUNyZWF0ZVVzZXJSZXF1ZXN0EhAKCHVzZXJuYW1lGAEgASgJEhQKDGRpc3BsYXlfbmFtZRgCIAEoCRISCgVlbWFpbBgEIAEoCUgAiAEBEhIKBXBob25lGAUgASgJSAGIAQFCCAoGX2VtYWlsQggKBl9waG9uZSJgChJDcmVhdGVVc2VyUmVzcG9uc2USHwoEdXNlchgBIAEoCzIRLmlkZW50aXR5LnYxLlVzZXISKQoFZ3JhbnQYAiABKAsyGi5pZGVudGl0eS52MS5QYXNzd29yZEdyYW50IpQBChBVcGRhdGVVc2VyQ2hhbmdlEhgKEGV4cGVjdGVkX3ZlcnNpb24YASABKAMSGQoMZGlzcGxheV9uYW1lGAIgASgJSACIAQESEgoFZW1haWwYAyABKAlIAYgBARISCgVwaG9uZRgEIAEoCUgCiAEBQg8KDV9kaXNwbGF5X25hbWVCCAoGX2VtYWlsQggKBl9waG9uZSJOChFVcGRhdGVVc2VyUmVxdWVzdBIKCgJpZBgBIAEoCRItCgZjaGFuZ2UYAiABKAsyHS5pZGVudGl0eS52MS5VcGRhdGVVc2VyQ2hhbmdlIjUKElVwZGF0ZVVzZXJSZXNwb25zZRIfCgR1c2VyGAEgASgLMhEuaWRlbnRpdHkudjEuVXNlciJDChBFbmFibGVVc2VyQ2hhbmdlEhgKEGV4cGVjdGVkX3ZlcnNpb24YASABKAMSFQoNcHJldmlld190b2tlbhgCIAEoCSJOChFFbmFibGVVc2VyUmVxdWVzdBIKCgJpZBgBIAEoCRItCgZjaGFuZ2UYAiABKAsyHS5pZGVudGl0eS52MS5FbmFibGVVc2VyQ2hhbmdlIjUKEkVuYWJsZVVzZXJSZXNwb25zZRIfCgR1c2VyGAEgASgLMhEuaWRlbnRpdHkudjEuVXNlciItChFEaXNhYmxlVXNlckNoYW5nZRIYChBleHBlY3RlZF92ZXJzaW9uGAEgASgDIlAKEkRpc2FibGVVc2VyUmVxdWVzdBIKCgJpZBgBIAEoCRIuCgZjaGFuZ2UYAiABKAsyHi5pZGVudGl0eS52MS5EaXNhYmxlVXNlckNoYW5nZSI2ChNEaXNhYmxlVXNlclJlc3BvbnNlEh8KBHVzZXIYASABKAsyES5pZGVudGl0eS52MS5Vc2VyIi8KE1Jlc2V0UGFzc3dvcmRDaGFuZ2USGAoQZXhwZWN0ZWRfdmVyc2lvbhgBIAEoAyJUChRSZXNldFBhc3N3b3JkUmVxdWVzdBIKCgJpZBgBIAEoCRIwCgZjaGFuZ2UYAiABKAsyIC5pZGVudGl0eS52MS5SZXNldFBhc3N3b3JkQ2hhbmdlImMKFVJlc2V0UGFzc3dvcmRSZXNwb25zZRIfCgR1c2VyGAEgASgLMhEuaWRlbnRpdHkudjEuVXNlchIpCgVncmFudBgCIAEoCzIaLmlkZW50aXR5LnYxLlBhc3N3b3JkR3JhbnQiNAoYUmV2b2tlVXNlclNlc3Npb25zQ2hhbmdlEhgKEGV4cGVjdGVkX3ZlcnNpb24YASABKAMiXgoZUmV2b2tlVXNlclNlc3Npb25zUmVxdWVzdBIKCgJpZBgBIAEoCRI1CgZjaGFuZ2UYAiABKAsyJS5pZGVudGl0eS52MS5SZXZva2VVc2VyU2Vzc2lvbnNDaGFuZ2UiPQoaUmV2b2tlVXNlclNlc3Npb25zUmVzcG9uc2USHwoEdXNlchgBIAEoCzIRLmlkZW50aXR5LnYxLlVzZXIqXAoKVXNlclN0YXR1cxIbChdVU0VSX1NUQVRVU19VTlNQRUNJRklFRBAAEhcKE1VTRVJfU1RBVFVTX0VOQUJMRUQQARIYChRVU0VSX1NUQVRVU19ESVNBQkxFRBACMs4HCgtVc2VyU2VydmljZRJhCglMaXN0VXNlcnMSHS5pZGVudGl0eS52MS5MaXN0VXNlcnNSZXF1ZXN0Gh4uaWRlbnRpdHkudjEuTGlzdFVzZXJzUmVzcG9uc2UiFYLT5JMCDxINL2FwaS92MS91c2VycxJgCgdHZXRVc2VyEhsuaWRlbnRpdHkudjEuR2V0VXNlclJlcXVlc3QaHC5pZGVudGl0eS52MS5HZXRVc2VyUmVzcG9uc2UiGoLT5JMCFBISL2FwaS92MS91c2Vycy97aWR9EmcKCkNyZWF0ZVVzZXISHi5pZGVudGl0eS52MS5DcmVhdGVVc2VyUmVxdWVzdBofLmlkZW50aXR5LnYxLkNyZWF0ZVVzZXJSZXNwb25zZSIYgtPkkwISOgEqIg0vYXBpL3YxL3VzZXJzEnEKClVwZGF0ZVVzZXISHi5pZGVudGl0eS52MS5VcGRhdGVVc2VyUmVxdWVzdBofLmlkZW50aXR5LnYxLlVwZGF0ZVVzZXJSZXNwb25zZSIigtPkkwIcOgZjaGFuZ2UyEi9hcGkvdjEvdXNlcnMve2lkfRJ4CgpFbmFibGVVc2VyEh4uaWRlbnRpdHkudjEuRW5hYmxlVXNlclJlcXVlc3QaHy5pZGVudGl0eS52MS5FbmFibGVVc2VyUmVzcG9uc2UiKYLT5JMCIzoGY2hhbmdlIhkvYXBpL3YxL3VzZXJzL3tpZH0vZW5hYmxlEnwKC0Rpc2FibGVVc2VyEh8uaWRlbnRpdHkudjEuRGlzYWJsZVVzZXJSZXF1ZXN0GiAuaWRlbnRpdHkudjEuRGlzYWJsZVVzZXJSZXNwb25zZSIqgtPkkwIkOgZjaGFuZ2UiGi9hcGkvdjEvdXNlcnMve2lkfS9kaXNhYmxlEokBCg1SZXNldFBhc3N3b3JkEiEuaWRlbnRpdHkudjEuUmVzZXRQYXNzd29yZFJlcXVlc3QaIi5pZGVudGl0eS52MS5SZXNldFBhc3N3b3JkUmVzcG9uc2UiMYLT5JMCKzoGY2hhbmdlIiEvYXBpL3YxL3VzZXJzL3tpZH0vcmVzZXQtcGFzc3dvcmQSmQEKElJldm9rZVVzZXJTZXNzaW9ucxImLmlkZW50aXR5LnYxLlJldm9rZVVzZXJTZXNzaW9uc1JlcXVlc3QaJy5pZGVudGl0eS52MS5SZXZva2VVc2VyU2Vzc2lvbnNSZXNwb25zZSIygtPkkwIsOgZjaGFuZ2UiIi9hcGkvdjEvdXNlcnMve2lkfS9yZXZva2Utc2Vzc2lvbnNCL1otc3RvbmUtbGlua3Mvc2VydmVyL2dlbi9pZGVudGl0eS92MTtpZGVudGl0eXYxYgZwcm90bzM", [file_google_api_annotations, file_google_protobuf_timestamp, file_identity_v1_role]);
 
 /**
  * @generated from message identity.v1.User
@@ -75,11 +75,6 @@ export type User = Message<"identity.v1.User"> & {
    * @generated from field: google.protobuf.Timestamp last_login_at = 11;
    */
   lastLoginAt?: Timestamp | undefined;
-
-  /**
-   * @generated from field: bool platform_admin = 12;
-   */
-  platformAdmin: boolean;
 
   /**
    * @generated from field: repeated identity.v1.RoleRef roles = 13;
@@ -151,11 +146,6 @@ export type ListUsersRequest = Message<"identity.v1.ListUsersRequest"> & {
    * @generated from field: optional string role_id = 5;
    */
   roleId?: string | undefined;
-
-  /**
-   * @generated from field: optional bool platform_admin = 6;
-   */
-  platformAdmin?: boolean | undefined;
 };
 
 /**
@@ -246,11 +236,6 @@ export type CreateUserRequest = Message<"identity.v1.CreateUserRequest"> & {
   displayName: string;
 
   /**
-   * @generated from field: identity.v1.InitialIdentity initial_identity = 3;
-   */
-  initialIdentity: InitialIdentity;
-
-  /**
    * @generated from field: optional string email = 4;
    */
   email?: string | undefined;
@@ -259,16 +244,6 @@ export type CreateUserRequest = Message<"identity.v1.CreateUserRequest"> & {
    * @generated from field: optional string phone = 5;
    */
   phone?: string | undefined;
-
-  /**
-   * @generated from field: optional string reason = 6;
-   */
-  reason?: string | undefined;
-
-  /**
-   * @generated from field: optional string preview_token = 7;
-   */
-  previewToken?: string | undefined;
 };
 
 /**
@@ -489,77 +464,6 @@ export const DisableUserResponseSchema: GenMessage<DisableUserResponse> = /*@__P
   messageDesc(file_identity_v1_user, 16);
 
 /**
- * @generated from message identity.v1.SetPlatformAdminChange
- */
-export type SetPlatformAdminChange = Message<"identity.v1.SetPlatformAdminChange"> & {
-  /**
-   * @generated from field: int64 expected_version = 1;
-   */
-  expectedVersion: bigint;
-
-  /**
-   * @generated from field: bool enabled = 2;
-   */
-  enabled: boolean;
-
-  /**
-   * @generated from field: string reason = 3;
-   */
-  reason: string;
-
-  /**
-   * @generated from field: string preview_token = 4;
-   */
-  previewToken: string;
-};
-
-/**
- * Describes the message identity.v1.SetPlatformAdminChange.
- * Use `create(SetPlatformAdminChangeSchema)` to create a new message.
- */
-export const SetPlatformAdminChangeSchema: GenMessage<SetPlatformAdminChange> = /*@__PURE__*/
-  messageDesc(file_identity_v1_user, 17);
-
-/**
- * @generated from message identity.v1.SetPlatformAdminRequest
- */
-export type SetPlatformAdminRequest = Message<"identity.v1.SetPlatformAdminRequest"> & {
-  /**
-   * @generated from field: string id = 1;
-   */
-  id: string;
-
-  /**
-   * @generated from field: identity.v1.SetPlatformAdminChange change = 2;
-   */
-  change?: SetPlatformAdminChange | undefined;
-};
-
-/**
- * Describes the message identity.v1.SetPlatformAdminRequest.
- * Use `create(SetPlatformAdminRequestSchema)` to create a new message.
- */
-export const SetPlatformAdminRequestSchema: GenMessage<SetPlatformAdminRequest> = /*@__PURE__*/
-  messageDesc(file_identity_v1_user, 18);
-
-/**
- * @generated from message identity.v1.SetPlatformAdminResponse
- */
-export type SetPlatformAdminResponse = Message<"identity.v1.SetPlatformAdminResponse"> & {
-  /**
-   * @generated from field: identity.v1.User user = 1;
-   */
-  user?: User | undefined;
-};
-
-/**
- * Describes the message identity.v1.SetPlatformAdminResponse.
- * Use `create(SetPlatformAdminResponseSchema)` to create a new message.
- */
-export const SetPlatformAdminResponseSchema: GenMessage<SetPlatformAdminResponse> = /*@__PURE__*/
-  messageDesc(file_identity_v1_user, 19);
-
-/**
  * @generated from message identity.v1.ResetPasswordChange
  */
 export type ResetPasswordChange = Message<"identity.v1.ResetPasswordChange"> & {
@@ -574,7 +478,7 @@ export type ResetPasswordChange = Message<"identity.v1.ResetPasswordChange"> & {
  * Use `create(ResetPasswordChangeSchema)` to create a new message.
  */
 export const ResetPasswordChangeSchema: GenMessage<ResetPasswordChange> = /*@__PURE__*/
-  messageDesc(file_identity_v1_user, 20);
+  messageDesc(file_identity_v1_user, 17);
 
 /**
  * @generated from message identity.v1.ResetPasswordRequest
@@ -596,7 +500,7 @@ export type ResetPasswordRequest = Message<"identity.v1.ResetPasswordRequest"> &
  * Use `create(ResetPasswordRequestSchema)` to create a new message.
  */
 export const ResetPasswordRequestSchema: GenMessage<ResetPasswordRequest> = /*@__PURE__*/
-  messageDesc(file_identity_v1_user, 21);
+  messageDesc(file_identity_v1_user, 18);
 
 /**
  * @generated from message identity.v1.ResetPasswordResponse
@@ -618,7 +522,7 @@ export type ResetPasswordResponse = Message<"identity.v1.ResetPasswordResponse">
  * Use `create(ResetPasswordResponseSchema)` to create a new message.
  */
 export const ResetPasswordResponseSchema: GenMessage<ResetPasswordResponse> = /*@__PURE__*/
-  messageDesc(file_identity_v1_user, 22);
+  messageDesc(file_identity_v1_user, 19);
 
 /**
  * @generated from message identity.v1.RevokeUserSessionsChange
@@ -635,7 +539,7 @@ export type RevokeUserSessionsChange = Message<"identity.v1.RevokeUserSessionsCh
  * Use `create(RevokeUserSessionsChangeSchema)` to create a new message.
  */
 export const RevokeUserSessionsChangeSchema: GenMessage<RevokeUserSessionsChange> = /*@__PURE__*/
-  messageDesc(file_identity_v1_user, 23);
+  messageDesc(file_identity_v1_user, 20);
 
 /**
  * @generated from message identity.v1.RevokeUserSessionsRequest
@@ -657,7 +561,7 @@ export type RevokeUserSessionsRequest = Message<"identity.v1.RevokeUserSessionsR
  * Use `create(RevokeUserSessionsRequestSchema)` to create a new message.
  */
 export const RevokeUserSessionsRequestSchema: GenMessage<RevokeUserSessionsRequest> = /*@__PURE__*/
-  messageDesc(file_identity_v1_user, 24);
+  messageDesc(file_identity_v1_user, 21);
 
 /**
  * @generated from message identity.v1.RevokeUserSessionsResponse
@@ -674,38 +578,7 @@ export type RevokeUserSessionsResponse = Message<"identity.v1.RevokeUserSessions
  * Use `create(RevokeUserSessionsResponseSchema)` to create a new message.
  */
 export const RevokeUserSessionsResponseSchema: GenMessage<RevokeUserSessionsResponse> = /*@__PURE__*/
-  messageDesc(file_identity_v1_user, 25);
-
-/**
- * @generated from enum identity.v1.InitialIdentity
- */
-export const InitialIdentity = {
-  /**
-   * @generated from enum value: INITIAL_IDENTITY_UNSPECIFIED = 0;
-   */
-  UNSPECIFIED: 0,
-
-  /**
-   * @generated from enum value: INITIAL_IDENTITY_ADMIN = 1;
-   */
-  ADMIN: 1,
-
-  /**
-   * @generated from enum value: INITIAL_IDENTITY_MEMBER = 2;
-   */
-  MEMBER: 2,
-} as const;
-
-/**
- * @generated from enum identity.v1.InitialIdentity
- */
-export type InitialIdentity = (typeof InitialIdentity)[keyof typeof InitialIdentity] | UnknownEnum;
-
-/**
- * Describes the enum identity.v1.InitialIdentity.
- */
-export const InitialIdentitySchema: GenEnum<InitialIdentity> = /*@__PURE__*/
-  enumDesc(file_identity_v1_user, 0);
+  messageDesc(file_identity_v1_user, 22);
 
 /**
  * @generated from enum identity.v1.UserStatus
@@ -736,7 +609,7 @@ export type UserStatus = (typeof UserStatus)[keyof typeof UserStatus] | UnknownE
  * Describes the enum identity.v1.UserStatus.
  */
 export const UserStatusSchema: GenEnum<UserStatus> = /*@__PURE__*/
-  enumDesc(file_identity_v1_user, 1);
+  enumDesc(file_identity_v1_user, 0);
 
 /**
  * @generated from service identity.v1.UserService
@@ -789,14 +662,6 @@ export const UserService: GenService<{
     methodKind: "unary";
     input: typeof DisableUserRequestSchema;
     output: typeof DisableUserResponseSchema;
-  },
-  /**
-   * @generated from rpc identity.v1.UserService.SetPlatformAdmin
-   */
-  setPlatformAdmin: {
-    methodKind: "unary";
-    input: typeof SetPlatformAdminRequestSchema;
-    output: typeof SetPlatformAdminResponseSchema;
   },
   /**
    * @generated from rpc identity.v1.UserService.ResetPassword

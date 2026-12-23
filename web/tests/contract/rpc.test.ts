@@ -6,12 +6,12 @@ import { ApiErrorSchema, ErrorReason as R } from '@/gen/common/v1/error_pb'
 import { http } from '@/gen/google/api/annotations_pb'
 import { AuthService } from '@/gen/identity/v1/auth_pb'
 import { RoleService, RoleStatus } from '@/gen/identity/v1/role_pb'
-import { GrantService, BindingMode, GrantStatus } from '@/gen/identity/v1/grant_pb'
+import { GrantService, GrantStatus } from '@/gen/identity/v1/grant_pb'
 import { CatalogService, Intent, ParametersSchema } from '@/gen/identity/v1/scope_pb'
 import { SubjectKind } from '@/gen/identity/v1/permission_pb'
 import { AuditService, AuditCategory } from '@/gen/identity/v1/audit_pb'
 import { AuthorizationService, ChangeOperation as Op, InspectionDecision, PreviewChangeRequestSchema } from '@/gen/identity/v1/authorization_pb'
-import { InitialIdentity, UserService, UserStatus } from '@/gen/identity/v1/user_pb'
+import { UserService, UserStatus } from '@/gen/identity/v1/user_pb'
 import { ApiFailure, idPattern, makeClient, routes } from '@/lib/client'
 import { dateTime } from '@/lib/utils'
 import { isolated, randomText, record } from '../isolated'
@@ -101,7 +101,7 @@ const methods = [...AuthService.methods, ...UserService.methods, ...RoleService.
   ...GrantService.methods, ...AuthorizationService.methods, ...AuditService.methods]
 function checkBindings(catalog = methods) {
   const bindings = Object.values(routes)
-  if (catalog.length !== bindings.length || catalog.length !== 44) throw new Error('RPC 清单不一致')
+  if (catalog.length !== bindings.length || !catalog.length || new Set(catalog.map(m => m.name)).size !== catalog.length) throw new Error('RPC 清单不一致')
   for (const method of catalog) {
     const annotation = getOption(method, http)
     const route = bindings.find(r => r.rpc === method)
@@ -118,21 +118,22 @@ function checkBindings(catalog = methods) {
 describe('C01 C07 C08 · 真实 TLS + Fetch + Kratos + PostgreSQL', () => {
   it('HTTP 注解和生成服务枚举与全部绑定一致', () => checkBindings())
   it('未绑定的新增 RPC 必须阻断交付', () => {
+    expect(() => checkBindings(methods.slice(1))).toThrow('RPC 清单不一致')
     expect(() => checkBindings([...methods, { ...methods[0]!, name: 'AdditionalRPC' }])).toThrow('RPC 清单不一致')
   })
-  it('CT01 CT11 · R01–R44 成功、拒绝、真实审计与逐项 CSRF 校验', async () => {
+  it('CT01 CT11 · 所有已登记 RPC 成功、拒绝、真实审计与逐项 CSRF 校验', async () => {
     const another = client()
     await another.login('admin', password)
     anotherToken = another.csrf
     const a = client(), u = client()
     const username = 'web.' + randomUUID().slice(0, 8)
     const first = randomText(), changed = randomText()
-    const data = { username, displayName: '契约校验', initialIdentity: InitialIdentity.MEMBER }
+    const data = { username, displayName: '契约校验' }
     await rejection(a.call(routes.getMe, {}), 401, R.SESSION_INVALID)
     await rejection(a.call(routes.listUsers, {}), 401, R.SESSION_INVALID)
     await rejection(a.login(username, first), 401, R.INVALID_CREDENTIALS)
     const admin = await a.login('admin', password)
-    expect(admin.platformAdmin).toBe(true)
+    expect(admin.roles.length).toBeGreaterThan(0)
     expect((await a.call(routes.getMe, {})).session?.user?.id).toBe(admin.id)
     const created = await a.call(routes.createUser, data)
     const { id } = created.user!
@@ -152,7 +153,7 @@ describe('C01 C07 C08 · 真实 TLS + Fetch + Kratos + PostgreSQL', () => {
     await rejection(u.call(routes.getUser, { id }), 403, R.FORBIDDEN)
     await rejection(u.call(routes.changePassword, { currentPassword: randomText(), newPassword: changed }), 403, R.CURRENT_PASSWORD_INVALID)
     await u.call(routes.changePassword, { currentPassword: first, newPassword: changed })
-    const list = await a.call(routes.listUsers, { keyword: username, platformAdmin: false, status: UserStatus.ENABLED })
+    const list = await a.call(routes.listUsers, { keyword: username, roleId: member.roles[0]!.id, status: UserStatus.ENABLED })
     expect(list.total).toBe(1n)
     expect(list.users.map(item => item.id)).toEqual([id])
     const empty = await a.call(routes.listUsers, { keyword: randomUUID() })
@@ -179,17 +180,11 @@ describe('C01 C07 C08 · 真实 TLS + Fetch + Kratos + PostgreSQL', () => {
     await rejection(a.call(routes.resetPassword, at(6n)), 409, R.INVALID_USER_STATE)
     const enableToken = await preview({ operation: Op.ENABLE_USER, input: { case: 'enableUser', value: at(6n) } })
     await a.call(routes.enableUser, { id, change: { expectedVersion: 6n, previewToken: enableToken } })
-    const promote = { id, change: { expectedVersion: 7n, enabled: true, reason: '核验受保护管理员资格' } }
-    const promoteToken = await preview({ operation: Op.SET_PLATFORM_ADMIN, input: { case: 'setPlatformAdmin', value: promote } })
-    const elevated = { id, change: { ...promote.change, previewToken: promoteToken } }
-    const promoted = await a.call(routes.setPlatformAdmin, elevated)
-    expect(promoted.user?.platformAdmin).toBe(true)
-    await rejection(a.call(routes.setPlatformAdmin, elevated), 409, R.VERSION_CONFLICT)
-    await a.call(routes.revokeUserSessions, at(8n))
-    const reset = await a.call(routes.resetPassword, at(9n))
+    await a.call(routes.revokeUserSessions, at(7n))
+    const reset = await a.call(routes.resetPassword, at(8n))
     expect(reset.user?.passwordSet).toBe(false)
     const end = await db.query('SELECT version,auth_version FROM users WHERE id=$1', [id])
-    expect(end.rows).toEqual([{ version: '10', auth_version: '7' }])
+    expect(end.rows).toEqual([{ version: '9', auth_version: '6' }])
     await verifyManagement(a, preview)
     await a.call(routes.logout, {})
     await rejection(a.call(routes.logout, {}), 401, R.SESSION_INVALID)
@@ -197,7 +192,8 @@ describe('C01 C07 C08 · 真实 TLS + Fetch + Kratos + PostgreSQL', () => {
       expect(calls.has(r.rpc.name + ':ok'), r.rpc.name).toBe(true)
       expect(calls.has(r.rpc.name + ':error'), r.rpc.name).toBe(true)
     }
-    expect(tested.size).toBe(42)
+    const credentialMethods = new Set(['Login', 'SetPassword'])
+    expect(tested).toEqual(new Set(methods.filter(m => !credentialMethods.has(m.name)).map(m => m.name)))
     record('contract', { total: methods.length, protected: tested.size, outcomes: calls.size })
   }, 120_000)
 })
@@ -251,7 +247,7 @@ describe('C02–C06 C09 · 原始传输边界及真实版本', () => {
     const a = client()
     await a.login('admin', password)
     const headers = { cookie: a.cookie, 'x-csrf-token': a.csrf }
-    const data = { username: 'wire.' + randomUUID().slice(0, 8), displayName: 'Wire', initialIdentity: InitialIdentity.MEMBER }
+    const data = { username: 'wire.' + randomUUID().slice(0, 8), displayName: 'Wire' }
     const { user } = await a.call(routes.createUser, data)
     const id = user!.id
     const path = '/users/' + id
@@ -268,7 +264,10 @@ describe('C02–C06 C09 · 原始传输边界及真实版本', () => {
     for (const param of ['role=USER_ROLE_ADMIN', 'expectedVersion=1', 'displayName=X']) {
       await send('PATCH', path + '?' + param, normal, 400, R.INVALID_ARGUMENT, headers)
     }
-    await send('POST', '/users', JSON.stringify(data), 400, R.INVALID_ARGUMENT, headers)
+    for (const extra of [{ initialIdentity: 'INITIAL_IDENTITY_ADMIN' }, { reason: 'legacy' }, { permissions: [] }, { roles: [] }]) {
+      await send('POST', '/users', JSON.stringify({ ...data, ...extra }), 400, R.INVALID_ARGUMENT, headers)
+    }
+    await send('PUT', path + '/platform-admin', '{}', 404, R.ROUTE_NOT_FOUND, headers)
     await send('PATCH', path, normal.padEnd(16_385), 413, R.PAYLOAD_TOO_LARGE, headers)
     expect((await a.call(routes.getUser, { id })).user?.version).toBe(1n)
     await send('PATCH', path, normal.padEnd(16_384), 200, undefined, { ...headers, 'content-type': media + '; charset=utf-8' })
@@ -298,7 +297,7 @@ async function verifyManagement(
   const { call } = a
   const reason = '隔离环境核对范围'
   const subject = async (name: string) => {
-    const account = await call(routes.createUser, { initialIdentity: InitialIdentity.MEMBER, username: name, displayName: name })
+    const account = await call(routes.createUser, { username: name, displayName: name })
     const key = randomText()
     await client().call(routes.setPassword, { token: account.grant!.token, newPassword: key })
     return { kind: SubjectKind.USER, issuer: 'identity', id: account.user!.id }
@@ -307,7 +306,10 @@ async function verifyManagement(
   const bai = await subject('contract.bai')
   const target = await subject('contract.target')
   const { roles } = await call(routes.listRoles, {})
-  expect(roles.map(r => r.code).sort()).toEqual(['identity.admin', 'identity.member'])
+  expect(roles.length).toBeGreaterThan(0)
+  const projected = await call(routes.listRoles, { intent: Intent.CREATE, kind: SubjectKind.USER })
+  expect(projected.roles).toEqual([])
+  expect(projected.candidates.length).toBeGreaterThan(0)
   const { role } = await call(routes.createRole, { name: '契约读取员', description: '测试' })
   const id = role!.id
   const { role: updated } = await call(routes.updateRole, { id, change: { expectedVersion: 1n, description: '' } })
@@ -328,13 +330,16 @@ async function verifyManagement(
   await call(routes.disableRole, withToken(2n, await preview({ operation: Op.DISABLE_ROLE, input: { case: 'disableRole', value: at(2n) } })))
   await call(routes.deleteRole, withToken(3n, await preview({ operation: Op.DELETE_ROLE, input: { case: 'deleteRole', value: at(3n) } })))
   await rejection(call(routes.getRole, { id: clone.id }), 404, R.TARGET_NOT_FOUND)
-  const list = await call(routes.listPermissions, { assignable: true })
+  const list = await call(routes.listPermissions, { pageSize: 100 })
+  const simulations = await call(routes.listPermissions, { intent: Intent.SIMULATE, kind: SubjectKind.USER, pageSize: 100 })
+  expect(simulations.permissions).toEqual([])
+  expect(simulations.candidates.map(p => p.code)).toContain(code)
   expect(list.permissions.map(p => p.code)).toContain(code)
   const intent = Intent.CREATE
   const request = { permissionCode: code, intent }
   const definitions = await call(routes.listScopeDefinitions, request)
   const ref = definitions.definitions.find(d => d.code === 'identity.user.by_id')!
-  expect(definitions.total).toBe(3n)
+  expect(definitions.definitions.map(d => d.code)).toContain('identity.user.all_accounts')
   const opt = await call(routes.listScopeOptions, { ...request, code: ref.code, scopeVersion: ref.version, keyword: 'contract.target' })
   expect(opt.options.map(o => o.value)).toEqual([target.id])
   const parameters: MessageInitShape<typeof ParametersSchema> = { value: { case: 'identifierList', value: { values: [target.id] } } }
@@ -343,8 +348,14 @@ async function verifyManagement(
   })
   const candidates = await call(routes.listGrantSubjects, { kind: SubjectKind.USER, issuer: 'identity', intent, keyword: 'contract.lin' })
   expect(candidates.subjects.map(s => s.id)).toEqual([lin.id])
-  const draft = { roleId: id, expectedRoleVersion: 3n, bindings: [
-    { permissionCode: code, mode: BindingMode.SCOPED, groups: [{ conditions: [normalized!] }] },
+  const candidate = await call(routes.getRolePermissions, { id, intent, kind: SubjectKind.USER })
+  expect(candidate.permissions).toEqual([])
+  expect(candidate.role).toBeUndefined()
+  expect(candidate.candidate?.id).toEqual(id)
+  const rolePermissionId = candidate.candidates.find(p => p.code === code)!.rolePermissionId
+  expect(rolePermissionId).toMatch(idPattern)
+  const draft = { roleId: id, expectedRoleVersion: 3n, scopes: [
+    { rolePermissionId, groups: [{ conditions: [normalized!] }] },
   ] }
   const newGrant = { subject: lin, draft, reason }
   const grant = (await call(routes.createGrant, {
@@ -361,10 +372,31 @@ async function verifyManagement(
   })).inspection!.decision
   expect(await inspect(target.id)).toBe(InspectionDecision.ALLOW)
   expect(await inspect(bai.id)).toBe(InspectionDecision.DENY)
-  const replace = { id: grant.id, change: { expectedVersion: 1n, reason, draft: { ...draft, validFrom: grant.validFrom,
-    bindings: [{ permissionCode: code, mode: BindingMode.SCOPED, groups: [{ conditions: [
-      { scopeCode: 'identity.user.all', scopeVersion: 1, parameters: { value: { case: 'none' as const, value: {} } } },
-    ] }] }] } } }
+  const edit = { intent: Intent.UPDATE, grantId: grant.id }
+  const current = await call(routes.getRolePermissions, { id, ...edit })
+  expect(current.candidate?.version).toBe(grant.currentRoleVersion)
+  expect(grant.acceptedRoleVersion).toBe(3n)
+  const locked = await call(routes.listGrantSubjects, { ...edit, kind: lin.kind, issuer: lin.issuer })
+  expect(locked.subjects.map(s => s.id)).toEqual([lin.id])
+  expect(locked.total).toBe(1n)
+  const mismatch = await call(routes.listGrantSubjects, { ...edit, kind: lin.kind, issuer: lin.issuer, keyword: 'contract.bai' })
+  expect(mismatch.total).toBe(0n)
+  const editScope = { ...edit, permissionCode: code }
+  const scopeDefs = await call(routes.listScopeDefinitions, editScope)
+  const editOptions = await call(routes.listScopeOptions, {
+    ...editScope, code: ref.code, scopeVersion: ref.version, keyword: 'contract.target',
+  })
+  expect(editOptions.options.map(o => o.value)).toEqual([target.id])
+  const checked = await call(routes.validateScope, {
+    code: ref.code, change: { ...editScope, parameters, scopeVersion: ref.version, subject: lin },
+  })
+  expect(checked.normalized).toEqual(normalized)
+  const all = scopeDefs.definitions.find(d => d.code === 'identity.user.all')!
+  const replacement = { case: 'draft' as const, value: { ...draft, validFrom: grant.validFrom,
+    scopes: [{ rolePermissionId, groups: [{ conditions: [
+      { scopeCode: all.code, scopeVersion: all.version, parameters: { value: { case: 'none' as const, value: {} } } },
+    ] }] }] } }
+  const replace = { id: grant.id, change: { expectedVersion: 1n, reason, replacement } }
   const replaceToken = await preview({ operation: Op.REPLACE_GRANT, input: { case: 'replaceGrant', value: replace } })
   await call(routes.replaceGrant, { id: grant.id, change: { ...replace.change, previewToken: replaceToken } })
   expect(await inspect(bai.id)).toBe(InspectionDecision.ALLOW)

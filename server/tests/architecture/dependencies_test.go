@@ -25,6 +25,9 @@ func disallowed(source, dep string) bool {
 	inside := strings.TrimPrefix(source, module)
 	switch {
 	case source == access || strings.HasPrefix(source, access+"/"):
+		if dep == "golang.org/x/text/cases" || dep == "golang.org/x/text/unicode/norm" {
+			return false
+		}
 		return strings.Contains(strings.Split(dep, "/")[0], ".") || strings.HasPrefix(dep, root)
 	case dep == access:
 		return false

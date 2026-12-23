@@ -3,11 +3,11 @@ import { create } from '@bufbuild/protobuf'
 import { timestampFromDate } from '@bufbuild/protobuf/wkt'
 import { UserSchema, UserStatus } from '@/gen/identity/v1/user_pb'
 import { changePasswordSchema, keywordSchema, loginSchema, setPasswordSchema, userSchema } from '@/lib/validation'
-import { landingPath } from '@/lib/navigation'
-import { dateTime, roleName } from '@/lib/utils'
+import { landingPath, permitted } from '@/lib/navigation'
+import { dateTime } from '@/lib/utils'
 import { actions } from '@/features/users/actions'
 
-const form = { username: 'Ada', displayName: '李 白', role: 'member', email: '', phone: '' }
+const form = { username: 'Ada', displayName: '李 白', email: '', phone: '' }
 const profile = (values: Partial<typeof form>) => userSchema.safeParse({ ...form, ...values }).success
 
 it('U01 U02 · 按码点规范化用户名和姓名，拒绝控制符与非 ASCII 用户名', () => {
@@ -66,23 +66,28 @@ it('W01 · 返回地址限明确定义且有权的路由', () => {
   expect(landingPath('/system/users', member)).toBe('/')
   expect(landingPath('/account', member)).toBe('/account')
   expect(landingPath('/system/users', operator)).toBe('/system/users')
-  expect(landingPath('/system/users', [])).toBe('/')
-  expect(roleName(true)).toBe('平台管理员')
+  expect(landingPath('/system/users', [])).toBeUndefined()
+  expect(landingPath('/', ['identity.grant.create'])).toBe('/system/grants/new')
+  expect(landingPath('/', ['identity.audit.security.read'])).toBe('/system/audits')
+  expect(permitted('/system/grants/inspect', ['identity.grant.inspect'])).toBe(true)
+  expect(permitted('/system/grants/inspect', ['identity.grant.simulate'])).toBe(true)
+  const edit = '/system/grants/' + crypto.randomUUID() + '/edit'
+  expect(permitted(edit, ['identity.grant.update'])).toBe(false)
+  expect(permitted(edit, ['identity.grant.read', 'identity.grant.update'])).toBe(true)
   expect(landingPath('/system/roles', operator)).toBe('/')
   expect(landingPath('/account/permissions', member)).toBe('/account/permissions')
   expect(landingPath('/system/grants/new', [...operator, 'identity.grant.create'])).toBe('/system/grants/new')
 })
 
-it('U12 W06 · 权限不足时提供具体原因', () => {
-  const own = actions(create(UserSchema, { platformAdmin: true, status: UserStatus.ENABLED, passwordSet: true }), true)
-  expect(own.disable.reason).toBeTruthy()
-  expect(own.reset.reason).toBeTruthy()
-  expect(own.role.reason).toBeTruthy()
-  expect(own.revoke.reason).toBeFalsy()
-  const pending = actions(create(UserSchema, { status: UserStatus.ENABLED }), false)
-  expect(pending.revoke.reason).toBeTruthy()
-  expect(pending.role.reason).toBeTruthy()
+it('U12 W06 · 只显示后端对目标允许的操作，与角色标签无关', () => {
+  const own = actions(create(UserSchema, { status: UserStatus.ENABLED, passwordSet: true, allowedActions: ['identity.user.revoke_sessions'] }), true)
+  expect(own.disable.visible).toBe(false)
+  expect(own.reset.visible).toBe(false)
+  expect(own.revoke.visible).toBe(true)
+  const pending = actions(create(UserSchema, { status: UserStatus.ENABLED, allowedActions: ['identity.user.reset_password'] }), false)
+  expect(pending.revoke.visible).toBe(false)
   expect(pending.reset.name).toBe('重发设密凭证')
-  expect(actions(create(UserSchema, { status: UserStatus.DISABLED }), false).reset.reason).toBeTruthy()
+  expect(pending.reset.visible).toBe(true)
+  const renamed = actions(create(UserSchema, { roles: [{ name: '权限管理' }] }), false)
+  expect(Object.values(renamed).some(option => option.visible)).toBe(false)
 })
-

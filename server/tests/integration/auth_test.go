@@ -45,7 +45,7 @@ func TestA01BootstrapRace(t *testing.T) {
 		_, err := f.service.BootstrapAdmin(ctx, meta(), name, "重复", random())
 		expect(t, err, "INVALID_USER_STATE")
 	}
-	f.expectCount(1, "SELECT count(*) FROM users WHERE EXISTS(SELECT 1 FROM grants WHERE user_id=users.id AND kind='ADMIN' AND status='ACTIVE') AND status=? AND password_hash IS NOT NULL AND version=1 AND auth_version=1", domain.Enabled)
+	f.expectCount(1, "SELECT count(*) FROM users WHERE EXISTS(SELECT 1 FROM grants WHERE user_id=users.id AND status='ACTIVE') AND status=? AND password_hash IS NOT NULL AND version=1 AND auth_version=1", domain.Enabled)
 	f.expectCount(1, "SELECT count(*) FROM audit_logs WHERE result='SUCCESS' AND action='BootstrapAdmin'")
 }
 
@@ -55,7 +55,7 @@ func TestA02Recovery(t *testing.T) {
 	replacement := random()
 	recovered, err := f.service.RecoverAdmin(ctx, meta(), f.config.Env, f.a.ID, f.a.ID, "受控维护工单", replacement)
 	check(t, err)
-	if recovered.Role != domain.Admin || recovered.Status != domain.Enabled {
+	if recovered.Status != domain.Enabled {
 		t.Fatal("role/status changed")
 	}
 	f.versions(f.a.ID, 2, 2)
@@ -112,7 +112,7 @@ func TestA03PasswordPolicyAllEntries(t *testing.T) {
 			expect(t, err, want)
 			f = newFixture(t)
 			f.bootstrap()
-			user, token := f.create(name, domain.Member)
+			user, token := f.create(name)
 			expect(t, f.service.SetPassword(ctx, meta(), token, v.password), want)
 			if !v.ok {
 				f.versions(user.ID, 1, 1)
@@ -303,7 +303,7 @@ func TestA13A14SessionBoundaries(t *testing.T) {
 	for _, elapsed := range []int{28799, 28800, 28801} {
 		m := meta()
 		m.SID, m.CSRF = random(), random()
-		state := out.Session{UserID: f.u.ID, AuthVersion: 1, CSRF: m.CSRF, IssuedAt: now.UnixMilli(), AbsoluteExpiresAt: now.Add(8 * time.Hour).UnixMilli()}
+		state := out.Session{IssuedRevision: f.revision(), UserID: f.u.ID, AuthVersion: 1, CSRF: m.CSRF, IssuedAt: now.UnixMilli(), AbsoluteExpiresAt: now.Add(8 * time.Hour).UnixMilli()}
 		check(t, f.cache.Create(ctx, m.SID, state, f.config.IdleTTL))
 		clock := now
 		service := application.New(f.store, f.cache, hasher, func() time.Time { return clock }, log, f.policy)
@@ -340,7 +340,7 @@ func TestA13A14SessionBoundaries(t *testing.T) {
 	}
 	m := meta()
 	m.SID, m.CSRF = random(), random()
-	state := out.Session{UserID: f.u.ID, AuthVersion: 1, CSRF: m.CSRF, IssuedAt: time.Now().Add(-28799 * time.Second).UnixMilli(), AbsoluteExpiresAt: time.Now().Add(time.Second).UnixMilli()}
+	state := out.Session{IssuedRevision: f.revision(), UserID: f.u.ID, AuthVersion: 1, CSRF: m.CSRF, IssuedAt: time.Now().Add(-28799 * time.Second).UnixMilli(), AbsoluteExpiresAt: time.Now().Add(time.Second).UnixMilli()}
 	check(t, f.cache.Create(ctx, m.SID, state, f.config.IdleTTL))
 	f.auth(m, in.GetMe, "")
 	ttl := redisClient.PTTL(ctx, f.sessionKey(m)).Val()
@@ -431,7 +431,7 @@ func TestS12AuditTrail(t *testing.T) {
 	audit(m, in.Login, a.ID, a.ID, "SUCCESS", 0, 0)
 	m.SID, m.CSRF = login.SID, login.CSRF
 	admin := f.auth(m, in.CreateUser, "")
-	u, g, err := f.service.CreateUser(ctx, admin, in.Create{Username: "auditmember", DisplayName: "审计用户", Role: domain.Member})
+	u, g, err := f.service.CreateUser(ctx, admin, in.Create{Username: "auditmember", DisplayName: "审计用户"})
 	check(t, err)
 	audit(admin, in.CreateUser, a.ID, u.ID, "SUCCESS", 0, 1)
 	m = meta()
@@ -442,9 +442,9 @@ func TestS12AuditTrail(t *testing.T) {
 	check(t, f.service.ChangePassword(ctx, m, initialPassword, random()))
 	audit(m, in.ChangePassword, u.ID, u.ID, "SUCCESS", 2, 3)
 	m = next(admin)
-	_, err = f.setAdmin(m, u.ID, 3, domain.Admin)
+	_, err = f.service.UpdateUser(ctx, m, u.ID, 3, in.Update{DisplayName: ptr("完成交接")})
 	check(t, err)
-	audit(m, in.SetPlatformAdmin, a.ID, u.ID, "SUCCESS", 3, 4)
+	audit(m, in.UpdateUser, a.ID, u.ID, "SUCCESS", 3, 4)
 	m = next(admin)
 	_, err = f.service.RevokeUserSessions(ctx, m, u.ID, 4)
 	check(t, err)
@@ -466,5 +466,5 @@ func TestS12AuditTrail(t *testing.T) {
 	check(t, f.service.Logout(ctx, m))
 	audit(m, in.Logout, a.ID, a.ID, "SUCCESS", 0, 0)
 	f.expectCount(0, "SELECT count(*) FROM (SELECT request_id FROM audit_logs GROUP BY request_id HAVING count(*) <> 1) d")
-	f.versions(u.ID, 7, 7)
+	f.versions(u.ID, 7, 6)
 }

@@ -21,7 +21,6 @@ const (
 	UpdateUser         = "UpdateUser"
 	DisableUser        = "DisableUser"
 	EnableUser         = "EnableUser"
-	SetPlatformAdmin   = "SetPlatformAdmin"
 	ResetPassword      = "ResetPassword"
 	RevokeUserSessions = "RevokeUserSessions"
 	BootstrapAdmin     = "BootstrapAdmin"
@@ -38,13 +37,13 @@ type Meta struct {
 }
 
 type User struct {
-	Roles                                                 []RoleRef
-	AllowedActions                                        []string
-	ID, Username, DisplayName, Email, Phone, Role, Status string
-	PasswordSet                                           bool
-	Version                                               int64
-	CreatedAt, UpdatedAt                                  time.Time
-	LastLoginAt                                           *time.Time
+	Roles                                           []RoleRef
+	AllowedActions                                  []string
+	ID, Username, DisplayName, Email, Phone, Status string
+	PasswordSet                                     bool
+	Version                                         int64
+	CreatedAt, UpdatedAt                            time.Time
+	LastLoginAt                                     *time.Time
 }
 
 type Session struct {
@@ -59,7 +58,8 @@ type Session struct {
 
 type Principal struct {
 	Session
-	AuthVersion int64
+	IssuedRevision int64
+	AuthVersion    int64
 }
 
 type Grant struct {
@@ -67,12 +67,11 @@ type Grant struct {
 	ExpiresAt time.Time
 }
 
-type Create struct{ Username, DisplayName, Role, Email, Phone string }
+type Create struct{ Username, DisplayName, Email, Phone string }
 type Update struct{ DisplayName, Email, Phone *string }
 type Query struct {
 	Page, PageSize          int32 // apply defaults for absent fields at bind time
 	Keyword, RoleID, Status string
-	PlatformAdmin           *bool
 }
 type List struct {
 	Users          []User
@@ -102,11 +101,10 @@ type Service interface {
 	UpdateUser(ctx context.Context, m Meta, id string, version int64, patch Update) (User, error)
 	DisableUser(ctx context.Context, m Meta, id string, version int64) (User, error)
 	EnableUser(ctx context.Context, m Meta, id string, version int64) (User, error)
-	SetPlatformAdmin(ctx context.Context, m Meta, id string, version int64, enabled bool) (User, error)
 	ResetPassword(ctx context.Context, m Meta, id string, version int64) (User, Grant, error)
 	RevokeUserSessions(ctx context.Context, m Meta, id string, version int64) (User, error)
 	BootstrapAdmin(ctx context.Context, m Meta, username, displayName, password string) (User, error)
 	RecoverAdmin(ctx context.Context, m Meta, env, id, confirmID, reason, password string) (User, error)
 	Cleanup(ctx context.Context) (int64, error)
-	Status(ctx context.Context) (users int64, admins int64, err error)
+	Status(ctx context.Context) (users int64, maintainers int64, err error)
 }

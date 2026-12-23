@@ -18,6 +18,7 @@ type Module struct {
 	Module      string
 	Version     int32
 	Permissions []Permission
+	Roles       []Role
 	Scopes      []ScopeDefinition
 	RPCs        map[string]string
 	Editors     []string
@@ -39,7 +40,7 @@ type Permission struct {
 	ScopeDomain    string         `json:"scopeDomain"`
 	ScopeRequired  bool           `json:"scopeRequired"`
 	Dependencies   []string       `json:"dependencies"`
-	Assignable     bool           `json:"assignable"`
+	ProtectTarget  bool           `json:"-"`
 	RiskLevel      string         `json:"riskLevel"`
 	SubjectKinds   []string       `json:"subjectKinds"`
 	Status         string         `json:"status"`
@@ -98,7 +99,7 @@ func (p Permission) valid(module string, categories map[string]bool) bool {
 		p.ScopeRequired != (p.ScopeDomain != "") || p.ScopeRequired && !categories[p.ScopeDomain] || len(p.SubjectKinds) == 0 {
 		return false
 	}
-	if p.Status != "PERMISSION_STATUS_ACTIVE" || !slices.Contains([]string{RiskNormal, RiskHigh, RiskProtected}, p.RiskLevel) || p.Assignable && p.RiskLevel == RiskProtected {
+	if p.Status != "PERMISSION_STATUS_ACTIVE" || !slices.Contains([]string{RiskNormal, RiskHigh, RiskProtected}, p.RiskLevel) {
 		return false
 	}
 	switch p.InspectionMode {

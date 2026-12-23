@@ -35,10 +35,10 @@ await run(async()=>{
  await inspect("DENY")
  const actions=isA?[act,domain+".export"]:[act]
  const primary=await role(admin,"交付审批",actions),extra=await role(admin,"追加审批",actions)
- const access=(other=false,expiry={})=>draft(other?extra:primary,actions.map(code=>binding(code,[isA?scope(domain+".by_id",{identifierList:{values:[other?"A6":"A2"]}}):scope(domain+".by_level",{enumValue:other?"L2":"L1"})])),expiry)
+ const access=(other=false,expiry={},current=other?extra:primary)=>draft(current,actions.map(code=>binding(code,[isA?scope(domain+".by_id",{identifierList:{values:[other?"A6":"A2"]}}):scope(domain+".by_level",{enumValue:other?"L2":"L1"})])),expiry)
  const add=(alt,until)=>grant(admin,receiver,access(alt,until))
  const testRole=await role(admin,"停用对照",actions)
- const testGrant=await grant(admin,receiver,{...access(false),roleId:testRole.id,expectedRoleVersion:testRole.version})
+ const testGrant=await grant(admin,receiver,access(false,{},testRole))
  await checkReads(200)
  await inspect("ALLOW")
  await commit(admin,"DisableRole","POST","/roles/"+testRole.id+"/disable",testRole.id,{expectedVersion:testRole.version,reason:"停用核对"})

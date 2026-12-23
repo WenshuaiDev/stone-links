@@ -9,7 +9,3 @@ const shanghai = new Intl.DateTimeFormat('sv-SE', {
 export function dateTime(instant?: Timestamp) {
   return instant ? shanghai.format(timestampDate(instant)) : '从未登录'
 }
-
-export function roleName(platformAdmin: boolean) {
-  return platformAdmin ? '平台管理员' : '普通用户'
-}

@@ -78,9 +78,16 @@ func (s *Service) Execute(ctx context.Context, principal in.Subject, authVersion
 		if !sub.Available || sub.AuthVersion != authVersion {
 			return d.Fail("SESSION_INVALID")
 		}
-		r, e := v.resolveModule(sub, false, s.policy.Catalog.Permissions[code].Module)
+		sessionUser := principal.Kind == d.UserKind
+		if p, ok := in.BrowserSession(ctx); sessionUser && ok && (p.User.ID != sub.ID || p.AuthVersion != authVersion || p.IssuedRevision < v.state.BrowserMinRevision || p.IssuedRevision > v.state.Revision || !v.state.At.Before(p.AbsoluteExpiresAt)) {
+			return d.Fail("SESSION_INVALID")
+		}
+		r, e := v.resolveSelected(sub, s.policy.Catalog.Permissions[code].Module, sessionUser)
 		if e != nil {
 			return e
+		}
+		if sessionUser && !r.browserAllowed() {
+			return d.Fail("SESSION_INVALID")
 		}
 		plan, ok := r.plans[code]
 		if !ok {

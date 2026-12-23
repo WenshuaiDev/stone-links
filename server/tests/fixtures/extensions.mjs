@@ -41,15 +41,14 @@ const entries=async(s,m,expected)=>{
 }
 await run(async()=>{
  const admin=await login()
- if(phase==="F0"||phase==="F2")await seed(3,"viewer")
- if(phase==="F0")await rows("update users set id='00000000-0000-4000-8000-000000000001' where username='viewer001'")
+ if(phase==="F0"||phase==="F2")await seed(3,"viewer",admin,phase==="F0"?"00000000-0000-4000-8000-000000000001":undefined)
  const lin=await login("viewer001")
  const user=subject(lin.user.id)
  const [white]=(await rows("select id from users where username='viewer002'"))
  const modules=await rows("select distinct module from permissions where status='ACTIVE' order by module")
  eq(modules.map(r=>r.module),["identity",...required.map(x=>"sample_"+x)],"active modules")
  const me=await send("GET","/auth/me",undefined,admin)
- check(me.value.session.user.platformAdmin,"base account")
+ check(me.value.session.permissions.includes("identity.grant.create"),"base account")
  const add=async(name,sub,...bindings)=>{
   const r=await role(admin,name,bindings.map(x=>x.permissionCode))
   return grant(admin,sub,draft(r,bindings))
@@ -166,7 +165,10 @@ await run(async()=>{
   const foreign=await role(admin,"跨域尝试",[b+".read"])
   await preview(admin,"CreateGrant","",{subject:user,draft:draft(foreign,[binding(b+".read",[byID("A3")])]),reason:"错误类别"},400)
   const first=app("partner_one"),second=app("partner_two")
-  await add("应用甲记录",first,binding(a+".read",[byID("A2")]))
+  const appAssignment=await add("应用甲记录",first,binding(a+".read",[byID("A2")]))
+  const editQuery="?intent=INTENT_UPDATE&grantId="+appAssignment.id
+  const edit=(await send("GET","/roles/"+appAssignment.role.id+"/permissions"+editQuery,undefined,admin)).value
+  eq(edit.candidate.id,appAssignment.role.id,"application grant can load its own editable role")
   await add("应用乙记录",second,binding(a+".read",[byID("A6")]))
   const twin={...first,id:lin.user.id}
   await add("同号不同种类",twin,binding(a+".read",[byID("A6")]))

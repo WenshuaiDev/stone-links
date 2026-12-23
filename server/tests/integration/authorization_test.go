@@ -50,13 +50,22 @@ func (f *fixture) role(name string, codes ...string) d.Role {
 	return *f.commit(in.Request{Operation: "SetRolePermissions", ID: r.Role.ID, ExpectedVersion: 1, PermissionCodes: codes}).Role
 }
 func selected(code string, ids ...string) d.Binding {
-	return d.Binding{PermissionCode: code, Mode: d.Scoped, Groups: []d.Group{{Conditions: []d.Condition{{ScopeCode: access.SelectedUsers, ScopeVersion: 1, Parameters: d.Parameters{IdentifierList: &d.Values{Values: ids}}}}}}}
+	return d.Binding{PermissionCode: code, Mode: d.Scoped, Groups: []d.Group{{Conditions: []d.Condition{{ScopeCode: access.SelectedUsers, ScopeVersion: 2, Parameters: d.Parameters{IdentifierList: &d.Values{Values: ids}}}}}}}
 }
 func usersBy(code, scope string) d.Binding {
-	return d.Binding{PermissionCode: code, Mode: d.Scoped, Groups: []d.Group{{Conditions: []d.Condition{{ScopeCode: scope, ScopeVersion: 1, Parameters: d.Parameters{None: &struct{}{}}}}}}}
+	return d.Binding{PermissionCode: code, Mode: d.Scoped, Groups: []d.Group{{Conditions: []d.Condition{{ScopeCode: scope, ScopeVersion: map[bool]int32{true: 1, false: 2}[scope == access.AllAccounts], Parameters: d.Parameters{None: &struct{}{}}}}}}}
+}
+func scopesFor(role d.Role, bindings ...d.Binding) []d.GrantScope {
+	var scopes []d.GrantScope
+	for _, b := range bindings {
+		if b.Mode != d.Global {
+			scopes = append(scopes, d.GrantScope{RolePermissionID: role.Associations[b.PermissionCode], Groups: b.Groups})
+		}
+	}
+	return scopes
 }
 func grantTo(role d.Role, id string, bindings ...d.Binding) in.Request {
-	return in.Request{Operation: "CreateGrant", Subject: d.UserSubject(id), Draft: d.Draft{RoleID: role.ID, ExpectedRoleVersion: role.Version, Bindings: bindings}, Reason: "按职责授权"}
+	return in.Request{Operation: "CreateGrant", Subject: d.UserSubject(id), Draft: d.Draft{RoleID: role.ID, ExpectedRoleVersion: role.Version, Scopes: scopesFor(role, bindings...)}, Reason: "按职责授权"}
 }
 func (f *fixture) list(who in.Meta, q in.Query, want string) in.List {
 	f.t.Helper()
@@ -80,7 +89,7 @@ func TestUS01To10S2Delegation(t *testing.T) {
 	other := f.device(f.u)
 	ids := make([]string, 45)
 	for i := range ids {
-		user := f.seed(fmt.Sprintf("u%02d", i+1), d.Member, d.Enabled, true)
+		user := f.seed(fmt.Sprintf("u%02d", i+1), false, d.Enabled, true)
 		ids[i] = user.ID
 	}
 	f.exec("UPDATE users SET created_at='2026-12-20T12:00:00Z' WHERE id IN ?", ids)
@@ -104,7 +113,7 @@ func TestUS01To10S2Delegation(t *testing.T) {
 				t.Fatal("incorrect visibility count", r.Total, len(r.Users))
 			}
 			for _, u := range r.Users {
-				if u.Role != d.Member || len(u.Roles) != 0 || slices.Contains(u.AllowedActions, updateCode) != slices.Contains(ids[:10], u.ID) {
+				if len(u.Roles) != 0 || slices.Contains(u.AllowedActions, updateCode) != slices.Contains(ids[:10], u.ID) {
 					t.Fatal("incorrect action or role disclosure", u.ID)
 				}
 				actual = append(actual, u.ID)
@@ -123,9 +132,6 @@ func TestUS01To10S2Delegation(t *testing.T) {
 		}
 	}
 	page.Keyword = ""
-	page.PlatformAdmin = boolRef(false)
-	f.list(f.member, page, "FORBIDDEN")
-	page.PlatformAdmin = nil
 	page.RoleID = rw.ID
 	f.list(f.member, page, "FORBIDDEN")
 	if f.list(f.admin, page, "").Total != 1 {
@@ -157,14 +163,13 @@ func TestUS01To10S2Delegation(t *testing.T) {
 		}
 	}
 	stale := f.auth(f.member, in.UpdateUser, ids[4])
-	_, e := f.setAdmin(next(f.admin), ids[4], 2, d.Admin)
-	check(t, e)
-	_, e = f.service.UpdateUser(ctx, next(stale), ids[4], 2, in.Update{DisplayName: ptr("不可修改")})
+	sensitive := f.role("保护对象", access.GrantSuspend)
+	control := f.commit(grantTo(sensitive, ids[4])).Grant
+	_, e := f.service.UpdateUser(ctx, next(stale), ids[4], 2, in.Update{DisplayName: ptr("不可修改")})
 	expect(t, e, "TARGET_NOT_FOUND")
-	_, e = f.setAdmin(next(f.admin), ids[4], 3, d.Member)
-	check(t, e)
+	check(t, f.revokeAs(next(f.admin), control.ID))
 	if f.list(other, page, "").Total != 30 {
-		t.Fatal("scope did not follow administrator change")
+		t.Fatal("scope did not follow control permissions")
 	}
 	f.commit(in.Request{Operation: "RevokeGrant", ID: g1.ID, ExpectedVersion: 1})
 	_, e = f.service.UpdateUser(ctx, next(stale), ids[4], 4, in.Update{DisplayName: ptr("迟到编辑")})
@@ -191,11 +196,9 @@ func TestUS06S3CreatedByAndStatus(t *testing.T) {
 	bindings := []d.Binding{usersBy(access.UserRead, access.CreatedUsers), {PermissionCode: access.UserCreate, Mode: d.Global}, usersBy("identity.user.enable", access.CreatedUsers), usersBy("identity.user.disable", access.CreatedUsers), usersBy("identity.user.revoke_sessions", access.CreatedUsers)}
 	f.commit(grantTo(creator, f.u.ID, bindings...))
 	c := f.auth(f.member, in.CreateUser, "")
-	_, _, e := f.service.CreateUser(ctx, next(c), in.Create{Username: "fake-admin", Role: d.Admin, DisplayName: "管理"})
-	expect(t, e, "FORBIDDEN")
-	v, g, e := f.service.CreateUser(ctx, next(c), in.Create{Username: "v01", Role: d.Member, DisplayName: "本人创建"})
+	v, g, e := f.service.CreateUser(ctx, next(c), in.Create{Username: "v01", DisplayName: "本人创建"})
 	check(t, e)
-	f.create("v02", d.Member)
+	f.create("v02")
 	if f.list(f.member, in.Query{Page: 1, PageSize: 20}, "").Total != 1 {
 		t.Fatal("creator leaked")
 	}
@@ -216,16 +219,20 @@ func TestRL01To12GrantGeneration(t *testing.T) {
 	}
 	name := "  e\u0301   Role  "
 	role := f.role(name, access.UserRead, updateCode)
-	for _, s := range []string{"É role", "普通用户", "平台管理员"} {
+	duplicates := []string{"É role"}
+	for _, r := range initialCatalog(t).Roles {
+		duplicates = append(duplicates, r.Name)
+	}
+	for _, s := range duplicates {
 		f.manage(f.admin, "CreateRole", in.Request{Name: &s}, "ROLE_NAME_TAKEN")
 	}
-	for _, code := range []string{"identity.admin", "identity.member"} {
+	for code := range initialCatalog(t).Roles {
 		var id string
 		check(t, owner.Raw("SELECT id FROM roles WHERE code=?", code).Row().Scan(&id))
 		f.manage(f.admin, "UpdateRole", in.Request{ID: id, Name: ptr("覆盖"), ExpectedVersion: 1}, "PROTECTED_OPERATION")
 		f.manage(f.admin, "CopyRole", in.Request{ID: id, Name: ptr("复制"), ExpectedVersion: 1}, "PROTECTED_OPERATION")
 	}
-	x := f.seed("target-one", d.Member, d.Enabled, true)
+	x := f.seed("target-one", false, d.Enabled, true)
 	g := f.commit(grantTo(role, f.u.ID, selected(access.UserRead, x.ID), selected(updateCode, x.ID))).Grant
 	clone := f.manage(f.admin, "CopyRole", in.Request{ID: role.ID, ExpectedVersion: role.Version, Name: ptr("副本")}, "").Role
 	if clone.Status != d.RoleDisabled || clone.PermissionCount != 2 || clone.GrantCount != 0 {
@@ -244,7 +251,7 @@ func TestRL01To12GrantGeneration(t *testing.T) {
 	}
 	_, e := f.service.Authenticate(ctx, next(f.member), in.UpdateUser, x.ID)
 	expect(t, e, "FORBIDDEN")
-	f.commit(in.Request{Operation: "ReplaceGrant", ID: g.ID, ExpectedVersion: 1, Draft: d.Draft{RoleID: role.ID, ExpectedRoleVersion: role.Version + 2, ValidFrom: &g.ValidFrom, Bindings: g.Bindings}})
+	f.commit(in.Request{Operation: "ReplaceGrant", ID: g.ID, ExpectedVersion: 1, Draft: d.Draft{RoleID: role.ID, ExpectedRoleVersion: role.Version + 2, ValidFrom: &g.ValidFrom, Scopes: scopesFor(*f.manage(f.admin, "GetRole", in.Request{ID: role.ID}, "").Role, g.Bindings...)}})
 	f.auth(f.member, in.UpdateUser, x.ID)
 	f.commit(in.Request{Operation: "DisableRole", ID: role.ID, ExpectedVersion: role.Version + 2})
 	f.list(f.member, in.Query{Page: 1, PageSize: 10}, "FORBIDDEN")
@@ -255,7 +262,7 @@ func TestRL01To12GrantGeneration(t *testing.T) {
 func TestGR01To12MutationBoundaries(t *testing.T) {
 	f := d1(t)
 	role := f.role("资料查看", access.UserRead)
-	x := f.seed("target-one", d.Member, d.Enabled, true)
+	x := f.seed("target-one", false, d.Enabled, true)
 	q := grantTo(role, f.u.ID, selected(access.UserRead, x.ID, f.p.ID))
 	p := f.confirm(q)
 	p.Reason = "变更后"
@@ -264,7 +271,7 @@ func TestGR01To12MutationBoundaries(t *testing.T) {
 	f.manage(f.second, p.Operation, p, "PREVIEW_STALE")
 	g := f.manage(f.admin, p.Operation, p, "").Grant
 	f.manage(f.admin, p.Operation, p, "PREVIEW_STALE")
-	q.Draft.Bindings = []d.Binding{selected(access.UserRead, f.p.ID, x.ID)}
+	q.Draft.Scopes = scopesFor(role, selected(access.UserRead, f.p.ID, x.ID))
 	f.manage(f.admin, "PreviewChange", q, "DUPLICATE_GRANT")
 	f.commit(in.Request{Operation: "SuspendGrant", ID: g.ID, ExpectedVersion: 1})
 	f.manage(f.admin, "PreviewChange", q, "DUPLICATE_GRANT")
@@ -332,13 +339,13 @@ func TestRL02RL04RL12RoleProtection(t *testing.T) {
 	}
 	f.commit(in.Request{Operation: "RevokeGrant", ID: g.ID, ExpectedVersion: 2})
 	f.manage(f.second, "PreviewChange", in.Request{Operation: "DisableRole", ID: role.ID, ExpectedVersion: 2, Reason: "已无自身关联"}, "")
-	var adminGrant string
-	check(t, owner.Raw("SELECT id FROM grants WHERE user_id=? AND kind='ADMIN'", f.b.ID).Row().Scan(&adminGrant))
-	for _, op := range []string{"SuspendGrant", "ResumeGrant", "ReplaceGrant", "RevokeGrant", "BatchRevokeGrants"} {
-		t.Logf("GR14 protected grant ordinary action=%s", op)
-		q := in.Request{Operation: op, ID: adminGrant, ExpectedVersion: 1, Items: []in.GrantVersion{{ID: adminGrant, ExpectedVersion: 1}}, Reason: "禁止编辑永久资格"}
-		f.manage(f.admin, "PreviewChange", q, "PROTECTED_OPERATION")
+	grantID := f.grantOf(f.b.ID, access.GrantCreate)
+	for _, op := range []string{"SuspendGrant", "RevokeGrant", "BatchRevokeGrants"} {
+		q := in.Request{Operation: op, ID: grantID, ExpectedVersion: 1, Items: []in.GrantVersion{{ID: grantID, ExpectedVersion: 1}}, Reason: "复核维护角色绑定"}
+		f.manage(f.admin, "PreviewChange", q, "")
+		f.manage(f.second, "PreviewChange", q, "SELF_OPERATION_FORBIDDEN")
 	}
+
 }
 
 func TestGR05GR06GR07GR08GR09IntervalsAndReasons(t *testing.T) {
@@ -408,8 +415,8 @@ func TestGR05GR06GR07GR08GR09IntervalsAndReasons(t *testing.T) {
 func TestSC04SC10RL05EffectiveCountsAndLostReferences(t *testing.T) {
 	f := d1(t)
 	role := f.role("有效记录计数", access.UserRead)
-	x := f.seed("visible-x", d.Member, d.Enabled, true)
-	y := f.seed("visible-y", d.Member, d.Enabled, true)
+	x := f.seed("visible-x", false, d.Enabled, true)
+	y := f.seed("visible-y", false, d.Enabled, true)
 	g := f.commit(grantTo(role, f.u.ID, selected(access.UserRead, x.ID, y.ID))).Grant
 	f.commit(grantTo(role, f.u.ID, selected(access.UserRead, x.ID)))
 	assert := func(want int64) {
@@ -423,8 +430,8 @@ func TestSC04SC10RL05EffectiveCountsAndLostReferences(t *testing.T) {
 		}
 	}
 	assert(2)
-	_, err := f.setAdmin(next(f.admin), x.ID, 1, d.Admin)
-	check(t, err)
+	sensitive := f.role("保护对象", access.GrantSuspend)
+	f.commit(grantTo(sensitive, x.ID))
 	assert(1)
 	if got := f.manage(f.admin, "GetGrant", in.Request{ID: g.ID}, "").Grant; got.EffectiveState != "EFFECTIVE_STATE_INVALID_SCOPE" {
 		t.Fatal("lost reference was not flagged")
@@ -433,19 +440,17 @@ func TestSC04SC10RL05EffectiveCountsAndLostReferences(t *testing.T) {
 	if list := f.list(f.member, page, ""); list.Total != 1 || list.Users[0].ID != y.ID {
 		t.Fatal("partial references broadened")
 	}
-	_, err = f.setAdmin(next(f.admin), y.ID, 1, d.Admin)
-	check(t, err)
+	control := f.commit(grantTo(sensitive, y.ID)).Grant
 	assert(0)
 	f.list(f.member, page, "FORBIDDEN")
-	_, err = f.setAdmin(next(f.admin), y.ID, 2, d.Member)
-	check(t, err)
+	check(t, f.revokeAs(next(f.admin), control.ID))
 	assert(1)
 }
 
 func TestGR07PrimaryClockWithoutScanner(t *testing.T) {
 	f := d1(t)
 	ro := f.role("主库生效时间", access.UserRead)
-	x := f.seed("clock-visible", d.Member, d.Enabled, true)
+	x := f.seed("clock-visible", false, d.Enabled, true)
 	g := f.commit(grantTo(ro, f.u.ID, selected(access.UserRead, x.ID))).Grant
 	// Move only this fixture's timeline. No custom clock, scan job or cache
 	// invalidation is involved once the before-start observation is made.

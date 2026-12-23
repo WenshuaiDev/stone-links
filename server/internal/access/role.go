@@ -4,62 +4,101 @@ import (
 	"slices"
 	"strings"
 	"unicode/utf8"
+
+	"golang.org/x/text/cases"
+	"golang.org/x/text/unicode/norm"
 )
 
-const (
-	MemberKind = "MEMBER"
-	AdminKind  = "ADMIN"
-)
-
-// Role is a protected role definition. The database owns IDs and user grants.
+// Role is a catalog definition. IDs and association generations live in the database.
 type Role struct {
-	Code, Kind, Name, Description string
-	Permissions                   []string
+	Code, Name, Description string
+	Permissions             []string
 }
 
-// Every built-in action has one explicit owner. Optional modules require
-// separate grants, including when the user is a platform administrator.
+// InitialGrant is consumed only at account creation. AllAccounts supplies a
+// complete directory group for each user-scoped action in the selected role.
+type InitialGrant struct {
+	RoleCode    string
+	AllAccounts bool
+}
+
+func NormalizeRoleName(name string) string {
+	return norm.NFC.String(strings.Join(strings.Fields(name), " "))
+}
+
+func RoleNameKey(name string) string {
+	return cases.Fold().String(NormalizeRoleName(name))
+}
+
 func (c Catalog) registerRoles(roles []Role) error {
-	kinds := map[string]string{MemberRole: MemberKind, AdminRole: AdminKind}
-	if len(roles) != len(kinds) {
-		return invalid("built-in roles")
-	}
-	assigned := map[string]string{}
 	names := map[string]bool{}
 	for _, r := range roles {
-		name := strings.ToLower(strings.TrimSpace(r.Name))
-		if r.Kind == "" || kinds[r.Code] != r.Kind || c.Roles[r.Code].Code != "" ||
-			len(r.Permissions) == 0 || !validLabel(r.Name) || names[name] ||
-			utf8.RuneCountInString(r.Name) > 64 || utf8.RuneCountInString(r.Description) > 256 {
+		module, _, _ := strings.Cut(r.Code, ".")
+		if !validLabel(r.Name) {
+			return invalid(r.Code)
+		}
+		r.Name = NormalizeRoleName(r.Name)
+		name := RoleNameKey(r.Name)
+		if !validCode(r.Code, module) || module == "custom" || c.Roles[r.Code].Code != "" ||
+			len(r.Permissions) == 0 || len(r.Permissions) > 100 || names[name] ||
+			utf8.RuneCountInString(r.Name) > 64 || utf8.RuneCountInString(r.Description) > 256 ||
+			r.Description != "" && !validLabel(r.Description) {
 			return invalid(r.Code)
 		}
 		names[name] = true
-		for _, code := range r.Permissions {
+		r.Permissions = slices.Clone(r.Permissions)
+		slices.Sort(r.Permissions)
+		human, app := true, true
+		for i, code := range r.Permissions {
 			p, ok := c.Permissions[code]
-			if !ok || p.Module != "identity" || assigned[code] != "" || !slices.Contains(p.SubjectKinds, UserKind) {
+			if !ok || i > 0 && code == r.Permissions[i-1] {
 				return invalid(code)
 			}
-			if r.Kind == MemberKind && (p.RiskLevel != RiskNormal || p.Assignable || p.ScopeRequired) {
-				return invalid(code)
-			}
+			human = human && slices.Contains(p.SubjectKinds, UserKind)
+			app = app && slices.Contains(p.SubjectKinds, ApplicationKind)
 			for _, required := range p.Dependencies {
 				if !slices.Contains(r.Permissions, required) {
 					return invalid(code)
 				}
 			}
-			assigned[code] = r.Code
 		}
-		r.Permissions = slices.Clone(r.Permissions)
+		if !human && !app {
+			return invalid(r.Code)
+		}
 		c.Roles[r.Code] = r
-	}
-	for code, p := range c.Permissions {
-		if p.Module == "identity" && assigned[code] == "" {
-			return invalid(code)
-		}
 	}
 	return nil
 }
 
-func (r Role) Allows(code string) bool {
-	return slices.Contains(r.Permissions, code)
+func (c Catalog) validateInitial(grants []InitialGrant, required []string, exact bool) error {
+	roles, actions := map[string]bool{}, map[string]bool{}
+	for _, g := range grants {
+		role, ok := c.Roles[g.RoleCode]
+		if !ok || roles[g.RoleCode] {
+			return invalid(g.RoleCode)
+		}
+		roles[g.RoleCode] = true
+		scoped := false
+		for _, code := range role.Permissions {
+			p := c.Permissions[code]
+			if !slices.Contains(p.SubjectKinds, UserKind) || p.ScopeRequired && p.ScopeDomain != UserDomain ||
+				exact && (p.RiskLevel == RiskProtected || p.Module != "identity") {
+				return invalid(code)
+			}
+			scoped = scoped || p.ScopeRequired
+			actions[code] = true
+		}
+		if scoped != g.AllAccounts {
+			return invalid(g.RoleCode)
+		}
+	}
+	for _, code := range required {
+		if !actions[code] {
+			return invalid(code)
+		}
+	}
+	if exact && len(actions) != len(required) {
+		return invalid("ordinary initial permissions")
+	}
+	return nil
 }

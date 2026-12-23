@@ -74,7 +74,7 @@ func moduleForTest() Extension {
 			Module: "other", Version: 1,
 			Permissions: []access.Permission{{
 				Code: "other.view", Module: "other", Name: "查看", ScopeDomain: "other.item",
-				ScopeRequired: true, Assignable: true, SubjectKinds: []string{UserKind}, Version: 1,
+				ScopeRequired: true, SubjectKinds: []string{UserKind}, Version: 1,
 			}},
 			Scopes: []access.ScopeDefinition{{
 				Code: "other.item.flag", Domain: "other.item", Module: "other", Name: "旗标", Version: 1,
@@ -130,7 +130,7 @@ func TestSC05SC06SC07SameGrantAndDependencies(t *testing.T) {
 	makeBinding := func(code string, groups ...[]string) Binding {
 		b := Binding{PermissionCode: code, Mode: Scoped, Generation: code}
 		for _, ids := range groups {
-			b.Groups = append(b.Groups, Group{Conditions: []Condition{{ScopeCode: access.SelectedUsers, ScopeVersion: 1, Parameters: Parameters{IdentifierList: &Values{Values: ids}}}}})
+			b.Groups = append(b.Groups, Group{Conditions: []Condition{{ScopeCode: access.SelectedUsers, ScopeVersion: 2, Parameters: Parameters{IdentifierList: &Values{Values: ids}}}}})
 		}
 		return b
 	}
@@ -139,7 +139,7 @@ func TestSC05SC06SC07SameGrantAndDependencies(t *testing.T) {
 	write := makeBinding(update, []string{"a", "d"}, []string{"b"})
 	now := time.Date(2026, 1, 1, 0, 0, 0, 0, time.UTC)
 	end := now.Add(time.Second)
-	grant := GrantRecord{Subject: SubjectSummary{Available: true, Subject: UserSubject("actor")}, Kind: CustomGrant, Status: Active, RoleStatus: RoleEnabled, ValidFrom: now, ValidUntil: &end, Bindings: []Binding{read, write}, Current: map[string]string{access.UserRead: access.UserRead, update: update}}
+	grant := GrantRecord{Subject: SubjectSummary{Available: true, Subject: UserSubject("actor")}, AcceptedRoleVersion: 1, Introduced: map[string]int64{access.UserRead: 1, update: 1}, Status: Active, RoleStatus: RoleEnabled, ValidFrom: now, ValidUntil: &end, Bindings: []Binding{read, write}, Current: map[string]string{access.UserRead: access.UserRead, update: update}}
 	valid := map[string]Binding{access.UserRead: read, update: write}
 	for _, delta := range []time.Duration{-time.Microsecond, 0, time.Second - time.Microsecond, time.Second, time.Second + time.Microsecond} {
 		actions := catalog.Evaluate(&grant, now.Add(delta), valid, false)
@@ -152,7 +152,7 @@ func TestSC05SC06SC07SameGrantAndDependencies(t *testing.T) {
 		}
 		plan := Plan{Subject: grant.Subject.Subject, PermissionCode: update, Branches: []Branch{actions[update]}}
 		for _, id := range []string{"a", "b", "c", "d", "none"} {
-			if plan.MatchesUser(User{ID: id, Role: Member}) != slices.Contains([]string{"a", "b"}, id) {
+			if plan.MatchesUser(User{ID: id}) != slices.Contains([]string{"a", "b"}, id) {
 				t.Fatal("dependency crossing", id)
 			}
 		}

@@ -15,30 +15,27 @@ type GrantVersion struct {
 // Request is the transport-independent input following operation selection.
 // The adapter admits only the fields declared on the selected method.
 type Request struct {
-	Operation       string         `json:"operation"`
-	ID              string         `json:"id"`
-	Code            string         `json:"code"`
-	ExpectedVersion int64          `json:"expectedVersion,string"`
-	Reason          string         `json:"reason"`
-	PreviewToken    string         `json:"previewToken"`
-	Page            int32          `json:"page"`
-	PageSize        int32          `json:"pageSize"`
-	Keyword         string         `json:"keyword"`
-	Name            *string        `json:"name"`
-	Description     *string        `json:"description"`
-	Type            string         `json:"type"`
-	Status          string         `json:"status"`
-	Username        string         `json:"username"`
-	DisplayName     string         `json:"displayName"`
-	InitialIdentity string         `json:"initialIdentity"`
-	Email           string         `json:"email"`
-	Phone           string         `json:"phone"`
-	Enabled         bool           `json:"enabled"`
-	PermissionCodes []string       `json:"permissionCodes"`
-	PermissionCode  string         `json:"permissionCode"`
-	Module          string         `json:"module"`
-	ScopeDomain     string         `json:"scopeDomain"`
-	Assignable      *bool          `json:"assignable"`
+	Validity        *domain.Validity `json:"validity,omitempty"`
+	GrantID         string           `json:"grantId"`
+	Operation       string           `json:"operation"`
+	ID              string           `json:"id"`
+	Code            string           `json:"code"`
+	ExpectedVersion int64            `json:"expectedVersion,string"`
+	Reason          string           `json:"reason"`
+	PreviewToken    string           `json:"previewToken"`
+	Page            int32            `json:"page"`
+	PageSize        int32            `json:"pageSize"`
+	Keyword         string           `json:"keyword"`
+	Name            *string          `json:"name"`
+	Description     *string          `json:"description"`
+	Type            string           `json:"type"`
+	Status          string           `json:"status"`
+
+	PermissionCodes []string `json:"permissionCodes"`
+	PermissionCode  string   `json:"permissionCode"`
+	Module          string   `json:"module"`
+	ScopeDomain     string   `json:"scopeDomain"`
+
 	Intent          string         `json:"intent"`
 	ScopeVersion    int32          `json:"scopeVersion"`
 	Parameters      Parameters     `json:"parameters"`
@@ -72,7 +69,34 @@ type Request struct {
 	BatchID         string         `json:"batchId"`
 }
 
+type RoleCandidate struct {
+	ID      string `json:"id"`
+	Name    string `json:"name"`
+	Version int64  `json:"version,string"`
+}
+type BindingCandidate struct {
+	RolePermissionID string `json:"rolePermissionId"`
+	Code             string `json:"code"`
+	Name             string `json:"name"`
+	ScopeDomain      string `json:"scopeDomain"`
+	ScopeRequired    bool   `json:"scopeRequired"`
+	Version          int32  `json:"version"`
+}
+type SimulationCandidate struct {
+	Code           string                `json:"code"`
+	Name           string                `json:"name"`
+	ScopeDomain    string                `json:"scopeDomain"`
+	InspectionMode string                `json:"inspectionMode"`
+	ContextFields  []access.ContextField `json:"contextFields"`
+	ScopeRequired  bool                  `json:"scopeRequired"`
+}
+type RolePermission struct {
+	access.Permission
+	RolePermissionID string `json:"rolePermissionId,omitempty"`
+}
 type Response struct {
+	Candidate    *RoleCandidate           `json:"candidate,omitempty"`
+	Candidates   any                      `json:"candidates,omitempty"`
 	Page         int32                    `json:"page,omitempty"`
 	PageSize     int32                    `json:"pageSize,omitempty"`
 	Total        int64                    `json:"total,string,omitempty"`
@@ -80,7 +104,7 @@ type Response struct {
 	Role         *domain.Role             `json:"role,omitempty"`
 	DeletedID    string                   `json:"deletedId,omitempty"`
 	Version      int64                    `json:"version,string,omitempty"`
-	Permissions  []access.Permission      `json:"permissions,omitempty"`
+	Permissions  []RolePermission         `json:"permissions,omitempty"`
 	RetiredCodes []string                 `json:"retiredCodes,omitempty"`
 	Definitions  []access.ScopeDefinition `json:"definitions,omitempty"`
 	Options      []access.Option          `json:"options,omitempty"`
@@ -98,6 +122,8 @@ type Response struct {
 	Event        *domain.AuditEvent       `json:"event,omitempty"`
 }
 type Preview struct {
+	EffectiveAdded       []string  `json:"effectiveAdded"`
+	EffectiveRemoved     []string  `json:"effectiveRemoved"`
 	PreviewToken         string    `json:"previewToken"`
 	ExpiresAt            time.Time `json:"expiresAt"`
 	AuthorizationVersion int64     `json:"authorizationVersion,string"`

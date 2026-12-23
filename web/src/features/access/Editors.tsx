@@ -13,7 +13,7 @@ import { keywordSchema } from '@/lib/validation'
 import { firstPage, Result, useRead } from './Shared'
 import { choice, instant, localTime, selection, subjectKey, supported, validParameters } from './values'
 
-function Search({ label, query }: { label: string; query(value: string): void }) {
+export function Search({ label, query }: { label: string; query(value: string): void }) {
   const [value, enter] = useState('')
   const [problem, set] = useState('')
   const id = useId()
@@ -39,17 +39,18 @@ function Removable({ text, remove }: { text: string; remove(): void }) {
   </span>
 }
 
-export function SubjectPicker({ selected, change, inspect = false }: {
-  selected: SubjectSummary[]; change(values: SubjectSummary[]): void; inspect?: boolean
+export function SubjectPicker({ selected, change, intent = Intent.CREATE }: {
+  selected: SubjectSummary[]; change(values: SubjectSummary[]): void; intent?: typeof Intent.CREATE | typeof Intent.INSPECT | typeof Intent.SIMULATE
 }) {
   const actor = useUser()
+  const inspect = intent === Intent.INSPECT || intent === Intent.SIMULATE
   const [kind, chooseKind] = useState<SubjectKind>(selected[0]?.kind ?? SubjectKind.USER)
   const [issuer, chooseIssuer] = useState(selected[0]?.issuer ?? 'identity')
   const [keyword, search] = useState('')
   const [paging, setPage] = useState(firstPage)
   const providers = issuers()
   const query = useRead(routes.listGrantSubjects, { ...paging, kind, issuer, keyword: keyword || undefined,
-    intent: inspect ? Intent.INSPECT : Intent.CREATE })
+    intent })
   const changePage = (patch: Partial<typeof firstPage>) => setPage({ ...paging, ...patch })
   usePageCorrection(paging.page, paging.pageSize, !query.isFetching && query.isSuccess ? query.data.total : undefined, changePage)
   const selectedKeys = new Set(selected.map(subjectKey))
@@ -96,9 +97,16 @@ export function SubjectPicker({ selected, change, inspect = false }: {
   </div>
 }
 
-type EditorProps = ScopeEditorProps & { permissionCode: string; intent: Intent; context?: boolean }
+export type BindingIntent = { intent: typeof Intent.CREATE } | { intent: typeof Intent.UPDATE; grantId: string }
 
-function Options({ definition, value, change, permissionCode, intent }: EditorProps) {
+type EditorProps = ScopeEditorProps & {
+  permissionCode: string
+  purpose: BindingIntent | { intent: typeof Intent.SIMULATE }
+  context?: boolean
+  unavailable?: ReadonlySet<string>
+}
+
+function Options({ definition, value, change, permissionCode, purpose, unavailable }: EditorProps) {
   const { code, version, constraints, options, parameterType: type } = definition
   const [paging, setPage] = useState(firstPage)
   const [keyword, search] = useState('')
@@ -107,20 +115,20 @@ function Options({ definition, value, change, permissionCode, intent }: EditorPr
   const selected = selection(value)
   const limit = single ? 1 : Math.min(constraints?.maximumCount || 100, 100)
   const remote = !!constraints?.searchable || (!options.length && (type === T.IDENTIFIER || type === T.IDENTIFIER_LIST))
-  const query = useRead(routes.listScopeOptions, { code, scopeVersion: version, permissionCode, intent, ...paging, keyword: keyword || undefined }, remote)
+  const query = useRead(routes.listScopeOptions, { code, scopeVersion: version, permissionCode, ...purpose, ...paging, keyword: keyword || undefined }, remote)
   const changePage = (patch: Partial<typeof firstPage>) => setPage({ ...paging, ...patch })
   usePageCorrection(paging.page, paging.pageSize, !query.isFetching && query.isSuccess ? query.data.total : undefined, changePage)
   const remove = (item: string) => change(choice(type, selected.filter(v => v !== item)))
   const list = (items: ScopeOption[]) => <FormGrid className="max-h-60 gap-2 overflow-y-auto p-1">
     {items.map(item => <label className="choice rounded-lg px-2 py-1.5 break-all hover:bg-white has-checked:bg-primary/5" key={item.value}>
       <input type={single ? 'radio' : 'checkbox'} checked={selected.includes(item.value)}
-        disabled={!single && selected.length >= limit && !selected.includes(item.value)} onChange={e => {
+        disabled={unavailable?.has(item.value) || (!single && selected.length >= limit && !selected.includes(item.value))} onChange={e => {
           if (e.target.checked) {
             setLabels({ ...labels, [item.value]: item.label })
             change(choice(type, single ? [item.value] : [...selected, item.value]))
           } else remove(item.value)
         }} />
-      {item.label || item.value}
+      {item.label || item.value}{unavailable?.has(item.value) && '（受权人本人，不可选）'}
     </label>)}
   </FormGrid>
   return <div className="space-y-3">
@@ -129,6 +137,7 @@ function Options({ definition, value, change, permissionCode, intent }: EditorPr
       {selected.filter(Boolean).map(item => <Removable key={item}
         text={labels[item] || options.find(o => o.value === item)?.label || item} remove={() => remove(item)} />)}
     </div>
+    {selected.some(id => unavailable?.has(id)) && <p className="note" role="alert">已选范围包含受权人本人，请先移除对应账号。</p>}
     {remote ? <>
       <Search label="搜索候选" query={q => { search(q); changePage({ page: 1 }) }} />
       <Result query={query}>{data => <>

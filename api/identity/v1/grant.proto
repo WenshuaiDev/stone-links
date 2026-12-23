@@ -10,12 +10,6 @@ import "identity/v1/scope.proto";
 
 option go_package = "stone-links/server/gen/identity/v1;identityv1";
 
-enum GrantKind {
-  GRANT_KIND_UNSPECIFIED = 0;
-  GRANT_KIND_CUSTOM = 1;
-  GRANT_KIND_ADMIN = 2;
-}
-
 enum GrantStatus {
   GRANT_STATUS_UNSPECIFIED = 0;
   GRANT_STATUS_ACTIVE = 1;
@@ -46,12 +40,23 @@ message Binding {
   string permission_code = 1;
   BindingMode mode = 2;
   repeated ConditionGroup groups = 3;
+  string role_permission_id = 4;
+}
+
+message GrantScope {
+  string role_permission_id = 1;
+  repeated ConditionGroup groups = 2;
+}
+
+message GrantValidity {
+  optional google.protobuf.Timestamp valid_from = 1;
+  optional google.protobuf.Timestamp valid_until = 2;
 }
 
 message GrantDraft {
   string role_id = 1;
   int64 expected_role_version = 2;
-  repeated Binding bindings = 3;
+  repeated GrantScope scopes = 3;
   optional google.protobuf.Timestamp valid_from = 4;
   optional google.protobuf.Timestamp valid_until = 5;
 }
@@ -65,7 +70,6 @@ message Grant {
   string id = 1;
   SubjectSummary subject = 2;
   RoleRef role = 3;
-  GrantKind kind = 4;
   GrantStatus status = 5;
   EffectiveState effective_state = 6;
   repeated string causes = 7;
@@ -80,13 +84,15 @@ message Grant {
   string remark = 16;
   repeated string missing_permissions = 17;
   repeated Binding bindings = 18;
+  int64 accepted_role_version = 19;
+  int64 current_role_version = 20;
+  repeated string allowed_actions = 21;
 }
 
 message GrantSummary {
   string id = 1;
   SubjectSummary subject = 2;
   RoleRef role = 3;
-  GrantKind kind = 4;
   GrantStatus status = 5;
   EffectiveState effective_state = 6;
   repeated string causes = 7;
@@ -101,6 +107,9 @@ message GrantSummary {
   string remark = 16;
   repeated string missing_permissions = 17;
   string scope_summary = 18;
+  int64 accepted_role_version = 19;
+  int64 current_role_version = 20;
+  repeated string allowed_actions = 21;
 }
 
 service GrantService {
@@ -211,7 +220,10 @@ message BatchCreateGrantsResponse {
 
 message ReplaceGrantChange {
   int64 expected_version = 1;
-  GrantDraft draft = 2;
+  oneof replacement {
+    GrantDraft draft = 2;
+    GrantValidity validity = 5;
+  }
   string reason = 3;
   string preview_token = 4;
 }

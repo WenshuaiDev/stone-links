@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { Link } from '@tanstack/react-router'
-import { ArrowLeft, CalendarClock, KeyRound, LockKeyhole, Plus } from 'lucide-react'
+import { ArrowLeft, CalendarClock, KeyRound, Plus } from 'lucide-react'
 import { issuers } from '@/app/extensions'
 import { api, notify, queryClient, useListDraft, usePrivateSession } from '@/app/session'
 import { Button, Panel } from '@/components/ui'
@@ -8,9 +8,9 @@ import { DetailGrid, FormActions, PageHeader, Refresh } from '@/components/layou
 import { captureFocus, DataList, Empty, FilterBar, Pagination, RecordActions, SelectionBar, usePageCorrection } from '@/components/list'
 import { Problem } from '@/components/Feedback'
 import { ChangeOperation } from '@/gen/identity/v1/authorization_pb'
-import { EffectiveState as State, GrantKind, GrantStatus, type Grant, type GrantSummary } from '@/gen/identity/v1/grant_pb'
+import { EffectiveState as State, GrantStatus, type Grant, type GrantSummary } from '@/gen/identity/v1/grant_pb'
 import { SubjectKind } from '@/gen/identity/v1/permission_pb'
-import { RoleStatus, RoleType, type Role } from '@/gen/identity/v1/role_pb'
+import type { Role } from '@/gen/identity/v1/role_pb'
 import { UserStatus, type User } from '@/gen/identity/v1/user_pb'
 import { ApiFailure, routes } from '@/lib/client'
 import { ErrorReason } from '@/gen/common/v1/error_pb'
@@ -39,8 +39,7 @@ function GrantState({ state }: { state: State }) {
 
 type Item = Grant | GrantSummary
 type Action = '暂停' | '恢复' | '撤销' | '批量撤销'
-const protectedItem = (item: Item, id: string) => item.kind !== GrantKind.CUSTOM ||
-  (item.subject?.kind === SubjectKind.USER && item.subject.id === id)
+const ownGrant = (item: Item, id: string) => item.subject?.kind === SubjectKind.USER && item.subject.id === id
 function period(item: Item) {
   return dateTime(item.validFrom) + ' 至 ' + (item.validUntil ? dateTime(item.validUntil) : '长期')
 }
@@ -65,8 +64,8 @@ function GrantAction({ items: initial, action, close, saved, restore }: {
   const latest = useSubmission()
   const item = items[0]!
   const cancel = () => reason ? confirmDiscard(true) : close()
-  const unavailable = items.some(i => i.status === GrantStatus.REVOKED ||
-    (action === '暂停' && i.status !== GrantStatus.ACTIVE) || (action === '恢复' && i.status !== GrantStatus.SUSPENDED))
+  const required = action === '暂停' ? 'identity.grant.suspend' : action === '恢复' ? 'identity.grant.resume' : 'identity.grant.revoke'
+  const unavailable = items.some(i => !i.allowedActions.includes(required))
   const reload = () => latest.run(async () => {
     const refreshed = []
     for (const i of items) refreshed.push((await api(routes.getGrant, { id: i.id })).grant!)
@@ -132,29 +131,37 @@ function useAction(saved?: () => void) {
   }
 }
 
+function ScopeSummary({ summary }: { summary: string }) {
+  if (!summary) return <>见授权详情</>
+  if (summary.length <= 48) return <>{summary}</>
+  return <details>
+    <summary className="min-h-11 cursor-pointer py-2 text-primary">各项操作范围</summary>
+    <p className="break-words">{summary}</p>
+  </details>
+}
+
 function Controls({ item, show, inList = false }: {
   item: Item; show(items: Item[], action: Action): void; inList?: boolean
 }) {
-  const { user, permissions } = usePrivateSession()
-  const admin = item.kind === GrantKind.ADMIN
-  const own = protectedItem(item, user.id)
+  const { user } = usePrivateSession()
+  const own = ownGrant(item, user.id)
   const active = item.status === GrantStatus.ACTIVE
   const revoked = item.status === GrantStatus.REVOKED
-  const live = item.effectiveState !== State.EXPIRED && !revoked
   const label = (item.subject?.label || item.subject?.id || '主体') + ' · ' + item.id
   const name = (text: string) => inList ? text + ' ' + label : undefined
-  const note = admin ? <span className="hint inline-flex items-center gap-1.5"><LockKeyhole size={16} />受保护身份</span>
-    : own ? <span className="hint">不能调整本人授权</span>
-      : revoked ? <span className="hint">已撤销，不可再次撤销</span> : undefined
-  const edit = !own && live && active && item.subject?.available && item.effectiveState !== State.ROLE_UNAVAILABLE &&
-    permissions.includes('identity.grant.update') &&
+  const note = own ? <span className="hint">不能调整本人授权</span>
+    : revoked ? <span className="hint">已撤销，不可再次撤销</span>
+    : item.effectiveState === State.EXPIRED ? <span className="hint">已过期，不能延长或恢复</span>
+    : !active && item.missingPermissions.length ? <span className="hint">缺项无法恢复，请撤销后重新绑定</span>
+    : !item.allowedActions.length ? <span className="hint">仅可查看，请核对操作权限和受保护授权资格</span> : undefined
+  const edit = item.allowedActions.includes('identity.grant.update') &&
     <Link className="subtle-link" to="/system/grants/$id/edit" params={{ id: item.id }} aria-label={name('修改授权')}>修改授权</Link>
-  const copy = !admin && permissions.includes('identity.grant.create') &&
+  const copy = item.allowedActions.includes('identity.grant.create') &&
     <Link className="subtle-link" to="/system/grants/new" search={{ copyId: item.id }} aria-label={name('复制授权')}>复制授权</Link>
-  const toggle = !own && live && permissions.includes(active ? 'identity.grant.suspend' : 'identity.grant.resume') &&
+  const toggle = item.allowedActions.includes(active ? 'identity.grant.suspend' : 'identity.grant.resume') &&
     <Button size="sm" variant="link" aria-label={name(active ? '暂停' : '恢复')}
       onClick={() => show([item], active ? '暂停' : '恢复')}>{active ? '暂停' : '恢复'}</Button>
-  const revoke = !own && !revoked && permissions.includes('identity.grant.revoke') &&
+  const revoke = item.allowedActions.includes('identity.grant.revoke') &&
     <Button size="sm" variant="link" className="text-destructive" aria-label={name('撤销')} onClick={() => show([item], '撤销')}>撤销</Button>
   if (!inList) return <div className="access-actions">{copy}{edit}{toggle}{revoke}{note}</div>
   const more = (edit && copy) || toggle || revoke ? <>{edit && copy}{toggle}{revoke}</> : undefined
@@ -229,13 +236,14 @@ export function Grants({ user: target, role }: LinkContext) {
   ]
   const canAdd = permissions.includes('identity.grant.create') &&
     (!target || (target.id !== actor.id && target.passwordSet && target.status === UserStatus.ENABLED)) &&
-    (!role || (role.type === RoleType.CUSTOM && role.status === RoleStatus.ENABLED && !!role.permissionCount))
+    (!role || role.allowedActions.includes('identity.grant.create'))
   const link = target ? { subjectId: target.id } : role ? { roleId: role.id } : {}
   const embedded = !!(target || role)
   const selectedIds = new Set(selected.map(item => item.id))
   const selection = (g: GrantSummary) => {
     const checked = selectedIds.has(g.id)
-    const reason = protectedItem(g, actor.id) ? '受保护身份或本人授权' : g.status === GrantStatus.REVOKED ? '授权已撤销'
+    const reason = ownGrant(g, actor.id) ? '本人授权' : g.status === GrantStatus.REVOKED ? '授权已撤销'
+      : !g.allowedActions.includes('identity.grant.revoke') ? '无权撤销此项授权'
       : !checked && selected.length >= 50 ? '已选满 50 条' : ''
     return <label className="access-selection">
       <input aria-label={'选择授权 ' + g.id} aria-description={reason || undefined} type="checkbox" checked={checked} disabled={!!reason}
@@ -248,7 +256,6 @@ export function Grants({ user: target, role }: LinkContext) {
       <Refresh query={query} />
       {canAdd && <Button asChild><Link to="/system/grants/new" search={link}><Plus />新增授权</Link></Button>}
     </PageHeader>
-    {role?.code === 'identity.member' && <p className="hint">所有可登录人员自动获得基础角色，没有手工授权记录。</p>}
     <section className="space-y-4" aria-label="授权列表">
       <FilterBar active={active} pending={hasDraft(filter, draft)} onApply={() => apply(draft)} onReset={() => apply(initial)}
         error={error?.message}
@@ -304,7 +311,7 @@ export function Grants({ user: target, role }: LinkContext) {
                 <GrantState state={g.effectiveState} />
                 {g.causes.length > 0 && <p className="mt-1 text-sm text-muted-foreground">{g.causes.join('、')}</p>}
               </> },
-              { key: 'scope', label: '范围', width: 145, compactDetail: true, render: g => g.scopeSummary || '见授权详情' },
+              { key: 'scope', label: '范围', width: 145, compactDetail: true, render: g => <ScopeSummary summary={g.scopeSummary} /> },
               { key: 'period', label: '有效期（上海时间）', width: 148, render: period },
             ]} />
           <Pagination page={page} pageSize={pageSize} total={data.total} change={change} />
@@ -338,11 +345,12 @@ export function GrantDetail({ id }: { id: string }) {
           <p className="hint">主体　{g.subject?.issuer} / {g.subject?.id} · 版本 {String(g.version)} · 授权 ID {g.id}</p>
           <DetailGrid className="border-t pt-4 text-sm">
             <div><dt className="hint">有效期（上海时间）</dt><dd>{period(g)}</dd></div>
+            <div><dt className="hint">已确认角色版本 / 当前版本</dt><dd>{String(g.acceptedRoleVersion)} / {String(g.currentRoleVersion)}</dd></div>
             <div><dt className="hint">创建人</dt><dd>{g.createdBy || '系统'}　{dateTime(g.createdAt)}（上海时间）</dd></div>
             {g.revokedAt && <div><dt className="hint">撤销人</dt><dd>{g.revokedBy}　{dateTime(g.revokedAt)}（上海时间）</dd></div>}
             <div className="col-span-full"><dt className="hint">事由</dt><dd>{g.remark || '无'}</dd></div>
           </DetailGrid>
-          {!!g.missingPermissions.length && <p className="note">待补配　{g.missingPermissions.join('、')}。请修改授权，逐项补充范围。</p>}
+          {!!g.missingPermissions.length && <p className="note">待补配　{g.missingPermissions.join('、')}。{g.status === GrantStatus.ACTIVE ? '请重新确认整条授权。' : '暂停或撤销的授权不可补配。'}</p>}
           <BindingSummary bindings={g.bindings} />
           {g.subject?.kind === SubjectKind.USER && permissions.includes('identity.user.read') && <Link className="subtle-link inline-flex" to="/system/users/$id" params={{ id: g.subject.id }}>查看主体其他授权及实际权限</Link>}
         </section>

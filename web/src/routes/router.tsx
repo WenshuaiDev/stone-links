@@ -3,7 +3,7 @@ import { Account, ErrorPage, Shell, Workbench } from '@/app/Shell'
 import { extensions } from '@/app/extensions'
 import { PublicForm } from '@/features/auth/Forms'
 import { Users, UserDetail } from '@/features/users/Pages'
-import { Roles, RoleDetail } from '@/features/access/Roles'
+import { Roles, RoleDetail, NewRole } from '@/features/access/Roles'
 import { Grants, GrantDetail } from '@/features/access/Grants'
 import { Wizard, type Prefill } from '@/features/access/Wizard'
 import { AuditDetail, Audits, type AuditFilter } from '@/features/access/Audits'
@@ -70,6 +70,7 @@ const routeTree = root.addChildren([
   createRoute({ ...parent, path: '/account/permissions', component: Mine }),
   createRoute({ ...parent, path: '/system/users', component: Users }),
   createRoute({ ...parent, path: '/system/roles', component: Roles }),
+  createRoute({ ...parent, path: '/system/roles/new', component: NewRole }),
   createRoute({ ...parent, path: '/system/grants', component: () => <Grants /> }),
   createRoute({ ...parent, path: '/system/grants/inspect', component: Inspector }),
   user, role, grant, add, edit, audits, audit, extension,

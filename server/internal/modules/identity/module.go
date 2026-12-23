@@ -62,12 +62,12 @@ func New(db *gorm.DB, client *redis.Client, cfg Config, logger *slog.Logger) (in
 	}), nil
 }
 
-func SyncCatalog(ctx context.Context, db *gorm.DB, extensions []inbound.Extension, retireModules []string) error {
+func SyncCatalog(ctx context.Context, db *gorm.DB, extensions []inbound.Extension, retireModules, retireRoles []string) error {
 	catalog, err := domain.Freeze(extensions)
 	if err != nil {
 		return err
 	}
-	return postgres.SyncCatalog(ctx, db, catalog, retireModules)
+	return postgres.SyncCatalog(ctx, db, catalog, retireModules, retireRoles)
 }
 
 // StorageMetrics exposes completed rollbacks, lock acquisition duration and

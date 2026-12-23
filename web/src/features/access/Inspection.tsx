@@ -1,27 +1,28 @@
 import { useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import { create } from '@bufbuild/protobuf'
 import { ArrowLeft, CheckCircle2, ChevronDown, CircleX, ScanSearch, ShieldCheck, UsersRound } from 'lucide-react'
-import { api, useCan } from '@/app/session'
+import { api, useCan, useIdentityKey, useUser } from '@/app/session'
 import { Button } from '@/components/ui'
 import { PageHeader, Refresh } from '@/components/layout'
 import { Decision, InspectionDecision, type AccessSource, type EffectiveAccess, type Inspection } from '@/gen/identity/v1/authorization_pb'
 import { InspectionMode, SubjectKind, type ContextField, type SubjectSummary } from '@/gen/identity/v1/permission_pb'
-import { Intent, ScopeDefinitionSchema, type Parameters } from '@/gen/identity/v1/scope_pb'
-import type { User } from '@/gen/identity/v1/user_pb'
+import { Intent, ScopeDefinitionSchema, type Parameters, type SimulationCandidate } from '@/gen/identity/v1/scope_pb'
+import { UserStatus, type User } from '@/gen/identity/v1/user_pb'
 import { routes } from '@/lib/client'
 import { dateTime } from '@/lib/utils'
 import { AuditTrail } from './Audits'
 import { LinkedGrants } from './Grants'
 import { ParameterEditor, SubjectPicker } from './Editors'
-import { Issue, Result, StateTag, useDirectory, useRead, useSubmission } from './Shared'
+import { Issue, Result, StateTag, collect, useRead, useSubmission } from './Shared'
 import { describe, standardKey, subjectRef, validParameters } from './values'
 
 function Sources({ sources }: { sources: AccessSource[] }) {
   const manager = useCan('identity.grant.read')
   return <ul className="my-2 space-y-2">
     {sources.map((s, i) => <li key={i} className="space-y-1 rounded-xl bg-muted/70 p-4 text-sm leading-6">
-      <p><strong>{s.role?.name || '系统来源'}</strong> · {s.validFrom ? dateTime(s.validFrom) : '随身份生效'} 至 {s.validUntil ? dateTime(s.validUntil) : '长期'}</p>
+      <p><strong>{s.role?.name || '角色来源'}</strong> · {s.validFrom ? dateTime(s.validFrom) : '起始时间未记录'} 至 {s.validUntil ? dateTime(s.validUntil) : '长期'}</p>
       {s.grantId && (manager ? <Link className="subtle-link" to="/system/grants/$id" params={{ id: s.grantId }}>授权 {s.grantId}</Link>
         : <p className="hint">来源 {s.grantId}</p>)}
       {!!s.groupIds.length && <p className="hint">条件组　{s.groupIds.join('、')}</p>}
@@ -78,13 +79,17 @@ function Effective({ subject }: { subject: Pick<SubjectSummary, 'kind' | 'issuer
 
 export function UserAccess({ user }: { user: User }) {
   const [tab, choose] = useState('')
+  const actor = useUser()
+  const create = useCan('identity.grant.create') && user.id !== actor.id && user.status === UserStatus.ENABLED && user.passwordSet
   const linked = useCan('identity.grant.read')
   const effective = useCan('identity.grant.inspect')
   const audit = useCan('identity.audit.authorization.read')
   const tabs = [...(linked ? ['关联授权'] : []), ...(effective ? ['实际权限'] : []), ...(audit ? ['变更记录'] : [])]
-  if (!tabs.length) return null
+  if (!tabs.length && !create) return null
   return <>
-    <div className="access-tabs">{tabs.map(t =>
+    <div className="access-tabs">{!linked && create && <Button asChild>
+      <Link to="/system/grants/new" search={{ subjectId: user.id }}>新增授权</Link>
+    </Button>}{tabs.map(t =>
       <Button key={t} variant={t === tab ? 'default' : 'outline'} aria-pressed={t === tab} onClick={() => choose(t === tab ? '' : t)}>{t}</Button>)}
     </div>
     {linked && tab === '关联授权' && <LinkedGrants user={user} />}
@@ -97,21 +102,30 @@ function ContextParameter({ field, value, change }: { field: ContextField; value
   const definition = create(ScopeDefinitionSchema, { name: field.label, parameterType: field.parameterType, editorKey: standardKey(field.parameterType) })
   return <fieldset className="rounded-lg border p-3">
     <legend className="px-2 text-sm">{field.label} · {field.domain} · {field.required ? '必填' : '选填'}</legend>
-    <ParameterEditor context definition={definition} intent={Intent.INSPECT} permissionCode="" value={value} change={change} />
+    <ParameterEditor context definition={definition} purpose={{ intent: Intent.SIMULATE }} permissionCode="" value={value} change={change} />
   </fieldset>
 }
 
 export function Inspector() {
   const effective = useCan('identity.grant.inspect')
-  const directory = useDirectory()
+  const simulate = useCan('identity.grant.simulate')
   const [selected, select] = useState<SubjectSummary[]>([])
   const [code, setCode] = useState('')
   const [target, setTarget] = useState('')
   const [context, set] = useState<Record<string, Parameters>>({})
   const [result, show] = useState<Inspection>()
   const { error, pending, run } = useSubmission()
-  const action = directory.data?.find(p => p.code === code)
   const subject = selected[0]
+  const kind = subject?.kind ?? SubjectKind.USER
+  const directory = useQuery({
+    queryKey: ['actions', ...useIdentityKey(), Intent.SIMULATE, kind, subject?.issuer, subject?.id],
+    enabled: simulate,
+    queryFn: ({ signal }) => collect<SimulationCandidate>(async page => {
+      const data = await api(routes.listPermissions, { page, pageSize: 100, intent: Intent.SIMULATE, kind }, signal, true)
+      return { items: data.candidates, total: data.total }
+    }),
+  })
+  const action = directory.data?.find(p => p.code === code)
   const needsTarget = action?.inspectionMode === InspectionMode.TARGET || action?.inspectionMode === InspectionMode.TRANSFER
   const valid = !!subject && !!action && (!needsTarget || !!target.trim()) &&
     action.contextFields.every(f => (!f.required && !context[f.name]) || validParameters(f.parameterType, context[f.name]))
@@ -132,9 +146,9 @@ export function Inspector() {
       <div className="grid items-start gap-5">
         <section className="box space-y-4">
           <h2 className="flex items-center gap-2"><UsersRound size={21} className="text-primary" />选择主体</h2>
-          <SubjectPicker selected={selected} inspect change={v => { select(v); reset('') }} />
+          <SubjectPicker selected={selected} intent={simulate ? Intent.SIMULATE : Intent.INSPECT} change={v => { select(v); reset('') }} />
         </section>
-        <div className="min-w-0 space-y-5">
+        {simulate && <div className="min-w-0 space-y-5">
           <section className="box space-y-5">
             <h2 className="flex items-center gap-2"><ScanSearch size={21} className="text-primary" />检查条件</h2>
             <Result query={directory}>{permissions => <label>检查操作
@@ -158,7 +172,7 @@ export function Inspector() {
             <Sources sources={result.matchedSources} />
             {!!result.failedConditions.length && <p className="note">未命中条件　{result.failedConditions.join('、')}</p>}
           </section>}
-        </div>
+        </div>}
       </div>
     </fieldset>
     {effective && subject && <Effective subject={subject} />}

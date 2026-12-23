@@ -54,7 +54,7 @@ func Server(s inbound.Service, guard middleware.Guard, local bool) *kh.Server {
 
 func toUser(u inbound.User) *api.User {
 	v := &api.User{Id: u.ID, Username: u.Username, DisplayName: u.DisplayName, Email: u.Email, Phone: u.Phone,
-		PlatformAdmin: u.Role == "USER_ROLE_ADMIN", AllowedActions: u.AllowedActions, Status: api.UserStatus(api.UserStatus_value[u.Status]),
+		AllowedActions: u.AllowedActions, Status: api.UserStatus(api.UserStatus_value[u.Status]),
 		PasswordSet: u.PasswordSet, Version: u.Version, CreatedAt: timestamppb.New(u.CreatedAt), UpdatedAt: timestamppb.New(u.UpdatedAt)}
 	for _, role := range u.Roles {
 		v.Roles = append(v.Roles, &api.RoleRef{Id: role.ID, Name: role.Name, Code: role.Code})
@@ -127,7 +127,6 @@ func (a *adapter) ListUsers(ctx context.Context, r *api.ListUsersRequest) (*api.
 		q.PageSize = *r.PageSize
 	}
 	q.RoleID = r.GetRoleId()
-	q.PlatformAdmin = r.PlatformAdmin
 	if r.Status != nil {
 		q.Status = r.GetStatus().String()
 	}
@@ -150,23 +149,8 @@ func (a *adapter) GetUser(ctx context.Context, r *api.GetUserRequest) (*api.GetU
 }
 func (a *adapter) CreateUser(ctx context.Context, r *api.CreateUserRequest) (*api.CreateUserResponse, error) {
 	m := middleware.Meta(ctx)
-	role := "USER_ROLE_MEMBER"
-	switch r.InitialIdentity {
-	case api.InitialIdentity_INITIAL_IDENTITY_ADMIN:
-		if r.Reason == nil || r.PreviewToken == nil || *r.PreviewToken == "" {
-			return nil, invalid("previewToken")
-		}
-		m.Reason, m.PreviewToken = *r.Reason, *r.PreviewToken
-		role = "USER_ROLE_ADMIN"
-	case api.InitialIdentity_INITIAL_IDENTITY_MEMBER:
-		if r.Reason != nil || r.PreviewToken != nil {
-			return nil, invalid("initialIdentity")
-		}
-	default:
-		return nil, invalid("initialIdentity")
-	}
 	u, g, err := a.service.CreateUser(ctx, m, inbound.Create{
-		Username: r.Username, DisplayName: r.DisplayName, Role: role, Email: r.GetEmail(), Phone: r.GetPhone()})
+		Username: r.Username, DisplayName: r.DisplayName, Email: r.GetEmail(), Phone: r.GetPhone()})
 	if err != nil {
 		return nil, err
 	}
@@ -197,15 +181,6 @@ func (a *adapter) DisableUser(ctx context.Context, r *api.DisableUserRequest) (*
 		return nil, err
 	}
 	return &api.DisableUserResponse{User: toUser(u)}, nil
-}
-func (a *adapter) SetPlatformAdmin(ctx context.Context, r *api.SetPlatformAdminRequest) (*api.SetPlatformAdminResponse, error) {
-	m := middleware.Meta(ctx)
-	m.Reason, m.PreviewToken = r.Change.Reason, r.Change.PreviewToken
-	u, err := a.service.SetPlatformAdmin(ctx, m, r.Id, r.Change.ExpectedVersion, r.Change.Enabled)
-	if err != nil {
-		return nil, err
-	}
-	return &api.SetPlatformAdminResponse{User: toUser(u)}, nil
 }
 func (a *adapter) ResetPassword(ctx context.Context, r *api.ResetPasswordRequest) (*api.ResetPasswordResponse, error) {
 	m := middleware.Meta(ctx)

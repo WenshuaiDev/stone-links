@@ -9,6 +9,9 @@ async function select(page: Page, title: string) {
   await page.goto('/system/grants/new')
   await page.getByRole('checkbox', { name: /viewer002/ }).check()
   await button(page, '下一步，选择角色').click()
+  const search = page.getByRole('searchbox', { name: '搜索角色' })
+  await search.fill(title)
+  await search.press('Enter')
   await page.getByRole('radio', { name: title, exact: true }).check()
   await button(page, '下一步，配置范围').click()
 }

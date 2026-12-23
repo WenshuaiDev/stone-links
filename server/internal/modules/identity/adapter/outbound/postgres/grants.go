@@ -2,17 +2,37 @@ package postgres
 
 import (
 	"encoding/json"
+	"slices"
+	"strings"
+
+	"stone-links/server/internal/access"
 	"stone-links/server/internal/modules/identity/domain"
 	out "stone-links/server/internal/modules/identity/port/outbound"
-	"strings"
 )
 
 func (t transaction) Grants(q out.GrantQuery) ([]domain.GrantRecord, int64, error) {
+	return t.readGrants(q, nil)
+}
+
+func (t transaction) readGrants(q out.GrantQuery, candidates []domain.GrantRecord) ([]domain.GrantRecord, int64, error) {
+	if q.Subjects != nil && len(q.Subjects) == 0 {
+		return nil, 0, nil
+	}
 	sql := " FROM grants g JOIN roles r ON r.id=g.role_id LEFT JOIN users u ON g.user_id=u.id WHERE TRUE"
 	args := []any{}
 	add := func(expr string, v any) { sql += " AND " + expr; args = append(args, v) }
+	if len(candidates) != 0 {
+		keys := make([][]any, len(candidates))
+		for i, g := range candidates {
+			keys[i] = []any{g.Role.ID, strings.TrimPrefix(g.Subject.Kind, "SUBJECT_KIND_"), g.Subject.Issuer, g.Subject.ID}
+		}
+		add("g.status<>'REVOKED' AND (g.role_id,g.subject_kind,g.issuer,g.subject_id) IN ?", keys)
+	}
 	if q.ID != "" {
 		add("g.id=?", q.ID)
+	}
+	if q.IDs != nil {
+		add("g.id=ANY(?::uuid[])", "{"+strings.Join(q.IDs, ",")+"}")
 	}
 	if q.RoleID != "" {
 		add("g.role_id=?", q.RoleID)
@@ -22,6 +42,13 @@ func (t transaction) Grants(q out.GrantQuery) ([]domain.GrantRecord, int64, erro
 	}
 	if q.RoleIDs != nil {
 		add("g.role_id=ANY(?::uuid[])", "{"+strings.Join(q.RoleIDs, ",")+"}")
+	}
+	if q.Subjects != nil {
+		keys := make([][]any, len(q.Subjects))
+		for i, s := range q.Subjects {
+			keys[i] = []any{strings.TrimPrefix(s.Kind, "SUBJECT_KIND_"), s.Issuer, s.ID}
+		}
+		add("(g.subject_kind,g.issuer,g.subject_id) IN ?", keys)
 	}
 	if q.Status != "" {
 		add("g.status=?", strings.TrimPrefix(q.Status, "GRANT_STATUS_"))
@@ -49,10 +76,13 @@ func (t transaction) Grants(q out.GrantQuery) ([]domain.GrantRecord, int64, erro
 		add("g.status='ACTIVE' AND (g.valid_until IS NULL OR g.valid_until>?)", q.At)
 	}
 	if q.Module != "" {
-		add("EXISTS (SELECT 1 FROM grant_scope_groups x JOIN permissions p ON p.id=x.permission_id WHERE x.grant_id=g.id AND p.module=?)", q.Module)
+		add("EXISTS (SELECT 1 FROM role_permissions x JOIN permissions p ON p.id=x.permission_id WHERE x.role_id=g.role_id AND x.introduced_version<=g.accepted_role_version AND x.retired_at IS NULL AND p.status='ACTIVE' AND p.module=?)", q.Module)
 	}
 	if q.ScopeCode != "" {
-		add("EXISTS (SELECT 1 FROM grant_scope_groups x JOIN grant_scope_conditions c ON x.id=c.group_id WHERE x.grant_id=g.id AND c.scope_code=?)", q.ScopeCode)
+		add(`EXISTS (SELECT 1 FROM grant_scope_groups x JOIN grant_scope_conditions c ON x.id=c.group_id
+ JOIN role_permissions rp ON rp.id=x.role_permission_id AND rp.retired_at IS NULL AND rp.introduced_version<=g.accepted_role_version
+ JOIN permissions p ON p.id=rp.permission_id AND p.status='ACTIVE'
+ WHERE x.grant_id=g.id AND c.scope_code=?)`, q.ScopeCode)
 	}
 	if q.Keyword != "" {
 		add("strpos(lower(concat_ws(' ',r.name,u.username,u.display_name,g.subject_id,g.remark)),lower(?))>0", q.Keyword)
@@ -73,7 +103,13 @@ func (t transaction) Grants(q out.GrantQuery) ([]domain.GrantRecord, int64, erro
 	}
 	columns := `SELECT g.id,'SUBJECT_KIND_'||g.subject_kind,g.issuer,g.subject_id,coalesce(u.display_name||'（'||u.username||'）',''),
  coalesce(u.password_hash IS NOT NULL AND u.status='USER_STATUS_ENABLED',false),coalesce(u.auth_version,0),r.id,r.code,r.name,'ROLE_STATUS_'||r.status,
- 'GRANT_KIND_'||g.kind,'GRANT_STATUS_'||g.status,g.version,g.valid_from,g.valid_until,coalesce(g.created_by::text,''),g.created_at,g.updated_at,coalesce(g.revoked_by::text,''),g.revoked_at,g.remark,coalesce(g.batch_id::text,'')`
+ g.accepted_role_version,r.version,'GRANT_STATUS_'||g.status,g.version,g.valid_from,g.valid_until,coalesce(g.created_by::text,''),g.created_at,g.updated_at,coalesce(g.revoked_by::text,''),g.revoked_at,g.remark,coalesce(g.batch_id::text,'')`
+	if q.Current {
+		columns += ",false"
+	} else {
+		columns += `,EXISTS(SELECT 1 FROM role_permissions hp JOIN permissions h ON h.id=hp.permission_id
+   WHERE hp.role_id=g.role_id AND hp.retired_at>=g.created_at AND hp.introduced_version<=g.accepted_role_version AND h.risk_level='PROTECTED')`
+	}
 	rows, err := t.db.Raw(columns+sql, args...).Rows()
 	if err != nil {
 		return nil, 0, dbError(err)
@@ -85,7 +121,7 @@ func (t transaction) Grants(q out.GrantQuery) ([]domain.GrantRecord, int64, erro
 	seen := map[string]bool{}
 	for rows.Next() {
 		var g domain.GrantRecord
-		err = rows.Scan(&g.ID, &g.Subject.Kind, &g.Subject.Issuer, &g.Subject.ID, &g.Subject.Label, &g.Subject.Available, &g.Subject.AuthVersion, &g.Role.ID, &g.Role.Code, &g.Role.Name, &g.RoleStatus, &g.Kind, &g.Status, &g.Version, &g.ValidFrom, &g.ValidUntil, &g.CreatedBy, &g.CreatedAt, &g.UpdatedAt, &g.RevokedBy, &g.RevokedAt, &g.Remark, &g.BatchID)
+		err = rows.Scan(&g.ID, &g.Subject.Kind, &g.Subject.Issuer, &g.Subject.ID, &g.Subject.Label, &g.Subject.Available, &g.Subject.AuthVersion, &g.Role.ID, &g.Role.Code, &g.Role.Name, &g.RoleStatus, &g.AcceptedRoleVersion, &g.CurrentRoleVersion, &g.Status, &g.Version, &g.ValidFrom, &g.ValidUntil, &g.CreatedBy, &g.CreatedAt, &g.UpdatedAt, &g.RevokedBy, &g.RevokedAt, &g.Remark, &g.BatchID, &g.Protected)
 		if err != nil {
 			return nil, 0, dbError(err)
 		}
@@ -93,10 +129,8 @@ func (t transaction) Grants(q out.GrantQuery) ([]domain.GrantRecord, int64, erro
 			roles = append(roles, g.Role.ID)
 			seen[g.Role.ID] = true
 		}
-		if g.Kind == domain.CustomGrant {
-			indexes[g.ID] = len(records)
-			ids = append(ids, g.ID)
-		}
+		indexes[g.ID] = len(records)
+		ids = append(ids, g.ID)
 		records = append(records, g)
 	}
 	if rows.Err() != nil {
@@ -108,14 +142,23 @@ func (t transaction) Grants(q out.GrantQuery) ([]domain.GrantRecord, int64, erro
 	if len(ids) == 0 {
 		return records, total, nil
 	}
-	links, e := t.Associations(roles)
+	links, e := t.associations(roles)
 	if e != nil {
 		return nil, 0, e
 	}
 	for i := range records {
-		records[i].Current = links[records[i].Role.ID]
+		g := &records[i]
+		a := links[g.Role.ID]
+		g.Current = a.ids
+		g.Introduced = a.versions
+		g.Protected = g.Protected || a.protected
+		for _, code := range a.globals {
+			if a.versions[code] <= g.AcceptedRoleVersion {
+				g.Bindings = append(g.Bindings, domain.Binding{PermissionCode: code, Generation: a.ids[code], Mode: domain.Global, Groups: []domain.Group{}})
+			}
+		}
 	}
-	rows, err = t.db.Raw(`SELECT x.grant_id,x.id,x.role_permission_id,p.code,'BINDING_MODE_'||x.mode,coalesce(c.scope_code,''),coalesce(c.scope_version,0),coalesce(c.parameters,'{}'::jsonb)
+	rows, err = t.db.Raw(`SELECT x.grant_id,x.id,x.role_permission_id,p.code,coalesce(c.scope_code,''),coalesce(c.scope_version,0),coalesce(c.parameters,'{}'::jsonb)
  FROM grant_scope_groups x JOIN permissions p ON x.permission_id=p.id LEFT JOIN grant_scope_conditions c ON c.group_id=x.id
  WHERE x.grant_id=ANY(?::uuid[]) ORDER BY x.grant_id,p.code,x.position,c.position`, "{"+strings.Join(ids, ",")+"}").Rows()
 	if err != nil {
@@ -123,19 +166,19 @@ func (t transaction) Grants(q out.GrantQuery) ([]domain.GrantRecord, int64, erro
 	}
 	defer rows.Close()
 	for rows.Next() {
-		var grant, group, generation, code, mode string
+		var grant, group, generation, code string
 		var c domain.Condition
 		var params []byte
-		if err = rows.Scan(&grant, &group, &generation, &code, &mode, &c.ScopeCode, &c.ScopeVersion, &params); err != nil {
+		if err = rows.Scan(&grant, &group, &generation, &code, &c.ScopeCode, &c.ScopeVersion, &params); err != nil {
 			return nil, 0, dbError(err)
 		}
 		g := &records[indexes[grant]]
-		if n := len(g.Bindings); n == 0 || g.Bindings[n-1].PermissionCode != code {
-			g.Bindings = append(g.Bindings, domain.Binding{PermissionCode: code, Generation: generation, Mode: mode})
-		}
-		if mode == domain.Global {
-			g.Bindings[len(g.Bindings)-1].Groups = []domain.Group{}
+		g.Protected = g.Protected || c.ScopeCode == access.AllAccounts
+		if g.Current[code] != generation || g.Introduced[code] > g.AcceptedRoleVersion {
 			continue
+		}
+		if n := len(g.Bindings); n == 0 || g.Bindings[n-1].Generation != generation {
+			g.Bindings = append(g.Bindings, domain.Binding{PermissionCode: code, Generation: generation, Mode: domain.Scoped})
 		}
 		b := &g.Bindings[len(g.Bindings)-1]
 		if n := len(b.Groups); n == 0 || b.Groups[n-1].ID != group {
@@ -149,47 +192,42 @@ func (t transaction) Grants(q out.GrantQuery) ([]domain.GrantRecord, int64, erro
 			v.Conditions = append(v.Conditions, c)
 		}
 	}
+	for i := range records {
+		sortBindings(records[i].Bindings)
+	}
 	return records, total, dbError(rows.Err())
 }
-func bindingDigest(bindings []domain.Binding) string {
-	var gens []string
-	for _, b := range bindings {
-		gens = append(gens, b.Generation)
-	}
-	return domain.Digest([]any{bindings, gens})
+func sortBindings(bindings []domain.Binding) {
+	slices.SortFunc(bindings, func(a, b domain.Binding) int { return strings.Compare(a.PermissionCode, b.PermissionCode) })
 }
-func (t transaction) Duplicate(g domain.GrantRecord) (bool, error) {
-	var ids []string
-	err := t.db.Raw(`SELECT id FROM grants WHERE subject_kind=? AND issuer=? AND subject_id=? AND role_id=? AND
- id<>? AND status<>'REVOKED' AND normalized_binding_digest=? AND
- tstzrange(valid_from,valid_until,'[)') && tstzrange(?,?,'[)')`,
-		strings.TrimPrefix(g.Subject.Kind, "SUBJECT_KIND_"), g.Subject.Issuer, g.Subject.ID, g.Role.ID, g.ID, bindingDigest(g.Bindings), g.ValidFrom, g.ValidUntil).Scan(&ids).Error
-	if err != nil {
-		return false, dbError(err)
+
+// Never compare a stored fingerprint of a superseded role. Locking the
+// authorization state serializes inserts. Read the actual surviving generations
+// in bulk and compare their already normalized conditions and half-open windows.
+func (t transaction) Duplicate(grants []domain.GrantRecord) (bool, error) {
+	if len(grants) == 0 {
+		return false, nil
 	}
-	for _, id := range ids {
-		rows, _, err := t.Grants(out.GrantQuery{ID: id})
-		if err != nil {
-			return false, err
-		}
-		if len(rows) != 1 {
-			return false, domain.Fail("DEPENDENCY_UNAVAILABLE")
-		}
-		old := rows[0].Bindings
-		if len(old) != len(g.Bindings) {
-			continue
-		}
-		equal := true
-		for i, v := range old {
-			a, _ := json.Marshal(v)
-			b, _ := json.Marshal(g.Bindings[i])
-			if v.Generation != g.Bindings[i].Generation || string(a) != string(b) {
-				equal = false
-				break
+	records, _, err := t.readGrants(out.GrantQuery{}, grants)
+	if err != nil {
+		return false, err
+	}
+	grouped := make(map[domain.Subject][]domain.GrantRecord)
+	for _, g := range records {
+		grouped[g.Subject.Subject] = append(grouped[g.Subject.Subject], g)
+	}
+	for _, g := range grants {
+		bindings := slices.Clone(g.Bindings)
+		sortBindings(bindings)
+		for _, other := range grouped[g.Subject.Subject] {
+			if other.ID == g.ID || other.Role.ID != g.Role.ID ||
+				other.ValidUntil != nil && !g.ValidFrom.Before(*other.ValidUntil) ||
+				g.ValidUntil != nil && !other.ValidFrom.Before(*g.ValidUntil) {
+				continue
 			}
-		}
-		if equal {
-			return true, nil
+			if domain.Overlap(bindings, other.Bindings) {
+				return true, nil
+			}
 		}
 	}
 	return false, nil
@@ -201,14 +239,19 @@ func (t transaction) SaveGrant(g domain.GrantRecord, actor string, rebind bool) 
 		if g.Subject.Kind == domain.UserKind {
 			user = g.Subject.ID
 		}
-		e := t.db.Exec(`INSERT INTO grants(id,subject_kind,issuer,subject_id,user_id,role_id,kind,status,valid_from,valid_until,created_by,created_at,updated_by,updated_at,remark,normalized_binding_digest,batch_id)
- VALUES(?,?,?,?,?,?,'CUSTOM',?,?,?,?,?,?,?,?,?,?)`, g.ID, strings.TrimPrefix(g.Subject.Kind, "SUBJECT_KIND_"), g.Subject.Issuer, g.Subject.ID, user, g.Role.ID, status, g.ValidFrom, g.ValidUntil, actor, g.CreatedAt, actor, g.UpdatedAt, g.Remark, bindingDigest(g.Bindings), nullable(g.BatchID)).Error
+		e := t.db.Exec(`INSERT INTO grants(id,subject_kind,issuer,subject_id,user_id,role_id,accepted_role_version,status,valid_from,valid_until,created_by,created_at,updated_by,updated_at,remark,batch_id)
+ VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`, g.ID, strings.TrimPrefix(g.Subject.Kind, "SUBJECT_KIND_"), g.Subject.Issuer, g.Subject.ID, user, g.Role.ID, g.AcceptedRoleVersion, status, g.ValidFrom, g.ValidUntil, nullable(actor), g.CreatedAt, nullable(actor), g.UpdatedAt, g.Remark, nullable(g.BatchID)).Error
 		if e != nil {
 			return dbError(e)
 		}
 	} else {
-		r := t.db.Exec(`UPDATE grants SET status=?,valid_from=?,valid_until=?,version=?,updated_by=?,updated_at=?,remark=?,normalized_binding_digest=?,revoked_by=?,revoked_at=?,batch_id=coalesce(?,batch_id)
- WHERE id=? AND version=? AND kind='CUSTOM' AND status<>'REVOKED'`, status, g.ValidFrom, g.ValidUntil, g.Version, actor, g.UpdatedAt, g.Remark, bindingDigest(g.Bindings), nullable(g.RevokedBy), g.RevokedAt, nullable(g.BatchID), g.ID, g.Version-1)
+		if g.Subject.Kind == domain.UserKind {
+			if err := t.beforeChange(g.Subject.ID); err != nil {
+				return err
+			}
+		}
+		r := t.db.Exec(`UPDATE grants SET status=?,valid_from=?,valid_until=?,version=?,updated_by=?,updated_at=?,remark=?,accepted_role_version=CASE WHEN ? THEN ? ELSE accepted_role_version END,revoked_by=?,revoked_at=?,batch_id=coalesce(?,batch_id)
+ WHERE id=? AND version=? AND status<>'REVOKED'`, status, g.ValidFrom, g.ValidUntil, g.Version, actor, g.UpdatedAt, g.Remark, rebind, g.AcceptedRoleVersion, nullable(g.RevokedBy), g.RevokedAt, nullable(g.BatchID), g.ID, g.Version-1)
 		if r.Error != nil {
 			return dbError(r.Error)
 		}
@@ -226,15 +269,14 @@ func (t transaction) SaveGrant(g domain.GrantRecord, actor string, rebind bool) 
 		}
 	}
 	for _, b := range g.Bindings {
-		groups := b.Groups
 		if b.Mode == domain.Global {
-			groups = []domain.Group{{}}
+			continue
 		}
-		for i, group := range groups {
+		for i, group := range b.Groups {
 			var id string
-			err := t.db.Raw(`INSERT INTO grant_scope_groups(grant_id,role_id,role_permission_id,permission_id,mode,scope_domain,position)
- SELECT ?,rp.role_id,rp.id,rp.permission_id,?,p.scope_domain,? FROM role_permissions rp JOIN permissions p ON p.id=rp.permission_id
- WHERE rp.id=? AND rp.role_id=? AND rp.retired_at IS NULL AND p.status='ACTIVE' AND p.code=? RETURNING id`, g.ID, strings.TrimPrefix(b.Mode, "BINDING_MODE_"), i+1, b.Generation, g.Role.ID, b.PermissionCode).Row().Scan(&id)
+			err := t.db.Raw(`INSERT INTO grant_scope_groups(grant_id,role_id,role_permission_id,permission_id,scope_domain,position)
+ SELECT ?,rp.role_id,rp.id,rp.permission_id,p.scope_domain,? FROM role_permissions rp JOIN permissions p ON p.id=rp.permission_id
+ WHERE rp.id=? AND rp.role_id=? AND rp.retired_at IS NULL AND p.status='ACTIVE' AND p.code=? RETURNING id`, g.ID, i+1, b.Generation, g.Role.ID, b.PermissionCode).Row().Scan(&id)
 			if err != nil {
 				return dbError(err)
 			}

@@ -18,6 +18,7 @@ import (
 
 type key struct{}
 type trace struct {
+	cookie         string
 	meta           inbound.Meta
 	action, reason string
 	request        *http.Request
@@ -93,7 +94,7 @@ func (g Guard) Filter(validate func(*http.Request) error, encode ResponseError) 
 			ctx, cancel := context.WithTimeout(r.Context(), g.Budget)
 			defer cancel()
 			action, target := g.Route(r)
-			t := &trace{request: r, action: action, meta: inbound.Meta{Passive: r.Header.Get("X-Session-Refresh") == "passive", RequestID: uuid.NewString(), IP: g.source(r)}}
+			t := &trace{cookie: g.Cookie, request: r, action: action, meta: inbound.Meta{Passive: r.Header.Get("X-Session-Refresh") == "passive", RequestID: uuid.NewString(), IP: g.source(r)}}
 			r = r.WithContext(context.WithValue(ctx, key{}, t))
 			w.Header().Set("X-Request-Id", t.meta.RequestID)
 			w.Header().Set("Cache-Control", "no-store")
@@ -197,4 +198,11 @@ func SetModuleOperation(ctx context.Context, rpc string) {
 		t.action = rpc
 		t.entered = true
 	}
+}
+
+func SessionCookie(ctx context.Context) string {
+	if t, ok := ctx.Value(key{}).(*trace); ok {
+		return t.cookie
+	}
+	return ""
 }

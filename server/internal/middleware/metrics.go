@@ -51,7 +51,7 @@ func (m *Metrics) request(op string, code int, d time.Duration, reason string) {
 			m.failures = make(map[string]int64)
 		}
 		switch reason {
-		case "PREVIEW_STALE", "SCOPE_STALE", "SESSION_INVALID", "FORBIDDEN", "CSRF_REJECTED", "VERSION_EXHAUSTED", "VERSION_CONFLICT", "OUTCOME_UNKNOWN", "DEPENDENCY_UNAVAILABLE", "PROTECTED_OPERATION", "LAST_ADMIN":
+		case "PREVIEW_STALE", "SCOPE_STALE", "SESSION_INVALID", "FORBIDDEN", "CSRF_REJECTED", "VERSION_EXHAUSTED", "VERSION_CONFLICT", "OUTCOME_UNKNOWN", "DEPENDENCY_UNAVAILABLE", "PROTECTED_OPERATION", "LAST_MAINTAINER":
 			m.failures[reason]++
 		default:
 			m.failures["OTHER"]++

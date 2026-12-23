@@ -26,7 +26,7 @@ case "$1" in
     compose run "$2" --rm --no-deps -e CONFIRM_ENV -e ADMIN_ID -e CONFIRM_ID -e REASON server "$1" ;;
   sync-catalog)
     compose build server
-    compose run -T --rm --no-deps -e "RETIRE_MODULES=${RETIRE_MODULES:-}" catalog ;;
+    compose run -T --rm --no-deps -e "RETIRE_MODULES=${RETIRE_MODULES:-}" -e "RETIRE_ROLES=${RETIRE_ROLES:-}" catalog ;;
   status) compose ps; compose run --rm --no-deps -T server status ;;
   cleanup) compose run --rm --no-deps -T server "$1" ;;
   *) exit 2 ;;

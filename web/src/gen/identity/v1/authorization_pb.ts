@@ -7,7 +7,7 @@ import { enumDesc, fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf
 import { file_google_api_annotations } from "../../google/api/annotations_pb";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
 import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
-import type { GrantDraft, GrantVersion } from "./grant_pb";
+import type { GrantDraft, GrantValidity, GrantVersion } from "./grant_pb";
 import { file_identity_v1_grant } from "./grant_pb";
 import type { SubjectKind, SubjectRef, SubjectSummary } from "./permission_pb";
 import { file_identity_v1_permission } from "./permission_pb";
@@ -15,15 +15,13 @@ import type { RoleRef } from "./role_pb";
 import { file_identity_v1_role } from "./role_pb";
 import type { Condition, Parameters } from "./scope_pb";
 import { file_identity_v1_scope } from "./scope_pb";
-import type { InitialIdentity } from "./user_pb";
-import { file_identity_v1_user } from "./user_pb";
 import type { Message, UnknownEnum } from "@bufbuild/protobuf";
 
 /**
  * Describes the file identity/v1/authorization.proto.
  */
 export const file_identity_v1_authorization: GenFile = /*@__PURE__*/
-  fileDesc("Ch9pZGVudGl0eS92MS9hdXRob3JpemF0aW9uLnByb3RvEgtpZGVudGl0eS52MSLzAQoMQWNjZXNzU291cmNlEiIKBHJvbGUYASABKAsyFC5pZGVudGl0eS52MS5Sb2xlUmVmEhUKCGdyYW50X2lkGAIgASgJSACIAQESMwoKdmFsaWRfZnJvbRgDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBIAYgBARI0Cgt2YWxpZF91bnRpbBgEIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBIAogBARIRCglncm91cF9pZHMYBSADKAlCCwoJX2dyYW50X2lkQg0KC192YWxpZF9mcm9tQg4KDF92YWxpZF91bnRpbCKCAQoLQWNjZXNzR3JvdXASCgoCaWQYASABKAkSEAoIZ3JhbnRfaWQYAiABKAkSKgoKY29uZGl0aW9ucxgDIAMoCzIWLmlkZW50aXR5LnYxLkNvbmRpdGlvbhIUCgxkZXBlbmRlbmNpZXMYBCADKAkSEwoLZGVzY3JpcHRpb24YBSABKAkiwAEKDEFjY2Vzc0FjdGlvbhIMCgRjb2RlGAEgASgJEg4KBmRvbWFpbhgCIAEoCRInCghkZWNpc2lvbhgDIAEoDjIVLmlkZW50aXR5LnYxLkRlY2lzaW9uEigKBmdyb3VwcxgEIAMoCzIYLmlkZW50aXR5LnYxLkFjY2Vzc0dyb3VwEioKB3NvdXJjZXMYBSADKAsyGS5pZGVudGl0eS52MS5BY2Nlc3NTb3VyY2USEwoLbGltaXRhdGlvbnMYBiADKAkimgIKD0VmZmVjdGl2ZUFjY2VzcxIsCgdzdWJqZWN0GAEgASgLMhsuaWRlbnRpdHkudjEuU3ViamVjdFN1bW1hcnkSKQoFYXNfb2YYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEh0KFWF1dGhvcml6YXRpb25fdmVyc2lvbhgDIAEoAxIXCg9hY2Nlc3NfcmV2aXNpb24YBCABKAkSNwoObmV4dF9jaGFuZ2VfYXQYBSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wSACIAQESKgoHYWN0aW9ucxgGIAMoCzIZLmlkZW50aXR5LnYxLkFjY2Vzc0FjdGlvbkIRCg9fbmV4dF9jaGFuZ2VfYXQiJwoJVGFyZ2V0UmVmEg4KBmRvbWFpbhgBIAEoCRIKCgJpZBgCIAEoCSJECgxDb250ZXh0VmFsdWUSDAoEbmFtZRgBIAEoCRImCgV2YWx1ZRgCIAEoCzIXLmlkZW50aXR5LnYxLlBhcmFtZXRlcnMi6AEKCkluc3BlY3Rpb24SKQoFYXNfb2YYASABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEjEKCGRlY2lzaW9uGAIgASgOMh8uaWRlbnRpdHkudjEuSW5zcGVjdGlvbkRlY2lzaW9uEhQKDHJlYXNvbl9jb2RlcxgDIAMoCRIyCg9tYXRjaGVkX3NvdXJjZXMYBCADKAsyGS5pZGVudGl0eS52MS5BY2Nlc3NTb3VyY2USGQoRZmFpbGVkX2NvbmRpdGlvbnMYBSADKAkSFwoPYWNjZXNzX3JldmlzaW9uGAYgASgJIqICCgdQcmV2aWV3EhUKDXByZXZpZXdfdG9rZW4YASABKAkSLgoKZXhwaXJlc19hdBgCIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASHQoVYXV0aG9yaXphdGlvbl92ZXJzaW9uGAMgASgDEg0KBWFkZGVkGAQgAygJEg8KB3JlbW92ZWQYBSADKAkSGQoRYWZmZWN0ZWRfc3ViamVjdHMYBiABKAMSFwoPYWZmZWN0ZWRfZ3JhbnRzGAcgASgDEh0KEGFmZmVjdGVkX29iamVjdHMYCCABKANIAIgBARIQCgh3YXJuaW5ncxgJIAMoCRIXCg9yZXF1aXJlc19yZWJpbmQYCiADKAlCEwoRX2FmZmVjdGVkX29iamVjdHMivwEKEVByZXZpZXdDcmVhdGVVc2VyEhAKCHVzZXJuYW1lGAEgASgJEhQKDGRpc3BsYXlfbmFtZRgCIAEoCRI2ChBpbml0aWFsX2lkZW50aXR5GAMgASgOMhwuaWRlbnRpdHkudjEuSW5pdGlhbElkZW50aXR5EhIKBWVtYWlsGAQgASgJSACIAQESEgoFcGhvbmUYBSABKAlIAYgBARIOCgZyZWFzb24YBiABKAlCCAoGX2VtYWlsQggKBl9waG9uZSIzChdQcmV2aWV3RW5hYmxlVXNlckNoYW5nZRIYChBleHBlY3RlZF92ZXJzaW9uGAEgASgDIlUKEVByZXZpZXdFbmFibGVVc2VyEgoKAmlkGAEgASgJEjQKBmNoYW5nZRgCIAEoCzIkLmlkZW50aXR5LnYxLlByZXZpZXdFbmFibGVVc2VyQ2hhbmdlIloKHVByZXZpZXdTZXRQbGF0Zm9ybUFkbWluQ2hhbmdlEhgKEGV4cGVjdGVkX3ZlcnNpb24YASABKAMSDwoHZW5hYmxlZBgCIAEoCBIOCgZyZWFzb24YAyABKAkiYQoXUHJldmlld1NldFBsYXRmb3JtQWRtaW4SCgoCaWQYASABKAkSOgoGY2hhbmdlGAIgASgLMiouaWRlbnRpdHkudjEuUHJldmlld1NldFBsYXRmb3JtQWRtaW5DaGFuZ2UiZQofUHJldmlld1NldFJvbGVQZXJtaXNzaW9uc0NoYW5nZRIYChBleHBlY3RlZF92ZXJzaW9uGAEgASgDEhgKEHBlcm1pc3Npb25fY29kZXMYAiADKAkSDgoGcmVhc29uGAMgASgJImUKGVByZXZpZXdTZXRSb2xlUGVybWlzc2lvbnMSCgoCaWQYASABKAkSPAoGY2hhbmdlGAIgASgLMiwuaWRlbnRpdHkudjEuUHJldmlld1NldFJvbGVQZXJtaXNzaW9uc0NoYW5nZSJDChdQcmV2aWV3RW5hYmxlUm9sZUNoYW5nZRIYChBleHBlY3RlZF92ZXJzaW9uGAEgASgDEg4KBnJlYXNvbhgCIAEoCSJVChFQcmV2aWV3RW5hYmxlUm9sZRIKCgJpZBgBIAEoCRI0CgZjaGFuZ2UYAiABKAsyJC5pZGVudGl0eS52MS5QcmV2aWV3RW5hYmxlUm9sZUNoYW5nZSJEChhQcmV2aWV3RGlzYWJsZVJvbGVDaGFuZ2USGAoQZXhwZWN0ZWRfdmVyc2lvbhgBIAEoAxIOCgZyZWFzb24YAiABKAkiVwoSUHJldmlld0Rpc2FibGVSb2xlEgoKAmlkGAEgASgJEjUKBmNoYW5nZRgCIAEoCzIlLmlkZW50aXR5LnYxLlByZXZpZXdEaXNhYmxlUm9sZUNoYW5nZSJDChdQcmV2aWV3RGVsZXRlUm9sZUNoYW5nZRIYChBleHBlY3RlZF92ZXJzaW9uGAEgASgDEg4KBnJlYXNvbhgCIAEoCSJVChFQcmV2aWV3RGVsZXRlUm9sZRIKCgJpZBgBIAEoCRI0CgZjaGFuZ2UYAiABKAsyJC5pZGVudGl0eS52MS5QcmV2aWV3RGVsZXRlUm9sZUNoYW5nZSJ2ChJQcmV2aWV3Q3JlYXRlR3JhbnQSKAoHc3ViamVjdBgBIAEoCzIXLmlkZW50aXR5LnYxLlN1YmplY3RSZWYSJgoFZHJhZnQYAiABKAsyFy5pZGVudGl0eS52MS5HcmFudERyYWZ0Eg4KBnJlYXNvbhgDIAEoCSJ9ChhQcmV2aWV3QmF0Y2hDcmVhdGVHcmFudHMSKQoIc3ViamVjdHMYASADKAsyFy5pZGVudGl0eS52MS5TdWJqZWN0UmVmEiYKBWRyYWZ0GAIgASgLMhcuaWRlbnRpdHkudjEuR3JhbnREcmFmdBIOCgZyZWFzb24YAyABKAkibQoZUHJldmlld1JlcGxhY2VHcmFudENoYW5nZRIYChBleHBlY3RlZF92ZXJzaW9uGAEgASgDEiYKBWRyYWZ0GAIgASgLMhcuaWRlbnRpdHkudjEuR3JhbnREcmFmdBIOCgZyZWFzb24YAyABKAkiWQoTUHJldmlld1JlcGxhY2VHcmFudBIKCgJpZBgBIAEoCRI2CgZjaGFuZ2UYAiABKAsyJi5pZGVudGl0eS52MS5QcmV2aWV3UmVwbGFjZUdyYW50Q2hhbmdlIkUKGVByZXZpZXdTdXNwZW5kR3JhbnRDaGFuZ2USGAoQZXhwZWN0ZWRfdmVyc2lvbhgBIAEoAxIOCgZyZWFzb24YAiABKAkiWQoTUHJldmlld1N1c3BlbmRHcmFudBIKCgJpZBgBIAEoCRI2CgZjaGFuZ2UYAiABKAsyJi5pZGVudGl0eS52MS5QcmV2aWV3U3VzcGVuZEdyYW50Q2hhbmdlIkQKGFByZXZpZXdSZXN1bWVHcmFudENoYW5nZRIYChBleHBlY3RlZF92ZXJzaW9uGAEgASgDEg4KBnJlYXNvbhgCIAEoCSJXChJQcmV2aWV3UmVzdW1lR3JhbnQSCgoCaWQYASABKAkSNQoGY2hhbmdlGAIgASgLMiUuaWRlbnRpdHkudjEuUHJldmlld1Jlc3VtZUdyYW50Q2hhbmdlIkQKGFByZXZpZXdSZXZva2VHcmFudENoYW5nZRIYChBleHBlY3RlZF92ZXJzaW9uGAEgASgDEg4KBnJlYXNvbhgCIAEoCSJXChJQcmV2aWV3UmV2b2tlR3JhbnQSCgoCaWQYASABKAkSNQoGY2hhbmdlGAIgASgLMiUuaWRlbnRpdHkudjEuUHJldmlld1Jldm9rZUdyYW50Q2hhbmdlIlQKGFByZXZpZXdCYXRjaFJldm9rZUdyYW50cxIoCgVpdGVtcxgBIAMoCzIZLmlkZW50aXR5LnYxLkdyYW50VmVyc2lvbhIOCgZyZWFzb24YAiABKAkingcKFFByZXZpZXdDaGFuZ2VSZXF1ZXN0Ei8KCW9wZXJhdGlvbhgBIAEoDjIcLmlkZW50aXR5LnYxLkNoYW5nZU9wZXJhdGlvbhI1CgtjcmVhdGVfdXNlchgCIAEoCzIeLmlkZW50aXR5LnYxLlByZXZpZXdDcmVhdGVVc2VySAASNQoLZW5hYmxlX3VzZXIYAyABKAsyHi5pZGVudGl0eS52MS5QcmV2aWV3RW5hYmxlVXNlckgAEkIKEnNldF9wbGF0Zm9ybV9hZG1pbhgEIAEoCzIkLmlkZW50aXR5LnYxLlByZXZpZXdTZXRQbGF0Zm9ybUFkbWluSAASRgoUc2V0X3JvbGVfcGVybWlzc2lvbnMYBSABKAsyJi5pZGVudGl0eS52MS5QcmV2aWV3U2V0Um9sZVBlcm1pc3Npb25zSAASNQoLZW5hYmxlX3JvbGUYBiABKAsyHi5pZGVudGl0eS52MS5QcmV2aWV3RW5hYmxlUm9sZUgAEjcKDGRpc2FibGVfcm9sZRgHIAEoCzIfLmlkZW50aXR5LnYxLlByZXZpZXdEaXNhYmxlUm9sZUgAEjUKC2RlbGV0ZV9yb2xlGAggASgLMh4uaWRlbnRpdHkudjEuUHJldmlld0RlbGV0ZVJvbGVIABI3CgxjcmVhdGVfZ3JhbnQYCSABKAsyHy5pZGVudGl0eS52MS5QcmV2aWV3Q3JlYXRlR3JhbnRIABJEChNiYXRjaF9jcmVhdGVfZ3JhbnRzGAogASgLMiUuaWRlbnRpdHkudjEuUHJldmlld0JhdGNoQ3JlYXRlR3JhbnRzSAASOQoNcmVwbGFjZV9ncmFudBgLIAEoCzIgLmlkZW50aXR5LnYxLlByZXZpZXdSZXBsYWNlR3JhbnRIABI5Cg1zdXNwZW5kX2dyYW50GAwgASgLMiAuaWRlbnRpdHkudjEuUHJldmlld1N1c3BlbmRHcmFudEgAEjcKDHJlc3VtZV9ncmFudBgNIAEoCzIfLmlkZW50aXR5LnYxLlByZXZpZXdSZXN1bWVHcmFudEgAEjcKDHJldm9rZV9ncmFudBgOIAEoCzIfLmlkZW50aXR5LnYxLlByZXZpZXdSZXZva2VHcmFudEgAEkQKE2JhdGNoX3Jldm9rZV9ncmFudHMYDyABKAsyJS5pZGVudGl0eS52MS5QcmV2aWV3QmF0Y2hSZXZva2VHcmFudHNIAEIHCgVpbnB1dCI+ChVQcmV2aWV3Q2hhbmdlUmVzcG9uc2USJQoHcHJldmlldxgBIAEoCzIULmlkZW50aXR5LnYxLlByZXZpZXciGQoXR2V0TXlQZXJtaXNzaW9uc1JlcXVlc3QiSAoYR2V0TXlQZXJtaXNzaW9uc1Jlc3BvbnNlEiwKBmFjY2VzcxgBIAEoCzIcLmlkZW50aXR5LnYxLkVmZmVjdGl2ZUFjY2VzcyJsCh5HZXRFZmZlY3RpdmVQZXJtaXNzaW9uc1JlcXVlc3QSJgoEa2luZBgBIAEoDjIYLmlkZW50aXR5LnYxLlN1YmplY3RLaW5kEg4KBmlzc3VlchgCIAEoCRISCgpzdWJqZWN0X2lkGAMgASgJIk8KH0dldEVmZmVjdGl2ZVBlcm1pc3Npb25zUmVzcG9uc2USLAoGYWNjZXNzGAEgASgLMhwuaWRlbnRpdHkudjEuRWZmZWN0aXZlQWNjZXNzIsUBChRJbnNwZWN0QWNjZXNzUmVxdWVzdBIoCgdzdWJqZWN0GAEgASgLMhcuaWRlbnRpdHkudjEuU3ViamVjdFJlZhIXCg9wZXJtaXNzaW9uX2NvZGUYAiABKAkSLwoKdGFyZ2V0X3JlZhgDIAEoCzIWLmlkZW50aXR5LnYxLlRhcmdldFJlZkgAiAEBEioKB2NvbnRleHQYBCADKAsyGS5pZGVudGl0eS52MS5Db250ZXh0VmFsdWVCDQoLX3RhcmdldF9yZWYiRAoVSW5zcGVjdEFjY2Vzc1Jlc3BvbnNlEisKCmluc3BlY3Rpb24YASABKAsyFy5pZGVudGl0eS52MS5JbnNwZWN0aW9uKmgKCERlY2lzaW9uEhgKFERFQ0lTSU9OX1VOU1BFQ0lGSUVEEAASEQoNREVDSVNJT05fREVOWRABEhYKEkRFQ0lTSU9OX0FMTE9XX0FMTBACEhcKE0RFQ0lTSU9OX1JFU1RSSUNURUQQAyp2ChJJbnNwZWN0aW9uRGVjaXNpb24SIwofSU5TUEVDVElPTl9ERUNJU0lPTl9VTlNQRUNJRklFRBAAEhwKGElOU1BFQ1RJT05fREVDSVNJT05fREVOWRABEh0KGUlOU1BFQ1RJT05fREVDSVNJT05fQUxMT1cQAiq3BAoPQ2hhbmdlT3BlcmF0aW9uEiAKHENIQU5HRV9PUEVSQVRJT05fVU5TUEVDSUZJRUQQABIgChxDSEFOR0VfT1BFUkFUSU9OX0NSRUFURV9VU0VSEAESIAocQ0hBTkdFX09QRVJBVElPTl9FTkFCTEVfVVNFUhACEicKI0NIQU5HRV9PUEVSQVRJT05fU0VUX1BMQVRGT1JNX0FETUlOEAMSKQolQ0hBTkdFX09QRVJBVElPTl9TRVRfUk9MRV9QRVJNSVNTSU9OUxAEEiAKHENIQU5HRV9PUEVSQVRJT05fRU5BQkxFX1JPTEUQBRIhCh1DSEFOR0VfT1BFUkFUSU9OX0RJU0FCTEVfUk9MRRAGEiAKHENIQU5HRV9PUEVSQVRJT05fREVMRVRFX1JPTEUQBxIhCh1DSEFOR0VfT1BFUkFUSU9OX0NSRUFURV9HUkFOVBAIEigKJENIQU5HRV9PUEVSQVRJT05fQkFUQ0hfQ1JFQVRFX0dSQU5UUxAJEiIKHkNIQU5HRV9PUEVSQVRJT05fUkVQTEFDRV9HUkFOVBAKEiIKHkNIQU5HRV9PUEVSQVRJT05fU1VTUEVORF9HUkFOVBALEiEKHUNIQU5HRV9PUEVSQVRJT05fUkVTVU1FX0dSQU5UEAwSIQodQ0hBTkdFX09QRVJBVElPTl9SRVZPS0VfR1JBTlQQDRIoCiRDSEFOR0VfT1BFUkFUSU9OX0JBVENIX1JFVk9LRV9HUkFOVFMQDjLPBAoUQXV0aG9yaXphdGlvblNlcnZpY2USgAEKDVByZXZpZXdDaGFuZ2USIS5pZGVudGl0eS52MS5QcmV2aWV3Q2hhbmdlUmVxdWVzdBoiLmlkZW50aXR5LnYxLlByZXZpZXdDaGFuZ2VSZXNwb25zZSIogtPkkwIiOgEqIh0vYXBpL3YxL2F1dGhvcml6YXRpb24vcHJldmlldxKEAQoQR2V0TXlQZXJtaXNzaW9ucxIkLmlkZW50aXR5LnYxLkdldE15UGVybWlzc2lvbnNSZXF1ZXN0GiUuaWRlbnRpdHkudjEuR2V0TXlQZXJtaXNzaW9uc1Jlc3BvbnNlIiOC0+STAh0SGy9hcGkvdjEvYXV0aC9teS1wZXJtaXNzaW9ucxKpAQoXR2V0RWZmZWN0aXZlUGVybWlzc2lvbnMSKy5pZGVudGl0eS52MS5HZXRFZmZlY3RpdmVQZXJtaXNzaW9uc1JlcXVlc3QaLC5pZGVudGl0eS52MS5HZXRFZmZlY3RpdmVQZXJtaXNzaW9uc1Jlc3BvbnNlIjOC0+STAi0SKy9hcGkvdjEvYXV0aG9yaXphdGlvbi9lZmZlY3RpdmUtcGVybWlzc2lvbnMSgAEKDUluc3BlY3RBY2Nlc3MSIS5pZGVudGl0eS52MS5JbnNwZWN0QWNjZXNzUmVxdWVzdBoiLmlkZW50aXR5LnYxLkluc3BlY3RBY2Nlc3NSZXNwb25zZSIogtPkkwIiOgEqIh0vYXBpL3YxL2F1dGhvcml6YXRpb24vaW5zcGVjdEIvWi1zdG9uZS1saW5rcy9zZXJ2ZXIvZ2VuL2lkZW50aXR5L3YxO2lkZW50aXR5djFiBnByb3RvMw", [file_google_api_annotations, file_google_protobuf_timestamp, file_identity_v1_grant, file_identity_v1_permission, file_identity_v1_role, file_identity_v1_scope, file_identity_v1_user]);
+  fileDesc("Ch9pZGVudGl0eS92MS9hdXRob3JpemF0aW9uLnByb3RvEgtpZGVudGl0eS52MSLzAQoMQWNjZXNzU291cmNlEiIKBHJvbGUYASABKAsyFC5pZGVudGl0eS52MS5Sb2xlUmVmEhUKCGdyYW50X2lkGAIgASgJSACIAQESMwoKdmFsaWRfZnJvbRgDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBIAYgBARI0Cgt2YWxpZF91bnRpbBgEIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBIAogBARIRCglncm91cF9pZHMYBSADKAlCCwoJX2dyYW50X2lkQg0KC192YWxpZF9mcm9tQg4KDF92YWxpZF91bnRpbCKCAQoLQWNjZXNzR3JvdXASCgoCaWQYASABKAkSEAoIZ3JhbnRfaWQYAiABKAkSKgoKY29uZGl0aW9ucxgDIAMoCzIWLmlkZW50aXR5LnYxLkNvbmRpdGlvbhIUCgxkZXBlbmRlbmNpZXMYBCADKAkSEwoLZGVzY3JpcHRpb24YBSABKAkiwAEKDEFjY2Vzc0FjdGlvbhIMCgRjb2RlGAEgASgJEg4KBmRvbWFpbhgCIAEoCRInCghkZWNpc2lvbhgDIAEoDjIVLmlkZW50aXR5LnYxLkRlY2lzaW9uEigKBmdyb3VwcxgEIAMoCzIYLmlkZW50aXR5LnYxLkFjY2Vzc0dyb3VwEioKB3NvdXJjZXMYBSADKAsyGS5pZGVudGl0eS52MS5BY2Nlc3NTb3VyY2USEwoLbGltaXRhdGlvbnMYBiADKAkimgIKD0VmZmVjdGl2ZUFjY2VzcxIsCgdzdWJqZWN0GAEgASgLMhsuaWRlbnRpdHkudjEuU3ViamVjdFN1bW1hcnkSKQoFYXNfb2YYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEh0KFWF1dGhvcml6YXRpb25fdmVyc2lvbhgDIAEoAxIXCg9hY2Nlc3NfcmV2aXNpb24YBCABKAkSNwoObmV4dF9jaGFuZ2VfYXQYBSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wSACIAQESKgoHYWN0aW9ucxgGIAMoCzIZLmlkZW50aXR5LnYxLkFjY2Vzc0FjdGlvbkIRCg9fbmV4dF9jaGFuZ2VfYXQiJwoJVGFyZ2V0UmVmEg4KBmRvbWFpbhgBIAEoCRIKCgJpZBgCIAEoCSJECgxDb250ZXh0VmFsdWUSDAoEbmFtZRgBIAEoCRImCgV2YWx1ZRgCIAEoCzIXLmlkZW50aXR5LnYxLlBhcmFtZXRlcnMi6AEKCkluc3BlY3Rpb24SKQoFYXNfb2YYASABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEjEKCGRlY2lzaW9uGAIgASgOMh8uaWRlbnRpdHkudjEuSW5zcGVjdGlvbkRlY2lzaW9uEhQKDHJlYXNvbl9jb2RlcxgDIAMoCRIyCg9tYXRjaGVkX3NvdXJjZXMYBCADKAsyGS5pZGVudGl0eS52MS5BY2Nlc3NTb3VyY2USGQoRZmFpbGVkX2NvbmRpdGlvbnMYBSADKAkSFwoPYWNjZXNzX3JldmlzaW9uGAYgASgJItYCCgdQcmV2aWV3EhUKDXByZXZpZXdfdG9rZW4YASABKAkSLgoKZXhwaXJlc19hdBgCIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASHQoVYXV0aG9yaXphdGlvbl92ZXJzaW9uGAMgASgDEg0KBWFkZGVkGAQgAygJEg8KB3JlbW92ZWQYBSADKAkSGQoRYWZmZWN0ZWRfc3ViamVjdHMYBiABKAMSFwoPYWZmZWN0ZWRfZ3JhbnRzGAcgASgDEh0KEGFmZmVjdGVkX29iamVjdHMYCCABKANIAIgBARIQCgh3YXJuaW5ncxgJIAMoCRIXCg9yZXF1aXJlc19yZWJpbmQYCiADKAkSFwoPZWZmZWN0aXZlX2FkZGVkGAsgAygJEhkKEWVmZmVjdGl2ZV9yZW1vdmVkGAwgAygJQhMKEV9hZmZlY3RlZF9vYmplY3RzIjMKF1ByZXZpZXdFbmFibGVVc2VyQ2hhbmdlEhgKEGV4cGVjdGVkX3ZlcnNpb24YASABKAMiVQoRUHJldmlld0VuYWJsZVVzZXISCgoCaWQYASABKAkSNAoGY2hhbmdlGAIgASgLMiQuaWRlbnRpdHkudjEuUHJldmlld0VuYWJsZVVzZXJDaGFuZ2UiZQofUHJldmlld1NldFJvbGVQZXJtaXNzaW9uc0NoYW5nZRIYChBleHBlY3RlZF92ZXJzaW9uGAEgASgDEhgKEHBlcm1pc3Npb25fY29kZXMYAiADKAkSDgoGcmVhc29uGAMgASgJImUKGVByZXZpZXdTZXRSb2xlUGVybWlzc2lvbnMSCgoCaWQYASABKAkSPAoGY2hhbmdlGAIgASgLMiwuaWRlbnRpdHkudjEuUHJldmlld1NldFJvbGVQZXJtaXNzaW9uc0NoYW5nZSJDChdQcmV2aWV3RW5hYmxlUm9sZUNoYW5nZRIYChBleHBlY3RlZF92ZXJzaW9uGAEgASgDEg4KBnJlYXNvbhgCIAEoCSJVChFQcmV2aWV3RW5hYmxlUm9sZRIKCgJpZBgBIAEoCRI0CgZjaGFuZ2UYAiABKAsyJC5pZGVudGl0eS52MS5QcmV2aWV3RW5hYmxlUm9sZUNoYW5nZSJEChhQcmV2aWV3RGlzYWJsZVJvbGVDaGFuZ2USGAoQZXhwZWN0ZWRfdmVyc2lvbhgBIAEoAxIOCgZyZWFzb24YAiABKAkiVwoSUHJldmlld0Rpc2FibGVSb2xlEgoKAmlkGAEgASgJEjUKBmNoYW5nZRgCIAEoCzIlLmlkZW50aXR5LnYxLlByZXZpZXdEaXNhYmxlUm9sZUNoYW5nZSJDChdQcmV2aWV3RGVsZXRlUm9sZUNoYW5nZRIYChBleHBlY3RlZF92ZXJzaW9uGAEgASgDEg4KBnJlYXNvbhgCIAEoCSJVChFQcmV2aWV3RGVsZXRlUm9sZRIKCgJpZBgBIAEoCRI0CgZjaGFuZ2UYAiABKAsyJC5pZGVudGl0eS52MS5QcmV2aWV3RGVsZXRlUm9sZUNoYW5nZSJ2ChJQcmV2aWV3Q3JlYXRlR3JhbnQSKAoHc3ViamVjdBgBIAEoCzIXLmlkZW50aXR5LnYxLlN1YmplY3RSZWYSJgoFZHJhZnQYAiABKAsyFy5pZGVudGl0eS52MS5HcmFudERyYWZ0Eg4KBnJlYXNvbhgDIAEoCSJ9ChhQcmV2aWV3QmF0Y2hDcmVhdGVHcmFudHMSKQoIc3ViamVjdHMYASADKAsyFy5pZGVudGl0eS52MS5TdWJqZWN0UmVmEiYKBWRyYWZ0GAIgASgLMhcuaWRlbnRpdHkudjEuR3JhbnREcmFmdBIOCgZyZWFzb24YAyABKAkirgEKGVByZXZpZXdSZXBsYWNlR3JhbnRDaGFuZ2USGAoQZXhwZWN0ZWRfdmVyc2lvbhgBIAEoAxIoCgVkcmFmdBgCIAEoCzIXLmlkZW50aXR5LnYxLkdyYW50RHJhZnRIABIuCgh2YWxpZGl0eRgFIAEoCzIaLmlkZW50aXR5LnYxLkdyYW50VmFsaWRpdHlIABIOCgZyZWFzb24YAyABKAlCDQoLcmVwbGFjZW1lbnQiWQoTUHJldmlld1JlcGxhY2VHcmFudBIKCgJpZBgBIAEoCRI2CgZjaGFuZ2UYAiABKAsyJi5pZGVudGl0eS52MS5QcmV2aWV3UmVwbGFjZUdyYW50Q2hhbmdlIkUKGVByZXZpZXdTdXNwZW5kR3JhbnRDaGFuZ2USGAoQZXhwZWN0ZWRfdmVyc2lvbhgBIAEoAxIOCgZyZWFzb24YAiABKAkiWQoTUHJldmlld1N1c3BlbmRHcmFudBIKCgJpZBgBIAEoCRI2CgZjaGFuZ2UYAiABKAsyJi5pZGVudGl0eS52MS5QcmV2aWV3U3VzcGVuZEdyYW50Q2hhbmdlIkQKGFByZXZpZXdSZXN1bWVHcmFudENoYW5nZRIYChBleHBlY3RlZF92ZXJzaW9uGAEgASgDEg4KBnJlYXNvbhgCIAEoCSJXChJQcmV2aWV3UmVzdW1lR3JhbnQSCgoCaWQYASABKAkSNQoGY2hhbmdlGAIgASgLMiUuaWRlbnRpdHkudjEuUHJldmlld1Jlc3VtZUdyYW50Q2hhbmdlIkQKGFByZXZpZXdSZXZva2VHcmFudENoYW5nZRIYChBleHBlY3RlZF92ZXJzaW9uGAEgASgDEg4KBnJlYXNvbhgCIAEoCSJXChJQcmV2aWV3UmV2b2tlR3JhbnQSCgoCaWQYASABKAkSNQoGY2hhbmdlGAIgASgLMiUuaWRlbnRpdHkudjEuUHJldmlld1Jldm9rZUdyYW50Q2hhbmdlIlQKGFByZXZpZXdCYXRjaFJldm9rZUdyYW50cxIoCgVpdGVtcxgBIAMoCzIZLmlkZW50aXR5LnYxLkdyYW50VmVyc2lvbhIOCgZyZWFzb24YAiABKAkiowYKFFByZXZpZXdDaGFuZ2VSZXF1ZXN0Ei8KCW9wZXJhdGlvbhgBIAEoDjIcLmlkZW50aXR5LnYxLkNoYW5nZU9wZXJhdGlvbhI1CgtlbmFibGVfdXNlchgDIAEoCzIeLmlkZW50aXR5LnYxLlByZXZpZXdFbmFibGVVc2VySAASRgoUc2V0X3JvbGVfcGVybWlzc2lvbnMYBSABKAsyJi5pZGVudGl0eS52MS5QcmV2aWV3U2V0Um9sZVBlcm1pc3Npb25zSAASNQoLZW5hYmxlX3JvbGUYBiABKAsyHi5pZGVudGl0eS52MS5QcmV2aWV3RW5hYmxlUm9sZUgAEjcKDGRpc2FibGVfcm9sZRgHIAEoCzIfLmlkZW50aXR5LnYxLlByZXZpZXdEaXNhYmxlUm9sZUgAEjUKC2RlbGV0ZV9yb2xlGAggASgLMh4uaWRlbnRpdHkudjEuUHJldmlld0RlbGV0ZVJvbGVIABI3CgxjcmVhdGVfZ3JhbnQYCSABKAsyHy5pZGVudGl0eS52MS5QcmV2aWV3Q3JlYXRlR3JhbnRIABJEChNiYXRjaF9jcmVhdGVfZ3JhbnRzGAogASgLMiUuaWRlbnRpdHkudjEuUHJldmlld0JhdGNoQ3JlYXRlR3JhbnRzSAASOQoNcmVwbGFjZV9ncmFudBgLIAEoCzIgLmlkZW50aXR5LnYxLlByZXZpZXdSZXBsYWNlR3JhbnRIABI5Cg1zdXNwZW5kX2dyYW50GAwgASgLMiAuaWRlbnRpdHkudjEuUHJldmlld1N1c3BlbmRHcmFudEgAEjcKDHJlc3VtZV9ncmFudBgNIAEoCzIfLmlkZW50aXR5LnYxLlByZXZpZXdSZXN1bWVHcmFudEgAEjcKDHJldm9rZV9ncmFudBgOIAEoCzIfLmlkZW50aXR5LnYxLlByZXZpZXdSZXZva2VHcmFudEgAEkQKE2JhdGNoX3Jldm9rZV9ncmFudHMYDyABKAsyJS5pZGVudGl0eS52MS5QcmV2aWV3QmF0Y2hSZXZva2VHcmFudHNIAEIHCgVpbnB1dCI+ChVQcmV2aWV3Q2hhbmdlUmVzcG9uc2USJQoHcHJldmlldxgBIAEoCzIULmlkZW50aXR5LnYxLlByZXZpZXciGQoXR2V0TXlQZXJtaXNzaW9uc1JlcXVlc3QiSAoYR2V0TXlQZXJtaXNzaW9uc1Jlc3BvbnNlEiwKBmFjY2VzcxgBIAEoCzIcLmlkZW50aXR5LnYxLkVmZmVjdGl2ZUFjY2VzcyJsCh5HZXRFZmZlY3RpdmVQZXJtaXNzaW9uc1JlcXVlc3QSJgoEa2luZBgBIAEoDjIYLmlkZW50aXR5LnYxLlN1YmplY3RLaW5kEg4KBmlzc3VlchgCIAEoCRISCgpzdWJqZWN0X2lkGAMgASgJIk8KH0dldEVmZmVjdGl2ZVBlcm1pc3Npb25zUmVzcG9uc2USLAoGYWNjZXNzGAEgASgLMhwuaWRlbnRpdHkudjEuRWZmZWN0aXZlQWNjZXNzIsUBChRJbnNwZWN0QWNjZXNzUmVxdWVzdBIoCgdzdWJqZWN0GAEgASgLMhcuaWRlbnRpdHkudjEuU3ViamVjdFJlZhIXCg9wZXJtaXNzaW9uX2NvZGUYAiABKAkSLwoKdGFyZ2V0X3JlZhgDIAEoCzIWLmlkZW50aXR5LnYxLlRhcmdldFJlZkgAiAEBEioKB2NvbnRleHQYBCADKAsyGS5pZGVudGl0eS52MS5Db250ZXh0VmFsdWVCDQoLX3RhcmdldF9yZWYiRAoVSW5zcGVjdEFjY2Vzc1Jlc3BvbnNlEisKCmluc3BlY3Rpb24YASABKAsyFy5pZGVudGl0eS52MS5JbnNwZWN0aW9uKmgKCERlY2lzaW9uEhgKFERFQ0lTSU9OX1VOU1BFQ0lGSUVEEAASEQoNREVDSVNJT05fREVOWRABEhYKEkRFQ0lTSU9OX0FMTE9XX0FMTBACEhcKE0RFQ0lTSU9OX1JFU1RSSUNURUQQAyp2ChJJbnNwZWN0aW9uRGVjaXNpb24SIwofSU5TUEVDVElPTl9ERUNJU0lPTl9VTlNQRUNJRklFRBAAEhwKGElOU1BFQ1RJT05fREVDSVNJT05fREVOWRABEh0KGUlOU1BFQ1RJT05fREVDSVNJT05fQUxMT1cQAirsAwoPQ2hhbmdlT3BlcmF0aW9uEiAKHENIQU5HRV9PUEVSQVRJT05fVU5TUEVDSUZJRUQQABIgChxDSEFOR0VfT1BFUkFUSU9OX0VOQUJMRV9VU0VSEAISKQolQ0hBTkdFX09QRVJBVElPTl9TRVRfUk9MRV9QRVJNSVNTSU9OUxAEEiAKHENIQU5HRV9PUEVSQVRJT05fRU5BQkxFX1JPTEUQBRIhCh1DSEFOR0VfT1BFUkFUSU9OX0RJU0FCTEVfUk9MRRAGEiAKHENIQU5HRV9PUEVSQVRJT05fREVMRVRFX1JPTEUQBxIhCh1DSEFOR0VfT1BFUkFUSU9OX0NSRUFURV9HUkFOVBAIEigKJENIQU5HRV9PUEVSQVRJT05fQkFUQ0hfQ1JFQVRFX0dSQU5UUxAJEiIKHkNIQU5HRV9PUEVSQVRJT05fUkVQTEFDRV9HUkFOVBAKEiIKHkNIQU5HRV9PUEVSQVRJT05fU1VTUEVORF9HUkFOVBALEiEKHUNIQU5HRV9PUEVSQVRJT05fUkVTVU1FX0dSQU5UEAwSIQodQ0hBTkdFX09QRVJBVElPTl9SRVZPS0VfR1JBTlQQDRIoCiRDSEFOR0VfT1BFUkFUSU9OX0JBVENIX1JFVk9LRV9HUkFOVFMQDjLPBAoUQXV0aG9yaXphdGlvblNlcnZpY2USgAEKDVByZXZpZXdDaGFuZ2USIS5pZGVudGl0eS52MS5QcmV2aWV3Q2hhbmdlUmVxdWVzdBoiLmlkZW50aXR5LnYxLlByZXZpZXdDaGFuZ2VSZXNwb25zZSIogtPkkwIiOgEqIh0vYXBpL3YxL2F1dGhvcml6YXRpb24vcHJldmlldxKEAQoQR2V0TXlQZXJtaXNzaW9ucxIkLmlkZW50aXR5LnYxLkdldE15UGVybWlzc2lvbnNSZXF1ZXN0GiUuaWRlbnRpdHkudjEuR2V0TXlQZXJtaXNzaW9uc1Jlc3BvbnNlIiOC0+STAh0SGy9hcGkvdjEvYXV0aC9teS1wZXJtaXNzaW9ucxKpAQoXR2V0RWZmZWN0aXZlUGVybWlzc2lvbnMSKy5pZGVudGl0eS52MS5HZXRFZmZlY3RpdmVQZXJtaXNzaW9uc1JlcXVlc3QaLC5pZGVudGl0eS52MS5HZXRFZmZlY3RpdmVQZXJtaXNzaW9uc1Jlc3BvbnNlIjOC0+STAi0SKy9hcGkvdjEvYXV0aG9yaXphdGlvbi9lZmZlY3RpdmUtcGVybWlzc2lvbnMSgAEKDUluc3BlY3RBY2Nlc3MSIS5pZGVudGl0eS52MS5JbnNwZWN0QWNjZXNzUmVxdWVzdBoiLmlkZW50aXR5LnYxLkluc3BlY3RBY2Nlc3NSZXNwb25zZSIogtPkkwIiOgEqIh0vYXBpL3YxL2F1dGhvcml6YXRpb24vaW5zcGVjdEIvWi1zdG9uZS1saW5rcy9zZXJ2ZXIvZ2VuL2lkZW50aXR5L3YxO2lkZW50aXR5djFiBnByb3RvMw", [file_google_api_annotations, file_google_protobuf_timestamp, file_identity_v1_grant, file_identity_v1_permission, file_identity_v1_role, file_identity_v1_scope]);
 
 /**
  * @generated from message identity.v1.AccessSource
@@ -322,6 +320,16 @@ export type Preview = Message<"identity.v1.Preview"> & {
    * @generated from field: repeated string requires_rebind = 10;
    */
   requiresRebind: string[];
+
+  /**
+   * @generated from field: repeated string effective_added = 11;
+   */
+  effectiveAdded: string[];
+
+  /**
+   * @generated from field: repeated string effective_removed = 12;
+   */
+  effectiveRemoved: string[];
 };
 
 /**
@@ -330,48 +338,6 @@ export type Preview = Message<"identity.v1.Preview"> & {
  */
 export const PreviewSchema: GenMessage<Preview> = /*@__PURE__*/
   messageDesc(file_identity_v1_authorization, 7);
-
-/**
- * @generated from message identity.v1.PreviewCreateUser
- */
-export type PreviewCreateUser = Message<"identity.v1.PreviewCreateUser"> & {
-  /**
-   * @generated from field: string username = 1;
-   */
-  username: string;
-
-  /**
-   * @generated from field: string display_name = 2;
-   */
-  displayName: string;
-
-  /**
-   * @generated from field: identity.v1.InitialIdentity initial_identity = 3;
-   */
-  initialIdentity: InitialIdentity;
-
-  /**
-   * @generated from field: optional string email = 4;
-   */
-  email?: string | undefined;
-
-  /**
-   * @generated from field: optional string phone = 5;
-   */
-  phone?: string | undefined;
-
-  /**
-   * @generated from field: string reason = 6;
-   */
-  reason: string;
-};
-
-/**
- * Describes the message identity.v1.PreviewCreateUser.
- * Use `create(PreviewCreateUserSchema)` to create a new message.
- */
-export const PreviewCreateUserSchema: GenMessage<PreviewCreateUser> = /*@__PURE__*/
-  messageDesc(file_identity_v1_authorization, 8);
 
 /**
  * @generated from message identity.v1.PreviewEnableUserChange
@@ -388,7 +354,7 @@ export type PreviewEnableUserChange = Message<"identity.v1.PreviewEnableUserChan
  * Use `create(PreviewEnableUserChangeSchema)` to create a new message.
  */
 export const PreviewEnableUserChangeSchema: GenMessage<PreviewEnableUserChange> = /*@__PURE__*/
-  messageDesc(file_identity_v1_authorization, 9);
+  messageDesc(file_identity_v1_authorization, 8);
 
 /**
  * @generated from message identity.v1.PreviewEnableUser
@@ -410,56 +376,7 @@ export type PreviewEnableUser = Message<"identity.v1.PreviewEnableUser"> & {
  * Use `create(PreviewEnableUserSchema)` to create a new message.
  */
 export const PreviewEnableUserSchema: GenMessage<PreviewEnableUser> = /*@__PURE__*/
-  messageDesc(file_identity_v1_authorization, 10);
-
-/**
- * @generated from message identity.v1.PreviewSetPlatformAdminChange
- */
-export type PreviewSetPlatformAdminChange = Message<"identity.v1.PreviewSetPlatformAdminChange"> & {
-  /**
-   * @generated from field: int64 expected_version = 1;
-   */
-  expectedVersion: bigint;
-
-  /**
-   * @generated from field: bool enabled = 2;
-   */
-  enabled: boolean;
-
-  /**
-   * @generated from field: string reason = 3;
-   */
-  reason: string;
-};
-
-/**
- * Describes the message identity.v1.PreviewSetPlatformAdminChange.
- * Use `create(PreviewSetPlatformAdminChangeSchema)` to create a new message.
- */
-export const PreviewSetPlatformAdminChangeSchema: GenMessage<PreviewSetPlatformAdminChange> = /*@__PURE__*/
-  messageDesc(file_identity_v1_authorization, 11);
-
-/**
- * @generated from message identity.v1.PreviewSetPlatformAdmin
- */
-export type PreviewSetPlatformAdmin = Message<"identity.v1.PreviewSetPlatformAdmin"> & {
-  /**
-   * @generated from field: string id = 1;
-   */
-  id: string;
-
-  /**
-   * @generated from field: identity.v1.PreviewSetPlatformAdminChange change = 2;
-   */
-  change?: PreviewSetPlatformAdminChange | undefined;
-};
-
-/**
- * Describes the message identity.v1.PreviewSetPlatformAdmin.
- * Use `create(PreviewSetPlatformAdminSchema)` to create a new message.
- */
-export const PreviewSetPlatformAdminSchema: GenMessage<PreviewSetPlatformAdmin> = /*@__PURE__*/
-  messageDesc(file_identity_v1_authorization, 12);
+  messageDesc(file_identity_v1_authorization, 9);
 
 /**
  * @generated from message identity.v1.PreviewSetRolePermissionsChange
@@ -486,7 +403,7 @@ export type PreviewSetRolePermissionsChange = Message<"identity.v1.PreviewSetRol
  * Use `create(PreviewSetRolePermissionsChangeSchema)` to create a new message.
  */
 export const PreviewSetRolePermissionsChangeSchema: GenMessage<PreviewSetRolePermissionsChange> = /*@__PURE__*/
-  messageDesc(file_identity_v1_authorization, 13);
+  messageDesc(file_identity_v1_authorization, 10);
 
 /**
  * @generated from message identity.v1.PreviewSetRolePermissions
@@ -508,7 +425,7 @@ export type PreviewSetRolePermissions = Message<"identity.v1.PreviewSetRolePermi
  * Use `create(PreviewSetRolePermissionsSchema)` to create a new message.
  */
 export const PreviewSetRolePermissionsSchema: GenMessage<PreviewSetRolePermissions> = /*@__PURE__*/
-  messageDesc(file_identity_v1_authorization, 14);
+  messageDesc(file_identity_v1_authorization, 11);
 
 /**
  * @generated from message identity.v1.PreviewEnableRoleChange
@@ -530,7 +447,7 @@ export type PreviewEnableRoleChange = Message<"identity.v1.PreviewEnableRoleChan
  * Use `create(PreviewEnableRoleChangeSchema)` to create a new message.
  */
 export const PreviewEnableRoleChangeSchema: GenMessage<PreviewEnableRoleChange> = /*@__PURE__*/
-  messageDesc(file_identity_v1_authorization, 15);
+  messageDesc(file_identity_v1_authorization, 12);
 
 /**
  * @generated from message identity.v1.PreviewEnableRole
@@ -552,7 +469,7 @@ export type PreviewEnableRole = Message<"identity.v1.PreviewEnableRole"> & {
  * Use `create(PreviewEnableRoleSchema)` to create a new message.
  */
 export const PreviewEnableRoleSchema: GenMessage<PreviewEnableRole> = /*@__PURE__*/
-  messageDesc(file_identity_v1_authorization, 16);
+  messageDesc(file_identity_v1_authorization, 13);
 
 /**
  * @generated from message identity.v1.PreviewDisableRoleChange
@@ -574,7 +491,7 @@ export type PreviewDisableRoleChange = Message<"identity.v1.PreviewDisableRoleCh
  * Use `create(PreviewDisableRoleChangeSchema)` to create a new message.
  */
 export const PreviewDisableRoleChangeSchema: GenMessage<PreviewDisableRoleChange> = /*@__PURE__*/
-  messageDesc(file_identity_v1_authorization, 17);
+  messageDesc(file_identity_v1_authorization, 14);
 
 /**
  * @generated from message identity.v1.PreviewDisableRole
@@ -596,7 +513,7 @@ export type PreviewDisableRole = Message<"identity.v1.PreviewDisableRole"> & {
  * Use `create(PreviewDisableRoleSchema)` to create a new message.
  */
 export const PreviewDisableRoleSchema: GenMessage<PreviewDisableRole> = /*@__PURE__*/
-  messageDesc(file_identity_v1_authorization, 18);
+  messageDesc(file_identity_v1_authorization, 15);
 
 /**
  * @generated from message identity.v1.PreviewDeleteRoleChange
@@ -618,7 +535,7 @@ export type PreviewDeleteRoleChange = Message<"identity.v1.PreviewDeleteRoleChan
  * Use `create(PreviewDeleteRoleChangeSchema)` to create a new message.
  */
 export const PreviewDeleteRoleChangeSchema: GenMessage<PreviewDeleteRoleChange> = /*@__PURE__*/
-  messageDesc(file_identity_v1_authorization, 19);
+  messageDesc(file_identity_v1_authorization, 16);
 
 /**
  * @generated from message identity.v1.PreviewDeleteRole
@@ -640,7 +557,7 @@ export type PreviewDeleteRole = Message<"identity.v1.PreviewDeleteRole"> & {
  * Use `create(PreviewDeleteRoleSchema)` to create a new message.
  */
 export const PreviewDeleteRoleSchema: GenMessage<PreviewDeleteRole> = /*@__PURE__*/
-  messageDesc(file_identity_v1_authorization, 20);
+  messageDesc(file_identity_v1_authorization, 17);
 
 /**
  * @generated from message identity.v1.PreviewCreateGrant
@@ -667,7 +584,7 @@ export type PreviewCreateGrant = Message<"identity.v1.PreviewCreateGrant"> & {
  * Use `create(PreviewCreateGrantSchema)` to create a new message.
  */
 export const PreviewCreateGrantSchema: GenMessage<PreviewCreateGrant> = /*@__PURE__*/
-  messageDesc(file_identity_v1_authorization, 21);
+  messageDesc(file_identity_v1_authorization, 18);
 
 /**
  * @generated from message identity.v1.PreviewBatchCreateGrants
@@ -694,7 +611,7 @@ export type PreviewBatchCreateGrants = Message<"identity.v1.PreviewBatchCreateGr
  * Use `create(PreviewBatchCreateGrantsSchema)` to create a new message.
  */
 export const PreviewBatchCreateGrantsSchema: GenMessage<PreviewBatchCreateGrants> = /*@__PURE__*/
-  messageDesc(file_identity_v1_authorization, 22);
+  messageDesc(file_identity_v1_authorization, 19);
 
 /**
  * @generated from message identity.v1.PreviewReplaceGrantChange
@@ -706,9 +623,21 @@ export type PreviewReplaceGrantChange = Message<"identity.v1.PreviewReplaceGrant
   expectedVersion: bigint;
 
   /**
-   * @generated from field: identity.v1.GrantDraft draft = 2;
+   * @generated from oneof identity.v1.PreviewReplaceGrantChange.replacement
    */
-  draft?: GrantDraft | undefined;
+  replacement: {
+    /**
+     * @generated from field: identity.v1.GrantDraft draft = 2;
+     */
+    value: GrantDraft;
+    case: "draft";
+  } | {
+    /**
+     * @generated from field: identity.v1.GrantValidity validity = 5;
+     */
+    value: GrantValidity;
+    case: "validity";
+  } | { case: undefined; value?: undefined };
 
   /**
    * @generated from field: string reason = 3;
@@ -721,7 +650,7 @@ export type PreviewReplaceGrantChange = Message<"identity.v1.PreviewReplaceGrant
  * Use `create(PreviewReplaceGrantChangeSchema)` to create a new message.
  */
 export const PreviewReplaceGrantChangeSchema: GenMessage<PreviewReplaceGrantChange> = /*@__PURE__*/
-  messageDesc(file_identity_v1_authorization, 23);
+  messageDesc(file_identity_v1_authorization, 20);
 
 /**
  * @generated from message identity.v1.PreviewReplaceGrant
@@ -743,7 +672,7 @@ export type PreviewReplaceGrant = Message<"identity.v1.PreviewReplaceGrant"> & {
  * Use `create(PreviewReplaceGrantSchema)` to create a new message.
  */
 export const PreviewReplaceGrantSchema: GenMessage<PreviewReplaceGrant> = /*@__PURE__*/
-  messageDesc(file_identity_v1_authorization, 24);
+  messageDesc(file_identity_v1_authorization, 21);
 
 /**
  * @generated from message identity.v1.PreviewSuspendGrantChange
@@ -765,7 +694,7 @@ export type PreviewSuspendGrantChange = Message<"identity.v1.PreviewSuspendGrant
  * Use `create(PreviewSuspendGrantChangeSchema)` to create a new message.
  */
 export const PreviewSuspendGrantChangeSchema: GenMessage<PreviewSuspendGrantChange> = /*@__PURE__*/
-  messageDesc(file_identity_v1_authorization, 25);
+  messageDesc(file_identity_v1_authorization, 22);
 
 /**
  * @generated from message identity.v1.PreviewSuspendGrant
@@ -787,7 +716,7 @@ export type PreviewSuspendGrant = Message<"identity.v1.PreviewSuspendGrant"> & {
  * Use `create(PreviewSuspendGrantSchema)` to create a new message.
  */
 export const PreviewSuspendGrantSchema: GenMessage<PreviewSuspendGrant> = /*@__PURE__*/
-  messageDesc(file_identity_v1_authorization, 26);
+  messageDesc(file_identity_v1_authorization, 23);
 
 /**
  * @generated from message identity.v1.PreviewResumeGrantChange
@@ -809,7 +738,7 @@ export type PreviewResumeGrantChange = Message<"identity.v1.PreviewResumeGrantCh
  * Use `create(PreviewResumeGrantChangeSchema)` to create a new message.
  */
 export const PreviewResumeGrantChangeSchema: GenMessage<PreviewResumeGrantChange> = /*@__PURE__*/
-  messageDesc(file_identity_v1_authorization, 27);
+  messageDesc(file_identity_v1_authorization, 24);
 
 /**
  * @generated from message identity.v1.PreviewResumeGrant
@@ -831,7 +760,7 @@ export type PreviewResumeGrant = Message<"identity.v1.PreviewResumeGrant"> & {
  * Use `create(PreviewResumeGrantSchema)` to create a new message.
  */
 export const PreviewResumeGrantSchema: GenMessage<PreviewResumeGrant> = /*@__PURE__*/
-  messageDesc(file_identity_v1_authorization, 28);
+  messageDesc(file_identity_v1_authorization, 25);
 
 /**
  * @generated from message identity.v1.PreviewRevokeGrantChange
@@ -853,7 +782,7 @@ export type PreviewRevokeGrantChange = Message<"identity.v1.PreviewRevokeGrantCh
  * Use `create(PreviewRevokeGrantChangeSchema)` to create a new message.
  */
 export const PreviewRevokeGrantChangeSchema: GenMessage<PreviewRevokeGrantChange> = /*@__PURE__*/
-  messageDesc(file_identity_v1_authorization, 29);
+  messageDesc(file_identity_v1_authorization, 26);
 
 /**
  * @generated from message identity.v1.PreviewRevokeGrant
@@ -875,7 +804,7 @@ export type PreviewRevokeGrant = Message<"identity.v1.PreviewRevokeGrant"> & {
  * Use `create(PreviewRevokeGrantSchema)` to create a new message.
  */
 export const PreviewRevokeGrantSchema: GenMessage<PreviewRevokeGrant> = /*@__PURE__*/
-  messageDesc(file_identity_v1_authorization, 30);
+  messageDesc(file_identity_v1_authorization, 27);
 
 /**
  * @generated from message identity.v1.PreviewBatchRevokeGrants
@@ -897,7 +826,7 @@ export type PreviewBatchRevokeGrants = Message<"identity.v1.PreviewBatchRevokeGr
  * Use `create(PreviewBatchRevokeGrantsSchema)` to create a new message.
  */
 export const PreviewBatchRevokeGrantsSchema: GenMessage<PreviewBatchRevokeGrants> = /*@__PURE__*/
-  messageDesc(file_identity_v1_authorization, 31);
+  messageDesc(file_identity_v1_authorization, 28);
 
 /**
  * @generated from message identity.v1.PreviewChangeRequest
@@ -913,22 +842,10 @@ export type PreviewChangeRequest = Message<"identity.v1.PreviewChangeRequest"> &
    */
   input: {
     /**
-     * @generated from field: identity.v1.PreviewCreateUser create_user = 2;
-     */
-    value: PreviewCreateUser;
-    case: "createUser";
-  } | {
-    /**
      * @generated from field: identity.v1.PreviewEnableUser enable_user = 3;
      */
     value: PreviewEnableUser;
     case: "enableUser";
-  } | {
-    /**
-     * @generated from field: identity.v1.PreviewSetPlatformAdmin set_platform_admin = 4;
-     */
-    value: PreviewSetPlatformAdmin;
-    case: "setPlatformAdmin";
   } | {
     /**
      * @generated from field: identity.v1.PreviewSetRolePermissions set_role_permissions = 5;
@@ -1003,7 +920,7 @@ export type PreviewChangeRequest = Message<"identity.v1.PreviewChangeRequest"> &
  * Use `create(PreviewChangeRequestSchema)` to create a new message.
  */
 export const PreviewChangeRequestSchema: GenMessage<PreviewChangeRequest> = /*@__PURE__*/
-  messageDesc(file_identity_v1_authorization, 32);
+  messageDesc(file_identity_v1_authorization, 29);
 
 /**
  * @generated from message identity.v1.PreviewChangeResponse
@@ -1020,7 +937,7 @@ export type PreviewChangeResponse = Message<"identity.v1.PreviewChangeResponse">
  * Use `create(PreviewChangeResponseSchema)` to create a new message.
  */
 export const PreviewChangeResponseSchema: GenMessage<PreviewChangeResponse> = /*@__PURE__*/
-  messageDesc(file_identity_v1_authorization, 33);
+  messageDesc(file_identity_v1_authorization, 30);
 
 /**
  * @generated from message identity.v1.GetMyPermissionsRequest
@@ -1033,7 +950,7 @@ export type GetMyPermissionsRequest = Message<"identity.v1.GetMyPermissionsReque
  * Use `create(GetMyPermissionsRequestSchema)` to create a new message.
  */
 export const GetMyPermissionsRequestSchema: GenMessage<GetMyPermissionsRequest> = /*@__PURE__*/
-  messageDesc(file_identity_v1_authorization, 34);
+  messageDesc(file_identity_v1_authorization, 31);
 
 /**
  * @generated from message identity.v1.GetMyPermissionsResponse
@@ -1050,7 +967,7 @@ export type GetMyPermissionsResponse = Message<"identity.v1.GetMyPermissionsResp
  * Use `create(GetMyPermissionsResponseSchema)` to create a new message.
  */
 export const GetMyPermissionsResponseSchema: GenMessage<GetMyPermissionsResponse> = /*@__PURE__*/
-  messageDesc(file_identity_v1_authorization, 35);
+  messageDesc(file_identity_v1_authorization, 32);
 
 /**
  * @generated from message identity.v1.GetEffectivePermissionsRequest
@@ -1077,7 +994,7 @@ export type GetEffectivePermissionsRequest = Message<"identity.v1.GetEffectivePe
  * Use `create(GetEffectivePermissionsRequestSchema)` to create a new message.
  */
 export const GetEffectivePermissionsRequestSchema: GenMessage<GetEffectivePermissionsRequest> = /*@__PURE__*/
-  messageDesc(file_identity_v1_authorization, 36);
+  messageDesc(file_identity_v1_authorization, 33);
 
 /**
  * @generated from message identity.v1.GetEffectivePermissionsResponse
@@ -1094,7 +1011,7 @@ export type GetEffectivePermissionsResponse = Message<"identity.v1.GetEffectiveP
  * Use `create(GetEffectivePermissionsResponseSchema)` to create a new message.
  */
 export const GetEffectivePermissionsResponseSchema: GenMessage<GetEffectivePermissionsResponse> = /*@__PURE__*/
-  messageDesc(file_identity_v1_authorization, 37);
+  messageDesc(file_identity_v1_authorization, 34);
 
 /**
  * @generated from message identity.v1.InspectAccessRequest
@@ -1126,7 +1043,7 @@ export type InspectAccessRequest = Message<"identity.v1.InspectAccessRequest"> &
  * Use `create(InspectAccessRequestSchema)` to create a new message.
  */
 export const InspectAccessRequestSchema: GenMessage<InspectAccessRequest> = /*@__PURE__*/
-  messageDesc(file_identity_v1_authorization, 38);
+  messageDesc(file_identity_v1_authorization, 35);
 
 /**
  * @generated from message identity.v1.InspectAccessResponse
@@ -1143,7 +1060,7 @@ export type InspectAccessResponse = Message<"identity.v1.InspectAccessResponse">
  * Use `create(InspectAccessResponseSchema)` to create a new message.
  */
 export const InspectAccessResponseSchema: GenMessage<InspectAccessResponse> = /*@__PURE__*/
-  messageDesc(file_identity_v1_authorization, 39);
+  messageDesc(file_identity_v1_authorization, 36);
 
 /**
  * @generated from enum identity.v1.Decision
@@ -1222,19 +1139,9 @@ export const ChangeOperation = {
   UNSPECIFIED: 0,
 
   /**
-   * @generated from enum value: CHANGE_OPERATION_CREATE_USER = 1;
-   */
-  CREATE_USER: 1,
-
-  /**
    * @generated from enum value: CHANGE_OPERATION_ENABLE_USER = 2;
    */
   ENABLE_USER: 2,
-
-  /**
-   * @generated from enum value: CHANGE_OPERATION_SET_PLATFORM_ADMIN = 3;
-   */
-  SET_PLATFORM_ADMIN: 3,
 
   /**
    * @generated from enum value: CHANGE_OPERATION_SET_ROLE_PERMISSIONS = 4;

@@ -52,18 +52,18 @@ func dbError(err error) error {
 }
 
 func (s *Store) Guarded(ctx context.Context, fn func(outbound.Tx) error) error {
-	return s.transaction(ctx, true, true, fn)
+	return s.transaction(ctx, true, fn)
 }
 func (s *Store) LoginTx(ctx context.Context, fn func(outbound.Tx) error) error {
-	return s.transaction(ctx, false, false, fn)
+	return s.transaction(ctx, false, fn)
 }
 
 func (s *Store) Protected(ctx context.Context, fn func(outbound.Tx) error) error {
-	return s.transaction(ctx, false, true, fn)
+	return s.transaction(ctx, false, fn)
 }
 func (s *Store) View(ctx context.Context, fn func(outbound.Tx) error) error {
 	err := s.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
-		return fn(transaction{db: tx})
+		return fn(transaction{db: tx, snapshot: new(time.Time)})
 	}, &sql.TxOptions{Isolation: sql.LevelRepeatableRead, ReadOnly: true})
 	// Beginning or finishing the snapshot may itself fail even when the
 	// earlier session lookup succeeded. Keep explicit policy errors intact.
@@ -74,12 +74,29 @@ func (s *Store) View(ctx context.Context, fn func(outbound.Tx) error) error {
 	return dbError(err)
 }
 
-type transaction struct{ db *gorm.DB }
+type transaction struct {
+	db       *gorm.DB
+	snapshot *time.Time
+	changes  *guardChanges
+}
+
+func (t transaction) asOf() any {
+	if t.snapshot == nil || t.snapshot.IsZero() {
+		return nil
+	}
+	return *t.snapshot
+}
 
 func (t transaction) Native() any { return t.db.Statement.ConnPool }
 func (t transaction) State() (outbound.State, error) {
 	var v outbound.State
-	err := t.db.Raw("SELECT revision,catalog_digest,clock_timestamp() FROM authorization_state WHERE id=1").Row().Scan(&v.Revision, &v.CatalogDigest, &v.At)
+	err := t.db.Raw(`WITH snapshot AS (SELECT clock_timestamp() AS at)
+ SELECT revision,catalog_digest,browser_min_revision,snapshot.at,
+ (SELECT sg.valid_until`+sensitiveGrants+` AND sg.valid_until>snapshot.at ORDER BY sg.valid_until LIMIT 1)
+ FROM authorization_state CROSS JOIN snapshot WHERE id=1`).Row().Scan(&v.Revision, &v.CatalogDigest, &v.BrowserMinRevision, &v.At, &v.SensitiveUntil)
+	if err == nil {
+		*t.snapshot = v.At
+	}
 	return v, dbError(err)
 }
 func (t transaction) Advance() error {
@@ -93,7 +110,7 @@ func (t transaction) Advance() error {
 	return nil
 }
 
-func (s *Store) transaction(ctx context.Context, guard, protect bool, fn func(outbound.Tx) error) error {
+func (s *Store) transaction(ctx context.Context, guard bool, fn func(outbound.Tx) error) error {
 	tx := s.db.WithContext(ctx).Begin(&sql.TxOptions{Isolation: sql.LevelReadCommitted})
 	if tx.Error != nil {
 		return dbError(tx.Error)
@@ -117,20 +134,25 @@ func (s *Store) transaction(ctx context.Context, guard, protect bool, fn func(ou
 			return domain.Fail("DEPENDENCY_UNAVAILABLE")
 		}
 	}
-	if guard || protect {
-		lock := "FOR SHARE"
-		if guard {
-			lock = "FOR UPDATE"
-		}
-		var id int
-		started := time.Now()
-		err := tx.Raw("SELECT id FROM authorization_state WHERE id=1 " + lock).Row().Scan(&id)
-		authorizationLockNanos.Add(uint64(time.Since(started)))
-		if err != nil || id != 1 {
-			return domain.Fail("DEPENDENCY_UNAVAILABLE")
-		}
+	lock := "FOR SHARE"
+	if guard {
+		lock = "FOR UPDATE"
 	}
-	if err := fn(transaction{db: tx}); err != nil {
+	var id int
+	started := time.Now()
+	err := tx.Raw("SELECT id FROM authorization_state WHERE id=1 " + lock).Row().Scan(&id)
+	authorizationLockNanos.Add(uint64(time.Since(started)))
+	if err != nil || id != 1 {
+		return domain.Fail("DEPENDENCY_UNAVAILABLE")
+	}
+	view := transaction{db: tx, snapshot: new(time.Time)}
+	if guard {
+		view.changes = &guardChanges{}
+	}
+	if err := fn(view); err != nil {
+		return err
+	}
+	if err := view.finishChanges(); err != nil {
 		return err
 	}
 	if ctx.Err() != nil {

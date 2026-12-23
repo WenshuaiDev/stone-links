@@ -6,8 +6,7 @@ import {
   RefreshCw, ScanSearch, ShieldCheck, UsersRound,
 } from 'lucide-react'
 import { extensions } from './extensions'
-import { permitted, protectedPath } from '@/lib/navigation'
-import { roleName } from '@/lib/utils'
+import { landingPath, permitted, protectedPath } from '@/lib/navigation'
 import { Brand, Illustration } from '@/components/Brand'
 import { Notice, Pending, Problem } from '@/components/Feedback'
 import { Avatar, Profile, Role } from '@/components/Profile'
@@ -77,6 +76,8 @@ const entries = [
   { to: '/', label: '工作台', icon: Grid2X2 },
   { to: '/system/users', label: '用户管理', icon: UsersRound },
   { to: '/system/roles', label: '角色管理', icon: ShieldCheck },
+  { to: '/system/roles/new', label: '新增角色', icon: ShieldCheck },
+  { to: '/system/grants/new', label: '新增授权', icon: KeyRound },
   { to: '/system/grants', label: '授权管理', icon: KeyRound },
   { to: '/system/grants/inspect', label: '权限检查', icon: ScanSearch },
   { to: '/system/audits', label: '权限审计', icon: History },
@@ -88,7 +89,8 @@ const Shortcuts = createContext<readonly Entry[]>([])
 
 function PrivateShell({ path, children }: { path: string; children: ReactNode }) {
   const { user, permissions } = usePrivateSession()
-  const available = entries.filter(({ to }) => permitted(to, permissions))
+  const available = entries.filter(({ to }) => permitted(to, permissions)
+    && !(to.endsWith('/new') && permitted(to.slice(0, -4), permissions)))
   const current = available.find(({ to }) => path === to)
     ?? available.find(({ to }) => to !== '/' && path.startsWith(to + '/'))
   const system = available.filter(e => e.to.startsWith('/system/'))
@@ -112,11 +114,11 @@ function PrivateShell({ path, children }: { path: string; children: ReactNode })
       <Avatar user={user} />
       <div className="hidden sm:block">
         <p className="max-w-40 truncate font-medium">{user.displayName}</p>
-        <p className="text-xs text-muted-foreground">{roleName(user.platformAdmin)}</p>
+        <p className="max-w-40 truncate text-xs text-muted-foreground">@{user.username}</p>
       </div>
     </Link>}
-    <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-destructive"
-      aria-label="退出登录" title="退出登录" onClick={logout}><LogOut /></Button>
+    {permissions.includes('identity.self.logout') && <Button variant="ghost" size="icon" className="text-muted-foreground hover:text-destructive"
+      aria-label="退出登录" title="退出登录" onClick={logout}><LogOut /></Button>}
   </>
   return <AppLayout groups={groups} path={path} current={current?.to ?? path} brand={<Brand caption />} account={account}>
     <Alerts />
@@ -125,10 +127,13 @@ function PrivateShell({ path, children }: { path: string; children: ReactNode })
 }
 
 export function ErrorPage({ title }: { title: string }) {
+  const { identity } = useIdentity()
+  const destination = identity && landingPath(null, identity.permissions)
   return <section className="surface mx-auto mt-[10dvh] max-w-xl space-y-6 p-5 text-center sm:p-12">
     <FileQuestion className="mx-auto size-16 rounded-2xl bg-primary/7 p-4 text-primary" />
     <h1>{title}</h1>
-    <Button asChild><Link to="/">返回工作台<ArrowRight /></Link></Button>
+    {destination ? <Button asChild><Link to={destination}>{destination === '/' ? '返回工作台' : '前往可用页面'}<ArrowRight /></Link></Button>
+      : <p className="hint">暂无可访问的页面。请联系授权维护人员。</p>}
   </section>
 }
 
@@ -170,6 +175,8 @@ export function Shell() {
 const descriptions = {
   '/system/users': '查询和维护可管理的账号',
   '/system/roles': '配置各角色可执行的操作',
+  '/system/grants/new': '为其他主体分配角色和范围',
+  '/system/roles/new': '建立自定义角色',
   '/system/grants': '分配角色、范围和有效期',
   '/system/grants/inspect': '模拟操作，核对权限来源',
   '/system/audits': '查阅授权变更和安全事件',
@@ -243,7 +250,7 @@ export function Account() {
     try { await recheck() } finally { setRefreshing(false) }
   }
   return <>
-    <PageHeader title="个人账号" description="查看个人资料和修改密码">
+    <PageHeader title="个人账号" description={permissions.includes('identity.self.change_password') ? '查看个人资料和修改密码' : '查看个人资料'}>
       {permitted('/account/permissions', permissions) && <Button asChild variant="outline"><Link to="/account/permissions"><ShieldCheck />我的权限</Link></Button>}
       <Button variant="outline" disabled={refreshing} onClick={refresh}>
         <RefreshCw className={refreshing ? 'animate-spin' : ''} />刷新资料
@@ -251,11 +258,11 @@ export function Account() {
     </PageHeader>
     <div className="account-sections">
       <Profile user={user} />
-      <section className="surface p-5 sm:p-7">
+      {permissions.includes('identity.self.change_password') && <section className="surface p-5 sm:p-7">
         <h2 className="flex items-center gap-2.5"><LockKeyhole size={20} className="text-primary" />修改密码</h2>
         <p className="mt-2 mb-5 text-sm leading-6 text-muted-foreground">修改成功后，所有设备均需重新登录。</p>
         <PasswordForm />
-      </section>
+      </section>}
     </div>
   </>
 }

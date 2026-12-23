@@ -1,6 +1,6 @@
-import { CheckCheck, Clock3, ShieldCheck, UserRound } from 'lucide-react'
+import { CheckCheck, Clock3, ShieldCheck } from 'lucide-react'
 import { UserStatus, type User } from '@/gen/identity/v1/user_pb'
-import { dateTime, roleName } from '@/lib/utils'
+import { dateTime } from '@/lib/utils'
 import { cn } from '@/lib/cn'
 import { DetailGrid } from './layout'
 
@@ -28,13 +28,11 @@ export function PasswordStatus({ user }: { user: User }) {
 }
 
 export function Role({ user }: { user: User }) {
-  const Icon = user.platformAdmin ? ShieldCheck : UserRound
+  if (!user.roles.length) return <span className="hint">暂无有效角色</span>
   return <span className="inline-flex max-w-full flex-wrap items-center gap-1.5">
-    <span className={cn('inline-flex max-w-full items-center gap-1.5 rounded-lg px-2 py-1 text-sm leading-5',
-      user.platformAdmin ? 'bg-[#f1ebff] text-[#6b46b2]' : 'bg-[#eef3fb] text-[#426290]')}>
-      <Icon className="shrink-0" size={16} />{roleName(user.platformAdmin)}
-    </span>
-    {user.roles.filter(r => !r.code.startsWith('identity.')).map(r => <span key={r.id} className="tag">{r.name}</span>)}
+    {user.roles.map(role => <span key={role.id} className="tag max-w-full break-all bg-[#eef3fb] text-[#426290]">
+      <ShieldCheck className="shrink-0" size={16} />{role.name}
+    </span>)}
   </span>
 }
 

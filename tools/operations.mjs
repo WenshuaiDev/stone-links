@@ -67,7 +67,7 @@ async function main(){
   const a=await login()
   check(a.user.id===original.user.id&&a.user.version==="2","recovery identity")
   console.log("A02 previously valid password and session rejected, recovery sign-in",a.request)
-  const created=await send("POST","/users",{username:"restore-check",initialIdentity:"INITIAL_IDENTITY_MEMBER",displayName:"回档测试"},a)
+  const created=await send("POST","/users",{username:"restore-check",displayName:"回档测试"},a)
   console.log("F02 TLS deep link, cache, API 404, ops private; fixture request",created.request)
   await stage("restart")
   await health(200);await me(a)
@@ -94,7 +94,7 @@ async function main(){
   await health(200)
   await me(b,401)
   const c=await login()
-  const pending=(await send("POST","/users",{username:"reconcile",initialIdentity:"INITIAL_IDENTITY_MEMBER",displayName:"待核对账号"},c)).value
+  const pending=(await send("POST","/users",{username:"reconcile",displayName:"待核对账号"},c)).value
   await send("POST","/auth/set-password",{token:pending.grant.token,newPassword:password})
   const watch=await login("reconcile")
   const temporary=await role(c,"待复核权限",["identity.user.read"])

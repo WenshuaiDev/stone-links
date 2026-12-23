@@ -3,7 +3,7 @@ import { createServer, request } from 'node:https'
 import { once } from 'node:events'
 import { test, expect } from '@playwright/test'
 import { isolated, randomText, record } from '../isolated'
-import { asAdmin, button, device, field, grantField, heading, login, operation, origin, review, row, search, setPassword } from './ui'
+import { asAdmin, assignRole, button, device, field, grantField, heading, login, operation, origin, row, search, setPassword } from './ui'
 
 const { db } = isolated()
 test.afterAll(() => db.end())
@@ -82,12 +82,12 @@ test('X11 · 明确提交后断开浏览器连接，不盲目重试', async ({ b
     await button(a, '新增用户').click()
     await field(a, '用户名').fill('stream.admin')
     await field(a, '姓名').fill('核验管理员')
-    await a.getByRole('dialog').getByRole('combobox').selectOption('admin')
-    await field(a, '变更事由').fill('第二管理员验收授权')
-    await review(a)
+    await button(a, '创建用户').click()
     const next = randomText()
     await setPassword(b, await grantField(a).inputValue(), next)
     await button(a, '关闭凭证').click()
+    await assignRole(a, 'stream.admin', '会话处置人员', ['identity.user.read', 'identity.user.revoke_sessions'])
+    await a.goto('/system/users')
     await login(b, 'stream.admin', next)
     for (const phase of ['headers', 'body'] as const) {
       const username = 'stream.' + phase

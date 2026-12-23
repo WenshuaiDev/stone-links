@@ -23,12 +23,12 @@ func (c Catalog) Evaluate(g *GrantRecord, at time.Time, valid map[string]Binding
 	cause(g.Status == Suspended, "SUSPENDED")
 	cause(at.Before(g.ValidFrom), "SCHEDULED")
 	cause(!g.Subject.Available, "SUBJECT_UNAVAILABLE")
-	cause(g.RoleStatus != RoleEnabled || g.Kind == CustomGrant && len(g.Current) == 0, "ROLE_UNAVAILABLE")
+	cause(g.RoleStatus != RoleEnabled || len(g.Current) == 0, "ROLE_UNAVAILABLE")
 	available := len(g.Causes) == 0 && g.Status == Active
 	cause(invalidScope, "INVALID_SCOPE")
-	if g.Kind == CustomGrant {
+	{
 		for code, assoc := range g.Current {
-			if !slices.ContainsFunc(g.Bindings, func(b Binding) bool { return b.PermissionCode == code && b.Generation == assoc }) {
+			if g.Introduced[code] < 1 || g.Introduced[code] > g.AcceptedRoleVersion || valid[code].Generation != assoc || assoc == "" {
 				g.MissingPermissions = append(g.MissingPermissions, code)
 			}
 		}
@@ -39,7 +39,7 @@ func (c Catalog) Evaluate(g *GrantRecord, at time.Time, valid map[string]Binding
 	if len(g.Causes) > 0 {
 		g.EffectiveState = "EFFECTIVE_STATE_" + g.Causes[0]
 	}
-	if !available || g.Kind != CustomGrant {
+	if !available {
 		return branches
 	}
 	for code := range valid {
@@ -51,11 +51,11 @@ func (c Catalog) Evaluate(g *GrantRecord, at time.Time, valid map[string]Binding
 				return true
 			}
 			op, ok := c.Permissions[k]
-			if !ok || !op.Assignable || !slices.Contains(op.SubjectKinds, g.Subject.Kind) {
+			if !ok || !slices.Contains(op.SubjectKinds, g.Subject.Kind) {
 				return false
 			}
 			binding, ok := valid[k]
-			if !ok || binding.Generation == "" || g.Current[k] != binding.Generation {
+			if !ok || binding.Generation == "" || g.Current[k] != binding.Generation || g.Introduced[k] < 1 || g.Introduced[k] > g.AcceptedRoleVersion {
 				return false
 			}
 			used[k] = true
@@ -74,6 +74,10 @@ func (c Catalog) Evaluate(g *GrantRecord, at time.Time, valid map[string]Binding
 			branches[code] = b
 		}
 	}
+	if len(branches) == 0 && len(g.Causes) == 0 {
+		g.Causes = []string{"INCOMPLETE"}
+		g.EffectiveState = "EFFECTIVE_STATE_INCOMPLETE"
+	}
 	return branches
 }
 func Overlap(a, b []Binding) bool {
@@ -88,10 +92,16 @@ func Overlap(a, b []Binding) bool {
 	return true
 }
 func (p Plan) MatchesUser(u User) bool {
-	if p.Subject.Kind != UserKind || p.Subject.ID == u.ID || u.Role != Member {
+	if p.Subject.Kind != UserKind || u.ID == "" {
 		return false
 	}
 	ok, err := Filter(p, func(c Condition) (bool, error) {
+		if c.ScopeCode == access.AllAccounts {
+			return true, nil
+		}
+		if p.Subject.ID == u.ID || u.Sensitive {
+			return false, nil
+		}
 		switch c.ScopeCode {
 		case access.AllUsers:
 			return true, nil

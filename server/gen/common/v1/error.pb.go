@@ -43,7 +43,7 @@ const (
 	ErrorReason_ERROR_REASON_USERNAME_TAKEN           ErrorReason = 16
 	ErrorReason_ERROR_REASON_VERSION_CONFLICT         ErrorReason = 17
 	ErrorReason_ERROR_REASON_INVALID_USER_STATE       ErrorReason = 18
-	ErrorReason_ERROR_REASON_LAST_ADMIN               ErrorReason = 19
+	ErrorReason_ERROR_REASON_LAST_MAINTAINER          ErrorReason = 19
 	ErrorReason_ERROR_REASON_ALREADY_SIGNED_IN        ErrorReason = 20
 	ErrorReason_ERROR_REASON_VERSION_EXHAUSTED        ErrorReason = 21
 	ErrorReason_ERROR_REASON_RATE_LIMITED             ErrorReason = 22
@@ -83,7 +83,7 @@ var (
 		16: "ERROR_REASON_USERNAME_TAKEN",
 		17: "ERROR_REASON_VERSION_CONFLICT",
 		18: "ERROR_REASON_INVALID_USER_STATE",
-		19: "ERROR_REASON_LAST_ADMIN",
+		19: "ERROR_REASON_LAST_MAINTAINER",
 		20: "ERROR_REASON_ALREADY_SIGNED_IN",
 		21: "ERROR_REASON_VERSION_EXHAUSTED",
 		22: "ERROR_REASON_RATE_LIMITED",
@@ -120,7 +120,7 @@ var (
 		"ERROR_REASON_USERNAME_TAKEN":           16,
 		"ERROR_REASON_VERSION_CONFLICT":         17,
 		"ERROR_REASON_INVALID_USER_STATE":       18,
-		"ERROR_REASON_LAST_ADMIN":               19,
+		"ERROR_REASON_LAST_MAINTAINER":          19,
 		"ERROR_REASON_ALREADY_SIGNED_IN":        20,
 		"ERROR_REASON_VERSION_EXHAUSTED":        21,
 		"ERROR_REASON_RATE_LIMITED":             22,
@@ -310,7 +310,7 @@ const file_common_v1_error_proto_rawDesc = "" +
 	"request_id\x18\x04 \x01(\tR\trequestId\x129\n" +
 	"\n" +
 	"violations\x18\x05 \x03(\v2\x19.common.v1.FieldViolationR\n" +
-	"violations*\xd0\t\n" +
+	"violations*\xd5\t\n" +
 	"\vErrorReason\x12\x1c\n" +
 	"\x18ERROR_REASON_UNSPECIFIED\x10\x00\x12!\n" +
 	"\x1dERROR_REASON_INVALID_ARGUMENT\x10\x01\x12 \n" +
@@ -331,8 +331,8 @@ const file_common_v1_error_proto_rawDesc = "" +
 	"#ERROR_REASON_UNSUPPORTED_MEDIA_TYPE\x10\x0f\x12\x1f\n" +
 	"\x1bERROR_REASON_USERNAME_TAKEN\x10\x10\x12!\n" +
 	"\x1dERROR_REASON_VERSION_CONFLICT\x10\x11\x12#\n" +
-	"\x1fERROR_REASON_INVALID_USER_STATE\x10\x12\x12\x1b\n" +
-	"\x17ERROR_REASON_LAST_ADMIN\x10\x13\x12\"\n" +
+	"\x1fERROR_REASON_INVALID_USER_STATE\x10\x12\x12 \n" +
+	"\x1cERROR_REASON_LAST_MAINTAINER\x10\x13\x12\"\n" +
 	"\x1eERROR_REASON_ALREADY_SIGNED_IN\x10\x14\x12\"\n" +
 	"\x1eERROR_REASON_VERSION_EXHAUSTED\x10\x15\x12\x1d\n" +
 	"\x19ERROR_REASON_RATE_LIMITED\x10\x16\x12\x19\n" +

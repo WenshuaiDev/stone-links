@@ -41,7 +41,7 @@ export function Audits({ filter = {}, embedded = false }: { filter?: AuditFilter
   ]
   const defaults = { ...initial, category: categories[0] ?? Category.AUTHORIZATION }
   const start = { ...defaults, ...filter }
-  const context = JSON.stringify(['identity.audits', embedded ? 'embedded' : 'list', filter.targetType, filter.targetId,
+  const context = JSON.stringify(['identity.audits', categories, embedded ? 'embedded' : 'list', filter.targetType, filter.targetId,
     filter.subjectId, filter.batchId, filter.clientRequestId])
   const [v, change] = useFilters(context, start)
   const [draft, set] = useListDraft(context + '.filters', v)

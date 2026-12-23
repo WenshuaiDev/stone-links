@@ -21,7 +21,7 @@ func main() {
 	if len(os.Args) == 2 {
 		cmd = os.Args[1]
 	}
-	if err := app.Run(ctx, cmd); err != nil {
+	if err := app.RunWith(ctx, cmd, app.DefaultAssembly()); err != nil {
 		fmt.Fprintln(os.Stderr, "stone-links:", err)
 		os.Exit(1)
 	}

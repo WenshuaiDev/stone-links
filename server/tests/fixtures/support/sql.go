@@ -60,7 +60,7 @@ func Scope(module, domain, name, typ string) access.ScopeDefinition {
 	return s
 }
 func Permission(module, domain, name string) access.Permission {
-	p := access.Permission{Code: domain + "." + name, Name: name, Module: module, Description: name, ScopeRequired: true, ScopeDomain: domain, SubjectKinds: []string{in.UserKind}, Assignable: true, Version: 1, InspectionMode: "INSPECTION_MODE_TARGET", RiskLevel: "RISK_LEVEL_NORMAL", Status: "PERMISSION_STATUS_ACTIVE"}
+	p := access.Permission{Code: domain + "." + name, Name: name, Module: module, Description: name, ScopeRequired: true, ScopeDomain: domain, SubjectKinds: []string{in.UserKind}, Version: 1, InspectionMode: "INSPECTION_MODE_TARGET", RiskLevel: "RISK_LEVEL_NORMAL", Status: "PERMISSION_STATUS_ACTIVE"}
 	if name == "read" {
 		p.SubjectKinds = append(p.SubjectKinds, in.ApplicationKind)
 	}

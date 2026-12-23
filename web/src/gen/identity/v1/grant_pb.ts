@@ -19,7 +19,7 @@ import type { Message, UnknownEnum } from "@bufbuild/protobuf";
  * Describes the file identity/v1/grant.proto.
  */
 export const file_identity_v1_grant: GenFile = /*@__PURE__*/
-  fileDesc("ChdpZGVudGl0eS92MS9ncmFudC5wcm90bxILaWRlbnRpdHkudjEidwoHQmluZGluZxIXCg9wZXJtaXNzaW9uX2NvZGUYASABKAkSJgoEbW9kZRgCIAEoDjIYLmlkZW50aXR5LnYxLkJpbmRpbmdNb2RlEisKBmdyb3VwcxgDIAMoCzIbLmlkZW50aXR5LnYxLkNvbmRpdGlvbkdyb3VwIu4BCgpHcmFudERyYWZ0Eg8KB3JvbGVfaWQYASABKAkSHQoVZXhwZWN0ZWRfcm9sZV92ZXJzaW9uGAIgASgDEiYKCGJpbmRpbmdzGAMgAygLMhQuaWRlbnRpdHkudjEuQmluZGluZxIzCgp2YWxpZF9mcm9tGAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEgAiAEBEjQKC3ZhbGlkX3VudGlsGAUgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEgBiAEBQg0KC192YWxpZF9mcm9tQg4KDF92YWxpZF91bnRpbCI0CgxHcmFudFZlcnNpb24SCgoCaWQYASABKAkSGAoQZXhwZWN0ZWRfdmVyc2lvbhgCIAEoAyK3BQoFR3JhbnQSCgoCaWQYASABKAkSLAoHc3ViamVjdBgCIAEoCzIbLmlkZW50aXR5LnYxLlN1YmplY3RTdW1tYXJ5EiIKBHJvbGUYAyABKAsyFC5pZGVudGl0eS52MS5Sb2xlUmVmEiQKBGtpbmQYBCABKA4yFi5pZGVudGl0eS52MS5HcmFudEtpbmQSKAoGc3RhdHVzGAUgASgOMhguaWRlbnRpdHkudjEuR3JhbnRTdGF0dXMSNAoPZWZmZWN0aXZlX3N0YXRlGAYgASgOMhsuaWRlbnRpdHkudjEuRWZmZWN0aXZlU3RhdGUSDgoGY2F1c2VzGAcgAygJEg8KB3ZlcnNpb24YCCABKAMSLgoKdmFsaWRfZnJvbRgJIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASNAoLdmFsaWRfdW50aWwYCiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wSACIAQESEgoKY3JlYXRlZF9ieRgLIAEoCRIuCgpjcmVhdGVkX2F0GAwgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIuCgp1cGRhdGVkX2F0GA0gASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIXCgpyZXZva2VkX2J5GA4gASgJSAGIAQESMwoKcmV2b2tlZF9hdBgPIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBIAogBARIOCgZyZW1hcmsYECABKAkSGwoTbWlzc2luZ19wZXJtaXNzaW9ucxgRIAMoCRImCghiaW5kaW5ncxgSIAMoCzIULmlkZW50aXR5LnYxLkJpbmRpbmdCDgoMX3ZhbGlkX3VudGlsQg0KC19yZXZva2VkX2J5Qg0KC19yZXZva2VkX2F0Iq0FCgxHcmFudFN1bW1hcnkSCgoCaWQYASABKAkSLAoHc3ViamVjdBgCIAEoCzIbLmlkZW50aXR5LnYxLlN1YmplY3RTdW1tYXJ5EiIKBHJvbGUYAyABKAsyFC5pZGVudGl0eS52MS5Sb2xlUmVmEiQKBGtpbmQYBCABKA4yFi5pZGVudGl0eS52MS5HcmFudEtpbmQSKAoGc3RhdHVzGAUgASgOMhguaWRlbnRpdHkudjEuR3JhbnRTdGF0dXMSNAoPZWZmZWN0aXZlX3N0YXRlGAYgASgOMhsuaWRlbnRpdHkudjEuRWZmZWN0aXZlU3RhdGUSDgoGY2F1c2VzGAcgAygJEg8KB3ZlcnNpb24YCCABKAMSLgoKdmFsaWRfZnJvbRgJIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASNAoLdmFsaWRfdW50aWwYCiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wSACIAQESEgoKY3JlYXRlZF9ieRgLIAEoCRIuCgpjcmVhdGVkX2F0GAwgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIuCgp1cGRhdGVkX2F0GA0gASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIXCgpyZXZva2VkX2J5GA4gASgJSAGIAQESMwoKcmV2b2tlZF9hdBgPIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBIAogBARIOCgZyZW1hcmsYECABKAkSGwoTbWlzc2luZ19wZXJtaXNzaW9ucxgRIAMoCRIVCg1zY29wZV9zdW1tYXJ5GBIgASgJQg4KDF92YWxpZF91bnRpbEINCgtfcmV2b2tlZF9ieUINCgtfcmV2b2tlZF9hdCKmBQoRTGlzdEdyYW50c1JlcXVlc3QSEQoEcGFnZRgBIAEoBUgAiAEBEhYKCXBhZ2Vfc2l6ZRgCIAEoBUgBiAEBEhQKB2tleXdvcmQYAyABKAlIAogBARIrCgRraW5kGAQgASgOMhguaWRlbnRpdHkudjEuU3ViamVjdEtpbmRIA4gBARITCgZpc3N1ZXIYBSABKAlIBIgBARIXCgpzdWJqZWN0X2lkGAYgASgJSAWIAQESFAoHcm9sZV9pZBgHIAEoCUgGiAEBEhMKBm1vZHVsZRgIIAEoCUgHiAEBEhcKCnNjb3BlX2NvZGUYCSABKAlICIgBARItCgZzdGF0dXMYCiABKA4yGC5pZGVudGl0eS52MS5HcmFudFN0YXR1c0gJiAEBEjkKD2VmZmVjdGl2ZV9zdGF0ZRgLIAEoDjIbLmlkZW50aXR5LnYxLkVmZmVjdGl2ZVN0YXRlSAqIAQESLQoEZnJvbRgMIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBIC4gBARIuCgV1bnRpbBgNIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBIDIgBARI3Cg5leHBpcmVzX2JlZm9yZRgOIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBIDYgBAUIHCgVfcGFnZUIMCgpfcGFnZV9zaXplQgoKCF9rZXl3b3JkQgcKBV9raW5kQgkKB19pc3N1ZXJCDQoLX3N1YmplY3RfaWRCCgoIX3JvbGVfaWRCCQoHX21vZHVsZUINCgtfc2NvcGVfY29kZUIJCgdfc3RhdHVzQhIKEF9lZmZlY3RpdmVfc3RhdGVCBwoFX2Zyb21CCAoGX3VudGlsQhEKD19leHBpcmVzX2JlZm9yZSJvChJMaXN0R3JhbnRzUmVzcG9uc2USKQoGZ3JhbnRzGAEgAygLMhkuaWRlbnRpdHkudjEuR3JhbnRTdW1tYXJ5Eg0KBXRvdGFsGAIgASgDEgwKBHBhZ2UYAyABKAUSEQoJcGFnZV9zaXplGAQgASgFIh0KD0dldEdyYW50UmVxdWVzdBIKCgJpZBgBIAEoCSI1ChBHZXRHcmFudFJlc3BvbnNlEiEKBWdyYW50GAEgASgLMhIuaWRlbnRpdHkudjEuR3JhbnQijQEKEkNyZWF0ZUdyYW50UmVxdWVzdBIoCgdzdWJqZWN0GAEgASgLMhcuaWRlbnRpdHkudjEuU3ViamVjdFJlZhImCgVkcmFmdBgCIAEoCzIXLmlkZW50aXR5LnYxLkdyYW50RHJhZnQSDgoGcmVhc29uGAMgASgJEhUKDXByZXZpZXdfdG9rZW4YBCABKAkiOAoTQ3JlYXRlR3JhbnRSZXNwb25zZRIhCgVncmFudBgBIAEoCzISLmlkZW50aXR5LnYxLkdyYW50IpQBChhCYXRjaENyZWF0ZUdyYW50c1JlcXVlc3QSKQoIc3ViamVjdHMYASADKAsyFy5pZGVudGl0eS52MS5TdWJqZWN0UmVmEiYKBWRyYWZ0GAIgASgLMhcuaWRlbnRpdHkudjEuR3JhbnREcmFmdBIOCgZyZWFzb24YAyABKAkSFQoNcHJldmlld190b2tlbhgEIAEoCSJRChlCYXRjaENyZWF0ZUdyYW50c1Jlc3BvbnNlEhAKCGJhdGNoX2lkGAEgASgJEiIKBmdyYW50cxgCIAMoCzISLmlkZW50aXR5LnYxLkdyYW50In0KElJlcGxhY2VHcmFudENoYW5nZRIYChBleHBlY3RlZF92ZXJzaW9uGAEgASgDEiYKBWRyYWZ0GAIgASgLMhcuaWRlbnRpdHkudjEuR3JhbnREcmFmdBIOCgZyZWFzb24YAyABKAkSFQoNcHJldmlld190b2tlbhgEIAEoCSJSChNSZXBsYWNlR3JhbnRSZXF1ZXN0EgoKAmlkGAEgASgJEi8KBmNoYW5nZRgCIAEoCzIfLmlkZW50aXR5LnYxLlJlcGxhY2VHcmFudENoYW5nZSI5ChRSZXBsYWNlR3JhbnRSZXNwb25zZRIhCgVncmFudBgBIAEoCzISLmlkZW50aXR5LnYxLkdyYW50IlUKElN1c3BlbmRHcmFudENoYW5nZRIYChBleHBlY3RlZF92ZXJzaW9uGAEgASgDEg4KBnJlYXNvbhgCIAEoCRIVCg1wcmV2aWV3X3Rva2VuGAMgASgJIlIKE1N1c3BlbmRHcmFudFJlcXVlc3QSCgoCaWQYASABKAkSLwoGY2hhbmdlGAIgASgLMh8uaWRlbnRpdHkudjEuU3VzcGVuZEdyYW50Q2hhbmdlIjkKFFN1c3BlbmRHcmFudFJlc3BvbnNlEiEKBWdyYW50GAEgASgLMhIuaWRlbnRpdHkudjEuR3JhbnQiVAoRUmVzdW1lR3JhbnRDaGFuZ2USGAoQZXhwZWN0ZWRfdmVyc2lvbhgBIAEoAxIOCgZyZWFzb24YAiABKAkSFQoNcHJldmlld190b2tlbhgDIAEoCSJQChJSZXN1bWVHcmFudFJlcXVlc3QSCgoCaWQYASABKAkSLgoGY2hhbmdlGAIgASgLMh4uaWRlbnRpdHkudjEuUmVzdW1lR3JhbnRDaGFuZ2UiOAoTUmVzdW1lR3JhbnRSZXNwb25zZRIhCgVncmFudBgBIAEoCzISLmlkZW50aXR5LnYxLkdyYW50IlQKEVJldm9rZUdyYW50Q2hhbmdlEhgKEGV4cGVjdGVkX3ZlcnNpb24YASABKAMSDgoGcmVhc29uGAIgASgJEhUKDXByZXZpZXdfdG9rZW4YAyABKAkiUAoSUmV2b2tlR3JhbnRSZXF1ZXN0EgoKAmlkGAEgASgJEi4KBmNoYW5nZRgCIAEoCzIeLmlkZW50aXR5LnYxLlJldm9rZUdyYW50Q2hhbmdlIjgKE1Jldm9rZUdyYW50UmVzcG9uc2USIQoFZ3JhbnQYASABKAsyEi5pZGVudGl0eS52MS5HcmFudCJrChhCYXRjaFJldm9rZUdyYW50c1JlcXVlc3QSKAoFaXRlbXMYASADKAsyGS5pZGVudGl0eS52MS5HcmFudFZlcnNpb24SDgoGcmVhc29uGAIgASgJEhUKDXByZXZpZXdfdG9rZW4YAyABKAkiUQoZQmF0Y2hSZXZva2VHcmFudHNSZXNwb25zZRIQCghiYXRjaF9pZBgBIAEoCRIiCgZncmFudHMYAiADKAsyEi5pZGVudGl0eS52MS5HcmFudCpUCglHcmFudEtpbmQSGgoWR1JBTlRfS0lORF9VTlNQRUNJRklFRBAAEhUKEUdSQU5UX0tJTkRfQ1VTVE9NEAESFAoQR1JBTlRfS0lORF9BRE1JThACKnoKC0dyYW50U3RhdHVzEhwKGEdSQU5UX1NUQVRVU19VTlNQRUNJRklFRBAAEhcKE0dSQU5UX1NUQVRVU19BQ1RJVkUQARIaChZHUkFOVF9TVEFUVVNfU1VTUEVOREVEEAISGAoUR1JBTlRfU1RBVFVTX1JFVk9LRUQQAyraAgoORWZmZWN0aXZlU3RhdGUSHwobRUZGRUNUSVZFX1NUQVRFX1VOU1BFQ0lGSUVEEAASGwoXRUZGRUNUSVZFX1NUQVRFX1JFVk9LRUQQARIbChdFRkZFQ1RJVkVfU1RBVEVfRVhQSVJFRBACEh0KGUVGRkVDVElWRV9TVEFURV9TVVNQRU5ERUQQAxIdChlFRkZFQ1RJVkVfU1RBVEVfU0NIRURVTEVEEAQSJwojRUZGRUNUSVZFX1NUQVRFX1NVQkpFQ1RfVU5BVkFJTEFCTEUQBRIkCiBFRkZFQ1RJVkVfU1RBVEVfUk9MRV9VTkFWQUlMQUJMRRAGEiEKHUVGRkVDVElWRV9TVEFURV9JTlZBTElEX1NDT1BFEAcSHgoaRUZGRUNUSVZFX1NUQVRFX0lOQ09NUExFVEUQCBIdChlFRkZFQ1RJVkVfU1RBVEVfRUZGRUNUSVZFEAkqXQoLQmluZGluZ01vZGUSHAoYQklORElOR19NT0RFX1VOU1BFQ0lGSUVEEAASFwoTQklORElOR19NT0RFX0dMT0JBTBABEhcKE0JJTkRJTkdfTU9ERV9TQ09QRUQQAjLUCAoMR3JhbnRTZXJ2aWNlEmUKCkxpc3RHcmFudHMSHi5pZGVudGl0eS52MS5MaXN0R3JhbnRzUmVxdWVzdBofLmlkZW50aXR5LnYxLkxpc3RHcmFudHNSZXNwb25zZSIWgtPkkwIQEg4vYXBpL3YxL2dyYW50cxJkCghHZXRHcmFudBIcLmlkZW50aXR5LnYxLkdldEdyYW50UmVxdWVzdBodLmlkZW50aXR5LnYxLkdldEdyYW50UmVzcG9uc2UiG4LT5JMCFRITL2FwaS92MS9ncmFudHMve2lkfRJrCgtDcmVhdGVHcmFudBIfLmlkZW50aXR5LnYxLkNyZWF0ZUdyYW50UmVxdWVzdBogLmlkZW50aXR5LnYxLkNyZWF0ZUdyYW50UmVzcG9uc2UiGYLT5JMCEzoBKiIOL2FwaS92MS9ncmFudHMSgwEKEUJhdGNoQ3JlYXRlR3JhbnRzEiUuaWRlbnRpdHkudjEuQmF0Y2hDcmVhdGVHcmFudHNSZXF1ZXN0GiYuaWRlbnRpdHkudjEuQmF0Y2hDcmVhdGVHcmFudHNSZXNwb25zZSIfgtPkkwIZOgEqIhQvYXBpL3YxL2dyYW50cy9iYXRjaBJ4CgxSZXBsYWNlR3JhbnQSIC5pZGVudGl0eS52MS5SZXBsYWNlR3JhbnRSZXF1ZXN0GiEuaWRlbnRpdHkudjEuUmVwbGFjZUdyYW50UmVzcG9uc2UiI4LT5JMCHToGY2hhbmdlGhMvYXBpL3YxL2dyYW50cy97aWR9EoABCgxTdXNwZW5kR3JhbnQSIC5pZGVudGl0eS52MS5TdXNwZW5kR3JhbnRSZXF1ZXN0GiEuaWRlbnRpdHkudjEuU3VzcGVuZEdyYW50UmVzcG9uc2UiK4LT5JMCJToGY2hhbmdlIhsvYXBpL3YxL2dyYW50cy97aWR9L3N1c3BlbmQSfAoLUmVzdW1lR3JhbnQSHy5pZGVudGl0eS52MS5SZXN1bWVHcmFudFJlcXVlc3QaIC5pZGVudGl0eS52MS5SZXN1bWVHcmFudFJlc3BvbnNlIiqC0+STAiQ6BmNoYW5nZSIaL2FwaS92MS9ncmFudHMve2lkfS9yZXN1bWUSfAoLUmV2b2tlR3JhbnQSHy5pZGVudGl0eS52MS5SZXZva2VHcmFudFJlcXVlc3QaIC5pZGVudGl0eS52MS5SZXZva2VHcmFudFJlc3BvbnNlIiqC0+STAiQ6BmNoYW5nZSIaL2FwaS92MS9ncmFudHMve2lkfS9yZXZva2USigEKEUJhdGNoUmV2b2tlR3JhbnRzEiUuaWRlbnRpdHkudjEuQmF0Y2hSZXZva2VHcmFudHNSZXF1ZXN0GiYuaWRlbnRpdHkudjEuQmF0Y2hSZXZva2VHcmFudHNSZXNwb25zZSImgtPkkwIgOgEqIhsvYXBpL3YxL2dyYW50cy9iYXRjaC1yZXZva2VCL1otc3RvbmUtbGlua3Mvc2VydmVyL2dlbi9pZGVudGl0eS92MTtpZGVudGl0eXYxYgZwcm90bzM", [file_google_api_annotations, file_google_protobuf_timestamp, file_identity_v1_permission, file_identity_v1_role, file_identity_v1_scope]);
+  fileDesc("ChdpZGVudGl0eS92MS9ncmFudC5wcm90bxILaWRlbnRpdHkudjEikwEKB0JpbmRpbmcSFwoPcGVybWlzc2lvbl9jb2RlGAEgASgJEiYKBG1vZGUYAiABKA4yGC5pZGVudGl0eS52MS5CaW5kaW5nTW9kZRIrCgZncm91cHMYAyADKAsyGy5pZGVudGl0eS52MS5Db25kaXRpb25Hcm91cBIaChJyb2xlX3Blcm1pc3Npb25faWQYBCABKAkiVQoKR3JhbnRTY29wZRIaChJyb2xlX3Blcm1pc3Npb25faWQYASABKAkSKwoGZ3JvdXBzGAIgAygLMhsuaWRlbnRpdHkudjEuQ29uZGl0aW9uR3JvdXAimQEKDUdyYW50VmFsaWRpdHkSMwoKdmFsaWRfZnJvbRgBIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBIAIgBARI0Cgt2YWxpZF91bnRpbBgCIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBIAYgBAUINCgtfdmFsaWRfZnJvbUIOCgxfdmFsaWRfdW50aWwi7wEKCkdyYW50RHJhZnQSDwoHcm9sZV9pZBgBIAEoCRIdChVleHBlY3RlZF9yb2xlX3ZlcnNpb24YAiABKAMSJwoGc2NvcGVzGAMgAygLMhcuaWRlbnRpdHkudjEuR3JhbnRTY29wZRIzCgp2YWxpZF9mcm9tGAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEgAiAEBEjQKC3ZhbGlkX3VudGlsGAUgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEgBiAEBQg0KC192YWxpZF9mcm9tQg4KDF92YWxpZF91bnRpbCI0CgxHcmFudFZlcnNpb24SCgoCaWQYASABKAkSGAoQZXhwZWN0ZWRfdmVyc2lvbhgCIAEoAyLnBQoFR3JhbnQSCgoCaWQYASABKAkSLAoHc3ViamVjdBgCIAEoCzIbLmlkZW50aXR5LnYxLlN1YmplY3RTdW1tYXJ5EiIKBHJvbGUYAyABKAsyFC5pZGVudGl0eS52MS5Sb2xlUmVmEigKBnN0YXR1cxgFIAEoDjIYLmlkZW50aXR5LnYxLkdyYW50U3RhdHVzEjQKD2VmZmVjdGl2ZV9zdGF0ZRgGIAEoDjIbLmlkZW50aXR5LnYxLkVmZmVjdGl2ZVN0YXRlEg4KBmNhdXNlcxgHIAMoCRIPCgd2ZXJzaW9uGAggASgDEi4KCnZhbGlkX2Zyb20YCSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEjQKC3ZhbGlkX3VudGlsGAogASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEgAiAEBEhIKCmNyZWF0ZWRfYnkYCyABKAkSLgoKY3JlYXRlZF9hdBgMIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLgoKdXBkYXRlZF9hdBgNIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASFwoKcmV2b2tlZF9ieRgOIAEoCUgBiAEBEjMKCnJldm9rZWRfYXQYDyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wSAKIAQESDgoGcmVtYXJrGBAgASgJEhsKE21pc3NpbmdfcGVybWlzc2lvbnMYESADKAkSJgoIYmluZGluZ3MYEiADKAsyFC5pZGVudGl0eS52MS5CaW5kaW5nEh0KFWFjY2VwdGVkX3JvbGVfdmVyc2lvbhgTIAEoAxIcChRjdXJyZW50X3JvbGVfdmVyc2lvbhgUIAEoAxIXCg9hbGxvd2VkX2FjdGlvbnMYFSADKAlCDgoMX3ZhbGlkX3VudGlsQg0KC19yZXZva2VkX2J5Qg0KC19yZXZva2VkX2F0It0FCgxHcmFudFN1bW1hcnkSCgoCaWQYASABKAkSLAoHc3ViamVjdBgCIAEoCzIbLmlkZW50aXR5LnYxLlN1YmplY3RTdW1tYXJ5EiIKBHJvbGUYAyABKAsyFC5pZGVudGl0eS52MS5Sb2xlUmVmEigKBnN0YXR1cxgFIAEoDjIYLmlkZW50aXR5LnYxLkdyYW50U3RhdHVzEjQKD2VmZmVjdGl2ZV9zdGF0ZRgGIAEoDjIbLmlkZW50aXR5LnYxLkVmZmVjdGl2ZVN0YXRlEg4KBmNhdXNlcxgHIAMoCRIPCgd2ZXJzaW9uGAggASgDEi4KCnZhbGlkX2Zyb20YCSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEjQKC3ZhbGlkX3VudGlsGAogASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEgAiAEBEhIKCmNyZWF0ZWRfYnkYCyABKAkSLgoKY3JlYXRlZF9hdBgMIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLgoKdXBkYXRlZF9hdBgNIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASFwoKcmV2b2tlZF9ieRgOIAEoCUgBiAEBEjMKCnJldm9rZWRfYXQYDyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wSAKIAQESDgoGcmVtYXJrGBAgASgJEhsKE21pc3NpbmdfcGVybWlzc2lvbnMYESADKAkSFQoNc2NvcGVfc3VtbWFyeRgSIAEoCRIdChVhY2NlcHRlZF9yb2xlX3ZlcnNpb24YEyABKAMSHAoUY3VycmVudF9yb2xlX3ZlcnNpb24YFCABKAMSFwoPYWxsb3dlZF9hY3Rpb25zGBUgAygJQg4KDF92YWxpZF91bnRpbEINCgtfcmV2b2tlZF9ieUINCgtfcmV2b2tlZF9hdCKmBQoRTGlzdEdyYW50c1JlcXVlc3QSEQoEcGFnZRgBIAEoBUgAiAEBEhYKCXBhZ2Vfc2l6ZRgCIAEoBUgBiAEBEhQKB2tleXdvcmQYAyABKAlIAogBARIrCgRraW5kGAQgASgOMhguaWRlbnRpdHkudjEuU3ViamVjdEtpbmRIA4gBARITCgZpc3N1ZXIYBSABKAlIBIgBARIXCgpzdWJqZWN0X2lkGAYgASgJSAWIAQESFAoHcm9sZV9pZBgHIAEoCUgGiAEBEhMKBm1vZHVsZRgIIAEoCUgHiAEBEhcKCnNjb3BlX2NvZGUYCSABKAlICIgBARItCgZzdGF0dXMYCiABKA4yGC5pZGVudGl0eS52MS5HcmFudFN0YXR1c0gJiAEBEjkKD2VmZmVjdGl2ZV9zdGF0ZRgLIAEoDjIbLmlkZW50aXR5LnYxLkVmZmVjdGl2ZVN0YXRlSAqIAQESLQoEZnJvbRgMIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBIC4gBARIuCgV1bnRpbBgNIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBIDIgBARI3Cg5leHBpcmVzX2JlZm9yZRgOIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBIDYgBAUIHCgVfcGFnZUIMCgpfcGFnZV9zaXplQgoKCF9rZXl3b3JkQgcKBV9raW5kQgkKB19pc3N1ZXJCDQoLX3N1YmplY3RfaWRCCgoIX3JvbGVfaWRCCQoHX21vZHVsZUINCgtfc2NvcGVfY29kZUIJCgdfc3RhdHVzQhIKEF9lZmZlY3RpdmVfc3RhdGVCBwoFX2Zyb21CCAoGX3VudGlsQhEKD19leHBpcmVzX2JlZm9yZSJvChJMaXN0R3JhbnRzUmVzcG9uc2USKQoGZ3JhbnRzGAEgAygLMhkuaWRlbnRpdHkudjEuR3JhbnRTdW1tYXJ5Eg0KBXRvdGFsGAIgASgDEgwKBHBhZ2UYAyABKAUSEQoJcGFnZV9zaXplGAQgASgFIh0KD0dldEdyYW50UmVxdWVzdBIKCgJpZBgBIAEoCSI1ChBHZXRHcmFudFJlc3BvbnNlEiEKBWdyYW50GAEgASgLMhIuaWRlbnRpdHkudjEuR3JhbnQijQEKEkNyZWF0ZUdyYW50UmVxdWVzdBIoCgdzdWJqZWN0GAEgASgLMhcuaWRlbnRpdHkudjEuU3ViamVjdFJlZhImCgVkcmFmdBgCIAEoCzIXLmlkZW50aXR5LnYxLkdyYW50RHJhZnQSDgoGcmVhc29uGAMgASgJEhUKDXByZXZpZXdfdG9rZW4YBCABKAkiOAoTQ3JlYXRlR3JhbnRSZXNwb25zZRIhCgVncmFudBgBIAEoCzISLmlkZW50aXR5LnYxLkdyYW50IpQBChhCYXRjaENyZWF0ZUdyYW50c1JlcXVlc3QSKQoIc3ViamVjdHMYASADKAsyFy5pZGVudGl0eS52MS5TdWJqZWN0UmVmEiYKBWRyYWZ0GAIgASgLMhcuaWRlbnRpdHkudjEuR3JhbnREcmFmdBIOCgZyZWFzb24YAyABKAkSFQoNcHJldmlld190b2tlbhgEIAEoCSJRChlCYXRjaENyZWF0ZUdyYW50c1Jlc3BvbnNlEhAKCGJhdGNoX2lkGAEgASgJEiIKBmdyYW50cxgCIAMoCzISLmlkZW50aXR5LnYxLkdyYW50Ir4BChJSZXBsYWNlR3JhbnRDaGFuZ2USGAoQZXhwZWN0ZWRfdmVyc2lvbhgBIAEoAxIoCgVkcmFmdBgCIAEoCzIXLmlkZW50aXR5LnYxLkdyYW50RHJhZnRIABIuCgh2YWxpZGl0eRgFIAEoCzIaLmlkZW50aXR5LnYxLkdyYW50VmFsaWRpdHlIABIOCgZyZWFzb24YAyABKAkSFQoNcHJldmlld190b2tlbhgEIAEoCUINCgtyZXBsYWNlbWVudCJSChNSZXBsYWNlR3JhbnRSZXF1ZXN0EgoKAmlkGAEgASgJEi8KBmNoYW5nZRgCIAEoCzIfLmlkZW50aXR5LnYxLlJlcGxhY2VHcmFudENoYW5nZSI5ChRSZXBsYWNlR3JhbnRSZXNwb25zZRIhCgVncmFudBgBIAEoCzISLmlkZW50aXR5LnYxLkdyYW50IlUKElN1c3BlbmRHcmFudENoYW5nZRIYChBleHBlY3RlZF92ZXJzaW9uGAEgASgDEg4KBnJlYXNvbhgCIAEoCRIVCg1wcmV2aWV3X3Rva2VuGAMgASgJIlIKE1N1c3BlbmRHcmFudFJlcXVlc3QSCgoCaWQYASABKAkSLwoGY2hhbmdlGAIgASgLMh8uaWRlbnRpdHkudjEuU3VzcGVuZEdyYW50Q2hhbmdlIjkKFFN1c3BlbmRHcmFudFJlc3BvbnNlEiEKBWdyYW50GAEgASgLMhIuaWRlbnRpdHkudjEuR3JhbnQiVAoRUmVzdW1lR3JhbnRDaGFuZ2USGAoQZXhwZWN0ZWRfdmVyc2lvbhgBIAEoAxIOCgZyZWFzb24YAiABKAkSFQoNcHJldmlld190b2tlbhgDIAEoCSJQChJSZXN1bWVHcmFudFJlcXVlc3QSCgoCaWQYASABKAkSLgoGY2hhbmdlGAIgASgLMh4uaWRlbnRpdHkudjEuUmVzdW1lR3JhbnRDaGFuZ2UiOAoTUmVzdW1lR3JhbnRSZXNwb25zZRIhCgVncmFudBgBIAEoCzISLmlkZW50aXR5LnYxLkdyYW50IlQKEVJldm9rZUdyYW50Q2hhbmdlEhgKEGV4cGVjdGVkX3ZlcnNpb24YASABKAMSDgoGcmVhc29uGAIgASgJEhUKDXByZXZpZXdfdG9rZW4YAyABKAkiUAoSUmV2b2tlR3JhbnRSZXF1ZXN0EgoKAmlkGAEgASgJEi4KBmNoYW5nZRgCIAEoCzIeLmlkZW50aXR5LnYxLlJldm9rZUdyYW50Q2hhbmdlIjgKE1Jldm9rZUdyYW50UmVzcG9uc2USIQoFZ3JhbnQYASABKAsyEi5pZGVudGl0eS52MS5HcmFudCJrChhCYXRjaFJldm9rZUdyYW50c1JlcXVlc3QSKAoFaXRlbXMYASADKAsyGS5pZGVudGl0eS52MS5HcmFudFZlcnNpb24SDgoGcmVhc29uGAIgASgJEhUKDXByZXZpZXdfdG9rZW4YAyABKAkiUQoZQmF0Y2hSZXZva2VHcmFudHNSZXNwb25zZRIQCghiYXRjaF9pZBgBIAEoCRIiCgZncmFudHMYAiADKAsyEi5pZGVudGl0eS52MS5HcmFudCp6CgtHcmFudFN0YXR1cxIcChhHUkFOVF9TVEFUVVNfVU5TUEVDSUZJRUQQABIXChNHUkFOVF9TVEFUVVNfQUNUSVZFEAESGgoWR1JBTlRfU1RBVFVTX1NVU1BFTkRFRBACEhgKFEdSQU5UX1NUQVRVU19SRVZPS0VEEAMq2gIKDkVmZmVjdGl2ZVN0YXRlEh8KG0VGRkVDVElWRV9TVEFURV9VTlNQRUNJRklFRBAAEhsKF0VGRkVDVElWRV9TVEFURV9SRVZPS0VEEAESGwoXRUZGRUNUSVZFX1NUQVRFX0VYUElSRUQQAhIdChlFRkZFQ1RJVkVfU1RBVEVfU1VTUEVOREVEEAMSHQoZRUZGRUNUSVZFX1NUQVRFX1NDSEVEVUxFRBAEEicKI0VGRkVDVElWRV9TVEFURV9TVUJKRUNUX1VOQVZBSUxBQkxFEAUSJAogRUZGRUNUSVZFX1NUQVRFX1JPTEVfVU5BVkFJTEFCTEUQBhIhCh1FRkZFQ1RJVkVfU1RBVEVfSU5WQUxJRF9TQ09QRRAHEh4KGkVGRkVDVElWRV9TVEFURV9JTkNPTVBMRVRFEAgSHQoZRUZGRUNUSVZFX1NUQVRFX0VGRkVDVElWRRAJKl0KC0JpbmRpbmdNb2RlEhwKGEJJTkRJTkdfTU9ERV9VTlNQRUNJRklFRBAAEhcKE0JJTkRJTkdfTU9ERV9HTE9CQUwQARIXChNCSU5ESU5HX01PREVfU0NPUEVEEAIy1AgKDEdyYW50U2VydmljZRJlCgpMaXN0R3JhbnRzEh4uaWRlbnRpdHkudjEuTGlzdEdyYW50c1JlcXVlc3QaHy5pZGVudGl0eS52MS5MaXN0R3JhbnRzUmVzcG9uc2UiFoLT5JMCEBIOL2FwaS92MS9ncmFudHMSZAoIR2V0R3JhbnQSHC5pZGVudGl0eS52MS5HZXRHcmFudFJlcXVlc3QaHS5pZGVudGl0eS52MS5HZXRHcmFudFJlc3BvbnNlIhuC0+STAhUSEy9hcGkvdjEvZ3JhbnRzL3tpZH0SawoLQ3JlYXRlR3JhbnQSHy5pZGVudGl0eS52MS5DcmVhdGVHcmFudFJlcXVlc3QaIC5pZGVudGl0eS52MS5DcmVhdGVHcmFudFJlc3BvbnNlIhmC0+STAhM6ASoiDi9hcGkvdjEvZ3JhbnRzEoMBChFCYXRjaENyZWF0ZUdyYW50cxIlLmlkZW50aXR5LnYxLkJhdGNoQ3JlYXRlR3JhbnRzUmVxdWVzdBomLmlkZW50aXR5LnYxLkJhdGNoQ3JlYXRlR3JhbnRzUmVzcG9uc2UiH4LT5JMCGToBKiIUL2FwaS92MS9ncmFudHMvYmF0Y2gSeAoMUmVwbGFjZUdyYW50EiAuaWRlbnRpdHkudjEuUmVwbGFjZUdyYW50UmVxdWVzdBohLmlkZW50aXR5LnYxLlJlcGxhY2VHcmFudFJlc3BvbnNlIiOC0+STAh06BmNoYW5nZRoTL2FwaS92MS9ncmFudHMve2lkfRKAAQoMU3VzcGVuZEdyYW50EiAuaWRlbnRpdHkudjEuU3VzcGVuZEdyYW50UmVxdWVzdBohLmlkZW50aXR5LnYxLlN1c3BlbmRHcmFudFJlc3BvbnNlIiuC0+STAiU6BmNoYW5nZSIbL2FwaS92MS9ncmFudHMve2lkfS9zdXNwZW5kEnwKC1Jlc3VtZUdyYW50Eh8uaWRlbnRpdHkudjEuUmVzdW1lR3JhbnRSZXF1ZXN0GiAuaWRlbnRpdHkudjEuUmVzdW1lR3JhbnRSZXNwb25zZSIqgtPkkwIkOgZjaGFuZ2UiGi9hcGkvdjEvZ3JhbnRzL3tpZH0vcmVzdW1lEnwKC1Jldm9rZUdyYW50Eh8uaWRlbnRpdHkudjEuUmV2b2tlR3JhbnRSZXF1ZXN0GiAuaWRlbnRpdHkudjEuUmV2b2tlR3JhbnRSZXNwb25zZSIqgtPkkwIkOgZjaGFuZ2UiGi9hcGkvdjEvZ3JhbnRzL3tpZH0vcmV2b2tlEooBChFCYXRjaFJldm9rZUdyYW50cxIlLmlkZW50aXR5LnYxLkJhdGNoUmV2b2tlR3JhbnRzUmVxdWVzdBomLmlkZW50aXR5LnYxLkJhdGNoUmV2b2tlR3JhbnRzUmVzcG9uc2UiJoLT5JMCIDoBKiIbL2FwaS92MS9ncmFudHMvYmF0Y2gtcmV2b2tlQi9aLXN0b25lLWxpbmtzL3NlcnZlci9nZW4vaWRlbnRpdHkvdjE7aWRlbnRpdHl2MWIGcHJvdG8z", [file_google_api_annotations, file_google_protobuf_timestamp, file_identity_v1_permission, file_identity_v1_role, file_identity_v1_scope]);
 
 /**
  * @generated from message identity.v1.Binding
@@ -39,6 +39,11 @@ export type Binding = Message<"identity.v1.Binding"> & {
    * @generated from field: repeated identity.v1.ConditionGroup groups = 3;
    */
   groups: ConditionGroup[];
+
+  /**
+   * @generated from field: string role_permission_id = 4;
+   */
+  rolePermissionId: string;
 };
 
 /**
@@ -47,6 +52,50 @@ export type Binding = Message<"identity.v1.Binding"> & {
  */
 export const BindingSchema: GenMessage<Binding> = /*@__PURE__*/
   messageDesc(file_identity_v1_grant, 0);
+
+/**
+ * @generated from message identity.v1.GrantScope
+ */
+export type GrantScope = Message<"identity.v1.GrantScope"> & {
+  /**
+   * @generated from field: string role_permission_id = 1;
+   */
+  rolePermissionId: string;
+
+  /**
+   * @generated from field: repeated identity.v1.ConditionGroup groups = 2;
+   */
+  groups: ConditionGroup[];
+};
+
+/**
+ * Describes the message identity.v1.GrantScope.
+ * Use `create(GrantScopeSchema)` to create a new message.
+ */
+export const GrantScopeSchema: GenMessage<GrantScope> = /*@__PURE__*/
+  messageDesc(file_identity_v1_grant, 1);
+
+/**
+ * @generated from message identity.v1.GrantValidity
+ */
+export type GrantValidity = Message<"identity.v1.GrantValidity"> & {
+  /**
+   * @generated from field: optional google.protobuf.Timestamp valid_from = 1;
+   */
+  validFrom?: Timestamp | undefined;
+
+  /**
+   * @generated from field: optional google.protobuf.Timestamp valid_until = 2;
+   */
+  validUntil?: Timestamp | undefined;
+};
+
+/**
+ * Describes the message identity.v1.GrantValidity.
+ * Use `create(GrantValiditySchema)` to create a new message.
+ */
+export const GrantValiditySchema: GenMessage<GrantValidity> = /*@__PURE__*/
+  messageDesc(file_identity_v1_grant, 2);
 
 /**
  * @generated from message identity.v1.GrantDraft
@@ -63,9 +112,9 @@ export type GrantDraft = Message<"identity.v1.GrantDraft"> & {
   expectedRoleVersion: bigint;
 
   /**
-   * @generated from field: repeated identity.v1.Binding bindings = 3;
+   * @generated from field: repeated identity.v1.GrantScope scopes = 3;
    */
-  bindings: Binding[];
+  scopes: GrantScope[];
 
   /**
    * @generated from field: optional google.protobuf.Timestamp valid_from = 4;
@@ -83,7 +132,7 @@ export type GrantDraft = Message<"identity.v1.GrantDraft"> & {
  * Use `create(GrantDraftSchema)` to create a new message.
  */
 export const GrantDraftSchema: GenMessage<GrantDraft> = /*@__PURE__*/
-  messageDesc(file_identity_v1_grant, 1);
+  messageDesc(file_identity_v1_grant, 3);
 
 /**
  * @generated from message identity.v1.GrantVersion
@@ -105,7 +154,7 @@ export type GrantVersion = Message<"identity.v1.GrantVersion"> & {
  * Use `create(GrantVersionSchema)` to create a new message.
  */
 export const GrantVersionSchema: GenMessage<GrantVersion> = /*@__PURE__*/
-  messageDesc(file_identity_v1_grant, 2);
+  messageDesc(file_identity_v1_grant, 4);
 
 /**
  * @generated from message identity.v1.Grant
@@ -125,11 +174,6 @@ export type Grant = Message<"identity.v1.Grant"> & {
    * @generated from field: identity.v1.RoleRef role = 3;
    */
   role?: RoleRef | undefined;
-
-  /**
-   * @generated from field: identity.v1.GrantKind kind = 4;
-   */
-  kind: GrantKind;
 
   /**
    * @generated from field: identity.v1.GrantStatus status = 5;
@@ -200,6 +244,21 @@ export type Grant = Message<"identity.v1.Grant"> & {
    * @generated from field: repeated identity.v1.Binding bindings = 18;
    */
   bindings: Binding[];
+
+  /**
+   * @generated from field: int64 accepted_role_version = 19;
+   */
+  acceptedRoleVersion: bigint;
+
+  /**
+   * @generated from field: int64 current_role_version = 20;
+   */
+  currentRoleVersion: bigint;
+
+  /**
+   * @generated from field: repeated string allowed_actions = 21;
+   */
+  allowedActions: string[];
 };
 
 /**
@@ -207,7 +266,7 @@ export type Grant = Message<"identity.v1.Grant"> & {
  * Use `create(GrantSchema)` to create a new message.
  */
 export const GrantSchema: GenMessage<Grant> = /*@__PURE__*/
-  messageDesc(file_identity_v1_grant, 3);
+  messageDesc(file_identity_v1_grant, 5);
 
 /**
  * @generated from message identity.v1.GrantSummary
@@ -227,11 +286,6 @@ export type GrantSummary = Message<"identity.v1.GrantSummary"> & {
    * @generated from field: identity.v1.RoleRef role = 3;
    */
   role?: RoleRef | undefined;
-
-  /**
-   * @generated from field: identity.v1.GrantKind kind = 4;
-   */
-  kind: GrantKind;
 
   /**
    * @generated from field: identity.v1.GrantStatus status = 5;
@@ -302,6 +356,21 @@ export type GrantSummary = Message<"identity.v1.GrantSummary"> & {
    * @generated from field: string scope_summary = 18;
    */
   scopeSummary: string;
+
+  /**
+   * @generated from field: int64 accepted_role_version = 19;
+   */
+  acceptedRoleVersion: bigint;
+
+  /**
+   * @generated from field: int64 current_role_version = 20;
+   */
+  currentRoleVersion: bigint;
+
+  /**
+   * @generated from field: repeated string allowed_actions = 21;
+   */
+  allowedActions: string[];
 };
 
 /**
@@ -309,7 +378,7 @@ export type GrantSummary = Message<"identity.v1.GrantSummary"> & {
  * Use `create(GrantSummarySchema)` to create a new message.
  */
 export const GrantSummarySchema: GenMessage<GrantSummary> = /*@__PURE__*/
-  messageDesc(file_identity_v1_grant, 4);
+  messageDesc(file_identity_v1_grant, 6);
 
 /**
  * @generated from message identity.v1.ListGrantsRequest
@@ -391,7 +460,7 @@ export type ListGrantsRequest = Message<"identity.v1.ListGrantsRequest"> & {
  * Use `create(ListGrantsRequestSchema)` to create a new message.
  */
 export const ListGrantsRequestSchema: GenMessage<ListGrantsRequest> = /*@__PURE__*/
-  messageDesc(file_identity_v1_grant, 5);
+  messageDesc(file_identity_v1_grant, 7);
 
 /**
  * @generated from message identity.v1.ListGrantsResponse
@@ -423,7 +492,7 @@ export type ListGrantsResponse = Message<"identity.v1.ListGrantsResponse"> & {
  * Use `create(ListGrantsResponseSchema)` to create a new message.
  */
 export const ListGrantsResponseSchema: GenMessage<ListGrantsResponse> = /*@__PURE__*/
-  messageDesc(file_identity_v1_grant, 6);
+  messageDesc(file_identity_v1_grant, 8);
 
 /**
  * @generated from message identity.v1.GetGrantRequest
@@ -440,7 +509,7 @@ export type GetGrantRequest = Message<"identity.v1.GetGrantRequest"> & {
  * Use `create(GetGrantRequestSchema)` to create a new message.
  */
 export const GetGrantRequestSchema: GenMessage<GetGrantRequest> = /*@__PURE__*/
-  messageDesc(file_identity_v1_grant, 7);
+  messageDesc(file_identity_v1_grant, 9);
 
 /**
  * @generated from message identity.v1.GetGrantResponse
@@ -457,7 +526,7 @@ export type GetGrantResponse = Message<"identity.v1.GetGrantResponse"> & {
  * Use `create(GetGrantResponseSchema)` to create a new message.
  */
 export const GetGrantResponseSchema: GenMessage<GetGrantResponse> = /*@__PURE__*/
-  messageDesc(file_identity_v1_grant, 8);
+  messageDesc(file_identity_v1_grant, 10);
 
 /**
  * @generated from message identity.v1.CreateGrantRequest
@@ -489,7 +558,7 @@ export type CreateGrantRequest = Message<"identity.v1.CreateGrantRequest"> & {
  * Use `create(CreateGrantRequestSchema)` to create a new message.
  */
 export const CreateGrantRequestSchema: GenMessage<CreateGrantRequest> = /*@__PURE__*/
-  messageDesc(file_identity_v1_grant, 9);
+  messageDesc(file_identity_v1_grant, 11);
 
 /**
  * @generated from message identity.v1.CreateGrantResponse
@@ -506,7 +575,7 @@ export type CreateGrantResponse = Message<"identity.v1.CreateGrantResponse"> & {
  * Use `create(CreateGrantResponseSchema)` to create a new message.
  */
 export const CreateGrantResponseSchema: GenMessage<CreateGrantResponse> = /*@__PURE__*/
-  messageDesc(file_identity_v1_grant, 10);
+  messageDesc(file_identity_v1_grant, 12);
 
 /**
  * @generated from message identity.v1.BatchCreateGrantsRequest
@@ -538,7 +607,7 @@ export type BatchCreateGrantsRequest = Message<"identity.v1.BatchCreateGrantsReq
  * Use `create(BatchCreateGrantsRequestSchema)` to create a new message.
  */
 export const BatchCreateGrantsRequestSchema: GenMessage<BatchCreateGrantsRequest> = /*@__PURE__*/
-  messageDesc(file_identity_v1_grant, 11);
+  messageDesc(file_identity_v1_grant, 13);
 
 /**
  * @generated from message identity.v1.BatchCreateGrantsResponse
@@ -560,7 +629,7 @@ export type BatchCreateGrantsResponse = Message<"identity.v1.BatchCreateGrantsRe
  * Use `create(BatchCreateGrantsResponseSchema)` to create a new message.
  */
 export const BatchCreateGrantsResponseSchema: GenMessage<BatchCreateGrantsResponse> = /*@__PURE__*/
-  messageDesc(file_identity_v1_grant, 12);
+  messageDesc(file_identity_v1_grant, 14);
 
 /**
  * @generated from message identity.v1.ReplaceGrantChange
@@ -572,9 +641,21 @@ export type ReplaceGrantChange = Message<"identity.v1.ReplaceGrantChange"> & {
   expectedVersion: bigint;
 
   /**
-   * @generated from field: identity.v1.GrantDraft draft = 2;
+   * @generated from oneof identity.v1.ReplaceGrantChange.replacement
    */
-  draft?: GrantDraft | undefined;
+  replacement: {
+    /**
+     * @generated from field: identity.v1.GrantDraft draft = 2;
+     */
+    value: GrantDraft;
+    case: "draft";
+  } | {
+    /**
+     * @generated from field: identity.v1.GrantValidity validity = 5;
+     */
+    value: GrantValidity;
+    case: "validity";
+  } | { case: undefined; value?: undefined };
 
   /**
    * @generated from field: string reason = 3;
@@ -592,7 +673,7 @@ export type ReplaceGrantChange = Message<"identity.v1.ReplaceGrantChange"> & {
  * Use `create(ReplaceGrantChangeSchema)` to create a new message.
  */
 export const ReplaceGrantChangeSchema: GenMessage<ReplaceGrantChange> = /*@__PURE__*/
-  messageDesc(file_identity_v1_grant, 13);
+  messageDesc(file_identity_v1_grant, 15);
 
 /**
  * @generated from message identity.v1.ReplaceGrantRequest
@@ -614,7 +695,7 @@ export type ReplaceGrantRequest = Message<"identity.v1.ReplaceGrantRequest"> & {
  * Use `create(ReplaceGrantRequestSchema)` to create a new message.
  */
 export const ReplaceGrantRequestSchema: GenMessage<ReplaceGrantRequest> = /*@__PURE__*/
-  messageDesc(file_identity_v1_grant, 14);
+  messageDesc(file_identity_v1_grant, 16);
 
 /**
  * @generated from message identity.v1.ReplaceGrantResponse
@@ -631,7 +712,7 @@ export type ReplaceGrantResponse = Message<"identity.v1.ReplaceGrantResponse"> &
  * Use `create(ReplaceGrantResponseSchema)` to create a new message.
  */
 export const ReplaceGrantResponseSchema: GenMessage<ReplaceGrantResponse> = /*@__PURE__*/
-  messageDesc(file_identity_v1_grant, 15);
+  messageDesc(file_identity_v1_grant, 17);
 
 /**
  * @generated from message identity.v1.SuspendGrantChange
@@ -658,7 +739,7 @@ export type SuspendGrantChange = Message<"identity.v1.SuspendGrantChange"> & {
  * Use `create(SuspendGrantChangeSchema)` to create a new message.
  */
 export const SuspendGrantChangeSchema: GenMessage<SuspendGrantChange> = /*@__PURE__*/
-  messageDesc(file_identity_v1_grant, 16);
+  messageDesc(file_identity_v1_grant, 18);
 
 /**
  * @generated from message identity.v1.SuspendGrantRequest
@@ -680,7 +761,7 @@ export type SuspendGrantRequest = Message<"identity.v1.SuspendGrantRequest"> & {
  * Use `create(SuspendGrantRequestSchema)` to create a new message.
  */
 export const SuspendGrantRequestSchema: GenMessage<SuspendGrantRequest> = /*@__PURE__*/
-  messageDesc(file_identity_v1_grant, 17);
+  messageDesc(file_identity_v1_grant, 19);
 
 /**
  * @generated from message identity.v1.SuspendGrantResponse
@@ -697,7 +778,7 @@ export type SuspendGrantResponse = Message<"identity.v1.SuspendGrantResponse"> &
  * Use `create(SuspendGrantResponseSchema)` to create a new message.
  */
 export const SuspendGrantResponseSchema: GenMessage<SuspendGrantResponse> = /*@__PURE__*/
-  messageDesc(file_identity_v1_grant, 18);
+  messageDesc(file_identity_v1_grant, 20);
 
 /**
  * @generated from message identity.v1.ResumeGrantChange
@@ -724,7 +805,7 @@ export type ResumeGrantChange = Message<"identity.v1.ResumeGrantChange"> & {
  * Use `create(ResumeGrantChangeSchema)` to create a new message.
  */
 export const ResumeGrantChangeSchema: GenMessage<ResumeGrantChange> = /*@__PURE__*/
-  messageDesc(file_identity_v1_grant, 19);
+  messageDesc(file_identity_v1_grant, 21);
 
 /**
  * @generated from message identity.v1.ResumeGrantRequest
@@ -746,7 +827,7 @@ export type ResumeGrantRequest = Message<"identity.v1.ResumeGrantRequest"> & {
  * Use `create(ResumeGrantRequestSchema)` to create a new message.
  */
 export const ResumeGrantRequestSchema: GenMessage<ResumeGrantRequest> = /*@__PURE__*/
-  messageDesc(file_identity_v1_grant, 20);
+  messageDesc(file_identity_v1_grant, 22);
 
 /**
  * @generated from message identity.v1.ResumeGrantResponse
@@ -763,7 +844,7 @@ export type ResumeGrantResponse = Message<"identity.v1.ResumeGrantResponse"> & {
  * Use `create(ResumeGrantResponseSchema)` to create a new message.
  */
 export const ResumeGrantResponseSchema: GenMessage<ResumeGrantResponse> = /*@__PURE__*/
-  messageDesc(file_identity_v1_grant, 21);
+  messageDesc(file_identity_v1_grant, 23);
 
 /**
  * @generated from message identity.v1.RevokeGrantChange
@@ -790,7 +871,7 @@ export type RevokeGrantChange = Message<"identity.v1.RevokeGrantChange"> & {
  * Use `create(RevokeGrantChangeSchema)` to create a new message.
  */
 export const RevokeGrantChangeSchema: GenMessage<RevokeGrantChange> = /*@__PURE__*/
-  messageDesc(file_identity_v1_grant, 22);
+  messageDesc(file_identity_v1_grant, 24);
 
 /**
  * @generated from message identity.v1.RevokeGrantRequest
@@ -812,7 +893,7 @@ export type RevokeGrantRequest = Message<"identity.v1.RevokeGrantRequest"> & {
  * Use `create(RevokeGrantRequestSchema)` to create a new message.
  */
 export const RevokeGrantRequestSchema: GenMessage<RevokeGrantRequest> = /*@__PURE__*/
-  messageDesc(file_identity_v1_grant, 23);
+  messageDesc(file_identity_v1_grant, 25);
 
 /**
  * @generated from message identity.v1.RevokeGrantResponse
@@ -829,7 +910,7 @@ export type RevokeGrantResponse = Message<"identity.v1.RevokeGrantResponse"> & {
  * Use `create(RevokeGrantResponseSchema)` to create a new message.
  */
 export const RevokeGrantResponseSchema: GenMessage<RevokeGrantResponse> = /*@__PURE__*/
-  messageDesc(file_identity_v1_grant, 24);
+  messageDesc(file_identity_v1_grant, 26);
 
 /**
  * @generated from message identity.v1.BatchRevokeGrantsRequest
@@ -856,7 +937,7 @@ export type BatchRevokeGrantsRequest = Message<"identity.v1.BatchRevokeGrantsReq
  * Use `create(BatchRevokeGrantsRequestSchema)` to create a new message.
  */
 export const BatchRevokeGrantsRequestSchema: GenMessage<BatchRevokeGrantsRequest> = /*@__PURE__*/
-  messageDesc(file_identity_v1_grant, 25);
+  messageDesc(file_identity_v1_grant, 27);
 
 /**
  * @generated from message identity.v1.BatchRevokeGrantsResponse
@@ -878,38 +959,7 @@ export type BatchRevokeGrantsResponse = Message<"identity.v1.BatchRevokeGrantsRe
  * Use `create(BatchRevokeGrantsResponseSchema)` to create a new message.
  */
 export const BatchRevokeGrantsResponseSchema: GenMessage<BatchRevokeGrantsResponse> = /*@__PURE__*/
-  messageDesc(file_identity_v1_grant, 26);
-
-/**
- * @generated from enum identity.v1.GrantKind
- */
-export const GrantKind = {
-  /**
-   * @generated from enum value: GRANT_KIND_UNSPECIFIED = 0;
-   */
-  UNSPECIFIED: 0,
-
-  /**
-   * @generated from enum value: GRANT_KIND_CUSTOM = 1;
-   */
-  CUSTOM: 1,
-
-  /**
-   * @generated from enum value: GRANT_KIND_ADMIN = 2;
-   */
-  ADMIN: 2,
-} as const;
-
-/**
- * @generated from enum identity.v1.GrantKind
- */
-export type GrantKind = (typeof GrantKind)[keyof typeof GrantKind] | UnknownEnum;
-
-/**
- * Describes the enum identity.v1.GrantKind.
- */
-export const GrantKindSchema: GenEnum<GrantKind> = /*@__PURE__*/
-  enumDesc(file_identity_v1_grant, 0);
+  messageDesc(file_identity_v1_grant, 28);
 
 /**
  * @generated from enum identity.v1.GrantStatus
@@ -945,7 +995,7 @@ export type GrantStatus = (typeof GrantStatus)[keyof typeof GrantStatus] | Unkno
  * Describes the enum identity.v1.GrantStatus.
  */
 export const GrantStatusSchema: GenEnum<GrantStatus> = /*@__PURE__*/
-  enumDesc(file_identity_v1_grant, 1);
+  enumDesc(file_identity_v1_grant, 0);
 
 /**
  * @generated from enum identity.v1.EffectiveState
@@ -1011,7 +1061,7 @@ export type EffectiveState = (typeof EffectiveState)[keyof typeof EffectiveState
  * Describes the enum identity.v1.EffectiveState.
  */
 export const EffectiveStateSchema: GenEnum<EffectiveState> = /*@__PURE__*/
-  enumDesc(file_identity_v1_grant, 2);
+  enumDesc(file_identity_v1_grant, 1);
 
 /**
  * @generated from enum identity.v1.BindingMode
@@ -1042,7 +1092,7 @@ export type BindingMode = (typeof BindingMode)[keyof typeof BindingMode] | Unkno
  * Describes the enum identity.v1.BindingMode.
  */
 export const BindingModeSchema: GenEnum<BindingMode> = /*@__PURE__*/
-  enumDesc(file_identity_v1_grant, 3);
+  enumDesc(file_identity_v1_grant, 2);
 
 /**
  * @generated from service identity.v1.GrantService

@@ -54,7 +54,7 @@ func newEmptySchema(t *testing.T) (*gorm.DB, *gorm.DB, *gorm.DB) {
 func newMigratedSchema(t *testing.T) (*gorm.DB, *gorm.DB, *gorm.DB) {
 	t.Helper()
 	db, runtime, catalog := newEmptySchema(t)
-	check(t, identity.SyncCatalog(ctx, catalog, nil, nil))
+	check(t, identity.SyncCatalog(ctx, catalog, nil, nil, nil))
 	return db, runtime, catalog
 }
 
@@ -64,11 +64,11 @@ func TestG06FreshIdentitySchema(t *testing.T) {
 	for _, table := range []string{"roles", "permissions", "role_permissions", "permission_dependencies", "scope_versions"} {
 		f.expectCount(0, "SELECT count(*) FROM "+table)
 	}
-	if err := identity.SyncCatalog(ctx, runtime, nil, nil); err == nil {
+	if err := identity.SyncCatalog(ctx, runtime, nil, nil, nil); err == nil {
 		t.Fatal("application connection installed a catalog")
 	}
-	check(t, identity.SyncCatalog(ctx, catalog, nil, nil))
-	check(t, identity.SyncCatalog(ctx, catalog, nil, nil))
+	check(t, identity.SyncCatalog(ctx, catalog, nil, nil, nil))
+	check(t, identity.SyncCatalog(ctx, catalog, nil, nil, nil))
 	f.expectCount(1, "SELECT count(*) FROM goose_db_version WHERE version_id>0")
 	f.expectCount(1, "SELECT count(*) FROM goose_db_version WHERE version_id=1 AND is_applied")
 	f.expectCount(0, "SELECT count(*) FROM pg_attribute WHERE attrelid='users'::regclass AND (attname='role' OR attisdropped)")
@@ -77,16 +77,24 @@ func TestG06FreshIdentitySchema(t *testing.T) {
 	f.expectCount(0, "SELECT count(*) FROM audit_logs")
 	f.expectCount(0, "SELECT count(*) FROM password_tokens")
 	f.expectCount(1, "SELECT revision FROM authorization_state WHERE id=1")
-	f.expectCount(2, "SELECT count(*) FROM roles WHERE type='BUILTIN' AND status='ENABLED'")
-	f.expectCount(29, "SELECT count(*) FROM permissions WHERE module='identity' AND status='ACTIVE'")
-	f.expectCount(29, "SELECT count(*) FROM role_permissions")
-	f.expectCount(5, "SELECT count(*) FROM permission_dependencies")
 	expected, err := access.Freeze(nil)
 	check(t, err)
+	f.expectCount(int64(len(expected.Roles)), "SELECT count(*) FROM roles WHERE type='BUILTIN' AND status='ENABLED'")
+	f.expectCount(int64(len(expected.Permissions)), "SELECT count(*) FROM permissions WHERE status='ACTIVE'")
+	var edges, dependencies int64
+	for _, p := range expected.Permissions {
+		dependencies += int64(len(p.Dependencies))
+	}
+	for _, r := range expected.Roles {
+		edges += int64(len(r.Permissions))
+	}
+	f.expectCount(edges, "SELECT count(*) FROM role_permissions")
+	f.expectCount(dependencies, "SELECT count(*) FROM permission_dependencies")
+	f.expectCount(1, "SELECT browser_min_revision FROM authorization_state")
 	for _, role := range expected.Roles {
 		f.expectCount(int64(len(role.Permissions)), `SELECT count(DISTINCT p.id) FROM permissions p
 			JOIN role_permissions rp ON rp.permission_id=p.id JOIN roles r ON r.id=rp.role_id
-			WHERE r.code=? AND r.name=? AND r.builtin_kind=? AND rp.retired_at IS NULL AND p.code IN ?`, role.Code, role.Name, role.Kind, role.Permissions)
+			WHERE r.code=? AND r.name=? AND rp.introduced_version=1 AND rp.retired_at IS NULL AND p.code IN ?`, role.Code, role.Name, role.Permissions)
 	}
 	f.expectCount(1, "SELECT count(*) FROM authorization_state WHERE catalog_digest=?", expected.Digest)
 }
@@ -103,14 +111,47 @@ func TestG06MigrateTwice(t *testing.T) {
 		f.expectCount(0, "SELECT count(*) FROM information_schema.tables WHERE table_name='user_sessions'")
 		if round == 0 {
 			f.bootstrap()
-			f.p, f.grant = f.create("pending", domain.Member)
+			f.p, f.grant = f.create("pending")
 		}
 	}
 	f.expectCount(1, "SELECT count(*) FROM users WHERE id=? AND created_by=?", f.p.ID, f.a.ID)
-	f.expectCount(1, "SELECT count(*) FROM grants WHERE user_id=? AND kind='ADMIN' AND status='ACTIVE'", f.a.ID)
+	c, err := access.Freeze(nil)
+	check(t, err)
+	for id, initial := range map[string][]access.InitialGrant{f.a.ID: c.First, f.p.ID: c.Ordinary} {
+		f.expectCount(int64(len(initial)), "SELECT count(*) FROM grants WHERE user_id=? AND status='ACTIVE'", id)
+		for _, g := range initial {
+			f.expectCount(1, `SELECT count(*) FROM grants g JOIN roles r ON r.id=g.role_id
+     WHERE g.user_id=? AND r.code=? AND g.accepted_role_version=r.version`, id, g.RoleCode)
+		}
+		f.expectCount(1, `SELECT count(*) FROM audit_logs WHERE target_id=? AND result='SUCCESS'
+   AND jsonb_array_length(change_summary->'initialGrants')=?`, id, len(initial))
+	}
 	f.expectCount(3, "SELECT count(*) FROM audit_logs WHERE result='SUCCESS'")
 	check(t, f.service.SetPassword(ctx, meta(), f.grant, initialPassword))
 	f.login(f.a.Username, initialPassword)
+}
+
+func TestA13OrdinaryGrantRollback(t *testing.T) {
+	f := newFixture(t)
+	f.bootstrap()
+	rev := f.revision()
+	grants := f.count("SELECT count(*) FROM grants")
+	tokens := f.count("SELECT count(*) FROM password_tokens")
+	m := next(f.admin)
+	restore := f.reject("grants", "")
+	user, secret, err := f.service.CreateUser(ctx, m, in.Create{Username: "failed-initial-grant", DisplayName: "初始绑定失败"})
+	restore()
+	expect(t, err, "DEPENDENCY_UNAVAILABLE")
+	if user.ID != "" || secret.Token != "" {
+		t.Fatal("account or credential returned after a failed initial grant")
+	}
+	f.expectCount(rev, "SELECT revision FROM authorization_state")
+	f.expectCount(1, "SELECT count(*) FROM users")
+	f.expectCount(grants, "SELECT count(*) FROM grants")
+	f.expectCount(tokens, "SELECT count(*) FROM password_tokens")
+	f.expectCount(0, "SELECT count(*) FROM audit_logs WHERE request_id=? AND result='SUCCESS'", m.RequestID)
+	f.expectCount(1, "SELECT count(*) FROM audit_logs WHERE request_id=? AND result='FAILURE'", m.RequestID)
+	f.create("failed-initial-grant")
 }
 
 func TestG07StorageConstraintsAndS12AppendOnly(t *testing.T) {
@@ -148,7 +189,7 @@ func TestF07CleanupAndAudit(t *testing.T) {
 	f := d1(t)
 	for _, age := range []string{"26 hours", "1 hour"} {
 		for _, state := range []string{"expired", "consumed", "revoked"} {
-			u := f.seed("cleanup-"+uuid.NewString()[:8], domain.Member, domain.Enabled, false)
+			u := f.seed("cleanup-"+uuid.NewString()[:8], false, domain.Enabled, false)
 			f.exec(`INSERT INTO password_tokens(user_id,digest,purpose,auth_version,issued_at,expires_at,consumed_at,revoked_at)
                 SELECT ?,sha256(gen_random_uuid()::text::bytea),'SET_PASSWORD',1,stamp-interval '1 hour',
                 CASE WHEN ?='expired' THEN stamp ELSE stamp+interval '30 minutes' END,
@@ -178,9 +219,9 @@ func TestQ01ToQ05D2(t *testing.T) {
 		if i < len(specials) {
 			name = specials[i]
 		}
-		role, status := domain.Member, domain.Enabled
+		role, status := false, domain.Enabled
 		if i%2 == 0 {
-			role = domain.Admin
+			role = true
 		}
 		if i%3 == 0 {
 			status = domain.Disabled
@@ -221,14 +262,16 @@ func TestQ01ToQ05D2(t *testing.T) {
 			t.Fatalf("keyword=%q got=%d want=%d", keyword, got, count)
 		}
 	}
-	combo := read(in.Query{Page: 1, PageSize: 1, Keyword: "同名", PlatformAdmin: boolRef(true), Status: domain.Disabled}, "")
+	var roleID string
+	check(t, owner.Raw(`SELECT g.role_id FROM grants g JOIN users u ON u.id=g.user_id WHERE u.username='q16' LIMIT 1`).Row().Scan(&roleID))
+	combo := read(in.Query{Page: 1, PageSize: 1, Keyword: "sample-16", RoleID: roleID, Status: domain.Enabled}, "")
 	if combo.Total != 1 {
 		t.Fatal("filters must intersect")
 	}
 	read(in.Query{Page: 1000000, PageSize: 100}, "")
 	for _, q := range []in.Query{
 		{Page: 0, PageSize: 1}, {Page: 1000001, PageSize: 1}, {Page: 1, PageSize: -1}, {Page: 1, PageSize: 101},
-		{Page: 1, PageSize: 1, Keyword: strings.Repeat("中", 65)}, {Page: 1, PageSize: 1, RoleID: "USER_ROLE_UNSPECIFIED"},
+		{Page: 1, PageSize: 1, Keyword: strings.Repeat("中", 65)}, {Page: 1, PageSize: 1, RoleID: "malformed-id"},
 		{Page: 1, PageSize: 1, Status: "1"},
 	} {
 		read(q, "INVALID_ARGUMENT")
@@ -239,29 +282,29 @@ func TestQ01ToQ05D2(t *testing.T) {
 	expect(t, err, "INVALID_ARGUMENT")
 }
 
-func TestStatusCountsEligibleAdmins(t *testing.T) {
+func TestStatusCountsPermanentMaintainers(t *testing.T) {
 	f := newFixture(t)
-	assert := func(wantUsers, wantAdmins int64) {
+	assert := func(wantUsers, wantMaintainers int64) {
 		t.Helper()
-		users, admins, err := f.service.Status(ctx)
+		users, maintainers, err := f.service.Status(ctx)
 		check(t, err)
-		if users != wantUsers || admins != wantAdmins {
-			t.Fatalf("status users=%d admins=%d", users, admins)
+		if users != wantUsers || maintainers != wantMaintainers {
+			t.Fatalf("status users=%d maintainers=%d", users, maintainers)
 		}
 	}
 	assert(0, 0)
-	f.seed("pending-admin", domain.Admin, domain.Enabled, false)
-	f.seed("disabled-admin", domain.Admin, domain.Disabled, true)
-	f.seed("ordinary", domain.Member, domain.Enabled, true)
+	f.seed("pending-admin", true, domain.Enabled, false)
+	f.seed("disabled-admin", true, domain.Disabled, true)
+	f.seed("ordinary", false, domain.Enabled, true)
 	assert(3, 0)
 	_, err := f.service.BootstrapAdmin(ctx, meta(), "other", "其他人", random())
 	expect(t, err, "INVALID_USER_STATE")
 	for _, bad := range []string{"", "malformed", initialHash[:len(initialHash)-1] + "B", strings.Replace(initialHash, "19456", "1", 1)} {
 		if owner.Exec("UPDATE users SET password_hash=? WHERE username='pending-admin'", bad).Error == nil {
-			t.Fatal("unusable credential counted as an administrator")
+			t.Fatal("unusable credential counted as a maintainer")
 		}
 	}
 	assert(3, 0)
-	f.seed("real-admin", domain.Admin, domain.Enabled, true)
+	f.seed("real-admin", true, domain.Enabled, true)
 	assert(4, 1)
 }

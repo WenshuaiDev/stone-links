@@ -14,7 +14,8 @@ import (
 // A grant edit changes bindings, time or both. Keep one delta per record so
 // a batch cannot attribute a sibling's permissions to the wrong audit event.
 type grantDelta struct {
-	added, removed, changed []string
+	added, removed, changed          []string
+	effectiveAdded, effectiveRemoved []string
 }
 
 func activeBindings(g d.GrantRecord) map[string]d.Binding {
@@ -87,7 +88,7 @@ func fixedUserTargets(branch d.Branch) (map[string]bool, bool) {
 			var selected []string
 			for _, cond := range group.Conditions {
 				switch cond.ScopeCode {
-				case access.AllUsers:
+				case access.AllUsers, access.AllAccounts:
 				case access.SelectedUsers:
 					if cond.Parameters.IdentifierList == nil {
 						return nil, false
@@ -161,8 +162,11 @@ func scopeRelation(reference, other d.Branch) string {
 }
 
 type sourceCheck struct {
-	record d.GrantRecord
-	codes  []string
+	delta    *grantDelta
+	record   d.GrantRecord
+	next     *d.GrantRecord
+	addition bool
+	codes    []string
 }
 
 // Query user grants once per change, including all subjects of a batch.
@@ -174,6 +178,7 @@ func (c *change) remainingSources(checks []sourceCheck) error {
 	excluded := map[string]bool{}
 	bySubject := map[d.Subject][]int{}
 	var userIDs []string
+	var external []d.Subject
 	var candidates []d.GrantRecord
 	read := func(q out.GrantQuery) error {
 		q.Current = true
@@ -190,11 +195,16 @@ func (c *change) remainingSources(checks []sourceCheck) error {
 		if _, seen := bySubject[sub]; !seen {
 			if sub.Kind == d.UserKind {
 				userIDs = append(userIDs, sub.ID)
-			} else if err := read(out.GrantQuery{Subject: sub}); err != nil {
-				return err
+			} else {
+				external = append(external, sub)
 			}
 		}
 		bySubject[sub] = append(bySubject[sub], i)
+	}
+	if len(external) > 0 {
+		if err := read(out.GrantQuery{Subjects: external}); err != nil {
+			return err
+		}
 	}
 	if len(userIDs) > 0 {
 		if err := read(out.GrantQuery{UserIDs: userIDs}); err != nil {
@@ -204,10 +214,13 @@ func (c *change) remainingSources(checks []sourceCheck) error {
 	candidates = slices.DeleteFunc(candidates, func(g d.GrantRecord) bool {
 		return excluded[g.ID] || g.RoleStatus != d.RoleEnabled || g.Subject.Kind == d.UserKind && !g.Subject.Available
 	})
-	if len(candidates) > 0 {
+	{
 		rows := slices.Clone(candidates)
 		for _, check := range checks {
 			rows = append(rows, check.record)
+			if check.next != nil {
+				rows = append(rows, *check.next)
+			}
 		}
 		if err := c.prepare(rows); err != nil {
 			return err
@@ -229,6 +242,7 @@ func (c *change) remainingSources(checks []sourceCheck) error {
 	facts := map[d.Subject]map[string]bool{}
 	references := map[int]map[string]d.Branch{}
 	var warnings []string
+	survivors := map[d.Subject]map[string][]d.Branch{}
 	for i := range candidates {
 		g := &candidates[i]
 		sub := g.Subject.Subject
@@ -241,12 +255,17 @@ func (c *change) remainingSources(checks []sourceCheck) error {
 		if err != nil {
 			return err
 		}
+		if survivors[sub] == nil {
+			survivors[sub] = map[string][]d.Branch{}
+		}
+		for code, b := range plans {
+			survivors[sub][code] = append(survivors[sub][code], b)
+		}
 		for _, index := range bySubject[sub] {
 			check := checks[index]
 			for _, code := range check.codes {
 				branch, active := plans[code]
-				protected := g.Kind == d.AdminGrant && c.policy.Catalog.Roles[access.AdminRole].Allows(code)
-				if !active && !protected {
+				if !active {
 					continue
 				}
 				if references[index] == nil {
@@ -254,12 +273,20 @@ func (c *change) remainingSources(checks []sourceCheck) error {
 					if err != nil {
 						return err
 					}
+					if check.next != nil {
+						next, e := c.evaluate(check.next)
+						if e != nil {
+							return e
+						}
+						for code, b := range next {
+							if _, ok := ref[code]; !ok {
+								ref[code] = b
+							}
+						}
+					}
 					references[index] = ref
 				}
 				relation := scopeRelation(references[index][code], branch)
-				if protected {
-					relation = "平台管理员资格，仍受账号安全限制"
-				}
 				item := label(index)
 				seen[index][code] = true
 				module := c.policy.Catalog.Permissions[code].Module
@@ -289,6 +316,82 @@ func (c *change) remainingSources(checks []sourceCheck) error {
 			}
 		}
 	}
+	// Collect all dynamic set differences before querying the directory.
+	// A batch and a role-wide change must not look up each grantee in turn.
+	type difference struct {
+		index         int
+		code          string
+		before, after d.Branch
+		lost, gained  bool
+	}
+	var differences []*difference
+	var pending []out.CoverageComparison
+	var results []*bool
+	compare := func(subject d.Subject, code string, from, to d.Branch, dest *bool) {
+		changed, query := c.losesCoverage(subject, code, from, to, survivors[subject][code])
+		*dest = changed
+		if query != nil {
+			pending = append(pending, *query)
+			results = append(results, dest)
+		}
+	}
+	for index, check := range checks {
+		subject := check.record.Subject.Subject
+		previous, e := c.evaluate(&check.record)
+		if e != nil {
+			return e
+		}
+		var next map[string]d.Branch
+		if check.next != nil {
+			next, e = c.evaluate(check.next)
+			if e != nil {
+				return e
+			}
+		}
+		if check.addition {
+			previous, next = nil, previous
+		}
+		for _, code := range check.codes {
+			delta := &difference{index: index, code: code, before: previous[code], after: next[code]}
+			compare(subject, code, delta.before, delta.after, &delta.lost)
+			compare(subject, code, delta.after, delta.before, &delta.gained)
+			differences = append(differences, delta)
+		}
+	}
+	if len(pending) > 0 {
+		values, err := c.tx.Uncovered(pending)
+		if err != nil {
+			return err
+		}
+		if len(values) != len(results) {
+			return d.Fail("DEPENDENCY_UNAVAILABLE")
+		}
+		for i, v := range values {
+			*results[i] = v
+		}
+	}
+	added, removed := map[string]bool{}, map[string]bool{}
+	for _, diff := range differences {
+		check, code := checks[diff.index], diff.code
+		if diff.lost {
+			removed[code] = true
+			if check.delta != nil {
+				check.delta.effectiveRemoved = append(check.delta.effectiveRemoved, code)
+			}
+		}
+		if diff.gained {
+			added[code] = true
+			if check.delta != nil {
+				check.delta.effectiveAdded = append(check.delta.effectiveAdded, code)
+			}
+		}
+		// The same aggregate impact can conceal a scope change for one member.
+		c.facts[fmt.Sprintf("coverage/%d/%s", diff.index, code)] = d.Digest([]any{
+			check.record.Subject.Subject, diff.before.Required, diff.after.Required, diff.lost, diff.gained,
+		})
+	}
+	c.impact.EffectiveAdded = slices.Sorted(maps.Keys(added))
+	c.impact.EffectiveRemoved = slices.Sorted(maps.Keys(removed))
 	slices.Sort(warnings)
 	c.impact.Warnings = append(c.impact.Warnings, warnings...)
 	return nil
@@ -308,10 +411,7 @@ func (c *change) grantImpact(before, after []d.GrantRecord) ([]grantDelta, error
 		for _, code := range diff.removed {
 			removed[code] = true
 		}
-		check := sourceCheck{record: old, codes: diff.removed}
-		if len(diff.added) > 0 && len(diff.removed) == 0 {
-			check = sourceCheck{record: g, codes: diff.added}
-		}
+		check := sourceCheck{delta: &diffs[i], record: old, next: &after[i], codes: append(slices.Clone(diff.removed), diff.added...)}
 		if c.req.Operation == "ReplaceGrant" {
 			if !old.ValidFrom.Equal(g.ValidFrom) || !sameTime(old.ValidUntil, g.ValidUntil) {
 				c.impact.Warnings = append(c.impact.Warnings, "有效期变更 · "+period(old)+" → "+period(g))
@@ -322,7 +422,7 @@ func (c *change) grantImpact(before, after []d.GrantRecord) ([]grantDelta, error
 					c.impact.Warnings = append(c.impact.Warnings, "范围变更 · "+code+" · "+describeScopeEdit(oldBindings[code], newBindings[code]))
 				}
 			}
-			check = sourceCheck{record: old, codes: append(slices.Sorted(maps.Keys(activeBindings(old))), diff.added...)}
+			check.codes = append(slices.Sorted(maps.Keys(activeBindings(old))), diff.added...)
 		}
 		checks = append(checks, check)
 	}
@@ -332,4 +432,76 @@ func (c *change) grantImpact(before, after []d.GrantRecord) ([]grantDelta, error
 		return nil, err
 	}
 	return diffs, nil
+}
+
+// Subtract only complete branches. For finite selections, multiple remaining
+// grants may jointly cover the old set, including a portion of a batch.
+func (c *change) losesCoverage(subject d.Subject, code string, from, to d.Branch, others []d.Branch) (bool, *out.CoverageComparison) {
+	if len(from.Required) == 0 {
+		return false, nil
+	}
+	left, known := fixedUserTargets(from)
+	same := func(a, b d.Branch) bool {
+		if len(a.Required) != len(b.Required) {
+			return false
+		}
+		for i, x := range a.Required {
+			y := b.Required[i]
+			if x.Mode != y.Mode || x.PermissionCode != y.PermissionCode || d.Digest(x.Groups) != d.Digest(y.Groups) {
+				return false
+			}
+		}
+		return true
+	}
+	remaining := slices.Clone(others)
+	if len(to.Required) > 0 {
+		remaining = append(remaining, to)
+	}
+	// Even a sole source may cover no targets. Intersect its dependencies
+	// before reporting a gain or loss, including dynamic directory scopes.
+	dynamic := !known
+	for _, b := range remaining {
+		if len(b.Required) == 0 {
+			continue
+		}
+		if from.Required[0].Mode == d.Global || same(from, b) {
+			return false, nil
+		}
+		if !known {
+			continue
+		}
+		covered, ok := fixedUserTargets(b)
+		if !ok {
+			dynamic = true
+			continue
+		}
+		if covered == nil {
+			if left != nil || !hasCompleteDirectory(from) || hasCompleteDirectory(b) {
+				return false, nil
+			}
+		}
+		for id := range covered {
+			delete(left, id)
+		}
+	}
+	if known && left != nil && len(left) == 0 {
+		return false, nil
+	}
+	if c.policy.Catalog.Permissions[code].ScopeDomain == access.UserDomain && (dynamic || left == nil) {
+		// Use the very same predicates, sensitivity facts and dependency
+		// intersections as the user list for open or ownership-based scopes.
+		return false, &out.CoverageComparison{
+			From:  d.Plan{Subject: subject, PermissionCode: code, Branches: []d.Branch{from}},
+			Other: d.Plan{Subject: subject, PermissionCode: code, Branches: remaining},
+		}
+	}
+	return true, nil
+}
+func hasCompleteDirectory(b d.Branch) bool {
+	for _, r := range b.Required {
+		if r.Mode == d.Scoped && !slices.ContainsFunc(r.Groups, func(g d.Group) bool { return len(g.Conditions) == 1 && g.Conditions[0].ScopeCode == access.AllAccounts }) {
+			return false
+		}
+	}
+	return true
 }

@@ -1,3 +1,4 @@
+import {ordinary,copyInitial} from "./access.mjs"
 import {scale} from "./scale.mjs"
 import { performance } from "node:perf_hooks"
 import { writeFileSync } from "node:fs"
@@ -57,18 +58,22 @@ await run(async()=>{
  }
  const [initial]=await rows("select count(*)::int n from users")
  check(initial.n===1,"D0 required")
+ const template=await ordinary(a,"fixed09999","姓名9999")
  await rows(`insert into users(id,username,display_name,status)
  select md5($1::text||':'||i)::uuid,'fixed'||lpad(i::text,5,'0'),
  case when i<=120 then '基准对象' else '姓名' end||i,'USER_STATUS_ENABLED'
- from generate_series(1,9999) as i`,[seed])
+ from generate_series(1,9998) as i`,[seed])
  await rows(`insert into users(username,display_name,status,password_hash)
  select 'sample'||i,'独立登录'||i,'USER_STATUS_ENABLED',u.password_hash
  from users u cross join generate_series(0,21) i where u.username='admin'`)
+ const seeded=await rows("select id from users where id<>$1 and id<>$2",[template.id,a.user.id])
+ check(seeded.length===9998+22,"user fixture size")
+ await copyInitial(template,seeded.map(x=>x.id))
  const users=await rows("select id from users where username like 'fixed%' order by id limit 105")
  check(users.length===105,"R09 fixture")
  const reads=[
    ["R03",async()=>check((await send("GET","/auth/me",undefined,a)).value.session.user.id===a.user.id,"me")],
-   ["R06_all",async()=>{const {value}=await send("GET","/users",undefined,a);check(value.total==="10022"&&value.users.length===20,"total")}],
+   ["R06_all",async()=>{const {value}=await send("GET","/users",undefined,a);check(value.total===String(initial.n+seeded.length+1)&&value.users.length===20,"total")}],
    ["R06_filtered",async()=>{const {value}=await send("GET","/users?keyword="+encodeURIComponent("基准对象")+"&status=USER_STATUS_ENABLED",undefined,a);check(value.total==="120"&&value.users.every(x=>x.displayName.includes("基准对象")),"filters")}],
    ["R07",async i=>{const id=users[i%100].id;check((await send("GET","/users/"+id,undefined,a)).value.user.id===id,"detail")}],
  ]

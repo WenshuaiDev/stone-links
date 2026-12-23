@@ -21,8 +21,8 @@ export function PublicForm({ setup }: { setup: boolean }) {
       <h1>已登录</h1>
       <p className="break-all text-muted-foreground">当前账号为 {identity.user!.username}，请先退出再切换账号或设置密码。</p>
       <div className="flex flex-wrap gap-3">
-        <Button asChild><Link to="/">进入工作台</Link></Button>
-        <Button variant="outline" onClick={logout}><LogOut />退出登录</Button>
+        <Button asChild><Link to={landingPath(null, identity.permissions) ?? '/'}>进入工作台</Link></Button>
+        {identity.permissions.includes('identity.self.logout') && <Button variant="outline" onClick={logout}><LogOut />退出登录</Button>}
       </div>
     </div>
   }
@@ -30,7 +30,7 @@ export function PublicForm({ setup }: { setup: boolean }) {
     <div className="access-label">{setup ? '凭证设密' : '账号登录'}</div>
     <h1>{setup ? '设置登录密码' : '登录工作台'}</h1>
     <p className="mt-2 mb-7 text-sm leading-6 text-muted-foreground">
-      {setup ? '请输入管理员私下交付的一次性凭证。' : '使用管理员分配的账号访问管理后台。'}
+      {setup ? '请输入账号维护人员私下交付的一次性凭证。' : '使用已开通的账号访问管理后台。'}
     </p>
     {setup ? <PasswordForm setup /> : <LoginForm />}
     <div className="mt-6 flex flex-wrap items-center justify-center border-t pt-5 text-sm text-muted-foreground">
@@ -54,7 +54,7 @@ function LoginForm() {
       const { session } = await api(routes.login, values)
       const target = landingPath(new URLSearchParams(window.location.search).get('returnTo'), session!.permissions)
       signedIn(session!)
-      await navigate({ to: target, replace: true })
+      await navigate({ to: target ?? '/', replace: true })
     } catch (e) {
       if (e instanceof ApiFailure && (e.uncertain || e.reason === ErrorReason.ALREADY_SIGNED_IN)) {
         await recheck({ warning: e })
@@ -115,7 +115,7 @@ export function PasswordForm({ setup = false }: { setup?: boolean }) {
     <Field {...register('newPassword')} startIcon={LockKeyhole} label="新密码" type="password" autoComplete="new-password"
       hint="15–128 个字符，支持空格和中文。" error={errors.newPassword?.message} />
     <Field {...register('confirm')} startIcon={LockKeyhole} label="确认新密码" type="password" autoComplete="new-password" error={errors.confirm?.message} />
-    <Problem error={failure}>{unknown && '请先尝试使用新密码登录，必要时联系管理员。'}</Problem>
+    <Problem error={failure}>{unknown && '请先尝试使用新密码登录，必要时联系账号维护人员。'}</Problem>
     <Button type="submit" size="lg" className={setup ? 'w-full' : ''} disabled={isSubmitting || unknown}>
       <ShieldCheck />{isSubmitting ? '提交中…' : setup ? '设置密码' : '修改密码'}
     </Button>

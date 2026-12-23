@@ -102,7 +102,7 @@ test('W03 W04 W05 W06 W10 W11 W12 · 创建、冲突、重发和非敏感界面�
       await expect(field(page, '用户名')).not.toBeEditable()
       await button(page, '取消').click()
       await button(page, '账号操作').click()
-      await expect(page.getByRole('button', { name: /须先设密/ }).first()).toBeDisabled()
+      await expect(button(page, '强退全部设备')).toHaveCount(0)
       await button(page, '禁用账号').click()
       await fits(page)
       await button(page, '取消').click()
@@ -196,6 +196,7 @@ test('Q06 Q07 W10 · 列表上下文、刷新失败、乱序响应和末页回�
   const { errors, samples } = monitor([page], browser)
   await asAdmin(page, '/system/users')
   const literalName = '<b id="literal-marker">翻页资料 +%_\'</b>'
+  let roleId: string
   await test.step('用正式写接口创建 11 个匹配用户', async () => {
     const created = await page.evaluate(async literal => {
       const type = 'application/protojson'
@@ -204,13 +205,20 @@ test('Q06 Q07 W10 · 列表上下文、刷新失败、乱序响应和末页回�
       for (let i = 0; i < 11; i++) {
         const res = await fetch('/api/v1/users', {
           method: 'POST', headers: { Accept: type, 'Content-Type': type, 'X-CSRF-Token': csrf, 'X-Client-Request-Id': crypto.randomUUID() },
-          body: JSON.stringify({ username: 'paging.' + i, displayName: i === 1 ? literal : '翻页资料', initialIdentity: 'INITIAL_IDENTITY_MEMBER' }),
+          body: JSON.stringify({ username: 'paging.' + i, displayName: i === 1 ? literal : '翻页资料' }),
         })
         if (res.status !== 200) return false
       }
       return true
     }, literalName)
     expect(created).toBe(true)
+    const setup = await db.query(`UPDATE users AS u SET password_hash=source.password_hash
+      FROM users source WHERE source.username='admin' AND u.username LIKE 'paging.%' RETURNING u.id`)
+    const ids = setup.rows.map(r => r.id)
+    expect(ids).toHaveLength(11)
+    await db.query("UPDATE password_tokens SET revoked_at=clock_timestamp() WHERE user_id=ANY($1)", [ids])
+    const initial = await db.query("SELECT role_id FROM grants WHERE user_id=ANY($1) GROUP BY role_id HAVING count(*)=11", [ids])
+    roleId = initial.rows[0].role_id
   })
   await test.step('故障、刷新重试、空结果，并发查询以最后一次提交为准', async () => {
     const url = /\/api\/v1\/users(?:\?.*)?$/
@@ -242,7 +250,7 @@ test('Q06 Q07 W10 · 列表上下文、刷新失败、乱序响应和末页回�
   await test.step('筛选翻页、详情返回、刷新、移出筛选、重置', async () => {
     await search(page, '翻页资料')
     await field(page, '账号状态').selectOption('enabled')
-    await field(page, '角色').selectOption('member')
+    await field(page, '角色').selectOption(roleId)
     await field(page, '每页条数').selectOption('10')
     await button(page, '下一页').click()
     await expect(page.getByText('第 2 / 2 页')).toBeVisible()
@@ -252,7 +260,7 @@ test('Q06 Q07 W10 · 列表上下文、刷新失败、乱序响应和末页回�
     await page.reload()
     await expect(field(page, '关键词')).toHaveValue('翻页资料')
     await expect(field(page, '账号状态')).toHaveValue('enabled')
-    await expect(field(page, '角色')).toHaveValue('member')
+    await expect(field(page, '角色')).toHaveValue(roleId)
     await expect(page.getByText('第 2 / 2 页')).toBeVisible()
     expect(new URL(page.url()).search).toBe('')
   })
@@ -273,10 +281,11 @@ test('Q06 Q07 W10 · 列表上下文、刷新失败、乱序响应和末页回�
     } finally { release() }
     expect((await check).status()).toBe(200)
     const query = new URL((await list).url()).searchParams
+    expect(query.get('roleId')).toBe(roleId)
     expect([query.get('keyword'), query.get('page'), query.get('pageSize')]).toEqual(['翻页资料', '2', '10'])
     await expect(field(page, '关键词')).toHaveValue('翻页资料')
     await expect(field(page, '账号状态')).toHaveValue('enabled')
-    await expect(field(page, '角色')).toHaveValue('member')
+    await expect(field(page, '角色')).toHaveValue(roleId)
     await expect(field(page, '每页条数')).toHaveValue('10')
     await expect(page.getByText('第 2 / 2 页')).toBeVisible()
   })
