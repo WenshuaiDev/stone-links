@@ -1,0 +1,15 @@
+**
+!server/
+!server/**
+!web/
+!web/**
+!deploy/
+!deploy/**
+!tools/
+!tools/**
+**/node_modules
+**/.env*
+**/*.key
+**/*.crt
+web/dist
+web/test-results

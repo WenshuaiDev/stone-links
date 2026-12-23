@@ -1,0 +1,235 @@
+sha256:7a1da0ccf06f712bd7d717dc23533a4ae3bc90d00d905c7e5198436daf3e4c58
+isolated project=slcheck-1797936840-75425-integration stage=integration
+ Network slcheck-1797936840-75425-integration_data Creating
+ Volume slcheck-1797936840-75425-integration_pgdata Creating
+ Volume slcheck-1797936840-75425-integration_pgdata Created
+ Network slcheck-1797936840-75425-integration_data Created
+ Container slcheck-1797936840-75425-integration-redis-1 Creating
+ Container slcheck-1797936840-75425-integration-postgres-1 Creating
+ Container slcheck-1797936840-75425-integration-redis-1 Created
+ Container slcheck-1797936840-75425-integration-postgres-1 Created
+ Container slcheck-1797936840-75425-integration-redis-1 Starting
+ Container slcheck-1797936840-75425-integration-postgres-1 Starting
+ Container slcheck-1797936840-75425-integration-redis-1 Started
+ Container slcheck-1797936840-75425-integration-postgres-1 Started
+ Container slcheck-1797936840-75425-integration-postgres-1 Waiting
+ Container slcheck-1797936840-75425-integration-redis-1 Waiting
+ Container slcheck-1797936840-75425-integration-redis-1 Healthy
+ Container slcheck-1797936840-75425-integration-postgres-1 Healthy
+ Container slcheck-1797936840-75425-integration-migrate-run-a8d6e4201b97 Creating
+ Container slcheck-1797936840-75425-integration-migrate-run-a8d6e4201b97 Created
+migration applied=3
+--- PASS: TestA01BootstrapRace (0.14s)
+--- PASS: TestA02Recovery (0.16s)
+--- PASS: TestA03PasswordPolicyAllEntries (2.33s)
+--- PASS: TestA04A05A09A10SessionsAndEvents (0.22s)
+--- PASS: TestA06A08LoginWindow (0.47s)
+--- PASS: TestA07IPQuotas (1.51s)
+--- PASS: TestA11A12ChangePassword (0.37s)
+--- PASS: TestA13A14SessionBoundaries (1.11s)
+--- PASS: TestS07S08S12SecretBoundaries (0.09s)
+--- PASS: TestA13RealShortIdleAndMissingExpiry (0.33s)
+--- PASS: TestS12AuditTrail (0.23s)
+--- PASS: TestSC11SC12RestrictedCollectionConsumers (0.24s)
+--- PASS: TestR39AX07GrantDifferencesAndRemainingSources (0.10s)
+--- PASS: TestR39AX07UnavailableSourcesAndScopeChange (0.08s)
+--- PASS: TestRL07GR04IsolatedQuantityLimits (0.76s)
+--- PASS: TestXC14BatchTransferAndDisable (1.16s)
+--- PASS: TestXC01ConcurrentRoleAndGrant (0.20s)
+--- PASS: TestXC02SameVersionRoleGrant (0.22s)
+--- PASS: TestXC04XC05XC06LockOrder (0.39s)
+--- PASS: TestXC09VersionsAndCatalogReadiness (0.05s)
+--- PASS: TestXC10FaultsAndGR11GR12Batch (0.55s)
+--- PASS: TestXC10RoleAndRetirementRollback (0.09s)
+--- PASS: TestXC11PreviewLossAndPassiveTTL (0.04s)
+--- PASS: TestXC06XC07RevocationInsideReadSnapshot (0.08s)
+--- PASS: TestXC08ConcurrentLoginAndPrivilegeChange (0.29s)
+--- PASS: TestMG07AX10RuntimeStorageBoundary (0.05s)
+--- PASS: TestAX08AX09AX11AuditProjection (0.03s)
+--- PASS: TestXC10StorageMetrics (0.02s)
+--- PASS: TestAX03AX04AX05UserSimulation (0.08s)
+--- PASS: TestAX07ConfirmedChangeTrail (0.06s)
+--- PASS: TestUS01To10S2Delegation (0.24s)
+--- PASS: TestUS06S3CreatedByAndStatus (0.10s)
+--- PASS: TestRL01To12GrantGeneration (0.12s)
+--- PASS: TestGR01To12MutationBoundaries (0.07s)
+--- PASS: TestRL02RL04RL12RoleProtection (0.10s)
+--- PASS: TestGR05GR06GR07GR08GR09IntervalsAndReasons (0.11s)
+--- PASS: TestSC04SC10RL05EffectiveCountsAndLostReferences (0.08s)
+--- PASS: TestGR07PrimaryClockWithoutScanner (1.45s)
+--- PASS: TestG06MigrateTwice (0.10s)
+--- PASS: TestG07StorageConstraintsAndS12AppendOnly (0.02s)
+--- PASS: TestF07CleanupAndAudit (0.05s)
+--- PASS: TestQ01ToQ05D2 (0.17s)
+--- PASS: TestStatusCountsEligibleAdmins (0.05s)
+--- PASS: TestX01UniqueCreate (0.11s)
+--- PASS: TestX02SameVersion (2.35s)
+--- PASS: TestX03AdminGuard (4.00s)
+--- PASS: TestX04Reauthorization (1.10s)
+--- PASS: TestX05GrantRace (4.31s)
+--- PASS: TestX06LoginRecheck (5.71s)
+--- PASS: TestX07NoSessionResurrection (0.59s)
+--- PASS: TestX12Snapshot (0.19s)
+--- PASS: TestX08Rollback (2.11s)
+--- PASS: TestX09RedisTimeoutAndNoEviction (0.83s)
+--- PASS: TestX10LoginDependencyFailures (0.11s)
+--- PASS: TestF07AuditFallback (0.02s)
+--- PASS: TestX10X11LostCommitReplyNoAutomaticReplay (0.04s)
+--- PASS: TestAX12CommittedGrantWithoutReply (0.04s)
+--- PASS: TestU01U02U03U05Users (0.20s)
+--- PASS: TestU04GrantBoundaries (1.12s)
+--- PASS: TestU06U07U08ProfileAndC06C08 (0.06s)
+--- PASS: TestU09U10U11StatusAndRoles (0.16s)
+--- PASS: TestU12S01S02S03S11Authorization (0.08s)
+--- PASS: TestU13U14U15U16ResetAndRevocation (0.21s)
+--- PASS: TestU02InvisibleDisplayNames (0.03s)
+--- PASS: TestUS07R10ProjectedIdentity (0.02s)
+ok  	stone-links/server/tests/integration	37.519s
+ Container slcheck-1797936840-75425-integration-postgres-1 Stopping
+ Container slcheck-1797936840-75425-integration-redis-1 Stopping
+ Container slcheck-1797936840-75425-integration-redis-1 Stopped
+ Container slcheck-1797936840-75425-integration-redis-1 Removing
+ Container slcheck-1797936840-75425-integration-redis-1 Removed
+ Container slcheck-1797936840-75425-integration-postgres-1 Stopped
+ Container slcheck-1797936840-75425-integration-postgres-1 Removing
+ Container slcheck-1797936840-75425-integration-postgres-1 Removed
+ Volume slcheck-1797936840-75425-integration_pgdata Removing
+ Volume slcheck-1797936840-75425-integration_app-secrets Removing
+ Volume slcheck-1797936840-75425-integration_fixtures Removing
+ Network slcheck-1797936840-75425-integration_front Removing
+ Network slcheck-1797936840-75425-integration_data Removing
+ Volume slcheck-1797936840-75425-integration_catalog-secrets Removing
+ Volume slcheck-1797936840-75425-integration_database-secrets Removing
+ Volume slcheck-1797936840-75425-integration_tls Removing
+ Volume slcheck-1797936840-75425-integration_owner-secrets Removing
+ Volume slcheck-1797936840-75425-integration_app-secrets Removed
+ Volume slcheck-1797936840-75425-integration_fixtures Removed
+ Volume slcheck-1797936840-75425-integration_catalog-secrets Removed
+ Volume slcheck-1797936840-75425-integration_pgdata Removed
+ Volume slcheck-1797936840-75425-integration_database-secrets Removed
+ Volume slcheck-1797936840-75425-integration_tls Removed
+ Volume slcheck-1797936840-75425-integration_owner-secrets Removed
+ Network slcheck-1797936840-75425-integration_data Removed
+ Network slcheck-1797936840-75425-integration_front Removed
+sha256:528a9fb2c2272d34a19d053cfcca41fc15014a68303ce1b396280ba2a1257b22
+sha256:1e54d139a0ffce859d7e0c703498bfeff2ce60b4d81aa2bac9e72c0392cd466f
+isolated project=slcheck-1797936891-75822-upgrade stage=upgrade
+ Network slcheck-1797936891-75822-upgrade_data Creating
+ Volume slcheck-1797936891-75822-upgrade_pgdata Creating
+ Volume slcheck-1797936891-75822-upgrade_pgdata Created
+ Network slcheck-1797936891-75822-upgrade_data Created
+ Container slcheck-1797936891-75822-upgrade-redis-1 Creating
+ Container slcheck-1797936891-75822-upgrade-postgres-1 Creating
+ Container slcheck-1797936891-75822-upgrade-redis-1 Created
+ Container slcheck-1797936891-75822-upgrade-postgres-1 Created
+ Container slcheck-1797936891-75822-upgrade-redis-1 Starting
+ Container slcheck-1797936891-75822-upgrade-postgres-1 Starting
+ Container slcheck-1797936891-75822-upgrade-redis-1 Started
+ Container slcheck-1797936891-75822-upgrade-postgres-1 Started
+ Container slcheck-1797936891-75822-upgrade-redis-1 Waiting
+ Container slcheck-1797936891-75822-upgrade-postgres-1 Waiting
+ Container slcheck-1797936891-75822-upgrade-redis-1 Healthy
+ Container slcheck-1797936891-75822-upgrade-postgres-1 Healthy
+ Container slcheck-1797936891-75822-upgrade-migrate-run-ba2c22e8813c Creating
+ Container slcheck-1797936891-75822-upgrade-migrate-run-ba2c22e8813c Created
+migration applied=3
+ Network slcheck-1797936891-75822-upgrade_front Creating
+ Network slcheck-1797936891-75822-upgrade_front Created
+ Container slcheck-1797936891-75822-upgrade-server-run-cb053999097e Creating
+ Container slcheck-1797936891-75822-upgrade-server-run-cb053999097e Created
+account_id=9cb649d4-a977-4ea0-abb9-eaf3188de73e request_id=233c4d12-0887-4a9d-891d-578ecf97a630
+NOTICE:  drop cascades to 15 other objects
+DETAIL:  drop cascades to table goose_db_version
+drop cascades to table identity_guard
+drop cascades to table users
+drop cascades to table password_tokens
+drop cascades to table audit_logs
+drop cascades to table roles
+drop cascades to table permissions
+drop cascades to table permission_dependencies
+drop cascades to table role_permissions
+drop cascades to table grants
+drop cascades to table grant_scope_groups
+drop cascades to table grant_scope_conditions
+drop cascades to table authorization_state
+drop cascades to view authorization_audits
+drop cascades to function protect_access_records()
+ Container slcheck-1797936891-75822-upgrade-harness-run-f7d02758884f Creating
+ Container slcheck-1797936891-75822-upgrade-harness-run-f7d02758884f Created
+MG09 restored before V2 traffic
+MG06 MG08 rejected no-admin at version 1
+MG06 MG08 rejected missing-guard at version 1
+MG06 MG08 rejected unknown-role at version 1
+MG06 MG08 rejected bad-version at version 1
+MG06 MG08 rejected rejected-audit at version 1
+MG06 MG08 rejected blocked-catalog at version 1
+MG06 MG08 rejected blocked-contraction at version 2
+ Container slcheck-1797936891-75822-upgrade-migrate-run-13ea25121ce8 Creating
+ Container slcheck-1797936891-75822-upgrade-migrate-run-13ea25121ce8 Created
+MG08 contraction acknowledgement discarded, confirmed version 3 in ledger
+ Container slcheck-1797936891-75822-upgrade-migrate-run-f5dd62287b42 Creating
+ Container slcheck-1797936891-75822-upgrade-migrate-run-f5dd62287b42 Created
+migration applied=0
+MG01 MG02 MG03 MG05 all 8 old users, credentials, 4 permanent grants, audit and versions reconciled
+ Container slcheck-1797936891-75822-upgrade-server-run-5db0372f1c72 Creating
+ Container slcheck-1797936891-75822-upgrade-server-run-5db0372f1c72 Created
+users=8 available_admins=1
+ Container slcheck-1797936891-75822-upgrade-postgres-1 Running
+ Container slcheck-1797936891-75822-upgrade-redis-1 Running
+ Container slcheck-1797936891-75822-upgrade-server-1 Creating
+ Container slcheck-1797936891-75822-upgrade-server-1 Created
+ Container slcheck-1797936891-75822-upgrade-web-1 Creating
+ Container slcheck-1797936891-75822-upgrade-web-1 Created
+ Container slcheck-1797936891-75822-upgrade-postgres-1 Waiting
+ Container slcheck-1797936891-75822-upgrade-redis-1 Waiting
+ Container slcheck-1797936891-75822-upgrade-postgres-1 Healthy
+ Container slcheck-1797936891-75822-upgrade-redis-1 Healthy
+ Container slcheck-1797936891-75822-upgrade-server-1 Starting
+ Container slcheck-1797936891-75822-upgrade-server-1 Started
+ Container slcheck-1797936891-75822-upgrade-web-1 Starting
+ Container slcheck-1797936891-75822-upgrade-web-1 Started
+ Container slcheck-1797936891-75822-upgrade-harness-run-bb7845d00fee Creating
+ Container slcheck-1797936891-75822-upgrade-harness-run-bb7845d00fee Created
+MG03 MG04 original login, pending administrator activation, single-use token, old session and routes rejected
+MG09 post-cutover downgrade refused, ledger unchanged
+NOTICE:  drop cascades to 5 other objects
+DETAIL:  drop cascades to table verification.audit
+drop cascades to table verification.history
+drop cascades to table verification.seed
+drop cascades to table verification.snapshot
+drop cascades to table verification.tokens
+S08 upgrade service and proxy log checks passed
+ Container slcheck-1797936891-75822-upgrade-web-1 Stopping
+ Container slcheck-1797936891-75822-upgrade-web-1 Stopped
+ Container slcheck-1797936891-75822-upgrade-web-1 Removing
+ Container slcheck-1797936891-75822-upgrade-web-1 Removed
+ Container slcheck-1797936891-75822-upgrade-server-1 Stopping
+ Container slcheck-1797936891-75822-upgrade-server-1 Stopped
+ Container slcheck-1797936891-75822-upgrade-server-1 Removing
+ Container slcheck-1797936891-75822-upgrade-server-1 Removed
+ Container slcheck-1797936891-75822-upgrade-redis-1 Stopping
+ Container slcheck-1797936891-75822-upgrade-postgres-1 Stopping
+ Container slcheck-1797936891-75822-upgrade-postgres-1 Stopped
+ Container slcheck-1797936891-75822-upgrade-postgres-1 Removing
+ Container slcheck-1797936891-75822-upgrade-redis-1 Stopped
+ Container slcheck-1797936891-75822-upgrade-redis-1 Removing
+ Container slcheck-1797936891-75822-upgrade-postgres-1 Removed
+ Container slcheck-1797936891-75822-upgrade-redis-1 Removed
+ Network slcheck-1797936891-75822-upgrade_front Removing
+ Volume slcheck-1797936891-75822-upgrade_pgdata Removing
+ Volume slcheck-1797936891-75822-upgrade_tls Removing
+ Volume slcheck-1797936891-75822-upgrade_fixtures Removing
+ Network slcheck-1797936891-75822-upgrade_data Removing
+ Volume slcheck-1797936891-75822-upgrade_app-secrets Removing
+ Volume slcheck-1797936891-75822-upgrade_database-secrets Removing
+ Volume slcheck-1797936891-75822-upgrade_owner-secrets Removing
+ Volume slcheck-1797936891-75822-upgrade_catalog-secrets Removing
+ Volume slcheck-1797936891-75822-upgrade_pgdata Removed
+ Volume slcheck-1797936891-75822-upgrade_fixtures Removed
+ Volume slcheck-1797936891-75822-upgrade_tls Removed
+ Volume slcheck-1797936891-75822-upgrade_database-secrets Removed
+ Volume slcheck-1797936891-75822-upgrade_owner-secrets Removed
+ Volume slcheck-1797936891-75822-upgrade_app-secrets Removed
+ Volume slcheck-1797936891-75822-upgrade_catalog-secrets Removed
+ Network slcheck-1797936891-75822-upgrade_data Removed
+ Network slcheck-1797936891-75822-upgrade_front Removed

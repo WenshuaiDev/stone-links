@@ -1,0 +1,76 @@
+#!/bin/sh
+set -eu
+: "${I:?isolated root}"
+export STONE_TAG=slrbacreview2-probes
+export STONE_DB=stone_test STONE_ENV=verify SITE_ORIGIN=https://web
+unset COMPOSE_FILE COMPOSE_PROFILES COMPOSE_PROJECT_NAME WEB_PORT LOCAL_HTTP LOG_LEVEL TRUSTED_PROXY
+unset VITE_SITE_NAME VITE_SITE_TITLE VITE_SITE_ICON VITE_SITE_BACKGROUND VITE_SITE_PRIMARY
+unset DEPLOY_FILE DEPLOY_PROJECT SITE_ID COOKIE_NAME
+unset SESSION_IDLE SESSION_ABSOLUTE TOKEN_TTL HASH_CONCURRENCY HASH_WAIT IP_WINDOW IP_LIMIT FAILURE_WINDOW FAILURE_LIMIT
+unset DB_POOL REDIS_POOL REDIS_TIMEOUT DB_LOCK_TIMEOUT API_TIMEOUT
+export EVIDENCE_DIR="$I/extra-results"
+cd "$I/source"
+. ./tools/stack.sh
+PROJECT="slcheck-$(date +%s)-$$-review"
+MODE=verify
+OVERLAY=deploy/check.yaml
+export INTEGRATION_INSTANCE="$PROJECT"
+echo "Independent probes $PROJECT"
+assert_fresh
+cleanup(){
+ rc=$?
+ trap - EXIT
+ compose --profile tests --profile maintenance down -v --remove-orphans || rc=1
+ exit "$rc"
+}
+trap cleanup EXIT
+trap 'exit 2' HUP INT TERM
+
+src=$PWD
+export EVIDENCE_DIR="$I/extra-results/moduleA"
+mkdir -p "$EVIDENCE_DIR"
+ff=server/tests/fixtures
+work=$I/module-a-input
+tag=$STONE_TAG
+label=slrbacreview2-ui-a
+mkdir -p "$work"
+if [ ! -e "$work/dist/index.html" ];then
+ docker run --rm --network none -v "$src:/tree:ro" -v "$work:/work" python:3.13-alpine python -B /tree/server/tests/fixtures/stage.py a
+ test ! -e "$work/server/tests/fixtures/b" && test ! -e "$work/web/tests/fixtures/b"
+ docker build -q -t "stone-links-server:$label" -f "$ff/Dockerfile" "$work"
+ docker run --rm -v "$work/web/src:/workspace/web/src:ro" -v "$work/web/public:/workspace/web/public:ro" \
+  -v "$work/web/tests/fixtures:/workspace/web/tests/fixtures:ro" -v "$work/web/index.html:/workspace/web/index.html:ro" \
+  -v "$work/web/vite.config.ts:/workspace/web/vite.config.ts:ro" -v "$work/web/tsconfig.json:/workspace/web/tsconfig.json:ro" \
+  -v "$work:/build" "stone-links-tools:$tag" node tests/fixtures/build.mjs a /build/dist
+ docker build -q -t "stone-links-web:$label" -f "$ff/web.Dockerfile" "$work"
+fi
+database_up
+bootstrap_fixture
+docker run --rm --network none -v "${PROJECT}_app-secrets:/app" -v "${PROJECT}_catalog-secrets:/catalog" -v "${PROJECT}_fixtures:/fixture" golang:1.25.5-bookworm sh -ec '
+ umask 077
+ for issuer in partner_one partner_two partner_twin;do
+   openssl rand -hex 32 > /fixture/$issuer
+   for path in /app /catalog;do cp /fixture/$issuer "$path/$issuer";chown 65532:65532 "$path/$issuer";done
+ done'
+check_data(){
+ sql -F '|' -c 'select revision,catalog_digest from authorization_state;select distinct module from permissions where status=$$ACTIVE$$ order by module;select id,status,version from grants order by id;select count(*) from audit_logs'
+}
+check_data > "$EVIDENCE_DIR/review-A-before.txt"
+sql < "$work/$ff/assembly/migration.sql"
+sql < "$work/$ff/a/migration.sql"
+export STONE_TAG="$label"
+compose run -T --rm --no-deps catalog
+compose up -d --no-build --no-deps server web
+ready
+export STONE_TAG="$tag"
+compose run --rm -T --no-deps -v "$EVIDENCE_DIR:/evidence" -v "$I/extra:/extra:ro" browser node /extra/module-check.mjs installed
+check_data > "$EVIDENCE_DIR/review-A-installed.txt"
+compose stop web server
+compose run -T --rm --no-deps catalog
+sql -c 'drop schema sample_a cascade;drop schema fixture_apps cascade'
+compose up -d --force-recreate --no-build --no-deps server web
+ready
+compose run --rm -T --no-deps -v "$EVIDENCE_DIR:/evidence" -v "$I/extra:/extra:ro" browser node /extra/module-check.mjs retired
+check_data > "$EVIDENCE_DIR/review-A-retired.txt"
+sql -F '|' -c "SELECT request_id,client_request_id,action,result,reason,occurred_at,actor_id,target_id FROM audit_logs ORDER BY occurred_at" > "$EVIDENCE_DIR/review-A-audit.txt"
+echo "EX12 UI02 UI03 review A independent install, assign, explain, revoke, remove complete"

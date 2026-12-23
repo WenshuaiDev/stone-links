@@ -1,0 +1,15 @@
+rpc | success request | rejected request | rejection status
+GetMe | acd2fb73-a011-48ca-952a-c0bfb04847a1 | a784ac07-28e8-47ea-8fe2-fe55dda5dd06 | 401
+ListUsers | 199d05c2-8cea-43db-8c9d-eb1a8129a465 | 55d58a8e-db55-411f-a6f0-b1794d41fa65 | 401
+Login | ae7f5d68-de9b-4013-b533-12eb61c47394 | 8af950ef-bd47-45a3-97fc-9e58424df934 | 401
+CreateUser | fc59f9cb-8943-4a49-895f-161592b94a05 | a4e70eb3-5afb-4607-aad8-a409939c1f8a | 409
+SetPassword | bd65bded-727a-4277-b72a-72c0c81ff2fe | 2f57ec69-b6dd-4a3b-af9f-4497481d4228 | 400
+GetUser | 3b29ffa8-e607-4b9b-9cd9-c76e3a274953 | 4e2b2d39-c8e6-46ad-8fc4-dc3162c73050 | 403
+ChangePassword | dbef34b0-26a0-483b-bcb0-e89ed86da121 | 401ef3d1-cf3b-4bc7-9edb-5a79bf5f9abe | 403
+UpdateUser | fab54fc0-36f7-447e-a596-d1e8392cda20 | ebe91d7a-9f5a-4f52-8b48-91692541082e | 409
+EnableUser | 578d1e76-4d4e-4427-8a13-0eb3844de7e5 | 5a0f6882-f7a3-4165-aacc-d57ef9b3cb85 | 409
+DisableUser | c043a76a-54d8-49f3-b536-9a945d5f41bf | afd173d6-f6cb-42d9-b5c9-d0d71099ef51 | 409
+RevokeUserSessions | 7da89b17-7f33-43fe-aadd-b81e69412340 | 7ce85fd8-af40-4af9-a81b-649aceaaa6d4 | 409
+ResetPassword | 7395327c-dd67-4a4a-a2e1-cffc9ea61e97 | 0978b8dd-3aad-4ff0-9f31-23fde99e2f58 | 409
+SetUserRole | ce840cd5-471a-4e71-8952-49107b30ac83 | 3d1c128c-7f4d-41b7-8252-247a4d8f9e23 | 409
+Logout | e24f1951-474c-48c9-a7a1-38b81f8e09b9 | ed474ce1-a703-482b-8c66-95f1628c26c0 | 401

@@ -1,0 +1,282 @@
+syntax = "proto3";
+
+package identity.v1;
+
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+import "identity/v1/permission.proto";
+import "identity/v1/role.proto";
+import "identity/v1/scope.proto";
+
+option go_package = "stone-links/server/gen/identity/v1;identityv1";
+
+enum GrantKind {
+  GRANT_KIND_UNSPECIFIED = 0;
+  GRANT_KIND_CUSTOM = 1;
+  GRANT_KIND_ADMIN = 2;
+}
+
+enum GrantStatus {
+  GRANT_STATUS_UNSPECIFIED = 0;
+  GRANT_STATUS_ACTIVE = 1;
+  GRANT_STATUS_SUSPENDED = 2;
+  GRANT_STATUS_REVOKED = 3;
+}
+
+enum EffectiveState {
+  EFFECTIVE_STATE_UNSPECIFIED = 0;
+  EFFECTIVE_STATE_REVOKED = 1;
+  EFFECTIVE_STATE_EXPIRED = 2;
+  EFFECTIVE_STATE_SUSPENDED = 3;
+  EFFECTIVE_STATE_SCHEDULED = 4;
+  EFFECTIVE_STATE_SUBJECT_UNAVAILABLE = 5;
+  EFFECTIVE_STATE_ROLE_UNAVAILABLE = 6;
+  EFFECTIVE_STATE_INVALID_SCOPE = 7;
+  EFFECTIVE_STATE_INCOMPLETE = 8;
+  EFFECTIVE_STATE_EFFECTIVE = 9;
+}
+
+enum BindingMode {
+  BINDING_MODE_UNSPECIFIED = 0;
+  BINDING_MODE_GLOBAL = 1;
+  BINDING_MODE_SCOPED = 2;
+}
+
+message Binding {
+  string permission_code = 1;
+  BindingMode mode = 2;
+  repeated ConditionGroup groups = 3;
+}
+
+message GrantDraft {
+  string role_id = 1;
+  int64 expected_role_version = 2;
+  repeated Binding bindings = 3;
+  optional google.protobuf.Timestamp valid_from = 4;
+  optional google.protobuf.Timestamp valid_until = 5;
+}
+
+message GrantVersion {
+  string id = 1;
+  int64 expected_version = 2;
+}
+
+message Grant {
+  string id = 1;
+  SubjectSummary subject = 2;
+  RoleRef role = 3;
+  GrantKind kind = 4;
+  GrantStatus status = 5;
+  EffectiveState effective_state = 6;
+  repeated string causes = 7;
+  int64 version = 8;
+  google.protobuf.Timestamp valid_from = 9;
+  optional google.protobuf.Timestamp valid_until = 10;
+  string created_by = 11;
+  google.protobuf.Timestamp created_at = 12;
+  google.protobuf.Timestamp updated_at = 13;
+  optional string revoked_by = 14;
+  optional google.protobuf.Timestamp revoked_at = 15;
+  string remark = 16;
+  repeated string missing_permissions = 17;
+  repeated Binding bindings = 18;
+}
+
+message GrantSummary {
+  string id = 1;
+  SubjectSummary subject = 2;
+  RoleRef role = 3;
+  GrantKind kind = 4;
+  GrantStatus status = 5;
+  EffectiveState effective_state = 6;
+  repeated string causes = 7;
+  int64 version = 8;
+  google.protobuf.Timestamp valid_from = 9;
+  optional google.protobuf.Timestamp valid_until = 10;
+  string created_by = 11;
+  google.protobuf.Timestamp created_at = 12;
+  google.protobuf.Timestamp updated_at = 13;
+  optional string revoked_by = 14;
+  optional google.protobuf.Timestamp revoked_at = 15;
+  string remark = 16;
+  repeated string missing_permissions = 17;
+  string scope_summary = 18;
+}
+
+service GrantService {
+  rpc ListGrants(ListGrantsRequest) returns (ListGrantsResponse) {
+    option (google.api.http) = {get: "/api/v1/grants"};
+  }
+  rpc GetGrant(GetGrantRequest) returns (GetGrantResponse) {
+    option (google.api.http) = {get: "/api/v1/grants/{id}"};
+  }
+  rpc CreateGrant(CreateGrantRequest) returns (CreateGrantResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/grants"
+      body: "*"
+    };
+  }
+  rpc BatchCreateGrants(BatchCreateGrantsRequest) returns (BatchCreateGrantsResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/grants/batch"
+      body: "*"
+    };
+  }
+  rpc ReplaceGrant(ReplaceGrantRequest) returns (ReplaceGrantResponse) {
+    option (google.api.http) = {
+      put: "/api/v1/grants/{id}"
+      body: "change"
+    };
+  }
+  rpc SuspendGrant(SuspendGrantRequest) returns (SuspendGrantResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/grants/{id}/suspend"
+      body: "change"
+    };
+  }
+  rpc ResumeGrant(ResumeGrantRequest) returns (ResumeGrantResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/grants/{id}/resume"
+      body: "change"
+    };
+  }
+  rpc RevokeGrant(RevokeGrantRequest) returns (RevokeGrantResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/grants/{id}/revoke"
+      body: "change"
+    };
+  }
+  rpc BatchRevokeGrants(BatchRevokeGrantsRequest) returns (BatchRevokeGrantsResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/grants/batch-revoke"
+      body: "*"
+    };
+  }
+}
+
+message ListGrantsRequest {
+  optional int32 page = 1;
+  optional int32 page_size = 2;
+  optional string keyword = 3;
+  optional SubjectKind kind = 4;
+  optional string issuer = 5;
+  optional string subject_id = 6;
+  optional string role_id = 7;
+  optional string module = 8;
+  optional string scope_code = 9;
+  optional GrantStatus status = 10;
+  optional EffectiveState effective_state = 11;
+  optional google.protobuf.Timestamp from = 12;
+  optional google.protobuf.Timestamp until = 13;
+  optional google.protobuf.Timestamp expires_before = 14;
+}
+
+message ListGrantsResponse {
+  repeated GrantSummary grants = 1;
+  int64 total = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+}
+
+message GetGrantRequest {
+  string id = 1;
+}
+
+message GetGrantResponse {
+  Grant grant = 1;
+}
+
+message CreateGrantRequest {
+  SubjectRef subject = 1;
+  GrantDraft draft = 2;
+  string reason = 3;
+  string preview_token = 4;
+}
+
+message CreateGrantResponse {
+  Grant grant = 1;
+}
+
+message BatchCreateGrantsRequest {
+  repeated SubjectRef subjects = 1;
+  GrantDraft draft = 2;
+  string reason = 3;
+  string preview_token = 4;
+}
+
+message BatchCreateGrantsResponse {
+  string batch_id = 1;
+  repeated Grant grants = 2;
+}
+
+message ReplaceGrantChange {
+  int64 expected_version = 1;
+  GrantDraft draft = 2;
+  string reason = 3;
+  string preview_token = 4;
+}
+
+message ReplaceGrantRequest {
+  string id = 1;
+  ReplaceGrantChange change = 2;
+}
+
+message ReplaceGrantResponse {
+  Grant grant = 1;
+}
+
+message SuspendGrantChange {
+  int64 expected_version = 1;
+  string reason = 2;
+  string preview_token = 3;
+}
+
+message SuspendGrantRequest {
+  string id = 1;
+  SuspendGrantChange change = 2;
+}
+
+message SuspendGrantResponse {
+  Grant grant = 1;
+}
+
+message ResumeGrantChange {
+  int64 expected_version = 1;
+  string reason = 2;
+  string preview_token = 3;
+}
+
+message ResumeGrantRequest {
+  string id = 1;
+  ResumeGrantChange change = 2;
+}
+
+message ResumeGrantResponse {
+  Grant grant = 1;
+}
+
+message RevokeGrantChange {
+  int64 expected_version = 1;
+  string reason = 2;
+  string preview_token = 3;
+}
+
+message RevokeGrantRequest {
+  string id = 1;
+  RevokeGrantChange change = 2;
+}
+
+message RevokeGrantResponse {
+  Grant grant = 1;
+}
+
+message BatchRevokeGrantsRequest {
+  repeated GrantVersion items = 1;
+  string reason = 2;
+  string preview_token = 3;
+}
+
+message BatchRevokeGrantsResponse {
+  string batch_id = 1;
+  repeated Grant grants = 2;
+}

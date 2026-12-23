@@ -1,0 +1,709 @@
+=== RUN   TestA01BootstrapRace
+--- PASS: TestA01BootstrapRace (0.10s)
+=== RUN   TestA02Recovery
+--- PASS: TestA02Recovery (0.12s)
+=== RUN   TestA03PasswordPolicyAllEntries
+=== RUN   TestA03PasswordPolicyAllEntries/14
+=== RUN   TestA03PasswordPolicyAllEntries/15
+=== RUN   TestA03PasswordPolicyAllEntries/128
+=== RUN   TestA03PasswordPolicyAllEntries/129
+=== RUN   TestA03PasswordPolicyAllEntries/NFC
+=== RUN   TestA03PasswordPolicyAllEntries/spaces
+=== RUN   TestA03PasswordPolicyAllEntries/blank
+=== RUN   TestA03PasswordPolicyAllEntries/deny
+=== RUN   TestA03PasswordPolicyAllEntries/username
+--- PASS: TestA03PasswordPolicyAllEntries (1.87s)
+    --- PASS: TestA03PasswordPolicyAllEntries/14 (0.14s)
+    --- PASS: TestA03PasswordPolicyAllEntries/15 (0.27s)
+    --- PASS: TestA03PasswordPolicyAllEntries/128 (0.26s)
+    --- PASS: TestA03PasswordPolicyAllEntries/129 (0.16s)
+    --- PASS: TestA03PasswordPolicyAllEntries/NFC (0.28s)
+    --- PASS: TestA03PasswordPolicyAllEntries/spaces (0.31s)
+    --- PASS: TestA03PasswordPolicyAllEntries/blank (0.15s)
+    --- PASS: TestA03PasswordPolicyAllEntries/deny (0.14s)
+    --- PASS: TestA03PasswordPolicyAllEntries/username (0.16s)
+=== RUN   TestA04A05A09A10SessionsAndEvents
+--- PASS: TestA04A05A09A10SessionsAndEvents (0.17s)
+=== RUN   TestA06A08LoginWindow
+    auth_test.go:232: A08 correct=map[INVALID_CREDENTIALS:5 RATE_LIMITED:5] TTL=15m0s
+--- PASS: TestA06A08LoginWindow (0.44s)
+=== RUN   TestA07IPQuotas
+--- PASS: TestA07IPQuotas (1.37s)
+=== RUN   TestA11A12ChangePassword
+--- PASS: TestA11A12ChangePassword (0.30s)
+=== RUN   TestA13A14SessionBoundaries
+    auth_test.go:339: elapsed=1799s refreshed TTL=30m0s
+    auth_test.go:352: absolute remaining TTL=1s
+--- PASS: TestA13A14SessionBoundaries (1.03s)
+=== RUN   TestS07S08S12SecretBoundaries
+--- PASS: TestS07S08S12SecretBoundaries (0.09s)
+=== RUN   TestA13RealShortIdleAndMissingExpiry
+    auth_test.go:400: scaled idle=250ms absolute=4s observed TTL=250ms
+--- PASS: TestA13RealShortIdleAndMissingExpiry (0.32s)
+=== RUN   TestS12AuditTrail
+    auth_test.go:419: BootstrapAdmin request=dd8516c4-0b29-4d64-be6a-e150a9cc807f operation=766e68fa-8874-4877-bb53-4f0d1e39aeb1 result=SUCCESS version=0/1
+    auth_test.go:423: RecoverAdmin request=6c0b7ddd-48e1-4452-953f-7eaaba28bb09 operation=3d4254cf-a683-4d30-ae33-664148d07018 result=SUCCESS version=1/2
+    auth_test.go:427: Login request=df164a10-82c7-45a7-bc11-cdd916197658 operation=f14c0b63-3c83-4449-9f41-8fece203f43d result=FAILURE version=0/0
+    auth_test.go:431: Login request=85cf7f1d-4f42-40e6-bd28-2269b3ed261e operation=1c19e668-0e93-4bb8-befb-fbba661a2c92 result=SUCCESS version=0/0
+    auth_test.go:436: CreateUser request=c50e75ac-011c-42fd-ad31-562f83142460 operation=95390c56-a247-406f-bb55-1b67947eacbc result=SUCCESS version=0/1
+    auth_test.go:439: SetPassword request=6e9c43e5-5495-4da1-8e5d-2a874b8c877f operation=368f7673-5626-4bc5-8920-f6548a445a93 result=SUCCESS version=1/2
+    auth_test.go:443: ChangePassword request=555849be-8337-4466-9602-f3a7bec90bb2 operation=3765f876-d00e-401f-99dc-a2ff8c6d4b14 result=SUCCESS version=2/3
+    auth_test.go:447: SetUserRole request=cc95011b-57ef-4428-b7fd-c23df2fd19bb operation=ff88cecd-91b9-43a7-9e7e-e0f3dc7e6247 result=SUCCESS version=3/4
+    auth_test.go:451: RevokeUserSessions request=a5772ce2-a35c-42a4-95cc-0b991bce6159 operation=cd72a3d5-f500-4c58-8e22-b7325be5b4ef result=SUCCESS version=4/5
+    auth_test.go:455: ResetPassword request=626eca52-9a69-4d14-b718-ed876c4dd6c4 operation=ea0db440-60b9-4a1c-a744-d00eb14c780d result=SUCCESS version=5/6
+    auth_test.go:459: DisableUser request=b83519c4-88f5-4ce9-b4de-07e2f650a1e0 operation=ac54d8bb-d352-4c80-b356-0040a8c6f0f9 result=SUCCESS version=6/7
+    auth_test.go:463: EnableUser request=82bc2f1e-5b51-454b-a033-ff2c788787a4 operation=72102e7f-8f93-4bb7-a024-ed7369b6a7cc result=FAILURE version=0/0
+    auth_test.go:466: Logout request=d3cd9619-ff04-4fa2-86b2-4bfefab327b9 operation=28c1866c-2a00-4280-8a5c-fe91452ad717 result=SUCCESS version=0/0
+--- PASS: TestS12AuditTrail (0.23s)
+=== RUN   TestG06MigrateTwice
+--- PASS: TestG06MigrateTwice (0.08s)
+=== RUN   TestG07StorageConstraintsAndS12AppendOnly
+--- PASS: TestG07StorageConstraintsAndS12AppendOnly (0.01s)
+=== RUN   TestF07CleanupAndAudit
+--- PASS: TestF07CleanupAndAudit (0.03s)
+=== RUN   TestQ01ToQ05D2
+--- PASS: TestQ01ToQ05D2 (0.08s)
+=== RUN   TestStatusCountsEligibleAdmins
+--- PASS: TestStatusCountsEligibleAdmins (0.03s)
+=== RUN   TestX01UniqueCreate
+    concurrency_test.go:91: 20 concurrent requests results=map[SUCCESS:1 USERNAME_TAKEN:19]
+--- PASS: TestX01UniqueCreate (0.04s)
+=== RUN   TestX02SameVersion
+    concurrency_test.go:121: round=0 scenario=edit-edit swapped=false winner=08c47c59-bb28-4312-a22b-58232e93c50d
+    concurrency_test.go:122: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=0 scenario=edit-edit swapped=true winner=3056062c-b6f2-41de-b554-90bf135a5cae
+    concurrency_test.go:122: guard waiters=[80 81] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=0 scenario=edit-disable swapped=false winner=ba42d712-f5fd-436c-83f0-28c32dffaa77
+    concurrency_test.go:122: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=0 scenario=edit-disable swapped=true winner=ca1a9f73-8663-4893-8d03-0324c0b39a55
+    concurrency_test.go:122: guard waiters=[80 81] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=0 scenario=reset-role swapped=false winner=d6109876-f479-48b3-90e0-26b2d883099a
+    concurrency_test.go:122: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=0 scenario=reset-role swapped=true winner=59731615-0702-4420-97b6-bb852986fd19
+    concurrency_test.go:122: guard waiters=[80 81] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=1 scenario=edit-edit swapped=false winner=fa02514c-f704-4859-91be-728955423948
+    concurrency_test.go:122: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=1 scenario=edit-edit swapped=true winner=4862f8d6-955c-4cd2-986d-7097fd9f4c91
+    concurrency_test.go:122: guard waiters=[80 81] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=1 scenario=edit-disable swapped=false winner=17dd5da0-5cdb-498f-99c0-090860819860
+    concurrency_test.go:122: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=1 scenario=edit-disable swapped=true winner=a9349cb1-e60b-4687-b107-0a844eb6c7ee
+    concurrency_test.go:122: guard waiters=[80 81] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=1 scenario=reset-role swapped=false winner=61d6bc4d-344b-4584-b803-aa5b67b94a09
+    concurrency_test.go:122: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=1 scenario=reset-role swapped=true winner=d7048dc1-f2ab-46fe-b90a-2682213a87a7
+    concurrency_test.go:122: guard waiters=[80 81] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=2 scenario=edit-edit swapped=false winner=a58672f5-d924-4946-92cd-a0c723b8292a
+    concurrency_test.go:122: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=2 scenario=edit-edit swapped=true winner=e21194db-f5be-48fb-acd6-fb1f00ea65b1
+    concurrency_test.go:122: guard waiters=[80 81] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=2 scenario=edit-disable swapped=false winner=ea6a0439-8d7d-48a9-ac85-ac255321c281
+    concurrency_test.go:122: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=2 scenario=edit-disable swapped=true winner=06962060-f855-4e66-87b5-96eaf24d2159
+    concurrency_test.go:122: guard waiters=[80 81] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=2 scenario=reset-role swapped=false winner=67182bff-83cd-456a-b15c-a055549f77d2
+    concurrency_test.go:122: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=2 scenario=reset-role swapped=true winner=278064c7-ac71-42dd-92eb-52f8f44bbc7b
+    concurrency_test.go:122: guard waiters=[80 81] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=3 scenario=edit-edit swapped=false winner=45ebfbdc-76bf-48d9-9e39-a0cc34b367f9
+    concurrency_test.go:122: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=3 scenario=edit-edit swapped=true winner=76009bc6-f274-4666-8001-db1d3160fc58
+    concurrency_test.go:122: guard waiters=[80 81] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=3 scenario=edit-disable swapped=false winner=2ba231e0-e265-4cad-a690-d8c86e8fba17
+    concurrency_test.go:122: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=3 scenario=edit-disable swapped=true winner=b4493a88-f9d5-4eae-92b9-0de3bca4de66
+    concurrency_test.go:122: guard waiters=[80 81] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=3 scenario=reset-role swapped=false winner=4d13c19f-3028-47cb-8c44-0c3946c74086
+    concurrency_test.go:122: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=3 scenario=reset-role swapped=true winner=59bc89a8-150e-4925-aeb6-b041dfedd36e
+    concurrency_test.go:122: guard waiters=[80 81] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=4 scenario=edit-edit swapped=false winner=2474e44f-78ff-4839-8629-03007772b76a
+    concurrency_test.go:122: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=4 scenario=edit-edit swapped=true winner=ae842495-d2e3-4cf3-a1b5-0ed62123ca80
+    concurrency_test.go:122: guard waiters=[80 81] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=4 scenario=edit-disable swapped=false winner=69a3847e-157e-47c8-8bc6-c9c1bcf7a845
+    concurrency_test.go:122: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=4 scenario=edit-disable swapped=true winner=9ae70c51-738d-493a-8531-4dfb1181f6c2
+    concurrency_test.go:122: guard waiters=[80 81] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=4 scenario=reset-role swapped=false winner=4a814176-d163-4da1-9f88-47ded50bb944
+    concurrency_test.go:122: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=4 scenario=reset-role swapped=true winner=a031c12b-624a-491d-9bd6-98aead6d6e69
+    concurrency_test.go:122: guard waiters=[80 81] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=5 scenario=edit-edit swapped=false winner=cdc29efb-50f1-4a68-b21a-c5d6347625aa
+    concurrency_test.go:122: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=5 scenario=edit-edit swapped=true winner=f812afa6-2ad9-45a8-a893-8fb47838b606
+    concurrency_test.go:122: guard waiters=[80 81] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=5 scenario=edit-disable swapped=false winner=bcb7658a-a1bf-40ac-bb6c-053221f18ae7
+    concurrency_test.go:122: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=5 scenario=edit-disable swapped=true winner=0b162018-3183-4f6e-80d6-e62cc9b04008
+    concurrency_test.go:122: guard waiters=[80 81] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=5 scenario=reset-role swapped=false winner=281373e0-dccf-4479-9f62-215297e99cc8
+    concurrency_test.go:122: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=5 scenario=reset-role swapped=true winner=27fc4460-c9fd-4905-8f54-9ac2b83806e3
+    concurrency_test.go:122: guard waiters=[80 81] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=6 scenario=edit-edit swapped=false winner=6db70646-f4eb-4494-8017-207f399fdfa6
+    concurrency_test.go:122: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=6 scenario=edit-edit swapped=true winner=8478082f-7f60-44dc-bad8-c639f0a07078
+    concurrency_test.go:122: guard waiters=[80 81] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=6 scenario=edit-disable swapped=false winner=06f8c31c-3192-4ad7-a8af-be30bc9360b3
+    concurrency_test.go:122: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=6 scenario=edit-disable swapped=true winner=5e1ebed6-6b7c-412c-87dc-7b1297442ff3
+    concurrency_test.go:122: guard waiters=[80 81] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=6 scenario=reset-role swapped=false winner=b4297995-b53b-41b3-a227-a9d0a065e6c5
+    concurrency_test.go:122: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=6 scenario=reset-role swapped=true winner=76efbb62-c7e0-4c99-b99f-96d7a11772ee
+    concurrency_test.go:122: guard waiters=[80 81] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=7 scenario=edit-edit swapped=false winner=75722d03-26a6-4ed9-91bf-9d7df63d1958
+    concurrency_test.go:122: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=7 scenario=edit-edit swapped=true winner=5768143d-da87-4449-85e9-71977ca43c76
+    concurrency_test.go:122: guard waiters=[80 81] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=7 scenario=edit-disable swapped=false winner=0e0ef1a6-d6fc-4761-b130-2c462ac8933a
+    concurrency_test.go:122: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=7 scenario=edit-disable swapped=true winner=4719ffaa-1fe9-44fd-8fba-17d4e0704572
+    concurrency_test.go:122: guard waiters=[80 81] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=7 scenario=reset-role swapped=false winner=a3aed81e-a009-409b-aa23-aa628c20d38f
+    concurrency_test.go:122: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=7 scenario=reset-role swapped=true winner=2004ef84-9d7c-4885-a7a5-d63cda93de7c
+    concurrency_test.go:122: guard waiters=[80 81] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=8 scenario=edit-edit swapped=false winner=5d88e807-9199-4f12-94c9-158bdcea6cae
+    concurrency_test.go:122: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=8 scenario=edit-edit swapped=true winner=e09de689-20b4-45e4-90f2-6b0ac6ea7191
+    concurrency_test.go:122: guard waiters=[80 81] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=8 scenario=edit-disable swapped=false winner=ffb12dd6-9b96-4242-b347-f79b1e59d026
+    concurrency_test.go:122: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=8 scenario=edit-disable swapped=true winner=c5a2761d-b02c-4dbe-8f07-511e547aef06
+    concurrency_test.go:122: guard waiters=[80 81] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=8 scenario=reset-role swapped=false winner=3d332335-9e4f-4922-a1b3-8c7cb1eaf990
+    concurrency_test.go:122: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=8 scenario=reset-role swapped=true winner=b4b57971-2c52-4a74-8f39-2ab757d4fe64
+    concurrency_test.go:122: guard waiters=[80 81] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=9 scenario=edit-edit swapped=false winner=c78c4a3f-63d0-408e-bb43-7b5a63a3d287
+    concurrency_test.go:122: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=9 scenario=edit-edit swapped=true winner=a047ac0a-5f3c-4d01-89bf-163ebb30bae1
+    concurrency_test.go:122: guard waiters=[80 81] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=9 scenario=edit-disable swapped=false winner=511a418b-e50f-467d-8766-38668847e3c1
+    concurrency_test.go:122: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=9 scenario=edit-disable swapped=true winner=b65466bb-373d-44c2-ba57-ef56ba6bea69
+    concurrency_test.go:122: guard waiters=[80 81] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=9 scenario=reset-role swapped=false winner=847e582a-e7c2-4b54-b35a-8f1fb831f1c9
+    concurrency_test.go:122: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=9 scenario=reset-role swapped=true winner=53c3ebf0-a927-4a82-afa5-479a651d884c
+    concurrency_test.go:122: guard waiters=[80 81] commit order=SUCCESS then VERSION_CONFLICT
+--- PASS: TestX02SameVersion (0.98s)
+=== RUN   TestX03AdminGuard
+    concurrency_test.go:180: round=0 action=DisableUser swapped=false winner=249e7e9a-3c80-46ee-bf25-2871b0e09554
+    concurrency_test.go:181: guard waiters=[81 80] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=0 action=DisableUser swapped=true winner=744aae0a-63f9-495e-aecf-f72653333c74
+    concurrency_test.go:181: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=0 action=SetUserRole swapped=false winner=226d2906-78a3-45e5-bb77-7cf7b64531a5
+    concurrency_test.go:181: guard waiters=[81 80] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=0 action=SetUserRole swapped=true winner=7b8e7c7e-34cc-41b7-a938-226b8613cb3b
+    concurrency_test.go:181: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=0 action=ResetPassword swapped=false winner=96de6aa0-69c5-4190-91a9-ddd85cb450b5
+    concurrency_test.go:181: guard waiters=[81 80] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=0 action=ResetPassword swapped=true winner=bab30cd9-bad7-4a1d-aa2e-29c06634fd98
+    concurrency_test.go:181: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=1 action=DisableUser swapped=false winner=bc2f587e-1fa5-4642-aa32-399b0f035052
+    concurrency_test.go:181: guard waiters=[81 80] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=1 action=DisableUser swapped=true winner=965e9769-a491-4d5c-9b74-f8a553361ad7
+    concurrency_test.go:181: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=1 action=SetUserRole swapped=false winner=4b652c8f-9bd8-403b-9a14-4de281841e93
+    concurrency_test.go:181: guard waiters=[81 80] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=1 action=SetUserRole swapped=true winner=6b475b5a-120b-493c-8e51-61c14a9714e5
+    concurrency_test.go:181: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=1 action=ResetPassword swapped=false winner=2c0c30ff-2026-43f9-86aa-6c2bfddcadec
+    concurrency_test.go:181: guard waiters=[81 80] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=1 action=ResetPassword swapped=true winner=b262cd8c-7f8e-449a-a07e-1f5fa00e4602
+    concurrency_test.go:181: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=2 action=DisableUser swapped=false winner=87056f50-a134-420f-9cb2-840f20aa2634
+    concurrency_test.go:181: guard waiters=[81 80] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=2 action=DisableUser swapped=true winner=71031bac-4377-4170-93c0-8354c01d16c4
+    concurrency_test.go:181: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=2 action=SetUserRole swapped=false winner=29e0529f-ab55-4a92-9311-4779993837b2
+    concurrency_test.go:181: guard waiters=[81 80] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=2 action=SetUserRole swapped=true winner=d0bad20e-500d-448c-ac52-4daed62499a5
+    concurrency_test.go:181: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=2 action=ResetPassword swapped=false winner=2fcf1018-7462-4ce4-a006-150ebe842d9e
+    concurrency_test.go:181: guard waiters=[81 80] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=2 action=ResetPassword swapped=true winner=1079f390-a654-490a-a3b9-c4d545ea96f4
+    concurrency_test.go:181: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=3 action=DisableUser swapped=false winner=952fa84c-3206-4b2f-ab47-f46bc15e81c3
+    concurrency_test.go:181: guard waiters=[81 80] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=3 action=DisableUser swapped=true winner=6c959897-a945-4c84-8ce9-492dff59cb46
+    concurrency_test.go:181: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=3 action=SetUserRole swapped=false winner=1cbbdd9b-78d7-4ce5-80df-30d8e5ff5665
+    concurrency_test.go:181: guard waiters=[81 80] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=3 action=SetUserRole swapped=true winner=b2bb055e-61c7-4cad-97ab-f79dae62c94a
+    concurrency_test.go:181: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=3 action=ResetPassword swapped=false winner=c0295115-e66a-4cdc-9393-9f6a6a683c06
+    concurrency_test.go:181: guard waiters=[81 80] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=3 action=ResetPassword swapped=true winner=e6d390e8-49d7-4c41-814b-c219ba098658
+    concurrency_test.go:181: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=4 action=DisableUser swapped=false winner=27eccbb4-02b2-41cb-aa94-ee3c9592ac58
+    concurrency_test.go:181: guard waiters=[81 80] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=4 action=DisableUser swapped=true winner=9a07b4b4-ec98-4680-b7da-41d76e8cef18
+    concurrency_test.go:181: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=4 action=SetUserRole swapped=false winner=552a15b6-196c-491d-851b-1898ca24ac34
+    concurrency_test.go:181: guard waiters=[81 80] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=4 action=SetUserRole swapped=true winner=52283ab8-f908-42d9-83af-a78b5f4b1761
+    concurrency_test.go:181: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=4 action=ResetPassword swapped=false winner=059edfb1-5d4d-43fa-9c38-a50337ba9db4
+    concurrency_test.go:181: guard waiters=[81 80] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=4 action=ResetPassword swapped=true winner=e7dba963-b391-40ca-8a5c-35189ce48777
+    concurrency_test.go:181: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=5 action=DisableUser swapped=false winner=2bd9ab73-cca5-4c8f-99e3-6b5645e416cc
+    concurrency_test.go:181: guard waiters=[81 80] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=5 action=DisableUser swapped=true winner=0df1d502-3425-44de-b3c7-002304c545e7
+    concurrency_test.go:181: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=5 action=SetUserRole swapped=false winner=baf1b69e-42d6-4ce5-99f2-738ee312bc39
+    concurrency_test.go:181: guard waiters=[81 80] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=5 action=SetUserRole swapped=true winner=b169de9a-5881-4c93-9887-95ed30e1b126
+    concurrency_test.go:181: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=5 action=ResetPassword swapped=false winner=9981b682-42a1-4016-9265-35e91f3a6f6e
+    concurrency_test.go:181: guard waiters=[81 80] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=5 action=ResetPassword swapped=true winner=b1e0c3b0-f15c-4762-8bc2-a357571df503
+    concurrency_test.go:181: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=6 action=DisableUser swapped=false winner=afc35685-d67b-487b-b0f3-1fdc0687d939
+    concurrency_test.go:181: guard waiters=[81 80] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=6 action=DisableUser swapped=true winner=60b9217e-be7e-4150-9b0e-1c31418f12d3
+    concurrency_test.go:181: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=6 action=SetUserRole swapped=false winner=24cb0b90-a119-48f9-84c6-fc917ead452e
+    concurrency_test.go:181: guard waiters=[81 80] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=6 action=SetUserRole swapped=true winner=342e06ed-1b64-4ad2-8112-93c631448013
+    concurrency_test.go:181: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=6 action=ResetPassword swapped=false winner=f486fbc1-e19c-454d-acad-6e0557ea863e
+    concurrency_test.go:181: guard waiters=[81 80] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=6 action=ResetPassword swapped=true winner=68170425-fab4-49e7-9bad-893591452140
+    concurrency_test.go:181: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=7 action=DisableUser swapped=false winner=0463d067-8b2b-4e3b-a4bb-f769d0b7821b
+    concurrency_test.go:181: guard waiters=[81 80] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=7 action=DisableUser swapped=true winner=5587a8dc-0b09-4f0c-9b44-9457d3dffe49
+    concurrency_test.go:181: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=7 action=SetUserRole swapped=false winner=852bbbd8-a30a-46ec-84a3-0dc420ad85fb
+    concurrency_test.go:181: guard waiters=[81 80] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=7 action=SetUserRole swapped=true winner=d4a9ea48-c41e-4943-b837-b76f4f308822
+    concurrency_test.go:181: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=7 action=ResetPassword swapped=false winner=9f209ec4-c0f5-491f-977a-82fb4bc43206
+    concurrency_test.go:181: guard waiters=[81 80] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=7 action=ResetPassword swapped=true winner=6a11b809-6469-485a-be67-726558807351
+    concurrency_test.go:181: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=8 action=DisableUser swapped=false winner=520ba5f0-6473-4ef1-b302-238c0562da62
+    concurrency_test.go:181: guard waiters=[81 80] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=8 action=DisableUser swapped=true winner=6cfdcbf3-4b91-416e-ac21-3468ef006c43
+    concurrency_test.go:181: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=8 action=SetUserRole swapped=false winner=d29a782f-3e33-48bf-b7b4-3a29de989690
+    concurrency_test.go:181: guard waiters=[81 80] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=8 action=SetUserRole swapped=true winner=8c109ddc-d335-4d80-8b28-fe442c7c687f
+    concurrency_test.go:181: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=8 action=ResetPassword swapped=false winner=01927ac5-7bbf-4774-983c-84677f53add9
+    concurrency_test.go:181: guard waiters=[81 80] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=8 action=ResetPassword swapped=true winner=5073921d-8539-459f-acc1-f7dfd31a0316
+    concurrency_test.go:181: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=9 action=DisableUser swapped=false winner=181b4b7c-784a-4ed5-bd85-d31c3bf529cf
+    concurrency_test.go:181: guard waiters=[81 80] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=9 action=DisableUser swapped=true winner=beba2477-441d-4e16-a4e3-a93042fab432
+    concurrency_test.go:181: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=9 action=SetUserRole swapped=false winner=88daa458-1328-4993-999b-d9c350fed0e9
+    concurrency_test.go:181: guard waiters=[81 80] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=9 action=SetUserRole swapped=true winner=b745f7c8-2090-4c19-a76a-a7210ec63bd8
+    concurrency_test.go:181: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=9 action=ResetPassword swapped=false winner=c02ad213-c752-4e00-bdb5-417a2a2d58e0
+    concurrency_test.go:181: guard waiters=[81 80] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=9 action=ResetPassword swapped=true winner=f9b66668-626f-403b-81f5-2b99324bb5e4
+    concurrency_test.go:181: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+--- PASS: TestX03AdminGuard (2.27s)
+=== RUN   TestX04Reauthorization
+    concurrency_test.go:212: round=0 action=SetUserRole revoke first=false
+    concurrency_test.go:217: guard waiters=[81 80] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=0 action=SetUserRole revoke first=true
+    concurrency_test.go:214: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:212: round=0 action=RevokeUserSessions revoke first=false
+    concurrency_test.go:217: guard waiters=[81 80] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=0 action=RevokeUserSessions revoke first=true
+    concurrency_test.go:214: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:212: round=1 action=SetUserRole revoke first=false
+    concurrency_test.go:217: guard waiters=[81 80] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=1 action=SetUserRole revoke first=true
+    concurrency_test.go:214: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:212: round=1 action=RevokeUserSessions revoke first=false
+    concurrency_test.go:217: guard waiters=[81 80] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=1 action=RevokeUserSessions revoke first=true
+    concurrency_test.go:214: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:212: round=2 action=SetUserRole revoke first=false
+    concurrency_test.go:217: guard waiters=[81 80] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=2 action=SetUserRole revoke first=true
+    concurrency_test.go:214: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:212: round=2 action=RevokeUserSessions revoke first=false
+    concurrency_test.go:217: guard waiters=[81 80] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=2 action=RevokeUserSessions revoke first=true
+    concurrency_test.go:214: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:212: round=3 action=SetUserRole revoke first=false
+    concurrency_test.go:217: guard waiters=[81 80] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=3 action=SetUserRole revoke first=true
+    concurrency_test.go:214: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:212: round=3 action=RevokeUserSessions revoke first=false
+    concurrency_test.go:217: guard waiters=[81 80] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=3 action=RevokeUserSessions revoke first=true
+    concurrency_test.go:214: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:212: round=4 action=SetUserRole revoke first=false
+    concurrency_test.go:217: guard waiters=[81 80] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=4 action=SetUserRole revoke first=true
+    concurrency_test.go:214: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:212: round=4 action=RevokeUserSessions revoke first=false
+    concurrency_test.go:217: guard waiters=[81 80] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=4 action=RevokeUserSessions revoke first=true
+    concurrency_test.go:214: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:212: round=5 action=SetUserRole revoke first=false
+    concurrency_test.go:217: guard waiters=[81 80] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=5 action=SetUserRole revoke first=true
+    concurrency_test.go:214: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:212: round=5 action=RevokeUserSessions revoke first=false
+    concurrency_test.go:217: guard waiters=[81 80] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=5 action=RevokeUserSessions revoke first=true
+    concurrency_test.go:214: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:212: round=6 action=SetUserRole revoke first=false
+    concurrency_test.go:217: guard waiters=[81 80] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=6 action=SetUserRole revoke first=true
+    concurrency_test.go:214: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:212: round=6 action=RevokeUserSessions revoke first=false
+    concurrency_test.go:217: guard waiters=[81 80] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=6 action=RevokeUserSessions revoke first=true
+    concurrency_test.go:214: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:212: round=7 action=SetUserRole revoke first=false
+    concurrency_test.go:217: guard waiters=[81 80] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=7 action=SetUserRole revoke first=true
+    concurrency_test.go:214: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:212: round=7 action=RevokeUserSessions revoke first=false
+    concurrency_test.go:217: guard waiters=[81 80] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=7 action=RevokeUserSessions revoke first=true
+    concurrency_test.go:214: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:212: round=8 action=SetUserRole revoke first=false
+    concurrency_test.go:217: guard waiters=[81 80] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=8 action=SetUserRole revoke first=true
+    concurrency_test.go:214: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:212: round=8 action=RevokeUserSessions revoke first=false
+    concurrency_test.go:217: guard waiters=[81 80] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=8 action=RevokeUserSessions revoke first=true
+    concurrency_test.go:214: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:212: round=9 action=SetUserRole revoke first=false
+    concurrency_test.go:217: guard waiters=[81 80] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=9 action=SetUserRole revoke first=true
+    concurrency_test.go:214: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:212: round=9 action=RevokeUserSessions revoke first=false
+    concurrency_test.go:217: guard waiters=[81 80] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=9 action=RevokeUserSessions revoke first=true
+    concurrency_test.go:214: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+--- PASS: TestX04Reauthorization (0.59s)
+=== RUN   TestX05GrantRace
+    concurrency_test.go:248: round=0 scenario=consume swapped=false
+    concurrency_test.go:249: guard waiters=[81 80] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=0 scenario=consume swapped=true
+    concurrency_test.go:249: guard waiters=[80 81] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=0 scenario=reset swapped=false
+    concurrency_test.go:249: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=0 scenario=reset swapped=true
+    concurrency_test.go:249: guard waiters=[80 81] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=0 scenario=disable swapped=false
+    concurrency_test.go:249: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=0 scenario=disable swapped=true
+    concurrency_test.go:249: guard waiters=[80 81] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=1 scenario=consume swapped=false
+    concurrency_test.go:249: guard waiters=[81 80] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=1 scenario=consume swapped=true
+    concurrency_test.go:249: guard waiters=[80 81] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=1 scenario=reset swapped=false
+    concurrency_test.go:249: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=1 scenario=reset swapped=true
+    concurrency_test.go:249: guard waiters=[80 81] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=1 scenario=disable swapped=false
+    concurrency_test.go:249: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=1 scenario=disable swapped=true
+    concurrency_test.go:249: guard waiters=[80 81] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=2 scenario=consume swapped=false
+    concurrency_test.go:249: guard waiters=[81 80] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=2 scenario=consume swapped=true
+    concurrency_test.go:249: guard waiters=[80 81] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=2 scenario=reset swapped=false
+    concurrency_test.go:249: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=2 scenario=reset swapped=true
+    concurrency_test.go:249: guard waiters=[80 81] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=2 scenario=disable swapped=false
+    concurrency_test.go:249: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=2 scenario=disable swapped=true
+    concurrency_test.go:249: guard waiters=[80 81] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=3 scenario=consume swapped=false
+    concurrency_test.go:249: guard waiters=[81 80] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=3 scenario=consume swapped=true
+    concurrency_test.go:249: guard waiters=[80 81] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=3 scenario=reset swapped=false
+    concurrency_test.go:249: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=3 scenario=reset swapped=true
+    concurrency_test.go:249: guard waiters=[80 81] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=3 scenario=disable swapped=false
+    concurrency_test.go:249: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=3 scenario=disable swapped=true
+    concurrency_test.go:249: guard waiters=[80 81] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=4 scenario=consume swapped=false
+    concurrency_test.go:249: guard waiters=[81 80] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=4 scenario=consume swapped=true
+    concurrency_test.go:249: guard waiters=[80 81] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=4 scenario=reset swapped=false
+    concurrency_test.go:249: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=4 scenario=reset swapped=true
+    concurrency_test.go:249: guard waiters=[80 81] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=4 scenario=disable swapped=false
+    concurrency_test.go:249: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=4 scenario=disable swapped=true
+    concurrency_test.go:249: guard waiters=[80 81] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=5 scenario=consume swapped=false
+    concurrency_test.go:249: guard waiters=[81 80] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=5 scenario=consume swapped=true
+    concurrency_test.go:249: guard waiters=[80 81] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=5 scenario=reset swapped=false
+    concurrency_test.go:249: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=5 scenario=reset swapped=true
+    concurrency_test.go:249: guard waiters=[80 81] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=5 scenario=disable swapped=false
+    concurrency_test.go:249: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=5 scenario=disable swapped=true
+    concurrency_test.go:249: guard waiters=[80 81] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=6 scenario=consume swapped=false
+    concurrency_test.go:249: guard waiters=[81 80] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=6 scenario=consume swapped=true
+    concurrency_test.go:249: guard waiters=[80 81] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=6 scenario=reset swapped=false
+    concurrency_test.go:249: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=6 scenario=reset swapped=true
+    concurrency_test.go:249: guard waiters=[80 81] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=6 scenario=disable swapped=false
+    concurrency_test.go:249: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=6 scenario=disable swapped=true
+    concurrency_test.go:249: guard waiters=[80 81] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=7 scenario=consume swapped=false
+    concurrency_test.go:249: guard waiters=[81 80] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=7 scenario=consume swapped=true
+    concurrency_test.go:249: guard waiters=[80 81] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=7 scenario=reset swapped=false
+    concurrency_test.go:249: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=7 scenario=reset swapped=true
+    concurrency_test.go:249: guard waiters=[80 81] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=7 scenario=disable swapped=false
+    concurrency_test.go:249: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=7 scenario=disable swapped=true
+    concurrency_test.go:249: guard waiters=[80 81] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=8 scenario=consume swapped=false
+    concurrency_test.go:249: guard waiters=[81 80] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=8 scenario=consume swapped=true
+    concurrency_test.go:249: guard waiters=[80 81] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=8 scenario=reset swapped=false
+    concurrency_test.go:249: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=8 scenario=reset swapped=true
+    concurrency_test.go:249: guard waiters=[80 81] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=8 scenario=disable swapped=false
+    concurrency_test.go:249: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=8 scenario=disable swapped=true
+    concurrency_test.go:249: guard waiters=[80 81] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=9 scenario=consume swapped=false
+    concurrency_test.go:249: guard waiters=[81 80] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=9 scenario=consume swapped=true
+    concurrency_test.go:249: guard waiters=[80 81] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=9 scenario=reset swapped=false
+    concurrency_test.go:249: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=9 scenario=reset swapped=true
+    concurrency_test.go:249: guard waiters=[80 81] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=9 scenario=disable swapped=false
+    concurrency_test.go:249: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=9 scenario=disable swapped=true
+    concurrency_test.go:249: guard waiters=[80 81] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+--- PASS: TestX05GrantRace (3.54s)
+=== RUN   TestX06LoginRecheck
+    concurrency_test.go:319: round=0 LoginTx paused after password check, action=DisableUser revoke first=false
+    concurrency_test.go:319: round=0 LoginTx paused after password check, action=DisableUser revoke first=true
+    concurrency_test.go:319: round=0 LoginTx paused after password check, action=ChangePassword revoke first=false
+    concurrency_test.go:319: round=0 LoginTx paused after password check, action=ChangePassword revoke first=true
+    concurrency_test.go:319: round=0 LoginTx paused after password check, action=SetUserRole revoke first=false
+    concurrency_test.go:319: round=0 LoginTx paused after password check, action=SetUserRole revoke first=true
+    concurrency_test.go:319: round=0 LoginTx paused after password check, action=RevokeUserSessions revoke first=false
+    concurrency_test.go:319: round=0 LoginTx paused after password check, action=RevokeUserSessions revoke first=true
+    concurrency_test.go:330: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:328: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:319: round=1 LoginTx paused after password check, action=DisableUser revoke first=false
+    concurrency_test.go:319: round=1 LoginTx paused after password check, action=DisableUser revoke first=true
+    concurrency_test.go:319: round=1 LoginTx paused after password check, action=ChangePassword revoke first=false
+    concurrency_test.go:319: round=1 LoginTx paused after password check, action=ChangePassword revoke first=true
+    concurrency_test.go:319: round=1 LoginTx paused after password check, action=SetUserRole revoke first=false
+    concurrency_test.go:319: round=1 LoginTx paused after password check, action=SetUserRole revoke first=true
+    concurrency_test.go:319: round=1 LoginTx paused after password check, action=RevokeUserSessions revoke first=false
+    concurrency_test.go:319: round=1 LoginTx paused after password check, action=RevokeUserSessions revoke first=true
+    concurrency_test.go:330: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:328: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:319: round=2 LoginTx paused after password check, action=DisableUser revoke first=false
+    concurrency_test.go:319: round=2 LoginTx paused after password check, action=DisableUser revoke first=true
+    concurrency_test.go:319: round=2 LoginTx paused after password check, action=ChangePassword revoke first=false
+    concurrency_test.go:319: round=2 LoginTx paused after password check, action=ChangePassword revoke first=true
+    concurrency_test.go:319: round=2 LoginTx paused after password check, action=SetUserRole revoke first=false
+    concurrency_test.go:319: round=2 LoginTx paused after password check, action=SetUserRole revoke first=true
+    concurrency_test.go:319: round=2 LoginTx paused after password check, action=RevokeUserSessions revoke first=false
+    concurrency_test.go:319: round=2 LoginTx paused after password check, action=RevokeUserSessions revoke first=true
+    concurrency_test.go:330: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:328: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:319: round=3 LoginTx paused after password check, action=DisableUser revoke first=false
+    concurrency_test.go:319: round=3 LoginTx paused after password check, action=DisableUser revoke first=true
+    concurrency_test.go:319: round=3 LoginTx paused after password check, action=ChangePassword revoke first=false
+    concurrency_test.go:319: round=3 LoginTx paused after password check, action=ChangePassword revoke first=true
+    concurrency_test.go:319: round=3 LoginTx paused after password check, action=SetUserRole revoke first=false
+    concurrency_test.go:319: round=3 LoginTx paused after password check, action=SetUserRole revoke first=true
+    concurrency_test.go:319: round=3 LoginTx paused after password check, action=RevokeUserSessions revoke first=false
+    concurrency_test.go:319: round=3 LoginTx paused after password check, action=RevokeUserSessions revoke first=true
+    concurrency_test.go:330: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:328: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:319: round=4 LoginTx paused after password check, action=DisableUser revoke first=false
+    concurrency_test.go:319: round=4 LoginTx paused after password check, action=DisableUser revoke first=true
+    concurrency_test.go:319: round=4 LoginTx paused after password check, action=ChangePassword revoke first=false
+    concurrency_test.go:319: round=4 LoginTx paused after password check, action=ChangePassword revoke first=true
+    concurrency_test.go:319: round=4 LoginTx paused after password check, action=SetUserRole revoke first=false
+    concurrency_test.go:319: round=4 LoginTx paused after password check, action=SetUserRole revoke first=true
+    concurrency_test.go:319: round=4 LoginTx paused after password check, action=RevokeUserSessions revoke first=false
+    concurrency_test.go:319: round=4 LoginTx paused after password check, action=RevokeUserSessions revoke first=true
+    concurrency_test.go:330: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:328: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:319: round=5 LoginTx paused after password check, action=DisableUser revoke first=false
+    concurrency_test.go:319: round=5 LoginTx paused after password check, action=DisableUser revoke first=true
+    concurrency_test.go:319: round=5 LoginTx paused after password check, action=ChangePassword revoke first=false
+    concurrency_test.go:319: round=5 LoginTx paused after password check, action=ChangePassword revoke first=true
+    concurrency_test.go:319: round=5 LoginTx paused after password check, action=SetUserRole revoke first=false
+    concurrency_test.go:319: round=5 LoginTx paused after password check, action=SetUserRole revoke first=true
+    concurrency_test.go:319: round=5 LoginTx paused after password check, action=RevokeUserSessions revoke first=false
+    concurrency_test.go:319: round=5 LoginTx paused after password check, action=RevokeUserSessions revoke first=true
+    concurrency_test.go:330: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:328: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:319: round=6 LoginTx paused after password check, action=DisableUser revoke first=false
+    concurrency_test.go:319: round=6 LoginTx paused after password check, action=DisableUser revoke first=true
+    concurrency_test.go:319: round=6 LoginTx paused after password check, action=ChangePassword revoke first=false
+    concurrency_test.go:319: round=6 LoginTx paused after password check, action=ChangePassword revoke first=true
+    concurrency_test.go:319: round=6 LoginTx paused after password check, action=SetUserRole revoke first=false
+    concurrency_test.go:319: round=6 LoginTx paused after password check, action=SetUserRole revoke first=true
+    concurrency_test.go:319: round=6 LoginTx paused after password check, action=RevokeUserSessions revoke first=false
+    concurrency_test.go:319: round=6 LoginTx paused after password check, action=RevokeUserSessions revoke first=true
+    concurrency_test.go:330: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:328: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:319: round=7 LoginTx paused after password check, action=DisableUser revoke first=false
+    concurrency_test.go:319: round=7 LoginTx paused after password check, action=DisableUser revoke first=true
+    concurrency_test.go:319: round=7 LoginTx paused after password check, action=ChangePassword revoke first=false
+    concurrency_test.go:319: round=7 LoginTx paused after password check, action=ChangePassword revoke first=true
+    concurrency_test.go:319: round=7 LoginTx paused after password check, action=SetUserRole revoke first=false
+    concurrency_test.go:319: round=7 LoginTx paused after password check, action=SetUserRole revoke first=true
+    concurrency_test.go:319: round=7 LoginTx paused after password check, action=RevokeUserSessions revoke first=false
+    concurrency_test.go:319: round=7 LoginTx paused after password check, action=RevokeUserSessions revoke first=true
+    concurrency_test.go:330: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:328: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:319: round=8 LoginTx paused after password check, action=DisableUser revoke first=false
+    concurrency_test.go:319: round=8 LoginTx paused after password check, action=DisableUser revoke first=true
+    concurrency_test.go:319: round=8 LoginTx paused after password check, action=ChangePassword revoke first=false
+    concurrency_test.go:319: round=8 LoginTx paused after password check, action=ChangePassword revoke first=true
+    concurrency_test.go:319: round=8 LoginTx paused after password check, action=SetUserRole revoke first=false
+    concurrency_test.go:319: round=8 LoginTx paused after password check, action=SetUserRole revoke first=true
+    concurrency_test.go:319: round=8 LoginTx paused after password check, action=RevokeUserSessions revoke first=false
+    concurrency_test.go:319: round=8 LoginTx paused after password check, action=RevokeUserSessions revoke first=true
+    concurrency_test.go:330: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:328: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:319: round=9 LoginTx paused after password check, action=DisableUser revoke first=false
+    concurrency_test.go:319: round=9 LoginTx paused after password check, action=DisableUser revoke first=true
+    concurrency_test.go:319: round=9 LoginTx paused after password check, action=ChangePassword revoke first=false
+    concurrency_test.go:319: round=9 LoginTx paused after password check, action=ChangePassword revoke first=true
+    concurrency_test.go:319: round=9 LoginTx paused after password check, action=SetUserRole revoke first=false
+    concurrency_test.go:319: round=9 LoginTx paused after password check, action=SetUserRole revoke first=true
+    concurrency_test.go:319: round=9 LoginTx paused after password check, action=RevokeUserSessions revoke first=false
+    concurrency_test.go:319: round=9 LoginTx paused after password check, action=RevokeUserSessions revoke first=true
+    concurrency_test.go:330: guard waiters=[81 80] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:328: guard waiters=[80 81] commit order=SUCCESS then SESSION_INVALID
+--- PASS: TestX06LoginRecheck (4.39s)
+=== RUN   TestX07NoSessionResurrection
+    concurrency_test.go:379: round=0 order=logout-first initialTTL=29m59.998s finalExists=0
+    concurrency_test.go:379: round=0 order=renew-first initialTTL=29m59.998s finalExists=0
+    concurrency_test.go:379: round=0 order=expire initialTTL=29m59.999s finalExists=0
+    concurrency_test.go:379: round=1 order=logout-first initialTTL=29m59.999s finalExists=0
+    concurrency_test.go:379: round=1 order=renew-first initialTTL=29m59.998s finalExists=0
+    concurrency_test.go:379: round=1 order=expire initialTTL=29m59.998s finalExists=0
+    concurrency_test.go:379: round=2 order=logout-first initialTTL=29m59.998s finalExists=0
+    concurrency_test.go:379: round=2 order=renew-first initialTTL=29m59.998s finalExists=0
+    concurrency_test.go:379: round=2 order=expire initialTTL=29m59.999s finalExists=0
+    concurrency_test.go:379: round=3 order=logout-first initialTTL=29m59.998s finalExists=0
+    concurrency_test.go:379: round=3 order=renew-first initialTTL=29m59.998s finalExists=0
+    concurrency_test.go:379: round=3 order=expire initialTTL=29m59.999s finalExists=0
+    concurrency_test.go:379: round=4 order=logout-first initialTTL=29m59.998s finalExists=0
+    concurrency_test.go:379: round=4 order=renew-first initialTTL=29m59.998s finalExists=0
+    concurrency_test.go:379: round=4 order=expire initialTTL=29m59.998s finalExists=0
+    concurrency_test.go:379: round=5 order=logout-first initialTTL=29m59.998s finalExists=0
+    concurrency_test.go:379: round=5 order=renew-first initialTTL=29m59.999s finalExists=0
+    concurrency_test.go:379: round=5 order=expire initialTTL=29m59.998s finalExists=0
+    concurrency_test.go:379: round=6 order=logout-first initialTTL=29m59.999s finalExists=0
+    concurrency_test.go:379: round=6 order=renew-first initialTTL=29m59.998s finalExists=0
+    concurrency_test.go:379: round=6 order=expire initialTTL=29m59.999s finalExists=0
+    concurrency_test.go:379: round=7 order=logout-first initialTTL=29m59.999s finalExists=0
+    concurrency_test.go:379: round=7 order=renew-first initialTTL=29m59.999s finalExists=0
+    concurrency_test.go:379: round=7 order=expire initialTTL=29m59.998s finalExists=0
+    concurrency_test.go:379: round=8 order=logout-first initialTTL=29m59.998s finalExists=0
+    concurrency_test.go:379: round=8 order=renew-first initialTTL=29m59.998s finalExists=0
+    concurrency_test.go:379: round=8 order=expire initialTTL=29m59.998s finalExists=0
+    concurrency_test.go:379: round=9 order=logout-first initialTTL=29m59.998s finalExists=0
+    concurrency_test.go:379: round=9 order=renew-first initialTTL=29m59.998s finalExists=0
+    concurrency_test.go:379: round=9 order=expire initialTTL=29m59.998s finalExists=0
+--- PASS: TestX07NoSessionResurrection (0.21s)
+=== RUN   TestX12Snapshot
+    concurrency_test.go:422: round=0 first=41 next=42
+    concurrency_test.go:422: round=1 first=41 next=42
+    concurrency_test.go:422: round=2 first=41 next=42
+    concurrency_test.go:422: round=3 first=41 next=42
+    concurrency_test.go:422: round=4 first=41 next=42
+    concurrency_test.go:422: round=5 first=41 next=42
+    concurrency_test.go:422: round=6 first=41 next=42
+    concurrency_test.go:422: round=7 first=41 next=42
+    concurrency_test.go:422: round=8 first=41 next=42
+    concurrency_test.go:422: round=9 first=41 next=42
+--- PASS: TestX12Snapshot (0.05s)
+=== RUN   TestX08Rollback
+=== RUN   TestX08Rollback/users
+    faults_test.go:66: trigger=users request=28f6bcd1-7da8-4a76-baec-fec78d248d21 state=1/1 grants=0 success=0
+=== RUN   TestX08Rollback/password_tokens
+    faults_test.go:66: trigger=password_tokens request=30ddde75-4949-46b8-94e5-bcbadfbcad14 state=1/1 grants=0 success=0
+=== RUN   TestX08Rollback/audit_logs
+    faults_test.go:66: trigger=audit_logs request=22b81ce8-0376-440e-8d4d-bb4d2cca9231 state=1/1 grants=0 success=0
+=== NAME  TestX08Rollback
+    faults_test.go:81: lock timeout=2.014524959s
+--- PASS: TestX08Rollback (2.05s)
+    --- PASS: TestX08Rollback/users (0.01s)
+    --- PASS: TestX08Rollback/password_tokens (0.01s)
+    --- PASS: TestX08Rollback/audit_logs (0.01s)
+=== RUN   TestX09RedisTimeoutAndNoEviction
+--- PASS: TestX09RedisTimeoutAndNoEviction (0.81s)
+=== RUN   TestX10LoginDependencyFailures
+    faults_test.go:213: login request=07eba63a-7edb-4bc2-a0aa-7f5b9d6c080d reason=DEPENDENCY_UNAVAILABLE cookie=no RedisKey=absent success=0
+    faults_test.go:218: login request=eabe3b00-7a96-4c90-b162-fc654ce7908a reason=DEPENDENCY_UNAVAILABLE cookie=no RedisKey=absent success=0
+    faults_test.go:224: login request=ba32e958-1eff-4b3b-be22-9fbc6840a44d reason=OUTCOME_UNKNOWN cookie=no RedisKey=absent success=1
+--- PASS: TestX10LoginDependencyFailures (0.09s)
+=== RUN   TestF07AuditFallback
+--- PASS: TestF07AuditFallback (0.01s)
+=== RUN   TestX10X11LostCommitReplyNoAutomaticReplay
+    faults_test.go:268: CreateUser request=266eb1b9-a01c-45cf-8837-7f700165b395 operation=7f5d4547-36d5-4db4-872d-f94b4bd600da committed=1 acknowledgement=unknown
+    faults_test.go:274: UpdateUser request=e0aa0a87-a6d3-4a78-9b5e-04eafa19db69 operation=6b73aeef-fd7c-4c2d-980d-a0a97689d5a7 committed=1 acknowledgement=unknown
+    faults_test.go:282: ResetPassword request=66264fbe-09ed-4efd-806f-164f66b05267 operation=3cf3585d-528e-4a83-903a-97990edd20bd committed=1 acknowledgement=unknown
+    faults_test.go:288: RevokeUserSessions request=bb2e1a6f-7f2f-49d4-b9cf-344082adc848 operation=7f08bec9-689d-422a-8e93-fdc6fde237d1 committed=1 acknowledgement=unknown
+--- PASS: TestX10X11LostCommitReplyNoAutomaticReplay (0.02s)
+=== RUN   TestU01U02U03U05Users
+--- PASS: TestU01U02U03U05Users (0.19s)
+=== RUN   TestU04GrantBoundaries
+--- PASS: TestU04GrantBoundaries (1.06s)
+=== RUN   TestU06U07U08ProfileAndC06C08
+--- PASS: TestU06U07U08ProfileAndC06C08 (0.03s)
+=== RUN   TestU09U10U11StatusAndRoles
+--- PASS: TestU09U10U11StatusAndRoles (0.13s)
+=== RUN   TestU12S01S02S03S11Authorization
+--- PASS: TestU12S01S02S03S11Authorization (0.04s)
+=== RUN   TestU13U14U15U16ResetAndRevocation
+--- PASS: TestU13U14U15U16ResetAndRevocation (0.17s)
+=== RUN   TestU02InvisibleDisplayNames
+    users_test.go:326: R08/R09 invalid pairs=9 no writes, valid combining characters retained
+--- PASS: TestU02InvisibleDisplayNames (0.01s)
+PASS
+ok  	stone-links/server/tests/integration	22.995s

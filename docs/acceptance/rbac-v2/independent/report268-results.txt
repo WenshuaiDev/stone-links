@@ -1,0 +1,4 @@
+V2 statuses {'通过': 169, '未执行': 1}
+V1 statuses {'通过': 99, '未执行': 1}
+Open ['F09', 'OP10']
+Links checked 1519 unresolved 0

@@ -1,0 +1,109 @@
+import {createRequire} from "node:module"
+import {appendFileSync} from "node:fs"
+import {check,rows,run} from "/checks/http.mjs"
+const require=createRequire("/workspace/web/package.json")
+const {chromium,webkit}=require("@playwright/test")
+const rec=(data)=>appendFileSync("/evidence/reviewer-ui.ndjson",JSON.stringify(data)+"\n")
+const role=(p,type,name)=>p.getByRole(type,{name,exact:typeof name==="string"})
+const button=(p,name)=>role(p,"button",name)
+const field=(p,name)=>p.getByLabel(name,{exact:true})
+const enter=async(p,name,value)=>{
+ const s=role(p,"searchbox",name)
+ await s.fill(value); await s.press("Enter")
+}
+await run(async()=>{
+ for(const engine of [chromium,webkit]){
+  const which=engine.name(),browser=await engine.launch()
+  let stage="start"
+  try{
+   const p=await browser.newPage({baseURL:"https://web",ignoreHTTPSErrors:true,locale:"zh-CN",viewport:{width:1280,height:720}})
+   p.setDefaultTimeout(5500)
+   let writes=0
+   p.on("request",r=>{if(r.method()==="POST"&&new URL(r.url()).pathname==="/api/v2/grants")writes++})
+   p.on("response",r=>{const path=new URL(r.url()).pathname;if(path.startsWith("/api/"))rec({which,path,status:r.status(),operation:r.request().headers()["x-client-request-id"],request:r.headers()["x-request-id"]})})
+   p.on('pageerror',()=>rec({which,error:"unhandled"}))
+   await p.goto("/system/grants/new")
+   await field(p,"用户名").fill("admin")
+   await field(p,"密码").fill(process.env.ADMIN_PASSWORD)
+   await field(p,"密码").press("Enter")
+   stage="choose"
+   await enter(p,'搜索主体',which==='chromium'?'review051':'review052')
+   await role(p,"checkbox",/review05[12]/).check()
+   await button(p,'下一步，选择角色').click()
+   await role(p,"radio","只读").check()
+   await button(p,'下一步，配置范围').click()
+   const group=role(p,'group','identity.user.read')
+   const combobox=role(group,'combobox',/条件 1/)
+   stage="role switch"
+   await combobox.first().selectOption("identity.user.created_by_me")
+   await button(p,"上一步").click()
+   await role(p,'radio','维护').click()
+   await button(p,"取消").click()
+   await button(p,'下一步，配置范围').click()
+   check(await combobox.first().inputValue()==="identity.user.created_by_me","cancel dropped draft")
+   await button(p,"上一步").click()
+   await role(p,'radio','维护').click()
+   await button(p,"确认更换").click()
+   await button(p,'下一步，配置范围').click()
+   check(await combobox.first().inputValue()==="","switch retained condition")
+   await button(p,"上一步").click()
+   await role(p,'radio','只读').click()
+   await button(p,"确认更换").click()
+   await button(p,'下一步，配置范围').click()
+   stage="late candidates"
+   await combobox.first().selectOption("identity.user.by_id")
+   let release,entered
+   const held=new Promise(r=>release=r),old=new Promise(r=>entered=r)
+   await p.route("**/api/v2/scope-definitions/*/options?*",async route=>{
+    if(new URL(route.request().url()).searchParams.get('keyword')!=='review015') return route.continue()
+    const result=await route.fetch()
+    entered()
+    await held
+    await route.fulfill({response:result}).catch(()=>{})
+   })
+   await enter(group,'搜索候选','review015')
+   await Promise.race([old,new Promise((_,reject)=>setTimeout(()=>reject(Error("not held")),6000))])
+   await enter(group,'搜索候选','review016')
+   await role(group,'checkbox',/review016/).check()
+   release()
+   await button(group,"添加条件（且）").click()
+   await role(group,'combobox',/条件 2/).selectOption("identity.user.all")
+   check(await role(group,'checkbox',/review015/).count()===0,"late result")
+   await button(group,"添加条件组（或）").click()
+   await combobox.last().selectOption("identity.user.created_by_me")
+   await field(p,'变更事由').fill('独立双浏览器授权复核')
+   await field(p,'按结束日，次日零点失效').check()
+   await field(p,'截止时间').fill('2028-03-01')
+   stage="recheck"
+   await button(p,'下一步，核对授权').click()
+   await button(p,'预览影响').click()
+   await button(p,'取消预览').click()
+   check(writes===0,"preview wrote")
+   await button(p,'预览影响').click()
+   await field(p,"已核对变更范围和影响").check()
+   stage="dropped response"
+   let status=0,requestId='',operation=''
+   await p.route("**/api/v2/grants",async route=>{
+    if(route.request().method()!=="POST")return route.continue()
+    operation=route.request().headers()['x-client-request-id']
+    const response=await route.fetch()
+    status=response.status()
+    requestId=response.headers()['x-request-id']
+    await route.abort()
+   })
+   await button(p,"确认提交").evaluate(b=>{b.click();b.click()})
+   await role(p,"link","按操作编号查询审计").waitFor()
+   check(writes===1&&status===200&&!!operation,"expected only first grant creation")
+   const event=await rows('select target_id,version_after from audit_logs where request_id=$1 and client_request_id=$2 and result=$3 and action=$4',[requestId,operation,"SUCCESS","CreateGrant"])
+   check(event.length===1&&event[0].version_after==="1","unexpected audit result")
+   const report=await rows("select valid_until::text as until,version::text, (select count(*) from grant_scope_groups where grant_id=g.id) as groups from grants g where id=$1",[event[0].target_id])
+   check(report[0].until.startsWith("2028-03-01 16:00:00")&&report[0].groups==="2","Shanghai bound")
+   check((await role(p,"alert",/.*/).first().textContent()).includes(operation),"operation id missing")
+   check(await button(p,'预览影响').isDisabled(),"retry unexpectedly enabled")
+   await p.screenshot({path:"/evidence/"+which+"-unknown.png",mask:[p.locator("input"),p.locator("dd")]})
+   rec({which,cases:"UI04 UI05 UI06 UI10 AX12",stage,requestId,operation,status,writes,targets:event,report})
+   console.log("Supplemental UI passed "+which)
+  }catch(e){console.log("UI probe failed",which,stage,e.name);rec({which,stage,error:e.name});process.exitCode=1}
+  finally{await browser.close()}
+ }
+})

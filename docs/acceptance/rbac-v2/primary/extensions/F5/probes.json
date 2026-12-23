@@ -1,0 +1,21 @@
+{
+  "phase": "F5",
+  "selection": "base",
+  "revision": "108",
+  "audit": [
+    {
+      "module": "a",
+      "path": "records",
+      "status": 404,
+      "reason": "ERROR_REASON_ROUTE_NOT_FOUND",
+      "request": "67ca5ed7-105e-46ea-ab39-8cc5a840fa04"
+    },
+    {
+      "module": "b",
+      "path": "entries",
+      "status": 404,
+      "reason": "ERROR_REASON_ROUTE_NOT_FOUND",
+      "request": "98081edd-8253-4a57-b662-2ab6602f44c4"
+    }
+  ]
+}

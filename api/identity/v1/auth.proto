@@ -1,0 +1,77 @@
+syntax = "proto3";
+
+package identity.v1;
+
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+import "identity/v1/user.proto";
+
+option go_package = "stone-links/server/gen/identity/v1;identityv1";
+
+message SessionInfo {
+  User user = 1;
+  string csrf_token = 2;
+  google.protobuf.Timestamp absolute_expires_at = 3;
+  repeated string permissions = 4;
+  int64 authorization_version = 5;
+  string access_revision = 6;
+  google.protobuf.Timestamp next_change_at = 7;
+}
+
+service AuthService {
+  rpc Login(LoginRequest) returns (LoginResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/auth/login"
+      body: "*"
+    };
+  }
+  rpc Logout(LogoutRequest) returns (LogoutResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/auth/logout"
+      body: "*"
+    };
+  }
+  rpc GetMe(GetMeRequest) returns (GetMeResponse) {
+    option (google.api.http) = {get: "/api/v1/auth/me"};
+  }
+  rpc ChangePassword(ChangePasswordRequest) returns (ChangePasswordResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/auth/change-password"
+      body: "*"
+    };
+  }
+  rpc SetPassword(SetPasswordRequest) returns (SetPasswordResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/auth/set-password"
+      body: "*"
+    };
+  }
+}
+
+message LoginRequest {
+  string username = 1;
+  string password = 2;
+}
+message LoginResponse {
+  SessionInfo session = 1;
+}
+
+message LogoutRequest {}
+message LogoutResponse {}
+
+message GetMeRequest {}
+message GetMeResponse {
+  SessionInfo session = 1;
+}
+
+message ChangePasswordRequest {
+  string current_password = 1;
+  string new_password = 2;
+}
+message ChangePasswordResponse {}
+
+message SetPasswordRequest {
+  string token = 1;
+  string new_password = 2;
+}
+message SetPasswordResponse {}

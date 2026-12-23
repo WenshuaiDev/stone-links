@@ -1,0 +1,88 @@
+syntax = "proto3";
+
+package identity.v1;
+
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+import "identity/v1/permission.proto";
+
+option go_package = "stone-links/server/gen/identity/v1;identityv1";
+
+enum AuditCategory {
+  AUDIT_CATEGORY_UNSPECIFIED = 0;
+  AUDIT_CATEGORY_AUTHORIZATION = 1;
+  AUDIT_CATEGORY_SECURITY = 2;
+}
+
+enum AuditResult {
+  AUDIT_RESULT_UNSPECIFIED = 0;
+  AUDIT_RESULT_SUCCESS = 1;
+  AUDIT_RESULT_FAILURE = 2;
+  AUDIT_RESULT_UNKNOWN = 3;
+}
+
+message AuditEvent {
+  string id = 1;
+  google.protobuf.Timestamp occurred_at = 2;
+  string request_id = 3;
+  optional string client_request_id = 4;
+  optional SubjectRef actor = 5;
+  optional SubjectRef subject = 6;
+  string target_type = 7;
+  optional string target_id = 8;
+  string action = 9;
+  AuditResult result = 10;
+  string reason = 11;
+  string source = 12;
+  string change_summary = 13;
+  optional int64 version_before = 14;
+  optional int64 version_after = 15;
+  optional string batch_id = 16;
+  AuditCategory category = 17;
+}
+
+service AuditService {
+  rpc ListAuthorizationAudits(ListAuthorizationAuditsRequest) returns (ListAuthorizationAuditsResponse) {
+    option (google.api.http) = {get: "/api/v1/authorization/audits"};
+  }
+  rpc GetAuthorizationAudit(GetAuthorizationAuditRequest) returns (GetAuthorizationAuditResponse) {
+    option (google.api.http) = {get: "/api/v1/authorization/audits/{id}"};
+  }
+}
+
+message ListAuthorizationAuditsRequest {
+  optional int32 page = 1;
+  optional int32 page_size = 2;
+  optional string keyword = 3;
+  AuditCategory category = 4;
+  optional SubjectKind actor_kind = 5;
+  optional string actor_issuer = 6;
+  optional string actor_id = 7;
+  optional SubjectKind subject_kind = 8;
+  optional string subject_issuer = 9;
+  optional string subject_id = 10;
+  optional string target_type = 11;
+  optional string target_id = 12;
+  optional string action = 13;
+  optional AuditResult result = 14;
+  optional google.protobuf.Timestamp from = 15;
+  optional google.protobuf.Timestamp until = 16;
+  optional string request_id = 17;
+  optional string client_request_id = 18;
+  optional string batch_id = 19;
+}
+
+message ListAuthorizationAuditsResponse {
+  repeated AuditEvent events = 1;
+  int64 total = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+}
+
+message GetAuthorizationAuditRequest {
+  string id = 1;
+}
+
+message GetAuthorizationAuditResponse {
+  AuditEvent event = 1;
+}

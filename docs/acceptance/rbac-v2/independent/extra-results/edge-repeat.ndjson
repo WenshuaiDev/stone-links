@@ -1,0 +1,8 @@
+{"which":"chromium","case":"UI10","stage":"refresh target, injected 404","id":"91c8cd5a-5685-4125-be9a-9f85dc98a64e","count":1,"writes":0,"masked":true}
+{"which":"chromium","case":"UI10","stage":"refresh target, injected 200","id":"c62b0de9-ee22-43d3-bce0-cee5476fc741","count":1,"writes":0,"masked":true}
+{"which":"chromium","stage":"step role(g,\"combobox\"","scopeCount":1,"net":200}
+{"which":"chromium","stage":"step role(g,\"combobox\"","error":"TimeoutError"}
+{"which":"webkit","case":"UI10","stage":"refresh target, injected 404","id":"4f19ee20-e2da-4d46-87b2-d5ef217c9a28","count":1,"writes":0,"masked":true}
+{"which":"webkit","case":"UI10","stage":"refresh target, injected 200","id":"b37ad19c-8cf5-4ca0-b0af-de2c704bb0fb","count":1,"writes":0,"masked":true}
+{"which":"webkit","stage":"step role(g,\"combobox\"","scopeCount":1,"net":200}
+{"which":"webkit","stage":"step role(g,\"combobox\"","error":"TimeoutError"}

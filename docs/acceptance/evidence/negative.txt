@@ -1,0 +1,18 @@
+[verify]
+Verification evidence  [local-path]
+29.10.2 linux arm64
+Docker Compose version v5.8.1
+CPU=14 memory=8318910464
+[2026-12-22T09:41:21Z] START check-generated
+sha256:a5a437ba9d95470107125c57f613661dae5ce50e4035551d61da74d1a11dcc61
+diff -ru web/src/gen/common/v1/error_pb.ts /tmp/tmp.RKaxXzIBXz/one/web/src/gen/common/v1/error_pb.ts
+--- web/src/gen/common/v1/error_pb.ts	2026-12-22 09:41:21.559685703 +0000
++++ /tmp/tmp.RKaxXzIBXz/one/web/src/gen/common/v1/error_pb.ts	2026-12-22 09:41:22.479702341 +0000
+@@ -217,5 +217,3 @@
+ export const ErrorReasonSchema: GenEnum<ErrorReason> = /*@__PURE__*/
+   enumDesc(file_common_v1_error, 0);
+-
+-// deliberate drift
+FAIL check-generated
+make: *** [verify] Error 1
+F01 deliberate drift exit=2

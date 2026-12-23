@@ -1,0 +1,65 @@
+server-1  | 2026/12/22 09:45:13 INFO [HTTP] server listening addr=[::]:8080
+server-1  | {"time":"2026-12-22T09:45:14.654110712Z","level":"INFO","msg":"http","request_id":"48e65417-09b0-46bb-ac81-8435479451fe","client_request_id":"","action":"unmatched","status":404,"reason":"ROUTE_NOT_FOUND","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:45:14.687981712Z","level":"INFO","msg":"http","request_id":"b2160fa9-29d7-41e3-8a87-1d663dfbd40e","client_request_id":"d7b7e892-abbd-475f-a7cf-4825bb4479b1","action":"Login","status":200,"reason":"","duration_ms":29}
+server-1  | {"time":"2026-12-22T09:45:15.502352962Z","level":"INFO","msg":"http","request_id":"7cd5c4f2-6ac9-44ba-b700-19c99879ba2c","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":1}
+server-1  | {"time":"2026-12-22T09:45:15.527574712Z","level":"INFO","msg":"http","request_id":"8d4d2f40-4f92-493e-88b1-000b7341cc06","client_request_id":"a028fead-c06e-44bc-83a1-4f8800b5b3c4","action":"Login","status":401,"reason":"INVALID_CREDENTIALS","duration_ms":23}
+server-1  | {"time":"2026-12-22T09:45:15.552427879Z","level":"INFO","msg":"http","request_id":"4d8d2402-4689-4509-8224-b76795de4145","client_request_id":"c6b9f351-224d-48dd-b047-6b5603738e80","action":"Login","status":200,"reason":"","duration_ms":23}
+server-1  | {"time":"2026-12-22T09:45:15.556968171Z","level":"INFO","msg":"http","request_id":"e3b5e322-d789-478a-be4f-da0522b5fefc","client_request_id":"53d58bf4-7f5e-420a-a93a-466682182b59","action":"CreateUser","status":200,"reason":"","duration_ms":2}
+server-1  | 2026/12/22 09:45:15 INFO [HTTP] server stopping
+server-1  | {"time":"2026-12-22T09:45:15.770203046Z","level":"INFO","msg":"shutdown complete"}
+server-1  | 2026/12/22 09:45:15 INFO [HTTP] server listening addr=[::]:8080
+server-1  | {"time":"2026-12-22T09:45:16.172523963Z","level":"INFO","msg":"http","request_id":"5a3b85ce-f265-4cc5-9672-6553bfb5639f","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T09:45:16.595388754Z","level":"ERROR","msg":"identity intervention required","requestId":"e9f49d11-0a08-479c-8cbb-5a3c6c2383f9","action":"GetMe","reason":"DEPENDENCY_UNAVAILABLE"}
+server-1  | {"time":"2026-12-22T09:45:16.597987046Z","level":"ERROR","msg":"audit unavailable","requestId":"e9f49d11-0a08-479c-8cbb-5a3c6c2383f9","clientRequestId":"","action":"GetMe","result":"FAILURE","reason":"DEPENDENCY_UNAVAILABLE"}
+server-1  | {"time":"2026-12-22T09:45:16.598088254Z","level":"INFO","msg":"http","request_id":"e9f49d11-0a08-479c-8cbb-5a3c6c2383f9","client_request_id":"","action":"GetMe","status":503,"reason":"DEPENDENCY_UNAVAILABLE","duration_ms":19}
+server-1  | {"time":"2026-12-22T09:45:16.603654129Z","level":"ERROR","msg":"identity intervention required","requestId":"7c7d1663-77d3-4dff-af21-87ecca1e1610","action":"Login","reason":"DEPENDENCY_UNAVAILABLE"}
+server-1  | {"time":"2026-12-22T09:45:16.607322254Z","level":"ERROR","msg":"audit unavailable","requestId":"7c7d1663-77d3-4dff-af21-87ecca1e1610","clientRequestId":"0d069320-2308-4240-a7f6-37f80faa8763","action":"Login","result":"FAILURE","reason":"DEPENDENCY_UNAVAILABLE"}
+server-1  | {"time":"2026-12-22T09:45:16.607354754Z","level":"INFO","msg":"http","request_id":"7c7d1663-77d3-4dff-af21-87ecca1e1610","client_request_id":"0d069320-2308-4240-a7f6-37f80faa8763","action":"Login","status":503,"reason":"DEPENDENCY_UNAVAILABLE","duration_ms":7}
+server-1  | {"time":"2026-12-22T09:45:17.01223588Z","level":"INFO","msg":"http","request_id":"6c37c0c5-b68c-4ed3-8e91-fbe215c67613","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | redis: 2026/12/22 09:45:18 pool.go:419: redis: connection pool: failed to dial after 5 attempts: dial tcp: lookup redis on 127.0.0.11:53: no such host
+server-1  | {"time":"2026-12-22T09:45:18.631379047Z","level":"ERROR","msg":"identity intervention required","requestId":"8559eef2-6f41-4d64-b8e3-127918625813","action":"GetMe","reason":"DEPENDENCY_UNAVAILABLE"}
+server-1  | redis: 2026/12/22 09:45:18 pool.go:419: redis: connection pool: failed to dial after 5 attempts: dial tcp: lookup redis on 127.0.0.11:53: no such host
+server-1  | {"time":"2026-12-22T09:45:18.637118797Z","level":"INFO","msg":"http","request_id":"8559eef2-6f41-4d64-b8e3-127918625813","client_request_id":"","action":"GetMe","status":503,"reason":"DEPENDENCY_UNAVAILABLE","duration_ms":511}
+server-1  | {"time":"2026-12-22T09:45:19.142621006Z","level":"ERROR","msg":"identity intervention required","requestId":"5b927f4b-af48-44f4-a52d-02132904a1e5","action":"Login","reason":"DEPENDENCY_UNAVAILABLE"}
+server-1  | redis: 2026/12/22 09:45:19 pool.go:419: redis: connection pool: failed to dial after 5 attempts: dial tcp: lookup redis on 127.0.0.11:53: no such host
+server-1  | {"time":"2026-12-22T09:45:19.145676339Z","level":"INFO","msg":"http","request_id":"5b927f4b-af48-44f4-a52d-02132904a1e5","client_request_id":"899a3f34-8b90-4545-9f5a-a7d0140f35f0","action":"Login","status":503,"reason":"DEPENDENCY_UNAVAILABLE","duration_ms":505}
+server-1  | {"time":"2026-12-22T09:45:19.763611798Z","level":"INFO","msg":"http","request_id":"e46591a1-6d03-4260-98cd-145462bf3661","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":1}
+server-1  | {"time":"2026-12-22T09:45:19.808052548Z","level":"INFO","msg":"http","request_id":"bc07c8b3-d4ca-4fb7-8792-324094847f4e","client_request_id":"39d7f9e4-d404-436e-9972-1beaab1921b7","action":"Login","status":200,"reason":"","duration_ms":40}
+server-1  | {"time":"2026-12-22T09:45:21.848467465Z","level":"INFO","msg":"http","request_id":"7fd7cbf3-9b5c-4820-b8f8-a01fd0c1996b","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":2}
+server-1  | {"time":"2026-12-22T09:45:21.890253257Z","level":"INFO","msg":"http","request_id":"27fa4692-6b88-4bb1-904d-0814a97fe12c","client_request_id":"1417ccd3-37c2-419b-8ff3-317d3b527778","action":"Login","status":200,"reason":"","duration_ms":39}
+server-1  | {"time":"2026-12-22T09:45:22.301599424Z","level":"INFO","msg":"http","request_id":"f6e0a82e-d2f1-4418-84b2-38d81d0a9258","client_request_id":"f6990bf1-0966-429f-9da7-6dcd827495c0","action":"DisableUser","status":200,"reason":"","duration_ms":5}
+server-1  | 2026/12/22 09:45:22 INFO [HTTP] server stopping
+server-1  | {"time":"2026-12-22T09:45:22.684047799Z","level":"INFO","msg":"http","request_id":"3649d189-7307-448b-929b-f2953a5b670b","client_request_id":"6290d030-aea6-48bf-9acc-bb00a147cd5b","action":"UpdateUser","status":200,"reason":"","duration_ms":372}
+server-1  | {"time":"2026-12-22T09:45:22.690425424Z","level":"INFO","msg":"shutdown complete"}
+web-1     | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+web-1     | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+web-1     | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+web-1     | 10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf
+web-1     | 10-listen-on-ipv6-by-default.sh: info: Enabled listen on IPv6 in /etc/nginx/conf.d/default.conf
+web-1     | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+web-1     | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+web-1     | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+web-1     | /docker-entrypoint.sh: Configuration complete; ready for start up
+web-1     | GET 200 0.000 -
+web-1     | GET 404 0.000 -
+web-1     | GET 200 0.001 -
+web-1     | GET 404 0.000 -
+web-1     | GET 404 0.000 -
+web-1     | GET 404 0.001 48e65417-09b0-46bb-ac81-8435479451fe
+web-1     | POST 200 0.030 b2160fa9-29d7-41e3-8a87-1d663dfbd40e
+web-1     | GET 401 0.002 7cd5c4f2-6ac9-44ba-b700-19c99879ba2c
+web-1     | POST 401 0.024 8d4d2f40-4f92-493e-88b1-000b7341cc06
+web-1     | POST 200 0.024 4d8d2402-4689-4509-8224-b76795de4145
+web-1     | POST 200 0.004 e3b5e322-d789-478a-be4f-da0522b5fefc
+web-1     | GET 200 0.003 5a3b85ce-f265-4cc5-9672-6553bfb5639f
+web-1     | GET 503 0.021 e9f49d11-0a08-479c-8cbb-5a3c6c2383f9
+web-1     | POST 503 0.008 7c7d1663-77d3-4dff-af21-87ecca1e1610
+web-1     | GET 200 0.002 6c37c0c5-b68c-4ed3-8e91-fbe215c67613
+web-1     | GET 503 0.512 8559eef2-6f41-4d64-b8e3-127918625813
+web-1     | POST 503 0.506 5b927f4b-af48-44f4-a52d-02132904a1e5
+web-1     | GET 401 0.002 e46591a1-6d03-4260-98cd-145462bf3661
+web-1     | POST 200 0.041 bc07c8b3-d4ca-4fb7-8792-324094847f4e
+web-1     | GET 401 0.003 7fd7cbf3-9b5c-4820-b8f8-a01fd0c1996b
+web-1     | POST 200 0.041 27fa4692-6b88-4bb1-904d-0814a97fe12c
+web-1     | POST 200 0.006 f6e0a82e-d2f1-4418-84b2-38d81d0a9258
+web-1     | PATCH 200 0.373 3649d189-7307-448b-929b-f2953a5b670b

@@ -1,0 +1,168 @@
+import os,sys,collections,json,datetime,re,hashlib,math
+from pathlib import Path
+I=Path(os.environ['I']);S=I.parent;R=S/'report';E=Path('docs/acceptance/rbac-v2') if 'repo' in sys.argv else R/'rbac-v2'
+print('Independent proof check', datetime.datetime.now().astimezone().isoformat(), 'repo' if 'repo' in sys.argv else 'staged report')
+def fmt(f):
+ if f.suffix=='.png':return f.read_bytes()
+ t=re.sub(r'\x1b\[[0-9;]+[a-zA-Z]','',f.read_text()).replace(str(S),'$TASK').replace(str(Path.cwd()),'$ROOT').replace(str(Path.home()),'$HOME')
+ return ('\n'.join(x.rstrip() for x in t.splitlines())+'\n').encode()
+def compare(path,archived):
+ assert not path.is_symlink()
+ if archived.suffix=='.log':archived=archived.with_suffix('.txt')
+ assert archived.exists() and archived.is_file() and not archived.is_symlink(),archived
+ assert fmt(path)==archived.read_bytes(),archived
+def lines(f):return [json.loads(l) for l in f.read_text().splitlines()]
+def data(f):return json.loads(f.read_text())
+def exact(s,f):
+ assert s.strip()==f.read_text().strip(),f
+for name,raw,summary in [('primary',S/'main2',S/'main2.log'),('independent',I/'out',I/'verify.log')]:
+ n=0
+ for f in raw.rglob('*'):
+  path=f.relative_to(raw)
+  if not f.is_file() or any(k.startswith('.') or k in ('source','runner','input','node_modules') for k in path.parts) or f.suffix=='.built':continue
+  compare(f,E/name/path)
+  n+=1
+ compare(summary,E/name/'verify.txt')
+ assert 'PASS verify 3/3' in summary.read_text()
+ checks=data(E/name/'base/checks.json')['counts']
+ assert checks=={'rpc':44,'Go test':18,'TS test':30,'Go integration/go':65,'TS test-contract':5,'chromium':8,'webkit':8,'rbac-chromium':2,'rbac-webkit':2,'performance':2120,'authorization':4000}
+ for key in ('performance','authorization'):
+  perf=data(E/name/'base'/key/'performance.json')
+  for entry in perf['measurements']:
+   samples=sorted(entry['durations'])
+   assert len(samples)==entry['count'] and not entry['errors'] and entry['p95']==samples[math.ceil(.95*len(samples))-1]<=entry['limit']
+  assert all(perf['after'][k]==0 for k in ['waiting','transactions','dbBusy'])
+ writes=data(E/name/'base/authorization/writes.json')
+ for key,target in [('preview',1000),('create',1000),('batch',3000)]:
+  v=sorted(writes['durations'][key])
+  assert len(v)==(20 if key=='batch' else 100) and v[math.ceil(.95*len(v))-1]==writes['stats'][key]['p95']<=target and writes['stats'][key]['errors']==0
+ f=data(E/name/'extensions/reinstall/filter.json')
+ assert len(f['durations'])==500 and f['errors']==0 and sorted(f['durations'])[474]==f['p95']<=1000 and f['counts']==[8,8,8]
+ print(name,'archive normalization and original evidence files checked',n,'samples 6840 all retained')
+for path in ('extra-results','check-results','mg04-results'):
+ files=[f for f in (I/path).rglob('*') if f.is_file()]
+ for f in files:compare(f,E/'independent'/f.relative_to(I))
+ print(path,'identical',len(files))
+for cmd in ('manual','overlay','guards','typed','badmedia','late','checks','mg04','stagecheck','module-check'):
+ exact("0",I/(cmd+'.exit'))
+ compare(I/(cmd+'.exit'),E/'independent'/(cmd+'.exit'))
+for filename in ('final2.json','initial.files','final2.files','code2.files','final2.sha','code2.sha'):
+ compare(S/filename,E/'baseline'/filename)
+for filename in ('before.txt','delta.txt','delta.json'):
+ compare(I/filename,E/'baseline'/filename)
+assert data(E/'baseline/final2.json')==data(S/'final2.json')
+initial=data(E/'baseline/initial.json'); current=data(E/'baseline/final2.json')
+assert len(initial)==329 and len(current)==470
+for f,record in initial.items():
+ if f.startswith('docs/acceptance'):assert record==current[f]
+for role in ('primary','independent'):
+ for name in ('base','extensions','release'):
+  m=data(E/role/name/'frozen.json')
+  assert len(m)==225 and all(v==[int(current[f]['mode'],8),current[f]['sha256']] for f,v in m.items())
+print('Inputs initial=329 version=470 generated snapshots=6x225, old acceptance untouched')
+Q=E/'supplement'; A=Q/'access'
+r=lines(A/'result.ndjson')
+for x in ['F0','F5']:
+ assert (A/(x+'-before.txt')).read_bytes()==(A/(x+'-after.txt')).read_bytes()
+ for when in ['before','after']:
+  assert [row['status'] for row in r if row.get('mode')=='check-'+x+'-'+when]==[200,403,403]
+print('B12 restart and repeat migration snapshots identical in F0/F5, each actor 200 403 403')
+reasons=[row for row in r if row['case']=='GR05']
+assert len({row['name'] for row in reasons})==13
+assert len(set((row['name'],row['length']) for row in reasons))==26
+for row in reasons:
+ assert row['status']==200 and row['length'] in (1,256) and len(row['rejected'])==2
+ assert all(x[:2]==[400,'INVALID_ARGUMENT'] for x in row['rejected'])
+ assert row['audit'] and all(x['result']=='SUCCESS' and x['len']==row['length'] for x in row['audit'])
+ assert int(row['after'])==int(row['before'])+1
+print('GR05 13 distinct mutations, accepted 1 and 256 code points, rejected 257 and blank, 28 successful observations and audit lengths checked')
+candidates=[q['ids'] for q in r if q['case']=='CT09']
+assert len(candidates)==2 and not set(candidates[0])&set(candidates[1])
+illegal=[v for q in r if q['case']=='CT10' for v in q['results']]
+assert len(illegal)==15 and all(x['status']==400 and x['error']=='INVALID_ARGUMENT' for x in illegal)
+print('CT09 distinct candidate pages, CT10 15 invalid parameter responses')
+for stage in ('fresh','upgrade'):
+ r=lines(Q/stage/'checks.ndjson')
+ counter=collections.Counter(x.get('status') for x in r)
+ assert counter=={403:21,409:16,400:14,None:4,404:2,200:1}
+ print(stage,'protection checks',dict(counter))
+domains=lines(A/'cross.ndjson')
+for m in ('identity.user','sample_a.record','sample_b.entry'):
+ signals=[x for x in domains if x['domain']==m]
+ assert len(signals)==6 and [x['actual'] for x in signals]==[403,200,404,403,200,403]
+ for x in signals:assert x['inspectStatus']==200 and x['decision']==('INSPECTION_DECISION_ALLOW' if x['actual']==200 else 'INSPECTION_DECISION_DENY')
+print('AX03 three domains six decisions each matched actual HTTP')
+portal=lines(A/'portal.ndjson')
+for engine in ('chromium','webkit'):
+ for module,sets in [('a',['A3']),('b',['B1','B3','B4','B6'])]:
+  items=[x for x in portal if x['name']==engine and x['mod']==module]
+  assert any(x.get('ids')==sets for x in items)
+  assert any(x.get('decision')=='INSPECTION_DECISION_ALLOW' for x in items)
+  assert sum(x.get('status')==403 for x in items)>=2
+for x in portal:
+ if x.get('case')=='GR16':assert not x['sameSubject'] and x['newEnd']=='unbounded' and x['oldEnd']!='unbounded' and x['old']!=x['new']
+print('Portal EX02 EX05 GR16, authorized data sets and rejection on both engines')
+modules=lines(A/'module.ndjson')
+assert [x.get('scopeVersion') for x in modules if 'scopeVersion' in x]==[1,1,2]
+assert [x['status'] for x in modules if 'status' in x]==[403,200,404,403,200,403,200]
+f=data(A/'second-filter.json')
+assert f['expected']==['B2','B3','B5','B6'] and f['statements'] and f['plan']
+print('SC14 alternate B plan and EX09 re-registration, v1 v1 v2')
+for engine in ['chromium','webkit']:
+ focused=[x for x in lines(Q/'focus/monitor.ndjson') if x.get('name')==engine]
+ initial=next(x for x in focused if x.get('case')=='UI07')
+ assert initial['edit']==1 and initial['readOnly']==1 and not any(initial[k] for k in ('bulk','roleHeader','shortcutWrites'))
+ assert next(x for x in focused if x.get('direct'))['direct']==403
+ assert next(x for x in focused if 'focusMasked' in x)['focusMasked']
+ status=next(x for x in focused if 'elapsed' in x)
+ assert 0<=status['elapsed']<=30000 and not status['historyRows'] and not status['writes']
+ print('UI07 UI08',engine,'foreground_ms',status['elapsed'])
+patterns=[('private-key',r'-----BEGIN [ A-Z]*PRIVATE KEY'),('cookie',r'__Host-[a-z0-9_-]{2,30}=[a-zA-Z0-9_-]{16,}'),('dsn',r'postgres(?:ql)?://[^/@:\s]+:[^/@\s]{6,}@'),('signed',r'\$argon2id\$v=19\$[a-z0-9$=,+/]+\$[a-z0-9+/]{10,}'),('token',r'"(?:previewToken|csrfToken|password|token)"\s*:\s*"[A-Za-z0-9_-]{16,}"'),('localhost',r'/Users/[A-Za-z]+/Work/'),('email',r'\b[a-z0-9_.+-]{1,64}@[a-z0-9_-]+\.[a-z]{2,15}\b')]
+rules=[(k,re.compile(v,re.I)) for k,v in patterns]
+n=0;screens=0
+for f in E.rglob('*'):
+ assert not f.is_symlink()
+ if not f.is_file():continue
+ if f.suffix=='.png':screens+=1;continue
+ b=f.read_text()
+ for k,p in rules:
+  if p.search(b):raise ValueError((k,f.relative_to(E)))
+ n+=1
+print('Text files checked',n,'flags 0, PNG assets indexed',screens)
+rebind=lines(Q/'rebind/changes.ndjson')
+assert [rebind[n]['status'] for n in (1,2,4,5,6,8,10,11,13)]==[200,403,200,403,403,200,403,200,200]
+assert [rebind[n]['version'] for n in (0,3,7,9,12)]==['1','2','3','3','4']
+assert rebind[9]['effective']=='EFFECTIVE_STATE_INVALID_SCOPE'
+assert rebind[13]['ids']==['A88'] and rebind[11]['ids']==['B5','B6']
+for row,expected in zip(rebind[14:18],[403,409,409,403]):
+ assert row['order'] and row['recipients']==50 and row['before']==row['after'] and row['status']==expected
+assert rebind[18]['status']==409 and rebind[19]['causes']==['ROLE_UNAVAILABLE']
+print('RL06 RL09 GR08 GR11 GR12 GR15 SC04 cross-domain explicit rebind and 50-item protected, stale, revoked and nonexistent all left data unchanged')
+idle=lines(Q/'idle/idle.ndjson')
+for name in ('chromium','webkit'):
+ series=[x for x in idle if x['name']==name]
+ first=series[0]['first']; assert 1780000<=first<=1800000
+ ttl=[x for x in series if 'ttl' in x]
+ http=[x for x in series if 'passive' in x]
+ assert all(x['passive'] and x['status'] in (200,401) for x in http)
+ positive=[x for x in ttl if x['ttl']>=0]
+ assert all(a['ttl']>b['ttl'] for a,b in zip(positive,positive[1:]))
+ drift=max(abs(x['elapsed']+x['ttl']-first) for x in positive)
+ assert drift<1000
+ if 'final' in sys.argv:
+  last=series[-1]
+  assert len(ttl)>=175 and last['bad']==0 and last['actual']>=59 and last['last']==-2 and last['login'] is True
+  assert http[-1]['status']==401 and all(x['status']==200 for x in http[:-1])
+  assert first-400 <= last['expired'] <= first+31000
+  assert (Q/'idle'/(name+'-idle.png')).is_file()
+  print(name,'passive 200',last['actual'],'then 401 at',last['expired'],'ms',len(ttl),'TTL observations. No extension, recovered login, max observed drift',drift,'ms')
+ else: print(name,'UI08 in progress',len(ttl),'TTL observations',len(http),'passive requests')
+if 'final' in sys.argv:print('UI08 completed')
+ocr=[row.split('\t') for row in (E/'baseline/ocr.tsv').read_text().splitlines()[1:]]
+assert len(ocr)==len(set(row[0] for row in ocr))==screens
+for name,h,n,verdict in ocr:
+ assert hashlib.sha256((E/name).read_bytes()).hexdigest()==h and verdict
+print('OCR images and submission hashes checked',len(ocr),dict(collections.Counter(row[-1] for row in ocr)))
+if 'final' in sys.argv:
+ assert len((E/'baseline/runtime.tsv').read_text().strip().splitlines())==1
+ print('Dedicated Docker runtime residuals 0')

@@ -1,0 +1,12 @@
+{"which":"chromium","case":"UI10","stage":"refresh target, injected 404","id":"e7ec5d71-0833-42c0-885f-2d34680bfc04","count":1,"writes":0,"masked":true}
+{"which":"chromium","case":"UI10","stage":"refresh target, injected 200","id":"45986aa7-a6f4-40cd-be03-913c1a93635f","count":1,"writes":0,"masked":true}
+{"which":"chromium","stage":"step button(p,\"下一步，配置范围\"","scopeCount":1,"net":200}
+{"which":"chromium","stage":"step button(p,\"下一步，配置范围\"","media":"application/json"}
+{"which":"chromium","stage":"step button(p,\"下一步，配置范围\"","fields":1,"unsupported":0,"alerts":1}
+{"which":"chromium","stage":"step button(p,\"下一步，配置范围\"","error":"Error"}
+{"which":"webkit","case":"UI10","stage":"refresh target, injected 404","id":"0773a40b-8449-410c-8db3-9369e1bc279f","count":1,"writes":0,"masked":true}
+{"which":"webkit","case":"UI10","stage":"refresh target, injected 200","id":"04efa753-329e-4051-9416-ea152d7ae1a8","count":1,"writes":0,"masked":true}
+{"which":"webkit","stage":"step button(p,\"下一步，配置范围\"","scopeCount":1,"net":200}
+{"which":"webkit","stage":"step button(p,\"下一步，配置范围\"","media":"application/json"}
+{"which":"webkit","stage":"step button(p,\"下一步，配置范围\"","fields":1,"unsupported":0,"alerts":1}
+{"which":"webkit","stage":"step button(p,\"下一步，配置范围\"","error":"Error"}

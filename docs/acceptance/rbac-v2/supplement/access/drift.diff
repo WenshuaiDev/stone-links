@@ -1,0 +1,10 @@
+--- v1
++++ drift
+@@ -23,6 +23,7 @@
+ 	def := in.Extension{Module: module, Version: 1, Provider: adapter{}, RPCs: map[string]string{}}
+ 	for _, v := range [][2]string{{"all", "NONE"}, {"by_id", "IDENTIFIER_LIST"}, {"by_category", "IDENTIFIER_LIST"}, {"owned_by_me", "NONE"}, {"created_between", "TIME_RANGE"}} {
+ 		s := sql.Scope(module, domain, v[0], v[1])
++  if v[0] == "by_id" { s.Constraints.MaximumCount = 99 }
+ 		if v[0] == "all" {
+ 			s.Capabilities = append(s.Capabilities, "ALL")
+ 		}

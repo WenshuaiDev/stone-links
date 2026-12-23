@@ -1,0 +1,32 @@
+isolated deployment slmanual-1797932571-37166 local TLS port 47166
+[migrate]
+migration applied=1
+[migrate]
+migration applied=0
+[status]
+users=0 available_admins=0
+[bootstrap-admin]
+account_id=4fd97b7b-932e-4209-a53b-74ac24bb3a0a request_id=0ec1f706-d173-4096-a187-22c811a72523
+[status]
+users=1 available_admins=1
+ slmanual-1797932571-37166-web-1 Copying slmanual-1797932571-37166-web-1:/tls/server.crt to [local-path]
+ slmanual-1797932571-37166-web-1 Copied slmanual-1797932571-37166-web-1:/tls/server.crt to [local-path]
+/login 200
+/system/users 200
+/metrics 404
+/readyz 404
+/healthz 404
+/api/v1/unknown 404
+published bindings web=1
+published bindings server=0
+published bindings postgres=0
+published bindings redis=0
+[recover-admin]
+account_id=4fd97b7b-932e-4209-a53b-74ac24bb3a0a request_id=2e99d3fe-9ac6-41f0-9789-8e728403d35a
+[cleanup]
+cleaned=0
+[status]
+users=1 available_admins=1
+0ec1f706-d173-4096-a187-22c811a72523|BootstrapAdmin|SUCCESS|cli
+2e99d3fe-9ac6-41f0-9789-8e728403d35a|RecoverAdmin|SUCCESS|cli
+PASS simulated publish, internal probes and controlled recovery 2/2

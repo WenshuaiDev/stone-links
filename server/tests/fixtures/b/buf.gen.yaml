@@ -1,0 +1,9 @@
+version: v2
+plugins:
+  - local: protoc-gen-go
+    out: gen
+    opt: paths=source_relative
+  - local: protoc-gen-es
+    out: schema
+    include_imports: true
+    opt: [target=ts, erasable_syntax=true]

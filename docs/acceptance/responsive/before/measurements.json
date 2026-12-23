@@ -1,0 +1,1430 @@
+[
+  {
+    "engine": "chromium",
+    "path": "users",
+    "width": 390,
+    "mode": "table",
+    "top": 627,
+    "available": 360,
+    "content": 877,
+    "end": 877,
+    "page": 390,
+    "headers": [
+      "用户名",
+      "姓名",
+      "角色",
+      "账号状态",
+      "设密状态",
+      "最后登录",
+      "操作"
+    ],
+    "controls": [
+      "a",
+      "a",
+      "button",
+      "button"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "chromium",
+    "path": "users",
+    "width": 768,
+    "mode": "table",
+    "top": 543,
+    "available": 720,
+    "content": 877,
+    "end": 877,
+    "page": 768,
+    "headers": [
+      "用户名",
+      "姓名",
+      "角色",
+      "账号状态",
+      "设密状态",
+      "最后登录",
+      "操作"
+    ],
+    "controls": [
+      "a",
+      "a",
+      "button",
+      "button"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "chromium",
+    "path": "users",
+    "width": 960,
+    "mode": "table",
+    "top": 483,
+    "available": 910,
+    "content": 910,
+    "end": 910,
+    "page": 960,
+    "headers": [
+      "用户名",
+      "姓名",
+      "角色",
+      "账号状态",
+      "设密状态",
+      "最后登录",
+      "操作"
+    ],
+    "controls": [
+      "a",
+      "a",
+      "button",
+      "button"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "chromium",
+    "path": "users",
+    "width": 961,
+    "mode": "table",
+    "top": 496,
+    "available": 687,
+    "content": 877,
+    "end": 877,
+    "page": 961,
+    "headers": [
+      "用户名",
+      "姓名",
+      "角色",
+      "账号状态",
+      "设密状态",
+      "最后登录",
+      "操作"
+    ],
+    "controls": [
+      "a",
+      "a",
+      "button",
+      "button"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "chromium",
+    "path": "users",
+    "width": 1024,
+    "mode": "table",
+    "top": 436,
+    "available": 749,
+    "content": 877,
+    "end": 877,
+    "page": 1024,
+    "headers": [
+      "用户名",
+      "姓名",
+      "角色",
+      "账号状态",
+      "设密状态",
+      "最后登录",
+      "操作"
+    ],
+    "controls": [
+      "a",
+      "a",
+      "button",
+      "button"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "chromium",
+    "path": "users",
+    "width": 1280,
+    "mode": "table",
+    "top": 436,
+    "available": 994,
+    "content": 994,
+    "end": 994,
+    "page": 1280,
+    "headers": [
+      "用户名",
+      "姓名",
+      "角色",
+      "账号状态",
+      "设密状态",
+      "最后登录",
+      "操作"
+    ],
+    "controls": [
+      "a",
+      "a",
+      "button",
+      "button"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "chromium",
+    "path": "users",
+    "width": 1440,
+    "mode": "table",
+    "top": 436,
+    "available": 1147,
+    "content": 1147,
+    "end": 1147,
+    "page": 1440,
+    "headers": [
+      "用户名",
+      "姓名",
+      "角色",
+      "账号状态",
+      "设密状态",
+      "最后登录",
+      "操作"
+    ],
+    "controls": [
+      "a",
+      "a",
+      "button",
+      "button"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "chromium",
+    "path": "roles",
+    "width": 390,
+    "mode": "table",
+    "top": 675,
+    "available": 360,
+    "content": 882,
+    "end": 882,
+    "page": 390,
+    "headers": [
+      "角色名称",
+      "类型",
+      "权限数",
+      "关联主体",
+      "授权数",
+      "状态",
+      "最近修改（上海时间）",
+      "操作"
+    ],
+    "controls": [
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "chromium",
+    "path": "roles",
+    "width": 768,
+    "mode": "table",
+    "top": 572,
+    "available": 720,
+    "content": 882,
+    "end": 882,
+    "page": 768,
+    "headers": [
+      "角色名称",
+      "类型",
+      "权限数",
+      "关联主体",
+      "授权数",
+      "状态",
+      "最近修改（上海时间）",
+      "操作"
+    ],
+    "controls": [
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "chromium",
+    "path": "roles",
+    "width": 960,
+    "mode": "table",
+    "top": 572,
+    "available": 910,
+    "content": 910,
+    "end": 910,
+    "page": 960,
+    "headers": [
+      "角色名称",
+      "类型",
+      "权限数",
+      "关联主体",
+      "授权数",
+      "状态",
+      "最近修改（上海时间）",
+      "操作"
+    ],
+    "controls": [
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "chromium",
+    "path": "roles",
+    "width": 961,
+    "mode": "table",
+    "top": 525,
+    "available": 687,
+    "content": 882,
+    "end": 882,
+    "page": 961,
+    "headers": [
+      "角色名称",
+      "类型",
+      "权限数",
+      "关联主体",
+      "授权数",
+      "状态",
+      "最近修改（上海时间）",
+      "操作"
+    ],
+    "controls": [
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "chromium",
+    "path": "roles",
+    "width": 1024,
+    "mode": "table",
+    "top": 436,
+    "available": 749,
+    "content": 882,
+    "end": 882,
+    "page": 1024,
+    "headers": [
+      "角色名称",
+      "类型",
+      "权限数",
+      "关联主体",
+      "授权数",
+      "状态",
+      "最近修改（上海时间）",
+      "操作"
+    ],
+    "controls": [
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "chromium",
+    "path": "roles",
+    "width": 1280,
+    "mode": "table",
+    "top": 436,
+    "available": 994,
+    "content": 994,
+    "end": 994,
+    "page": 1280,
+    "headers": [
+      "角色名称",
+      "类型",
+      "权限数",
+      "关联主体",
+      "授权数",
+      "状态",
+      "最近修改（上海时间）",
+      "操作"
+    ],
+    "controls": [
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "chromium",
+    "path": "roles",
+    "width": 1440,
+    "mode": "table",
+    "top": 436,
+    "available": 1147,
+    "content": 1147,
+    "end": 1147,
+    "page": 1440,
+    "headers": [
+      "角色名称",
+      "类型",
+      "权限数",
+      "关联主体",
+      "授权数",
+      "状态",
+      "最近修改（上海时间）",
+      "操作"
+    ],
+    "controls": [
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "chromium",
+    "path": "grants",
+    "width": 390,
+    "mode": "table",
+    "top": 771,
+    "available": 360,
+    "content": 879,
+    "end": 879,
+    "page": 390,
+    "headers": [
+      "选择",
+      "主体",
+      "来源角色",
+      "生效情况",
+      "范围",
+      "有效期（上海时间）",
+      "操作"
+    ],
+    "controls": [
+      "input",
+      "a",
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "chromium",
+    "path": "grants",
+    "width": 768,
+    "mode": "table",
+    "top": 672,
+    "available": 720,
+    "content": 879,
+    "end": 879,
+    "page": 768,
+    "headers": [
+      "选择",
+      "主体",
+      "来源角色",
+      "生效情况",
+      "范围",
+      "有效期（上海时间）",
+      "操作"
+    ],
+    "controls": [
+      "input",
+      "a",
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "chromium",
+    "path": "grants",
+    "width": 960,
+    "mode": "table",
+    "top": 672,
+    "available": 910,
+    "content": 910,
+    "end": 910,
+    "page": 960,
+    "headers": [
+      "选择",
+      "主体",
+      "来源角色",
+      "生效情况",
+      "范围",
+      "有效期（上海时间）",
+      "操作"
+    ],
+    "controls": [
+      "input",
+      "a",
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "chromium",
+    "path": "grants",
+    "width": 961,
+    "mode": "table",
+    "top": 625,
+    "available": 687,
+    "content": 879,
+    "end": 879,
+    "page": 961,
+    "headers": [
+      "选择",
+      "主体",
+      "来源角色",
+      "生效情况",
+      "范围",
+      "有效期（上海时间）",
+      "操作"
+    ],
+    "controls": [
+      "input",
+      "a",
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "chromium",
+    "path": "grants",
+    "width": 1024,
+    "mode": "table",
+    "top": 536,
+    "available": 749,
+    "content": 879,
+    "end": 879,
+    "page": 1024,
+    "headers": [
+      "选择",
+      "主体",
+      "来源角色",
+      "生效情况",
+      "范围",
+      "有效期（上海时间）",
+      "操作"
+    ],
+    "controls": [
+      "input",
+      "a",
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "chromium",
+    "path": "grants",
+    "width": 1280,
+    "mode": "table",
+    "top": 536,
+    "available": 994,
+    "content": 994,
+    "end": 994,
+    "page": 1280,
+    "headers": [
+      "选择",
+      "主体",
+      "来源角色",
+      "生效情况",
+      "范围",
+      "有效期（上海时间）",
+      "操作"
+    ],
+    "controls": [
+      "input",
+      "a",
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "chromium",
+    "path": "grants",
+    "width": 1440,
+    "mode": "table",
+    "top": 536,
+    "available": 1147,
+    "content": 1147,
+    "end": 1147,
+    "page": 1440,
+    "headers": [
+      "选择",
+      "主体",
+      "来源角色",
+      "生效情况",
+      "范围",
+      "有效期（上海时间）",
+      "操作"
+    ],
+    "controls": [
+      "input",
+      "a",
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "chromium",
+    "path": "audits",
+    "width": 390,
+    "mode": "table",
+    "top": 751,
+    "available": 360,
+    "content": 960,
+    "end": 960,
+    "page": 390,
+    "headers": [
+      "时间（上海时间）",
+      "操作",
+      "操作者",
+      "接收方",
+      "目标",
+      "结果",
+      "请求编号"
+    ],
+    "controls": [
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "chromium",
+    "path": "audits",
+    "width": 768,
+    "mode": "table",
+    "top": 672,
+    "available": 720,
+    "content": 960,
+    "end": 960,
+    "page": 768,
+    "headers": [
+      "时间（上海时间）",
+      "操作",
+      "操作者",
+      "接收方",
+      "目标",
+      "结果",
+      "请求编号"
+    ],
+    "controls": [
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "chromium",
+    "path": "audits",
+    "width": 960,
+    "mode": "table",
+    "top": 672,
+    "available": 910,
+    "content": 960,
+    "end": 960,
+    "page": 960,
+    "headers": [
+      "时间（上海时间）",
+      "操作",
+      "操作者",
+      "接收方",
+      "目标",
+      "结果",
+      "请求编号"
+    ],
+    "controls": [
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "chromium",
+    "path": "audits",
+    "width": 961,
+    "mode": "table",
+    "top": 625,
+    "available": 687,
+    "content": 960,
+    "end": 960,
+    "page": 961,
+    "headers": [
+      "时间（上海时间）",
+      "操作",
+      "操作者",
+      "接收方",
+      "目标",
+      "结果",
+      "请求编号"
+    ],
+    "controls": [
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "chromium",
+    "path": "audits",
+    "width": 1024,
+    "mode": "table",
+    "top": 536,
+    "available": 749,
+    "content": 960,
+    "end": 960,
+    "page": 1024,
+    "headers": [
+      "时间（上海时间）",
+      "操作",
+      "操作者",
+      "接收方",
+      "目标",
+      "结果",
+      "请求编号"
+    ],
+    "controls": [
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "chromium",
+    "path": "audits",
+    "width": 1280,
+    "mode": "table",
+    "top": 536,
+    "available": 994,
+    "content": 994,
+    "end": 994,
+    "page": 1280,
+    "headers": [
+      "时间（上海时间）",
+      "操作",
+      "操作者",
+      "接收方",
+      "目标",
+      "结果",
+      "请求编号"
+    ],
+    "controls": [
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "chromium",
+    "path": "audits",
+    "width": 1440,
+    "mode": "table",
+    "top": 536,
+    "available": 1147,
+    "content": 1147,
+    "end": 1147,
+    "page": 1440,
+    "headers": [
+      "时间（上海时间）",
+      "操作",
+      "操作者",
+      "接收方",
+      "目标",
+      "结果",
+      "请求编号"
+    ],
+    "controls": [
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "webkit",
+    "path": "users",
+    "width": 390,
+    "mode": "table",
+    "top": 624,
+    "available": 360,
+    "content": 877,
+    "end": 877,
+    "page": 390,
+    "headers": [
+      "用户名",
+      "姓名",
+      "角色",
+      "账号状态",
+      "设密状态",
+      "最后登录",
+      "操作"
+    ],
+    "controls": [
+      "a",
+      "a",
+      "button",
+      "button"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "webkit",
+    "path": "users",
+    "width": 768,
+    "mode": "table",
+    "top": 540,
+    "available": 720,
+    "content": 877,
+    "end": 877,
+    "page": 768,
+    "headers": [
+      "用户名",
+      "姓名",
+      "角色",
+      "账号状态",
+      "设密状态",
+      "最后登录",
+      "操作"
+    ],
+    "controls": [
+      "a",
+      "a",
+      "button",
+      "button"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "webkit",
+    "path": "users",
+    "width": 960,
+    "mode": "table",
+    "top": 480,
+    "available": 910,
+    "content": 910,
+    "end": 910,
+    "page": 960,
+    "headers": [
+      "用户名",
+      "姓名",
+      "角色",
+      "账号状态",
+      "设密状态",
+      "最后登录",
+      "操作"
+    ],
+    "controls": [
+      "a",
+      "a",
+      "button",
+      "button"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "webkit",
+    "path": "users",
+    "width": 961,
+    "mode": "table",
+    "top": 493,
+    "available": 687,
+    "content": 877,
+    "end": 877,
+    "page": 961,
+    "headers": [
+      "用户名",
+      "姓名",
+      "角色",
+      "账号状态",
+      "设密状态",
+      "最后登录",
+      "操作"
+    ],
+    "controls": [
+      "a",
+      "a",
+      "button",
+      "button"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "webkit",
+    "path": "users",
+    "width": 1024,
+    "mode": "table",
+    "top": 433,
+    "available": 749,
+    "content": 877,
+    "end": 877,
+    "page": 1024,
+    "headers": [
+      "用户名",
+      "姓名",
+      "角色",
+      "账号状态",
+      "设密状态",
+      "最后登录",
+      "操作"
+    ],
+    "controls": [
+      "a",
+      "a",
+      "button",
+      "button"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "webkit",
+    "path": "users",
+    "width": 1280,
+    "mode": "table",
+    "top": 433,
+    "available": 994,
+    "content": 994,
+    "end": 994,
+    "page": 1280,
+    "headers": [
+      "用户名",
+      "姓名",
+      "角色",
+      "账号状态",
+      "设密状态",
+      "最后登录",
+      "操作"
+    ],
+    "controls": [
+      "a",
+      "a",
+      "button",
+      "button"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "webkit",
+    "path": "users",
+    "width": 1440,
+    "mode": "table",
+    "top": 433,
+    "available": 1147,
+    "content": 1147,
+    "end": 1147,
+    "page": 1440,
+    "headers": [
+      "用户名",
+      "姓名",
+      "角色",
+      "账号状态",
+      "设密状态",
+      "最后登录",
+      "操作"
+    ],
+    "controls": [
+      "a",
+      "a",
+      "button",
+      "button"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "webkit",
+    "path": "roles",
+    "width": 390,
+    "mode": "table",
+    "top": 672,
+    "available": 360,
+    "content": 882,
+    "end": 882,
+    "page": 390,
+    "headers": [
+      "角色名称",
+      "类型",
+      "权限数",
+      "关联主体",
+      "授权数",
+      "状态",
+      "最近修改（上海时间）",
+      "操作"
+    ],
+    "controls": [
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "webkit",
+    "path": "roles",
+    "width": 768,
+    "mode": "table",
+    "top": 569,
+    "available": 720,
+    "content": 882,
+    "end": 882,
+    "page": 768,
+    "headers": [
+      "角色名称",
+      "类型",
+      "权限数",
+      "关联主体",
+      "授权数",
+      "状态",
+      "最近修改（上海时间）",
+      "操作"
+    ],
+    "controls": [
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "webkit",
+    "path": "roles",
+    "width": 960,
+    "mode": "table",
+    "top": 569,
+    "available": 910,
+    "content": 910,
+    "end": 910,
+    "page": 960,
+    "headers": [
+      "角色名称",
+      "类型",
+      "权限数",
+      "关联主体",
+      "授权数",
+      "状态",
+      "最近修改（上海时间）",
+      "操作"
+    ],
+    "controls": [
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "webkit",
+    "path": "roles",
+    "width": 961,
+    "mode": "table",
+    "top": 522,
+    "available": 687,
+    "content": 882,
+    "end": 882,
+    "page": 961,
+    "headers": [
+      "角色名称",
+      "类型",
+      "权限数",
+      "关联主体",
+      "授权数",
+      "状态",
+      "最近修改（上海时间）",
+      "操作"
+    ],
+    "controls": [
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "webkit",
+    "path": "roles",
+    "width": 1024,
+    "mode": "table",
+    "top": 433,
+    "available": 749,
+    "content": 882,
+    "end": 882,
+    "page": 1024,
+    "headers": [
+      "角色名称",
+      "类型",
+      "权限数",
+      "关联主体",
+      "授权数",
+      "状态",
+      "最近修改（上海时间）",
+      "操作"
+    ],
+    "controls": [
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "webkit",
+    "path": "roles",
+    "width": 1280,
+    "mode": "table",
+    "top": 433,
+    "available": 994,
+    "content": 994,
+    "end": 994,
+    "page": 1280,
+    "headers": [
+      "角色名称",
+      "类型",
+      "权限数",
+      "关联主体",
+      "授权数",
+      "状态",
+      "最近修改（上海时间）",
+      "操作"
+    ],
+    "controls": [
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "webkit",
+    "path": "roles",
+    "width": 1440,
+    "mode": "table",
+    "top": 433,
+    "available": 1147,
+    "content": 1147,
+    "end": 1147,
+    "page": 1440,
+    "headers": [
+      "角色名称",
+      "类型",
+      "权限数",
+      "关联主体",
+      "授权数",
+      "状态",
+      "最近修改（上海时间）",
+      "操作"
+    ],
+    "controls": [
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "webkit",
+    "path": "grants",
+    "width": 390,
+    "mode": "table",
+    "top": 768,
+    "available": 360,
+    "content": 879,
+    "end": 879,
+    "page": 390,
+    "headers": [
+      "选择",
+      "主体",
+      "来源角色",
+      "生效情况",
+      "范围",
+      "有效期（上海时间）",
+      "操作"
+    ],
+    "controls": [
+      "input",
+      "a",
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "webkit",
+    "path": "grants",
+    "width": 768,
+    "mode": "table",
+    "top": 669,
+    "available": 720,
+    "content": 879,
+    "end": 879,
+    "page": 768,
+    "headers": [
+      "选择",
+      "主体",
+      "来源角色",
+      "生效情况",
+      "范围",
+      "有效期（上海时间）",
+      "操作"
+    ],
+    "controls": [
+      "input",
+      "a",
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "webkit",
+    "path": "grants",
+    "width": 960,
+    "mode": "table",
+    "top": 669,
+    "available": 910,
+    "content": 910,
+    "end": 910,
+    "page": 960,
+    "headers": [
+      "选择",
+      "主体",
+      "来源角色",
+      "生效情况",
+      "范围",
+      "有效期（上海时间）",
+      "操作"
+    ],
+    "controls": [
+      "input",
+      "a",
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "webkit",
+    "path": "grants",
+    "width": 961,
+    "mode": "table",
+    "top": 622,
+    "available": 687,
+    "content": 879,
+    "end": 879,
+    "page": 961,
+    "headers": [
+      "选择",
+      "主体",
+      "来源角色",
+      "生效情况",
+      "范围",
+      "有效期（上海时间）",
+      "操作"
+    ],
+    "controls": [
+      "input",
+      "a",
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "webkit",
+    "path": "grants",
+    "width": 1024,
+    "mode": "table",
+    "top": 533,
+    "available": 749,
+    "content": 879,
+    "end": 879,
+    "page": 1024,
+    "headers": [
+      "选择",
+      "主体",
+      "来源角色",
+      "生效情况",
+      "范围",
+      "有效期（上海时间）",
+      "操作"
+    ],
+    "controls": [
+      "input",
+      "a",
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "webkit",
+    "path": "grants",
+    "width": 1280,
+    "mode": "table",
+    "top": 533,
+    "available": 994,
+    "content": 994,
+    "end": 994,
+    "page": 1280,
+    "headers": [
+      "选择",
+      "主体",
+      "来源角色",
+      "生效情况",
+      "范围",
+      "有效期（上海时间）",
+      "操作"
+    ],
+    "controls": [
+      "input",
+      "a",
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "webkit",
+    "path": "grants",
+    "width": 1440,
+    "mode": "table",
+    "top": 533,
+    "available": 1147,
+    "content": 1147,
+    "end": 1147,
+    "page": 1440,
+    "headers": [
+      "选择",
+      "主体",
+      "来源角色",
+      "生效情况",
+      "范围",
+      "有效期（上海时间）",
+      "操作"
+    ],
+    "controls": [
+      "input",
+      "a",
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "webkit",
+    "path": "audits",
+    "width": 390,
+    "mode": "table",
+    "top": 748,
+    "available": 360,
+    "content": 960,
+    "end": 960,
+    "page": 390,
+    "headers": [
+      "时间（上海时间）",
+      "操作",
+      "操作者",
+      "接收方",
+      "目标",
+      "结果",
+      "请求编号"
+    ],
+    "controls": [
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "webkit",
+    "path": "audits",
+    "width": 768,
+    "mode": "table",
+    "top": 669,
+    "available": 720,
+    "content": 960,
+    "end": 960,
+    "page": 768,
+    "headers": [
+      "时间（上海时间）",
+      "操作",
+      "操作者",
+      "接收方",
+      "目标",
+      "结果",
+      "请求编号"
+    ],
+    "controls": [
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "webkit",
+    "path": "audits",
+    "width": 960,
+    "mode": "table",
+    "top": 669,
+    "available": 910,
+    "content": 960,
+    "end": 960,
+    "page": 960,
+    "headers": [
+      "时间（上海时间）",
+      "操作",
+      "操作者",
+      "接收方",
+      "目标",
+      "结果",
+      "请求编号"
+    ],
+    "controls": [
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "webkit",
+    "path": "audits",
+    "width": 961,
+    "mode": "table",
+    "top": 622,
+    "available": 687,
+    "content": 960,
+    "end": 960,
+    "page": 961,
+    "headers": [
+      "时间（上海时间）",
+      "操作",
+      "操作者",
+      "接收方",
+      "目标",
+      "结果",
+      "请求编号"
+    ],
+    "controls": [
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "webkit",
+    "path": "audits",
+    "width": 1024,
+    "mode": "table",
+    "top": 533,
+    "available": 749,
+    "content": 960,
+    "end": 960,
+    "page": 1024,
+    "headers": [
+      "时间（上海时间）",
+      "操作",
+      "操作者",
+      "接收方",
+      "目标",
+      "结果",
+      "请求编号"
+    ],
+    "controls": [
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "webkit",
+    "path": "audits",
+    "width": 1280,
+    "mode": "table",
+    "top": 533,
+    "available": 994,
+    "content": 994,
+    "end": 994,
+    "page": 1280,
+    "headers": [
+      "时间（上海时间）",
+      "操作",
+      "操作者",
+      "接收方",
+      "目标",
+      "结果",
+      "请求编号"
+    ],
+    "controls": [
+      "a"
+    ],
+    "resizeRequests": 0
+  },
+  {
+    "engine": "webkit",
+    "path": "audits",
+    "width": 1440,
+    "mode": "table",
+    "top": 533,
+    "available": 1147,
+    "content": 1147,
+    "end": 1147,
+    "page": 1440,
+    "headers": [
+      "时间（上海时间）",
+      "操作",
+      "操作者",
+      "接收方",
+      "目标",
+      "结果",
+      "请求编号"
+    ],
+    "controls": [
+      "a"
+    ],
+    "resizeRequests": 0
+  }
+]

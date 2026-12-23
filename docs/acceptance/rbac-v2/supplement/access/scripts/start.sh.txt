@@ -1,0 +1,38 @@
+set -eu
+export STONE_ENV=verify STONE_DB=stone_test SITE_ORIGIN=https://web STONE_TAG=${SUPPLEMENT_TAG:-slrbacmain1}-base
+PROJECT="slcheck-$(date +%s)-$$-supplement"
+MODE=verify
+OVERLAY=deploy/check.yaml
+. ./tools/stack.sh
+assert_fresh
+export EVIDENCE_DIR="$S/supplement/$1"
+mkdir -p "$EVIDENCE_DIR"
+cp "$S/supplement/"*.mjs "$EVIDENCE_DIR/"
+trap 'compose --profile tests --profile maintenance down -v --remove-orphans' EXIT
+database_up
+bootstrap_fixture
+up(){
+ compose up -d --no-build --force-recreate server web
+ ready
+}
+snapshot(){
+ sql -c "select id,version,auth_version,status from users order by id; select id,version,status from roles order by id; select id,role_id,user_id,version,status,valid_from,valid_until from grants order by id; select revision,catalog_digest from authorization_state; select count(*),max(occurred_at) from audit_logs;" > "$EVIDENCE_DIR/$1.txt"
+}
+restart(){
+ harness node /evidence/measure.mjs check-$1-before
+ compose stop server web
+ snapshot "$1-before"
+ compose run -T --rm --no-deps migrate
+ compose run -T --rm --no-deps migrate
+ up
+ snapshot "$1-after"
+ diff -u "$EVIDENCE_DIR/$1-before.txt" "$EVIDENCE_DIR/$1-after.txt"
+ harness node /evidence/measure.mjs check-$1-after
+ echo "B12 $1 restart and repeated migration preserved data, expiry and revocation"
+}
+up
+harness node /evidence/measure.mjs setup
+sleep 3
+restart F0
+harness node /evidence/cross.mjs user
+if test -f "$S/supplement/extension.sh"; then . "$S/supplement/extension.sh"; fi

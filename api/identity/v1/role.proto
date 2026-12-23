@@ -1,0 +1,232 @@
+syntax = "proto3";
+
+package identity.v1;
+
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+import "identity/v1/permission.proto";
+
+option go_package = "stone-links/server/gen/identity/v1;identityv1";
+
+enum RoleType {
+  ROLE_TYPE_UNSPECIFIED = 0;
+  ROLE_TYPE_BUILTIN = 1;
+  ROLE_TYPE_CUSTOM = 2;
+}
+
+enum RoleStatus {
+  ROLE_STATUS_UNSPECIFIED = 0;
+  ROLE_STATUS_ENABLED = 1;
+  ROLE_STATUS_DISABLED = 2;
+  ROLE_STATUS_DELETED = 3;
+}
+
+message RoleRef {
+  string id = 1;
+  string code = 2;
+  string name = 3;
+}
+
+message Role {
+  string id = 1;
+  string code = 2;
+  string name = 3;
+  RoleType type = 4;
+  RoleStatus status = 5;
+  string description = 6;
+  int64 version = 7;
+  int32 permission_count = 8;
+  int64 subject_count = 9;
+  int64 grant_count = 10;
+  int64 effective_grant_count = 11;
+  google.protobuf.Timestamp created_at = 12;
+  google.protobuf.Timestamp updated_at = 13;
+}
+
+service RoleService {
+  rpc ListRoles(ListRolesRequest) returns (ListRolesResponse) {
+    option (google.api.http) = {get: "/api/v1/roles"};
+  }
+  rpc GetRole(GetRoleRequest) returns (GetRoleResponse) {
+    option (google.api.http) = {get: "/api/v1/roles/{id}"};
+  }
+  rpc CreateRole(CreateRoleRequest) returns (CreateRoleResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/roles"
+      body: "*"
+    };
+  }
+  rpc UpdateRole(UpdateRoleRequest) returns (UpdateRoleResponse) {
+    option (google.api.http) = {
+      patch: "/api/v1/roles/{id}"
+      body: "change"
+    };
+  }
+  rpc GetRolePermissions(GetRolePermissionsRequest) returns (GetRolePermissionsResponse) {
+    option (google.api.http) = {get: "/api/v1/roles/{id}/permissions"};
+  }
+  rpc SetRolePermissions(SetRolePermissionsRequest) returns (SetRolePermissionsResponse) {
+    option (google.api.http) = {
+      put: "/api/v1/roles/{id}/permissions"
+      body: "change"
+    };
+  }
+  rpc CopyRole(CopyRoleRequest) returns (CopyRoleResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/roles/{id}/copy"
+      body: "change"
+    };
+  }
+  rpc EnableRole(EnableRoleRequest) returns (EnableRoleResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/roles/{id}/enable"
+      body: "change"
+    };
+  }
+  rpc DisableRole(DisableRoleRequest) returns (DisableRoleResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/roles/{id}/disable"
+      body: "change"
+    };
+  }
+  rpc DeleteRole(DeleteRoleRequest) returns (DeleteRoleResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/roles/{id}/delete"
+      body: "change"
+    };
+  }
+}
+
+message ListRolesRequest {
+  optional int32 page = 1;
+  optional int32 page_size = 2;
+  optional string keyword = 3;
+  optional RoleType type = 4;
+  optional RoleStatus status = 5;
+}
+
+message ListRolesResponse {
+  repeated Role roles = 1;
+  int64 total = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+}
+
+message GetRoleRequest {
+  string id = 1;
+}
+
+message GetRoleResponse {
+  Role role = 1;
+}
+
+message CreateRoleRequest {
+  string name = 1;
+  optional string description = 2;
+}
+
+message CreateRoleResponse {
+  Role role = 1;
+}
+
+message UpdateRoleChange {
+  int64 expected_version = 1;
+  optional string name = 2;
+  optional string description = 3;
+}
+
+message UpdateRoleRequest {
+  string id = 1;
+  UpdateRoleChange change = 2;
+}
+
+message UpdateRoleResponse {
+  Role role = 1;
+}
+
+message GetRolePermissionsRequest {
+  string id = 1;
+}
+
+message GetRolePermissionsResponse {
+  Role role = 1;
+  repeated Permission permissions = 2;
+  repeated string retired_codes = 3;
+}
+
+message SetRolePermissionsChange {
+  int64 expected_version = 1;
+  repeated string permission_codes = 2;
+  string reason = 3;
+  string preview_token = 4;
+}
+
+message SetRolePermissionsRequest {
+  string id = 1;
+  SetRolePermissionsChange change = 2;
+}
+
+message SetRolePermissionsResponse {
+  Role role = 1;
+  repeated Permission permissions = 2;
+}
+
+message CopyRoleChange {
+  int64 expected_version = 1;
+  string name = 2;
+}
+
+message CopyRoleRequest {
+  string id = 1;
+  CopyRoleChange change = 2;
+}
+
+message CopyRoleResponse {
+  Role role = 1;
+}
+
+message EnableRoleChange {
+  int64 expected_version = 1;
+  string reason = 2;
+  string preview_token = 3;
+}
+
+message EnableRoleRequest {
+  string id = 1;
+  EnableRoleChange change = 2;
+}
+
+message EnableRoleResponse {
+  Role role = 1;
+}
+
+message DisableRoleChange {
+  int64 expected_version = 1;
+  string reason = 2;
+  string preview_token = 3;
+}
+
+message DisableRoleRequest {
+  string id = 1;
+  DisableRoleChange change = 2;
+}
+
+message DisableRoleResponse {
+  Role role = 1;
+}
+
+message DeleteRoleChange {
+  int64 expected_version = 1;
+  string reason = 2;
+  string preview_token = 3;
+}
+
+message DeleteRoleRequest {
+  string id = 1;
+  DeleteRoleChange change = 2;
+}
+
+message DeleteRoleResponse {
+  string deleted_id = 1;
+  int64 version = 2;
+}

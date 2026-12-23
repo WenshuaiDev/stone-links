@@ -1,0 +1,67 @@
+#!/bin/sh
+set -eu
+: "${I:?isolated root}"
+export STONE_TAG=slrbacreview1-probes
+export STONE_DB=stone_test STONE_ENV=verify SITE_ORIGIN=https://web
+unset COMPOSE_FILE COMPOSE_PROFILES COMPOSE_PROJECT_NAME WEB_PORT LOCAL_HTTP LOG_LEVEL TRUSTED_PROXY
+unset VITE_SITE_NAME VITE_SITE_TITLE VITE_SITE_ICON VITE_SITE_BACKGROUND VITE_SITE_PRIMARY
+unset DEPLOY_FILE DEPLOY_PROJECT SITE_ID COOKIE_NAME
+unset SESSION_IDLE SESSION_ABSOLUTE TOKEN_TTL HASH_CONCURRENCY HASH_WAIT IP_WINDOW IP_LIMIT FAILURE_WINDOW FAILURE_LIMIT
+unset DB_POOL REDIS_POOL REDIS_TIMEOUT DB_LOCK_TIMEOUT API_TIMEOUT
+export EVIDENCE_DIR="$I/extra-results"
+cd "$I/source"
+. ./tools/stack.sh
+PROJECT="slcheck-$(date +%s)-$$-review"
+MODE=verify
+OVERLAY=deploy/check.yaml
+export INTEGRATION_INSTANCE="$PROJECT"
+echo "Independent probes $PROJECT"
+assert_fresh
+cleanup(){
+ rc=$?
+ trap - EXIT
+ compose --profile tests --profile maintenance down -v --remove-orphans || rc=1
+ exit "$rc"
+}
+trap cleanup EXIT
+trap 'exit 2' HUP INT TERM
+docker build -q -t "stone-links-server:$STONE_TAG" -f deploy/server.Dockerfile .
+docker build -q -t "stone-links-web:$STONE_TAG" -f deploy/web.Dockerfile .
+docker build -q -t "stone-links-tools:$STONE_TAG" --target tools -f deploy/web.Dockerfile .
+docker build -q -t "stone-links-browser:$STONE_TAG" -f deploy/browser.Dockerfile .
+database_up
+
+bootstrap_fixture
+compose up -d --no-build server web
+ready
+echo "OP07 and P07 unchanged image + undeclared runtime switches"
+compose stop server
+export COMPOSE_IGNORE_ORPHANS=true
+id=$(compose run -d --rm --no-deps -e ENABLE_FIXTURES=true -e ENABLE_SAMPLE_A=true -e STONE_EXTENSIONS=sample_a server serve)
+case "$id" in ''|*[!0-9a-f]*) exit 2;;esac
+addr=$(docker inspect -f "{{(index .NetworkSettings.Networks \"${PROJECT}_data\").IPAddress}}" "$id")
+n=0
+until compose exec -T postgres wget -qO- "http://$addr:8080/readyz" 2>/dev/null | grep -qx ready;do n=$((n+1));test "$n" -le 8 || exit 2;sleep 1;done
+for uri in sample_a/v1/records sample_b/v1/entries;do
+ compose exec -T postgres wget -S -O- --header "Accept: application/protojson" "http://$addr:8080/api/$uri" 2>&1 | grep -Ei 'HTTP/|server returned|error|bad option' | head -2 > "$EVIDENCE_DIR/switch-${uri%%/*}.txt"
+ grep -q '404' "$EVIDENCE_DIR/switch-${uri%%/*}.txt"
+done
+docker stop "$id" >/dev/null
+echo "P07 no sample API when switching runtime variables"
+if [ -f "$I/extra-input/server/migrations/00004_probe.sql" ];then
+ oldTag=$STONE_TAG
+ export STONE_TAG="$STONE_TAG-legal"
+ docker build -q -t "stone-links-server:$STONE_TAG" -f "$I/extra-input/deploy/server.Dockerfile" "$I/extra-input"
+ compose run -T --rm --no-deps migrate
+ test "$(sql -c "select max(version_id) from goose_db_version where is_applied")" = 4
+ compose up -d --no-build --force-recreate --no-deps server
+ ready
+ echo "OP07 additive migration 4 recognized, ready"
+ export STONE_TAG="$oldTag"
+ compose up -d --no-build --force-recreate --no-deps server
+ sleep 2
+ compose exec -T postgres wget -qO- http://server:8080/healthz
+ compose exec -T postgres wget -S -O- http://server:8080/readyz 2>&1 | grep '503' > "$EVIDENCE_DIR/old-migration.txt"
+ echo "OP07 outdated migration set refused"
+fi
+echo "Supplemental complete"

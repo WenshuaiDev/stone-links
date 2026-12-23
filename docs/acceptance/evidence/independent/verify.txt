@@ -1,0 +1,80 @@
+[verify]
+Verification evidence  [local-path]
+29.10.2 linux arm64
+Docker Compose version v5.8.1
+CPU=14 memory=8318910464
+[2026-12-22T09:46:49Z] START check-generated
+G03 two reproducible generations, Go and TS trees match
+G04 all five negative controls rejected
+PASS check-generated
+[2026-12-22T09:46:51Z] START lint
+PASS lint
+[2026-12-22T09:46:53Z] START typecheck
+PASS typecheck
+[2026-12-22T09:46:56Z] START test
+ok  	stone-links/server/internal/modules/identity/adapter/outbound/password	2.785s
+ok  	stone-links/server/internal/modules/identity/application	1.013s
+ok  	stone-links/server/internal/modules/identity/domain	1.013s
+ok  	stone-links/server/internal/platform/config	1.017s
+ok  	stone-links/server/tests/api	1.027s
+ok  	stone-links/server/tests/architecture	1.486s
+PASS test
+[2026-12-22T09:47:01Z] START test-integration
+ok  	stone-links/server/tests/integration	22.995s
+PASS test-integration
+[2026-12-22T09:47:29Z] START test-contract
+S08 contract service and proxy log checks passed
+S01 independent login PTTL=1799997ms, shortened to 30ms, verified PTTL=-2
+S01-S03 anonymous/member denied=84; self=4; forged fields=2
+S04-S07 origin=55 preflight=11 csrf=27 client=2 cookie attributes and distinct sessions
+S09 S10 S12 no extra fields or writes; maintenance blocked
+X01 20-way barrier: 1 committed, 19 conflicts, one token and one success audit
+U16 actor and second device invalid, member unaffected, login restored
+A07 R05 through TLS, 30 allowed, forged forwarding headers still limited at 31
+S08 security service and proxy log checks passed
+S08 boundaries service and proxy log checks passed
+PASS test-contract
+[2026-12-22T09:47:45Z] START build
+F02 cold production build --no-cache
+PASS build
+[2026-12-22T09:48:08Z] START test-e2e
+[webkit] W07 W08 U16 · 标签页换号、后退、会话撤销和并发 401
+[webkit] W08 · 离开站点再后退，同账号新会话和换号均清除上次筛选
+[webkit] X11 · 明确提交后断开浏览器连接，不盲目重试
+Browser suite passed
+F03 after restart audits:users=150:20
+S08 webkit service and proxy log checks passed
+G02 refused DIGEST_KEY_FILE
+G02 refused DENY_LIST
+G02 refused FAILURE_LIMIT
+G02 refused SESSION_IDLE
+G02 refused SESSION_IDLE
+G02 refused SESSION_ABSOLUTE
+G02 refused LOCAL_HTTP
+G02 refused SITE_ORIGIN
+A03 packaged deny list enforced by CLI
+A01 one CLI winner, two repeats rejected
+A02 rejected member, disabled, pending admin, unknown; deployment blocked with zero available admins
+A02 maintenance event, G06 migrations, F02 no unintended published ports
+F08 server drained in 1s
+A02 previously valid password and session rejected, recovery sign-in 35fa5c59-5251-459b-b0c3-2eb5a8f7e3fe
+F02 TLS deep link, cache, API 404, ops private; fixture request 1fb49e88-9b27-4c98-a478-93f0351746d8
+G02 F05 postgres 503 request 495a0fca-fbd4-403d-875c-ea31272d169f liveness 200
+G02 F05 redis 503 request a0b65d83-8b88-4841-8e8e-cda6746a7a27 liveness 200
+F08 waiting backend 39 then unready, commit version 3, audit=1, request 7ce8b286-10fb-414f-88f0-ba4559a6884f
+F06 restored version=1, old session=401, pre-restore grant=400; request 83cbaa9e-940f-420f-94a5-89a5c6f40dff
+F06 restored audit_count=23
+S08 operations service and proxy log checks passed
+G01 G08 isolated loopback ports 43922 43923, volume marker and Chromium readiness transitions passed
+PASS test-e2e
+[2026-12-22T09:51:01Z] START test-performance
+{"label":"R03","count":500,"concurrency":10,"errors":{},"p50":2.285,"p95":4.076,"p99":8.811,"max":11.84,"limit":500}
+{"label":"R06_all","count":500,"concurrency":10,"errors":{},"p50":2.909,"p95":4.24,"p99":8.792,"max":11.242,"limit":500}
+{"label":"R06_filtered","count":500,"concurrency":10,"errors":{},"p50":5.891,"p95":8.056,"p99":9.862,"max":12.026,"limit":500}
+{"label":"R07","count":500,"concurrency":10,"errors":{},"p50":1.54,"p95":2.344,"p99":3.082,"max":3.54,"limit":500}
+{"label":"R09","count":100,"concurrency":5,"errors":{},"p50":5.31,"p95":7.312,"p99":9.658,"max":11.234,"limit":1000}
+{"label":"R01","count":20,"concurrency":2,"errors":{},"p50":24.946,"p95":31.302,"p99":32.111,"max":32.111,"limit":2000}
+F04 resources and TTL verified
+S08 performance service and proxy log checks passed
+PASS test-performance
+PASS verify 9/9 duration=319s

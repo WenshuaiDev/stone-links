@@ -1,0 +1,38 @@
+# Only an isolated copy of the test assembly changes. Neither the working
+# tree nor any production build context receives these definitions.
+work="$S/supplement/$(basename "$EVIDENCE_DIR")-drift"
+mkdir "$work"
+docker run --rm --network none -v "$PWD:/tree:ro" -v "$work:/work" python:3.13-alpine python -B /tree/server/tests/fixtures/stage.py both
+module="$work/$d/a/module.go"
+cp "$module" "$work/v1"
+compose stop server web
+for mode in drift upgrade;do
+ if [ "$mode" = drift ]; then
+    sed '/s := sql.Scope/a\
+  if v[0] == "by_id" { s.Constraints.MaximumCount = 99 }
+' "$work/v1" > "$module"
+ else
+    sed -e 's/Module: module, Version: 1/Module: module, Version: 2/' -e '/s := sql.Scope/a\
+  if v[0] == "by_id" { s.Constraints.MaximumCount = 99; s.Version = 2 }
+' -e '/p := sql.Permission/a\
+  p.Version = 2
+' -e '/item := sql.Permission/a\
+  item.Version = 2
+' "$work/v1" > "$module"
+ fi
+ diff -u -L v1 -L "$mode" "$work/v1" "$module" > "$EVIDENCE_DIR/$mode.diff" || test "$?" = 1
+ export STONE_TAG="$prefix-sup-$mode"
+ docker build -q -t "stone-links-server:$STONE_TAG" -f "$d/Dockerfile" "$work"
+ if [ "$mode" = drift ]; then
+   snapshot drift-in
+   if compose run -T --rm --no-deps catalog; then echo 'error same version semantic drift';exit 1;else echo "same-version catalog exit=$?";fi
+   snapshot drift-out
+   diff -u "$EVIDENCE_DIR/drift-in.txt" "$EVIDENCE_DIR/drift-out.txt"
+ else
+   compose run -T --rm --no-deps catalog
+   docker tag "stone-links-web:$prefix-extensions-both" "stone-links-web:$STONE_TAG"
+   docker tag "stone-links-tools:$prefix-base" "stone-links-tools:$STONE_TAG"
+   up
+   harness node /evidence/modules.mjs new v2
+ fi
+done

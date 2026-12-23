@@ -1,0 +1,11 @@
+ Container slcheck-1797937631-86691-other-server-run-bbbf713fe82f Creating
+ Container slcheck-1797937631-86691-other-server-run-bbbf713fe82f Created
+sample_b queued discarded within 109.988875ms, subsequent download refused
+sample_b reading discarded within 109.720917ms, subsequent download refused
+sample_b generated discarded within 110.619167ms, subsequent download refused
+sample_b download discarded within 109.476375ms, subsequent download refused
+sample_b send discarded within 109.058833ms, subsequent download refused
+sample_b idle discarded within 4.08577296s, subsequent download refused
+sample_b expired discarded within 2.257078376s, subsequent download refused
+sample_b facts discarded within 76.429958ms, subsequent download refused
+sample_b disabled discarded within 75.014959ms, subsequent download refused

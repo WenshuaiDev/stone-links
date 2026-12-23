@@ -1,0 +1,7 @@
+{"at":"2026-12-22T11:09:51.671Z","method":"POST","path":"/auth/login","status":200,"request":"37965367-699a-4f85-8a42-03af8a1a4a2c","client":"39bdde1f-4f71-4229-b62e-465730d40476"}
+{"at":"2026-12-22T11:09:51.680Z","method":"GET","path":"/roles","status":200,"request":"be5c6c00-0813-4ac1-b3a0-66aee89935b3","actor":"0b8fcae4-8d2a-4354-b5b6-3aae89e7ffce"}
+{"at":"2026-12-22T11:09:51.684Z","method":"GET","path":"/permissions","status":200,"request":"471da1f8-401d-401d-a44a-00cb1edcf77a","actor":"0b8fcae4-8d2a-4354-b5b6-3aae89e7ffce"}
+{"at":"2026-12-22T11:09:51.693Z","method":"POST","path":"/roles","status":200,"request":"f08b10fc-2d29-4283-9300-8c37da84ae5d","client":"c5fd0706-ba9f-49a7-a0ab-ff30956c4cef","actor":"0b8fcae4-8d2a-4354-b5b6-3aae89e7ffce"}
+{"at":"2026-12-22T11:09:51.698Z","method":"POST","path":"/authorization/preview","status":400,"error":"INVALID_ARGUMENT","request":"099967ef-3012-4214-93e5-3cc335f35b95","client":"d14aecad-ee0c-4b9b-ad9d-31a86779c769","actor":"0b8fcae4-8d2a-4354-b5b6-3aae89e7ffce"}
+{"at":"2026-12-22T11:09:51.704Z","method":"POST","path":"/authorization/preview","status":400,"error":"INVALID_ARGUMENT","request":"acfc3ea0-b958-4a90-9ac3-90054d887f30","client":"87fcb9f2-16bf-4fdc-a322-45cf1da15085","actor":"0b8fcae4-8d2a-4354-b5b6-3aae89e7ffce"}
+{"at":"2026-12-22T11:09:51.708Z","method":"GET","path":"/roles/fd09c548-3525-45de-a542-c1765cf5f0eb","status":200,"request":"d388d3c0-7fdf-456c-b063-3562524f4696","actor":"0b8fcae4-8d2a-4354-b5b6-3aae89e7ffce"}

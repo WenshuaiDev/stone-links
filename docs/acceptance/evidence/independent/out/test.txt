@@ -1,0 +1,88 @@
+?   	stone-links/server/cmd/server	[no test files]
+?   	stone-links/server/gen/common/v1	[no test files]
+?   	stone-links/server/gen/identity/v1	[no test files]
+?   	stone-links/server/internal/app	[no test files]
+?   	stone-links/server/internal/middleware	[no test files]
+?   	stone-links/server/internal/modules/identity	[no test files]
+?   	stone-links/server/internal/modules/identity/adapter/inbound/cli	[no test files]
+?   	stone-links/server/internal/modules/identity/adapter/inbound/http	[no test files]
+=== RUN   TestArgon2idSaltsAndQueue
+--- PASS: TestArgon2idSaltsAndQueue (1.75s)
+PASS
+ok  	stone-links/server/internal/modules/identity/adapter/outbound/password	2.785s
+?   	stone-links/server/internal/modules/identity/adapter/outbound/postgres	[no test files]
+?   	stone-links/server/internal/modules/identity/adapter/outbound/redis	[no test files]
+=== RUN   TestG05S11PrincipalAndClock
+--- PASS: TestG05S11PrincipalAndClock (0.00s)
+=== RUN   TestPlaceholderAndInternalFailureRelease
+--- PASS: TestPlaceholderAndInternalFailureRelease (0.00s)
+PASS
+ok  	stone-links/server/internal/modules/identity/application	1.013s
+=== RUN   TestFields
+--- PASS: TestFields (0.00s)
+=== RUN   TestVersionAndLastAdmin
+--- PASS: TestVersionAndLastAdmin (0.00s)
+=== RUN   TestPasswordRules
+--- PASS: TestPasswordRules (0.00s)
+=== RUN   TestDisplayNameVisibility
+--- PASS: TestDisplayNameVisibility (0.00s)
+PASS
+ok  	stone-links/server/internal/modules/identity/domain	1.013s
+?   	stone-links/server/internal/modules/identity/port/inbound	[no test files]
+?   	stone-links/server/internal/modules/identity/port/outbound	[no test files]
+?   	stone-links/server/internal/platform/cache	[no test files]
+=== RUN   TestG02DefaultsAndNegativeControls
+=== RUN   TestG02DefaultsAndNegativeControls/HASH_CONCURRENCY
+=== RUN   TestG02DefaultsAndNegativeControls/SITE_ORIGIN
+=== RUN   TestG02DefaultsAndNegativeControls/TRUSTED_PROXY
+=== RUN   TestG02DefaultsAndNegativeControls/DIGEST_KEY_FILE
+=== RUN   TestG02DefaultsAndNegativeControls/DENY_LIST
+=== RUN   TestG02DefaultsAndNegativeControls/SESSION_IDLE
+=== RUN   TestG02DefaultsAndNegativeControls/SESSION_ABSOLUTE
+=== RUN   TestG02DefaultsAndNegativeControls/IP_LIMIT
+=== RUN   TestG02DefaultsAndNegativeControls/REDIS_TIMEOUT
+=== RUN   TestG02DefaultsAndNegativeControls/LOCAL_HTTP
+=== RUN   TestG02DefaultsAndNegativeControls/DB_POOL
+=== RUN   TestG02DefaultsAndNegativeControls/TOKEN_TTL
+--- PASS: TestG02DefaultsAndNegativeControls (0.01s)
+    --- PASS: TestG02DefaultsAndNegativeControls/HASH_CONCURRENCY (0.00s)
+    --- PASS: TestG02DefaultsAndNegativeControls/SITE_ORIGIN (0.00s)
+    --- PASS: TestG02DefaultsAndNegativeControls/TRUSTED_PROXY (0.00s)
+    --- PASS: TestG02DefaultsAndNegativeControls/DIGEST_KEY_FILE (0.00s)
+    --- PASS: TestG02DefaultsAndNegativeControls/DENY_LIST (0.00s)
+    --- PASS: TestG02DefaultsAndNegativeControls/SESSION_IDLE (0.00s)
+    --- PASS: TestG02DefaultsAndNegativeControls/SESSION_ABSOLUTE (0.00s)
+    --- PASS: TestG02DefaultsAndNegativeControls/IP_LIMIT (0.00s)
+    --- PASS: TestG02DefaultsAndNegativeControls/REDIS_TIMEOUT (0.00s)
+    --- PASS: TestG02DefaultsAndNegativeControls/LOCAL_HTTP (0.00s)
+    --- PASS: TestG02DefaultsAndNegativeControls/DB_POOL (0.00s)
+    --- PASS: TestG02DefaultsAndNegativeControls/TOKEN_TTL (0.00s)
+PASS
+ok  	stone-links/server/internal/platform/config	1.017s
+?   	stone-links/server/internal/platform/database	[no test files]
+?   	stone-links/server/internal/platform/logging	[no test files]
+?   	stone-links/server/migrations	[no test files]
+=== RUN   TestC02C03C04C09HTTP
+--- PASS: TestC02C03C04C09HTTP (0.01s)
+=== RUN   TestNoAnonymousProxySpoof
+--- PASS: TestNoAnonymousProxySpoof (0.00s)
+PASS
+ok  	stone-links/server/tests/api	1.027s
+=== RUN   TestG05ModuleBoundaries
+    dependencies_test.go:118: build tags="" rejected [stone-links/server/internal/modules/example -> stone-links/server/internal/modules/identity/adapter/outbound/postgres stone-links/server/internal/modules/identity/application -> stone-links/server/gen/identity/v1 stone-links/server/internal/modules/identity/domain -> gorm.io/gorm stone-links/server/internal/modules/identity/port/inbound -> github.com/redis/go-redis/v9]
+    dependencies_test.go:118: build tags="integration" rejected [stone-links/server/internal/modules/example -> stone-links/server/internal/modules/identity/adapter/outbound/postgres stone-links/server/internal/modules/identity/application -> stone-links/server/gen/identity/v1 stone-links/server/internal/modules/identity/domain -> gorm.io/gorm stone-links/server/internal/modules/identity/port/inbound -> github.com/redis/go-redis/v9]
+--- PASS: TestG05ModuleBoundaries (0.47s)
+PASS
+ok  	stone-links/server/tests/architecture	1.486s
+sha256:d962adae362327fd0d0664a30678f31e936754d46dbd0785bf83bf093878a376
+> stone-links-web@1.0.0 test /workspace/web
+> vitest run tests/unit
+ RUN  v4.0.16 /workspace/web
+ ✓ tests/unit/client.test.ts (4 tests) 23ms
+ ✓ tests/unit/validation.test.ts (7 tests) 8ms
+ ✓ tests/unit/session.test.ts (3 tests) 18ms
+ ✓ tests/unit/component.test.tsx (1 test) 121ms
+ Test Files  4 passed (4)
+      Tests  15 passed (15)
+   Start at  09:47:01
+   Duration  726ms (transform 246ms, setup 0ms, import 726ms, tests 169ms, environment 627ms)

@@ -1,0 +1,28 @@
+web-1  | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+web-1  | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+web-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+web-1  | 10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf
+web-1  | 10-listen-on-ipv6-by-default.sh: info: Enabled listen on IPv6 in /etc/nginx/conf.d/default.conf
+web-1  | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+web-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+web-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+web-1  | /docker-entrypoint.sh: Configuration complete; ready for start up
+web-1  | POST 200 0.036 3c365f20-1cc2-4ceb-be3b-119ff56cb81b
+web-1  | GET 200 0.005 ef08992f-592e-4a90-9768-6550280e9bbf
+web-1  | GET 200 0.001 34d83d20-691d-4671-9b6d-ef8cb8fe2bd3
+web-1  | POST 200 0.006 241c8f9b-a338-48b7-827b-1ad277d46d28
+web-1  | POST 400 0.004 b583a1be-120c-43b8-93be-37af2ac81d88
+web-1  | GET 404 0.000 f360412b-dcb4-48b1-9727-6201c50d52c8
+web-1  | POST 400 0.003 70b5ccb5-cc25-47d1-8fac-993253340cf2
+web-1  | GET 404 0.000 be07adc4-507a-4513-8831-4377a68207a7
+web-1  | GET 200 0.002 f66efdf8-97eb-4f3b-ab97-3b210e95dd4a
+server-1  | 2026/12/22 11:06:58 INFO [HTTP] server listening addr=[::]:8080
+server-1  | {"time":"2026-12-22T11:06:59.150645427Z","level":"INFO","msg":"http","request_id":"3c365f20-1cc2-4ceb-be3b-119ff56cb81b","client_request_id":"440f22b3-113e-4f70-92a1-5560546b990c","action":"Login","status":200,"reason":"","duration_ms":35}
+server-1  | {"time":"2026-12-22T11:06:59.163633385Z","level":"INFO","msg":"http","request_id":"ef08992f-592e-4a90-9768-6550280e9bbf","client_request_id":"","action":"ListRoles","status":200,"reason":"","duration_ms":4}
+server-1  | {"time":"2026-12-22T11:06:59.166774218Z","level":"INFO","msg":"http","request_id":"34d83d20-691d-4671-9b6d-ef8cb8fe2bd3","client_request_id":"","action":"ListPermissions","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:06:59.17756201Z","level":"INFO","msg":"http","request_id":"241c8f9b-a338-48b7-827b-1ad277d46d28","client_request_id":"fb4c2a97-429d-4882-9672-778ef22962fe","action":"CreateRole","status":200,"reason":"","duration_ms":5}
+server-1  | {"time":"2026-12-22T11:06:59.18363401Z","level":"INFO","msg":"http","request_id":"b583a1be-120c-43b8-93be-37af2ac81d88","client_request_id":"d89fd02b-e213-4719-91fb-1ed6807ee588","action":"PreviewChange","status":400,"reason":"INVALID_ARGUMENT","duration_ms":3}
+server-1  | {"time":"2026-12-22T11:06:59.185303052Z","level":"INFO","msg":"http","request_id":"f360412b-dcb4-48b1-9727-6201c50d52c8","client_request_id":"","action":"unmatched","status":404,"reason":"ROUTE_NOT_FOUND","duration_ms":0}
+server-1  | {"time":"2026-12-22T11:06:59.189189677Z","level":"INFO","msg":"http","request_id":"70b5ccb5-cc25-47d1-8fac-993253340cf2","client_request_id":"b8f1d3c8-0ccc-4612-bba5-bc1f1aa11a86","action":"PreviewChange","status":400,"reason":"INVALID_ARGUMENT","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:06:59.190593093Z","level":"INFO","msg":"http","request_id":"be07adc4-507a-4513-8831-4377a68207a7","client_request_id":"","action":"unmatched","status":404,"reason":"ROUTE_NOT_FOUND","duration_ms":0}
+server-1  | {"time":"2026-12-22T11:06:59.193823385Z","level":"INFO","msg":"http","request_id":"f66efdf8-97eb-4f3b-ab97-3b210e95dd4a","client_request_id":"","action":"GetRole","status":200,"reason":"","duration_ms":2}

@@ -1,0 +1,66 @@
+Tue Dec 22 18:53:35 CST 2026
+[verify]
+Verification evidence  $TASK/main2
+[2026-12-22T10:53:35Z] START verify-base
+D03 D04 EX11 private tables, Proto edges, protected files and additions refused
+protected 225 31148f705d7a50370fd2340ac5ae47f43da8a94432b59015c7eeff12b00e8341
+PASS check-generated exit=0 duration=4s
+PASS lint exit=0 duration=4s
+PASS typecheck exit=0 duration=7s
+ok  	stone-links/server/internal/modules/identity/adapter/inbound/http	1.040s
+ok  	stone-links/server/internal/modules/identity/adapter/outbound/password	2.844s
+ok  	stone-links/server/internal/modules/identity/application	1.017s
+ok  	stone-links/server/internal/modules/identity/domain	1.025s
+ok  	stone-links/server/internal/modules/identity/port/inbound/delivery	1.015s
+ok  	stone-links/server/internal/platform/config	1.023s
+ok  	stone-links/server/tests/api	1.099s
+ok  	stone-links/server/tests/architecture	1.722s
+PASS test exit=0 duration=7s
+ok  	stone-links/server/tests/integration	37.519s
+PASS test-integration exit=0 duration=67s
+PASS test-contract exit=0 duration=31s
+PASS build exit=0 duration=26s
+PASS test-e2e exit=0 duration=311s
+PASS test-performance exit=0 duration=167s
+PASS base-suite 9/9 duration=624s
+OP01 discovered {"rpc": 44, "Go test": 18, "TS test": 30, "Go integration/go": 65, "TS test-contract": 5, "chromium": 8, "rbac-chromium": 2, "webkit": 8, "rbac-webkit": 2, "performance": 2120, "authorization": 4000}
+OP01 omitted RPC blocked
+protected 225 31148f705d7a50370fd2340ac5ae47f43da8a94432b59015c7eeff12b00e8341
+PASS verify-base
+verified base exit=0 duration=627s
+[2026-12-22T11:04:02Z] START verify-extensions
+D03 D04 EX11 private tables, Proto edges, protected files and additions refused
+protected 225 31148f705d7a50370fd2340ac5ae47f43da8a94432b59015c7eeff12b00e8341
+F0 verified 2 requests and scoped sets
+protected 225 31148f705d7a50370fd2340ac5ae47f43da8a94432b59015c7eeff12b00e8341
+F0 base live probes, schema, descriptor and immutable inputs checked
+F1 verified 57 requests and scoped sets
+protected 225 31148f705d7a50370fd2340ac5ae47f43da8a94432b59015c7eeff12b00e8341
+F1 a live probes, schema, descriptor and immutable inputs checked
+F2 verified 16 requests and scoped sets
+protected 225 31148f705d7a50370fd2340ac5ae47f43da8a94432b59015c7eeff12b00e8341
+F2 b live probes, schema, descriptor and immutable inputs checked
+F3 verified 41 requests and scoped sets
+protected 225 31148f705d7a50370fd2340ac5ae47f43da8a94432b59015c7eeff12b00e8341
+F3 both live probes, schema, descriptor and immutable inputs checked
+F4 verified 4 requests and scoped sets
+protected 225 31148f705d7a50370fd2340ac5ae47f43da8a94432b59015c7eeff12b00e8341
+F4 b live probes, schema, descriptor and immutable inputs checked
+protected 225 31148f705d7a50370fd2340ac5ae47f43da8a94432b59015c7eeff12b00e8341
+F5 verified 2 requests and scoped sets
+protected 225 31148f705d7a50370fd2340ac5ae47f43da8a94432b59015c7eeff12b00e8341
+F5 base live probes, schema, descriptor and immutable inputs checked
+protected 225 31148f705d7a50370fd2340ac5ae47f43da8a94432b59015c7eeff12b00e8341
+PASS verify-extensions
+verified extensions exit=0 duration=136s
+[2026-12-22T11:06:18Z] START verify-release
+D03 D04 EX11 private tables, Proto edges, protected files and additions refused
+protected 225 31148f705d7a50370fd2340ac5ae47f43da8a94432b59015c7eeff12b00e8341
+P01 P02 P07 2 images 14 layers 2290 entries
+P03 P04 P05 P06 live release 29 actions, 2 roles, 1 administrator, 0 fixture endpoints
+protected 225 31148f705d7a50370fd2340ac5ae47f43da8a94432b59015c7eeff12b00e8341
+PASS verify-release
+verified release exit=0 duration=42s
+PASS verify 3/3
+Tue Dec 22 19:07:00 CST 2026
+exit=0

@@ -1,0 +1,8 @@
+{"project":"webkit","title":"F03 · 从唯一管理员到普通用户全生命周期","status":"passed","duration":10645}
+{"project":"webkit","title":"W01 · 外站、协议相对和多重编码返回地址","status":"passed","duration":1730}
+{"project":"webkit","title":"W09 · 登录和已认证页面的协议错误、超时、离线、网关及恢复","status":"passed","duration":24888}
+{"project":"webkit","title":"W03 W04 W05 W06 W10 W11 W12 · 创建、冲突、重发和非敏感界面检查","status":"passed","duration":11322}
+{"project":"webkit","title":"Q06 Q07 W10 · 列表上下文、刷新失败、乱序响应和末页回退","status":"passed","duration":3002}
+{"project":"webkit","title":"W07 W08 U16 · 标签页换号、后退、会话撤销和并发 401","status":"passed","duration":7021}
+{"project":"webkit","title":"W08 · 离开站点再后退，同账号新会话和换号均清除上次筛选","status":"passed","duration":3833}
+{"project":"webkit","title":"X11 · 明确提交后断开浏览器连接，不盲目重试","status":"passed","duration":7790}

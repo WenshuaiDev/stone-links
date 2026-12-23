@@ -1,0 +1,16 @@
+Tue Dec 22 18:42:03 CST 2026
+CPU=14 visible=8318910464
+Engine=29.10.2 OS=linux ARCH=arm64
+Docker Compose version v5.8.1
+ProductName:		macOS
+ProductVersion:		27.2.1
+BuildVersion:		26B131
+Apple M3 Max
+38654705664
+$HOME/Library/Containers/com.docker.docker/Data/log/vm/console.log.20261222-155240.565:192:memoryMiB":8192,"net
+$HOME/Library/Containers/com.docker.docker/Data/log/vm/console.log.20261222-083035.128:142:memoryMiB":8192,"net
+$HOME/Library/Containers/com.docker.docker/Data/log/vm/console.log.20261222-153900.145:264:memoryMiB":8192,"net
+$HOME/Library/Containers/com.docker.docker/Data/log/vm/console.log.20261222-165014.137:151:memoryMiB":8192,"net
+$HOME/Library/Containers/com.docker.docker/Data/log/vm/console.log.20261222-085707.421:212:memoryMiB":8192,"net
+$HOME/Library/Containers/com.docker.docker/Data/log/vm/console.log.20261222-020434.624:166:memoryMiB":8192,"net
+$HOME/Library/Containers/com.docker.docker/Data/log/vm/console.log.20261221-100337.064:254:memoryMiB":8192,"net

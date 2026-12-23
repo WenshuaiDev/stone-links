@@ -1,0 +1,44 @@
+set -eu
+export STONE_ENV=verify STONE_DB=stone_test SITE_ORIGIN=https://web STONE_TAG=slrbacmain2-base
+PROJECT="slcheck-$(date +%s)-$$-rebind"
+MODE=verify
+OVERLAY=deploy/check.yaml
+. ./tools/stack.sh
+assert_fresh
+export EVIDENCE_DIR="$S/rebind/$1"
+mkdir "$EVIDENCE_DIR"
+trap 'compose --profile tests --profile maintenance down -v --remove-orphans' EXIT
+database_up
+bootstrap_fixture
+d=server/tests/fixtures
+prefix=${SUPPLEMENT_TAG:-slrbacmain1}
+base_tag="$prefix-base"
+docker run --rm --network none -v "${PROJECT}_app-secrets:/app" -v "${PROJECT}_catalog-secrets:/catalog" -v "${PROJECT}_fixtures:/fixture" golang:1.25.5-bookworm sh -ec '
+ umask 077
+ for issuer in partner_one partner_two partner_twin;do
+   openssl rand -hex 32 > /fixture/$issuer
+   for path in /app /catalog;do cp /fixture/$issuer "$path/$issuer";chown 65532:65532 "$path/$issuer";done
+ done'
+sql < "$d/assembly/migration.sql"
+setup_a(){
+ sql < "$d/a/migration.sql"
+ sql -c "insert into sample_a.records(id,name,category_id,owner_id,created_at) select 'A'||n,'记录'||n,'X','owner',now() from generate_series(1,5)n on conflict do nothing"
+}
+replace_server(){
+ compose stop server web
+ export STONE_TAG="$1"
+ compose run -T --rm --no-deps catalog
+}
+cp "$S/rebind/check.mjs" "$EVIDENCE_DIR"/
+setup_a
+sql < "$d/b/migration.sql"
+replace_server slrbacmain2-extensions-both
+compose up -d --no-build server web
+ready
+harness node /evidence/check.mjs role
+replace_server slrbacmain2-base
+sql -c 'drop schema sample_a cascade; drop schema sample_b cascade; drop schema fixture_apps cascade'
+compose up -d --no-build --force-recreate server web
+ready
+harness node /evidence/check.mjs retired
+sql -c 'select request_id,client_request_id,action,result,version_before,version_after,batch_id from audit_logs order by occurred_at' > "$EVIDENCE_DIR/events.txt"

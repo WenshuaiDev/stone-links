@@ -1,0 +1,8 @@
+Prior aborted and preparatory project names cross-checked 44
+ps owned resources remaining 0
+volume owned resources remaining 0
+network owned resources remaining 0
+Projects checked 23 sl-dev-1797933046-40961-a, sl-dev-1797933046-40961-b, slcheck-1797932822-39764-integration, slcheck-1797932850-39976-contract, slcheck-1797932855-40027-security, slcheck-1797932860-40082-boundaries, slcheck-1797932894-40223-chromium, slcheck-1797932946-40344-webkit, slcheck-1797933023-40601-operations, slcheck-1797933061-41210-performance, slmanual-1797932577-37434, slrev-1797932528-36316, slrev-1797932528-36336, slrev-1797932533-36441, slrev-1797932539-36557, slrev-1797932543-36663, slrev-1797932558-37036, slrev-1797932585-37751, slrev-1797932599-37857, slrev-1797932603-37917, slrev-1797932620-38108, slrev-1797932635-38315, slrev-doc-1797932546-36757
+Independent logs and records scanned 94
+141 released files matched including mode. No .env, OpenAPI, private keys, credential-bearing DSNs or stored password digests detected.
+Temporary deployment certificate and environment removed

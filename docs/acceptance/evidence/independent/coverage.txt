@@ -1,0 +1,102 @@
+第 12 章 100 个不同编号。逐行核对主验的身份、子情景、预期、实测及证据位置。下表为 F09 填写前已复核的 99 行。
+独立验收者 acceptance_reviewer，复核同一冻结清单，所列文件为本次独立运行的归档路径，非主验结果。测试名定位 Go 输出。多项场景合并在同一测试时，按用例编号核对测试断言。
+编号 | 主验证据链接数 | 独立复验结果 | 独立复核依据
+G01 | 1 | 通过 | manual.txt
+G02 | 4 | 通过 | out/operations/ops-http.txt out/test.txt [TestG02DefaultsAndNegativeControls]
+G03 | 4 | 通过 | out/check-generated.txt out/build.txt layers.txt
+G04 | 1 | 通过 | out/check-generated.txt review.txt
+G05 | 1 | 通过 | out/test.txt [TestG05S11PrincipalAndClock、TestG05ModuleBoundaries]
+G06 | 4 | 通过 | manual.txt out/integration/go.txt [TestG06MigrateTwice]
+G07 | 1 | 通过 | out/integration/go.txt [TestG07StorageConstraintsAndS12AppendOnly]
+G08 | 1 | 通过 | out/test-e2e.txt
+C01 | 3 | 通过 | out/test-contract.txt out/contract/contract.ndjson out/contract/audit.txt
+C02 | 2 | 通过 | out/test-contract.txt out/contract/contract.ndjson out/contract/service.txt out/test.txt [TestC02C03C04C09HTTP]
+C03 | 2 | 通过 | out/test-contract.txt out/contract/contract.ndjson out/contract/service.txt out/test.txt [TestC02C03C04C09HTTP]
+C04 | 2 | 通过 | out/test-contract.txt out/contract/contract.ndjson out/contract/service.txt out/test.txt [TestC02C03C04C09HTTP]
+C05 | 2 | 通过 | out/test-contract.txt out/contract/contract.ndjson out/contract/service.txt
+C06 | 2 | 通过 | out/test-contract.txt out/contract/contract.ndjson out/contract/service.txt out/integration/go.txt [TestU06U07U08ProfileAndC06C08]
+C07 | 2 | 通过 | out/test-contract.txt out/contract/contract.ndjson out/contract/service.txt
+C08 | 3 | 通过 | out/test-contract.txt out/contract/contract.ndjson out/contract/service.txt out/integration/go.txt [TestU06U07U08ProfileAndC06C08]
+C09 | 4 | 通过 | out/test-contract.txt out/contract/contract.ndjson out/contract/service.txt out/test.txt [TestC02C03C04C09HTTP]
+C10 | 5 | 通过 | out/test.txt out/chromium/browser-errors.ndjson out/webkit/browser-errors.ndjson
+A01 | 4 | 通过 | manual.txt publish.txt out/test-e2e.txt out/integration/go.txt [TestA01BootstrapRace]
+A02 | 3 | 通过 | manual.txt publish.txt out/test-e2e.txt out/integration/go.txt [TestA02Recovery]
+A03 | 4 | 通过 | out/test.txt out/test-e2e.txt out/integration/go.txt [TestA03PasswordPolicyAllEntries]
+A04 | 4 | 通过 | out/chromium/browser-audit.ndjson out/webkit/browser-audit.ndjson out/chromium/browser-versions.ndjson out/webkit/browser-versions.ndjson out/integration/go.txt [TestA04A05A09A10SessionsAndEvents]
+A05 | 2 | 通过 | probes/results.ndjson out/chromium/browser-audit.ndjson out/webkit/browser-audit.ndjson out/integration/go.txt [TestA04A05A09A10SessionsAndEvents]
+A06 | 1 | 通过 | out/integration/go.txt [TestA06A08LoginWindow]
+A07 | 3 | 通过 | quotas/first.ndjson quotas/other.ndjson quotas.txt out/integration/go.txt [TestA07IPQuotas]
+A08 | 1 | 通过 | out/integration/go.txt [TestA06A08LoginWindow]
+A09 | 5 | 通过 | probes/results.ndjson out/chromium/browser-audit.ndjson out/webkit/browser-audit.ndjson out/integration/go.txt [TestA04A05A09A10SessionsAndEvents]
+A10 | 5 | 通过 | probes/results.ndjson out/chromium/browser-audit.ndjson out/webkit/browser-audit.ndjson out/integration/go.txt [TestA04A05A09A10SessionsAndEvents]
+A11 | 4 | 通过 | out/chromium/browser-audit.ndjson out/webkit/browser-audit.ndjson out/chromium/browser-versions.ndjson out/webkit/browser-versions.ndjson out/integration/go.txt [TestA11A12ChangePassword]
+A12 | 1 | 通过 | out/integration/go.txt [TestA11A12ChangePassword]
+A13 | 1 | 通过 | out/integration/go.txt [TestA13A14SessionBoundaries、TestA13RealShortIdleAndMissingExpiry]
+A14 | 1 | 通过 | concurrent/results.ndjson out/integration/go.txt [TestA13A14SessionBoundaries]
+Q01 | 2 | 通过 | out/boundaries/boundaries.ndjson out/integration/go.txt [TestQ01ToQ05D2]
+Q02 | 3 | 通过 | out/boundaries/boundaries.ndjson out/integration/go.txt [TestQ01ToQ05D2]
+Q03 | 5 | 通过 | out/boundaries/boundaries.ndjson out/integration/go.txt [TestQ01ToQ05D2]
+Q04 | 3 | 通过 | out/boundaries/boundaries.ndjson out/integration/go.txt [TestQ01ToQ05D2]
+Q05 | 2 | 通过 | out/contract/contract.ndjson out/integration/go.txt [TestQ01ToQ05D2]
+Q06 | 3 | 通过 | out/chromium/browser-steps.ndjson out/webkit/browser-steps.ndjson q06/results.ndjson pageTwo/results.ndjson
+Q07 | 2 | 通过 | out/chromium/browser-steps.ndjson out/webkit/browser-steps.ndjson
+U01 | 4 | 通过 | out/chromium/browser-versions.ndjson out/webkit/browser-versions.ndjson out/chromium/browser-audit.ndjson out/webkit/browser-audit.ndjson out/integration/go.txt [TestU01U02U03U05Users]
+U02 | 3 | 通过 | fieldPairs/checks.ndjson out/test.txt [TestFields、TestDisplayNameVisibility] out/integration/go.txt [TestU01U02U03U05Users、TestU02InvisibleDisplayNames]
+U03 | 4 | 通过 | out/chromium/browser-versions.ndjson out/webkit/browser-versions.ndjson out/chromium/browser-audit.ndjson out/webkit/browser-audit.ndjson out/integration/go.txt [TestU01U02U03U05Users]
+U04 | 2 | 通过 | out/boundaries/boundaries.ndjson out/integration/go.txt [TestU04GrantBoundaries]
+U05 | 3 | 通过 | out/chromium/browser-versions.ndjson out/webkit/browser-versions.ndjson out/chromium/browser-audit.ndjson out/webkit/browser-audit.ndjson out/integration/go.txt [TestU01U02U03U05Users]
+U06 | 4 | 通过 | probes/results.ndjson out/chromium/browser-steps.ndjson out/webkit/browser-steps.ndjson out/integration/go.txt [TestU06U07U08ProfileAndC06C08]
+U07 | 4 | 通过 | fieldPairs/checks.ndjson out/integration/go.txt [TestU06U07U08ProfileAndC06C08]
+U08 | 3 | 通过 | out/boundaries/boundaries.ndjson out/integration/go.txt [TestU06U07U08ProfileAndC06C08]
+U09 | 4 | 通过 | out/chromium/browser-versions.ndjson out/webkit/browser-versions.ndjson out/chromium/browser-audit.ndjson out/webkit/browser-audit.ndjson out/integration/go.txt [TestU09U10U11StatusAndRoles]
+U10 | 1 | 通过 | out/integration/go.txt [TestU09U10U11StatusAndRoles]
+U11 | 4 | 通过 | out/chromium/browser-versions.ndjson out/webkit/browser-versions.ndjson out/chromium/browser-audit.ndjson out/webkit/browser-audit.ndjson out/integration/go.txt [TestU09U10U11StatusAndRoles]
+U12 | 6 | 通过 | out/test.txt [TestVersionAndLastAdmin] out/integration/go.txt [TestU12S01S02S03S11Authorization]
+U13 | 4 | 通过 | out/chromium/browser-versions.ndjson out/webkit/browser-versions.ndjson out/chromium/browser-audit.ndjson out/webkit/browser-audit.ndjson out/integration/go.txt [TestU13U14U15U16ResetAndRevocation]
+U14 | 4 | 通过 | out/integration/go.txt [TestU13U14U15U16ResetAndRevocation]
+U15 | 4 | 通过 | out/chromium/browser-versions.ndjson out/webkit/browser-versions.ndjson out/chromium/browser-audit.ndjson out/webkit/browser-audit.ndjson out/integration/go.txt [TestU13U14U15U16ResetAndRevocation]
+U16 | 5 | 通过 | out/security/service.txt out/chromium/browser-results.ndjson out/webkit/browser-results.ndjson out/integration/go.txt [TestU13U14U15U16ResetAndRevocation]
+S01 | 2 | 通过 | out/test-contract.txt out/security/service.txt out/security/audit.txt out/integration/go.txt [TestU12S01S02S03S11Authorization]
+S02 | 2 | 通过 | out/test-contract.txt out/security/service.txt out/security/audit.txt out/integration/go.txt [TestU12S01S02S03S11Authorization]
+S03 | 2 | 通过 | out/test-contract.txt out/security/service.txt out/security/audit.txt out/integration/go.txt [TestU12S01S02S03S11Authorization]
+S04 | 2 | 通过 | out/test-contract.txt out/security/service.txt out/security/audit.txt
+S05 | 4 | 通过 | out/test-contract.txt out/security/service.txt out/security/audit.txt
+S06 | 6 | 通过 | probes/results.ndjson out/security/service.txt out/test-contract.txt
+S07 | 5 | 通过 | probes/results.ndjson out/security/service.txt out/test-contract.txt out/integration/go.txt [TestS07S08S12SecretBoundaries]
+S08 | 10 | 通过 | probes/results.ndjson out/security/service.txt out/test-contract.txt out/integration/go.txt [TestS07S08S12SecretBoundaries]
+S09 | 4 | 通过 | out/test-contract.txt out/security/service.txt out/security/audit.txt
+S10 | 6 | 通过 | out/test-contract.txt out/security/service.txt out/security/audit.txt
+S11 | 2 | 通过 | out/test.txt [TestG05S11PrincipalAndClock] out/integration/go.txt [TestU12S01S02S03S11Authorization]
+S12 | 6 | 通过 | probes/results.ndjson out/security/service.txt out/test-contract.txt out/integration/go.txt [TestS07S08S12SecretBoundaries、TestS12AuditTrail、TestG07StorageConstraintsAndS12AppendOnly]
+X01 | 3 | 通过 | out/security/service.txt out/security/audit.txt out/integration/go.txt [TestX01UniqueCreate]
+X02 | 1 | 通过 | probes/results.ndjson out/integration/go.txt [TestX02SameVersion]
+X03 | 1 | 通过 | out/integration/go.txt [TestX03AdminGuard]
+X04 | 1 | 通过 | out/integration/go.txt [TestX04Reauthorization]
+X05 | 1 | 通过 | out/integration/go.txt [TestX05GrantRace]
+X06 | 1 | 通过 | out/integration/go.txt [TestX06LoginRecheck]
+X07 | 1 | 通过 | out/integration/go.txt [TestX07NoSessionResurrection]
+X08 | 1 | 通过 | probes/results.ndjson out/integration/go.txt [TestX08Rollback]
+X09 | 3 | 通过 | out/operations/ops-http.txt out/integration/go.txt [TestX09RedisTimeoutAndNoEviction]
+X10 | 3 | 通过 | out/operations/ops-http.txt out/integration/go.txt [TestX10LoginDependencyFailures、TestX10X11LostCommitReplyNoAutomaticReplay]
+X11 | 5 | 通过 | out/chromium/browser-stream.ndjson out/webkit/browser-stream.ndjson out/chromium/browser-steps.ndjson out/webkit/browser-steps.ndjson out/integration/go.txt [TestX10X11LostCommitReplyNoAutomaticReplay]
+X12 | 3 | 通过 | out/chromium/browser-steps.ndjson out/webkit/browser-steps.ndjson out/integration/go.txt [TestX12Snapshot]
+W01 | 3 | 通过 | out/chromium/browser-steps.ndjson out/webkit/browser-steps.ndjson out/chromium/browser-results.ndjson out/webkit/browser-results.ndjson
+W02 | 3 | 通过 | out/chromium/browser-steps.ndjson out/webkit/browser-steps.ndjson out/chromium/browser-results.ndjson out/webkit/browser-results.ndjson
+W03 | 2 | 通过 | out/chromium/browser-steps.ndjson out/webkit/browser-steps.ndjson out/chromium/browser-results.ndjson out/webkit/browser-results.ndjson
+W04 | 3 | 通过 | out/chromium/browser-steps.ndjson out/webkit/browser-steps.ndjson out/chromium/browser-results.ndjson out/webkit/browser-results.ndjson
+W05 | 2 | 通过 | out/chromium/browser-steps.ndjson out/webkit/browser-steps.ndjson concurrent/results.ndjson
+W06 | 2 | 通过 | out/chromium/browser-steps.ndjson out/webkit/browser-steps.ndjson out/chromium/browser-results.ndjson out/webkit/browser-results.ndjson
+W07 | 3 | 通过 | out/chromium/browser-steps.ndjson out/webkit/browser-steps.ndjson clockLogout/results.ndjson logout/results.ndjson concurrent/results.ndjson
+W08 | 4 | 通过 | out/chromium/browser-steps.ndjson out/webkit/browser-steps.ndjson history/results.ndjson nativeChromium/results.ndjson nativeWebkit/results.ndjson
+W09 | 5 | 通过 | out/chromium/browser-errors.ndjson out/webkit/browser-errors.ndjson out/chromium/browser-steps.ndjson out/webkit/browser-steps.ndjson
+W10 | 3 | 通过 | out/chromium/browser-steps.ndjson out/webkit/browser-steps.ndjson out/chromium/browser-results.ndjson out/webkit/browser-results.ndjson pageTwo/results.ndjson
+W11 | 2 | 通过 | out/chromium/browser-steps.ndjson out/webkit/browser-steps.ndjson out/chromium/browser-results.ndjson out/webkit/browser-results.ndjson
+W12 | 3 | 通过 | out/chromium/browser-steps.ndjson out/webkit/browser-steps.ndjson concurrent/results.ndjson
+F01 | 2 | 通过 | verify.txt review.txt
+F02 | 6 | 通过 | publish.txt out/build.txt out/operations/ops-http.txt
+F03 | 5 | 通过 | out/chromium/browser-steps.ndjson out/webkit/browser-steps.ndjson out/chromium/browser-versions.ndjson out/webkit/browser-versions.ndjson out/chromium/browser-audit.ndjson out/webkit/browser-audit.ndjson out/chromium/browser-results.ndjson out/webkit/browser-results.ndjson
+F04 | 1 | 通过 | out/performance/performance.json out/test-performance.txt
+F05 | 2 | 通过 | out/operations/ops-http.txt out/test-e2e.txt
+F06 | 2 | 通过 | out/operations/ops-http.txt out/test-e2e.txt
+F07 | 3 | 通过 | out/integration/go.txt [TestF07CleanupAndAudit、TestF07AuditFallback]
+F08 | 5 | 通过 | out/operations/ops-http.txt out/operations/outage-metrics.txt layers.txt

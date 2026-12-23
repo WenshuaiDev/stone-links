@@ -1,0 +1,120 @@
+{"which":"chromium","mode":"installed","stage":"admin","path":"/api/v2/auth/me","status":401,"request":"1a706987-d754-46a2-ad4c-4cada6728f8c"}
+{"which":"chromium","mode":"installed","stage":"admin","path":"/api/v2/auth/login","status":200,"request":"4d7db424-42e0-46a8-8047-ade55c3e870e","operation":"927ae03f-c28c-4189-a6e3-72e5ff17b6c8"}
+{"which":"chromium","mode":"installed","stage":"baseline denial","url":"/api/sample_a/v1/records","status":403,"request":"4e641683-3f95-43a3-936b-6a526f3eeadc"}
+{"which":"chromium","mode":"installed","stage":"select target","path":"/api/v2/auth/me","status":200,"request":"ad3e7442-7296-4c9b-a98c-dfff63cab5f5"}
+{"which":"chromium","mode":"installed","stage":"select target","path":"/api/v2/grant-subjects","status":200,"request":"0386d0a3-a382-4ebf-b985-4b09f9d7d7c7"}
+{"which":"chromium","mode":"installed","stage":"select target","path":"/api/v2/roles","status":200,"request":"ffb9c6aa-71f7-4b08-8007-269de3b15007"}
+{"which":"chromium","mode":"installed","stage":"select target","path":"/api/v2/roles/d855d993-447f-40fa-acb5-b1958d8d20b7/permissions","status":200,"request":"31f2c9d3-7b79-4214-8c72-fccde25943cb"}
+{"which":"chromium","mode":"installed","stage":"select target","path":"/api/v2/scope-definitions","status":200,"request":"d02a7ce1-cd3b-4c62-99e6-1c2998db9d0a"}
+{"which":"chromium","mode":"installed","stage":"select target","path":"/api/v2/scope-definitions/sample_a.record.by_id/options","status":200,"request":"8e87e39c-366c-47a0-9cb9-01ba89623fed"}
+{"which":"chromium","mode":"installed","stage":"select target","path":"/api/v2/scope-definitions/sample_a.record.by_id/options","status":200,"request":"418db699-7f6c-49be-8e2e-086d3fde6e23"}
+{"which":"chromium","mode":"installed","stage":"cancel preview","path":"/api/v2/scope-definitions/sample_a.record.by_id/validate","status":200,"request":"72fd2926-cd7c-48f3-9f2f-b4dd51ae7575","operation":"48d39484-9f27-4caf-8395-ce4f99a13be1"}
+{"which":"chromium","mode":"installed","stage":"cancel preview","path":"/api/v2/authorization/preview","status":200,"request":"550ac208-e765-4e32-8f0d-0ed435ecf61e","operation":"bad8f40e-b2e3-4f72-a72b-23e5b3aa9d5e"}
+{"which":"chromium","mode":"installed","stage":"create real grant","path":"/api/v2/scope-definitions/sample_a.record.by_id/validate","status":200,"request":"71bb21cb-51a1-4c8f-a4a1-f29a7dd14a21","operation":"6df405c2-e862-43be-a555-23ca3cf07603"}
+{"which":"chromium","mode":"installed","stage":"create real grant","path":"/api/v2/authorization/preview","status":200,"request":"be3d1f0d-704b-43ab-954d-f43888a64aeb","operation":"708c4a07-01bb-49dc-a00b-f1deeddf04ec"}
+{"which":"chromium","mode":"installed","stage":"create real grant","path":"/api/v2/auth/me","status":200,"request":"5182c9c5-7ca6-4c8d-9827-00dfda249fbe"}
+{"which":"chromium","mode":"installed","stage":"create real grant","path":"/api/v2/grants","status":200,"request":"e41bf7ad-766a-4d66-a2db-02473a8772f1","operation":"bc25419f-5aec-4664-95c8-19cf3140aa8b"}
+{"which":"chromium","mode":"installed","stage":"create real grant","path":"/api/v2/auth/me","status":200,"request":"2321f5f2-216d-4705-9b85-f1e284fcb669"}
+{"which":"chromium","mode":"installed","stage":"create real grant","url":"/api/sample_a/v1/records","status":200,"request":"215767f3-3520-4f62-bbc6-7aa26640749e","total":"1","ids":["A3"]}
+{"which":"chromium","mode":"installed","stage":"create real grant","request":"9865c860-948c-42f3-bd97-9f2b1e619b6f","decision":"INSPECTION_DECISION_ALLOW","sources":["bc836505-8493-4715-a7e0-90f2d2ef9608"]}
+{"which":"chromium","mode":"installed","stage":"revoke","path":"/api/v2/grants/bc836505-8493-4715-a7e0-90f2d2ef9608","status":200,"request":"6c188251-f9c0-4635-964a-b2d8bc64ba69"}
+{"which":"chromium","mode":"installed","stage":"revoke","path":"/api/v2/authorization/audits","status":200,"request":"fb96a361-2e7e-4e53-b539-9c93a56fc480"}
+{"which":"chromium","mode":"installed","stage":"revoke","path":"/api/v2/authorization/effective-permissions","status":200,"request":"4cf44a00-99a6-4bc0-90b3-ea5f01cfc6fc"}
+{"which":"chromium","mode":"installed","stage":"revoke","path":"/api/v2/authorization/preview","status":200,"request":"15b95f94-e9e9-4e8b-8e50-8cb6bcb28ff8","operation":"808a3c84-d750-478d-8e41-3e66dd89b70d"}
+{"which":"chromium","mode":"installed","stage":"revoke","path":"/api/v2/auth/me","status":200,"request":"b2343f9f-1954-49bf-8a25-a69cb43d08dc"}
+{"which":"chromium","mode":"installed","stage":"revoke","path":"/api/v2/grants/bc836505-8493-4715-a7e0-90f2d2ef9608/revoke","status":200,"request":"1bda1bec-46d3-4b54-a1e5-bd0308aecd86","operation":"77a99c10-206f-4e88-92d7-f97cf154aec3"}
+{"which":"chromium","mode":"installed","stage":"revoke","path":"/api/v2/authorization/audits","status":200,"request":"a5110718-e673-49ba-b784-495808a2b624"}
+{"which":"chromium","mode":"installed","stage":"revoke","path":"/api/v2/authorization/effective-permissions","status":200,"request":"977e28b7-2029-488c-b9bb-562658463ee3"}
+{"which":"chromium","mode":"installed","stage":"revoke","path":"/api/v2/grants/bc836505-8493-4715-a7e0-90f2d2ef9608","status":200,"request":"c39ede2d-8e55-4888-a2d0-46b61e4cdf6a"}
+{"which":"chromium","mode":"installed","stage":"revoke","path":"/api/v2/auth/me","status":200,"request":"e11cdd05-8f49-4a74-8920-47f4af8cb9ed"}
+{"which":"chromium","mode":"installed","stage":"revoke","url":"/api/sample_a/v1/records","status":403,"request":"59e5d15f-b389-42bc-8605-e73362b554e0"}
+{"which":"chromium","mode":"installed","stage":"revoke","path":"/api/v2/grants/bc836505-8493-4715-a7e0-90f2d2ef9608","status":200,"request":"20d8a203-7b78-475e-8401-9181905d7c0e"}
+{"which":"chromium","mode":"installed","stage":"revoke","request":"9ff0f551-980e-4923-80f7-5a53cc4d7538","decision":"INSPECTION_DECISION_DENY","sources":[]}
+{"which":"chromium","mode":"installed","stage":"revoke","path":"/api/v2/authorization/effective-permissions","status":200,"request":"d0ff690b-20f5-47a4-bf84-7183c2c29a2e"}
+{"which":"chromium","mode":"installed","stage":"revoke","path":"/api/v2/authorization/audits","status":200,"request":"9c8f3339-27a9-4374-a824-657fc8e0d6ab"}
+{"which":"chromium","mode":"installed","stage":"revoke","url":"/api/sample_a/v1/records","status":200,"request":"9c481fb6-3aed-41f6-878f-091ae25e1bf8","total":"1","ids":["A3"]}
+{"which":"chromium","mode":"installed","stage":"revoke","request":"921f3a0d-a20c-4c6d-9eaa-08743e3448c6","decision":"INSPECTION_DECISION_ALLOW","sources":["7e59d72c-ea38-4fc3-a10f-f3cd408b8c8f"]}
+{"which":"chromium","mode":"installed","stage":"filter","path":"/api/v2/auth/me","status":200,"request":"e6b942bd-5874-4f0c-a536-7892a1e56e6b"}
+{"which":"chromium","mode":"installed","stage":"filter","path":"/api/v2/roles","status":200,"request":"1cb87df5-e658-4599-9c74-d449d766ea93"}
+{"which":"chromium","mode":"installed","stage":"filter","path":"/api/v2/roles","status":200,"request":"dcf9d13c-3617-44d8-be79-631f6baf7724"}
+{"which":"chromium","mode":"installed","stage":"filter","path":"/api/v2/roles","status":200,"request":"56b947db-d469-4234-a2f6-ef4eb9479aad"}
+{"which":"chromium","mode":"installed","stage":"filter","path":"/api/v2/roles/d855d993-447f-40fa-acb5-b1958d8d20b7/permissions","status":200,"request":"57422c64-290e-4da7-8b35-cd4749b54dcc"}
+{"which":"chromium","mode":"installed","stage":"filter","path":"/api/v2/permissions","status":200,"request":"9150dbc4-7d69-4501-96c9-f13d3ace9804"}
+{"which":"chromium","mode":"installed","stage":"filter","path":"/api/v2/permissions","status":200,"request":"761f7bcf-988f-4267-b9cd-0be4abda3a24"}
+{"which":"chromium","mode":"installed","stage":"linked grants","path":"/api/v2/grants","status":200,"request":"0fe51197-0581-4f8b-8857-5c03a9955cfe"}
+{"which":"chromium","mode":"installed","stage":"linked grants","members":1,"links":2}
+{"which":"chromium","mode":"installed","stage":"linked grants","conclusion":"pass","cases":"UI02 UI03 EX12","filters":true}
+{"which":"webkit","mode":"installed","stage":"admin","path":"/api/v2/auth/me","status":401,"request":"19fbaf3e-a25f-4c67-9b89-1652209f899a"}
+{"which":"webkit","mode":"installed","stage":"admin","path":"/api/v2/auth/login","status":200,"request":"c7215835-12b0-4fd4-887f-cba6c89c038a","operation":"5c93266c-8d44-4f33-9417-fecef426f0c7"}
+{"which":"webkit","mode":"installed","stage":"baseline denial","url":"/api/sample_a/v1/records","status":403,"request":"57ba2f96-de15-473d-a7af-ba853940e0fd"}
+{"which":"webkit","mode":"installed","stage":"select target","path":"/api/v2/auth/me","status":200,"request":"a571dd3d-c4a9-4c6c-9a15-980c4a45ccec"}
+{"which":"webkit","mode":"installed","stage":"select target","path":"/api/v2/grant-subjects","status":200,"request":"21da5c83-d850-41ed-b94c-aef7bba5b05f"}
+{"which":"webkit","mode":"installed","stage":"select target","path":"/api/v2/roles","status":200,"request":"e862488c-03a9-42da-9de8-a30bc8056995"}
+{"which":"webkit","mode":"installed","stage":"select target","path":"/api/v2/roles/d855d993-447f-40fa-acb5-b1958d8d20b7/permissions","status":200,"request":"ad7d280c-c88c-4c5b-b374-dda0e420989b"}
+{"which":"webkit","mode":"installed","stage":"select target","path":"/api/v2/scope-definitions","status":200,"request":"b64a4467-b2d9-4762-a08c-328fb319f817"}
+{"which":"webkit","mode":"installed","stage":"select target","path":"/api/v2/scope-definitions/sample_a.record.by_id/options","status":200,"request":"ca6f2c10-c62f-48e3-b2c8-0de5917b7e16"}
+{"which":"webkit","mode":"installed","stage":"select target","path":"/api/v2/scope-definitions/sample_a.record.by_id/options","status":200,"request":"dd7ac92a-968e-4038-ad04-b1e62ec477ef"}
+{"which":"webkit","mode":"installed","stage":"cancel preview","path":"/api/v2/scope-definitions/sample_a.record.by_id/validate","status":200,"request":"4abb9f5d-8329-4cfe-8038-487fed5dd9f0","operation":"d3f3d2c0-4eb8-447d-9b77-30cf0e2b2800"}
+{"which":"webkit","mode":"installed","stage":"cancel preview","path":"/api/v2/authorization/preview","status":200,"request":"124054c7-a544-42a6-8e71-2e1c40250b0a","operation":"b52b27f3-4883-4d7b-a85f-fab52b29967d"}
+{"which":"webkit","mode":"installed","stage":"create real grant","path":"/api/v2/scope-definitions/sample_a.record.by_id/validate","status":200,"request":"0de08365-ae4f-4353-b747-35c931911aaf","operation":"650a7d86-73d2-4066-b896-d060654b7fe5"}
+{"which":"webkit","mode":"installed","stage":"create real grant","path":"/api/v2/authorization/preview","status":200,"request":"5dd18a0e-4588-4133-9b07-07a966c7fd79","operation":"d780c3f3-72fe-4e11-8d11-3667ac4f5d83"}
+{"which":"webkit","mode":"installed","stage":"create real grant","path":"/api/v2/auth/me","status":200,"request":"ff71721e-7b06-4ba6-95b3-723e07f110e6"}
+{"which":"webkit","mode":"installed","stage":"create real grant","path":"/api/v2/grants","status":200,"request":"79b8b47a-0ee0-46a3-9724-90f1d321278a","operation":"03cdcdce-3dfb-41d7-8f92-4e8e02daecce"}
+{"which":"webkit","mode":"installed","stage":"create real grant","path":"/api/v2/grants/dfeed6c1-e94b-466c-97be-010cef3d8527","status":200,"request":"afb191ee-642b-41b7-90a1-6dfae8b86717"}
+{"which":"webkit","mode":"installed","stage":"create real grant","path":"/api/v2/auth/me","status":200,"request":"d8024228-6bc5-4b23-a73a-4992cc483759"}
+{"which":"webkit","mode":"installed","stage":"create real grant","url":"/api/sample_a/v1/records","status":200,"request":"0e0564c9-5b6d-4f98-a4a1-bd63a250e134","total":"1","ids":["A3"]}
+{"which":"webkit","mode":"installed","stage":"create real grant","path":"/api/v2/grants/dfeed6c1-e94b-466c-97be-010cef3d8527","status":200,"request":"477089ed-1023-4a16-ac00-6816e34ea632"}
+{"which":"webkit","mode":"installed","stage":"create real grant","request":"9fc0c8ef-58c9-4a57-b235-128a14ba0e50","decision":"INSPECTION_DECISION_ALLOW","sources":["dfeed6c1-e94b-466c-97be-010cef3d8527"]}
+{"which":"webkit","mode":"installed","stage":"revoke","path":"/api/v2/authorization/audits","status":200,"request":"f89c0a7a-5115-4bc6-a00d-a11810816fa3"}
+{"which":"webkit","mode":"installed","stage":"revoke","path":"/api/v2/authorization/effective-permissions","status":200,"request":"3da3faaa-6584-45c9-a19c-c4a4f58c7d5d"}
+{"which":"webkit","mode":"installed","stage":"revoke","path":"/api/v2/authorization/preview","status":200,"request":"f2f7d9c1-cd6f-416d-8a08-0c74db9fc725","operation":"414e3e05-d755-40a6-a374-c9701fff1ea2"}
+{"which":"webkit","mode":"installed","stage":"revoke","path":"/api/v2/auth/me","status":200,"request":"e9223fbc-ccb9-496a-8348-3f8ed45b065e"}
+{"which":"webkit","mode":"installed","stage":"revoke","path":"/api/v2/grants/dfeed6c1-e94b-466c-97be-010cef3d8527/revoke","status":200,"request":"082a428f-524f-47f0-84a5-3cb5dc6a8f90","operation":"ab781a82-2c8b-4a61-a748-df4accc10081"}
+{"which":"webkit","mode":"installed","stage":"revoke","path":"/api/v2/authorization/audits","status":200,"request":"3f0dd551-3ffe-4072-8e80-d82b59016256"}
+{"which":"webkit","mode":"installed","stage":"revoke","path":"/api/v2/authorization/effective-permissions","status":200,"request":"f0c04218-a658-450f-88d2-2990ae1ba63a"}
+{"which":"webkit","mode":"installed","stage":"revoke","path":"/api/v2/grants/dfeed6c1-e94b-466c-97be-010cef3d8527","status":200,"request":"e83b4893-0122-497d-9472-97a45317b62b"}
+{"which":"webkit","mode":"installed","stage":"revoke","path":"/api/v2/auth/me","status":200,"request":"a6495753-5247-42a0-a619-102d19efbee2"}
+{"which":"webkit","mode":"installed","stage":"revoke","path":"/api/v2/grants/dfeed6c1-e94b-466c-97be-010cef3d8527","status":200,"request":"e1b13fe2-8b15-4ece-b689-23699665b783"}
+{"which":"webkit","mode":"installed","stage":"revoke","path":"/api/v2/authorization/effective-permissions","status":200,"request":"eff67c0a-9f43-4edb-a1e1-9db0ab349d2f"}
+{"which":"webkit","mode":"installed","stage":"revoke","path":"/api/v2/authorization/audits","status":200,"request":"a2ebe678-3c43-4a6e-96a2-32745b987a47"}
+{"which":"webkit","mode":"installed","stage":"revoke","url":"/api/sample_a/v1/records","status":403,"request":"4c20aad0-5769-407f-9a4a-f60a9af89ddd"}
+{"which":"webkit","mode":"installed","stage":"revoke","request":"27efd72c-9b35-4c1b-b955-4b4a9c9e11d0","decision":"INSPECTION_DECISION_DENY","sources":[]}
+{"which":"webkit","mode":"installed","stage":"revoke","url":"/api/sample_a/v1/records","status":200,"request":"c690d309-93b0-4aa4-bc4a-fda85fab8551","total":"1","ids":["A3"]}
+{"which":"webkit","mode":"installed","stage":"revoke","request":"b24e8686-f3e5-4104-8770-0db3fea89e6d","decision":"INSPECTION_DECISION_ALLOW","sources":["f0183e98-372a-4010-aa4d-b09fd6592d62"]}
+{"which":"webkit","mode":"installed","stage":"filter","path":"/api/v2/auth/me","status":200,"request":"23221726-b712-422d-8a48-bf74a7f2acc3"}
+{"which":"webkit","mode":"installed","stage":"filter","path":"/api/v2/roles","status":200,"request":"e280b884-884a-4351-b3d6-6c75c33629db"}
+{"which":"webkit","mode":"installed","stage":"filter","path":"/api/v2/roles","status":200,"request":"a51d39a2-13d5-4b99-bcc3-3e160d1807fe"}
+{"which":"webkit","mode":"installed","stage":"filter","path":"/api/v2/roles/d855d993-447f-40fa-acb5-b1958d8d20b7/permissions","status":200,"request":"46a8f083-f83d-4bbd-b85f-20533d93162e"}
+{"which":"webkit","mode":"installed","stage":"filter","path":"/api/v2/permissions","status":200,"request":"c80429d1-ea47-4893-b69f-44e0dc49085a"}
+{"which":"webkit","mode":"installed","stage":"filter","path":"/api/v2/permissions","status":200,"request":"fcc10ae7-8e85-4737-b445-30a8cbc31a94"}
+{"which":"webkit","mode":"installed","stage":"linked grants","path":"/api/v2/grants","status":200,"request":"1f2a0421-c0d7-4c70-9727-08760537912c"}
+{"which":"webkit","mode":"installed","stage":"linked grants","members":2,"links":4}
+{"which":"webkit","mode":"installed","stage":"linked grants","path":"/api/v2/roles","status":200,"request":"3ac5c85d-8bc3-4825-aa9d-2a17b21b5e32"}
+{"which":"webkit","mode":"installed","stage":"linked grants","conclusion":"pass","cases":"UI02 UI03 EX12","filters":true}
+{"which":"chromium","mode":"retired","stage":"admin","path":"/api/v2/auth/me","status":401,"request":"97b09e8c-afc8-47ee-921a-ae58ea5816eb"}
+{"which":"chromium","mode":"retired","stage":"admin","path":"/api/v2/auth/login","status":200,"request":"642a7827-b20a-43c3-94f8-b55e1cf006e2","operation":"b29c08ab-d5d5-4727-97f2-b55323051c68"}
+{"which":"chromium","mode":"retired","stage":"after removal","url":"/api/sample_a/v1/records","status":404,"request":"da09293e-8768-404a-a3d2-d8095d560e91"}
+{"which":"chromium","mode":"retired","stage":"filter","path":"/api/v2/auth/me","status":200,"request":"e12a3dff-2644-4eee-b49f-f0487fd4107f"}
+{"which":"chromium","mode":"retired","stage":"filter","path":"/api/v2/roles","status":200,"request":"743a182e-c42a-4f05-ac49-a1a6aedfaec9"}
+{"which":"chromium","mode":"retired","stage":"filter","path":"/api/v2/roles","status":200,"request":"2a820c6a-bf8d-43bc-b50f-ac9667eb6e8d"}
+{"which":"chromium","mode":"retired","stage":"filter","path":"/api/v2/roles","status":200,"request":"5e6fad40-e948-450e-ae0b-eee5df2aae7b"}
+{"which":"chromium","mode":"retired","stage":"filter","path":"/api/v2/roles","status":200,"request":"85e64ba5-a456-4e16-92f2-ed8b5c6e636d"}
+{"which":"chromium","mode":"retired","stage":"filter","path":"/api/v2/roles/d855d993-447f-40fa-acb5-b1958d8d20b7/permissions","status":200,"request":"eac0fe0d-d7fc-4e99-9557-f20b6a734870"}
+{"which":"chromium","mode":"retired","stage":"filter","path":"/api/v2/permissions","status":200,"request":"20f13f6d-bdc5-43fa-8b93-d10ef40c172f"}
+{"which":"chromium","mode":"retired","stage":"linked grants","path":"/api/v2/grants","status":200,"request":"3fbade37-c19e-4853-ba1b-9da9e6624b46"}
+{"which":"chromium","mode":"retired","stage":"linked grants","members":2,"links":4}
+{"which":"chromium","mode":"retired","stage":"linked grants","path":"/api/v2/roles","status":200,"request":"5c510bcb-6b61-47b6-8330-c262ca11604e"}
+{"which":"chromium","mode":"retired","stage":"linked grants","conclusion":"pass","cases":"UI02 UI03 EX12","filters":true}
+{"which":"webkit","mode":"retired","stage":"admin","path":"/api/v2/auth/me","status":401,"request":"a85e27e5-e930-467a-a3e5-95b7197a12cb"}
+{"which":"webkit","mode":"retired","stage":"admin","path":"/api/v2/auth/login","status":200,"request":"70f644e6-bb30-45af-bb6e-0d9c3a7ba47b","operation":"d0f1c56a-b3d5-4e29-b124-cae6d91386a3"}
+{"which":"webkit","mode":"retired","stage":"after removal","url":"/api/sample_a/v1/records","status":404,"request":"3b0cb855-2a5c-4c2c-95e5-ef33844b318f"}
+{"which":"webkit","mode":"retired","stage":"filter","path":"/api/v2/auth/me","status":200,"request":"fd4bea59-8232-4a67-9779-726894634ef1"}
+{"which":"webkit","mode":"retired","stage":"filter","path":"/api/v2/roles","status":200,"request":"583321ff-43a4-4b74-83ae-22d26203c3b6"}
+{"which":"webkit","mode":"retired","stage":"filter","path":"/api/v2/roles","status":200,"request":"0d275407-829c-4d34-afce-40a638e4c4e4"}
+{"which":"webkit","mode":"retired","stage":"filter","path":"/api/v2/roles","status":200,"request":"b23b18e4-b21b-420f-bc0f-b02ae4982733"}
+{"which":"webkit","mode":"retired","stage":"filter","path":"/api/v2/roles/d855d993-447f-40fa-acb5-b1958d8d20b7/permissions","status":200,"request":"318cd822-733a-4998-8186-f5742b31b8d4"}
+{"which":"webkit","mode":"retired","stage":"filter","path":"/api/v2/permissions","status":200,"request":"b2275bae-3c3b-4e69-bdfd-b1e791071f08"}
+{"which":"webkit","mode":"retired","stage":"linked grants","path":"/api/v2/grants","status":200,"request":"5a540ec4-c14a-479c-913c-961b9c00ac9a"}
+{"which":"webkit","mode":"retired","stage":"linked grants","members":2,"links":4}
+{"which":"webkit","mode":"retired","stage":"linked grants","path":"/api/v2/roles","status":200,"request":"39aaaa2c-1361-4500-bd5d-89665393e686"}
+{"which":"webkit","mode":"retired","stage":"linked grants","conclusion":"pass","cases":"UI02 UI03 EX12","filters":true}

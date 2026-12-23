@@ -1,0 +1,35 @@
+import {send,login,rows,check,run,base} from '/checks/http.mjs'
+import {role,grant,state,draft,binding,scope,subject} from '/checks/access.mjs'
+import {writeFileSync} from 'node:fs'
+await run(async()=>{
+ const a=await login(), u=await login('check005'), principal=subject(u.user.id)
+ const domain='sample_b.entry', permissionCode=domain+'.read'
+ const r=await role(a,'独立数值组',[permissionCode])
+ const chosen=scope(domain+'.score_between',{numberRange:{from:'10',until:'20'}})
+ const g=await grant(a,principal,draft(r,[binding(permissionCode,[chosen])]))
+ await rows('CREATE EXTENSION pg_stat_statements WITH SCHEMA fixture_apps')
+ const list=async suffix=>{
+  const res=await fetch(base+'/api/sample_b/v1/entries'+suffix,{headers:{Accept:'application/protojson',Cookie:u.cookie}})
+  const body=await res.json()
+  return {status:res.status,request:res.headers.get('x-request-id'),ids:body.entries?.map(x=>x.id),total:body.total}
+ }
+ await rows('SELECT fixture_apps.pg_stat_statements_reset()')
+ const all=await list('')
+ const statements=await rows("select query,calls::int n from fixture_apps.pg_stat_statements where userid=(select oid from pg_roles where rolname='stone_app') order by queryid")
+ const queries=statements.filter(s=>s.query.includes('FROM sample_b.entries'))
+ check(queries.length===1&&queries[0].n===1&&queries[0].query.includes('score>=$1')&&queries[0].query.includes('score<$2'),'parameterized collection query')
+ const plan=await rows('EXPLAIN (ANALYZE,BUFFERS,FORMAT JSON) SELECT id,title,count(*) OVER () FROM sample_b.entries WHERE (score>=$1::numeric AND score<$2::numeric) ORDER BY id LIMIT 100',['10','20'])
+ const expected=['B2','B3','B5','B6'],details=[]
+ check(all.status===200&&JSON.stringify(all.ids)===JSON.stringify(expected)&&all.total==='4','B range')
+ for(let n=1;n<=6;n++){
+  const id='B'+n, allow=expected.includes(id)
+  const match=await send('POST','/authorization/inspect',{subject:principal,permissionCode,targetRef:{domain,id}},a)
+  const x=match.value.inspection
+  const target=await list('?entryId='+id)
+  check(target.status===(allow?200:404)&&x.decision==='INSPECTION_DECISION_'+(allow?'ALLOW':'DENY'),'B mismatch '+id)
+  details.push({id,decision:x.decision,request:match.request,sources:x.matchedSources.map(x=>x.grantId),target})
+ }
+ writeFileSync('/evidence/second-filter.json',JSON.stringify({expected,all,statements,plan,details},null,2))
+ await state(a,g,'Revoke')
+ await rows('DROP EXTENSION pg_stat_statements')
+})

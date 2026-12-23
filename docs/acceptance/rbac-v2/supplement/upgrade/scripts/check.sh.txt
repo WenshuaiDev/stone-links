@@ -1,0 +1,22 @@
+set -eu
+export STONE_ENV=verify STONE_DB=stone_test SITE_ORIGIN=https://web STONE_TAG=slrbacmain2-base
+PROJECT="slcheck-$(date +%s)-$$-upgrade"
+MODE=verify
+OVERLAY=deploy/check.yaml
+. ./tools/stack.sh
+assert_fresh
+export EVIDENCE_DIR="$S/guards/$1"
+mkdir "$EVIDENCE_DIR"
+cp "$S/guards/probe.mjs" "$EVIDENCE_DIR/"
+trap 'compose --profile tests --profile maintenance down -v --remove-orphans' EXIT
+database_up
+if test "$2" = upgrade; then
+ . ./tools/upgrade.sh
+else
+ bootstrap_fixture
+ compose up -d --no-build server web
+ ready
+fi
+harness node /evidence/probe.mjs "$2"
+sql -c "select request_id,client_request_id,action,result,reason,version_before,version_after,batch_id from audit_logs order by occurred_at" > "$EVIDENCE_DIR/events.txt"
+echo "RL01 RL03 RL05 RL11 GR02 GR03 GR08 GR12 GR14 GR15 $2 pass"

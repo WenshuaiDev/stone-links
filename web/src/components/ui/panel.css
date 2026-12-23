@@ -1,0 +1,63 @@
+@layer components {
+  .ui-panel {
+    --panel-bar: sticky;
+    --panel-pad: clamp(16px, 4vw, 28px);
+    --visible-height: 100dvh;
+    --visible-top: 0px;
+    position: fixed;
+    z-index: 50;
+    top: calc(var(--visible-top) + var(--visible-height) / 2);
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(520px, 100% - 24px);
+    max-height: calc(var(--visible-height) - 24px);
+    border-radius: 24px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-inline: max(var(--panel-pad), env(safe-area-inset-left)) max(var(--panel-pad), env(safe-area-inset-right));
+    padding-bottom: max(var(--panel-pad), env(safe-area-inset-bottom));
+    overflow-wrap: anywhere;
+    scroll-padding-block: 80px 108px;
+    background: white;
+    box-shadow: 0 24px 48px #10152336;
+  }
+  .ui-panel[data-drawer=true] {
+    top: var(--visible-top);
+    left: auto;
+    right: 0;
+    transform: none;
+    width: 100%;
+    height: var(--visible-height);
+    max-height: none;
+    border-radius: 0;
+  }
+  @media (width >= 640px) {
+    .ui-panel[data-drawer=true] { width: 520px; border-radius: 24px 0 0 24px; }
+  }
+  .ui-panel :focus { scroll-margin-block: 8px; }
+  .panel-heading {
+    position: var(--panel-bar);
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-block: max(10px, env(safe-area-inset-top)) 6px;
+    background: white;
+  }
+  .panel-heading button { margin-right: -8px; }
+  .ui-panel:has(> .actions:last-child, > form:last-child > .actions:last-child) { padding-bottom: 0; }
+  .ui-panel > .actions:last-child, .ui-panel > :where(form:last-child) > .actions:last-child {
+    position: var(--panel-bar);
+    z-index: 1;
+    bottom: 0;
+    background: white;
+    padding-block: 14px max(14px, env(safe-area-inset-bottom));
+  }
+  .ui-panel .actions:last-child:has([role=alert]) { position: static; }
+  .ui-panel[data-short] { --panel-bar: static; scroll-padding-block: 8px; }
+  @media (height < 480px) {
+    .ui-panel { --panel-bar: static; scroll-padding-block: 8px; }
+  }
+}

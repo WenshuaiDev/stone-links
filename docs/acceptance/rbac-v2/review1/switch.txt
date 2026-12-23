@@ -1,0 +1,99 @@
+Independent probes slcheck-1797936455-69398-review
+sha256:a8fb5b0b16aa8bbdcdb2e9298f0331ec0114a4836b7c506d61c3692839e9aa51
+sha256:2c623baa3ba7ea1b2d4e003b7f6a504c1a2c1d55b57e52ae00aab70c462539a0
+sha256:096ec8caa4e96787a7b83a6febff71bb5696b3bcfebf5468b469831b74165d22
+sha256:57025d9bd9207a50c73479ae2e51c3d8cd3353d64ea775a9d0520f752d3f0514
+ Network slcheck-1797936455-69398-review_data Creating
+ Volume slcheck-1797936455-69398-review_pgdata Creating
+ Volume slcheck-1797936455-69398-review_pgdata Created
+ Network slcheck-1797936455-69398-review_data Created
+ Container slcheck-1797936455-69398-review-redis-1 Creating
+ Container slcheck-1797936455-69398-review-postgres-1 Creating
+ Container slcheck-1797936455-69398-review-redis-1 Created
+ Container slcheck-1797936455-69398-review-postgres-1 Created
+ Container slcheck-1797936455-69398-review-redis-1 Starting
+ Container slcheck-1797936455-69398-review-postgres-1 Starting
+ Container slcheck-1797936455-69398-review-redis-1 Started
+ Container slcheck-1797936455-69398-review-postgres-1 Started
+ Container slcheck-1797936455-69398-review-redis-1 Waiting
+ Container slcheck-1797936455-69398-review-postgres-1 Waiting
+ Container slcheck-1797936455-69398-review-redis-1 Healthy
+ Container slcheck-1797936455-69398-review-postgres-1 Healthy
+ Container slcheck-1797936455-69398-review-migrate-run-85b3ca6bb389 Creating
+ Container slcheck-1797936455-69398-review-migrate-run-85b3ca6bb389 Created
+migration applied=3
+ Network slcheck-1797936455-69398-review_front Creating
+ Network slcheck-1797936455-69398-review_front Created
+ Container slcheck-1797936455-69398-review-server-run-c10bf6910e91 Creating
+ Container slcheck-1797936455-69398-review-server-run-c10bf6910e91 Created
+account_id=377f56ef-2dd3-4d95-b85c-4e1724df2db6 request_id=38da416f-4b37-46d3-adcb-7e7c0ace0df3
+ Container slcheck-1797936455-69398-review-postgres-1 Running
+ Container slcheck-1797936455-69398-review-redis-1 Running
+ Container slcheck-1797936455-69398-review-server-1 Creating
+ Container slcheck-1797936455-69398-review-server-1 Created
+ Container slcheck-1797936455-69398-review-web-1 Creating
+ Container slcheck-1797936455-69398-review-web-1 Created
+ Container slcheck-1797936455-69398-review-postgres-1 Waiting
+ Container slcheck-1797936455-69398-review-redis-1 Waiting
+ Container slcheck-1797936455-69398-review-redis-1 Healthy
+ Container slcheck-1797936455-69398-review-postgres-1 Healthy
+ Container slcheck-1797936455-69398-review-server-1 Starting
+ Container slcheck-1797936455-69398-review-server-1 Started
+ Container slcheck-1797936455-69398-review-web-1 Starting
+ Container slcheck-1797936455-69398-review-web-1 Started
+OP07 and P07 unchanged image + undeclared runtime switches
+ Container slcheck-1797936455-69398-review-server-1 Stopping
+ Container slcheck-1797936455-69398-review-server-1 Stopped
+ Container slcheck-1797936455-69398-review-server-run-c1def9c3c1a6 Creating
+ Container slcheck-1797936455-69398-review-server-run-c1def9c3c1a6 Created
+P07 no sample API when switching runtime variables
+sha256:96300a2a6fe12beb807c038fda72284eb69c0f5971629c019b6cda00b26a150f
+ Container slcheck-1797936455-69398-review-migrate-run-45b5470e2f84 Creating
+ Container slcheck-1797936455-69398-review-migrate-run-45b5470e2f84 Created
+migration applied=1
+ Container slcheck-1797936455-69398-review-server-1 Recreate
+ Container slcheck-1797936455-69398-review-server-1 Recreated
+ Container slcheck-1797936455-69398-review-server-1 Starting
+ Container slcheck-1797936455-69398-review-server-1 Started
+OP07 additive migration 4 recognized, ready
+ Container slcheck-1797936455-69398-review-server-1 Recreate
+ Container slcheck-1797936455-69398-review-server-1 Recreated
+ Container slcheck-1797936455-69398-review-server-1 Starting
+ Container slcheck-1797936455-69398-review-server-1 Started
+alive
+OP07 outdated migration set refused
+Supplemental complete
+ Container slcheck-1797936455-69398-review-web-1 Stopping
+ Container slcheck-1797936455-69398-review-web-1 Stopped
+ Container slcheck-1797936455-69398-review-web-1 Removing
+ Container slcheck-1797936455-69398-review-web-1 Removed
+ Container slcheck-1797936455-69398-review-server-1 Stopping
+ Container slcheck-1797936455-69398-review-server-1 Stopped
+ Container slcheck-1797936455-69398-review-server-1 Removing
+ Container slcheck-1797936455-69398-review-server-1 Removed
+ Container slcheck-1797936455-69398-review-postgres-1 Stopping
+ Container slcheck-1797936455-69398-review-redis-1 Stopping
+ Container slcheck-1797936455-69398-review-redis-1 Stopped
+ Container slcheck-1797936455-69398-review-redis-1 Removing
+ Container slcheck-1797936455-69398-review-postgres-1 Stopped
+ Container slcheck-1797936455-69398-review-postgres-1 Removing
+ Container slcheck-1797936455-69398-review-redis-1 Removed
+ Container slcheck-1797936455-69398-review-postgres-1 Removed
+ Network slcheck-1797936455-69398-review_front Removing
+ Volume slcheck-1797936455-69398-review_tls Removing
+ Volume slcheck-1797936455-69398-review_owner-secrets Removing
+ Volume slcheck-1797936455-69398-review_app-secrets Removing
+ Volume slcheck-1797936455-69398-review_fixtures Removing
+ Network slcheck-1797936455-69398-review_data Removing
+ Volume slcheck-1797936455-69398-review_database-secrets Removing
+ Volume slcheck-1797936455-69398-review_pgdata Removing
+ Volume slcheck-1797936455-69398-review_catalog-secrets Removing
+ Volume slcheck-1797936455-69398-review_database-secrets Removed
+ Volume slcheck-1797936455-69398-review_catalog-secrets Removed
+ Volume slcheck-1797936455-69398-review_fixtures Removed
+ Volume slcheck-1797936455-69398-review_app-secrets Removed
+ Volume slcheck-1797936455-69398-review_owner-secrets Removed
+ Volume slcheck-1797936455-69398-review_pgdata Removed
+ Volume slcheck-1797936455-69398-review_tls Removed
+ Network slcheck-1797936455-69398-review_front Removed
+ Network slcheck-1797936455-69398-review_data Removed

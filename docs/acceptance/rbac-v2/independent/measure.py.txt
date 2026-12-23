@@ -1,0 +1,110 @@
+import os,json,hashlib,math,re,collections,stat
+from pathlib import Path
+I=Path(os.environ['I'])
+out=I/'out'
+def read(p):return json.loads(p.read_text())
+def rows(p):return [json.loads(x) for x in p.read_text().splitlines()]
+def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def assert_equality(a,b,label):
+ if a!=b:raise ValueError((label,str(a)[:60],str(b)[:60]))
+def profile(k,x,d,n,limit):
+ assert len(d)==x['count']==n and not x['errors']
+ assert all(v>0 and math.isfinite(v) for v in d)
+ v=sorted(d)
+ p50,p95,maximum=(v[math.ceil(i*len(v))-1] for i in (.5,.95,1))
+ for label,val in [('p50',p50),('p95',p95),('max',maximum)]:
+  assert abs(val-x[label])<.002,(k,label,x[label],val)
+ assert p95<=limit
+ return [k,n,round(p50,3),round(p95,3),round(maximum,3),limit,0]
+profiles=[]
+b=out/'base'
+frozen=read(b/'frozen.json')
+base=(I/'base.files').read_text().splitlines()
+assert sorted(frozen)==sorted(base)
+for f in base:
+ p=I/'source'/f
+ assert_equality(frozen[f],[stat.S_IMODE(p.stat().st_mode),digest(p)],f)
+for name in ('extensions','release'):
+ assert_equality(digest(out/name/'frozen.json'),digest(b/'frozen.json'),name)
+ assert_equality(frozen,read(out/name/'frozen.json'),name)
+print('Protected',len(base),digest(b/'frozen.json'))
+checks=read(b/'checks.json')
+assert checks['counts']['rpc']==44
+rpc=collections.defaultdict(collections.Counter)
+for row in rows(b/'contract/contract.ndjson'):
+ if "rpc" not in row:continue
+ rpc[row['rpc']][int(row['status'])]+=1
+ assert row.get('requestId')
+assert_equality({k:sorted(d) for k,d in rpc.items()},checks['rpcStatuses'],'contract')
+assert len(rpc)==44 and all(200 in v and any(status>=400 for status in v) for v in rpc.values())
+print('RPC',len(rpc),sum(sum(c.values()) for c in rpc.values()))
+print('Checks',checks['counts'])
+for name in ('chromium','webkit','rbac-chromium','rbac-webkit'):
+ engine=name.split('-')[-1]
+ root=b/name
+ results=rows(root/'browser-results.ndjson')
+ network=rows(root/('browser-'+engine+'.ndjson'))
+ steps=rows(root/'browser-steps.ndjson')
+ assert len(results)==(2 if name.startswith("rbac") else 8) and all(x['status']=='passed' for x in results)
+ assert steps and network
+ assert any('11.1' in x['title'] for x in results) if name.startswith('rbac') else any('F03' in x['title'] for x in results)
+ statuses=collections.Counter(x.get('status') for x in network)
+ print(name,rows(root/'engines.ndjson')[0]['version'],len(results),'steps',len(steps),'HTTP',len(network),dict(statuses),'screens',len(list(root.glob('*.png'))))
+def resources(group,count):
+ x=read(b/group/'performance.json')
+ assert x['seed']==20261222
+ assert len(x['measurements'])==count
+ for r in x['measurements']:
+  key=r['label']
+  n,concurrency,threshold={'R01':(20,2,2000),'R09':(100,5,1000)}.get(key,(500,10,500))
+  assert (r['count'],r['concurrency'],r['limit'])==(n,concurrency,threshold)
+  profiles.append(profile(key,r,r['durations'],n,threshold))
+ assert all(x['after'][key]==0 for key in ('waiting','transactions','dbBusy'))
+ print('After 60s',group,x['after'])
+resources('performance',6)
+resources('authorization',8)
+writes=read(b/'authorization'/'writes.json')
+for key,label,n,limit in [('preview','R39',100,1000),('create','R32',100,1000),('batch','R33',20,3000)]:
+ profiles.append(profile(label,writes['stats'][key],writes['durations'][key],n,limit))
+print('Load',writes['counts'])
+phase_data={}
+for phase,selection in [('F0','base'),('F1','a'),('F2','b'),('F3','both'),('F4','b'),('reinstall','both'),('F5','base')]:
+ root=out/'extensions'/phase
+ for file in ('schema.sql','descriptor.txt'):
+  assert_equality(digest(root/file),digest(out/'extensions'/'F0'/file),phase+'/'+file)
+ p=read(root/'probes.json')
+ assert p['selection']==selection and p['phase']==phase
+ for first,letter in zip(p['audit'][:2],['a','b']):
+  assert first['module']==letter and first['status']==(403 if selection in ('both',letter) else 404)
+ before,after=[(root/k).read_text().strip().split('|') for k in ('before.txt','after.txt')]
+ assert len(before)==2 and len(after)==2 and int(after[0])>=int(before[0])
+ assert 'audit.txt' in [x.name for x in root.iterdir()]
+ if phase in ('F1','F2','F3','F4'):
+  results=rows(root/'browser-results.ndjson')
+  assert len(results)==2 and all(x['status']=='passed' for x in results)
+ if phase in ('F1','F2'):assert (root/'worker.log').stat().st_size>0
+ if phase=='F3':assert (root/'retirement.log').stat().st_size>0
+ phase_data[phase]=[before,after]
+ print(phase,selection,before[0],after[0],after[1][:12],len(rows(root/'http.ndjson')),len(p['audit']))
+for now,prev in [('F1','F0'),('F2','F0'),('F3','F1'),('F4','F3'),('reinstall','F4'),('F5','F4')]:
+ assert_equality(phase_data[now][0],phase_data[prev][1],now+' prev')
+for now,prev in [('F2','F4'),('F3','reinstall'),('F0','F5')]:
+ assert_equality(phase_data[now][1][1],phase_data[prev][1][1],now+' catalog')
+x=out/'extensions'/'reinstall'
+filter=read(x/'filter.json')
+assert filter['concurrency']==10 and filter['failures']==[]
+profiles.append(profile('A',filter,filter['durations'],500,1000))
+assert len(set(filter['counts']))==1 and max(filter['counts'])<=12
+for size,n in zip((10,20,100),filter['counts']):
+ sql=read(x/('sql-'+str(size)+'.json'))
+ assert sql['size']==size and sql['budget']==n and sql['plan'] and sql['statements']
+ print('A page',size,'SQL',n,'plan',digest(x/('sql-'+str(size)+'.json'))[:16])
+oracle=read(x/'oracle.json')
+odds=['S'+str(i).zfill(6) for i in range(1,100001,2)]
+encoded=json.dumps(odds,separators=(',',':')).encode()
+assert oracle=={'count':50000,'sha256':hashlib.sha256(encoded).hexdigest(),'first':odds[:100],'last':odds[-1]}
+print('Unique IDs',oracle['count'],oracle['sha256'])
+print('Each row label count p50_ms p95_ms max_ms limit_ms errors')
+for r in profiles:print(*r)
+assert sum(r[1] for r in profiles)==6840 and len(profiles)==18
+print('PASS independently checked 18 groups and 6840 samples')

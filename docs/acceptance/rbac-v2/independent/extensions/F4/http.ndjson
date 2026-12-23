@@ -1,0 +1,3 @@
+{"at":"2026-12-22T11:08:48.211Z","method":"POST","path":"/auth/login","status":200,"request":"68893734-6249-4f4b-a3da-e9415b4dc56e","client":"718c2dd7-874b-497f-a826-1a2db6b85d8e"}
+{"at":"2026-12-22T11:08:48.242Z","method":"POST","path":"/auth/login","status":200,"request":"e6093737-e4a4-416b-8af7-31be2ba2b43b","client":"02981e8a-f89a-456e-af28-44580e2f0e61"}
+{"at":"2026-12-22T11:08:48.249Z","method":"GET","path":"/auth/me","status":200,"request":"2f86ba1e-bbc5-4a24-9e05-f28b0d512c68","actor":"df734b84-05ee-4537-9f5f-005e122c86de"}

@@ -1,0 +1,138 @@
+server-1  | 2026/12/22 09:42:23 INFO [HTTP] server listening addr=[::]:8080
+server-1  | {"time":"2026-12-22T09:42:23.96052955Z","level":"INFO","msg":"http","request_id":"bd055368-70aa-4b44-a7e3-a3bf9a3b0880","client_request_id":"33ae199e-79c2-41ac-88e1-5af71c5aa692","action":"Login","status":200,"reason":"","duration_ms":35}
+server-1  | {"time":"2026-12-22T09:42:23.973499883Z","level":"INFO","msg":"http","request_id":"0aa0378f-d229-4364-b173-4bec33f7e623","client_request_id":"51ce5d58-6f3d-4f8c-a44b-f29ef50a3fac","action":"CreateUser","status":200,"reason":"","duration_ms":4}
+server-1  | {"time":"2026-12-22T09:42:23.97669105Z","level":"INFO","msg":"http","request_id":"d2f033b1-b057-4bf4-a8fa-6784616aa3ec","client_request_id":"28e0b8d9-cc5b-47ea-bb14-54f739db5af4","action":"CreateUser","status":400,"reason":"INVALID_ARGUMENT","duration_ms":1}
+server-1  | {"time":"2026-12-22T09:42:23.984280175Z","level":"INFO","msg":"http","request_id":"7cbff72d-44df-40e7-a8ef-e857717b3c60","client_request_id":"3e159e6d-72a0-4337-8594-964666299123","action":"UpdateUser","status":400,"reason":"INVALID_ARGUMENT","duration_ms":4}
+server-1  | {"time":"2026-12-22T09:42:23.988713091Z","level":"INFO","msg":"http","request_id":"96cfbb2c-f4f1-47ad-abc7-c3b2ccc6263b","client_request_id":"d9a2919e-648e-418e-9540-b798661c2971","action":"CreateUser","status":400,"reason":"INVALID_ARGUMENT","duration_ms":2}
+server-1  | {"time":"2026-12-22T09:42:23.992314508Z","level":"INFO","msg":"http","request_id":"145f08a4-e65a-406e-a2e5-8d4ed39069ef","client_request_id":"d627763c-bcaf-4612-bf33-d809206e92af","action":"UpdateUser","status":400,"reason":"INVALID_ARGUMENT","duration_ms":1}
+server-1  | {"time":"2026-12-22T09:42:23.994515425Z","level":"INFO","msg":"http","request_id":"65395bf8-8cfd-404b-b3af-cfebdc59c27e","client_request_id":"af78fc37-13b7-41a6-80e0-df1fe8126c98","action":"CreateUser","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:23.997273966Z","level":"INFO","msg":"http","request_id":"eb9744b3-483f-41d2-a1ff-7add328b67e5","client_request_id":"2eab0072-c35d-4aef-997d-69fe44ceabd1","action":"UpdateUser","status":400,"reason":"INVALID_ARGUMENT","duration_ms":1}
+server-1  | {"time":"2026-12-22T09:42:23.999624216Z","level":"INFO","msg":"http","request_id":"07ac8717-f5a5-4924-9e61-0e5482e10bc4","client_request_id":"db1dc273-4582-4978-a0ee-461ecfaaf65e","action":"CreateUser","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.0026668Z","level":"INFO","msg":"http","request_id":"2f9f4ce3-233a-44a6-9e40-e33d660b9982","client_request_id":"164d684d-5ce8-41f2-8c25-211b1fbeef6d","action":"UpdateUser","status":400,"reason":"INVALID_ARGUMENT","duration_ms":1}
+server-1  | {"time":"2026-12-22T09:42:24.00455955Z","level":"INFO","msg":"http","request_id":"67ba40c9-2b20-4917-a387-60715a87ecc1","client_request_id":"b6aa2c19-d63f-41d6-bcd7-338ea2ee0209","action":"CreateUser","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.006864425Z","level":"INFO","msg":"http","request_id":"d6f08b05-b678-4c7f-b24a-90d8fd675044","client_request_id":"45351931-24a5-4698-a9b5-802f9960d998","action":"UpdateUser","status":400,"reason":"INVALID_ARGUMENT","duration_ms":1}
+server-1  | {"time":"2026-12-22T09:42:24.008530716Z","level":"INFO","msg":"http","request_id":"fca3f735-722d-47ee-9a61-7f9e52d0f2ec","client_request_id":"6f9be408-75f8-401c-b009-13b97a3d1a52","action":"CreateUser","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.01088355Z","level":"INFO","msg":"http","request_id":"de5ef667-825e-499a-a94d-8c67e6f8c560","client_request_id":"1f5b15a8-643b-4a07-9ff5-ecf94c2dd408","action":"UpdateUser","status":400,"reason":"INVALID_ARGUMENT","duration_ms":1}
+server-1  | {"time":"2026-12-22T09:42:24.012440008Z","level":"INFO","msg":"http","request_id":"98f77074-4b29-4a66-8edf-59ab2013274d","client_request_id":"40c7828e-477d-48f5-9cdc-cfdf776bd960","action":"CreateUser","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.014053508Z","level":"INFO","msg":"http","request_id":"d6f0b52d-dc7b-4bb4-b45a-e27c4bffb6fd","client_request_id":"2ddb83af-c4eb-440b-b1e9-3f5ffec6d50a","action":"UpdateUser","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.019302591Z","level":"INFO","msg":"http","request_id":"4980fb6f-7e8f-4f58-ae52-0751a3409a87","client_request_id":"7c0a26a3-609d-4984-b99c-56f37215257e","action":"CreateUser","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T09:42:24.021897341Z","level":"INFO","msg":"http","request_id":"648950b3-16b6-4bcb-91a9-bca9ab19ff5b","client_request_id":"564c15ff-5982-4107-910e-54b57d523621","action":"UpdateUser","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T09:42:24.023905508Z","level":"INFO","msg":"http","request_id":"6e940950-765b-4adb-903f-946cf7529831","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T09:42:24.025661383Z","level":"INFO","msg":"http","request_id":"6dc2f8c2-a135-4247-ad6c-466b4c5eab1d","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.027242966Z","level":"INFO","msg":"http","request_id":"1b7dcd3a-29d8-4589-b1c6-e9300ea7da37","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.028079758Z","level":"INFO","msg":"http","request_id":"be7c9bd2-4564-4b8e-99c7-9b0ca8c78995","client_request_id":"","action":"ListUsers","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.028916508Z","level":"INFO","msg":"http","request_id":"1fc14e0f-919c-4b1a-beef-1f23f8e5e9f0","client_request_id":"","action":"ListUsers","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.029519508Z","level":"INFO","msg":"http","request_id":"54545a87-a1fa-4d33-913c-4847d72dd7e8","client_request_id":"","action":"ListUsers","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.030184091Z","level":"INFO","msg":"http","request_id":"dca7e059-5cd3-4c5a-977e-b3ebebbfba48","client_request_id":"","action":"ListUsers","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.030961466Z","level":"INFO","msg":"http","request_id":"237a6473-c765-4427-8083-9100e315d741","client_request_id":"","action":"ListUsers","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.031504425Z","level":"INFO","msg":"http","request_id":"c29fbc9b-17d2-4686-becc-c4dcdf8a511f","client_request_id":"","action":"ListUsers","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.0321543Z","level":"INFO","msg":"http","request_id":"f9aa72b6-2a3f-47e8-9c73-be396f4a89b2","client_request_id":"","action":"ListUsers","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.033271133Z","level":"INFO","msg":"http","request_id":"c1040152-22dd-4eda-99cc-30f6a7e5ee7c","client_request_id":"","action":"ListUsers","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.033850091Z","level":"INFO","msg":"http","request_id":"723cfc7a-a913-49ad-af2f-59de9f4cf6f6","client_request_id":"","action":"ListUsers","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.034444675Z","level":"INFO","msg":"http","request_id":"c27096b7-36f8-40ba-a80f-734fd7132d35","client_request_id":"","action":"ListUsers","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.034944383Z","level":"INFO","msg":"http","request_id":"afea735f-409d-4fbb-b237-e86f118b0f97","client_request_id":"","action":"ListUsers","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.035483966Z","level":"INFO","msg":"http","request_id":"0d96c315-0bc5-4a10-9fa5-a5f280b316c7","client_request_id":"","action":"ListUsers","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.036041883Z","level":"INFO","msg":"http","request_id":"ddc8378e-01fb-4339-a8fb-63601b284c9d","client_request_id":"","action":"ListUsers","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.036604966Z","level":"INFO","msg":"http","request_id":"8a372c3a-216c-4cea-9af3-066031b33688","client_request_id":"","action":"ListUsers","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.037236091Z","level":"INFO","msg":"http","request_id":"e57c4e86-e72e-40c0-9706-48feeebe2c22","client_request_id":"","action":"ListUsers","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.037790591Z","level":"INFO","msg":"http","request_id":"ffa56ec5-216c-47a0-9b76-7b8977f1ceca","client_request_id":"","action":"ListUsers","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.038375841Z","level":"INFO","msg":"http","request_id":"830a4dfd-8f98-416e-bee9-691de92b4209","client_request_id":"","action":"ListUsers","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.038950258Z","level":"INFO","msg":"http","request_id":"a7e1c5b2-e366-4fc5-a053-4137506efb7b","client_request_id":"","action":"ListUsers","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.039702091Z","level":"INFO","msg":"http","request_id":"0a11b867-08ae-4dc6-b320-37da908dd3c2","client_request_id":"","action":"ListUsers","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.040263716Z","level":"INFO","msg":"http","request_id":"0d621f7a-591f-45c9-8b30-6c7fcb1f02f7","client_request_id":"","action":"ListUsers","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+web-1     | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+web-1     | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+web-1     | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+web-1     | 10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf
+web-1     | 10-listen-on-ipv6-by-default.sh: info: Enabled listen on IPv6 in /etc/nginx/conf.d/default.conf
+web-1     | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+server-1  | {"time":"2026-12-22T09:42:24.0408058Z","level":"INFO","msg":"http","request_id":"6e2c2a7a-efb8-4285-891c-9a2da9aeb6d0","client_request_id":"","action":"ListUsers","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.041384258Z","level":"INFO","msg":"http","request_id":"37ba5046-71b8-459f-a459-27c1e3b71d00","client_request_id":"","action":"ListUsers","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.041872175Z","level":"INFO","msg":"http","request_id":"f49a6f65-19f0-4887-880f-3b1d8f195f28","client_request_id":"","action":"ListUsers","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.042498008Z","level":"INFO","msg":"http","request_id":"d26a904a-553d-4a13-b83d-24d8bf09d0f9","client_request_id":"","action":"ListUsers","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.043118425Z","level":"INFO","msg":"http","request_id":"46275c51-c1db-44b1-8b15-fb8c5fc2d090","client_request_id":"","action":"ListUsers","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+web-1     | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+web-1     | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+server-1  | {"time":"2026-12-22T09:42:24.043776258Z","level":"INFO","msg":"http","request_id":"fc7ab0f0-3a47-4245-bcc4-a5ca4dc42cc9","client_request_id":"","action":"ListUsers","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.04429155Z","level":"INFO","msg":"http","request_id":"dd94c2ca-c0dd-437e-a97d-861c35b1159c","client_request_id":"","action":"ListUsers","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.044849841Z","level":"INFO","msg":"http","request_id":"46585453-1d4d-48a5-a534-5a3bcb0824a5","client_request_id":"","action":"ListUsers","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.047130883Z","level":"INFO","msg":"http","request_id":"b28362cf-6330-4d14-abd4-34eb7e8e08c4","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":1}
+web-1     | /docker-entrypoint.sh: Configuration complete; ready for start up
+web-1     | POST 200 0.036 bd055368-70aa-4b44-a7e3-a3bf9a3b0880
+web-1     | POST 200 0.005 0aa0378f-d229-4364-b173-4bec33f7e623
+web-1     | POST 400 0.001 d2f033b1-b057-4bf4-a8fa-6784616aa3ec
+web-1     | PATCH 400 0.006 7cbff72d-44df-40e7-a8ef-e857717b3c60
+web-1     | POST 400 0.002 96cfbb2c-f4f1-47ad-abc7-c3b2ccc6263b
+web-1     | PATCH 400 0.002 145f08a4-e65a-406e-a2e5-8d4ed39069ef
+web-1     | POST 400 0.001 65395bf8-8cfd-404b-b3af-cfebdc59c27e
+web-1     | PATCH 400 0.002 eb9744b3-483f-41d2-a1ff-7add328b67e5
+web-1     | POST 400 0.001 07ac8717-f5a5-4924-9e61-0e5482e10bc4
+server-1  | {"time":"2026-12-22T09:42:24.049059758Z","level":"INFO","msg":"http","request_id":"1b0c5ae9-71fa-4c3b-b77a-92dcd28e2507","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.050685508Z","level":"INFO","msg":"http","request_id":"0a4291ff-1df2-4cfa-8d7e-4d42b3d00e25","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":0}
+web-1     | PATCH 400 0.001 2f9f4ce3-233a-44a6-9e40-e33d660b9982
+web-1     | POST 400 0.001 67ba40c9-2b20-4917-a387-60715a87ecc1
+web-1     | PATCH 400 0.001 d6f08b05-b678-4c7f-b24a-90d8fd675044
+web-1     | POST 400 0.001 fca3f735-722d-47ee-9a61-7f9e52d0f2ec
+web-1     | PATCH 400 0.001 de5ef667-825e-499a-a94d-8c67e6f8c560
+web-1     | POST 400 0.001 98f77074-4b29-4a66-8edf-59ab2013274d
+web-1     | PATCH 400 0.001 d6f0b52d-dc7b-4bb4-b45a-e27c4bffb6fd
+web-1     | POST 200 0.002 4980fb6f-7e8f-4f58-ae52-0751a3409a87
+web-1     | PATCH 200 0.002 648950b3-16b6-4bcb-91a9-bca9ab19ff5b
+web-1     | GET 200 0.001 6e940950-765b-4adb-903f-946cf7529831
+web-1     | GET 200 0.001 6dc2f8c2-a135-4247-ad6c-466b4c5eab1d
+server-1  | {"time":"2026-12-22T09:42:24.052182716Z","level":"INFO","msg":"http","request_id":"97d8a533-4e4a-4e89-bf98-2e29f18dab87","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.053858508Z","level":"INFO","msg":"http","request_id":"a56b1d8c-edcc-4040-9530-fafcb72bbfa6","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T09:42:24.055386008Z","level":"INFO","msg":"http","request_id":"23765442-60a7-4089-8341-956e87e5c6f1","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":0}
+web-1     | GET 200 0.001 1b7dcd3a-29d8-4589-b1c6-e9300ea7da37
+web-1     | GET 400 0.001 be7c9bd2-4564-4b8e-99c7-9b0ca8c78995
+web-1     | GET 400 0.000 1fc14e0f-919c-4b1a-beef-1f23f8e5e9f0
+web-1     | GET 400 0.000 54545a87-a1fa-4d33-913c-4847d72dd7e8
+web-1     | GET 400 0.001 dca7e059-5cd3-4c5a-977e-b3ebebbfba48
+web-1     | GET 400 0.001 237a6473-c765-4427-8083-9100e315d741
+web-1     | GET 400 0.000 c29fbc9b-17d2-4686-becc-c4dcdf8a511f
+web-1     | GET 400 0.000 f9aa72b6-2a3f-47e8-9c73-be396f4a89b2
+server-1  | {"time":"2026-12-22T09:42:24.05687355Z","level":"INFO","msg":"http","request_id":"570e68a8-6956-4c10-99c8-17513267ba35","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.05849705Z","level":"INFO","msg":"http","request_id":"7ad265d1-688e-4ec0-9acf-fa6f44d1e040","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T09:42:24.059968758Z","level":"INFO","msg":"http","request_id":"fee6d60c-5bd4-4a8a-9547-11c43205a5d0","client_request_id":"","action":"ListUsers","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.061083925Z","level":"INFO","msg":"http","request_id":"492b61df-3c9e-46d6-9d49-e1cae0514078","client_request_id":"c640a9ce-6b72-4ff7-95a5-e05af7b1b456","action":"UpdateUser","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.062226091Z","level":"INFO","msg":"http","request_id":"4ee32750-1056-4f0d-8655-1095db657d98","client_request_id":"9392fa18-48a1-4d49-b4bb-45ff988a179e","action":"UpdateUser","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.063653716Z","level":"INFO","msg":"http","request_id":"c897656e-ed6b-480e-8a17-bd8954e14d7f","client_request_id":"3551c766-1cd3-414e-b470-b82b4c47ff7b","action":"UpdateUser","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+web-1     | GET 400 0.000 c1040152-22dd-4eda-99cc-30f6a7e5ee7c
+web-1     | GET 400 0.000 723cfc7a-a913-49ad-af2f-59de9f4cf6f6
+web-1     | GET 400 0.000 c27096b7-36f8-40ba-a80f-734fd7132d35
+web-1     | GET 400 0.000 afea735f-409d-4fbb-b237-e86f118b0f97
+web-1     | GET 400 0.000 0d96c315-0bc5-4a10-9fa5-a5f280b316c7
+web-1     | GET 400 0.001 ddc8378e-01fb-4339-a8fb-63601b284c9d
+web-1     | GET 400 0.000 8a372c3a-216c-4cea-9af3-066031b33688
+web-1     | GET 400 0.000 e57c4e86-e72e-40c0-9706-48feeebe2c22
+web-1     | GET 400 0.000 ffa56ec5-216c-47a0-9b76-7b8977f1ceca
+web-1     | GET 400 0.000 830a4dfd-8f98-416e-bee9-691de92b4209
+web-1     | GET 400 0.000 a7e1c5b2-e366-4fc5-a053-4137506efb7b
+web-1     | GET 400 0.000 0a11b867-08ae-4dc6-b320-37da908dd3c2
+web-1     | GET 400 0.000 0d621f7a-591f-45c9-8b30-6c7fcb1f02f7
+server-1  | {"time":"2026-12-22T09:42:24.064843883Z","level":"INFO","msg":"http","request_id":"61a0fe57-f230-4b49-a8db-4d3512b99142","client_request_id":"922f81eb-2014-402b-96ea-a52e0d07dea0","action":"UpdateUser","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.066113716Z","level":"INFO","msg":"http","request_id":"381d82bb-ef3e-4890-9f10-5cb626dd15a9","client_request_id":"e92e258d-0982-49e5-9f0d-6596f9a99e6f","action":"UpdateUser","status":400,"reason":"INVALID_ARGUMENT","duration_ms":0}
+server-1  | {"time":"2026-12-22T09:42:24.070908966Z","level":"INFO","msg":"http","request_id":"e36ae924-286f-453b-8abe-2a6c1fc204b4","client_request_id":"e4e0258a-800c-48fb-8db3-cea2bc5f13b6","action":"SetPassword","status":400,"reason":"INVALID_PASSWORD_TOKEN","duration_ms":1}
+web-1     | GET 400 0.000 6e2c2a7a-efb8-4285-891c-9a2da9aeb6d0
+web-1     | GET 400 0.000 37ba5046-71b8-459f-a459-27c1e3b71d00
+web-1     | GET 400 0.000 f49a6f65-19f0-4887-880f-3b1d8f195f28
+web-1     | GET 400 0.000 d26a904a-553d-4a13-b83d-24d8bf09d0f9
+web-1     | GET 400 0.001 46275c51-c1db-44b1-8b15-fb8c5fc2d090
+web-1     | GET 400 0.000 fc7ab0f0-3a47-4245-bcc4-a5ca4dc42cc9
+web-1     | GET 400 0.000 dd94c2ca-c0dd-437e-a97d-861c35b1159c
+web-1     | GET 400 0.000 46585453-1d4d-48a5-a534-5a3bcb0824a5
+web-1     | GET 200 0.002 b28362cf-6330-4d14-abd4-34eb7e8e08c4
+web-1     | GET 200 0.002 1b0c5ae9-71fa-4c3b-b77a-92dcd28e2507
+web-1     | GET 200 0.001 0a4291ff-1df2-4cfa-8d7e-4d42b3d00e25
+web-1     | GET 200 0.001 97d8a533-4e4a-4e89-bf98-2e29f18dab87
+web-1     | GET 200 0.001 a56b1d8c-edcc-4040-9530-fafcb72bbfa6
+web-1     | GET 200 0.001 23765442-60a7-4089-8341-956e87e5c6f1
+web-1     | GET 200 0.001 570e68a8-6956-4c10-99c8-17513267ba35
+web-1     | GET 200 0.001 7ad265d1-688e-4ec0-9acf-fa6f44d1e040
+web-1     | GET 400 0.001 fee6d60c-5bd4-4a8a-9547-11c43205a5d0
+web-1     | PATCH 400 0.001 492b61df-3c9e-46d6-9d49-e1cae0514078
+web-1     | PATCH 400 0.001 4ee32750-1056-4f0d-8655-1095db657d98
+web-1     | PATCH 400 0.000 c897656e-ed6b-480e-8a17-bd8954e14d7f
+web-1     | PATCH 400 0.000 61a0fe57-f230-4b49-a8db-4d3512b99142
+web-1     | PATCH 400 0.001 381d82bb-ef3e-4890-9f10-5cb626dd15a9
+web-1     | POST 400 0.001 e36ae924-286f-453b-8abe-2a6c1fc204b4

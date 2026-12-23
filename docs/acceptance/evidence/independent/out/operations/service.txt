@@ -1,0 +1,41 @@
+server-1  | 2026/12/22 09:50:44 INFO [HTTP] server listening addr=[::]:8080
+server-1  | {"time":"2026-12-22T09:50:44.474489087Z","level":"INFO","msg":"http","request_id":"6af762c7-5460-456d-9c1a-df89cb4ec1b0","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":1}
+server-1  | {"time":"2026-12-22T09:50:44.478091795Z","level":"INFO","msg":"http","request_id":"297a2927-5ab6-42d1-b376-57cd2281340c","client_request_id":"5b364cb5-fcf7-4dcc-87f9-49f050a7cda6","action":"SetPassword","status":400,"reason":"INVALID_PASSWORD_TOKEN","duration_ms":2}
+server-1  | {"time":"2026-12-22T09:50:44.507204128Z","level":"INFO","msg":"http","request_id":"6572c806-79fd-4ff1-a8b3-8854f6aefef1","client_request_id":"6e8d6022-c30f-4b7f-bd73-9c407c027e37","action":"Login","status":200,"reason":"","duration_ms":28}
+server-1  | {"time":"2026-12-22T09:50:44.508918712Z","level":"INFO","msg":"http","request_id":"83cbaa9e-940f-420f-94a5-89a5c6f40dff","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":0}
+web-1     | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+web-1     | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+web-1     | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+web-1     | 10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf
+web-1     | 10-listen-on-ipv6-by-default.sh: info: Enabled listen on IPv6 in /etc/nginx/conf.d/default.conf
+web-1     | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+web-1     | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+web-1     | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+web-1     | /docker-entrypoint.sh: Configuration complete; ready for start up
+web-1     | GET 200 0.000 -
+web-1     | GET 404 0.000 -
+web-1     | GET 200 0.002 -
+web-1     | GET 404 0.000 -
+web-1     | GET 404 0.000 -
+web-1     | GET 404 0.000 2938d987-61ea-42a1-a351-1a38044f9e98
+web-1     | POST 200 0.035 3960a671-a702-4ac0-b350-cbf650e5b501
+web-1     | GET 401 0.002 94855bbe-cabf-4850-90bf-2a293bbb217f
+web-1     | POST 401 0.030 44bd6caa-44be-4146-be4b-3f7797b55b2b
+web-1     | POST 200 0.024 35fa5c59-5251-459b-b0c3-2eb5a8f7e3fe
+web-1     | POST 200 0.003 1fb49e88-9b27-4c98-a478-93f0351746d8
+web-1     | GET 200 0.003 a73e4009-b679-4c3b-96e2-2eb50fb4f5d0
+web-1     | GET 503 0.009 495a0fca-fbd4-403d-875c-ea31272d169f
+web-1     | POST 503 0.007 b3de4578-1030-4e34-bacc-680af2f7570e
+web-1     | GET 200 0.003 8951cef7-29cc-429e-bb14-03f20765b77d
+web-1     | GET 503 0.515 a0b65d83-8b88-4841-8e8e-cda6746a7a27
+web-1     | POST 503 0.515 af15f462-1b7b-4c35-a280-7949d1d1e2ff
+web-1     | GET 401 0.003 5287825b-85ec-4227-967e-71639985ace0
+web-1     | POST 200 0.039 1458783b-7042-44dd-992c-4ab0ea2fdfc2
+web-1     | GET 401 0.003 da6f8230-f091-46fa-aea7-9c66303a2de1
+web-1     | POST 200 0.038 bc53d8e8-d401-4928-8147-b34436811b80
+web-1     | POST 200 0.005 095a3e1c-a530-4764-bbca-4774aa826339
+web-1     | PATCH 200 0.318 7ce8b286-10fb-414f-88f0-ba4559a6884f
+web-1     | GET 401 0.002 6af762c7-5460-456d-9c1a-df89cb4ec1b0
+web-1     | POST 400 0.003 297a2927-5ab6-42d1-b376-57cd2281340c
+web-1     | POST 200 0.029 6572c806-79fd-4ff1-a8b3-8854f6aefef1
+web-1     | GET 200 0.000 83cbaa9e-940f-420f-94a5-89a5c6f40dff

@@ -1,0 +1,27 @@
+import {send,login,rows,check,run,base} from '/checks/http.mjs'
+import {role,grant,state,draft,binding,scope,subject} from '/checks/access.mjs'
+import {appendFileSync} from 'node:fs'
+const [mode,version]=process.argv.slice(2)
+const report=data=>appendFileSync('/evidence/module.ndjson',JSON.stringify({at:new Date(),mode,version,...data})+'\n')
+await run(async()=>{
+ const a=await login()
+ const code="sample_a.record.read"
+ if(mode==="a"||mode==="b"){
+  await role(a,mode==='a'?'名单测试':'属性测试',[mode==='a'?code:'sample_b.entry.read'])
+  return
+ }
+ const u=await login('check006')
+ const access=async(status)=>{
+   const r=await fetch(base+'/api/sample_a/v1/records',{headers:{Accept:'application/protojson',Cookie:u.cookie}})
+   const data=await r.json()
+   report({status:r.status,request:r.headers.get('x-request-id'),ids:data.records?.map(x=>x.id)})
+   check(r.status===status&&(status!==200||data.records.length===1&&data.records[0].id==='A3'),'EX09 actual '+r.status)
+ }
+ if(mode==='uninstalled'){await access(404);return}
+ await access(403)
+ const r=await role(a,"代次"+version,[code])
+ const condition={...scope('sample_a.record.by_id',{identifierList:{values:['A3']}}),scopeVersion:version==='v2'?2:1}
+ const g=await grant(a,subject(u.user.id),draft(r,[binding(code,[condition])]))
+ await access(200)
+ report({grant:g.id,role:r.id,scopeVersion:condition.scopeVersion})
+})

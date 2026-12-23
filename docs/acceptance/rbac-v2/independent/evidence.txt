@@ -1,0 +1,24 @@
+Independent proof check 2026-12-22T19:24:47.609710+08:00 repo
+primary archive normalization and original evidence files checked 261 samples 6840 all retained
+independent archive normalization and original evidence files checked 261 samples 6840 all retained
+extra-results identical 40
+check-results identical 2
+mg04-results identical 8
+Inputs initial=329 version=470 generated snapshots=6x225, old acceptance untouched
+B12 restart and repeat migration snapshots identical in F0/F5, each actor 200 403 403
+GR05 13 distinct mutations, accepted 1 and 256 code points, rejected 257 and blank, 28 successful observations and audit lengths checked
+CT09 distinct candidate pages, CT10 15 invalid parameter responses
+fresh protection checks {403: 21, 409: 16, None: 4, 404: 2, 400: 14, 200: 1}
+upgrade protection checks {403: 21, 409: 16, None: 4, 404: 2, 400: 14, 200: 1}
+AX03 three domains six decisions each matched actual HTTP
+Portal EX02 EX05 GR16, authorized data sets and rejection on both engines
+SC14 alternate B plan and EX09 re-registration, v1 v1 v2
+UI07 UI08 chromium foreground_ms 25030
+UI07 UI08 webkit foreground_ms 27963
+Text files checked 644 flags 0, PNG assets indexed 152
+RL06 RL09 GR08 GR11 GR12 GR15 SC04 cross-domain explicit rebind and 50-item protected, stale, revoked and nonexistent all left data unchanged
+chromium passive 200 62 then 401 at 1828005 ms 183 TTL observations. No extension, recovered login, max observed drift 10 ms
+webkit passive 200 62 then 401 at 1828797 ms 183 TTL observations. No extension, recovered login, max observed drift 4 ms
+UI08 completed
+OCR images and submission hashes checked 152 {'clear': 144, 'bulk sample display names': 8}
+Dedicated Docker runtime residuals 0

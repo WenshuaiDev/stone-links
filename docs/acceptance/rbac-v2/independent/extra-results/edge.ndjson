@@ -1,0 +1,6 @@
+{"which":"chromium","case":"UI10","stage":"refresh target, injected 404","id":"79a6933b-f683-48ab-86eb-d93749eabe13","count":1,"writes":0,"masked":true}
+{"which":"chromium","case":"UI10","stage":"refresh target, injected 200","id":"a03733eb-43c1-4ac4-84c3-d9764cef2ae0","count":1,"writes":0,"masked":true}
+{"which":"chromium","stage":"missing editor","error":"TimeoutError"}
+{"which":"webkit","case":"UI10","stage":"refresh target, injected 404","id":"1a7e4a06-bbaa-4b79-af34-0ef934a466f3","count":1,"writes":0,"masked":true}
+{"which":"webkit","case":"UI10","stage":"refresh target, injected 200","id":"c6a05cdf-3fe1-4fa8-a71a-84e3da1ad558","count":1,"writes":0,"masked":true}
+{"which":"webkit","stage":"missing editor","error":"TimeoutError"}

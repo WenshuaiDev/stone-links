@@ -1,0 +1,337 @@
+sha256:669812089e27aba85e3286e0568f7143478e0cb9a0fd02c92d119db47e7a6aca
+sha256:61b7fd7eac97d03bf3833abc4474682f096367a64b76403a95853a5fd7f7b5b0
+sha256:d1d2cf9936f55a6b0dfb9193c4d09fc21ce349441ef086be54bbb02a0a2aada6
+isolated project=slcheck-1797937097-80035-contract stage=contract
+ Network slcheck-1797937097-80035-contract_data Creating
+ Volume slcheck-1797937097-80035-contract_pgdata Creating
+ Volume slcheck-1797937097-80035-contract_pgdata Created
+ Network slcheck-1797937097-80035-contract_data Created
+ Container slcheck-1797937097-80035-contract-redis-1 Creating
+ Container slcheck-1797937097-80035-contract-postgres-1 Creating
+ Container slcheck-1797937097-80035-contract-redis-1 Created
+ Container slcheck-1797937097-80035-contract-postgres-1 Created
+ Container slcheck-1797937097-80035-contract-redis-1 Starting
+ Container slcheck-1797937097-80035-contract-postgres-1 Starting
+ Container slcheck-1797937097-80035-contract-redis-1 Started
+ Container slcheck-1797937097-80035-contract-postgres-1 Started
+ Container slcheck-1797937097-80035-contract-postgres-1 Waiting
+ Container slcheck-1797937097-80035-contract-redis-1 Waiting
+ Container slcheck-1797937097-80035-contract-postgres-1 Healthy
+ Container slcheck-1797937097-80035-contract-redis-1 Healthy
+ Container slcheck-1797937097-80035-contract-migrate-run-d86dc7c3fd17 Creating
+ Container slcheck-1797937097-80035-contract-migrate-run-d86dc7c3fd17 Created
+migration applied=3
+ Network slcheck-1797937097-80035-contract_front Creating
+ Network slcheck-1797937097-80035-contract_front Created
+ Container slcheck-1797937097-80035-contract-server-run-bbeb16cb4991 Creating
+ Container slcheck-1797937097-80035-contract-server-run-bbeb16cb4991 Created
+account_id=26cf5112-ca14-4089-b51b-32faa65f089e request_id=b494e21c-ed4c-45f5-8ed8-9850505c87b8
+ Container slcheck-1797937097-80035-contract-postgres-1 Running
+ Container slcheck-1797937097-80035-contract-redis-1 Running
+ Container slcheck-1797937097-80035-contract-server-1 Creating
+ Container slcheck-1797937097-80035-contract-server-1 Created
+ Container slcheck-1797937097-80035-contract-web-1 Creating
+ Container slcheck-1797937097-80035-contract-web-1 Created
+ Container slcheck-1797937097-80035-contract-postgres-1 Waiting
+ Container slcheck-1797937097-80035-contract-redis-1 Waiting
+ Container slcheck-1797937097-80035-contract-postgres-1 Healthy
+ Container slcheck-1797937097-80035-contract-redis-1 Healthy
+ Container slcheck-1797937097-80035-contract-server-1 Starting
+ Container slcheck-1797937097-80035-contract-server-1 Started
+ Container slcheck-1797937097-80035-contract-web-1 Starting
+ Container slcheck-1797937097-80035-contract-web-1 Started
+ Container slcheck-1797937097-80035-contract-harness-run-b2a672041d40 Creating
+ Container slcheck-1797937097-80035-contract-harness-run-b2a672041d40 Created
+
+> stone-links-web@1.0.0 test:contract /workspace/web
+> vitest run tests/contract --no-file-parallelism
+
+
+ RUN  v4.0.16 /workspace/web
+
+ ✓ tests/contract/rpc.test.ts (5 tests) 1746ms
+     ✓ CT01 CT11 · R01–R44 成功、拒绝、真实审计与逐项 CSRF 校验  1567ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  10:58:23
+   Duration  2.18s (transform 253ms, setup 0ms, import 364ms, tests 1.75s, environment 0ms)
+
+S08 contract service and proxy log checks passed
+ Container slcheck-1797937097-80035-contract-web-1 Stopping
+ Container slcheck-1797937097-80035-contract-web-1 Stopped
+ Container slcheck-1797937097-80035-contract-web-1 Removing
+ Container slcheck-1797937097-80035-contract-web-1 Removed
+ Container slcheck-1797937097-80035-contract-server-1 Stopping
+ Container slcheck-1797937097-80035-contract-server-1 Stopped
+ Container slcheck-1797937097-80035-contract-server-1 Removing
+ Container slcheck-1797937097-80035-contract-server-1 Removed
+ Container slcheck-1797937097-80035-contract-redis-1 Stopping
+ Container slcheck-1797937097-80035-contract-postgres-1 Stopping
+ Container slcheck-1797937097-80035-contract-postgres-1 Stopped
+ Container slcheck-1797937097-80035-contract-postgres-1 Removing
+ Container slcheck-1797937097-80035-contract-postgres-1 Removed
+ Container slcheck-1797937097-80035-contract-redis-1 Stopped
+ Container slcheck-1797937097-80035-contract-redis-1 Removing
+ Container slcheck-1797937097-80035-contract-redis-1 Removed
+ Volume slcheck-1797937097-80035-contract_database-secrets Removing
+ Volume slcheck-1797937097-80035-contract_owner-secrets Removing
+ Volume slcheck-1797937097-80035-contract_pgdata Removing
+ Network slcheck-1797937097-80035-contract_front Removing
+ Volume slcheck-1797937097-80035-contract_app-secrets Removing
+ Volume slcheck-1797937097-80035-contract_tls Removing
+ Volume slcheck-1797937097-80035-contract_catalog-secrets Removing
+ Volume slcheck-1797937097-80035-contract_fixtures Removing
+ Network slcheck-1797937097-80035-contract_data Removing
+ Volume slcheck-1797937097-80035-contract_app-secrets Removed
+ Volume slcheck-1797937097-80035-contract_owner-secrets Removed
+ Volume slcheck-1797937097-80035-contract_tls Removed
+ Volume slcheck-1797937097-80035-contract_fixtures Removed
+ Volume slcheck-1797937097-80035-contract_catalog-secrets Removed
+ Volume slcheck-1797937097-80035-contract_pgdata Removed
+ Volume slcheck-1797937097-80035-contract_database-secrets Removed
+ Network slcheck-1797937097-80035-contract_front Removed
+ Network slcheck-1797937097-80035-contract_data Removed
+isolated project=slcheck-1797937107-80338-security stage=security
+ Network slcheck-1797937107-80338-security_data Creating
+ Volume slcheck-1797937107-80338-security_pgdata Creating
+ Volume slcheck-1797937107-80338-security_pgdata Created
+ Network slcheck-1797937107-80338-security_data Created
+ Container slcheck-1797937107-80338-security-redis-1 Creating
+ Container slcheck-1797937107-80338-security-postgres-1 Creating
+ Container slcheck-1797937107-80338-security-postgres-1 Created
+ Container slcheck-1797937107-80338-security-redis-1 Created
+ Container slcheck-1797937107-80338-security-redis-1 Starting
+ Container slcheck-1797937107-80338-security-postgres-1 Starting
+ Container slcheck-1797937107-80338-security-redis-1 Started
+ Container slcheck-1797937107-80338-security-postgres-1 Started
+ Container slcheck-1797937107-80338-security-postgres-1 Waiting
+ Container slcheck-1797937107-80338-security-redis-1 Waiting
+ Container slcheck-1797937107-80338-security-postgres-1 Healthy
+ Container slcheck-1797937107-80338-security-redis-1 Healthy
+ Container slcheck-1797937107-80338-security-migrate-run-5ea02a856489 Creating
+ Container slcheck-1797937107-80338-security-migrate-run-5ea02a856489 Created
+migration applied=3
+ Network slcheck-1797937107-80338-security_front Creating
+ Network slcheck-1797937107-80338-security_front Created
+ Container slcheck-1797937107-80338-security-server-run-605890f12d29 Creating
+ Container slcheck-1797937107-80338-security-server-run-605890f12d29 Created
+account_id=04adc2c2-934a-4d62-837d-23e8308059f8 request_id=62f6d0cb-2b34-4c62-8ced-73c506fcda0b
+ Container slcheck-1797937107-80338-security-redis-1 Running
+ Container slcheck-1797937107-80338-security-postgres-1 Running
+ Container slcheck-1797937107-80338-security-server-1 Creating
+ Container slcheck-1797937107-80338-security-server-1 Created
+ Container slcheck-1797937107-80338-security-web-1 Creating
+ Container slcheck-1797937107-80338-security-web-1 Created
+ Container slcheck-1797937107-80338-security-redis-1 Waiting
+ Container slcheck-1797937107-80338-security-postgres-1 Waiting
+ Container slcheck-1797937107-80338-security-redis-1 Healthy
+ Container slcheck-1797937107-80338-security-postgres-1 Healthy
+ Container slcheck-1797937107-80338-security-server-1 Starting
+ Container slcheck-1797937107-80338-security-server-1 Started
+ Container slcheck-1797937107-80338-security-web-1 Starting
+ Container slcheck-1797937107-80338-security-web-1 Started
+ Container slcheck-1797937107-80338-security-harness-run-1efa04de505b Creating
+ Container slcheck-1797937107-80338-security-harness-run-1efa04de505b Created
+CreateUser 200 request_id=d0658a6e-d701-4dc1-89d8-2692c85a8a87 client_id=3c161986-dd3f-42f0-90ed-7b85de647e70
+SetPassword 200 request_id=8f7d7784-e6be-441c-910a-a7a86b6a80a9 client_id=914ad77c-67e4-4d1d-9db6-8451a788b120
+Logout 200 request_id=93e612be-26c0-45b8-a76e-f22ca4c4542c client_id=d1b89d5f-1f41-4a5a-a05a-f122103607e6
+S01 independent login PTTL=1799993ms, shortened to 30ms, verified PTTL=-2
+S01-S03 anonymous/member denied=84; self=4; forged fields=2
+S04-S07 origin=55 preflight=11 csrf=27 client=2 cookie attributes and distinct sessions
+S09 S10 S12 no extra fields or writes; maintenance blocked
+CreateUser 200 request_id=e7890569-e71c-4a0c-9eb3-592bf914e2b1 client_id=3dcaf8ab-9e71-4f59-9461-18df2afedeb8
+X01 20-way barrier: 1 committed, 19 conflicts, one token and one success audit
+RevokeUserSessions 200 request_id=a646e38e-d6c9-4314-9499-7f00d29d66b4 client_id=99707ffe-aa13-43a9-881d-c3535586852d
+U16 actor and second device invalid, member unaffected, login restored
+A07 R05 through TLS, 30 allowed, forged forwarding headers still limited at 31
+S08 security service and proxy log checks passed
+ Container slcheck-1797937107-80338-security-web-1 Stopping
+ Container slcheck-1797937107-80338-security-web-1 Stopped
+ Container slcheck-1797937107-80338-security-web-1 Removing
+ Container slcheck-1797937107-80338-security-web-1 Removed
+ Container slcheck-1797937107-80338-security-server-1 Stopping
+ Container slcheck-1797937107-80338-security-server-1 Stopped
+ Container slcheck-1797937107-80338-security-server-1 Removing
+ Container slcheck-1797937107-80338-security-server-1 Removed
+ Container slcheck-1797937107-80338-security-redis-1 Stopping
+ Container slcheck-1797937107-80338-security-postgres-1 Stopping
+ Container slcheck-1797937107-80338-security-postgres-1 Stopped
+ Container slcheck-1797937107-80338-security-postgres-1 Removing
+ Container slcheck-1797937107-80338-security-redis-1 Stopped
+ Container slcheck-1797937107-80338-security-redis-1 Removing
+ Container slcheck-1797937107-80338-security-postgres-1 Removed
+ Container slcheck-1797937107-80338-security-redis-1 Removed
+ Volume slcheck-1797937107-80338-security_app-secrets Removing
+ Volume slcheck-1797937107-80338-security_pgdata Removing
+ Volume slcheck-1797937107-80338-security_owner-secrets Removing
+ Network slcheck-1797937107-80338-security_data Removing
+ Volume slcheck-1797937107-80338-security_tls Removing
+ Volume slcheck-1797937107-80338-security_database-secrets Removing
+ Network slcheck-1797937107-80338-security_front Removing
+ Volume slcheck-1797937107-80338-security_fixtures Removing
+ Volume slcheck-1797937107-80338-security_catalog-secrets Removing
+ Volume slcheck-1797937107-80338-security_tls Removed
+ Volume slcheck-1797937107-80338-security_app-secrets Removed
+ Volume slcheck-1797937107-80338-security_catalog-secrets Removed
+ Volume slcheck-1797937107-80338-security_owner-secrets Removed
+ Volume slcheck-1797937107-80338-security_pgdata Removed
+ Volume slcheck-1797937107-80338-security_database-secrets Removed
+ Volume slcheck-1797937107-80338-security_fixtures Removed
+ Network slcheck-1797937107-80338-security_front Removed
+ Network slcheck-1797937107-80338-security_data Removed
+isolated project=slcheck-1797937114-80511-boundaries stage=boundaries
+ Network slcheck-1797937114-80511-boundaries_data Creating
+ Volume slcheck-1797937114-80511-boundaries_pgdata Creating
+ Volume slcheck-1797937114-80511-boundaries_pgdata Created
+ Network slcheck-1797937114-80511-boundaries_data Created
+ Container slcheck-1797937114-80511-boundaries-redis-1 Creating
+ Container slcheck-1797937114-80511-boundaries-postgres-1 Creating
+ Container slcheck-1797937114-80511-boundaries-redis-1 Created
+ Container slcheck-1797937114-80511-boundaries-postgres-1 Created
+ Container slcheck-1797937114-80511-boundaries-redis-1 Starting
+ Container slcheck-1797937114-80511-boundaries-postgres-1 Starting
+ Container slcheck-1797937114-80511-boundaries-redis-1 Started
+ Container slcheck-1797937114-80511-boundaries-postgres-1 Started
+ Container slcheck-1797937114-80511-boundaries-postgres-1 Waiting
+ Container slcheck-1797937114-80511-boundaries-redis-1 Waiting
+ Container slcheck-1797937114-80511-boundaries-redis-1 Healthy
+ Container slcheck-1797937114-80511-boundaries-postgres-1 Healthy
+ Container slcheck-1797937114-80511-boundaries-migrate-run-0f3a209742b2 Creating
+ Container slcheck-1797937114-80511-boundaries-migrate-run-0f3a209742b2 Created
+migration applied=3
+ Network slcheck-1797937114-80511-boundaries_front Creating
+ Network slcheck-1797937114-80511-boundaries_front Created
+ Container slcheck-1797937114-80511-boundaries-server-run-9c15b5fa55ff Creating
+ Container slcheck-1797937114-80511-boundaries-server-run-9c15b5fa55ff Created
+account_id=659bafee-e54b-47f6-9b1c-0508cf313f47 request_id=b67b898e-07c1-4173-90cb-6a069db912eb
+ Container slcheck-1797937114-80511-boundaries-postgres-1 Running
+ Container slcheck-1797937114-80511-boundaries-redis-1 Running
+ Container slcheck-1797937114-80511-boundaries-server-1 Creating
+ Container slcheck-1797937114-80511-boundaries-server-1 Created
+ Container slcheck-1797937114-80511-boundaries-web-1 Creating
+ Container slcheck-1797937114-80511-boundaries-web-1 Created
+ Container slcheck-1797937114-80511-boundaries-postgres-1 Waiting
+ Container slcheck-1797937114-80511-boundaries-redis-1 Waiting
+ Container slcheck-1797937114-80511-boundaries-postgres-1 Healthy
+ Container slcheck-1797937114-80511-boundaries-redis-1 Healthy
+ Container slcheck-1797937114-80511-boundaries-server-1 Starting
+ Container slcheck-1797937114-80511-boundaries-server-1 Started
+ Container slcheck-1797937114-80511-boundaries-web-1 Starting
+ Container slcheck-1797937114-80511-boundaries-web-1 Started
+ Container slcheck-1797937114-80511-boundaries-harness-run-5c61dc317ed8 Creating
+ Container slcheck-1797937114-80511-boundaries-harness-run-5c61dc317ed8 Created
+U02 Q01 Q02 Q03 Q04 U04 U08 real TLS probes=62
+S08 boundaries service and proxy log checks passed
+ Container slcheck-1797937114-80511-boundaries-web-1 Stopping
+ Container slcheck-1797937114-80511-boundaries-web-1 Stopped
+ Container slcheck-1797937114-80511-boundaries-web-1 Removing
+ Container slcheck-1797937114-80511-boundaries-web-1 Removed
+ Container slcheck-1797937114-80511-boundaries-server-1 Stopping
+ Container slcheck-1797937114-80511-boundaries-server-1 Stopped
+ Container slcheck-1797937114-80511-boundaries-server-1 Removing
+ Container slcheck-1797937114-80511-boundaries-server-1 Removed
+ Container slcheck-1797937114-80511-boundaries-postgres-1 Stopping
+ Container slcheck-1797937114-80511-boundaries-redis-1 Stopping
+ Container slcheck-1797937114-80511-boundaries-postgres-1 Stopped
+ Container slcheck-1797937114-80511-boundaries-postgres-1 Removing
+ Container slcheck-1797937114-80511-boundaries-postgres-1 Removed
+ Container slcheck-1797937114-80511-boundaries-redis-1 Stopped
+ Container slcheck-1797937114-80511-boundaries-redis-1 Removing
+ Container slcheck-1797937114-80511-boundaries-redis-1 Removed
+ Volume slcheck-1797937114-80511-boundaries_database-secrets Removing
+ Volume slcheck-1797937114-80511-boundaries_pgdata Removing
+ Volume slcheck-1797937114-80511-boundaries_tls Removing
+ Volume slcheck-1797937114-80511-boundaries_fixtures Removing
+ Network slcheck-1797937114-80511-boundaries_data Removing
+ Network slcheck-1797937114-80511-boundaries_front Removing
+ Volume slcheck-1797937114-80511-boundaries_catalog-secrets Removing
+ Volume slcheck-1797937114-80511-boundaries_app-secrets Removing
+ Volume slcheck-1797937114-80511-boundaries_owner-secrets Removing
+ Volume slcheck-1797937114-80511-boundaries_pgdata Removed
+ Volume slcheck-1797937114-80511-boundaries_tls Removed
+ Volume slcheck-1797937114-80511-boundaries_database-secrets Removed
+ Volume slcheck-1797937114-80511-boundaries_fixtures Removed
+ Volume slcheck-1797937114-80511-boundaries_catalog-secrets Removed
+ Volume slcheck-1797937114-80511-boundaries_owner-secrets Removed
+ Volume slcheck-1797937114-80511-boundaries_app-secrets Removed
+ Network slcheck-1797937114-80511-boundaries_front Removed
+ Network slcheck-1797937114-80511-boundaries_data Removed
+isolated project=slcheck-1797937121-80770-rbac stage=rbac
+ Network slcheck-1797937121-80770-rbac_data Creating
+ Volume slcheck-1797937121-80770-rbac_pgdata Creating
+ Volume slcheck-1797937121-80770-rbac_pgdata Created
+ Network slcheck-1797937121-80770-rbac_data Created
+ Container slcheck-1797937121-80770-rbac-redis-1 Creating
+ Container slcheck-1797937121-80770-rbac-postgres-1 Creating
+ Container slcheck-1797937121-80770-rbac-redis-1 Created
+ Container slcheck-1797937121-80770-rbac-postgres-1 Created
+ Container slcheck-1797937121-80770-rbac-redis-1 Starting
+ Container slcheck-1797937121-80770-rbac-postgres-1 Starting
+ Container slcheck-1797937121-80770-rbac-redis-1 Started
+ Container slcheck-1797937121-80770-rbac-postgres-1 Started
+ Container slcheck-1797937121-80770-rbac-postgres-1 Waiting
+ Container slcheck-1797937121-80770-rbac-redis-1 Waiting
+ Container slcheck-1797937121-80770-rbac-postgres-1 Healthy
+ Container slcheck-1797937121-80770-rbac-redis-1 Healthy
+ Container slcheck-1797937121-80770-rbac-migrate-run-f7ea00cb9bf1 Creating
+ Container slcheck-1797937121-80770-rbac-migrate-run-f7ea00cb9bf1 Created
+migration applied=3
+ Network slcheck-1797937121-80770-rbac_front Creating
+ Network slcheck-1797937121-80770-rbac_front Created
+ Container slcheck-1797937121-80770-rbac-server-run-3dcb8eb4f194 Creating
+ Container slcheck-1797937121-80770-rbac-server-run-3dcb8eb4f194 Created
+account_id=19311727-f9dd-4902-9606-872020add76e request_id=e3897961-7900-47e1-aaa2-8b106c16b253
+ Container slcheck-1797937121-80770-rbac-postgres-1 Running
+ Container slcheck-1797937121-80770-rbac-redis-1 Running
+ Container slcheck-1797937121-80770-rbac-server-1 Creating
+ Container slcheck-1797937121-80770-rbac-server-1 Created
+ Container slcheck-1797937121-80770-rbac-web-1 Creating
+ Container slcheck-1797937121-80770-rbac-web-1 Created
+ Container slcheck-1797937121-80770-rbac-redis-1 Waiting
+ Container slcheck-1797937121-80770-rbac-postgres-1 Waiting
+ Container slcheck-1797937121-80770-rbac-redis-1 Healthy
+ Container slcheck-1797937121-80770-rbac-postgres-1 Healthy
+ Container slcheck-1797937121-80770-rbac-server-1 Starting
+ Container slcheck-1797937121-80770-rbac-server-1 Started
+ Container slcheck-1797937121-80770-rbac-web-1 Starting
+ Container slcheck-1797937121-80770-rbac-web-1 Started
+ Container slcheck-1797937121-80770-rbac-harness-run-bb98577324ba Creating
+ Container slcheck-1797937121-80770-rbac-harness-run-bb98577324ba Created
+RL01 RL02 RL04 RL06 GR03 GR05 GR08 GR10 GR16 AX05 AX09 targeted controls passed
+B09 US01-US06 US10 RL01-RL09 GR08-GR12 AX02 AX08 AX10 CT04 S2 S3 30/10 -> 21/0 -> denied, batches 50/50
+S08 rbac service and proxy log checks passed
+ Container slcheck-1797937121-80770-rbac-web-1 Stopping
+ Container slcheck-1797937121-80770-rbac-web-1 Stopped
+ Container slcheck-1797937121-80770-rbac-web-1 Removing
+ Container slcheck-1797937121-80770-rbac-web-1 Removed
+ Container slcheck-1797937121-80770-rbac-server-1 Stopping
+ Container slcheck-1797937121-80770-rbac-server-1 Stopped
+ Container slcheck-1797937121-80770-rbac-server-1 Removing
+ Container slcheck-1797937121-80770-rbac-server-1 Removed
+ Container slcheck-1797937121-80770-rbac-redis-1 Stopping
+ Container slcheck-1797937121-80770-rbac-postgres-1 Stopping
+ Container slcheck-1797937121-80770-rbac-redis-1 Stopped
+ Container slcheck-1797937121-80770-rbac-redis-1 Removing
+ Container slcheck-1797937121-80770-rbac-redis-1 Removed
+ Container slcheck-1797937121-80770-rbac-postgres-1 Stopped
+ Container slcheck-1797937121-80770-rbac-postgres-1 Removing
+ Container slcheck-1797937121-80770-rbac-postgres-1 Removed
+ Network slcheck-1797937121-80770-rbac_data Removing
+ Volume slcheck-1797937121-80770-rbac_owner-secrets Removing
+ Volume slcheck-1797937121-80770-rbac_app-secrets Removing
+ Volume slcheck-1797937121-80770-rbac_pgdata Removing
+ Volume slcheck-1797937121-80770-rbac_tls Removing
+ Volume slcheck-1797937121-80770-rbac_fixtures Removing
+ Volume slcheck-1797937121-80770-rbac_catalog-secrets Removing
+ Volume slcheck-1797937121-80770-rbac_database-secrets Removing
+ Network slcheck-1797937121-80770-rbac_front Removing
+ Volume slcheck-1797937121-80770-rbac_owner-secrets Removed
+ Volume slcheck-1797937121-80770-rbac_app-secrets Removed
+ Volume slcheck-1797937121-80770-rbac_fixtures Removed
+ Volume slcheck-1797937121-80770-rbac_pgdata Removed
+ Volume slcheck-1797937121-80770-rbac_database-secrets Removed
+ Volume slcheck-1797937121-80770-rbac_catalog-secrets Removed
+ Volume slcheck-1797937121-80770-rbac_tls Removed
+ Network slcheck-1797937121-80770-rbac_front Removed
+ Network slcheck-1797937121-80770-rbac_data Removed

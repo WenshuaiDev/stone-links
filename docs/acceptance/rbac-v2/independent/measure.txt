@@ -1,0 +1,41 @@
+Protected 225 31148f705d7a50370fd2340ac5ae47f43da8a94432b59015c7eeff12b00e8341
+RPC 44 238
+Checks {'rpc': 44, 'Go test': 18, 'TS test': 30, 'Go integration/go': 65, 'TS test-contract': 5, 'chromium': 8, 'rbac-chromium': 2, 'webkit': 8, 'rbac-webkit': 2, 'performance': 2120, 'authorization': 4000}
+chromium 141.0.7390.37 8 steps 43 HTTP 322 {401: 46, 200: 259, 400: 4, 503: 3, 403: 2, 409: 4, 429: 2, 502: 2} screens 3
+webkit 26.0 8 steps 43 HTTP 325 {401: 46, 200: 262, 400: 4, 503: 3, 403: 2, 409: 4, 429: 2, 502: 2} screens 3
+rbac-chromium 141.0.7390.37 2 steps 10 HTTP 509 {401: 18, 200: 485, 404: 4, 403: 1, 409: 1} screens 16
+rbac-webkit 26.0 2 steps 10 HTTP 510 {401: 18, 200: 486, 404: 4, 403: 1, 409: 1} screens 16
+After 60s performance {'phase': 'after', 'waiting': 0, 'transactions': 0, 'dbOpen': 8, 'dbBusy': 0, 'redis': 8}
+After 60s authorization {'phase': 'after', 'waiting': 0, 'transactions': 0, 'dbOpen': 8, 'dbBusy': 0, 'redis': 9}
+Load {'users': 10001, 'roles': 102, 'grants': 20001}
+F0 base 2 2 fc99f71107c0 3 2
+F1 a 2 91 333fd96b7941 221 57
+F2 b 2 46 8816c08d5e1a 107 16
+F3 both 91 103 ea72082b6858 50 41
+F4 b 103 104 8816c08d5e1a 3 4
+reinstall both 104 108 ea72082b6858 13 5
+F5 base 104 108 fc99f71107c0 14 2
+A page 10 SQL 8 plan 30adb76ee3e763fe
+A page 20 SQL 8 plan 1a331254e37654b9
+A page 100 SQL 8 plan caa56699a67b97bc
+Unique IDs 50000 eb739362967bb0ee3923ea1dcd5a966b3ba71e5e79da537592f19312b03238e3
+Each row label count p50_ms p95_ms max_ms limit_ms errors
+R03 500 3.29 7.317 21.095 500 0
+R06_all 500 5.458 8.863 16.045 500 0
+R06_filtered 500 11.205 18.175 25.473 500 0
+R07 500 4.442 8.585 19.81 500 0
+R09 100 15.134 21.709 26.675 1000 0
+R01 20 27.716 36.549 37.816 2000 0
+R03_authorized 500 6.062 19.53 40.796 500 0
+R06_scope 500 15.245 22.601 35.351 500 0
+R06_scope_filtered 500 12.916 17.562 30.463 500 0
+R15 500 115.756 156.311 198.321 500 0
+R15_filtered 500 76.842 122.477 317.867 500 0
+R30 500 10.078 15.569 28.102 500 0
+R30_filtered 500 5.123 10.154 19.49 500 0
+R41 500 12.063 22.009 41.632 500 0
+R39 100 9.247 12.199 13.272 1000 0
+R32 100 11.297 15.823 22.269 1000 0
+R33 20 87.867 122.343 156.097 3000 0
+A 500 20.987 23.348 38.951 1000 0
+PASS independently checked 18 groups and 6840 samples

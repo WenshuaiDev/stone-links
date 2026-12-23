@@ -1,0 +1,65 @@
+[
+  {
+    "phase": "F0",
+    "selection": "base",
+    "descriptor": "aa67ac33f70bff5f2ce36a6fab86b51da81b8e143acad6ec5fb25195d6512e31",
+    "schema": "afa32f47009365dc04dc98dc0c38069d58385819a8116eaf467717ade758fb35",
+    "before": "2|fc99f71107c06d903f5f1593c5464f9742f92fc69e6d885b8f0b0dcbb1cfcae0",
+    "after": "2|fc99f71107c06d903f5f1593c5464f9742f92fc69e6d885b8f0b0dcbb1cfcae0",
+    "probes": 2
+  },
+  {
+    "phase": "F1",
+    "selection": "a",
+    "descriptor": "aa67ac33f70bff5f2ce36a6fab86b51da81b8e143acad6ec5fb25195d6512e31",
+    "schema": "afa32f47009365dc04dc98dc0c38069d58385819a8116eaf467717ade758fb35",
+    "before": "2|fc99f71107c06d903f5f1593c5464f9742f92fc69e6d885b8f0b0dcbb1cfcae0",
+    "after": "91|333fd96b7941b6e7f53bcbe5f609be3c6d7d4c9ba4f4ed2d99a2721525e3988e",
+    "probes": 57
+  },
+  {
+    "phase": "F2",
+    "selection": "b",
+    "descriptor": "aa67ac33f70bff5f2ce36a6fab86b51da81b8e143acad6ec5fb25195d6512e31",
+    "schema": "afa32f47009365dc04dc98dc0c38069d58385819a8116eaf467717ade758fb35",
+    "before": "2|fc99f71107c06d903f5f1593c5464f9742f92fc69e6d885b8f0b0dcbb1cfcae0",
+    "after": "46|8816c08d5e1ad5c4bd9d672f682f8c35f0e8c3c42d7ca52bb423f7d299dcb205",
+    "probes": 16
+  },
+  {
+    "phase": "F3",
+    "selection": "both",
+    "descriptor": "aa67ac33f70bff5f2ce36a6fab86b51da81b8e143acad6ec5fb25195d6512e31",
+    "schema": "afa32f47009365dc04dc98dc0c38069d58385819a8116eaf467717ade758fb35",
+    "before": "91|333fd96b7941b6e7f53bcbe5f609be3c6d7d4c9ba4f4ed2d99a2721525e3988e",
+    "after": "103|ea72082b685885f696cbfb2f5de614da5fbf1bd5f0b8c4647e67820f96cc7a1e",
+    "probes": 41
+  },
+  {
+    "phase": "F4",
+    "selection": "b",
+    "descriptor": "aa67ac33f70bff5f2ce36a6fab86b51da81b8e143acad6ec5fb25195d6512e31",
+    "schema": "afa32f47009365dc04dc98dc0c38069d58385819a8116eaf467717ade758fb35",
+    "before": "103|ea72082b685885f696cbfb2f5de614da5fbf1bd5f0b8c4647e67820f96cc7a1e",
+    "after": "104|8816c08d5e1ad5c4bd9d672f682f8c35f0e8c3c42d7ca52bb423f7d299dcb205",
+    "probes": 4
+  },
+  {
+    "phase": "reinstall",
+    "selection": "both",
+    "descriptor": "aa67ac33f70bff5f2ce36a6fab86b51da81b8e143acad6ec5fb25195d6512e31",
+    "schema": "afa32f47009365dc04dc98dc0c38069d58385819a8116eaf467717ade758fb35",
+    "before": "104|8816c08d5e1ad5c4bd9d672f682f8c35f0e8c3c42d7ca52bb423f7d299dcb205",
+    "after": "108|ea72082b685885f696cbfb2f5de614da5fbf1bd5f0b8c4647e67820f96cc7a1e",
+    "probes": 5
+  },
+  {
+    "phase": "F5",
+    "selection": "base",
+    "descriptor": "aa67ac33f70bff5f2ce36a6fab86b51da81b8e143acad6ec5fb25195d6512e31",
+    "schema": "afa32f47009365dc04dc98dc0c38069d58385819a8116eaf467717ade758fb35",
+    "before": "104|8816c08d5e1ad5c4bd9d672f682f8c35f0e8c3c42d7ca52bb423f7d299dcb205",
+    "after": "108|fc99f71107c06d903f5f1593c5464f9742f92fc69e6d885b8f0b0dcbb1cfcae0",
+    "probes": 2
+  }
+]

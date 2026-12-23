@@ -1,0 +1,36 @@
+{
+  "phase": "F4",
+  "selection": "b",
+  "revision": "104",
+  "audit": [
+    {
+      "module": "a",
+      "path": "records",
+      "status": 404,
+      "reason": "ERROR_REASON_ROUTE_NOT_FOUND",
+      "request": "b60f9f44-26d3-4309-830a-86e3ef2a5f4b"
+    },
+    {
+      "module": "b",
+      "path": "entries",
+      "status": 403,
+      "reason": "ERROR_REASON_FORBIDDEN",
+      "request": "8edd6576-efac-4046-9652-6eb1eebce24b"
+    },
+    {
+      "module": "b",
+      "path": "entries",
+      "status": 200,
+      "request": "de6d0586-8f5f-45a4-b18d-7aab91529ec7"
+    },
+    {
+      "module": "b",
+      "ids": [
+        "B2",
+        "B3",
+        "B6"
+      ],
+      "total": "3"
+    }
+  ]
+}

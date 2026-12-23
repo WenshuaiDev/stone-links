@@ -1,0 +1,138 @@
+Independent isolated projects, volumes and networks 2026-12-22T19:10:07.050963+08:00
+independent1 24 projects
+  sl-dev-1797936604-71631-review
+  sl-dev-1797936798-74447-a
+  sl-dev-1797936798-74447-b
+  slcheck-1797936404-68463-review
+  slcheck-1797936408-68603-integration
+  slcheck-1797936454-69367-upgrade
+  slcheck-1797936455-69398-review
+  slcheck-1797936471-70043-contract
+  slcheck-1797936479-70178-security
+  slcheck-1797936486-70279-boundaries
+  slcheck-1797936492-70396-rbac
+  slcheck-1797936529-70862-chromium
+  slcheck-1797936551-70976-review
+  slcheck-1797936584-71488-webkit
+  slcheck-1797936659-72331-rbac-chromium
+  slcheck-1797936669-72467-review
+  slcheck-1797936702-73117-rbac-webkit
+  slcheck-1797936738-73272-review
+  slcheck-1797936764-73744-operations
+  slcheck-1797936819-75166-performance
+  slcheck-1797936893-75888-authorization
+  slcheck-1797936989-77746-main
+  slcheck-1797936989-77746-other
+  slcheck-1797937169-81381-release
+independent2 31 projects
+  sl-dev-1797937079-79163-review
+  sl-dev-1797937442-84551-a
+  sl-dev-1797937442-84551-b
+  slcheck-1797937020-78374-review
+  slcheck-1797937025-78451-integration
+  slcheck-1797937064-79026-review
+  slcheck-1797937075-79288-upgrade
+  slcheck-1797937097-80035-contract
+  slcheck-1797937098-80120-review
+  slcheck-1797937107-80338-security
+  slcheck-1797937114-80511-boundaries
+  slcheck-1797937121-80770-rbac
+  slcheck-1797937127-80902-review
+  slcheck-1797937134-81078-review
+  slcheck-1797937169-81353-chromium
+  slcheck-1797937170-81455-review
+  slcheck-1797937211-81851-review
+  slcheck-1797937227-82039-webkit
+  slcheck-1797937233-82204-review
+  slcheck-1797937242-82434-review
+  slcheck-1797937279-83138-review
+  slcheck-1797937306-83306-rbac-chromium
+  slcheck-1797937307-83339-review
+  slcheck-1797937351-83704-rbac-webkit
+  slcheck-1797937414-83932-operations
+  slcheck-1797937461-85137-performance
+  slcheck-1797937531-85713-authorization
+  slcheck-1797937629-86648-review
+  slcheck-1797937631-86691-main
+  slcheck-1797937631-86691-other
+  slcheck-1797937786-88091-release
+Legacy trial fixture and TLS volumes were busy during exit. Rechecked project ownership via Compose labels and removed unused volumes at 19:09:28 +0800.
+container 0
+volume 0
+network 0
+Local image tags retained for acceptance traceability 74
+stone-gen slrbacreview1-base sha256:eeb2fad606b462966a305dfc49c91c73025dd97a0feec049a5372991556d5c8b
+stone-gen slrbacreview1-extensions sha256:27d84856819abb954a57eb4c001974ba70f3a30e3144dec2d436c8d144a31ba8
+stone-gen slrbacreview1-manual sha256:80c3a4fd59a6d02fab62f5cae4fc75c35bc46e444e6ff43596bd8593ad89343b
+stone-gen slrbacreview2-base sha256:c3cb432f2927468f864eab5bc0b33c530981454b8808415072e4cf22558ead5c
+stone-gen slrbacreview2-extensions sha256:435a92fbd9f094073a5ae47bd6923c717e7a125089595c4983dc8b37ccecdb63
+stone-gen slrbacreview2-manual sha256:45429aea7acfec20536771d49af1768f7e33051979cf03b4b6c7abf07b3f341a
+stone-links-browser slrbacreview1-base sha256:ea9daef33e4328e7043329de83d88f7f7f920079696db0ea682a65ddcf56382d
+stone-links-browser slrbacreview1-extensions sha256:b65984feb47c5ea41158327028679d0930401037a162de73a40e820bfc98a9ce
+stone-links-browser slrbacreview1-extensions-a sha256:b65984feb47c5ea41158327028679d0930401037a162de73a40e820bfc98a9ce
+stone-links-browser slrbacreview1-extensions-b sha256:b65984feb47c5ea41158327028679d0930401037a162de73a40e820bfc98a9ce
+stone-links-browser slrbacreview1-extensions-both sha256:b65984feb47c5ea41158327028679d0930401037a162de73a40e820bfc98a9ce
+stone-links-browser slrbacreview1-probes sha256:57025d9bd9207a50c73479ae2e51c3d8cd3353d64ea775a9d0520f752d3f0514
+stone-links-browser slrbacreview2-base sha256:df3291e28157b63104cc6071ab0abb7ea9e671fd1c4692fe2c50fe0bd07d56e0
+stone-links-browser slrbacreview2-extensions sha256:7130ba93d1a5ac678dfcb6f6377a3bb3234dc798a36bd7017fd082a77c52f08e
+stone-links-browser slrbacreview2-extensions-a sha256:7130ba93d1a5ac678dfcb6f6377a3bb3234dc798a36bd7017fd082a77c52f08e
+stone-links-browser slrbacreview2-extensions-b sha256:7130ba93d1a5ac678dfcb6f6377a3bb3234dc798a36bd7017fd082a77c52f08e
+stone-links-browser slrbacreview2-extensions-both sha256:7130ba93d1a5ac678dfcb6f6377a3bb3234dc798a36bd7017fd082a77c52f08e
+stone-links-browser slrbacreview2-probes sha256:ae474959e5ee23e1b8e814c670f03945e3e693d08ec0c67d45d50389bf030618
+stone-links-server slrbacreview1-base sha256:c519e7a4462573ce40b900009ebdc90299d521f77ffe59e87f34f2d48d3b135c
+stone-links-server slrbacreview1-base-dev sha256:fc2265722467f9256c781601c22815df0bf8bc5db4970563199eba7e540461d1
+stone-links-server slrbacreview1-extensions sha256:be5ee6875a64487957ac990fd05f2e3bc149297e46c819eacb8689c83b2c6993
+stone-links-server slrbacreview1-extensions-a sha256:381355ca52f8c48fb0a8ebb3484189a1052a4e79459fcee0394290aeb269f4b9
+stone-links-server slrbacreview1-extensions-b sha256:857411178a02df258131b0a59baabd35addfe900a70bc60636b2a8504b0b94e1
+stone-links-server slrbacreview1-extensions-both sha256:eee493c1df8bc87f36c08da33712f80c74f33e125a33485a902885c4921be739
+stone-links-server slrbacreview1-manual sha256:d081f649a8dd89f6292d0997992df2349859d7af8d07cbfebb01f6c596e5fc6b
+stone-links-server slrbacreview1-probes sha256:a8fb5b0b16aa8bbdcdb2e9298f0331ec0114a4836b7c506d61c3692839e9aa51
+stone-links-server slrbacreview1-probes-legal sha256:96300a2a6fe12beb807c038fda72284eb69c0f5971629c019b6cda00b26a150f
+stone-links-server slrbacreview1-release sha256:903b25f5cd216686f0ce5a7dae8f5a88f5c5133cb5abb909e3bb0d54b01df53d
+stone-links-server slrbacreview2-base sha256:798bd7bfa51bcc8ebf18b1a4b205ba83b35f3e05a8842ed05a0012b5ffaa8b0d
+stone-links-server slrbacreview2-base-dev sha256:0c0f56997423a587c8f4c76080660da3baf3af64009c8380f1d3b843cf435f94
+stone-links-server slrbacreview2-extensions sha256:ef1528e9f1c81ce75cc977795b3dcd35e873bb1174c50c658de0e97ca0248fae
+stone-links-server slrbacreview2-extensions-a sha256:747ca164db11f06899211edc3c481f49e0fea7123472b47abf090b8af49c1825
+stone-links-server slrbacreview2-extensions-b sha256:a9c0ffd167c8cbefd2285e845704f17f09b97ce28fe5ee2e6343494e932d5042
+stone-links-server slrbacreview2-extensions-both sha256:afe773e3f626523cfb950cce3a2ea48bb6035a8d0e44913a282c27e326b97f2e
+stone-links-server slrbacreview2-legacy sha256:f4646e196cd9c456f741a088f7c3d1e065df5b799309f7559b3a10a2986766f1
+stone-links-server slrbacreview2-manual sha256:2a801d87981bd22c6178a2ca855aa5bc6ae0a65bf277fa808d9e3bfb87d94cd3
+stone-links-server slrbacreview2-probes sha256:42efb865c6ae833a20251532188cb6d07e7dba17f1110d86f884c7fc198e29cc
+stone-links-server slrbacreview2-probes-legal sha256:8c56fb292c798533a918abbb81d2db7671e5919438ee46c995a9ea395ab72c80
+stone-links-server slrbacreview2-release sha256:20d3cbed0ed6c2594e60596c96d0eff06cca51c9a0659bdaf86da5726f3a93f4
+stone-links-server slrbacreview2-ui-a sha256:dd772ef1c8c9c03f9022d219c2851b14a89f93ac31d8003bb8f623b1dd2c64e5
+stone-links-tools slrbacreview1-base sha256:db6d11ceffb533196514cdb4d9560a5a21b3601f57b5f385a0099aaac54bc0fe
+stone-links-tools slrbacreview1-base-dev sha256:595e1cbb6a55b427dded0a509bcf1d14df48189f5002d8496813019e197d638f
+stone-links-tools slrbacreview1-extensions sha256:e371c280b1837a9bcaf0474cbc133329cae43aabcb32ec7bd7bc19c848952d12
+stone-links-tools slrbacreview1-extensions-a sha256:e371c280b1837a9bcaf0474cbc133329cae43aabcb32ec7bd7bc19c848952d12
+stone-links-tools slrbacreview1-extensions-b sha256:e371c280b1837a9bcaf0474cbc133329cae43aabcb32ec7bd7bc19c848952d12
+stone-links-tools slrbacreview1-extensions-both sha256:e371c280b1837a9bcaf0474cbc133329cae43aabcb32ec7bd7bc19c848952d12
+stone-links-tools slrbacreview1-manual sha256:8e4cf59b42ba45fada879a901ebff3e84e9006a5a6e6fa4fea30b98b267d5208
+stone-links-tools slrbacreview1-probes sha256:096ec8caa4e96787a7b83a6febff71bb5696b3bcfebf5468b469831b74165d22
+stone-links-tools slrbacreview1-release sha256:97c5d2afe0f845a531167ed101ac0f08e59cb963d02ed41d8072582a65ace36a
+stone-links-tools slrbacreview2-base sha256:2072474267e0d539b0151032e6b382661e3c74fa3f20cd29e118ffbb433b8ceb
+stone-links-tools slrbacreview2-base-dev sha256:7c19e02066946474c719569a3639d4935ed53f9b0ccfe99513018449ab63a5b9
+stone-links-tools slrbacreview2-extensions sha256:ec173d9d34bc432315038f03766ec39ee5a658726dc00d65060fddc33fe15aeb
+stone-links-tools slrbacreview2-extensions-a sha256:ec173d9d34bc432315038f03766ec39ee5a658726dc00d65060fddc33fe15aeb
+stone-links-tools slrbacreview2-extensions-b sha256:ec173d9d34bc432315038f03766ec39ee5a658726dc00d65060fddc33fe15aeb
+stone-links-tools slrbacreview2-extensions-both sha256:ec173d9d34bc432315038f03766ec39ee5a658726dc00d65060fddc33fe15aeb
+stone-links-tools slrbacreview2-manual sha256:618779ab81ccd8ee255ce7660df61f4bbc9e10d694d1decafc8e031bdd294776
+stone-links-tools slrbacreview2-probes sha256:ddc10e1c0a8aae5747c5f3f71e2a63b85e53794db1a27c6bd29cf1efa88d711e
+stone-links-tools slrbacreview2-release sha256:3315f9f35fad05c5bc2afe32d6291cd8cd7a5a0688ff7c20e9dcdc0a421e749c
+stone-links-web slrbacreview1-base sha256:03b8a29ba53a8ac041359387da8c8f4d90ce32d054689ea27a3b267a3487cdf9
+stone-links-web slrbacreview1-extensions sha256:38c95a3356032de11c8a469dbf666de12e608bce1e7cc571d53f6a590edf4cd0
+stone-links-web slrbacreview1-extensions-a sha256:02cad6724e66b866b6c06a7019878c48a32c564c51d926cf0bd46d080b010e56
+stone-links-web slrbacreview1-extensions-b sha256:b9f526b4ea8eebccba1181a9efedd7a8309391d0d3f5b97f9efd791befcf14bc
+stone-links-web slrbacreview1-extensions-both sha256:12097b78c3b2d1bd76095d48fc824caf6ad3b18997474b3453a290f0826aade4
+stone-links-web slrbacreview1-probes sha256:2c623baa3ba7ea1b2d4e003b7f6a504c1a2c1d55b57e52ae00aab70c462539a0
+stone-links-web slrbacreview1-release sha256:4704c911cbec5d5c040e24bf66a59ab5ce31bac04beea1c64abdf95cfd5e4dee
+stone-links-web slrbacreview2-base sha256:aa62043cd5dc00491664d32c13c294b6845f0b5df133e33b72f7e886fee0cd81
+stone-links-web slrbacreview2-extensions sha256:5acc7e319f602a1bafd12c84c1dfcfb95a5634febbcc6b072412789c60a52ff1
+stone-links-web slrbacreview2-extensions-a sha256:4a3d004bc273c0f08ac60e78a423f3794ef63877e5fbf436cbd212a9a353755d
+stone-links-web slrbacreview2-extensions-b sha256:0c58f8f48c96c51386066d6d46d170c58f680e17e4121f6e7e6499fdc981cbb6
+stone-links-web slrbacreview2-extensions-both sha256:95bcaaa9b52b11b2c3da1559292b7bf87d5c947446ced16550b10c4f0eede3fc
+stone-links-web slrbacreview2-legacy sha256:908079ba602e4c4c3b2b619505f776161aa08e3772ad26adea2f0eb72875ffd5
+stone-links-web slrbacreview2-probes sha256:44d0ea8cc19193a1a12313b4de4706e6d6c6fddbb4b986261e13d9e8d4610c14
+stone-links-web slrbacreview2-release sha256:85b125ee26321f9e22bf4642d3edfe3905e1b653606ff172a5dc5928b97290fb
+stone-links-web slrbacreview2-ui-a sha256:9d2e900e82d8baef54c500ad6443d95835b6b975b3918d01b651898c834588b1
+Only assigned reviewer scratch copies, logs, scripts and reusable local image tags retained by main task owner. Shared build caches and unrelated resources untouched.

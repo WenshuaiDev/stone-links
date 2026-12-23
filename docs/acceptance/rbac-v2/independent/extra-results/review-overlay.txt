@@ -1,0 +1,45 @@
+ Network slcheck-1797937064-79026-review_front Creating
+ Network slcheck-1797937064-79026-review_front Created
+ Container slcheck-1797937064-79026-review-integration-run-229c4e9ab4c2 Creating
+ Container slcheck-1797937064-79026-review-integration-run-229c4e9ab4c2 Created
+=== RUN   TestReviewD07
+    review_test.go:32: ListScopeOptions request=185c4ebf-1f8a-43ab-8204-faa77f75ee44 client=d3809f30-fbd9-4663-89a2-a11d70449e3c result=SUCCESS
+    review_test.go:38: candidate provider could not re-enter Manage, Authenticate or Execute; initial lookup returned 1/101; two-node dependency cycle refused
+--- PASS: TestReviewD07 (0.18s)
+=== RUN   TestReviewCT08
+=== RUN   TestReviewCT08/NONE
+    review_test.go:67: legal 1, illegal 12 including all 10 incorrect types, empty and multiple
+=== RUN   TestReviewCT08/IDENTIFIER
+    review_test.go:67: legal 2, illegal 14 including all 10 incorrect types, empty and multiple
+=== RUN   TestReviewCT08/IDENTIFIER_LIST
+    review_test.go:67: legal 2, illegal 14 including all 10 incorrect types, empty and multiple
+=== RUN   TestReviewCT08/STRING
+    review_test.go:67: legal 2, illegal 14 including all 10 incorrect types, empty and multiple
+=== RUN   TestReviewCT08/STRING_LIST
+    review_test.go:67: legal 2, illegal 14 including all 10 incorrect types, empty and multiple
+=== RUN   TestReviewCT08/ENUM
+    review_test.go:67: legal 2, illegal 14 including all 10 incorrect types, empty and multiple
+=== RUN   TestReviewCT08/ENUM_LIST
+    review_test.go:67: legal 2, illegal 14 including all 10 incorrect types, empty and multiple
+=== RUN   TestReviewCT08/NUMBER
+    review_test.go:67: legal 3, illegal 17 including all 10 incorrect types, empty and multiple
+=== RUN   TestReviewCT08/NUMBER_RANGE
+    review_test.go:67: legal 2, illegal 15 including all 10 incorrect types, empty and multiple
+=== RUN   TestReviewCT08/BOOLEAN
+    review_test.go:67: legal 2, illegal 13 including all 10 incorrect types, empty and multiple
+=== RUN   TestReviewCT08/TIME_RANGE
+    review_test.go:67: legal 2, illegal 16 including all 10 incorrect types, empty and multiple
+--- PASS: TestReviewCT08 (0.00s)
+    --- PASS: TestReviewCT08/NONE (0.00s)
+    --- PASS: TestReviewCT08/IDENTIFIER (0.00s)
+    --- PASS: TestReviewCT08/IDENTIFIER_LIST (0.00s)
+    --- PASS: TestReviewCT08/STRING (0.00s)
+    --- PASS: TestReviewCT08/STRING_LIST (0.00s)
+    --- PASS: TestReviewCT08/ENUM (0.00s)
+    --- PASS: TestReviewCT08/ENUM_LIST (0.00s)
+    --- PASS: TestReviewCT08/NUMBER (0.00s)
+    --- PASS: TestReviewCT08/NUMBER_RANGE (0.00s)
+    --- PASS: TestReviewCT08/BOOLEAN (0.00s)
+    --- PASS: TestReviewCT08/TIME_RANGE (0.00s)
+PASS
+ok  	stone-links/server/tests/integration	0.216s

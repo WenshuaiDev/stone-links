@@ -1,0 +1,87 @@
+import {randomUUID} from "node:crypto"
+import {appendFileSync} from "node:fs"
+import {send,rows,run,login,check} from "/checks/http.mjs"
+import {subject,userAction,scope,binding,selected,draft,preview,commit,role,config,grant,state,revision,seed,member,request} from "/checks/access.mjs"
+const rec=(cases,label,actual)=>appendFileSync("/evidence/checks.ndjson",JSON.stringify({cases,label,actual})+"\n")
+const get=(s,path,status=200)=>send("GET",path,undefined,s,{},status)
+const read=userAction("read"),edit=userAction("update"),reason="独立对照"
+await run(async()=>{
+ const admin=await login(),users=await seed(59,"scope")
+ const lin=subject(users[0]),target=users[4],other=users[5]
+ const actor=await login("scope001")
+ const r=await role(admin,"边界角色",[read])
+ const plan=draft(r,[selected("read",[target])])
+ const original={subject:lin,draft:plan,reason}
+ const url="/scope-definitions/identity.user.by_id/"
+ const valid={permissionCode:read,scopeVersion:1,intent:"INTENT_CREATE",subject:lin,parameters:{identifierList:{values:[target]}}}
+ const lookup=url+"options?intent=INTENT_CREATE&scopeVersion=1&permissionCode="+read
+ const inspect={subject:lin,permissionCode:read,targetRef:{domain:"identity.user",id:target}}
+ const before=await revision()
+ const validOpt=await get(admin,lookup+"&keyword=scope005")
+ check(validOpt.value.total==="1"&&validOpt.value.options[0].value===target,"option search")
+ const opts=[]
+ for(const page of [1,2,3,4]){
+   const result=await get(admin,lookup+"&page="+page)
+   check(result.value.total==="59","options total")
+   opts.push(...result.value.options.map(x=>x.value))
+ }
+ check(new Set(opts).size===59&&opts.length===59&&users.every(x=>opts.includes(x)),"options pages")
+ await get(actor,lookup,403)
+ await send("POST",url+"validate",valid,actor,{},403)
+ await send("POST",url+"validate",valid,admin)
+ await get(admin,lookup.replace("INTENT_CREATE","BAD"),400)
+ await send("POST",url+"validate",{...valid,intent:"INTENT_UNSPECIFIED"},admin,{},400)
+ for(const extra of [{rawQuery:"example"},{targetFacts:{visible:true}},{script:"text"},{oversize:"文".repeat(257)}]){
+   await get(admin,lookup+"&"+new URLSearchParams(extra),400)
+   await send("POST",url+"validate",{...valid,...extra},admin,{},400)
+   await send("POST","/authorization/inspect",{...inspect,...extra},admin,{},400)
+ }
+ check(before===await revision(),"option state drift")
+ const old=(await preview(admin,"CreateGrant","",original)).value.preview
+ await commit(admin,"SetPlatformAdmin","PUT","/users/"+target+"/platform-admin",target,{expectedVersion:"1",enabled:true,reason})
+ check((await get(admin,lookup+"&keyword=scope005")).value.total==="0","admin still selectable")
+ await send("POST",url+"validate",valid,admin,{},409,"SCOPE_STALE")
+ await preview(admin,"CreateGrant","",original,409,"SCOPE_STALE")
+ await send("POST","/grants",{...original,previewToken:old.previewToken},admin,{},409,"PREVIEW_STALE")
+ rec("CT09 CT10 GR02 GR10","option filtering, R28/R39/R32 recheck after promotion",{target,rev:await revision(),count:opts.length})
+ const copy=await send("POST","/roles/"+r.id+"/copy",{expectedVersion:r.version,name:"副本边界"},admin)
+ const c=copy.value.role
+ check(c.permissionCount===1,"copy")
+ const patched=await send("PATCH","/roles/"+c.id,{expectedVersion:c.version,description:"副本说明"},admin)
+ const source=(await get(admin,"/roles/"+r.id)).value.role
+ check(source.description===""&&source.version===r.version&&patched.value.role.version==="2","copy independence")
+ await preview(admin,"CreateGrant","",{...original,draft:draft(c,[selected("read",[other])])},409)
+ await preview(admin,"CreateGrant","",{...original,draft:{...plan,roleId:randomUUID()}},404)
+ await preview(admin,"DeleteRole",r.id,{expectedVersion:r.version,reason},409)
+ const glob=binding(read,[scope("identity.user.created_by_me")])
+ const g=await grant(admin,lin,draft(r,[glob]))
+ const create=userAction("create")
+ let latest=await config(admin,r,[read,edit,create])
+ const denied=await send("POST","/users",{username:"denied",displayName:"受限",initialIdentity:member},actor,{},403)
+ const stale=(await get(admin,"/grants/"+g.id)).value.grant
+ check(stale.missingPermissions.includes(create)&&stale.missingPermissions.includes(edit)&&stale.version==="1","global incomplete")
+ const legalDraft=draft(latest,[glob,binding(edit,[scope("identity.user.created_by_me")]),{permissionCode:create,mode:"BINDING_MODE_GLOBAL",groups:[]}],{validFrom:g.validFrom})
+ const replace={draft:legalDraft,expectedVersion:g.version,reason}
+ for(const bindings of [[],[glob,glob,glob],[glob,...legalDraft.bindings.slice(1,2),{...legalDraft.bindings[2],groups:[{conditions:[scope("identity.user.all")]}]}]]){
+  await preview(admin,"ReplaceGrant",g.id,{...replace,draft:{...legalDraft,bindings}},400)
+ }
+ const replaced=await commit(admin,"ReplaceGrant","PUT","/grants/"+g.id,g.id,replace)
+ check(replaced.value.grant.version==="2","replacement")
+ const allowed=await send("POST","/users",{username:"created",displayName:"新增对象",initialIdentity:member},actor)
+ check((await get(actor,"/users")).value.total==="1","delegate all")
+ await preview(admin,"ReplaceGrant",g.id,{...replace,expectedVersion:"2"},400)
+ await preview(admin,"ReplaceGrant",g.id,replace,409,"VERSION_CONFLICT")
+ await preview(admin,"ReplaceGrant",g.id,{...replace,expectedVersion:"2",subject:subject(other)},400)
+ rec("RL06 RL09 GR03 GR08","copy editing, add global, incomplete to explicitly confirmed", [g.id,r.id,c.id,denied.request,allowed.request])
+ const suspended=await state(admin,replaced.value.grant,"Suspend")
+ await preview(admin,"SuspendGrant",g.id,{expectedVersion:suspended.version,reason},409)
+ await preview(admin,"ReplaceGrant",g.id,{...replace,expectedVersion:suspended.version},409)
+ const recovered=await state(admin,suspended,"Resume")
+ await commit(admin,"DisableRole","POST","/roles/"+r.id+"/disable",r.id,{expectedVersion:latest.version,reason})
+ const revoked=await state(admin,recovered,"Revoke")
+ await preview(admin,"RevokeGrant",g.id,{expectedVersion:revoked.version,reason},409)
+ await preview(admin,"ResumeGrant",g.id,{expectedVersion:revoked.version,reason},409)
+ await preview(admin,"DeleteRole",r.id,{expectedVersion:String(Number(latest.version)+1),reason},409,"ROLE_IN_USE")
+ rec("RL11 GR09 GR15","terminal writes refused and disabled role safely revoked",[g.id,revoked.version])
+ console.log("Additional permission tests complete")
+})

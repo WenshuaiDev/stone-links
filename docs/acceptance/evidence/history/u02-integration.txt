@@ -1,0 +1,9 @@
+=== RUN   TestU01U02U03U05Users
+--- PASS: TestU01U02U03U05Users (0.26s)
+=== RUN   TestU06U07U08ProfileAndC06C08
+--- PASS: TestU06U07U08ProfileAndC06C08 (0.04s)
+=== RUN   TestU02InvisibleDisplayNames
+    users_test.go:326: R08/R09 invalid pairs=9 no writes, valid combining characters retained
+--- PASS: TestU02InvisibleDisplayNames (0.02s)
+PASS
+ok  	stone-links/server/tests/integration	0.389s

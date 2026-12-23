@@ -1,0 +1,7 @@
+{"at":"2026-12-22T11:06:59.154Z","method":"POST","path":"/auth/login","status":200,"request":"3c365f20-1cc2-4ceb-be3b-119ff56cb81b","client":"440f22b3-113e-4f70-92a1-5560546b990c"}
+{"at":"2026-12-22T11:06:59.164Z","method":"GET","path":"/roles","status":200,"request":"ef08992f-592e-4a90-9768-6550280e9bbf","actor":"d4082e49-36ab-4718-bbd2-351ad33ad043"}
+{"at":"2026-12-22T11:06:59.168Z","method":"GET","path":"/permissions","status":200,"request":"34d83d20-691d-4671-9b6d-ef8cb8fe2bd3","actor":"d4082e49-36ab-4718-bbd2-351ad33ad043"}
+{"at":"2026-12-22T11:06:59.178Z","method":"POST","path":"/roles","status":200,"request":"241c8f9b-a338-48b7-827b-1ad277d46d28","client":"fb4c2a97-429d-4882-9672-778ef22962fe","actor":"d4082e49-36ab-4718-bbd2-351ad33ad043"}
+{"at":"2026-12-22T11:06:59.184Z","method":"POST","path":"/authorization/preview","status":400,"error":"INVALID_ARGUMENT","request":"b583a1be-120c-43b8-93be-37af2ac81d88","client":"d89fd02b-e213-4719-91fb-1ed6807ee588","actor":"d4082e49-36ab-4718-bbd2-351ad33ad043"}
+{"at":"2026-12-22T11:06:59.189Z","method":"POST","path":"/authorization/preview","status":400,"error":"INVALID_ARGUMENT","request":"70b5ccb5-cc25-47d1-8fac-993253340cf2","client":"b8f1d3c8-0ccc-4612-bba5-bc1f1aa11a86","actor":"d4082e49-36ab-4718-bbd2-351ad33ad043"}
+{"at":"2026-12-22T11:06:59.194Z","method":"GET","path":"/roles/1f0a7f85-0c15-4350-ad9e-5c4576c66cf5","status":200,"request":"f66efdf8-97eb-4f3b-ab97-3b210e95dd4a","actor":"d4082e49-36ab-4718-bbd2-351ad33ad043"}

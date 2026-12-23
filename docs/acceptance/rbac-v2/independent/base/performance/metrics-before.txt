@@ -1,0 +1,17 @@
+stone_auth_seconds_sum 0.000000
+stone_auth_seconds_count 0
+stone_requests_total{route="Login",status="200"} 1
+stone_duration_seconds_sum{route="Login",status="200"} 0.030150
+stone_auth_ok_total 0
+stone_auth_denied_total 0
+stone_limit_total 0
+stone_dependency_failures_total 0
+stone_db_open 1
+stone_db_busy 0
+stone_db_wait_total 0
+stone_redis_total 1
+stone_redis_idle 1
+stone_transaction_rollbacks_total 0
+stone_authorization_lock_seconds_sum 0.000000
+stone_audit_failures_total 0
+stone_catalog_readiness_failures_total 0

@@ -1,0 +1,113 @@
+Independent probes slcheck-1797937629-86648-review
+sha256:dd772ef1c8c9c03f9022d219c2851b14a89f93ac31d8003bb8f623b1dd2c64e5
+vite v7.3.0 building client environment for production...
+transforming...
+✓ 2084 modules transformed.
+rendering chunks...
+computing gzip size...
+../../build/dist/index.html                     0.77 kB │ gzip:   0.40 kB
+../../build/dist/assets/index-D25WOmM7.css     33.34 kB │ gzip:   6.85 kB
+../../build/dist/assets/protobuf-C2qvV7qV.js  103.55 kB │ gzip:  28.11 kB
+../../build/dist/assets/tanstack-aDUsI9Cc.js  114.45 kB │ gzip:  35.62 kB
+../../build/dist/assets/react-CwCEoNtK.js     192.93 kB │ gzip:  60.53 kB
+../../build/dist/assets/index-B_viHPhz.js     346.55 kB │ gzip: 112.08 kB
+✓ built in 2.24s
+sha256:9d2e900e82d8baef54c500ad6443d95835b6b975b3918d01b651898c834588b1
+ Network slcheck-1797937629-86648-review_data Creating
+ Volume slcheck-1797937629-86648-review_pgdata Creating
+ Volume slcheck-1797937629-86648-review_pgdata Created
+ Network slcheck-1797937629-86648-review_data Created
+ Container slcheck-1797937629-86648-review-redis-1 Creating
+ Container slcheck-1797937629-86648-review-postgres-1 Creating
+ Container slcheck-1797937629-86648-review-redis-1 Created
+ Container slcheck-1797937629-86648-review-postgres-1 Created
+ Container slcheck-1797937629-86648-review-redis-1 Starting
+ Container slcheck-1797937629-86648-review-postgres-1 Starting
+ Container slcheck-1797937629-86648-review-redis-1 Started
+ Container slcheck-1797937629-86648-review-postgres-1 Started
+ Container slcheck-1797937629-86648-review-postgres-1 Waiting
+ Container slcheck-1797937629-86648-review-redis-1 Waiting
+ Container slcheck-1797937629-86648-review-postgres-1 Healthy
+ Container slcheck-1797937629-86648-review-redis-1 Healthy
+ Container slcheck-1797937629-86648-review-migrate-run-a5bad360fda5 Creating
+ Container slcheck-1797937629-86648-review-migrate-run-a5bad360fda5 Created
+migration applied=3
+ Network slcheck-1797937629-86648-review_front Creating
+ Network slcheck-1797937629-86648-review_front Created
+ Container slcheck-1797937629-86648-review-server-run-d8c1550d073c Creating
+ Container slcheck-1797937629-86648-review-server-run-d8c1550d073c Created
+account_id=f42ed6e2-70c9-4fac-a087-3c7091a24c37 request_id=1395ae7c-cd9a-411a-bc99-6c397fe66108
+ Container slcheck-1797937629-86648-review-catalog-run-affb91f291bc Creating
+ Container slcheck-1797937629-86648-review-catalog-run-affb91f291bc Created
+ Container slcheck-1797937629-86648-review-server-1 Creating
+ Container slcheck-1797937629-86648-review-server-1 Created
+ Container slcheck-1797937629-86648-review-web-1 Creating
+ Container slcheck-1797937629-86648-review-web-1 Created
+ Container slcheck-1797937629-86648-review-server-1 Starting
+ Container slcheck-1797937629-86648-review-server-1 Started
+ Container slcheck-1797937629-86648-review-web-1 Starting
+ Container slcheck-1797937629-86648-review-web-1 Started
+ Container slcheck-1797937629-86648-review-browser-run-f5110ee72ed3 Creating
+ Container slcheck-1797937629-86648-review-browser-run-f5110ee72ed3 Created
+independent A controls chromium installed
+independent A controls webkit installed
+ Container slcheck-1797937629-86648-review-web-1 Stopping
+ Container slcheck-1797937629-86648-review-web-1 Stopped
+ Container slcheck-1797937629-86648-review-server-1 Stopping
+ Container slcheck-1797937629-86648-review-server-1 Stopped
+ Container slcheck-1797937629-86648-review-catalog-run-e6efcfda2139 Creating
+ Container slcheck-1797937629-86648-review-catalog-run-e6efcfda2139 Created
+NOTICE:  drop cascades to 2 other objects
+DETAIL:  drop cascades to table sample_a.facts
+drop cascades to table sample_a.records
+NOTICE:  drop cascades to 3 other objects
+DETAIL:  drop cascades to table fixture_apps.identities
+drop cascades to table fixture_apps.steps
+drop cascades to table fixture_apps.events
+ Container slcheck-1797937629-86648-review-server-1 Recreate
+ Container slcheck-1797937629-86648-review-server-1 Recreated
+ Container slcheck-1797937629-86648-review-web-1 Recreate
+ Container slcheck-1797937629-86648-review-web-1 Recreated
+ Container slcheck-1797937629-86648-review-server-1 Starting
+ Container slcheck-1797937629-86648-review-server-1 Started
+ Container slcheck-1797937629-86648-review-web-1 Starting
+ Container slcheck-1797937629-86648-review-web-1 Started
+ Container slcheck-1797937629-86648-review-browser-run-23e486e4af1c Creating
+ Container slcheck-1797937629-86648-review-browser-run-23e486e4af1c Created
+independent A controls chromium retired
+independent A controls webkit retired
+EX12 UI02 UI03 review A independent install, assign, explain, revoke, remove complete
+ Container slcheck-1797937629-86648-review-web-1 Stopping
+ Container slcheck-1797937629-86648-review-web-1 Stopped
+ Container slcheck-1797937629-86648-review-web-1 Removing
+ Container slcheck-1797937629-86648-review-web-1 Removed
+ Container slcheck-1797937629-86648-review-server-1 Stopping
+ Container slcheck-1797937629-86648-review-server-1 Stopped
+ Container slcheck-1797937629-86648-review-server-1 Removing
+ Container slcheck-1797937629-86648-review-server-1 Removed
+ Container slcheck-1797937629-86648-review-redis-1 Stopping
+ Container slcheck-1797937629-86648-review-postgres-1 Stopping
+ Container slcheck-1797937629-86648-review-redis-1 Stopped
+ Container slcheck-1797937629-86648-review-redis-1 Removing
+ Container slcheck-1797937629-86648-review-postgres-1 Stopped
+ Container slcheck-1797937629-86648-review-postgres-1 Removing
+ Container slcheck-1797937629-86648-review-redis-1 Removed
+ Container slcheck-1797937629-86648-review-postgres-1 Removed
+ Volume slcheck-1797937629-86648-review_catalog-secrets Removing
+ Network slcheck-1797937629-86648-review_data Removing
+ Network slcheck-1797937629-86648-review_front Removing
+ Volume slcheck-1797937629-86648-review_fixtures Removing
+ Volume slcheck-1797937629-86648-review_owner-secrets Removing
+ Volume slcheck-1797937629-86648-review_pgdata Removing
+ Volume slcheck-1797937629-86648-review_tls Removing
+ Volume slcheck-1797937629-86648-review_app-secrets Removing
+ Volume slcheck-1797937629-86648-review_database-secrets Removing
+ Volume slcheck-1797937629-86648-review_owner-secrets Removed
+ Volume slcheck-1797937629-86648-review_fixtures Removed
+ Volume slcheck-1797937629-86648-review_tls Removed
+ Volume slcheck-1797937629-86648-review_database-secrets Removed
+ Volume slcheck-1797937629-86648-review_catalog-secrets Removed
+ Volume slcheck-1797937629-86648-review_pgdata Removed
+ Volume slcheck-1797937629-86648-review_app-secrets Removed
+ Network slcheck-1797937629-86648-review_data Removed
+ Network slcheck-1797937629-86648-review_front Removed

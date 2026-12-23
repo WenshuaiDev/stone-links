@@ -1,0 +1,20 @@
+{"at":"2026-12-22T11:10:09.808Z","case":"RL09 different domain","id":"fabc4860-a138-4866-ac26-4afe94997033","version":"1","effective":"EFFECTIVE_STATE_INCOMPLETE","status":"GRANT_STATUS_ACTIVE","missing":["sample_b.entry.read"],"causes":["INCOMPLETE"]}
+{"at":"2026-12-22T11:10:09.811Z","case":"unbound","m":"a","status":200,"ids":["A3"],"request":"5e3b419a-2000-4709-b944-239cb1889806"}
+{"at":"2026-12-22T11:10:09.814Z","case":"unbound","m":"b","status":403,"request":"d663629c-6642-4d80-b119-6ee22e4dd64d"}
+{"at":"2026-12-22T11:10:09.828Z","case":"RL09 bind","id":"fabc4860-a138-4866-ac26-4afe94997033","version":"2","effective":"EFFECTIVE_STATE_EFFECTIVE","status":"GRANT_STATUS_ACTIVE","missing":[],"causes":[]}
+{"at":"2026-12-22T11:10:09.831Z","case":"bound","m":"b","status":200,"ids":["B5","B6"],"request":"7384b7e7-3af7-4c45-937a-46bdd06c84b8"}
+{"at":"2026-12-22T11:10:09.844Z","case":"removed","m":"b","status":403,"request":"5c8239d4-caf2-4cc2-b96b-d46bd107855b"}
+{"at":"2026-12-22T11:10:09.855Z","case":"re-added","m":"b","status":403,"request":"417d8237-7048-4202-bd15-daa198db2c13"}
+{"at":"2026-12-22T11:10:09.868Z","case":"RL09 rebind","id":"fabc4860-a138-4866-ac26-4afe94997033","version":"3","effective":"EFFECTIVE_STATE_EFFECTIVE","status":"GRANT_STATUS_ACTIVE","missing":[],"causes":[]}
+{"at":"2026-12-22T11:10:09.871Z","case":"explicit","m":"b","status":200,"ids":["B5","B6"],"request":"5d5b41b4-192c-4401-89dc-2e6a3eb610b5"}
+{"at":"2026-12-22T11:10:09.876Z","case":"SC04 same name replacement","id":"fabc4860-a138-4866-ac26-4afe94997033","version":"3","effective":"EFFECTIVE_STATE_INVALID_SCOPE","status":"GRANT_STATUS_ACTIVE","missing":[],"causes":["INVALID_SCOPE"]}
+{"at":"2026-12-22T11:10:09.878Z","case":"stale id","m":"a","status":403,"request":"4795b47c-a921-4a88-ae72-d955d447b18e"}
+{"at":"2026-12-22T11:10:09.880Z","case":"sibling","m":"b","status":200,"ids":["B5","B6"],"request":"6e86c5f4-c825-47bc-ad1b-837c69ada3f4"}
+{"at":"2026-12-22T11:10:09.892Z","case":"GR08 repaired","id":"fabc4860-a138-4866-ac26-4afe94997033","version":"4","effective":"EFFECTIVE_STATE_EFFECTIVE","status":"GRANT_STATUS_ACTIVE","missing":[],"causes":[]}
+{"at":"2026-12-22T11:10:09.894Z","case":"repaired","m":"a","status":200,"ids":["A88"],"request":"948faa67-8452-4fc3-aa98-e3d275832d2f"}
+{"at":"2026-12-22T11:10:10.025Z","case":"GR11 GR12 protected","order":true,"recipients":50,"status":403,"error":"PROTECTED_OPERATION","request":"97a6ad4e-6178-4d09-aa51-ad4ce76149a9","before":[{"status":"ACTIVE","version":"1","n":49},{"status":"REVOKED","version":"2","n":1}],"after":[{"status":"ACTIVE","version":"1","n":49},{"status":"REVOKED","version":"2","n":1}]}
+{"at":"2026-12-22T11:10:10.043Z","case":"GR11 GR12 stale","order":true,"recipients":50,"status":409,"error":"VERSION_CONFLICT","request":"0b435e4b-78e3-467b-986a-91d3f0595c3f","before":[{"status":"ACTIVE","version":"1","n":49},{"status":"REVOKED","version":"2","n":1}],"after":[{"status":"ACTIVE","version":"1","n":49},{"status":"REVOKED","version":"2","n":1}]}
+{"at":"2026-12-22T11:10:10.063Z","case":"GR11 GR12 revoked","order":true,"recipients":50,"status":409,"error":"INVALID_GRANT_STATE","request":"1f6643d4-bca2-48a3-9479-621ced6be7d8","before":[{"status":"ACTIVE","version":"1","n":49},{"status":"REVOKED","version":"2","n":1}],"after":[{"status":"ACTIVE","version":"1","n":49},{"status":"REVOKED","version":"2","n":1}]}
+{"at":"2026-12-22T11:10:10.081Z","case":"GR11 GR12 nonexistent","order":true,"recipients":50,"status":403,"error":"FORBIDDEN","request":"a9de7f7f-7a80-4c18-996a-53cdba34f2e4","before":[{"status":"ACTIVE","version":"1","n":49},{"status":"REVOKED","version":"2","n":1}],"after":[{"status":"ACTIVE","version":"1","n":49},{"status":"REVOKED","version":"2","n":1}]}
+{"at":"2026-12-22T11:10:11.780Z","case":"RL06","role":"892053d9-40fe-463e-a720-03ad33ccbacb","status":409,"error":"SCOPE_STALE","request":"2a8d013c-f705-41f2-8fe2-762c1ed27cb9"}
+{"at":"2026-12-22T11:10:11.786Z","case":"GR15","id":"fabc4860-a138-4866-ac26-4afe94997033","causes":["ROLE_UNAVAILABLE"],"status":"GRANT_STATUS_ACTIVE"}

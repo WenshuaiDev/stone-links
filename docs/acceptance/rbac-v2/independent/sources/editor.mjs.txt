@@ -1,0 +1,94 @@
+import {createRequire} from "node:module"
+import {appendFileSync} from "node:fs"
+import {check,rows,run,login} from "/checks/http.mjs"
+import {binding,scope,draft,grant,subject,userAction,role as newRole,seed,commit} from "/checks/access.mjs"
+import {randomUUID} from "node:crypto"
+const require=createRequire("/workspace/web/package.json")
+const {chromium,webkit}=require("@playwright/test")
+const rec=(data)=>appendFileSync("/evidence/edge-repeat.ndjson",JSON.stringify(data)+"\n")
+const role=(p,type,name)=>p.getByRole(type,{name,exact:typeof name==="string"})
+const button=(p,name)=>role(p,"button",name)
+const field=(p,name)=>p.getByLabel(name,{exact:true})
+const wait=(n)=>new Promise(r=>setTimeout(r,n))
+const enter=async(p,name)=>{
+ await field(p,"用户名").fill(name)
+ await field(p,"密码").fill(process.env.ADMIN_PASSWORD)
+ await field(p,"密码").press("Enter")
+ await p.getByRole("navigation").waitFor()
+}
+await run(async()=>{
+ const ids=await seed(6,"edgeprobe")
+ const admin=await login()
+ for(const engine of [chromium,webkit]){
+  const which=engine.name(),browser=await engine.launch()
+  let stage="start"
+  try{
+   const ctx=await browser.newContext({baseURL:"https://web",ignoreHTTPSErrors:true,locale:"zh-CN",viewport:{width:1280,height:720}})
+   ctx.setDefaultTimeout(6000)
+   const p=await ctx.newPage()
+   const pageErr=[]
+   p.on("pageerror",e=>pageErr.push(e.name))
+   await p.goto("/login")
+   await enter(p,"admin")
+   let writes=0
+   p.on("request",r=>{const u=new URL(r.url());if(!["GET","HEAD"].includes(r.method())&&!u.pathname.startsWith("/api/v2/auth/"))writes++})
+   for(const status of [404,200]){
+    stage="refresh target, injected "+status
+    const target="/api/v2/users/"+ids[0]
+    const id=randomUUID()
+    await p.goto("/system/users/"+ids[0])
+    await button(p,"账号操作").waitFor()
+    let count=0
+    const pattern="**"+target
+    await p.route(pattern,async route=>{
+     count++
+     await route.fulfill({status,contentType:"application/protojson",headers:{"X-Request-Id":id},
+      json:status===404?{code:404,requestId:id,reason:"ERROR_REASON_TARGET_NOT_FOUND",message:"Controlled",violations:[]}:{user:{id:ids[0]}}})
+    })
+    await button(p,"刷新").click()
+    await p.getByRole("alert").first().waitFor()
+    const error=await p.getByRole("alert").first().textContent()
+    check(error.includes(status===404?"目标不存在或已不可见":"未收到有效响应"),"inaccurate error")
+    check(await p.getByRole("alert").count()===1&&await button(p,"账号操作").count()===0&&await p.getByText(/edgeprobe001/).count()===0,"retained detail or duplicated alert")
+    check(count===1&&writes===0,"request replay")
+    await p.unroute(pattern)
+    rec({which,case:"UI10",stage,id,count,writes,masked:true})
+   }
+   stage="missing editor"
+   const op=userAction("read"),roleName="缺编辑器复核"+which
+   await newRole(admin,roleName,[op])
+   let scopeCount=0
+   await p.route(new RegExp("/api/v2/scope-definitions(?:\\?.*)?$"),async route=>{
+     const result=await route.fetch()
+     const body=await result.json()
+     for(const item of body.definitions)if(item.code==="identity.user.by_id"){item.editorKey="missing_editor";scopeCount++}
+     rec({which,stage,scopeCount,net:result.status()});await route.fulfill({response:result,json:body})
+   })
+   stage='step p.goto("/system/grants/new")'
+   await p.goto("/system/grants/new")
+   stage='step role(p,"checkbox"'
+   await role(p,"checkbox",/edgeprobe005/).check()
+   stage='step button(p,"下一步，选择角色"'
+   await button(p,"下一步，选择角色").click()
+   stage='step role(p,"radio"'
+   await role(p,"radio",roleName).check()
+   stage='step button(p,"下一步，配置范围"'
+   await button(p,"下一步，配置范围").click()
+   const g=role(p,"group",op)
+   stage='step role(g,"combobox"'
+   await role(g,"combobox",/条件 1/).selectOption("identity.user.by_id")
+   stage='step g.getByRole("alert").waitFor()'
+   await g.getByRole("alert").waitFor()
+   check((await g.getByRole("alert").textContent()).includes("编辑器未安装")&&scopeCount>0,"missing error")
+   stage='step field(p,"变更事由")'
+   await field(p,"变更事由").fill("检查不兼容编辑器禁止默认全量")
+   check(await button(p,"下一步，核对授权").isDisabled(),"bad scope can advance")
+   check(await role(g,"combobox",/条件 1/).inputValue()==="identity.user.by_id","implicit switch")
+   check(writes===0&&pageErr.length===0,"unintended change")
+   await p.screenshot({path:"/evidence/"+which+"-editor.png",mask:[p.locator("input")]})
+   rec({which,case:"UI05",stage,scopeCount,writes,disabled:true,pageErr})
+   console.log("Edge controls pass",which)
+  }catch(e){console.log("Failed",which,stage,e.name);rec({which,stage,error:e.name});process.exitCode=1}
+  finally{await browser.close()}
+ }
+})

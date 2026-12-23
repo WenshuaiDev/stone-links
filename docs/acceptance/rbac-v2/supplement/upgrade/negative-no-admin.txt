@@ -1,0 +1,3 @@
+ Container slcheck-1797936956-77031-upgrade-migrate-run-595f061963c4 Creating
+ Container slcheck-1797936956-77031-upgrade-migrate-run-595f061963c4 Created
+stone-links: migration failed

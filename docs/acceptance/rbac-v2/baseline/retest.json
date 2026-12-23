@@ -1,0 +1,90 @@
+{
+  "server/internal/modules/identity/application/grant_impact.go": {
+    "review1": null,
+    "review2": {
+      "mode": "0o644",
+      "sha256": "b0e4674dcf3a0a7a19ce8d97281a8ccf5770cb8d8c63bdc8f31e210383630582"
+    }
+  },
+  "server/internal/modules/identity/application/grants.go": {
+    "review1": {
+      "mode": "0o644",
+      "sha256": "e0ba43a8e4097abd7c0f2300046fe13f56500747cdacb6aa598a7944bda95223"
+    },
+    "review2": {
+      "mode": "0o644",
+      "sha256": "668bbf5ed9c7bd01c57624fbae4900474680d2624f482c55e3a92613e442f178"
+    }
+  },
+  "server/internal/modules/identity/application/roles.go": {
+    "review1": {
+      "mode": "0o644",
+      "sha256": "85cd96499ca67b1afe4cf77f4f35ac81e65a175cee1e3ed2043d04b0dc4a226f"
+    },
+    "review2": {
+      "mode": "0o644",
+      "sha256": "529f072200b3cb6f8d45fceb8a484a6ceda4399ce438d43c5156d194dca35a65"
+    }
+  },
+  "server/tests/integration/authorization_collections_test.go": {
+    "review1": null,
+    "review2": {
+      "mode": "0o644",
+      "sha256": "79caaeafeadc9d39ec454572952cc3801cd9a51a2674cbb67d7e7607f0d2e2f0"
+    }
+  },
+  "server/tests/integration/authorization_impact_test.go": {
+    "review1": null,
+    "review2": {
+      "mode": "0o644",
+      "sha256": "3a5c0a42c30cf613f9dfa87a8925e0c60988f84b4852fee4ddb0f710785f9ff4"
+    }
+  },
+  "web/src/features/access/Grants.tsx": {
+    "review1": {
+      "mode": "0o644",
+      "sha256": "e7f4364799dc5266450461ffde07ce1d307ab82796c52f0215929283b0e51c84"
+    },
+    "review2": {
+      "mode": "0o644",
+      "sha256": "2e9663a29bd94d45d88f95c3209d9f2cac4d880b9c7272fd961544ca14f5f423"
+    }
+  },
+  "web/src/features/access/OtherSources.tsx": {
+    "review1": null,
+    "review2": {
+      "mode": "0o644",
+      "sha256": "c225b94adb5e25eab824726d75003b0cc94f4f99b08bc49357af901199eaeb3b"
+    }
+  },
+  "web/src/features/access/Review.tsx": {
+    "review1": {
+      "mode": "0o644",
+      "sha256": "c4031745387a1872dc8183cec138468d9562a1f10bf8421ec89d80e3ff4a4090"
+    },
+    "review2": {
+      "mode": "0o644",
+      "sha256": "9a409677944ec4de29c3b94e5f0c5d014e7f35dbf5e00aa0f177f5bb050caa26"
+    }
+  },
+  "web/src/features/access/Wizard.tsx": {
+    "review1": {
+      "mode": "0o644",
+      "sha256": "a61bf746882488fb8daa74556a9088fe4140c3f6523f649c077a6b40f12ccb6f"
+    },
+    "review2": {
+      "mode": "0o644",
+      "sha256": "16a337bb86dc9858d9876503f0bb64bef12e498302ebad463b9ba81b2d7f6e74"
+    }
+  },
+  "web/tests/e2e/rbac.spec.ts": {
+    "review1": {
+      "mode": "0o644",
+      "sha256": "a40844c6340745e3b50aceabff0f59f35668d17a4c38c37d1c7459e2bade5d8c"
+    },
+    "review2": {
+      "mode": "0o644",
+      "sha256": "1d7d8b09b5ef976e3f4bf471f2a8336761555556a666d80d9688d80028da6c04"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+#!/bin/sh
+set -eu
+: "${I:?isolated root}"
+export STONE_TAG=slrbacreview2-probes
+export STONE_DB=stone_test STONE_ENV=verify SITE_ORIGIN=https://web
+unset COMPOSE_FILE COMPOSE_PROFILES COMPOSE_PROJECT_NAME WEB_PORT LOCAL_HTTP LOG_LEVEL TRUSTED_PROXY
+unset VITE_SITE_NAME VITE_SITE_TITLE VITE_SITE_ICON VITE_SITE_BACKGROUND VITE_SITE_PRIMARY
+unset DEPLOY_FILE DEPLOY_PROJECT SITE_ID COOKIE_NAME
+unset SESSION_IDLE SESSION_ABSOLUTE TOKEN_TTL HASH_CONCURRENCY HASH_WAIT IP_WINDOW IP_LIMIT FAILURE_WINDOW FAILURE_LIMIT
+unset DB_POOL REDIS_POOL REDIS_TIMEOUT DB_LOCK_TIMEOUT API_TIMEOUT
+export EVIDENCE_DIR="$I/extra-results"
+cd "$I/source"
+. ./tools/stack.sh
+PROJECT="slcheck-$(date +%s)-$$-review"
+MODE=verify
+OVERLAY=deploy/check.yaml
+export INTEGRATION_INSTANCE="$PROJECT"
+echo "Independent probes $PROJECT"
+assert_fresh
+cleanup(){
+ rc=$?
+ trap - EXIT
+ compose --profile tests --profile maintenance down -v --remove-orphans || rc=1
+ exit "$rc"
+}
+trap cleanup EXIT
+trap 'exit 2' HUP INT TERM
+
+database_up
+if assert_fresh > "$EVIDENCE_DIR/guard-volume.txt";then exit 2;fi
+grep -q 'refusing existing pgdata' "$EVIDENCE_DIR/guard-volume.txt"
+echo "OP05 existing volume guard stopped before write"
+sql -c "CREATE SCHEMA verification; CREATE TABLE verification.instance(id int primary key,instance text); INSERT INTO verification.instance values(1,'$PROJECT')"
+compose exec -T redis redis-cli SET verification:instance "$PROJECT" EX 1800 | grep -qx OK
+
+compose run -T --rm --no-deps --entrypoint sh -v "$I/extra:/extra:ro" integration -ec '
+ export INTEGRATION_DSN="$(cat /fixture/database_url)"
+ go test -overlay=/extra/overlay.json -v -mod=readonly -tags integration -run "^TestReview" -count=1 ./tests/integration
+' > "$EVIDENCE_DIR/review-overlay.log" 2>&1
+echo "Overlay complete"

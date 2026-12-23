@@ -1,0 +1,64 @@
+Independent isolated projects, volumes and networks 2026-12-22T19:24:55.582840+08:00
+independent1 24 projects
+  sl-dev-1797936604-71631-review
+  sl-dev-1797936798-74447-a
+  sl-dev-1797936798-74447-b
+  slcheck-1797936404-68463-review
+  slcheck-1797936408-68603-integration
+  slcheck-1797936454-69367-upgrade
+  slcheck-1797936455-69398-review
+  slcheck-1797936471-70043-contract
+  slcheck-1797936479-70178-security
+  slcheck-1797936486-70279-boundaries
+  slcheck-1797936492-70396-rbac
+  slcheck-1797936529-70862-chromium
+  slcheck-1797936551-70976-review
+  slcheck-1797936584-71488-webkit
+  slcheck-1797936659-72331-rbac-chromium
+  slcheck-1797936669-72467-review
+  slcheck-1797936702-73117-rbac-webkit
+  slcheck-1797936738-73272-review
+  slcheck-1797936764-73744-operations
+  slcheck-1797936819-75166-performance
+  slcheck-1797936893-75888-authorization
+  slcheck-1797936989-77746-main
+  slcheck-1797936989-77746-other
+  slcheck-1797937169-81381-release
+independent2 31 projects
+  sl-dev-1797937079-79163-review
+  sl-dev-1797937442-84551-a
+  sl-dev-1797937442-84551-b
+  slcheck-1797937020-78374-review
+  slcheck-1797937025-78451-integration
+  slcheck-1797937064-79026-review
+  slcheck-1797937075-79288-upgrade
+  slcheck-1797937097-80035-contract
+  slcheck-1797937098-80120-review
+  slcheck-1797937107-80338-security
+  slcheck-1797937114-80511-boundaries
+  slcheck-1797937121-80770-rbac
+  slcheck-1797937127-80902-review
+  slcheck-1797937134-81078-review
+  slcheck-1797937169-81353-chromium
+  slcheck-1797937170-81455-review
+  slcheck-1797937211-81851-review
+  slcheck-1797937227-82039-webkit
+  slcheck-1797937233-82204-review
+  slcheck-1797937242-82434-review
+  slcheck-1797937279-83138-review
+  slcheck-1797937306-83306-rbac-chromium
+  slcheck-1797937307-83339-review
+  slcheck-1797937351-83704-rbac-webkit
+  slcheck-1797937414-83932-operations
+  slcheck-1797937461-85137-performance
+  slcheck-1797937531-85713-authorization
+  slcheck-1797937629-86648-review
+  slcheck-1797937631-86691-main
+  slcheck-1797937631-86691-other
+  slcheck-1797937786-88091-release
+Legacy trial fixture and TLS volumes were busy during exit. Rechecked project ownership via Compose labels and removed unused volumes at 19:09:28 +0800.
+container 0
+volume 0
+network 0
+Local image tags retained for acceptance traceability 0
+Only assigned reviewer scratch copies, logs, scripts and reusable local image tags retained by main task owner. Shared build caches and unrelated resources untouched.

@@ -1,0 +1,10 @@
+=== RUN   TestFields
+--- PASS: TestFields (0.00s)
+=== RUN   TestVersionAndLastAdmin
+--- PASS: TestVersionAndLastAdmin (0.00s)
+=== RUN   TestPasswordRules
+--- PASS: TestPasswordRules (0.00s)
+=== RUN   TestDisplayNameVisibility
+--- PASS: TestDisplayNameVisibility (0.00s)
+PASS
+ok  	stone-links/server/internal/modules/identity/domain	1.010s

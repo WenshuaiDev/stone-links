@@ -1,0 +1,201 @@
+from pathlib import Path
+import os,sys,re,json,collections,hashlib
+I=Path(os.environ["I"]);S=I.parent
+R=S/"report";E=R/"rbac-v2" if "repo" not in sys.argv else Path("docs/acceptance/rbac-v2")
+def read(path):return path.read_text()
+def lines(path):return read(path).splitlines()
+def jsonlist(path):return [json.loads(x) for x in lines(path)]
+def sha(path):return hashlib.sha256(path.read_bytes()).hexdigest()
+def clean(x):return x.replace("\t"," ").replace("\n"," ")
+def lookup(code):
+ m=re.fullmatch(r'([A-Z]{1,2})([0-9]{2})',code)
+ assert m,code
+ return m[1],int(m[2])
+original={}
+for label,n,mark in [('V2',170,'角色'),('V1',100,'用户')]:
+ f=next(Path('docs').glob('*'+mark+'*开发*'))
+ content=read(f)
+ subset=content.split('## 12 ',1)[1].split('## 13 ',1)[0]
+ count=0
+ for match in re.finditer(r'^\| ([A-Z]{1,2}\d\d) \| (.*?) \| (.*?) \|$',subset,re.M):
+  code,scenario,expect=match.groups()
+  assert code not in original
+  original[code]=(label,content[:content.index(match[0])].count('\n')+1,scenario,expect)
+  count+=1
+ assert count==n
+print('Original',collections.Counter(t[0] for t in original.values()))
+pending={'OP10','F09'}
+assert len(original)==270 and pending.issubset(original)
+refs={}
+for row in lines(R/'refs.txt'):
+ key,title,path=row.split(' ',2)
+ assert key not in refs
+ refs[key]=path
+records={}
+for row in lines(R/'records.txt'):
+ key,links,summary=row.split(' ',2)
+ assert key not in records and len(summary)>12,(key,summary)
+ records[key]=[links.split(','),summary]
+assert set(original)==set(records)
+assert sum(len(keys) for keys,_ in records.values())>400
+unready=collections.defaultdict(list)
+paths={}
+for code,(keys,summary) in records.items():
+ paths[code]=[]
+ for key in keys:
+  path=refs[key].split('#')[0]
+  p=E/path
+  if not p.is_file() or not p.stat().st_size:
+   if code not in pending:unready[path].append(code)
+  else:paths[code].append(refs[key])
+print('Published paths awaiting',len(unready),'touches',len(set(k for v in unready.values() for k in v)))
+for p,ids in unready.items():print('pending',p,','.join(ids[:8]))
+manual=collections.defaultdict(list)
+def attach(identifiers,*files):
+ for key in identifiers.split():
+  if key in original:manual[key].extend(files)
+  else:
+   keys=[k for k in original if lookup(k)[0]==key]
+   assert keys,key
+   for k in keys:manual[k].extend(files)
+for group,paths0 in {
+ 'B01 G03 G04':'base/check-generated.log base/build.log release.log',
+ 'B02 B03 B04 B05':'manual.log base/test-e2e.log',
+ 'B05 B06 B07 B08 B09 B10 B11 B12':'base/rbac-chromium/browser-steps.ndjson base/rbac-webkit/browser-steps.ndjson',
+ 'B06 F03 OP02':'base/chromium/browser-steps.ndjson base/webkit/browser-steps.ndjson',
+ 'N01 N02':'extensions/F0/descriptor.txt extensions/F0/schema.sql',
+ 'N03 N04 N05 N06 N07 N08 D':'base/test.log base/lint.log',
+ 'N03 N07 D01 D08 P01 P08':'release/go-deps.txt release/go-imports.txt',
+ 'N04 N05 D06 D07 EX':'extra-results/stagecheck.json extensions.log',
+ 'D07 CT08':'extra-results/review-overlay.log',
+ 'P':'release.log release/release/http.ndjson',
+ 'P02 P08':'release/runtime-npm.json',
+ 'P03':'release/release/migration.txt',
+ 'P05 P06':'release/release/catalog.txt',
+ 'P07':'extra-results/switch-sample_a.txt extra-results/switch-sample_b.txt',
+ 'MG':'base/test-integration.log base/upgrade/http.ndjson',
+ 'MG01 MG02 MG04 MG05 MG09 OP06 F06':'mg04.log mg04-results/pre-switch.txt mg04-results/restored.txt mg04-results/post-switch.txt mg04-results/post-replay.txt',
+ 'MG04':'mg04-results/transition.ndjson',
+ 'MG10 F06 OP06':'base/operations/pre-restore-audit.txt base/operations/http.ndjson',
+ 'CT C':'base/contract/contract.ndjson base/test-contract.log',
+ 'RL GR US AX':'base/rbac/http.ndjson',
+ 'RL01 RL02 RL03 RL04 RL05 RL10 RL11 RL12 GR01 GR02 GR09 GR12 GR14 GR15':'base/integration/go.log',
+ 'GR05 GR10 GR16 AX07 AX08 AX09 AX10 AX11':'base/rbac/audit.txt',
+ 'GR13 SC06 SC09 SC11 SC12 SC13 SC14 EX02 EX03 EX07':'extensions/F1/probes.json',
+ 'SC01 SC02 SC03 SC04 SC05 SC07 SC08 SC10':'base/test.log base/integration/go.log',
+ 'SC14 EX04 EX05':'extensions/F2/probes.json',
+ 'EX06 EX07':'extensions/F3/probes.json',
+ 'EX08 AX06 GR15':'extensions/F4/probes.json',
+ 'EX09':'extensions/reinstall/probes.json',
+ 'EX10 EX11':'extensions/F5/probes.json',
+ 'EX12 UI02 UI03':'extra-results/moduleA/review-A.ndjson extra-results/moduleA/review-A-audit.txt',
+ 'XC':'base/integration/go.log',
+ 'XC12 XC13':'extensions/F1/delivery.json extensions/F2/delivery.json extensions/F3/retirement.log',
+ 'UI':'base/rbac-chromium/browser-steps.ndjson base/rbac-webkit/browser-steps.ndjson',
+ 'UI05 UI10 CT12 C10':'extra-results/editor-typed.ndjson extra-results/editor-mime.ndjson',
+ 'UI07 UI08 UI09':'extra-results/late.ndjson',
+ 'OP01 F01':'base/checks.json base/omission.txt verify.log',
+ 'OP02':'base/rbac-chromium/browser-steps.ndjson base/rbac-webkit/browser-steps.ndjson',
+ 'OP03 F04':'base/performance/performance.json base/authorization/performance.json base/authorization/writes.json extensions/reinstall/filter.json measure.txt',
+ 'OP04 F05 F08 G02':'base/test-e2e.log base/operations/http.ndjson',
+ 'OP05 G08':'guards.log extra-results/guard-volume.txt extra-results/wrong-db.txt extra-results/wrong-redis.txt extra-results/wrong-db-marker.txt extra-results/wrong-redis-marker.txt extra-results/wrong-identity.txt',
+ 'OP06 G01 A02':'manual.log',
+ 'OP07':'guards.log extra-results/old-migration.txt',
+ 'OP08':'before.txt delta.txt after.txt',
+ 'OP09':'release.log cleanup.txt',
+ 'OP10 F09':'verify.log after.txt cleanup.txt acceptance.md',
+ 'G05':'base/lint.log base/test.log',
+ 'G06 G07 A Q U X':'base/integration/go.log',
+ 'S':'base/security/http.ndjson base/integration/go.log',
+ 'Q06 Q07 W':'base/chromium/browser-steps.ndjson base/webkit/browser-steps.ndjson',
+ 'W09 UI10':'base/chromium/browser-errors.ndjson base/webkit/browser-errors.ndjson',
+ 'F02':'release.log release/release/http.ndjson',
+ 'F07':'base/test-e2e.log base/operations/audit.txt'
+}.items():attach(group,*paths0.split())
+for f in ('extra-results/reviewer.ndjson','extra-results/late.ndjson','extra-results/reviewer-ui.ndjson','extra-results/editor-typed.ndjson','check-results/checks.ndjson','base/boundaries/boundaries.ndjson','base/rbac/scenarios.ndjson','base/chromium/browser-steps.ndjson','base/webkit/browser-steps.ndjson','base/rbac-chromium/browser-steps.ndjson','base/rbac-webkit/browser-steps.ndjson'):
+ p=I/'out'/f if f.startswith('base/') else I/f
+ n=collections.defaultdict(list)
+ for i,r in enumerate(jsonlist(p),1):
+  text=' '.join(str(r.get(k,'')) for k in ('code','cases','case','step'))
+  for key in set(re.findall(r'[A-Z]{1,2}\d{2}',text))&set(original):n[key].append(i)
+ for key,rowids in n.items():manual[key].insert(0,f+'#L'+','.join(map(str,rowids)))
+for i,line in enumerate(lines(I/'out/base/integration/go.log'),1):
+ if not line.startswith('--- PASS: Test'):continue
+ test=line.split()[2]
+ for g,start,end in re.findall(r'([A-Z]{1,2})(\d\d)(?:To(?:[A-Z]{1,2})?(\d\d))?',test):
+  for j in range(int(start),int(end or start)+1):
+   key=g+str(j).zfill(2)
+   if key in original:manual[key].insert(0,'base/integration/go.log#L'+str(i))
+extra={
+ 'RL06 RL09 GR08 GR11 GR12 GR15 SC04':['rebind/changes.ndjson'],
+ 'B12 OP04 EX10':['access/F0-before.txt','access/F0-after.txt','access/F5-before.txt','access/F5-after.txt'],
+ 'RL01 RL03 RL05 RL11 GR02 GR03 GR08 GR11 GR12 GR14 GR15':['fresh/checks.ndjson','upgrade/checks.ndjson'],
+ 'GR05 CT09 CT10':['access/result.ndjson'],
+ 'GR16 EX02 EX05':['access/portal.ndjson'],
+ 'AX03':['access/cross.ndjson'],
+ 'EX09':['access/module.ndjson','access/drift.diff'],
+ 'SC14':['access/second-filter.json'],
+ 'UI07 UI08 W02':['focus/monitor.ndjson'],
+ 'UI08 A13':['idle/idle.ndjson']
+}
+for k,v in extra.items():attach(k,*['supplement/'+s for s in v])
+assert set(manual)==set(original),set(original)-set(manual)
+# Each independent reference is resolved strictly against the reviewer's tree.
+def actual(f):
+ name=f.split('#')[0]
+ if name.startswith('supplement/'):return E/name
+ p=I/name
+ if p.is_file():return p
+ return I/'out'/name
+missing=collections.defaultdict(list)
+for k,items in manual.items():
+ if k in pending:continue
+ for f in items:
+  p=actual(f)
+  if not p.is_file() or not p.stat().st_size:missing[f].append(k)
+print('Direct paths awaiting',len(missing))
+for f,rows in missing.items():print('need',f,','.join(rows[:3]))
+for key,data in manual.items():
+ if key in pending:continue
+ for source in set(data):
+  local=source.split('#')[0]
+  if local.endswith('.log'):local=local[:-4]+'.txt'
+  folder='baseline/' if local in ('before.txt','delta.txt') else '' if local.startswith('supplement/') else 'independent/'
+  stored=E/(folder+local)
+  assert stored.is_file() and stored.stat().st_size>0,(key,local)
+  if '#L' in source:
+   for n in source.split('#L')[1].split(','):
+    assert int(n)<=len(lines(stored)), (key,source)
+print('All direct references resolved',len(manual)-2)
+if 'measure' in sys.argv:assert not unready and not missing
+if 'sign' in sys.argv or 'draft' in sys.argv:
+ assert not unready and not missing
+ assert 'PASS independently checked 18 groups and 6840 samples' in read(I/'measure.txt')
+ assert 'PASS verify 3/3' in read(I/'verify.log')
+ assert os.environ['HASH'] in read(I/'after.txt')
+ assert (I/'cleanup.txt').is_file()
+ assert 'UI08 completed' in read(I/'evidence.txt')
+ assert read(I/'end.txt').strip() and read(I/'exit.txt').strip()=='0'
+ final='sign' in sys.argv
+ if final:
+  assert (I/'review268.txt').is_file()
+  assert read(I/'review268.txt').startswith('268')
+ rows=['版本\t原文行\t编号\t验证情景\t期望\t主验记录索引\t独验证据\t结论']
+ for code,data in original.items():
+  source,ln,scenario,expect=data
+  status='通过' if code not in pending or final else '未执行'
+  anchors=[]
+  for f in dict.fromkeys(manual[code]):
+   if f.endswith('.log') or '.log#L' in f:f=f.replace('.log','.txt')
+   if f in {'before.txt','delta.txt'}:f='baseline/'+f
+   elif not f.startswith('supplement/'):f='independent/'+f
+   if code not in pending:
+    published=E/f.split('#')[0]
+    assert published.is_file() and published.stat().st_size>0, (code,f)
+   if '#L' in f:
+    body,nums=f.split('#L',1)
+    anchors.extend(body+'#L'+n for n in nums.split(','))
+   else:anchors.append(f)
+  rows.append('\t'.join(map(clean,[source,str(ln),code,scenario,expect,' '.join(refs[k] for k in records[code][0]),' '.join(anchors),status])))
+ assert sum(x.endswith('\t通过') for x in rows)==(270 if final else 268)
+ (I/('cases.tsv' if final else 'cases268.tsv')).write_text('\n'.join(rows)+'\n')

@@ -1,0 +1,269 @@
+sha256:2072474267e0d539b0151032e6b382661e3c74fa3f20cd29e118ffbb433b8ceb
+isolated project=slcheck-1797937461-85137-performance stage=performance
+ Network slcheck-1797937461-85137-performance_data Creating
+ Volume slcheck-1797937461-85137-performance_pgdata Creating
+ Volume slcheck-1797937461-85137-performance_pgdata Created
+ Network slcheck-1797937461-85137-performance_data Created
+ Container slcheck-1797937461-85137-performance-redis-1 Creating
+ Container slcheck-1797937461-85137-performance-postgres-1 Creating
+ Container slcheck-1797937461-85137-performance-postgres-1 Created
+ Container slcheck-1797937461-85137-performance-redis-1 Created
+ Container slcheck-1797937461-85137-performance-redis-1 Starting
+ Container slcheck-1797937461-85137-performance-postgres-1 Starting
+ Container slcheck-1797937461-85137-performance-redis-1 Started
+ Container slcheck-1797937461-85137-performance-postgres-1 Started
+ Container slcheck-1797937461-85137-performance-redis-1 Waiting
+ Container slcheck-1797937461-85137-performance-postgres-1 Waiting
+ Container slcheck-1797937461-85137-performance-redis-1 Healthy
+ Container slcheck-1797937461-85137-performance-postgres-1 Healthy
+ Container slcheck-1797937461-85137-performance-migrate-run-6f33ae66a446 Creating
+ Container slcheck-1797937461-85137-performance-migrate-run-6f33ae66a446 Created
+migration applied=3
+ Network slcheck-1797937461-85137-performance_front Creating
+ Network slcheck-1797937461-85137-performance_front Created
+ Container slcheck-1797937461-85137-performance-server-run-62fac76eba55 Creating
+ Container slcheck-1797937461-85137-performance-server-run-62fac76eba55 Created
+account_id=8b928c0d-e238-4edd-b3b7-d3366e33f863 request_id=d7a201cd-7361-4f4b-886b-40c7904d0039
+ Container slcheck-1797937461-85137-performance-postgres-1 Running
+ Container slcheck-1797937461-85137-performance-redis-1 Running
+ Container slcheck-1797937461-85137-performance-server-1 Creating
+ Container slcheck-1797937461-85137-performance-server-1 Created
+ Container slcheck-1797937461-85137-performance-web-1 Creating
+ Container slcheck-1797937461-85137-performance-web-1 Created
+ Container slcheck-1797937461-85137-performance-postgres-1 Waiting
+ Container slcheck-1797937461-85137-performance-redis-1 Waiting
+ Container slcheck-1797937461-85137-performance-postgres-1 Healthy
+ Container slcheck-1797937461-85137-performance-redis-1 Healthy
+ Container slcheck-1797937461-85137-performance-server-1 Starting
+ Container slcheck-1797937461-85137-performance-server-1 Started
+ Container slcheck-1797937461-85137-performance-web-1 Starting
+ Container slcheck-1797937461-85137-performance-web-1 Started
+cpu=14 memory=8318910464
+stone-links-web:slrbacreview2-base Up Less than a second
+stone-links-server:slrbacreview2-base Up Less than a second
+stone-links-tools:slrbacmain2-extensions Up 1 second
+postgres:17.7-alpine Up 4 seconds (healthy)
+redis:7.4.7-alpine Up 4 seconds (healthy)
+postgres:17.7-alpine Up 11 seconds (healthy)
+redis:7.4.7-alpine Up 11 seconds (healthy)
+postgres:17.7-alpine Up 15 seconds (healthy)
+redis:7.4.7-alpine Up 15 seconds (healthy)
+stone-links-browser:slrbacidle2 Up 10 minutes
+stone-links-web:slrbacidle2 Up 10 minutes
+stone-links-server:slrbacidle2 Up 10 minutes
+postgres:17.7-alpine Up 10 minutes (healthy)
+redis:7.4.7-alpine Up 10 minutes (healthy)
+stone-links-browser:slrbacidle Up 26 minutes
+stone-links-web:slrbacidle Up 26 minutes
+stone-links-server:slrbacidle Up 26 minutes
+postgres:17.7-alpine Up 26 minutes (healthy)
+redis:7.4.7-alpine Up 26 minutes (healthy)
+expired_keys:0
+ Container slcheck-1797937461-85137-performance-harness-run-73950b49644b Creating
+ Container slcheck-1797937461-85137-performance-harness-run-73950b49644b Created
+D4 seed=20261222 rows=10000 hits=120 independent-logins=22; login IP total=23
+{
+  phase: 'before',
+  waiting: 0,
+  transactions: 0,
+  dbOpen: 1,
+  dbBusy: 0,
+  redis: 1
+}
+{"label":"R03","count":500,"concurrency":10,"errors":{},"p50":3.29,"p95":7.317,"p99":17.205,"max":21.095,"limit":500}
+{"label":"R06_all","count":500,"concurrency":10,"errors":{},"p50":5.458,"p95":8.863,"p99":12.517,"max":16.045,"limit":500}
+{"label":"R06_filtered","count":500,"concurrency":10,"errors":{},"p50":11.205,"p95":18.175,"p99":21.708,"max":25.473,"limit":500}
+{"label":"R07","count":500,"concurrency":10,"errors":{},"p50":4.442,"p95":8.585,"p99":12.927,"max":19.81,"limit":500}
+{"label":"R09","count":100,"concurrency":5,"errors":{},"p50":15.134,"p95":21.709,"p99":25.693,"max":26.675,"limit":1000}
+{"label":"R01","count":20,"concurrency":2,"errors":{},"p50":27.716,"p95":36.549,"p99":37.816,"max":37.816,"limit":2000}
+{
+  phase: 'immediate',
+  waiting: 0,
+  transactions: 0,
+  dbOpen: 8,
+  dbBusy: 0,
+  redis: 8
+}
+{
+  phase: 'after',
+  waiting: 0,
+  transactions: 0,
+  dbOpen: 8,
+  dbBusy: 0,
+  redis: 8
+}
+expired_keys:1
+F04 resources and TTL verified
+S08 performance service and proxy log checks passed
+ Container slcheck-1797937461-85137-performance-web-1 Stopping
+ Container slcheck-1797937461-85137-performance-web-1 Stopped
+ Container slcheck-1797937461-85137-performance-web-1 Removing
+ Container slcheck-1797937461-85137-performance-web-1 Removed
+ Container slcheck-1797937461-85137-performance-server-1 Stopping
+ Container slcheck-1797937461-85137-performance-server-1 Stopped
+ Container slcheck-1797937461-85137-performance-server-1 Removing
+ Container slcheck-1797937461-85137-performance-server-1 Removed
+ Container slcheck-1797937461-85137-performance-redis-1 Stopping
+ Container slcheck-1797937461-85137-performance-postgres-1 Stopping
+ Container slcheck-1797937461-85137-performance-postgres-1 Stopped
+ Container slcheck-1797937461-85137-performance-postgres-1 Removing
+ Container slcheck-1797937461-85137-performance-redis-1 Stopped
+ Container slcheck-1797937461-85137-performance-redis-1 Removing
+ Container slcheck-1797937461-85137-performance-postgres-1 Removed
+ Container slcheck-1797937461-85137-performance-redis-1 Removed
+ Volume slcheck-1797937461-85137-performance_tls Removing
+ Volume slcheck-1797937461-85137-performance_pgdata Removing
+ Volume slcheck-1797937461-85137-performance_owner-secrets Removing
+ Network slcheck-1797937461-85137-performance_front Removing
+ Network slcheck-1797937461-85137-performance_data Removing
+ Volume slcheck-1797937461-85137-performance_database-secrets Removing
+ Volume slcheck-1797937461-85137-performance_app-secrets Removing
+ Volume slcheck-1797937461-85137-performance_catalog-secrets Removing
+ Volume slcheck-1797937461-85137-performance_fixtures Removing
+ Volume slcheck-1797937461-85137-performance_pgdata Removed
+ Volume slcheck-1797937461-85137-performance_owner-secrets Removed
+ Volume slcheck-1797937461-85137-performance_tls Removed
+ Volume slcheck-1797937461-85137-performance_database-secrets Removed
+ Volume slcheck-1797937461-85137-performance_catalog-secrets Removed
+ Volume slcheck-1797937461-85137-performance_app-secrets Removed
+ Volume slcheck-1797937461-85137-performance_fixtures Removed
+ Network slcheck-1797937461-85137-performance_data Removed
+ Network slcheck-1797937461-85137-performance_front Removed
+isolated project=slcheck-1797937531-85713-authorization stage=authorization
+ Network slcheck-1797937531-85713-authorization_data Creating
+ Volume slcheck-1797937531-85713-authorization_pgdata Creating
+ Volume slcheck-1797937531-85713-authorization_pgdata Created
+ Network slcheck-1797937531-85713-authorization_data Created
+ Container slcheck-1797937531-85713-authorization-redis-1 Creating
+ Container slcheck-1797937531-85713-authorization-postgres-1 Creating
+ Container slcheck-1797937531-85713-authorization-redis-1 Created
+ Container slcheck-1797937531-85713-authorization-postgres-1 Created
+ Container slcheck-1797937531-85713-authorization-redis-1 Starting
+ Container slcheck-1797937531-85713-authorization-postgres-1 Starting
+ Container slcheck-1797937531-85713-authorization-redis-1 Started
+ Container slcheck-1797937531-85713-authorization-postgres-1 Started
+ Container slcheck-1797937531-85713-authorization-postgres-1 Waiting
+ Container slcheck-1797937531-85713-authorization-redis-1 Waiting
+ Container slcheck-1797937531-85713-authorization-redis-1 Healthy
+ Container slcheck-1797937531-85713-authorization-postgres-1 Healthy
+ Container slcheck-1797937531-85713-authorization-migrate-run-5dfac3f72c74 Creating
+ Container slcheck-1797937531-85713-authorization-migrate-run-5dfac3f72c74 Created
+migration applied=3
+ Network slcheck-1797937531-85713-authorization_front Creating
+ Network slcheck-1797937531-85713-authorization_front Created
+ Container slcheck-1797937531-85713-authorization-server-run-593eca707d8a Creating
+ Container slcheck-1797937531-85713-authorization-server-run-593eca707d8a Created
+account_id=c795fffe-b1c2-4773-88e9-b7bca4a16f42 request_id=111a4e99-5c09-4c86-9387-d10af242ff53
+ Container slcheck-1797937531-85713-authorization-postgres-1 Running
+ Container slcheck-1797937531-85713-authorization-redis-1 Running
+ Container slcheck-1797937531-85713-authorization-server-1 Creating
+ Container slcheck-1797937531-85713-authorization-server-1 Created
+ Container slcheck-1797937531-85713-authorization-web-1 Creating
+ Container slcheck-1797937531-85713-authorization-web-1 Created
+ Container slcheck-1797937531-85713-authorization-postgres-1 Waiting
+ Container slcheck-1797937531-85713-authorization-redis-1 Waiting
+ Container slcheck-1797937531-85713-authorization-redis-1 Healthy
+ Container slcheck-1797937531-85713-authorization-postgres-1 Healthy
+ Container slcheck-1797937531-85713-authorization-server-1 Starting
+ Container slcheck-1797937531-85713-authorization-server-1 Started
+ Container slcheck-1797937531-85713-authorization-web-1 Starting
+ Container slcheck-1797937531-85713-authorization-web-1 Started
+cpu=14 memory=8318910464
+stone-links-web:slrbacreview2-base Up Less than a second
+stone-links-server:slrbacreview2-base Up Less than a second
+postgres:17.7-alpine Up 3 seconds (healthy)
+redis:7.4.7-alpine Up 3 seconds (healthy)
+stone-links-browser:slrbacmain2-extensions-both Up 8 seconds
+stone-links-web:slrbacmain2-extensions-both Up 9 seconds
+stone-links-server:slrbacmain2-extensions-both Up 10 seconds
+stone-links-web:slrbacmain2-extensions-b Up 37 seconds
+stone-links-server:slrbacmain2-extensions-b Up 37 seconds
+postgres:17.7-alpine Up About a minute (healthy)
+redis:7.4.7-alpine Up About a minute (healthy)
+postgres:17.7-alpine Up About a minute (healthy)
+redis:7.4.7-alpine Up About a minute (healthy)
+stone-links-browser:slrbacidle2 Up 11 minutes
+stone-links-web:slrbacidle2 Up 11 minutes
+stone-links-server:slrbacidle2 Up 11 minutes
+postgres:17.7-alpine Up 11 minutes (healthy)
+redis:7.4.7-alpine Up 11 minutes (healthy)
+stone-links-browser:slrbacidle Up 27 minutes
+stone-links-web:slrbacidle Up 27 minutes
+stone-links-server:slrbacidle Up 27 minutes
+postgres:17.7-alpine Up 27 minutes (healthy)
+redis:7.4.7-alpine Up 27 minutes (healthy)
+expired_keys:0
+ Container slcheck-1797937531-85713-authorization-harness-run-287e29abaa8a Creating
+ Container slcheck-1797937531-85713-authorization-harness-run-287e29abaa8a Created
+{
+  phase: 'before',
+  waiting: 0,
+  transactions: 0,
+  dbOpen: 1,
+  dbBusy: 0,
+  redis: 1
+}
+{"label":"R03_authorized","count":500,"concurrency":10,"errors":{},"p50":6.062,"p95":19.53,"p99":36.211,"max":40.796,"limit":500}
+{"label":"R06_scope","count":500,"concurrency":10,"errors":{},"p50":15.245,"p95":22.601,"p99":26.933,"max":35.351,"limit":500}
+{"label":"R06_scope_filtered","count":500,"concurrency":10,"errors":{},"p50":12.916,"p95":17.562,"p99":20.65,"max":30.463,"limit":500}
+{"label":"R15","count":500,"concurrency":10,"errors":{},"p50":115.756,"p95":156.311,"p99":182.797,"max":198.321,"limit":500}
+{"label":"R15_filtered","count":500,"concurrency":10,"errors":{},"p50":76.842,"p95":122.477,"p99":146.475,"max":317.867,"limit":500}
+{"label":"R30","count":500,"concurrency":10,"errors":{},"p50":10.078,"p95":15.569,"p99":20.231,"max":28.102,"limit":500}
+{"label":"R30_filtered","count":500,"concurrency":10,"errors":{},"p50":5.123,"p95":10.154,"p99":16.631,"max":19.49,"limit":500}
+{"label":"R41","count":500,"concurrency":10,"errors":{},"p50":12.063,"p95":22.009,"p99":30.329,"max":41.632,"limit":500}
+{"label":"preview","count":100,"p50":9.24708400000236,"p95":12.199459000003117,"max":13.271750000003522,"errors":0}
+{"label":"create","count":100,"p50":11.296542000000045,"p95":15.822709000000032,"max":22.2690410000032,"errors":0}
+{"label":"batch","count":20,"p50":87.86658399999942,"p95":122.34329199999775,"max":156.0972499999989,"errors":0}
+{
+  phase: 'immediate',
+  waiting: 0,
+  transactions: 0,
+  dbOpen: 8,
+  dbBusy: 0,
+  redis: 9
+}
+{
+  phase: 'after',
+  waiting: 0,
+  transactions: 0,
+  dbOpen: 8,
+  dbBusy: 0,
+  redis: 9
+}
+expired_keys:1
+F04 resources and TTL verified
+S08 authorization service and proxy log checks passed
+ Container slcheck-1797937531-85713-authorization-web-1 Stopping
+ Container slcheck-1797937531-85713-authorization-web-1 Stopped
+ Container slcheck-1797937531-85713-authorization-web-1 Removing
+ Container slcheck-1797937531-85713-authorization-web-1 Removed
+ Container slcheck-1797937531-85713-authorization-server-1 Stopping
+ Container slcheck-1797937531-85713-authorization-server-1 Stopped
+ Container slcheck-1797937531-85713-authorization-server-1 Removing
+ Container slcheck-1797937531-85713-authorization-server-1 Removed
+ Container slcheck-1797937531-85713-authorization-redis-1 Stopping
+ Container slcheck-1797937531-85713-authorization-postgres-1 Stopping
+ Container slcheck-1797937531-85713-authorization-postgres-1 Stopped
+ Container slcheck-1797937531-85713-authorization-postgres-1 Removing
+ Container slcheck-1797937531-85713-authorization-redis-1 Stopped
+ Container slcheck-1797937531-85713-authorization-redis-1 Removing
+ Container slcheck-1797937531-85713-authorization-postgres-1 Removed
+ Container slcheck-1797937531-85713-authorization-redis-1 Removed
+ Volume slcheck-1797937531-85713-authorization_owner-secrets Removing
+ Volume slcheck-1797937531-85713-authorization_catalog-secrets Removing
+ Volume slcheck-1797937531-85713-authorization_app-secrets Removing
+ Network slcheck-1797937531-85713-authorization_data Removing
+ Volume slcheck-1797937531-85713-authorization_fixtures Removing
+ Volume slcheck-1797937531-85713-authorization_tls Removing
+ Volume slcheck-1797937531-85713-authorization_pgdata Removing
+ Network slcheck-1797937531-85713-authorization_front Removing
+ Volume slcheck-1797937531-85713-authorization_database-secrets Removing
+ Volume slcheck-1797937531-85713-authorization_owner-secrets Removed
+ Volume slcheck-1797937531-85713-authorization_tls Removed
+ Volume slcheck-1797937531-85713-authorization_pgdata Removed
+ Volume slcheck-1797937531-85713-authorization_app-secrets Removed
+ Volume slcheck-1797937531-85713-authorization_database-secrets Removed
+ Volume slcheck-1797937531-85713-authorization_catalog-secrets Removed
+ Volume slcheck-1797937531-85713-authorization_fixtures Removed
+ Network slcheck-1797937531-85713-authorization_data Removed
+ Network slcheck-1797937531-85713-authorization_front Removed

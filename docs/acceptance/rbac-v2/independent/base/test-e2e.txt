@@ -1,0 +1,1158 @@
+sha256:02e39765b943a9c50bdd0e49d1336dfbbbcbef0e9d45f04f4ca24d45926eea83
+sha256:df3291e28157b63104cc6071ab0abb7ea9e671fd1c4692fe2c50fe0bd07d56e0
+isolated project=slcheck-1797937169-81353-chromium stage=chromium
+ Network slcheck-1797937169-81353-chromium_data Creating
+ Volume slcheck-1797937169-81353-chromium_pgdata Creating
+ Volume slcheck-1797937169-81353-chromium_pgdata Created
+ Network slcheck-1797937169-81353-chromium_data Created
+ Container slcheck-1797937169-81353-chromium-redis-1 Creating
+ Container slcheck-1797937169-81353-chromium-postgres-1 Creating
+ Container slcheck-1797937169-81353-chromium-postgres-1 Created
+ Container slcheck-1797937169-81353-chromium-redis-1 Created
+ Container slcheck-1797937169-81353-chromium-redis-1 Starting
+ Container slcheck-1797937169-81353-chromium-postgres-1 Starting
+ Container slcheck-1797937169-81353-chromium-redis-1 Started
+ Container slcheck-1797937169-81353-chromium-postgres-1 Started
+ Container slcheck-1797937169-81353-chromium-postgres-1 Waiting
+ Container slcheck-1797937169-81353-chromium-redis-1 Waiting
+ Container slcheck-1797937169-81353-chromium-postgres-1 Healthy
+ Container slcheck-1797937169-81353-chromium-redis-1 Healthy
+ Container slcheck-1797937169-81353-chromium-migrate-run-ad97eefd4439 Creating
+ Container slcheck-1797937169-81353-chromium-migrate-run-ad97eefd4439 Created
+migration applied=3
+ Network slcheck-1797937169-81353-chromium_front Creating
+ Network slcheck-1797937169-81353-chromium_front Created
+ Container slcheck-1797937169-81353-chromium-server-run-5b5becf1cee1 Creating
+ Container slcheck-1797937169-81353-chromium-server-run-5b5becf1cee1 Created
+account_id=013e8b4c-4edc-42b0-a9c0-f58b4eae0c24 request_id=5bc34734-1f29-46e1-9e22-86940fe4e996
+ Container slcheck-1797937169-81353-chromium-redis-1 Running
+ Container slcheck-1797937169-81353-chromium-postgres-1 Running
+ Container slcheck-1797937169-81353-chromium-server-1 Creating
+ Container slcheck-1797937169-81353-chromium-server-1 Created
+ Container slcheck-1797937169-81353-chromium-web-1 Creating
+ Container slcheck-1797937169-81353-chromium-web-1 Created
+ Container slcheck-1797937169-81353-chromium-redis-1 Waiting
+ Container slcheck-1797937169-81353-chromium-postgres-1 Waiting
+ Container slcheck-1797937169-81353-chromium-postgres-1 Healthy
+ Container slcheck-1797937169-81353-chromium-redis-1 Healthy
+ Container slcheck-1797937169-81353-chromium-server-1 Starting
+ Container slcheck-1797937169-81353-chromium-server-1 Started
+ Container slcheck-1797937169-81353-chromium-web-1 Starting
+ Container slcheck-1797937169-81353-chromium-web-1 Started
+ Container slcheck-1797937169-81353-chromium-browser-run-796adb2dff54 Creating
+ Container slcheck-1797937169-81353-chromium-browser-run-796adb2dff54 Created
+
+> stone-links-web@1.0.0 test:e2e /workspace/web
+> playwright test --project=chromium --grep-invert '^.*RBAC '
+
+[chromium] F03 · 从唯一管理员到普通用户全生命周期
+  A04 A09 W01 W12 · 受保护地址登录返回，刷新后只有首位管理员
+  U01 U03 U05 W03 · 创建普通用户，核对一次性凭证和未设密状态
+  W04 U03 · 本人设密，不自动登录，重放无效
+  Q06 U06 U07 · 查询、详情编辑，原会话读取新资料
+  U09 W06 · 禁用，启用后旧会话仍失效
+  U11 W02 · 提升再降级，分别检查菜单和服务端权限
+  U15 · 强退两台设备后原密码仍可使用
+  U13 A11 · 重置、设密、改密，重放旧凭证、密码和会话
+  S08 S12 F03 · 跨设备核对最终资料、成功与失败事件、操作编号
+  passed  7981 ms
+[chromium] W01 · 外站、协议相对和多重编码返回地址
+  passed  796 ms
+[chromium] W09 · 登录和已认证页面的协议错误、超时、离线、网关及恢复
+  登录 403
+  登录 409
+  登录 429
+  登录 503
+  登录 offline
+  登录 html
+  登录 timeout
+  用户列表 403
+  用户列表 409
+  用户列表 429
+  用户列表 503
+  用户列表 offline
+  用户列表 html
+  用户列表 timeout
+  passed  25269 ms
+[chromium] W03 W04 W05 W06 W10 W11 W12 · 创建、冲突、重发和非敏感界面检查
+  全程键盘登录、查询、表单错误、取消及恢复焦点
+  重复用户名保留草稿，连续点击仅发送一次，筛选不包含新用户
+  窄屏、笔记本和桌面均可操作详情、抽屉、列表、确认页、设密和登录
+  跨入口草稿冲突，主动加载后再确认
+  凭证确认不一致、粘贴显隐、真实到期及重发
+  passed  5027 ms
+[chromium] Q06 Q07 W10 · 列表上下文、刷新失败、乱序响应和末页回退
+  用正式写接口创建 11 个匹配用户
+  故障、刷新重试、空结果，并发查询以最后一次提交为准
+  筛选翻页、详情返回、刷新、移出筛选、重置
+  Q06 · 缓存页面恢复时先隐藏旧列表，仅在原管理员会话核验成功后恢复筛选
+  末页移出筛选后仅回退一次，再重置
+  S09 · 包含引号、HTML 和通配符的姓名按纯文本显示和匹配
+  Q06 · 缓存恢复时验证失败，重试也不能复用上次关键词
+  passed  2003 ms
+[chromium] W07 W08 U16 · 标签页换号、后退、会话撤销和并发 401
+  W07 · 固定时钟下从另一标签退出，详情和编辑页均回到可用登录表单
+  passed  2147 ms
+[chromium] W08 · 离开站点再后退，同账号新会话和换号均清除上次筛选
+  重新登录管理员，旧筛选已清空
+  切换到普通用户，403 页面不保留管理员筛选及凭证
+  passed  1305 ms
+[chromium] X11 · 明确提交后断开浏览器连接，不盲目重试
+  headers · R08、R09、R13 断流，按操作编号查证
+  headers · R14 后另一管理员再次强退，核验不同操作归属
+  body · R08、R09、R13 断流，按操作编号查证
+  body · R14 后另一管理员再次强退，核验不同操作归属
+  R02 删除后断流，仅在 R03 证实失效后返回登录页
+  passed  4368 ms
+Browser suite passed
+ Container slcheck-1797937169-81353-chromium-server-1 Restarting
+ Container slcheck-1797937169-81353-chromium-server-1 Started
+F03 after restart audits:users:roles:grants:revision=153:20:2:3:40
+S08 chromium service and proxy log checks passed
+ Container slcheck-1797937169-81353-chromium-web-1 Stopping
+ Container slcheck-1797937169-81353-chromium-web-1 Stopped
+ Container slcheck-1797937169-81353-chromium-web-1 Removing
+ Container slcheck-1797937169-81353-chromium-web-1 Removed
+ Container slcheck-1797937169-81353-chromium-server-1 Stopping
+ Container slcheck-1797937169-81353-chromium-server-1 Stopped
+ Container slcheck-1797937169-81353-chromium-server-1 Removing
+ Container slcheck-1797937169-81353-chromium-server-1 Removed
+ Container slcheck-1797937169-81353-chromium-redis-1 Stopping
+ Container slcheck-1797937169-81353-chromium-postgres-1 Stopping
+ Container slcheck-1797937169-81353-chromium-postgres-1 Stopped
+ Container slcheck-1797937169-81353-chromium-postgres-1 Removing
+ Container slcheck-1797937169-81353-chromium-redis-1 Stopped
+ Container slcheck-1797937169-81353-chromium-redis-1 Removing
+ Container slcheck-1797937169-81353-chromium-postgres-1 Removed
+ Container slcheck-1797937169-81353-chromium-redis-1 Removed
+ Volume slcheck-1797937169-81353-chromium_tls Removing
+ Volume slcheck-1797937169-81353-chromium_pgdata Removing
+ Volume slcheck-1797937169-81353-chromium_app-secrets Removing
+ Volume slcheck-1797937169-81353-chromium_catalog-secrets Removing
+ Network slcheck-1797937169-81353-chromium_front Removing
+ Volume slcheck-1797937169-81353-chromium_database-secrets Removing
+ Network slcheck-1797937169-81353-chromium_data Removing
+ Volume slcheck-1797937169-81353-chromium_owner-secrets Removing
+ Volume slcheck-1797937169-81353-chromium_fixtures Removing
+ Volume slcheck-1797937169-81353-chromium_pgdata Removed
+ Volume slcheck-1797937169-81353-chromium_tls Removed
+ Volume slcheck-1797937169-81353-chromium_fixtures Removed
+ Volume slcheck-1797937169-81353-chromium_catalog-secrets Removed
+ Volume slcheck-1797937169-81353-chromium_app-secrets Removed
+ Volume slcheck-1797937169-81353-chromium_owner-secrets Removed
+ Volume slcheck-1797937169-81353-chromium_database-secrets Removed
+ Network slcheck-1797937169-81353-chromium_data Removed
+ Network slcheck-1797937169-81353-chromium_front Removed
+isolated project=slcheck-1797937227-82039-webkit stage=webkit
+ Network slcheck-1797937227-82039-webkit_data Creating
+ Volume slcheck-1797937227-82039-webkit_pgdata Creating
+ Volume slcheck-1797937227-82039-webkit_pgdata Created
+ Network slcheck-1797937227-82039-webkit_data Created
+ Container slcheck-1797937227-82039-webkit-redis-1 Creating
+ Container slcheck-1797937227-82039-webkit-postgres-1 Creating
+ Container slcheck-1797937227-82039-webkit-redis-1 Created
+ Container slcheck-1797937227-82039-webkit-postgres-1 Created
+ Container slcheck-1797937227-82039-webkit-redis-1 Starting
+ Container slcheck-1797937227-82039-webkit-postgres-1 Starting
+ Container slcheck-1797937227-82039-webkit-redis-1 Started
+ Container slcheck-1797937227-82039-webkit-postgres-1 Started
+ Container slcheck-1797937227-82039-webkit-redis-1 Waiting
+ Container slcheck-1797937227-82039-webkit-postgres-1 Waiting
+ Container slcheck-1797937227-82039-webkit-redis-1 Healthy
+ Container slcheck-1797937227-82039-webkit-postgres-1 Healthy
+ Container slcheck-1797937227-82039-webkit-migrate-run-f3ae4a840b62 Creating
+ Container slcheck-1797937227-82039-webkit-migrate-run-f3ae4a840b62 Created
+migration applied=3
+ Network slcheck-1797937227-82039-webkit_front Creating
+ Network slcheck-1797937227-82039-webkit_front Created
+ Container slcheck-1797937227-82039-webkit-server-run-b640199024c4 Creating
+ Container slcheck-1797937227-82039-webkit-server-run-b640199024c4 Created
+account_id=08ce70b4-6d41-4a95-8ad3-b7922d48294c request_id=90e42f26-c416-432c-8c30-ea822f0860a7
+ Container slcheck-1797937227-82039-webkit-postgres-1 Running
+ Container slcheck-1797937227-82039-webkit-redis-1 Running
+ Container slcheck-1797937227-82039-webkit-server-1 Creating
+ Container slcheck-1797937227-82039-webkit-server-1 Created
+ Container slcheck-1797937227-82039-webkit-web-1 Creating
+ Container slcheck-1797937227-82039-webkit-web-1 Created
+ Container slcheck-1797937227-82039-webkit-postgres-1 Waiting
+ Container slcheck-1797937227-82039-webkit-redis-1 Waiting
+ Container slcheck-1797937227-82039-webkit-redis-1 Healthy
+ Container slcheck-1797937227-82039-webkit-postgres-1 Healthy
+ Container slcheck-1797937227-82039-webkit-server-1 Starting
+ Container slcheck-1797937227-82039-webkit-server-1 Started
+ Container slcheck-1797937227-82039-webkit-web-1 Starting
+ Container slcheck-1797937227-82039-webkit-web-1 Started
+ Container slcheck-1797937227-82039-webkit-browser-run-99d6d93a531b Creating
+ Container slcheck-1797937227-82039-webkit-browser-run-99d6d93a531b Created
+
+> stone-links-web@1.0.0 test:e2e /workspace/web
+> playwright test --project=webkit --grep-invert '^.*RBAC '
+
+[webkit] F03 · 从唯一管理员到普通用户全生命周期
+  A04 A09 W01 W12 · 受保护地址登录返回，刷新后只有首位管理员
+  U01 U03 U05 W03 · 创建普通用户，核对一次性凭证和未设密状态
+  W04 U03 · 本人设密，不自动登录，重放无效
+  Q06 U06 U07 · 查询、详情编辑，原会话读取新资料
+  U09 W06 · 禁用，启用后旧会话仍失效
+  U11 W02 · 提升再降级，分别检查菜单和服务端权限
+  U15 · 强退两台设备后原密码仍可使用
+  U13 A11 · 重置、设密、改密，重放旧凭证、密码和会话
+  S08 S12 F03 · 跨设备核对最终资料、成功与失败事件、操作编号
+  passed  10645 ms
+[webkit] W01 · 外站、协议相对和多重编码返回地址
+  passed  1730 ms
+[webkit] W09 · 登录和已认证页面的协议错误、超时、离线、网关及恢复
+  登录 403
+  登录 409
+  登录 429
+  登录 503
+  登录 offline
+  登录 html
+  登录 timeout
+  用户列表 403
+  用户列表 409
+  用户列表 429
+  用户列表 503
+  用户列表 offline
+  用户列表 html
+  用户列表 timeout
+  passed  24888 ms
+[webkit] W03 W04 W05 W06 W10 W11 W12 · 创建、冲突、重发和非敏感界面检查
+  全程键盘登录、查询、表单错误、取消及恢复焦点
+  重复用户名保留草稿，连续点击仅发送一次，筛选不包含新用户
+  窄屏、笔记本和桌面均可操作详情、抽屉、列表、确认页、设密和登录
+  跨入口草稿冲突，主动加载后再确认
+  凭证确认不一致、粘贴显隐、真实到期及重发
+  passed  11322 ms
+[webkit] Q06 Q07 W10 · 列表上下文、刷新失败、乱序响应和末页回退
+  用正式写接口创建 11 个匹配用户
+  故障、刷新重试、空结果，并发查询以最后一次提交为准
+  筛选翻页、详情返回、刷新、移出筛选、重置
+  Q06 · 缓存页面恢复时先隐藏旧列表，仅在原管理员会话核验成功后恢复筛选
+  末页移出筛选后仅回退一次，再重置
+  S09 · 包含引号、HTML 和通配符的姓名按纯文本显示和匹配
+  Q06 · 缓存恢复时验证失败，重试也不能复用上次关键词
+  passed  3002 ms
+[webkit] W07 W08 U16 · 标签页换号、后退、会话撤销和并发 401
+  W07 · 固定时钟下从另一标签退出，详情和编辑页均回到可用登录表单
+  passed  7021 ms
+[webkit] W08 · 离开站点再后退，同账号新会话和换号均清除上次筛选
+  重新登录管理员，旧筛选已清空
+  切换到普通用户，403 页面不保留管理员筛选及凭证
+  passed  3833 ms
+[webkit] X11 · 明确提交后断开浏览器连接，不盲目重试
+  headers · R08、R09、R13 断流，按操作编号查证
+  headers · R14 后另一管理员再次强退，核验不同操作归属
+  body · R08、R09、R13 断流，按操作编号查证
+  body · R14 后另一管理员再次强退，核验不同操作归属
+  R02 删除后断流，仅在 R03 证实失效后返回登录页
+  passed  7790 ms
+Browser suite passed
+ Container slcheck-1797937227-82039-webkit-server-1 Restarting
+ Container slcheck-1797937227-82039-webkit-server-1 Started
+F03 after restart audits:users:roles:grants:revision=154:20:2:3:40
+S08 webkit service and proxy log checks passed
+ Container slcheck-1797937227-82039-webkit-web-1 Stopping
+ Container slcheck-1797937227-82039-webkit-web-1 Stopped
+ Container slcheck-1797937227-82039-webkit-web-1 Removing
+ Container slcheck-1797937227-82039-webkit-web-1 Removed
+ Container slcheck-1797937227-82039-webkit-server-1 Stopping
+ Container slcheck-1797937227-82039-webkit-server-1 Stopped
+ Container slcheck-1797937227-82039-webkit-server-1 Removing
+ Container slcheck-1797937227-82039-webkit-server-1 Removed
+ Container slcheck-1797937227-82039-webkit-postgres-1 Stopping
+ Container slcheck-1797937227-82039-webkit-redis-1 Stopping
+ Container slcheck-1797937227-82039-webkit-postgres-1 Stopped
+ Container slcheck-1797937227-82039-webkit-postgres-1 Removing
+ Container slcheck-1797937227-82039-webkit-redis-1 Stopped
+ Container slcheck-1797937227-82039-webkit-redis-1 Removing
+ Container slcheck-1797937227-82039-webkit-postgres-1 Removed
+ Container slcheck-1797937227-82039-webkit-redis-1 Removed
+ Network slcheck-1797937227-82039-webkit_front Removing
+ Volume slcheck-1797937227-82039-webkit_catalog-secrets Removing
+ Volume slcheck-1797937227-82039-webkit_database-secrets Removing
+ Network slcheck-1797937227-82039-webkit_data Removing
+ Volume slcheck-1797937227-82039-webkit_owner-secrets Removing
+ Volume slcheck-1797937227-82039-webkit_fixtures Removing
+ Volume slcheck-1797937227-82039-webkit_app-secrets Removing
+ Volume slcheck-1797937227-82039-webkit_pgdata Removing
+ Volume slcheck-1797937227-82039-webkit_tls Removing
+ Volume slcheck-1797937227-82039-webkit_database-secrets Removed
+ Volume slcheck-1797937227-82039-webkit_fixtures Removed
+ Volume slcheck-1797937227-82039-webkit_catalog-secrets Removed
+ Volume slcheck-1797937227-82039-webkit_pgdata Removed
+ Volume slcheck-1797937227-82039-webkit_tls Removed
+ Volume slcheck-1797937227-82039-webkit_owner-secrets Removed
+ Volume slcheck-1797937227-82039-webkit_app-secrets Removed
+ Network slcheck-1797937227-82039-webkit_front Removed
+ Network slcheck-1797937227-82039-webkit_data Removed
+isolated project=slcheck-1797937306-83306-rbac-chromium stage=rbac-chromium
+ Network slcheck-1797937306-83306-rbac-chromium_data Creating
+ Volume slcheck-1797937306-83306-rbac-chromium_pgdata Creating
+ Volume slcheck-1797937306-83306-rbac-chromium_pgdata Created
+ Network slcheck-1797937306-83306-rbac-chromium_data Created
+ Container slcheck-1797937306-83306-rbac-chromium-redis-1 Creating
+ Container slcheck-1797937306-83306-rbac-chromium-postgres-1 Creating
+ Container slcheck-1797937306-83306-rbac-chromium-redis-1 Created
+ Container slcheck-1797937306-83306-rbac-chromium-postgres-1 Created
+ Container slcheck-1797937306-83306-rbac-chromium-redis-1 Starting
+ Container slcheck-1797937306-83306-rbac-chromium-postgres-1 Starting
+ Container slcheck-1797937306-83306-rbac-chromium-redis-1 Started
+ Container slcheck-1797937306-83306-rbac-chromium-postgres-1 Started
+ Container slcheck-1797937306-83306-rbac-chromium-postgres-1 Waiting
+ Container slcheck-1797937306-83306-rbac-chromium-redis-1 Waiting
+ Container slcheck-1797937306-83306-rbac-chromium-redis-1 Healthy
+ Container slcheck-1797937306-83306-rbac-chromium-postgres-1 Healthy
+ Container slcheck-1797937306-83306-rbac-chromium-migrate-run-d6fc211e7e14 Creating
+ Container slcheck-1797937306-83306-rbac-chromium-migrate-run-d6fc211e7e14 Created
+migration applied=3
+ Network slcheck-1797937306-83306-rbac-chromium_front Creating
+ Network slcheck-1797937306-83306-rbac-chromium_front Created
+ Container slcheck-1797937306-83306-rbac-chromium-server-run-a901a62c7ec6 Creating
+ Container slcheck-1797937306-83306-rbac-chromium-server-run-a901a62c7ec6 Created
+account_id=bfc92b51-d674-41af-ac94-77dd65a31e71 request_id=631de5fe-c58b-4cd8-8b82-fbcf9e09f57f
+ Container slcheck-1797937306-83306-rbac-chromium-postgres-1 Running
+ Container slcheck-1797937306-83306-rbac-chromium-redis-1 Running
+ Container slcheck-1797937306-83306-rbac-chromium-server-1 Creating
+ Container slcheck-1797937306-83306-rbac-chromium-server-1 Created
+ Container slcheck-1797937306-83306-rbac-chromium-web-1 Creating
+ Container slcheck-1797937306-83306-rbac-chromium-web-1 Created
+ Container slcheck-1797937306-83306-rbac-chromium-postgres-1 Waiting
+ Container slcheck-1797937306-83306-rbac-chromium-redis-1 Waiting
+ Container slcheck-1797937306-83306-rbac-chromium-postgres-1 Healthy
+ Container slcheck-1797937306-83306-rbac-chromium-redis-1 Healthy
+ Container slcheck-1797937306-83306-rbac-chromium-server-1 Starting
+ Container slcheck-1797937306-83306-rbac-chromium-server-1 Started
+ Container slcheck-1797937306-83306-rbac-chromium-web-1 Starting
+ Container slcheck-1797937306-83306-rbac-chromium-web-1 Started
+ Container slcheck-1797937306-83306-rbac-chromium-browser-run-c82521c4dad3 Creating
+ Container slcheck-1797937306-83306-rbac-chromium-browser-run-c82521c4dad3 Created
+
+> stone-links-web@1.0.0 test:e2e /workspace/web
+> playwright test --project=chromium rbac.spec.ts
+
+[chromium] RBAC 11.1 · 双会话、独立来源、撤权、到期、身份失效与审计
+  01 · S0 单一管理员，乙管和四名普通账号完成设密，无授权的林只看本人
+  02 · 依赖联动、按操作绑定范围，原会话读甲乙且仅能编辑甲
+  03 · 双读取来源去重、模拟与实际一致、取消撤销零写入、撤销只影响一条
+  04 · 暂停恢复、真实截止、停启角色、移除和重新加入不复权
+  05 · 升降、禁用、恢复、强退、重置和改密，始终保留可用管理员
+  06 · 按接收方、批次、时间、请求及操作编号定位变更和拒绝
+  passed  32700 ms
+[chromium] RBAC UI02–06 UI11 UI12 · 独立边界样本、并发版本、键盘和 50 人批次
+  UI12 · 键盘新建、关联、预览和取消恢复焦点
+  UI02 UI06 · 跨会话冲突保留草稿，重读后显式提交，复制不带成员，取消删除
+  UI04 UI11 · 跨页勾选、清空、50 人上限和三个视口
+  UI05 UI12 · 仅用键盘搜索候选、移除条件，返回草稿、预览、取消和确认
+  passed  4176 ms
+Browser suite passed
+ Container slcheck-1797937306-83306-rbac-chromium-server-1 Restarting
+ Container slcheck-1797937306-83306-rbac-chromium-server-1 Started
+F03 after restart audits:users:roles:grants:revision=243:58:6:58:35
+S08 rbac-chromium service and proxy log checks passed
+ Container slcheck-1797937306-83306-rbac-chromium-web-1 Stopping
+ Container slcheck-1797937306-83306-rbac-chromium-web-1 Stopped
+ Container slcheck-1797937306-83306-rbac-chromium-web-1 Removing
+ Container slcheck-1797937306-83306-rbac-chromium-web-1 Removed
+ Container slcheck-1797937306-83306-rbac-chromium-server-1 Stopping
+ Container slcheck-1797937306-83306-rbac-chromium-server-1 Stopped
+ Container slcheck-1797937306-83306-rbac-chromium-server-1 Removing
+ Container slcheck-1797937306-83306-rbac-chromium-server-1 Removed
+ Container slcheck-1797937306-83306-rbac-chromium-postgres-1 Stopping
+ Container slcheck-1797937306-83306-rbac-chromium-redis-1 Stopping
+ Container slcheck-1797937306-83306-rbac-chromium-redis-1 Stopped
+ Container slcheck-1797937306-83306-rbac-chromium-redis-1 Removing
+ Container slcheck-1797937306-83306-rbac-chromium-postgres-1 Stopped
+ Container slcheck-1797937306-83306-rbac-chromium-postgres-1 Removing
+ Container slcheck-1797937306-83306-rbac-chromium-redis-1 Removed
+ Container slcheck-1797937306-83306-rbac-chromium-postgres-1 Removed
+ Volume slcheck-1797937306-83306-rbac-chromium_app-secrets Removing
+ Volume slcheck-1797937306-83306-rbac-chromium_pgdata Removing
+ Volume slcheck-1797937306-83306-rbac-chromium_fixtures Removing
+ Volume slcheck-1797937306-83306-rbac-chromium_catalog-secrets Removing
+ Network slcheck-1797937306-83306-rbac-chromium_front Removing
+ Volume slcheck-1797937306-83306-rbac-chromium_database-secrets Removing
+ Volume slcheck-1797937306-83306-rbac-chromium_owner-secrets Removing
+ Network slcheck-1797937306-83306-rbac-chromium_data Removing
+ Volume slcheck-1797937306-83306-rbac-chromium_tls Removing
+ Volume slcheck-1797937306-83306-rbac-chromium_catalog-secrets Removed
+ Volume slcheck-1797937306-83306-rbac-chromium_pgdata Removed
+ Volume slcheck-1797937306-83306-rbac-chromium_database-secrets Removed
+ Volume slcheck-1797937306-83306-rbac-chromium_tls Removed
+ Volume slcheck-1797937306-83306-rbac-chromium_fixtures Removed
+ Volume slcheck-1797937306-83306-rbac-chromium_app-secrets Removed
+ Volume slcheck-1797937306-83306-rbac-chromium_owner-secrets Removed
+ Network slcheck-1797937306-83306-rbac-chromium_front Removed
+ Network slcheck-1797937306-83306-rbac-chromium_data Removed
+isolated project=slcheck-1797937351-83704-rbac-webkit stage=rbac-webkit
+ Network slcheck-1797937351-83704-rbac-webkit_data Creating
+ Volume slcheck-1797937351-83704-rbac-webkit_pgdata Creating
+ Volume slcheck-1797937351-83704-rbac-webkit_pgdata Created
+ Network slcheck-1797937351-83704-rbac-webkit_data Created
+ Container slcheck-1797937351-83704-rbac-webkit-redis-1 Creating
+ Container slcheck-1797937351-83704-rbac-webkit-postgres-1 Creating
+ Container slcheck-1797937351-83704-rbac-webkit-redis-1 Created
+ Container slcheck-1797937351-83704-rbac-webkit-postgres-1 Created
+ Container slcheck-1797937351-83704-rbac-webkit-redis-1 Starting
+ Container slcheck-1797937351-83704-rbac-webkit-postgres-1 Starting
+ Container slcheck-1797937351-83704-rbac-webkit-redis-1 Started
+ Container slcheck-1797937351-83704-rbac-webkit-postgres-1 Started
+ Container slcheck-1797937351-83704-rbac-webkit-redis-1 Waiting
+ Container slcheck-1797937351-83704-rbac-webkit-postgres-1 Waiting
+ Container slcheck-1797937351-83704-rbac-webkit-redis-1 Healthy
+ Container slcheck-1797937351-83704-rbac-webkit-postgres-1 Healthy
+ Container slcheck-1797937351-83704-rbac-webkit-migrate-run-8aec9a0cf5f1 Creating
+ Container slcheck-1797937351-83704-rbac-webkit-migrate-run-8aec9a0cf5f1 Created
+migration applied=3
+ Network slcheck-1797937351-83704-rbac-webkit_front Creating
+ Network slcheck-1797937351-83704-rbac-webkit_front Created
+ Container slcheck-1797937351-83704-rbac-webkit-server-run-a60221268abd Creating
+ Container slcheck-1797937351-83704-rbac-webkit-server-run-a60221268abd Created
+account_id=410d9a66-2eee-4d2a-8233-27bd07f86192 request_id=35b4fe0f-5afe-40c7-b1e1-5b99db51ee50
+ Container slcheck-1797937351-83704-rbac-webkit-redis-1 Running
+ Container slcheck-1797937351-83704-rbac-webkit-postgres-1 Running
+ Container slcheck-1797937351-83704-rbac-webkit-server-1 Creating
+ Container slcheck-1797937351-83704-rbac-webkit-server-1 Created
+ Container slcheck-1797937351-83704-rbac-webkit-web-1 Creating
+ Container slcheck-1797937351-83704-rbac-webkit-web-1 Created
+ Container slcheck-1797937351-83704-rbac-webkit-postgres-1 Waiting
+ Container slcheck-1797937351-83704-rbac-webkit-redis-1 Waiting
+ Container slcheck-1797937351-83704-rbac-webkit-redis-1 Healthy
+ Container slcheck-1797937351-83704-rbac-webkit-postgres-1 Healthy
+ Container slcheck-1797937351-83704-rbac-webkit-server-1 Starting
+ Container slcheck-1797937351-83704-rbac-webkit-server-1 Started
+ Container slcheck-1797937351-83704-rbac-webkit-web-1 Starting
+ Container slcheck-1797937351-83704-rbac-webkit-web-1 Started
+ Container slcheck-1797937351-83704-rbac-webkit-browser-run-a346e115c3b1 Creating
+ Container slcheck-1797937351-83704-rbac-webkit-browser-run-a346e115c3b1 Created
+
+> stone-links-web@1.0.0 test:e2e /workspace/web
+> playwright test --project=webkit rbac.spec.ts
+
+[webkit] RBAC 11.1 · 双会话、独立来源、撤权、到期、身份失效与审计
+  01 · S0 单一管理员，乙管和四名普通账号完成设密，无授权的林只看本人
+  02 · 依赖联动、按操作绑定范围，原会话读甲乙且仅能编辑甲
+  03 · 双读取来源去重、模拟与实际一致、取消撤销零写入、撤销只影响一条
+  04 · 暂停恢复、真实截止、停启角色、移除和重新加入不复权
+  05 · 升降、禁用、恢复、强退、重置和改密，始终保留可用管理员
+  06 · 按接收方、批次、时间、请求及操作编号定位变更和拒绝
+  passed  43054 ms
+[webkit] RBAC UI02–06 UI11 UI12 · 独立边界样本、并发版本、键盘和 50 人批次
+  UI12 · 键盘新建、关联、预览和取消恢复焦点
+  UI02 UI06 · 跨会话冲突保留草稿，重读后显式提交，复制不带成员，取消删除
+  UI04 UI11 · 跨页勾选、清空、50 人上限和三个视口
+  UI05 UI12 · 仅用键盘搜索候选、移除条件，返回草稿、预览、取消和确认
+  passed  12124 ms
+Browser suite passed
+ Container slcheck-1797937351-83704-rbac-webkit-server-1 Restarting
+ Container slcheck-1797937351-83704-rbac-webkit-server-1 Started
+F03 after restart audits:users:roles:grants:revision=243:58:6:58:35
+S08 rbac-webkit service and proxy log checks passed
+ Container slcheck-1797937351-83704-rbac-webkit-web-1 Stopping
+ Container slcheck-1797937351-83704-rbac-webkit-web-1 Stopped
+ Container slcheck-1797937351-83704-rbac-webkit-web-1 Removing
+ Container slcheck-1797937351-83704-rbac-webkit-web-1 Removed
+ Container slcheck-1797937351-83704-rbac-webkit-server-1 Stopping
+ Container slcheck-1797937351-83704-rbac-webkit-server-1 Stopped
+ Container slcheck-1797937351-83704-rbac-webkit-server-1 Removing
+ Container slcheck-1797937351-83704-rbac-webkit-server-1 Removed
+ Container slcheck-1797937351-83704-rbac-webkit-postgres-1 Stopping
+ Container slcheck-1797937351-83704-rbac-webkit-redis-1 Stopping
+ Container slcheck-1797937351-83704-rbac-webkit-redis-1 Stopped
+ Container slcheck-1797937351-83704-rbac-webkit-redis-1 Removing
+ Container slcheck-1797937351-83704-rbac-webkit-postgres-1 Stopped
+ Container slcheck-1797937351-83704-rbac-webkit-postgres-1 Removing
+ Container slcheck-1797937351-83704-rbac-webkit-redis-1 Removed
+ Container slcheck-1797937351-83704-rbac-webkit-postgres-1 Removed
+ Volume slcheck-1797937351-83704-rbac-webkit_database-secrets Removing
+ Volume slcheck-1797937351-83704-rbac-webkit_fixtures Removing
+ Volume slcheck-1797937351-83704-rbac-webkit_owner-secrets Removing
+ Volume slcheck-1797937351-83704-rbac-webkit_catalog-secrets Removing
+ Network slcheck-1797937351-83704-rbac-webkit_data Removing
+ Network slcheck-1797937351-83704-rbac-webkit_front Removing
+ Volume slcheck-1797937351-83704-rbac-webkit_tls Removing
+ Volume slcheck-1797937351-83704-rbac-webkit_pgdata Removing
+ Volume slcheck-1797937351-83704-rbac-webkit_app-secrets Removing
+ Volume slcheck-1797937351-83704-rbac-webkit_tls Removed
+ Volume slcheck-1797937351-83704-rbac-webkit_owner-secrets Removed
+ Volume slcheck-1797937351-83704-rbac-webkit_app-secrets Removed
+ Volume slcheck-1797937351-83704-rbac-webkit_pgdata Removed
+ Volume slcheck-1797937351-83704-rbac-webkit_catalog-secrets Removed
+ Volume slcheck-1797937351-83704-rbac-webkit_fixtures Removed
+ Volume slcheck-1797937351-83704-rbac-webkit_database-secrets Removed
+ Network slcheck-1797937351-83704-rbac-webkit_data Removed
+ Network slcheck-1797937351-83704-rbac-webkit_front Removed
+isolated project=slcheck-1797937414-83932-operations stage=operations
+ Network slcheck-1797937414-83932-operations_data Creating
+ Volume slcheck-1797937414-83932-operations_pgdata Creating
+ Volume slcheck-1797937414-83932-operations_pgdata Created
+ Network slcheck-1797937414-83932-operations_data Created
+ Container slcheck-1797937414-83932-operations-redis-1 Creating
+ Container slcheck-1797937414-83932-operations-postgres-1 Creating
+ Container slcheck-1797937414-83932-operations-redis-1 Created
+ Container slcheck-1797937414-83932-operations-postgres-1 Created
+ Container slcheck-1797937414-83932-operations-redis-1 Starting
+ Container slcheck-1797937414-83932-operations-postgres-1 Starting
+ Container slcheck-1797937414-83932-operations-redis-1 Started
+ Container slcheck-1797937414-83932-operations-postgres-1 Started
+ Container slcheck-1797937414-83932-operations-redis-1 Waiting
+ Container slcheck-1797937414-83932-operations-postgres-1 Waiting
+ Container slcheck-1797937414-83932-operations-redis-1 Healthy
+ Container slcheck-1797937414-83932-operations-postgres-1 Healthy
+ Container slcheck-1797937414-83932-operations-migrate-run-dd56f470bc3b Creating
+ Container slcheck-1797937414-83932-operations-migrate-run-dd56f470bc3b Created
+migration applied=3
+G02 refused DIGEST_KEY_FILE
+G02 refused DENY_LIST
+G02 refused FAILURE_LIMIT
+G02 refused SESSION_IDLE
+G02 refused SESSION_IDLE
+G02 refused SESSION_ABSOLUTE
+G02 refused LOCAL_HTTP
+G02 refused SITE_ORIGIN
+G02 refused SITE_ID
+G02 refused COOKIE_NAME
+ Container slcheck-1797937414-83932-operations-server-run-4fe450cff5ea Creating
+ Container slcheck-1797937414-83932-operations-server-run-4fe450cff5ea Created
+stone-links: PASSWORD_POLICY request_id=ff50d355-cf1c-45ed-9059-b218655c8033
+A03 packaged deny list enforced by CLI
+ Container slcheck-1797937414-83932-operations-server-run-763c55317f06 Creating
+ Container slcheck-1797937414-83932-operations-server-run-763c55317f06 Created
+stone-links: INVALID_USER_STATE request_id=f7cefa26-1954-4dbb-a2c3-d0259c37d57d
+ Container slcheck-1797937414-83932-operations-server-run-2eec86f8723b Creating
+ Container slcheck-1797937414-83932-operations-server-run-2eec86f8723b Created
+stone-links: INVALID_USER_STATE request_id=041fa51f-9f3e-45fe-b906-8bc8af90dfa0
+A01 one CLI winner, two repeats rejected
+ Container slcheck-1797937414-83932-operations-server-run-de4fdd3a4afe Creating
+ Container slcheck-1797937414-83932-operations-server-run-de4fdd3a4afe Created
+stone-links: INVALID_USER_STATE request_id=c54bfb3f-cba7-4b6e-a276-a3a650258b20
+ Container slcheck-1797937414-83932-operations-server-run-c5f2e5c8c841 Creating
+ Container slcheck-1797937414-83932-operations-server-run-c5f2e5c8c841 Created
+stone-links: INVALID_USER_STATE request_id=876261eb-52dd-43c3-b406-d87d58826db4
+ Container slcheck-1797937414-83932-operations-server-run-756ea0e8cd44 Creating
+ Container slcheck-1797937414-83932-operations-server-run-756ea0e8cd44 Created
+stone-links: INVALID_USER_STATE request_id=a93301b0-9768-4287-8b61-70bc393f7e40
+ Container slcheck-1797937414-83932-operations-server-run-7a8ba17a7a51 Creating
+ Container slcheck-1797937414-83932-operations-server-run-7a8ba17a7a51 Created
+stone-links: USER_NOT_FOUND request_id=82610917-d9f2-4593-9375-9b6413fb54fd
+ Container slcheck-1797937414-83932-operations-server-run-f5b49fe8ef75 Creating
+ Container slcheck-1797937414-83932-operations-server-run-f5b49fe8ef75 Created
+users=4 available_admins=0
+stone-links: no available admin, stop rollout and recover from backup
+A02 rejected member, disabled, pending admin, unknown; deployment blocked with zero available admins
+ Container slcheck-1797937414-83932-operations-server-run-6f323dbcbf65 Creating
+ Container slcheck-1797937414-83932-operations-server-run-6f323dbcbf65 Created
+stone-links: INVALID_ARGUMENT request_id=46cdddcb-028e-4afb-8b86-f7490e99f716
+ Container slcheck-1797937414-83932-operations-server-run-2bc81fb697f1 Creating
+ Container slcheck-1797937414-83932-operations-server-run-2bc81fb697f1 Created
+stone-links: INVALID_ARGUMENT request_id=97c891bc-a453-4cfa-8c5c-f27d7f15ff2c
+ Container slcheck-1797937414-83932-operations-migrate-run-534196c4c39b Creating
+ Container slcheck-1797937414-83932-operations-migrate-run-534196c4c39b Created
+migration applied=0
+ Container slcheck-1797937414-83932-operations-server-run-edbc2d1762d6 Creating
+ Container slcheck-1797937414-83932-operations-server-run-edbc2d1762d6 Created
+users=1 available_admins=1
+ Container slcheck-1797937414-83932-operations-postgres-1 Running
+ Container slcheck-1797937414-83932-operations-redis-1 Running
+ Container slcheck-1797937414-83932-operations-server-1 Creating
+ Container slcheck-1797937414-83932-operations-server-1 Created
+ Container slcheck-1797937414-83932-operations-web-1 Creating
+ Container slcheck-1797937414-83932-operations-web-1 Created
+ Container slcheck-1797937414-83932-operations-postgres-1 Waiting
+ Container slcheck-1797937414-83932-operations-redis-1 Waiting
+ Container slcheck-1797937414-83932-operations-redis-1 Healthy
+ Container slcheck-1797937414-83932-operations-postgres-1 Healthy
+ Container slcheck-1797937414-83932-operations-server-1 Starting
+ Container slcheck-1797937414-83932-operations-server-1 Started
+ Container slcheck-1797937414-83932-operations-web-1 Starting
+ Container slcheck-1797937414-83932-operations-web-1 Started
+OP07 wrong migration blocked, original migration list ready
+A02 maintenance event, G06 migrations, F02 no unintended published ports
+ Container slcheck-1797937414-83932-operations-server-run-f46dc68f1708 Creating
+ Container slcheck-1797937414-83932-operations-server-run-f46dc68f1708 Created
+account_id=e69363e0-9d77-47ab-9ddd-cd20148ca08b request_id=e36f78bd-db90-4b05-b4fb-f6219eef1159
+ Container slcheck-1797937414-83932-operations-server-1 Restarting
+ Container slcheck-1797937414-83932-operations-server-1 Started
+ Container slcheck-1797937414-83932-operations-postgres-1 Stopping
+ Container slcheck-1797937414-83932-operations-postgres-1 Stopped
+ Container slcheck-1797937414-83932-operations-postgres-1 Starting
+ Container slcheck-1797937414-83932-operations-postgres-1 Started
+ Container slcheck-1797937414-83932-operations-redis-1 Stopping
+ Container slcheck-1797937414-83932-operations-redis-1 Stopped
+ Container slcheck-1797937414-83932-operations-redis-1 Starting
+ Container slcheck-1797937414-83932-operations-redis-1 Started
+ Container slcheck-1797937414-83932-operations-redis-1 Recreate
+ Container slcheck-1797937414-83932-operations-redis-1 Recreated
+ Container slcheck-1797937414-83932-operations-redis-1 Starting
+ Container slcheck-1797937414-83932-operations-redis-1 Started
+ Container slcheck-1797937414-83932-operations-redis-1 Waiting
+ Container slcheck-1797937414-83932-operations-redis-1 Healthy
+ Container slcheck-1797937414-83932-operations-server-1 Stopping
+ Container slcheck-1797937414-83932-operations-server-1 Stopped
+F08 server drained in 0s
+ Container slcheck-1797937414-83932-operations-migrate-run-5bc75ca7906c Creating
+ Container slcheck-1797937414-83932-operations-migrate-run-5bc75ca7906c Created
+migration applied=0
+ Container slcheck-1797937414-83932-operations-server-1 Recreate
+ Container slcheck-1797937414-83932-operations-server-1 Recreated
+ Container slcheck-1797937414-83932-operations-server-1 Starting
+ Container slcheck-1797937414-83932-operations-server-1 Started
+ Container slcheck-1797937414-83932-operations-harness-run-2e31f471ca83 Creating
+ Container slcheck-1797937414-83932-operations-harness-run-2e31f471ca83 Created
+A02 previously valid password and session rejected, recovery sign-in f7bd7755-dff1-42ee-b53c-2ef2b186d4d1
+F02 TLS deep link, cache, API 404, ops private; fixture request 499204ce-1ffb-4496-ada0-2bd5aa906c19
+G02 F05 postgres 503 request f371af5a-8295-4f7e-a757-4a6209094a36 liveness 200
+G02 F05 redis 503 request 1c7b12c9-e667-49a9-9745-950b31c480bb liveness 200
+MG10 revocation after backup e9c18b45-6d2c-44d5-a598-d785500a702e
+F08 waiting backend 39 then unready, commit version 3, audit=1, request 7e96a2fd-1fe2-484b-8dcb-cab22e748709
+MG10 closed environment reconciliation e9c18b45-6d2c-44d5-a598-d785500a702e replayed revocation, new login 403
+F06 restored version=1, old session=401, pre-restore grant=400; request 5eea277d-79fa-470b-b44a-3502f112abd5
+ Container slcheck-1797937414-83932-operations-server-run-3de236304b46 Creating
+ Container slcheck-1797937414-83932-operations-server-run-3de236304b46 Created
+users=3 available_admins=1
+ Container slcheck-1797937414-83932-operations-server-run-b86c6811e890 Creating
+ Container slcheck-1797937414-83932-operations-server-run-b86c6811e890 Created
+cleaned=0
+ Container slcheck-1797937414-83932-operations-server-run-fa385792f579 Creating
+ Container slcheck-1797937414-83932-operations-server-run-fa385792f579 Created
+cleaned=0
+F06 restored audit_count=29
+S08 operations service and proxy log checks passed
+ Container slcheck-1797937414-83932-operations-web-1 Stopping
+ Container slcheck-1797937414-83932-operations-web-1 Stopped
+ Container slcheck-1797937414-83932-operations-web-1 Removing
+ Container slcheck-1797937414-83932-operations-web-1 Removed
+ Container slcheck-1797937414-83932-operations-server-1 Stopping
+ Container slcheck-1797937414-83932-operations-server-1 Stopped
+ Container slcheck-1797937414-83932-operations-server-1 Removing
+ Container slcheck-1797937414-83932-operations-server-1 Removed
+ Container slcheck-1797937414-83932-operations-redis-1 Stopping
+ Container slcheck-1797937414-83932-operations-postgres-1 Stopping
+ Container slcheck-1797937414-83932-operations-redis-1 Stopped
+ Container slcheck-1797937414-83932-operations-redis-1 Removing
+ Container slcheck-1797937414-83932-operations-postgres-1 Stopped
+ Container slcheck-1797937414-83932-operations-postgres-1 Removing
+ Container slcheck-1797937414-83932-operations-redis-1 Removed
+ Container slcheck-1797937414-83932-operations-postgres-1 Removed
+ Volume slcheck-1797937414-83932-operations_catalog-secrets Removing
+ Volume slcheck-1797937414-83932-operations_fixtures Removing
+ Volume slcheck-1797937414-83932-operations_database-secrets Removing
+ Network slcheck-1797937414-83932-operations_data Removing
+ Volume slcheck-1797937414-83932-operations_pgdata Removing
+ Volume slcheck-1797937414-83932-operations_app-secrets Removing
+ Volume slcheck-1797937414-83932-operations_owner-secrets Removing
+ Volume slcheck-1797937414-83932-operations_tls Removing
+ Network slcheck-1797937414-83932-operations_front Removing
+ Volume slcheck-1797937414-83932-operations_database-secrets Removed
+ Volume slcheck-1797937414-83932-operations_app-secrets Removed
+ Volume slcheck-1797937414-83932-operations_fixtures Removed
+ Volume slcheck-1797937414-83932-operations_tls Removed
+ Volume slcheck-1797937414-83932-operations_pgdata Removed
+ Volume slcheck-1797937414-83932-operations_catalog-secrets Removed
+ Volume slcheck-1797937414-83932-operations_owner-secrets Removed
+ Network slcheck-1797937414-83932-operations_data Removed
+ Network slcheck-1797937414-83932-operations_front Removed
+ Image stone-links-tools:slrbacreview2-base-dev Building
+ Image stone-links-tools:slrbacreview2-base-dev Building
+ Image stone-links-server:slrbacreview2-base-dev Building
+ Image stone-links-server:slrbacreview2-base-dev Building
+#1 [internal] load local bake definitions
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.53kB done
+#1 DONE 0.0s
+#1 reading from stdin 1.53kB done
+#1 DONE 0.0s
+
+
+#2 [web internal] load build definition from web.Dockerfile
+#2 [server internal] load build definition from server.Dockerfile
+#2 transferring dockerfile: 1.07kB done
+#2 transferring dockerfile: 1.08kB done
+#2 DONE 0.0s
+#2 DONE 0.0s
+
+#3 [web internal] load build definition from web.Dockerfile
+#3 transferring dockerfile: 1.07kB done
+
+#3 DONE 0.0s
+
+#4 [web internal] load metadata for docker.io/library/node:22.22.0-bookworm-slim
+#4 DONE 0.0s
+
+#5 [server internal] load metadata for docker.io/library/golang:1.25.5-bookworm
+#5 DONE 0.0s
+
+#6 [web tools 1/5] FROM docker.io/library/node:22.22.0-bookworm-slim@sha256:dd9d21971ec4395903fa6143c2b9267d048ae01ca6d3ea96f16cb30df6187d94
+#3 [server internal] load build definition from server.Dockerfile
+#3 transferring dockerfile: 1.08kB done
+#3 DONE 0.0s
+
+#4 [web internal] load metadata for docker.io/library/node:22.22.0-bookworm-slim
+#4 DONE 0.0s
+
+#6 resolve docker.io/library/node:22.22.0-bookworm-slim@sha256:dd9d21971ec4395903fa6143c2b9267d048ae01ca6d3ea96f16cb30df6187d94 0.0s done
+#5 [server internal] load metadata for docker.io/library/golang:1.25.5-bookworm
+#6 DONE 0.0s
+
+#7 [server build 1/9] FROM docker.io/library/golang:1.25.5-bookworm@sha256:d9132cce84391efab786495288756d60e1da215b1f94e87860aeefc3d4c45b6d
+#5 DONE 0.0s
+
+#6 [web tools 1/5] FROM docker.io/library/node:22.22.0-bookworm-slim@sha256:dd9d21971ec4395903fa6143c2b9267d048ae01ca6d3ea96f16cb30df6187d94
+#6 resolve docker.io/library/node:22.22.0-bookworm-slim@sha256:dd9d21971ec4395903fa6143c2b9267d048ae01ca6d3ea96f16cb30df6187d94 0.0s done
+#6 DONE 0.0s
+
+#7 [server build 1/9] FROM docker.io/library/golang:1.25.5-bookworm@sha256:d9132cce84391efab786495288756d60e1da215b1f94e87860aeefc3d4c45b6d
+#7 resolve docker.io/library/golang:1.25.5-bookworm@sha256:d9132cce84391efab786495288756d60e1da215b1f94e87860aeefc3d4c45b6d 0.0s done
+#7 resolve docker.io/library/golang:1.25.5-bookworm@sha256:d9132cce84391efab786495288756d60e1da215b1f94e87860aeefc3d4c45b6d 0.0s done
+#7 DONE 0.0s
+
+#8 [server internal] load build context
+#8 transferring context: 903.97kB 0.0s done
+#8 DONE 0.0s
+
+#9 [web internal] load build context
+#9 transferring context: 230B done
+#7 DONE 0.0s
+
+#8 [server internal] load build context
+#9 DONE 0.0s
+
+#8 transferring context: 903.97kB 0.0s done
+#10 [web tools 5/5] RUN --mount=type=cache,target=/pnpm/store pnpm install --frozen-lockfile --store-dir=/pnpm/store
+#8 DONE 0.0s
+
+#9 [web internal] load build context
+#9 transferring context: 230B done
+#9 DONE 0.0s
+
+#10 [web tools 3/5] RUN npm install -g pnpm@10.24.0
+#10 CACHED
+
+#11 [web tools 4/5] COPY web/package.json web/pnpm-lock.yaml ./
+#11 CACHED
+
+#12 [web tools 2/5] WORKDIR /workspace/web
+#12 CACHED
+
+#13 [web tools 5/5] RUN --mount=type=cache,target=/pnpm/store pnpm install --frozen-lockfile --store-dir=/pnpm/store
+#13 CACHED
+
+#14 [server build 3/9] COPY server/go.mod server/go.sum ./
+#14 CACHED
+
+#15 [server build 5/9] COPY server/cmd ./cmd
+#15 CACHED
+
+#16 [server build 6/9] COPY server/internal ./internal
+#16 CACHED
+
+#17 [server build 7/9] COPY server/migrations ./migrations
+#17 CACHED
+
+#18 [server build 9/9] RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build     CGO_ENABLED=0 go build -mod=readonly -trimpath -ldflags="-s -w" -o /out/server ./cmd/server
+#18 CACHED
+
+#19 [server stage-1 2/3] COPY --from=build /out/server /server
+#19 CACHED
+
+#20 [server build 4/9] RUN --mount=type=cache,target=/go/pkg/mod go mod download
+#20 CACHED
+
+#21 [server build 8/9] COPY server/gen ./gen
+#21 CACHED
+
+#22 [server stage-1 1/3] COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
+#22 CACHED
+
+#23 [server build 2/9] WORKDIR /src
+#23 CACHED
+
+#24 [server stage-1 3/3] COPY deploy/password-deny-v1.txt /etc/stone/password-deny-v1.txt
+#24 CACHED
+
+#25 [server] exporting to image
+#25 exporting layers done
+#25 exporting manifest sha256:066ded7bfe5e168e423ff21be105038677de055f0c6eb067003351733e843f66 0.0s done
+#25 exporting config sha256:bee4dc6da339c67e11dc4029fea68f61cef1143073e48ae10d054e61bc864439 0.0s done
+#25 exporting attestation manifest sha256:0e5a3db6197e5ed317bec19962769dc3409be1fcff32dbdd82a0b245a6e28545 0.0s done
+#25 exporting manifest list sha256:457b21a597060baec75fba410d61b1eacee0d64e8edf76edb2be76e75fd3080b 0.0s done
+#25 naming to docker.io/library/stone-links-server:slrbacreview2-base-dev done
+#25 unpacking to docker.io/library/stone-links-server:slrbacreview2-base-dev done
+#10 CACHED
+
+#11 [server stage-1 3/3] COPY deploy/password-deny-v1.txt /etc/stone/password-deny-v1.txt
+#11 CACHED
+
+#12 [server] exporting to image
+#12 exporting layers done
+#12 exporting manifest sha256:afb7ac44af8334a47cccbfb4f1ffeb79d80d10a56061322f12a26c05dcfab3cb 0.0s done
+#12 exporting config sha256:86733d2843c8d9ecb13de526bc3cab34388e43442d47fa903b9dd57b27452017 0.0s done
+#12 exporting attestation manifest sha256:81a3c4eb06afaf1dea30f8838c58b870cd896dea0378e8ee05d705577c7eceba 0.0s done
+#12 exporting manifest list sha256:d760cbc5ac8a1ab0eacf54ceb25aefd20ddf553538c557d743126bde5b8e125e 0.0s done
+#12 naming to docker.io/library/stone-links-server:slrbacreview2-base-dev done
+#12 unpacking to docker.io/library/stone-links-server:slrbacreview2-base-dev done
+#12 DONE 0.1s
+
+#13 [web] exporting to image
+#13 exporting layers done
+#13 exporting manifest sha256:b7abaf17a1ed42844fda34ca561edfd69cbe364a9c2ab8ff024bc3e07333f262 0.0s done
+#13 exporting config sha256:1e10caa1a50e4ac0a0fc1383b3df73240b5ace4407b66d4e92f11b83c4eda4a7 0.0s done
+#13 exporting attestation manifest sha256:3c62ff86ab207e9091d198263defa9f4f7c1f973dffed94ced6309ae3024b09d 0.0s done
+#13 exporting manifest list sha256:6a72814682244ef0a1953c90fad9cd76122359dd506a563cd843d1d0704ef92b 0.0s done
+#13 naming to docker.io/library/stone-links-tools:slrbacreview2-base-dev done
+#13 unpacking to docker.io/library/stone-links-tools:slrbacreview2-base-dev done
+#13 DONE 0.1s
+
+#14 [web] resolving provenance for metadata file
+#25 DONE 0.1s
+
+#26 [web] exporting to image
+#26 exporting layers done
+#26 exporting manifest sha256:44b441327885abbdfdce038ebfed1719fcf6c73df18c0bbe598b4838122b6574 0.0s done
+#26 exporting config sha256:cbc5bd0a4d87e049505b3051091f19ef83a6b5f1383da25b8955d3fd0073e49f 0.0s done
+#26 exporting attestation manifest sha256:5d06116276f07741ceb4042753b34f44b8dbabb569fecd1938747d09afcddb12 0.0s done
+#26 exporting manifest list sha256:c1f67b5cbc03b55aac79e23a0469c7f3c5e1c0473a11e3df3266986ee4f7b5a5 done
+#26 naming to docker.io/library/stone-links-tools:slrbacreview2-base-dev done
+#26 unpacking to docker.io/library/stone-links-tools:slrbacreview2-base-dev done
+#26 DONE 0.1s
+
+#27 [web] resolving provenance for metadata file
+#27 DONE 0.1s
+
+#28 [server] resolving provenance for metadata file
+#28 DONE 0.1s
+#14 DONE 0.0s
+
+#15 [server] resolving provenance for metadata file
+#15 DONE 0.0s
+ Image stone-links-server:slrbacreview2-base-dev Built
+ Image stone-links-tools:slrbacreview2-base-dev Built
+ Image stone-links-server:slrbacreview2-base-dev Built
+ Image stone-links-tools:slrbacreview2-base-dev Built
+ Network sl-dev-1797937442-84551-a_data Creating
+ Volume sl-dev-1797937442-84551-a_pgdata Creating
+ Volume sl-dev-1797937442-84551-a_pgdata Created
+ Network sl-dev-1797937442-84551-a_data Created
+ Container sl-dev-1797937442-84551-a-redis-1 Creating
+ Container sl-dev-1797937442-84551-a-postgres-1 Creating
+ Network sl-dev-1797937442-84551-b_data Creating
+ Volume sl-dev-1797937442-84551-b_pgdata Creating
+ Volume sl-dev-1797937442-84551-b_pgdata Created
+ Network sl-dev-1797937442-84551-b_data Created
+ Container sl-dev-1797937442-84551-b-redis-1 Creating
+ Container sl-dev-1797937442-84551-b-postgres-1 Creating
+ Container sl-dev-1797937442-84551-a-redis-1 Created
+ Container sl-dev-1797937442-84551-a-postgres-1 Created
+ Container sl-dev-1797937442-84551-a-redis-1 Starting
+ Container sl-dev-1797937442-84551-a-postgres-1 Starting
+ Container sl-dev-1797937442-84551-b-postgres-1 Created
+ Container sl-dev-1797937442-84551-b-redis-1 Created
+ Container sl-dev-1797937442-84551-b-redis-1 Starting
+ Container sl-dev-1797937442-84551-b-postgres-1 Starting
+ Container sl-dev-1797937442-84551-a-redis-1 Started
+ Container sl-dev-1797937442-84551-a-postgres-1 Started
+ Container sl-dev-1797937442-84551-b-redis-1 Started
+ Container sl-dev-1797937442-84551-a-postgres-1 Waiting
+ Container sl-dev-1797937442-84551-a-redis-1 Waiting
+ Container sl-dev-1797937442-84551-b-postgres-1 Started
+ Container sl-dev-1797937442-84551-b-postgres-1 Waiting
+ Container sl-dev-1797937442-84551-b-redis-1 Waiting
+ Container sl-dev-1797937442-84551-a-postgres-1 Healthy
+ Container sl-dev-1797937442-84551-a-redis-1 Healthy
+ Container sl-dev-1797937442-84551-b-redis-1 Healthy
+ Container sl-dev-1797937442-84551-a-migrate-run-729208bb7ea0 Creating
+ Container sl-dev-1797937442-84551-a-migrate-run-729208bb7ea0 Created
+migration applied=3
+ Container sl-dev-1797937442-84551-b-postgres-1 Healthy
+ Container sl-dev-1797937442-84551-a-redis-1 Running
+ Container sl-dev-1797937442-84551-a-postgres-1 Running
+ Network sl-dev-1797937442-84551-a_front Creating
+ Network sl-dev-1797937442-84551-a_front Created
+ Container sl-dev-1797937442-84551-a-server-1 Creating
+ Container sl-dev-1797937442-84551-a-server-1 Created
+ Container sl-dev-1797937442-84551-a-web-1 Creating
+ Container sl-dev-1797937442-84551-b-migrate-run-c89b053786d6 Creating
+ Container sl-dev-1797937442-84551-a-web-1 Created
+ Container sl-dev-1797937442-84551-a-redis-1 Waiting
+ Container sl-dev-1797937442-84551-a-postgres-1 Waiting
+ Container sl-dev-1797937442-84551-a-postgres-1 Healthy
+ Container sl-dev-1797937442-84551-a-redis-1 Healthy
+ Container sl-dev-1797937442-84551-a-server-1 Starting
+ Container sl-dev-1797937442-84551-b-migrate-run-c89b053786d6 Created
+ Container sl-dev-1797937442-84551-a-server-1 Started
+ Container sl-dev-1797937442-84551-a-web-1 Starting
+migration applied=3
+ Container sl-dev-1797937442-84551-a-web-1 Started
+ Container sl-dev-1797937442-84551-b-postgres-1 Running
+ Container sl-dev-1797937442-84551-b-redis-1 Running
+ Network sl-dev-1797937442-84551-b_front Creating
+ Network sl-dev-1797937442-84551-b_front Created
+ Container sl-dev-1797937442-84551-b-server-1 Creating
+ Container sl-dev-1797937442-84551-a-server-run-3e34d56bf6fd Creating
+ Container sl-dev-1797937442-84551-b-server-1 Created
+ Container sl-dev-1797937442-84551-b-web-1 Creating
+ Container sl-dev-1797937442-84551-a-server-run-3e34d56bf6fd Created
+ Container sl-dev-1797937442-84551-b-web-1 Created
+ Container sl-dev-1797937442-84551-b-postgres-1 Waiting
+ Container sl-dev-1797937442-84551-b-redis-1 Waiting
+ Container sl-dev-1797937442-84551-b-redis-1 Healthy
+ Container sl-dev-1797937442-84551-b-postgres-1 Healthy
+ Container sl-dev-1797937442-84551-b-server-1 Starting
+users=0 available_admins=0
+ Container sl-dev-1797937442-84551-b-server-1 Started
+ Container sl-dev-1797937442-84551-b-web-1 Starting
+ Container sl-dev-1797937442-84551-b-web-1 Started
+ready  http://127.0.0.1:44102
+ Container sl-dev-1797937442-84551-b-server-run-1b6d9cdad523 Creating
+ Container sl-dev-1797937442-84551-b-server-run-1b6d9cdad523 Created
+users=0 available_admins=0
+ready  http://127.0.0.1:44103
+OK
+OK
+NAME                                   IMAGE                                       COMMAND                  SERVICE    CREATED         STATUS                   PORTS
+sl-dev-1797937442-84551-a-postgres-1   postgres:17.7-alpine                        "docker-entrypoint.s…"   postgres   5 seconds ago   Up 4 seconds (healthy)   5432/tcp
+sl-dev-1797937442-84551-a-redis-1      redis:7.4.7-alpine                          "docker-entrypoint.s…"   redis      5 seconds ago   Up 4 seconds (healthy)   6379/tcp
+sl-dev-1797937442-84551-a-server-1     stone-links-server:slrbacreview2-base-dev   "/server serve"          server     3 seconds ago   Up 2 seconds
+sl-dev-1797937442-84551-a-web-1        stone-links-tools:slrbacreview2-base-dev    "docker-entrypoint.s…"   web        3 seconds ago   Up 2 seconds             127.0.0.1:44102->5173/tcp
+ Container sl-dev-1797937442-84551-a-server-run-b79f93c3fd53 Creating
+ Container sl-dev-1797937442-84551-a-server-run-b79f93c3fd53 Created
+users=0 available_admins=0
+ Container sl-dev-1797937442-84551-a-catalog-run-2f12d15c64d6 Creating
+ Container sl-dev-1797937442-84551-a-catalog-run-2f12d15c64d6 Created
+ Container sl-dev-1797937442-84551-a-server-run-7db491024059 Creating
+ Container sl-dev-1797937442-84551-a-server-run-7db491024059 Created
+cleaned=0
+ Container sl-dev-1797937442-84551-a-web-1 Stopping
+ Container sl-dev-1797937442-84551-a-web-1 Stopped
+ Container sl-dev-1797937442-84551-a-web-1 Removing
+ Container sl-dev-1797937442-84551-a-web-1 Removed
+ Container sl-dev-1797937442-84551-a-server-1 Stopping
+ Container sl-dev-1797937442-84551-a-server-1 Stopped
+ Container sl-dev-1797937442-84551-a-server-1 Removing
+ Container sl-dev-1797937442-84551-a-server-1 Removed
+ Container sl-dev-1797937442-84551-a-postgres-1 Stopping
+ Container sl-dev-1797937442-84551-a-redis-1 Stopping
+ Container sl-dev-1797937442-84551-a-postgres-1 Stopped
+ Container sl-dev-1797937442-84551-a-postgres-1 Removing
+ Container sl-dev-1797937442-84551-a-postgres-1 Removed
+ Container sl-dev-1797937442-84551-a-redis-1 Stopped
+ Container sl-dev-1797937442-84551-a-redis-1 Removing
+ Container sl-dev-1797937442-84551-a-redis-1 Removed
+ Network sl-dev-1797937442-84551-a_front Removing
+ Network sl-dev-1797937442-84551-a_data Removing
+ Network sl-dev-1797937442-84551-a_data Removed
+ Network sl-dev-1797937442-84551-a_front Removed
+ Image stone-links-server:slrbacreview2-base-dev Building
+ Image stone-links-tools:slrbacreview2-base-dev Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.53kB done
+#1 DONE 0.0s
+
+#2 [web internal] load build definition from web.Dockerfile
+#2 transferring dockerfile: 1.07kB done
+#2 DONE 0.0s
+
+#3 [server internal] load build definition from server.Dockerfile
+#3 transferring dockerfile: 1.08kB done
+#3 DONE 0.0s
+
+#4 [web internal] load metadata for docker.io/library/node:22.22.0-bookworm-slim
+#4 DONE 0.0s
+
+#5 [server internal] load metadata for docker.io/library/golang:1.25.5-bookworm
+#5 DONE 0.0s
+
+#6 [web internal] load build context
+#6 DONE 0.0s
+
+#7 [server internal] load build context
+#7 transferring context: 12.44kB done
+#7 DONE 0.0s
+
+#8 [web tools 1/5] FROM docker.io/library/node:22.22.0-bookworm-slim@sha256:dd9d21971ec4395903fa6143c2b9267d048ae01ca6d3ea96f16cb30df6187d94
+#8 resolve docker.io/library/node:22.22.0-bookworm-slim@sha256:dd9d21971ec4395903fa6143c2b9267d048ae01ca6d3ea96f16cb30df6187d94 0.0s done
+#8 DONE 0.0s
+
+#9 [server build 1/9] FROM docker.io/library/golang:1.25.5-bookworm@sha256:d9132cce84391efab786495288756d60e1da215b1f94e87860aeefc3d4c45b6d
+#9 resolve docker.io/library/golang:1.25.5-bookworm@sha256:d9132cce84391efab786495288756d60e1da215b1f94e87860aeefc3d4c45b6d 0.0s done
+#9 DONE 0.0s
+
+#6 [web internal] load build context
+#6 transferring context: 110.11kB done
+#6 DONE 0.0s
+
+#10 [web tools 2/5] WORKDIR /workspace/web
+#10 CACHED
+
+#11 [web tools 4/5] COPY web/package.json web/pnpm-lock.yaml ./
+#11 CACHED
+
+#12 [web tools 3/5] RUN npm install -g pnpm@10.24.0
+#12 CACHED
+
+#13 [server build 4/9] RUN --mount=type=cache,target=/go/pkg/mod go mod download
+#13 CACHED
+
+#14 [server stage-1 1/3] COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
+#14 CACHED
+
+#15 [server build 6/9] COPY server/internal ./internal
+#15 CACHED
+
+#16 [server build 2/9] WORKDIR /src
+#16 CACHED
+
+#17 [server build 9/9] RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build     CGO_ENABLED=0 go build -mod=readonly -trimpath -ldflags="-s -w" -o /out/server ./cmd/server
+#17 CACHED
+
+#18 [server stage-1 2/3] COPY --from=build /out/server /server
+#18 CACHED
+
+#19 [server build 7/9] COPY server/migrations ./migrations
+#19 CACHED
+
+#20 [server build 3/9] COPY server/go.mod server/go.sum ./
+#20 CACHED
+
+#21 [server build 5/9] COPY server/cmd ./cmd
+#21 CACHED
+
+#22 [server build 8/9] COPY server/gen ./gen
+#22 CACHED
+
+#23 [server stage-1 3/3] COPY deploy/password-deny-v1.txt /etc/stone/password-deny-v1.txt
+#23 CACHED
+
+#24 [web tools 5/5] RUN --mount=type=cache,target=/pnpm/store pnpm install --frozen-lockfile --store-dir=/pnpm/store
+#24 CACHED
+
+#25 [server] exporting to image
+#25 exporting layers done
+#25 exporting manifest sha256:066ded7bfe5e168e423ff21be105038677de055f0c6eb067003351733e843f66 0.0s done
+#25 exporting config sha256:bee4dc6da339c67e11dc4029fea68f61cef1143073e48ae10d054e61bc864439 done
+#25 exporting attestation manifest sha256:3ffe2a2d43c27c492a7b1fc87456637ed2ef105de4eced1f4735dcce19303259 done
+#25 exporting manifest list sha256:0c0f56997423a587c8f4c76080660da3baf3af64009c8380f1d3b843cf435f94 done
+#25 naming to docker.io/library/stone-links-server:slrbacreview2-base-dev
+#25 naming to docker.io/library/stone-links-server:slrbacreview2-base-dev done
+#25 unpacking to docker.io/library/stone-links-server:slrbacreview2-base-dev done
+#25 DONE 0.1s
+
+#26 [web] exporting to image
+#26 exporting layers done
+#26 exporting manifest sha256:44b441327885abbdfdce038ebfed1719fcf6c73df18c0bbe598b4838122b6574 done
+#26 exporting config sha256:cbc5bd0a4d87e049505b3051091f19ef83a6b5f1383da25b8955d3fd0073e49f done
+#26 exporting attestation manifest sha256:155fcefe41bfe4c1419039afe0b17822d6d728f930c18bd300caebb1a98c8ccd 0.0s done
+#26 exporting manifest list sha256:7c19e02066946474c719569a3639d4935ed53f9b0ccfe99513018449ab63a5b9 done
+#26 naming to docker.io/library/stone-links-tools:slrbacreview2-base-dev done
+#26 unpacking to docker.io/library/stone-links-tools:slrbacreview2-base-dev done
+#26 DONE 0.1s
+
+#27 [server] resolving provenance for metadata file
+#27 DONE 0.0s
+
+#28 [web] resolving provenance for metadata file
+#28 DONE 0.0s
+ Image stone-links-tools:slrbacreview2-base-dev Built
+ Image stone-links-server:slrbacreview2-base-dev Built
+ Network sl-dev-1797937442-84551-a_data Creating
+ Network sl-dev-1797937442-84551-a_data Created
+ Container sl-dev-1797937442-84551-a-redis-1 Creating
+ Container sl-dev-1797937442-84551-a-postgres-1 Creating
+ Container sl-dev-1797937442-84551-a-redis-1 Created
+ Container sl-dev-1797937442-84551-a-postgres-1 Created
+ Container sl-dev-1797937442-84551-a-redis-1 Starting
+ Container sl-dev-1797937442-84551-a-postgres-1 Starting
+ Container sl-dev-1797937442-84551-a-redis-1 Started
+ Container sl-dev-1797937442-84551-a-postgres-1 Started
+ Container sl-dev-1797937442-84551-a-postgres-1 Waiting
+ Container sl-dev-1797937442-84551-a-redis-1 Waiting
+ Container sl-dev-1797937442-84551-a-postgres-1 Healthy
+ Container sl-dev-1797937442-84551-a-redis-1 Healthy
+ Container sl-dev-1797937442-84551-a-migrate-run-bfdee22b1c0d Creating
+ Container sl-dev-1797937442-84551-a-migrate-run-bfdee22b1c0d Created
+migration applied=0
+ Container sl-dev-1797937442-84551-a-postgres-1 Running
+ Container sl-dev-1797937442-84551-a-redis-1 Running
+ Network sl-dev-1797937442-84551-a_front Creating
+ Network sl-dev-1797937442-84551-a_front Created
+ Container sl-dev-1797937442-84551-a-server-1 Creating
+ Container sl-dev-1797937442-84551-a-server-1 Created
+ Container sl-dev-1797937442-84551-a-web-1 Creating
+ Container sl-dev-1797937442-84551-a-web-1 Created
+ Container sl-dev-1797937442-84551-a-postgres-1 Waiting
+ Container sl-dev-1797937442-84551-a-redis-1 Waiting
+ Container sl-dev-1797937442-84551-a-postgres-1 Healthy
+ Container sl-dev-1797937442-84551-a-redis-1 Healthy
+ Container sl-dev-1797937442-84551-a-server-1 Starting
+ Container sl-dev-1797937442-84551-a-server-1 Started
+ Container sl-dev-1797937442-84551-a-web-1 Starting
+ Container sl-dev-1797937442-84551-a-web-1 Started
+ Container sl-dev-1797937442-84551-a-server-run-d17f27563b1d Creating
+ Container sl-dev-1797937442-84551-a-server-run-d17f27563b1d Created
+users=0 available_admins=0
+ready  http://127.0.0.1:44102
+ Container sl-dev-1797937442-84551-a-web-1 Stopping
+ Container sl-dev-1797937442-84551-a-web-1 Stopped
+ Container sl-dev-1797937442-84551-a-web-1 Removing
+ Container sl-dev-1797937442-84551-a-web-1 Removed
+ Container sl-dev-1797937442-84551-a-server-1 Stopping
+ Container sl-dev-1797937442-84551-a-server-1 Stopped
+ Container sl-dev-1797937442-84551-a-server-1 Removing
+ Container sl-dev-1797937442-84551-a-server-1 Removed
+ Container sl-dev-1797937442-84551-a-redis-1 Stopping
+ Container sl-dev-1797937442-84551-a-postgres-1 Stopping
+ Container sl-dev-1797937442-84551-a-postgres-1 Stopped
+ Container sl-dev-1797937442-84551-a-postgres-1 Removing
+ Container sl-dev-1797937442-84551-a-redis-1 Stopped
+ Container sl-dev-1797937442-84551-a-redis-1 Removing
+ Container sl-dev-1797937442-84551-a-postgres-1 Removed
+ Container sl-dev-1797937442-84551-a-redis-1 Removed
+ Volume sl-dev-1797937442-84551-a_app-secrets Removing
+ Volume sl-dev-1797937442-84551-a_pgdata Removing
+ Network sl-dev-1797937442-84551-a_data Removing
+ Network sl-dev-1797937442-84551-a_front Removing
+ Volume sl-dev-1797937442-84551-a_owner-secrets Removing
+ Volume sl-dev-1797937442-84551-a_catalog-secrets Removing
+ Volume sl-dev-1797937442-84551-a_database-secrets Removing
+ Volume sl-dev-1797937442-84551-a_owner-secrets Removed
+ Volume sl-dev-1797937442-84551-a_database-secrets Removed
+ Volume sl-dev-1797937442-84551-a_catalog-secrets Removed
+ Volume sl-dev-1797937442-84551-a_pgdata Removed
+ Volume sl-dev-1797937442-84551-a_app-secrets Removed
+ Network sl-dev-1797937442-84551-a_front Removed
+ Network sl-dev-1797937442-84551-a_data Removed
+ Container sl-dev-1797937442-84551-b-redis-1 Stopping
+ Container sl-dev-1797937442-84551-b-redis-1 Stopped
+ Container sl-dev-1797937442-84551-b-redis-1 Starting
+ Container sl-dev-1797937442-84551-b-redis-1 Started
+G01 G08 isolated loopback ports 44102 44103, volume marker and Chromium readiness transitions passed
+ Container sl-dev-1797937442-84551-b-web-1 Stopping
+ Container sl-dev-1797937442-84551-b-web-1 Stopped
+ Container sl-dev-1797937442-84551-b-web-1 Removing
+ Container sl-dev-1797937442-84551-b-web-1 Removed
+ Container sl-dev-1797937442-84551-b-server-1 Stopping
+ Container sl-dev-1797937442-84551-b-server-1 Stopped
+ Container sl-dev-1797937442-84551-b-server-1 Removing
+ Container sl-dev-1797937442-84551-b-server-1 Removed
+ Container sl-dev-1797937442-84551-b-redis-1 Stopping
+ Container sl-dev-1797937442-84551-b-postgres-1 Stopping
+ Container sl-dev-1797937442-84551-b-postgres-1 Stopped
+ Container sl-dev-1797937442-84551-b-postgres-1 Removing
+ Container sl-dev-1797937442-84551-b-redis-1 Stopped
+ Container sl-dev-1797937442-84551-b-redis-1 Removing
+ Container sl-dev-1797937442-84551-b-postgres-1 Removed
+ Container sl-dev-1797937442-84551-b-redis-1 Removed
+ Network sl-dev-1797937442-84551-b_front Removing
+ Volume sl-dev-1797937442-84551-b_catalog-secrets Removing
+ Volume sl-dev-1797937442-84551-b_app-secrets Removing
+ Volume sl-dev-1797937442-84551-b_owner-secrets Removing
+ Volume sl-dev-1797937442-84551-b_database-secrets Removing
+ Volume sl-dev-1797937442-84551-b_pgdata Removing
+ Network sl-dev-1797937442-84551-b_data Removing
+ Volume sl-dev-1797937442-84551-b_catalog-secrets Removed
+ Volume sl-dev-1797937442-84551-b_database-secrets Removed
+ Volume sl-dev-1797937442-84551-b_pgdata Removed
+ Volume sl-dev-1797937442-84551-b_owner-secrets Removed
+ Volume sl-dev-1797937442-84551-b_app-secrets Removed
+ Network sl-dev-1797937442-84551-b_front Removed
+ Network sl-dev-1797937442-84551-b_data Removed

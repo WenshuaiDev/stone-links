@@ -1,0 +1,3 @@
+{"cases":"CT09 CT10 GR02 GR10","label":"option filtering, R28/R39/R32 recheck after promotion","actual":{"target":"0be3c9ce-e8fc-4ce5-8f21-754f84d7bc7f","rev":"4","count":59}}
+{"cases":"RL06 RL09 GR03 GR08","label":"copy editing, add global, incomplete to explicitly confirmed","actual":["e27b6067-cec2-4443-8d83-2026ed530650","44bc6d18-a80d-4f54-bc08-c8d24946d80f","28c92647-f348-485a-adce-198b48f0114d","d389608d-b2ff-46b2-9360-91282da900de","1c1178bc-aeb4-4de1-8106-e7ef97720e01"]}
+{"cases":"RL11 GR09 GR15","label":"terminal writes refused and disabled role safely revoked","actual":["e27b6067-cec2-4443-8d83-2026ed530650","5"]}

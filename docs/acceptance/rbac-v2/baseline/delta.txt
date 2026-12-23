@@ -1,0 +1,7 @@
+initial stamp 2822b98ae7ff68c8617b6fd6378546f67e20d5441ab5cd670a4fb60887031334
+baseline matches True
+final stamp bd4e6cb249ae61adb41831e70425c4ca98bb24c3d82944b435b7a127af35eaca
+delta Counter({'same': 238, 'new': 141, 'changed': 83, 'removed': 8})
+base 225
+extensions 41
+copy verified

@@ -1,0 +1,3 @@
+{"name":"R01","n":1,"status":200,"request":"4b27e102-0a83-463c-a1dc-edacf409a2af"}
+{"name":"R04","n":1,"status":400,"request":"76ef525d-7e15-4156-961e-07c8c119ee80","operation":"b3785b46-f464-4e89-8880-6745b54ed7a2","error":"PASSWORD_POLICY"}
+{"name":"R05","n":1,"status":400,"request":"37b5e267-097a-45be-a031-b2ab0bd2c668","operation":"3d6cc555-2d00-43d4-a45f-c689f32cbe28","error":"INVALID_PASSWORD_TOKEN"}

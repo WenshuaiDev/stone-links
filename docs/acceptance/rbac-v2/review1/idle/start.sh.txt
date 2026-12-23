@@ -1,0 +1,18 @@
+set -eu
+export STONE_TAG=slrbacidle STONE_ENV=verify STONE_DB=stone_test SITE_ORIGIN=https://web
+PROJECT="slcheck-$(date +%s)-$$-idle"
+MODE=verify
+OVERLAY=deploy/check.yaml
+. ./tools/stack.sh
+assert_fresh
+trap 'compose --profile tests --profile maintenance down -v --remove-orphans' EXIT
+docker build -q -t "stone-links-server:$STONE_TAG" -f deploy/server.Dockerfile .
+docker build -q -t "stone-links-web:$STONE_TAG" -f deploy/web.Dockerfile .
+docker build -q -t "stone-links-browser:$STONE_TAG" -f deploy/browser.Dockerfile .
+database_up
+bootstrap_fixture
+compose up -d --no-build server web
+ready
+date
+compose run --rm -T --no-deps -v "$S/idle:/evidence" -v "$S/idle/probe.cjs:/workspace/web/probe.cjs:ro" browser node probe.cjs
+date

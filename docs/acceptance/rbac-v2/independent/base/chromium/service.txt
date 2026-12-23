@@ -1,0 +1,1108 @@
+server-1  | 2026/12/22 10:59:34 INFO [HTTP] server listening addr=[::]:8080
+server-1  | {"time":"2026-12-22T10:59:36.998274264Z","level":"INFO","msg":"http","request_id":"f8c5725b-eafb-43cd-b029-fdd15679694e","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":1}
+server-1  | {"time":"2026-12-22T10:59:37.122705097Z","level":"INFO","msg":"http","request_id":"e61ff92d-76fe-45ed-a9a7-ebd3e8c82b50","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":1}
+server-1  | {"time":"2026-12-22T10:59:37.367146375Z","level":"INFO","msg":"http","request_id":"4bd961ad-4993-4360-8b4e-d650576fda30","client_request_id":"ffa8c0dc-9396-4617-a189-dc4ee9311f81","action":"Login","status":200,"reason":"","duration_ms":41}
+server-1  | {"time":"2026-12-22T10:59:37.39556875Z","level":"INFO","msg":"http","request_id":"5a7b6cc2-5762-42aa-a90a-affd0b587897","client_request_id":"","action":"ListRoles","status":200,"reason":"","duration_ms":12}
+web-1     | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+web-1     | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+web-1     | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+server-1  | {"time":"2026-12-22T10:59:37.406227458Z","level":"INFO","msg":"http","request_id":"51ab8a54-ccf9-4e97-bc34-03bd61e3f69d","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":23}
+server-1  | {"time":"2026-12-22T10:59:37.466161333Z","level":"INFO","msg":"http","request_id":"44b84069-3b8d-4e25-8f8e-8e9738c0254e","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T10:59:37.486328458Z","level":"INFO","msg":"http","request_id":"6f5b2541-9eda-40a3-9c20-b406d11ea597","client_request_id":"","action":"ListRoles","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T10:59:37.487826916Z","level":"INFO","msg":"http","request_id":"dd1c98a3-f8f7-4e69-971a-877bcab14904","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":4}
+server-1  | {"time":"2026-12-22T10:59:37.729890875Z","level":"INFO","msg":"http","request_id":"c4aaac75-9cb1-4a10-a4cf-f0062788f037","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T10:59:37.745158375Z","level":"INFO","msg":"http","request_id":"fc359edb-b9fc-4d93-8ff0-91319c48a62c","client_request_id":"95b6b1f0-9219-49e9-9de4-ec83d2ad8e9c","action":"CreateUser","status":200,"reason":"","duration_ms":8}
+server-1  | {"time":"2026-12-22T10:59:37.752358791Z","level":"INFO","msg":"http","request_id":"0992e1c5-5c8f-4679-a15f-7f501e7759ef","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+web-1     | 10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf
+server-1  | {"time":"2026-12-22T10:59:37.75625775Z","level":"INFO","msg":"http","request_id":"ffe5d21a-6e26-4245-a3a9-2c57e17ae9c3","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":6}
+web-1     | 10-listen-on-ipv6-by-default.sh: info: Enabled listen on IPv6 in /etc/nginx/conf.d/default.conf
+web-1     | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+web-1     | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+web-1     | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+web-1     | /docker-entrypoint.sh: Configuration complete; ready for start up
+server-1  | {"time":"2026-12-22T10:59:37.795611375Z","level":"INFO","msg":"http","request_id":"6e177139-cc33-4381-bc3d-c008ff08e121","client_request_id":"","action":"ListRoles","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T10:59:37.799695875Z","level":"INFO","msg":"http","request_id":"08023f89-46c4-429c-a712-d523a2a7bbd4","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T10:59:37.81006975Z","level":"INFO","msg":"http","request_id":"1d036745-21b0-42a5-8bdc-e58406c104c4","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T10:59:38.069594417Z","level":"INFO","msg":"http","request_id":"5ed17e4a-d1d5-4d1e-b1e7-2408bb1290c4","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":1}
+server-1  | {"time":"2026-12-22T10:59:38.213015167Z","level":"INFO","msg":"http","request_id":"5eb17f54-d624-4930-8fac-2f1459f7f0d3","client_request_id":"5fc8c035-a09b-4916-8374-15e420a0681c","action":"Login","status":401,"reason":"INVALID_CREDENTIALS","duration_ms":46}
+server-1  | {"time":"2026-12-22T10:59:38.424435Z","level":"INFO","msg":"http","request_id":"aed79473-52b3-424b-b9b6-dc6804858f7e","client_request_id":"e36f0a9b-3d17-4d72-97a3-8795504f48f7","action":"SetPassword","status":200,"reason":"","duration_ms":46}
+server-1  | {"time":"2026-12-22T10:59:38.515715333Z","level":"INFO","msg":"http","request_id":"4437bd0a-217c-449d-9516-3d8f90b8868e","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":12}
+server-1  | {"time":"2026-12-22T10:59:38.662598042Z","level":"INFO","msg":"http","request_id":"8f9f44b5-7a0e-488f-aa16-cb27c1588274","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":15}
+server-1  | {"time":"2026-12-22T10:59:38.8036175Z","level":"INFO","msg":"http","request_id":"a85f3ad5-209e-449f-83df-7c25094f470b","client_request_id":"bafe6b6b-3247-4cb2-9f4d-c429485ac00f","action":"SetPassword","status":400,"reason":"INVALID_PASSWORD_TOKEN","duration_ms":11}
+server-1  | {"time":"2026-12-22T10:59:38.910182209Z","level":"INFO","msg":"http","request_id":"994f285e-412b-440b-8be8-f96a46e2c9bc","client_request_id":"80ea0578-369b-47aa-a39f-ce255ffc8a07","action":"Login","status":200,"reason":"","duration_ms":39}
+server-1  | {"time":"2026-12-22T10:59:38.931860917Z","level":"INFO","msg":"http","request_id":"e0755d08-6fbf-40d3-af02-1609f4eee76a","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T10:59:38.970830959Z","level":"INFO","msg":"http","request_id":"a59bcc9f-c0c3-497a-a62f-3c10755b0501","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T10:59:39.071560625Z","level":"INFO","msg":"http","request_id":"d02872b8-9a4e-4b75-860a-a1e116c3693d","client_request_id":"","action":"ListUsers","status":403,"reason":"FORBIDDEN","duration_ms":21}
+server-1  | {"time":"2026-12-22T10:59:39.198164209Z","level":"INFO","msg":"http","request_id":"d42acdd4-4ae4-41a8-858b-d5c41244c464","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":9}
+server-1  | {"time":"2026-12-22T10:59:39.256500084Z","level":"INFO","msg":"http","request_id":"69ce6d3e-7d83-40a5-8bf4-26a9245ebee6","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":7}
+server-1  | {"time":"2026-12-22T10:59:39.382176626Z","level":"INFO","msg":"http","request_id":"6e205722-6554-42c2-92be-d6d5e158b1a5","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T10:59:39.393063417Z","level":"INFO","msg":"http","request_id":"812a24be-1ec3-4018-8d15-873f1b2d41ab","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T10:59:39.399267292Z","level":"INFO","msg":"http","request_id":"5e5e3cba-ac08-465e-ab91-750527e16588","client_request_id":"72c45c78-0e85-4d5c-9fe7-5dec20000e9f","action":"UpdateUser","status":200,"reason":"","duration_ms":10}
+server-1  | {"time":"2026-12-22T10:59:39.408588001Z","level":"INFO","msg":"http","request_id":"25dad4eb-8aa5-4041-bffa-c4bda88cb79b","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T10:59:39.408620417Z","level":"INFO","msg":"http","request_id":"c2644fb8-f426-475c-9bb5-d6e2976a3213","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":4}
+server-1  | {"time":"2026-12-22T10:59:39.534951584Z","level":"INFO","msg":"http","request_id":"95832fb4-4374-4630-ac38-6dd75633619e","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":6}
+server-1  | {"time":"2026-12-22T10:59:39.535483334Z","level":"INFO","msg":"http","request_id":"42af57b6-220a-454d-ae39-8e4fea0bbb37","client_request_id":"","action":"ListRoles","status":200,"reason":"","duration_ms":7}
+server-1  | {"time":"2026-12-22T10:59:39.579439417Z","level":"INFO","msg":"http","request_id":"5c4a0487-6402-4f6b-944c-a6c5937d8f1d","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T10:59:39.654136959Z","level":"INFO","msg":"http","request_id":"cf897289-8a0f-4624-afeb-b3842331ee7d","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":9}
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.001 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.001 -
+server-1  | {"time":"2026-12-22T10:59:39.941685626Z","level":"INFO","msg":"http","request_id":"0a3a3b7d-63f7-43f6-99ec-73dd267e2303","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+web-1     | GET 200 0.001 -
+web-1     | GET 200 0.001 -
+web-1     | GET 401 0.003 f8c5725b-eafb-43cd-b029-fdd15679694e
+server-1  | {"time":"2026-12-22T10:59:39.969018501Z","level":"INFO","msg":"http","request_id":"b2d7e480-89dd-4f33-bb38-fc2e68198ee6","client_request_id":"e33a7c47-e216-4b80-976b-3cb53f466fcf","action":"DisableUser","status":200,"reason":"","duration_ms":17}
+server-1  | {"time":"2026-12-22T10:59:39.988029084Z","level":"INFO","msg":"http","request_id":"f8ced3a3-2d3d-4e04-aa30-c7dd8822f128","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":5}
+server-1  | {"time":"2026-12-22T10:59:39.991983126Z","level":"INFO","msg":"http","request_id":"bbbb4f62-797b-4de8-8860-5348f92ce82f","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":9}
+server-1  | {"time":"2026-12-22T10:59:40.040057459Z","level":"INFO","msg":"http","request_id":"177100e6-63df-430b-ad45-361ce7953dc7","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":39}
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 304 0.000 -
+web-1     | GET 401 0.002 e61ff92d-76fe-45ed-a9a7-ebd3e8c82b50
+web-1     | POST 200 0.043 4bd961ad-4993-4360-8b4e-d650576fda30
+web-1     | GET 200 0.013 5a7b6cc2-5762-42aa-a90a-affd0b587897
+web-1     | GET 200 0.024 51ab8a54-ccf9-4e97-bc34-03bd61e3f69d
+web-1     | GET 200 0.000 -
+web-1     | GET 304 0.000 -
+web-1     | GET 200 0.004 44b84069-3b8d-4e25-8f8e-8e9738c0254e
+web-1     | GET 200 0.004 6f5b2541-9eda-40a3-9c20-b406d11ea597
+server-1  | {"time":"2026-12-22T10:59:40.043897168Z","level":"INFO","msg":"http","request_id":"74d8e3a3-0f15-4949-85fa-974692e559bc","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T10:59:40.361866918Z","level":"INFO","msg":"http","request_id":"0d0bd706-342a-46c8-bd1c-ab328f430e97","client_request_id":"f0816abb-2266-44dd-aeb9-26e4bed618fe","action":"PreviewChange","status":200,"reason":"","duration_ms":5}
+server-1  | {"time":"2026-12-22T10:59:40.574789751Z","level":"INFO","msg":"http","request_id":"5a35d020-0be1-44d2-8c1d-f4bf0475e311","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T10:59:40.590145793Z","level":"INFO","msg":"http","request_id":"e8636b87-f5ed-4c55-acdc-22b0694b2e9c","client_request_id":"bafb9c5b-d98c-4ddf-879a-7658afa2f9b5","action":"EnableUser","status":200,"reason":"","duration_ms":5}
+server-1  | {"time":"2026-12-22T10:59:40.601821293Z","level":"INFO","msg":"http","request_id":"03c2c143-4088-4b89-97a5-9e12d605682d","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":7}
+server-1  | {"time":"2026-12-22T10:59:40.601869918Z","level":"INFO","msg":"http","request_id":"0fdfda9f-97bf-48b7-ac6e-9835342b5122","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T10:59:40.613748418Z","level":"INFO","msg":"http","request_id":"b6fd3fad-0c09-4c49-bc8f-dd8d105adf27","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T10:59:40.617846709Z","level":"INFO","msg":"http","request_id":"5fdf1282-f003-4ea0-8524-2e7607d460e4","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":1}
+server-1  | {"time":"2026-12-22T10:59:40.692603335Z","level":"INFO","msg":"http","request_id":"823869eb-8092-482a-8505-2cee454a68c8","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":1}
+server-1  | {"time":"2026-12-22T10:59:40.813131918Z","level":"INFO","msg":"http","request_id":"663c2baa-1ed0-4abe-b3b4-96fe90a25a03","client_request_id":"08dfe831-53af-433e-8bc0-11e80c7a1ce6","action":"Login","status":200,"reason":"","duration_ms":42}
+server-1  | {"time":"2026-12-22T10:59:41.203119543Z","level":"INFO","msg":"http","request_id":"04d23024-2f8b-4586-932e-78854b3dbbc3","client_request_id":"b3b9d911-5bbf-458d-8bbc-605773f48b9a","action":"PreviewChange","status":200,"reason":"","duration_ms":6}
+server-1  | {"time":"2026-12-22T10:59:41.38815596Z","level":"INFO","msg":"http","request_id":"4e63c3bd-31d8-4cb1-a1b7-2a1460d3f705","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T10:59:41.437487418Z","level":"INFO","msg":"http","request_id":"28cbbfaa-8ff7-4607-aeed-275be1cebcec","client_request_id":"2a5f8eb7-65ef-45ab-8e08-61784fd596cc","action":"SetPlatformAdmin","status":200,"reason":"","duration_ms":28}
+server-1  | {"time":"2026-12-22T10:59:41.447955418Z","level":"INFO","msg":"http","request_id":"5d61ce85-3847-43ca-a888-f040daa840b1","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T10:59:41.453645335Z","level":"INFO","msg":"http","request_id":"1a81f2ba-0033-402d-b677-279ad55fea12","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":4}
+server-1  | {"time":"2026-12-22T10:59:41.482795043Z","level":"INFO","msg":"http","request_id":"3df982bc-5ca0-4370-ac79-b749c842657e","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T10:59:41.57840221Z","level":"INFO","msg":"http","request_id":"d14beff0-6bc1-4524-89a7-f288ecf2acc3","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":1}
+server-1  | {"time":"2026-12-22T10:59:41.678274668Z","level":"INFO","msg":"http","request_id":"cfd793b0-a386-40a1-9ad9-88d8c18df72a","client_request_id":"75003017-b5ed-44cf-b65a-d940b0a04245","action":"Login","status":200,"reason":"","duration_ms":36}
+server-1  | {"time":"2026-12-22T10:59:41.730923085Z","level":"INFO","msg":"http","request_id":"dd2b80b1-c13e-4d91-af83-0acaf0d11d92","client_request_id":"","action":"ListRoles","status":200,"reason":"","duration_ms":4}
+server-1  | {"time":"2026-12-22T10:59:41.731521252Z","level":"INFO","msg":"http","request_id":"a083644e-ae8d-4d60-86f9-373987eb4af8","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T10:59:41.846537918Z","level":"INFO","msg":"http","request_id":"e1e7a2be-7cf2-4cd3-bab9-736a39e4e7a0","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T10:59:42.182493544Z","level":"INFO","msg":"http","request_id":"e928028d-d100-47f1-a888-05c72345f2d1","client_request_id":"b3f9e617-bb2f-4240-9d4f-cb6a2bd039d5","action":"PreviewChange","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T10:59:42.316877085Z","level":"INFO","msg":"http","request_id":"6272212b-34a3-4324-9a0f-b4c697b952c0","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T10:59:42.332539919Z","level":"INFO","msg":"http","request_id":"d8dac913-a565-45fa-baf7-fc838aa8bdda","client_request_id":"4203f7f4-5b4c-4c98-983a-e69ba57b182f","action":"SetPlatformAdmin","status":200,"reason":"","duration_ms":9}
+server-1  | {"time":"2026-12-22T10:59:42.340714752Z","level":"INFO","msg":"http","request_id":"122f8889-f55f-4536-aed2-e111aec43688","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T10:59:42.34180246Z","level":"INFO","msg":"http","request_id":"b52713a4-b907-403e-86c1-d01f88ce985b","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T10:59:42.347640585Z","level":"INFO","msg":"http","request_id":"d61a5f65-3fce-4a7f-b50d-610a154ba28c","client_request_id":"","action":"ListUsers","status":401,"reason":"SESSION_INVALID","duration_ms":1}
+server-1  | {"time":"2026-12-22T10:59:42.34990971Z","level":"INFO","msg":"http","request_id":"2048c6b3-6326-4784-bf40-1054013f0886","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T10:59:42.426219419Z","level":"INFO","msg":"http","request_id":"7212caad-8967-4b3e-bfd2-982a7de311ed","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":3}
+server-1  | {"time":"2026-12-22T10:59:42.497638252Z","level":"INFO","msg":"http","request_id":"a888d4cd-5fdd-4539-a365-01fd5eb7c69d","client_request_id":"dd1cc799-c44a-4bc4-b2e8-38f563f5442e","action":"Login","status":200,"reason":"","duration_ms":32}
+server-1  | {"time":"2026-12-22T10:59:42.515981002Z","level":"INFO","msg":"http","request_id":"6a2830e8-352d-44f7-abce-2419586207bb","client_request_id":"","action":"ListUsers","status":403,"reason":"FORBIDDEN","duration_ms":2}
+server-1  | {"time":"2026-12-22T10:59:42.612574002Z","level":"INFO","msg":"http","request_id":"e7220c57-eace-4ffc-8fb9-9fd354b0882c","client_request_id":"cf8a9705-3af4-4ff3-94a4-4d00740275e2","action":"Login","status":200,"reason":"","duration_ms":28}
+server-1  | {"time":"2026-12-22T10:59:42.66650296Z","level":"INFO","msg":"http","request_id":"a78af8de-d144-4609-8721-910810705f6b","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T10:59:42.704617002Z","level":"INFO","msg":"http","request_id":"4c2ba427-c1f9-4629-b83e-f8939300726e","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T10:59:43.009907502Z","level":"INFO","msg":"http","request_id":"d227eebc-9c38-4256-8df6-fee2d9d1e1ef","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":4}
+server-1  | {"time":"2026-12-22T10:59:43.022890502Z","level":"INFO","msg":"http","request_id":"2e1c9595-42a3-4017-8c5d-78f813c8309b","client_request_id":"fb84db30-32ac-4aa1-9a38-adc92ad895fa","action":"RevokeUserSessions","status":200,"reason":"","duration_ms":4}
+server-1  | {"time":"2026-12-22T10:59:43.028803252Z","level":"INFO","msg":"http","request_id":"440c1a98-8021-4145-9bf7-387e4bc3bbfa","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T10:59:43.028841836Z","level":"INFO","msg":"http","request_id":"11c2a2e8-8284-4742-ab8d-619f5648423e","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T10:59:43.087129836Z","level":"INFO","msg":"http","request_id":"420f084f-39c5-4bdc-adc1-0fe2b3221aff","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":1}
+server-1  | {"time":"2026-12-22T10:59:43.111266919Z","level":"INFO","msg":"http","request_id":"8e28631b-cca0-451b-bc71-9d7f1d0d11f5","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":1}
+server-1  | {"time":"2026-12-22T10:59:43.180410544Z","level":"INFO","msg":"http","request_id":"d7dd8920-ac88-456f-b86c-22daf7b8ded2","client_request_id":"8ce5447a-5a1e-4c37-9ea1-69d910fe2ac4","action":"Login","status":200,"reason":"","duration_ms":37}
+server-1  | {"time":"2026-12-22T10:59:43.240023752Z","level":"INFO","msg":"http","request_id":"f663f8f4-ff83-4140-93d3-c5c5c9adac61","client_request_id":"ea3e1833-5bd1-4499-803d-b37547ae61bf","action":"Login","status":200,"reason":"","duration_ms":28}
+web-1     | GET 200 0.005 dd1c98a3-f8f7-4e69-971a-877bcab14904
+web-1     | GET 200 0.004 c4aaac75-9cb1-4a10-a4cf-f0062788f037
+web-1     | POST 200 0.009 fc359edb-b9fc-4d93-8ff0-91319c48a62c
+web-1     | GET 200 0.002 0992e1c5-5c8f-4679-a15f-7f501e7759ef
+web-1     | GET 200 0.007 ffe5d21a-6e26-4245-a3a9-2c57e17ae9c3
+web-1     | GET 200 0.003 6e177139-cc33-4381-bc3d-c008ff08e121
+web-1     | GET 200 0.004 08023f89-46c4-429c-a712-d523a2a7bbd4
+web-1     | GET 200 0.003 1d036745-21b0-42a5-8bdc-e58406c104c4
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.003 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.002 -
+web-1     | GET 200 0.003 -
+web-1     | GET 200 0.007 -
+web-1     | GET 401 0.002 5ed17e4a-d1d5-4d1e-b1e7-2408bb1290c4
+web-1     | GET 200 0.000 -
+web-1     | POST 401 0.048 5eb17f54-d624-4930-8fac-2f1459f7f0d3
+web-1     | POST 200 0.047 aed79473-52b3-424b-b9b6-dc6804858f7e
+web-1     | GET 200 0.000 -
+web-1     | GET 304 0.000 -
+web-1     | GET 401 0.013 4437bd0a-217c-449d-9516-3d8f90b8868e
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.008 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.002 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 401 0.017 8f9f44b5-7a0e-488f-aa16-cb27c1588274
+web-1     | POST 400 0.012 a85f3ad5-209e-449f-83df-7c25094f470b
+web-1     | POST 200 0.040 994f285e-412b-440b-8be8-f96a46e2c9bc
+web-1     | GET 200 0.003 e0755d08-6fbf-40d3-af02-1609f4eee76a
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.002 a59bcc9f-c0c3-497a-a62f-3c10755b0501
+web-1     | GET 304 0.000 -
+web-1     | GET 403 0.022 d02872b8-9a4e-4b75-860a-a1e116c3693d
+web-1     | GET 200 0.010 d42acdd4-4ae4-41a8-858b-d5c41244c464
+web-1     | GET 200 0.008 69ce6d3e-7d83-40a5-8bf4-26a9245ebee6
+web-1     | GET 200 0.003 6e205722-6554-42c2-92be-d6d5e158b1a5
+web-1     | GET 200 0.005 812a24be-1ec3-4018-8d15-873f1b2d41ab
+web-1     | PATCH 200 0.012 5e5e3cba-ac08-465e-ab91-750527e16588
+web-1     | GET 200 0.002 25dad4eb-8aa5-4041-bffa-c4bda88cb79b
+web-1     | GET 200 0.005 c2644fb8-f426-475c-9bb5-d6e2976a3213
+web-1     | GET 200 0.008 42af57b6-220a-454d-ae39-8e4fea0bbb37
+web-1     | GET 200 0.007 95832fb4-4374-4630-ac38-6dd75633619e
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.002 5c4a0487-6402-4f6b-944c-a6c5937d8f1d
+web-1     | GET 304 0.000 -
+web-1     | GET 200 0.010 cf897289-8a0f-4624-afeb-b3842331ee7d
+web-1     | GET 200 0.002 0a3a3b7d-63f7-43f6-99ec-73dd267e2303
+web-1     | POST 200 0.018 b2d7e480-89dd-4f33-bb38-fc2e68198ee6
+web-1     | GET 200 0.006 f8ced3a3-2d3d-4e04-aa30-c7dd8822f128
+web-1     | GET 200 0.010 bbbb4f62-797b-4de8-8860-5348f92ce82f
+web-1     | GET 401 0.040 177100e6-63df-430b-ad45-361ce7953dc7
+web-1     | GET 200 0.004 74d8e3a3-0f15-4949-85fa-974692e559bc
+web-1     | POST 200 0.007 0d0bd706-342a-46c8-bd1c-ab328f430e97
+server-1  | {"time":"2026-12-22T10:59:43.471651378Z","level":"INFO","msg":"http","request_id":"6e03eea0-ed73-4809-9d1f-0144e3878c19","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T10:59:43.490848794Z","level":"INFO","msg":"http","request_id":"07f4796f-c2cd-450f-9bd5-773cbb504d08","client_request_id":"384592c6-56ce-46db-b0cc-fa2412944b8e","action":"ResetPassword","status":200,"reason":"","duration_ms":6}
+server-1  | {"time":"2026-12-22T10:59:43.495340336Z","level":"INFO","msg":"http","request_id":"ec6cfdb7-4133-4de9-b838-d8b351271427","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T10:59:43.496183128Z","level":"INFO","msg":"http","request_id":"e8015197-34b3-4795-bb3e-0854c22fb26d","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T10:59:43.515975336Z","level":"INFO","msg":"http","request_id":"7ec583d8-1929-4dcb-9ea3-0ec610873157","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T10:59:43.613744294Z","level":"INFO","msg":"http","request_id":"1eeea335-6e96-4ce5-89d6-1fd8fa41e5b8","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":1}
+server-1  | {"time":"2026-12-22T10:59:43.614026628Z","level":"INFO","msg":"http","request_id":"6617365e-8ba0-4142-8459-924b5f6976f3","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":1}
+server-1  | {"time":"2026-12-22T10:59:43.709242503Z","level":"INFO","msg":"http","request_id":"75831c0f-475b-4ea7-86d5-e1e8dff9662d","client_request_id":"f4cf6f9b-dd92-49f0-8adc-5eefc8c401c7","action":"Login","status":401,"reason":"INVALID_CREDENTIALS","duration_ms":24}
+server-1  | {"time":"2026-12-22T10:59:43.830901586Z","level":"INFO","msg":"http","request_id":"8e1277c2-c6df-499f-9c59-c9361b462313","client_request_id":"47114853-3cb2-41a9-b6f9-4f7d1e75edc0","action":"SetPassword","status":200,"reason":"","duration_ms":27}
+web-1     | GET 200 0.003 5a35d020-0be1-44d2-8c1d-f4bf0475e311
+web-1     | POST 200 0.006 e8636b87-f5ed-4c55-acdc-22b0694b2e9c
+web-1     | GET 200 0.005 0fdfda9f-97bf-48b7-ac6e-9835342b5122
+web-1     | GET 200 0.008 03c2c143-4088-4b89-97a5-9e12d605682d
+web-1     | GET 200 0.003 b6fd3fad-0c09-4c49-bc8f-dd8d105adf27
+web-1     | GET 401 0.002 5fdf1282-f003-4ea0-8524-2e7607d460e4
+web-1     | GET 401 0.002 823869eb-8092-482a-8505-2cee454a68c8
+web-1     | POST 200 0.043 663c2baa-1ed0-4abe-b3b4-96fe90a25a03
+web-1     | POST 200 0.009 04d23024-2f8b-4586-932e-78854b3dbbc3
+server-1  | {"time":"2026-12-22T10:59:43.877523378Z","level":"INFO","msg":"http","request_id":"a65b0fcc-15f4-4c2b-b352-3a672e982905","client_request_id":"c93e9abc-67b4-45f4-914c-c29e48980cb0","action":"Login","status":200,"reason":"","duration_ms":24}
+server-1  | {"time":"2026-12-22T10:59:43.972715836Z","level":"INFO","msg":"http","request_id":"fad0a221-ee26-4edc-914b-8b58a051e5fb","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T10:59:44.039227794Z","level":"INFO","msg":"http","request_id":"75362020-619b-4dbd-9ba6-d5ace4b0f452","client_request_id":"c2e8e2f0-8862-4805-a799-1fe4ddd0205d","action":"ChangePassword","status":200,"reason":"","duration_ms":53}
+server-1  | {"time":"2026-12-22T10:59:44.138209128Z","level":"INFO","msg":"http","request_id":"7c07e283-15b7-4db9-aef1-6509ad3fd9d1","client_request_id":"b3d0439f-3681-48c9-8446-1adb562159b4","action":"Login","status":401,"reason":"INVALID_CREDENTIALS","duration_ms":23}
+server-1  | {"time":"2026-12-22T10:59:44.23828367Z","level":"INFO","msg":"http","request_id":"99943a00-75a8-49c4-bb14-70480fc9e5c6","client_request_id":"bff40fa1-a194-49e4-87a0-7ec05a91635d","action":"SetPassword","status":400,"reason":"INVALID_PASSWORD_TOKEN","duration_ms":2}
+server-1  | {"time":"2026-12-22T10:59:44.305411545Z","level":"INFO","msg":"http","request_id":"6abfb7b2-ad21-45f2-bda0-63d6406f8a17","client_request_id":"8c9c63ba-eebe-4111-b088-b884743003a5","action":"SetPassword","status":400,"reason":"INVALID_PASSWORD_TOKEN","duration_ms":1}
+server-1  | {"time":"2026-12-22T10:59:44.365689045Z","level":"INFO","msg":"http","request_id":"c3b5d745-6ad8-4644-8a5c-7499e0f30d0f","client_request_id":"656e86a1-4e1c-473c-a6d1-5b88e85732df","action":"Login","status":200,"reason":"","duration_ms":25}
+server-1  | {"time":"2026-12-22T10:59:44.377762586Z","level":"INFO","msg":"http","request_id":"e25d1f4b-cca7-42cf-932d-cdb3d295210d","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T10:59:44.388781795Z","level":"INFO","msg":"http","request_id":"707b0e04-6935-492d-849a-a466309ff0f9","client_request_id":"4fa4cb57-4900-49c7-b4ec-ae631e86b147","action":"Logout","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T10:59:44.515266003Z","level":"INFO","msg":"http","request_id":"fc8e5884-3dc3-4914-8454-68684dab9e2d","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T10:59:44.530550628Z","level":"INFO","msg":"http","request_id":"8a8bd5f5-075d-4a61-9ce4-2b16b1089d80","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":2}
+web-1     | GET 200 0.002 4e63c3bd-31d8-4cb1-a1b7-2a1460d3f705
+web-1     | PUT 200 0.030 28cbbfaa-8ff7-4607-aeed-275be1cebcec
+web-1     | GET 200 0.005 5d61ce85-3847-43ca-a888-f040daa840b1
+web-1     | GET 200 0.004 1a81f2ba-0033-402d-b677-279ad55fea12
+web-1     | GET 200 0.002 3df982bc-5ca0-4370-ac79-b749c842657e
+web-1     | GET 401 0.002 d14beff0-6bc1-4524-89a7-f288ecf2acc3
+web-1     | POST 200 0.037 cfd793b0-a386-40a1-9ad9-88d8c18df72a
+web-1     | GET 200 0.004 a083644e-ae8d-4d60-86f9-373987eb4af8
+web-1     | GET 200 0.005 dd2b80b1-c13e-4d91-af83-0acaf0d11d92
+web-1     | GET 200 0.004 e1e7a2be-7cf2-4cd3-bab9-736a39e4e7a0
+server-1  | {"time":"2026-12-22T10:59:44.810504295Z","level":"INFO","msg":"http","request_id":"55e41a97-c439-407e-9e17-0b728111680c","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":0}
+server-1  | {"time":"2026-12-22T10:59:44.901203462Z","level":"INFO","msg":"http","request_id":"f8cca065-1bd2-43a9-b31b-ace5f06758c2","client_request_id":"57fbb1a7-bdcc-4b4b-8532-b53470521c84","action":"Login","status":200,"reason":"","duration_ms":25}
+server-1  | {"time":"2026-12-22T10:59:44.953811212Z","level":"INFO","msg":"http","request_id":"8bf76067-86e0-4263-96bd-b535f07917c4","client_request_id":"70865961-eb9e-4866-8037-93d7cb5ac1ff","action":"Logout","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T10:59:45.077441253Z","level":"INFO","msg":"http","request_id":"0e8b406f-75b5-4599-a4e8-05ad34751bbb","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":0}
+server-1  | {"time":"2026-12-22T10:59:45.140789337Z","level":"INFO","msg":"http","request_id":"bf3094f0-9718-434f-b69d-9adec9ac534e","client_request_id":"459d468b-e74d-4883-8dfc-7fb0ec7d5363","action":"Login","status":200,"reason":"","duration_ms":27}
+web-1     | POST 200 0.004 e928028d-d100-47f1-a888-05c72345f2d1
+web-1     | GET 200 0.003 6272212b-34a3-4324-9a0f-b4c697b952c0
+web-1     | PUT 200 0.010 d8dac913-a565-45fa-baf7-fc838aa8bdda
+web-1     | GET 200 0.003 122f8889-f55f-4536-aed2-e111aec43688
+web-1     | GET 200 0.004 b52713a4-b907-403e-86c1-d01f88ce985b
+web-1     | GET 401 0.002 d61a5f65-3fce-4a7f-b50d-610a154ba28c
+web-1     | GET 200 0.005 2048c6b3-6326-4784-bf40-1054013f0886
+web-1     | GET 401 0.005 7212caad-8967-4b3e-bfd2-982a7de311ed
+web-1     | POST 200 0.033 a888d4cd-5fdd-4539-a365-01fd5eb7c69d
+web-1     | GET 403 0.003 6a2830e8-352d-44f7-abce-2419586207bb
+web-1     | POST 200 0.029 e7220c57-eace-4ffc-8fb9-9fd354b0882c
+web-1     | GET 200 0.000 -
+server-1  | {"time":"2026-12-22T10:59:45.186755587Z","level":"INFO","msg":"http","request_id":"b8f5bd33-fc89-4ac3-a70b-f0359b32977a","client_request_id":"b1dfad5a-f0dd-49df-8432-ac78b97d8534","action":"Logout","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T10:59:45.317169795Z","level":"INFO","msg":"http","request_id":"0aa3712b-5dab-4e35-9f1b-b20d60cd205f","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":0}
+server-1  | {"time":"2026-12-22T10:59:45.37531192Z","level":"INFO","msg":"http","request_id":"a763df05-0373-4f4f-960e-e2e25503de1d","client_request_id":"65da66b3-0335-48cd-8526-e573bc3f3972","action":"Login","status":200,"reason":"","duration_ms":26}
+web-1     | GET 200 0.003 a78af8de-d144-4609-8721-910810705f6b
+web-1     | GET 200 0.000 -
+server-1  | {"time":"2026-12-22T10:59:45.419149462Z","level":"INFO","msg":"http","request_id":"2b931e5d-9587-4b5f-b0bd-50d96aa9e721","client_request_id":"9b67234f-abf2-4cc0-bab9-df92b0f61a20","action":"Logout","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T10:59:45.688178462Z","level":"INFO","msg":"http","request_id":"de9d8aa1-30bc-480f-af10-084a4452b8ee","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":0}
+server-1  | {"time":"2026-12-22T10:59:46.478918171Z","level":"INFO","msg":"http","request_id":"d47c3752-107e-48ab-91e4-285205ca6ed8","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":1}
+web-1     | GET 304 0.000 -
+web-1     | GET 200 0.002 4c2ba427-c1f9-4629-b83e-f8939300726e
+web-1     | GET 304 0.000 -
+web-1     | GET 200 0.006 d227eebc-9c38-4256-8df6-fee2d9d1e1ef
+web-1     | POST 200 0.005 2e1c9595-42a3-4017-8c5d-78f813c8309b
+web-1     | GET 200 0.003 440c1a98-8021-4145-9bf7-387e4bc3bbfa
+web-1     | GET 200 0.002 11c2a2e8-8284-4742-ab8d-619f5648423e
+web-1     | GET 401 0.002 420f084f-39c5-4bdc-adc1-0fe2b3221aff
+web-1     | GET 401 0.002 8e28631b-cca0-451b-bc71-9d7f1d0d11f5
+web-1     | POST 200 0.038 d7dd8920-ac88-456f-b86c-22daf7b8ded2
+web-1     | POST 200 0.029 f663f8f4-ff83-4140-93d3-c5c5c9adac61
+web-1     | GET 200 0.002 6e03eea0-ed73-4809-9d1f-0144e3878c19
+web-1     | POST 200 0.006 07f4796f-c2cd-450f-9bd5-773cbb504d08
+web-1     | GET 200 0.002 ec6cfdb7-4133-4de9-b838-d8b351271427
+web-1     | GET 200 0.003 e8015197-34b3-4795-bb3e-0854c22fb26d
+server-1  | {"time":"2026-12-22T10:59:46.551944546Z","level":"INFO","msg":"http","request_id":"197e1cb8-4b69-4495-b88b-af9a45291f8d","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":0}
+server-1  | {"time":"2026-12-22T10:59:46.678230712Z","level":"INFO","msg":"http","request_id":"1f145e76-dc80-49b2-ba83-06a6fd57a436","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":0}
+server-1  | {"time":"2026-12-22T10:59:46.752971796Z","level":"INFO","msg":"http","request_id":"26b289ee-e60f-442c-995e-b9077803a708","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":0}
+server-1  | {"time":"2026-12-22T10:59:46.879420087Z","level":"INFO","msg":"http","request_id":"83713736-feef-42a6-b00e-3b27f45cbcc3","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":1}
+server-1  | {"time":"2026-12-22T10:59:56.960657551Z","level":"INFO","msg":"http","request_id":"71bd8364-6939-4b3c-b885-e31ae057d234","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":2}
+server-1  | {"time":"2026-12-22T10:59:57.910964801Z","level":"INFO","msg":"http","request_id":"3de239ea-64aa-4a62-bb50-ca8da54cb926","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":2}
+server-1  | {"time":"2026-12-22T10:59:58.126095593Z","level":"INFO","msg":"http","request_id":"d4236129-b618-42de-bc07-50a3f1d42e0e","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":1}
+server-1  | {"time":"2026-12-22T10:59:58.18056976Z","level":"INFO","msg":"http","request_id":"a218bdf5-5593-4b1e-b338-0eb99e07a80a","client_request_id":"963275d1-663f-48bc-b7f5-3583d5ee98e9","action":"Login","status":200,"reason":"","duration_ms":24}
+web-1     | GET 200 0.003 7ec583d8-1929-4dcb-9ea3-0ec610873157
+web-1     | GET 401 0.002 1eeea335-6e96-4ce5-89d6-1fd8fa41e5b8
+web-1     | GET 401 0.003 6617365e-8ba0-4142-8459-924b5f6976f3
+web-1     | POST 401 0.025 75831c0f-475b-4ea7-86d5-e1e8dff9662d
+web-1     | POST 200 0.027 8e1277c2-c6df-499f-9c59-c9361b462313
+web-1     | POST 200 0.025 a65b0fcc-15f4-4c2b-b352-3a672e982905
+web-1     | GET 200 0.002 fad0a221-ee26-4edc-914b-8b58a051e5fb
+web-1     | POST 200 0.055 75362020-619b-4dbd-9ba6-d5ace4b0f452
+web-1     | POST 401 0.024 7c07e283-15b7-4db9-aef1-6509ad3fd9d1
+web-1     | POST 400 0.003 99943a00-75a8-49c4-bb14-70480fc9e5c6
+web-1     | POST 400 0.002 6abfb7b2-ad21-45f2-bda0-63d6406f8a17
+web-1     | POST 200 0.025 c3b5d745-6ad8-4644-8a5c-7499e0f30d0f
+web-1     | GET 200 0.001 e25d1f4b-cca7-42cf-932d-cdb3d295210d
+web-1     | POST 200 0.001 707b0e04-6935-492d-849a-a466309ff0f9
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.002 fc8e5884-3dc3-4914-8454-68684dab9e2d
+web-1     | GET 304 0.000 -
+web-1     | GET 200 0.003 8a8bd5f5-075d-4a61-9ce4-2b16b1089d80
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.002 -
+web-1     | GET 200 0.000 -
+server-1  | {"time":"2026-12-22T10:59:58.19288851Z","level":"INFO","msg":"http","request_id":"4540d1ae-168b-4a19-9c00-e2b9480abef4","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T10:59:58.193288926Z","level":"INFO","msg":"http","request_id":"e13218db-23d6-401e-85a4-8a76f8815927","client_request_id":"","action":"ListRoles","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T10:59:58.253769051Z","level":"INFO","msg":"http","request_id":"b262eca5-2014-4b04-be65-d86be17d7b1f","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T10:59:58.666841843Z","level":"INFO","msg":"http","request_id":"e15fe4ff-7e18-458e-b6c3-e03442eb1a77","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T10:59:58.676546718Z","level":"INFO","msg":"http","request_id":"d5721d1a-f223-47ee-b589-1ce0c9b2ca06","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T10:59:58.676985135Z","level":"INFO","msg":"http","request_id":"82b19d17-68a2-4050-94e8-f35789ed4237","client_request_id":"","action":"ListRoles","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T10:59:58.958143552Z","level":"INFO","msg":"http","request_id":"8a99fad8-d0ae-44be-a86b-b25d7fa6c2a1","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":4}
+server-1  | {"time":"2026-12-22T10:59:59.102293343Z","level":"INFO","msg":"http","request_id":"51f0c863-07fa-4c91-95e5-4cd70fe5ffbb","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T10:59:59.113078385Z","level":"INFO","msg":"http","request_id":"39472888-8d33-4aab-9599-52c90b970851","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T10:59:59.113406718Z","level":"INFO","msg":"http","request_id":"5603b2e7-c339-49b1-bd20-6c812b6ac737","client_request_id":"","action":"ListRoles","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T10:59:59.408401302Z","level":"INFO","msg":"http","request_id":"c114d277-6e27-4570-a312-8e7c39a24866","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T10:59:59.551555469Z","level":"INFO","msg":"http","request_id":"d11ba09a-d7b7-490d-b4b9-ce7023508b45","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T10:59:59.560901635Z","level":"INFO","msg":"http","request_id":"8f14e773-d907-48ec-a605-d85bd73b5bdf","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T10:59:59.561364719Z","level":"INFO","msg":"http","request_id":"580c496d-a95f-4ecf-9d96-3d17fae7c003","client_request_id":"","action":"ListRoles","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:10.538004209Z","level":"INFO","msg":"http","request_id":"154f0007-d886-4c53-916a-1d724dbff1c8","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T11:00:10.907980835Z","level":"INFO","msg":"http","request_id":"cc5ef72c-6479-4f96-b73f-144884782f58","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:10.998126668Z","level":"INFO","msg":"http","request_id":"2a9c197d-83ce-456d-b93f-27064d71cbc1","client_request_id":"c3a44157-1fab-4030-a4fb-6344b020438b","action":"Login","status":200,"reason":"","duration_ms":26}
+server-1  | {"time":"2026-12-22T11:00:11.111233168Z","level":"INFO","msg":"http","request_id":"1170a635-6482-4a60-ad4d-85dcf3e37a02","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:11.111259501Z","level":"INFO","msg":"http","request_id":"893bf38b-bed0-4c50-8d82-af0c976c70c7","client_request_id":"","action":"ListRoles","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:11.311631293Z","level":"INFO","msg":"http","request_id":"71316a54-f3a6-4582-b63f-8328197e75bd","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:11.446197752Z","level":"INFO","msg":"http","request_id":"8a610a08-8fd3-4bb7-8a0f-dc8a82f513ef","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:11.657764877Z","level":"INFO","msg":"http","request_id":"b50239a3-ca55-4892-9820-77ddf7209918","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:11.73527546Z","level":"INFO","msg":"http","request_id":"2514738b-adab-477b-ac06-a9d34eb38ac8","client_request_id":"2ca0e770-47f7-4ea5-a943-7121d37579b8","action":"Logout","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:11.861324752Z","level":"INFO","msg":"http","request_id":"543e0166-c26d-465f-9136-ff34804da206","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:11.935740377Z","level":"INFO","msg":"http","request_id":"34efc52e-b729-49e5-8df1-fd52ed68c82b","client_request_id":"5be4ba2a-2ca7-4174-9834-14e79f069513","action":"Login","status":200,"reason":"","duration_ms":28}
+server-1  | {"time":"2026-12-22T11:00:11.945107752Z","level":"INFO","msg":"http","request_id":"8aab373e-db72-4a93-aa2a-bc60da6bcad5","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:11.945577585Z","level":"INFO","msg":"http","request_id":"bb3a14b1-b413-45fd-bb30-8dd8a0c21ed1","client_request_id":"","action":"ListRoles","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:11.989277293Z","level":"INFO","msg":"http","request_id":"e97a2753-0eba-4b98-9999-c2b55aaeaf52","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:12.106554752Z","level":"INFO","msg":"http","request_id":"12f3ba7d-7fa1-4485-943a-506b287c0f17","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:12.121121002Z","level":"INFO","msg":"http","request_id":"c6f2bb06-b2d2-456f-9e87-86061b427095","client_request_id":"bbb69c25-399a-4a19-a43e-49c8f21d8fe6","action":"CreateUser","status":409,"reason":"USERNAME_TAKEN","duration_ms":3}
+server-1  | {"time":"2026-12-22T11:00:12.255083794Z","level":"INFO","msg":"http","request_id":"c88a8d7f-3fe7-429f-aaca-5dda93406c6c","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:12.271785335Z","level":"INFO","msg":"http","request_id":"60448e5e-170f-4d57-9b30-dc98d4339415","client_request_id":"2cf5cd38-fc47-4dbf-a9ba-1c6c1fa3a520","action":"CreateUser","status":200,"reason":"","duration_ms":5}
+server-1  | {"time":"2026-12-22T11:00:12.276431544Z","level":"INFO","msg":"http","request_id":"a0076182-06db-4853-be72-10026a9b3521","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:12.276906419Z","level":"INFO","msg":"http","request_id":"f7f40bb7-3923-4827-9a45-6196add14889","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:12.290414835Z","level":"INFO","msg":"http","request_id":"52f28d7a-5239-43c8-88d5-0d76ac8fdfc8","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":1}
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.001 -
+web-1     | GET 200 0.002 -
+server-1  | {"time":"2026-12-22T11:00:12.29120071Z","level":"INFO","msg":"http","request_id":"f3a25579-e124-46ba-b540-aacf3a46e7aa","client_request_id":"","action":"ListRoles","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:12.394316294Z","level":"INFO","msg":"http","request_id":"534d6929-32d7-4f10-8eeb-c4a1584622cd","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:12.674568585Z","level":"INFO","msg":"http","request_id":"21c2ce49-e3e7-4e78-8a50-dc9e33786192","client_request_id":"","action":"ListRoles","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:12.675686544Z","level":"INFO","msg":"http","request_id":"88bfbe3a-6ee1-40a3-bbf8-c66013f869c5","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T11:00:12.706809377Z","level":"INFO","msg":"http","request_id":"474147d5-a7d8-4832-adaa-35b312f351b2","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":3}
+web-1     | GET 401 0.001 55e41a97-c439-407e-9e17-0b728111680c
+web-1     | GET 200 0.000 -
+server-1  | {"time":"2026-12-22T11:00:12.863571419Z","level":"INFO","msg":"http","request_id":"0fba8808-3e46-4950-bb08-add1ad0ff1fc","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:12.877890502Z","level":"INFO","msg":"http","request_id":"20a831d8-f0b8-41ea-a88d-dc65033ffb01","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":4}
+server-1  | {"time":"2026-12-22T11:00:12.948663002Z","level":"INFO","msg":"http","request_id":"e79602a8-841f-44bd-a1c3-bd40c5801c85","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:13.340304461Z","level":"INFO","msg":"http","request_id":"2bb362d2-e289-4543-ad97-5ffcf1045e4a","client_request_id":"","action":"ListRoles","status":200,"reason":"","duration_ms":2}
+web-1     | POST 200 0.026 f8cca065-1bd2-43a9-b31b-ace5f06758c2
+web-1     | POST 200 0.001 8bf76067-86e0-4263-96bd-b535f07917c4
+web-1     | GET 200 0.000 -
+web-1     | GET 401 0.001 0e8b406f-75b5-4599-a4e8-05ad34751bbb
+web-1     | GET 304 0.000 -
+web-1     | POST 200 0.027 bf3094f0-9718-434f-b69d-9adec9ac534e
+web-1     | POST 200 0.001 b8f5bd33-fc89-4ac3-a70b-f0359b32977a
+web-1     | GET 200 0.000 -
+web-1     | GET 401 0.002 0aa3712b-5dab-4e35-9f1b-b20d60cd205f
+web-1     | GET 304 0.000 -
+web-1     | POST 200 0.027 a763df05-0373-4f4f-960e-e2e25503de1d
+web-1     | POST 200 0.002 2b931e5d-9587-4b5f-b0bd-50d96aa9e721
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.003 -
+server-1  | {"time":"2026-12-22T11:00:13.341684461Z","level":"INFO","msg":"http","request_id":"1de3b664-0489-4eb4-b468-786203bdc03c","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T11:00:13.387721002Z","level":"INFO","msg":"http","request_id":"e796b233-2488-46dd-b058-9f91c55683bf","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":3}
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.001 -
+web-1     | GET 200 0.001 -
+web-1     | GET 200 0.000 -
+web-1     | GET 401 0.002 de9d8aa1-30bc-480f-af10-084a4452b8ee
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 401 0.001 d47c3752-107e-48ab-91e4-285205ca6ed8
+web-1     | GET 200 0.000 -
+web-1     | GET 401 0.002 197e1cb8-4b69-4495-b88b-af9a45291f8d
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 401 0.001 1f145e76-dc80-49b2-ba83-06a6fd57a436
+web-1     | GET 200 0.000 -
+web-1     | GET 401 0.001 26b289ee-e60f-442c-995e-b9077803a708
+web-1     | GET 200 0.000 -
+server-1  | {"time":"2026-12-22T11:00:13.412949836Z","level":"INFO","msg":"http","request_id":"4867698f-d4ab-4e51-a96b-594ab3eba253","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:13.424931419Z","level":"INFO","msg":"http","request_id":"fa0d9ba8-7b8e-4c1e-b160-d90d01c47a14","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:13.448323169Z","level":"INFO","msg":"http","request_id":"ac013a9b-25c7-47a8-91fd-80540f6444fc","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":0}
+server-1  | {"time":"2026-12-22T11:00:13.757400169Z","level":"INFO","msg":"http","request_id":"f41b4e44-ae1c-4c71-ae67-265f224fb0db","client_request_id":"","action":"ListRoles","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:13.758014128Z","level":"INFO","msg":"http","request_id":"33a19ed5-aad0-458d-8817-f063269abef8","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:13.789376836Z","level":"INFO","msg":"http","request_id":"76ed85f3-b391-4967-90be-a1c5972835ce","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":2}
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+server-1  | {"time":"2026-12-22T11:00:13.818543086Z","level":"INFO","msg":"http","request_id":"0fed75ff-bb5f-4095-b66f-49cc70b1e362","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:13.834543794Z","level":"INFO","msg":"http","request_id":"be194c07-3ef9-4b31-91e7-d31b7157e80e","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T11:00:13.865250461Z","level":"INFO","msg":"http","request_id":"ba7ac38d-3415-4d50-ad29-b51981c0aa85","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:13.944446003Z","level":"INFO","msg":"http","request_id":"7c871ad8-125d-4e0d-9a07-11d080a78b79","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":0}
+server-1  | {"time":"2026-12-22T11:00:14.005698461Z","level":"INFO","msg":"http","request_id":"31ad136e-798c-4aba-a9ac-fc182485f9e7","client_request_id":"5f24391f-058e-4f7a-9869-2ac4b476dc91","action":"Login","status":200,"reason":"","duration_ms":28}
+server-1  | {"time":"2026-12-22T11:00:14.015813794Z","level":"INFO","msg":"http","request_id":"0232e83a-7a5e-457e-a3c9-9ce13f528ad5","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:14.188350795Z","level":"INFO","msg":"http","request_id":"aeff7286-d96f-4f38-bd64-49e9267808f0","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:14.203975295Z","level":"INFO","msg":"http","request_id":"68097c5c-05d0-42e0-a7bb-cb00163087d4","client_request_id":"5b5cf8c5-4d39-41fb-a18a-41b6785307eb","action":"UpdateUser","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T11:00:14.209178545Z","level":"INFO","msg":"http","request_id":"af0438ab-2c25-45e7-be4c-c75c00e39624","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:14.21030342Z","level":"INFO","msg":"http","request_id":"16e7e29e-6083-4747-92e3-fbd8be69a347","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:14.321185503Z","level":"INFO","msg":"http","request_id":"b1b5c4ef-b829-4b11-a787-56b033ac0a0b","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":2}
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 401 0.002 83713736-feef-42a6-b00e-3b27f45cbcc3
+web-1     | GET 200 0.000 -
+web-1     | GET 401 0.003 71bd8364-6939-4b3c-b885-e31ae057d234
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+server-1  | {"time":"2026-12-22T11:00:14.33851642Z","level":"INFO","msg":"http","request_id":"704d28e5-36b0-427b-9349-0b2f31034730","client_request_id":"5ae1cf29-3923-4ea9-851a-086bf4e5cd94","action":"UpdateUser","status":409,"reason":"VERSION_CONFLICT","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:14.452439503Z","level":"INFO","msg":"http","request_id":"8775c839-41df-48c9-bb0e-c56c3e3184af","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:14.569465961Z","level":"INFO","msg":"http","request_id":"b067500a-9a0c-4b0e-9831-3dc73464bc5e","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 401 0.003 3de239ea-64aa-4a62-bb50-ca8da54cb926
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 401 0.002 d4236129-b618-42de-bc07-50a3f1d42e0e
+web-1     | GET 304 0.000 -
+web-1     | POST 200 0.025 a218bdf5-5593-4b1e-b338-0eb99e07a80a
+web-1     | GET 200 0.002 4540d1ae-168b-4a19-9c00-e2b9480abef4
+web-1     | GET 200 0.003 e13218db-23d6-401e-85a4-8a76f8815927
+web-1     | GET 200 0.002 b262eca5-2014-4b04-be65-d86be17d7b1f
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.002 e15fe4ff-7e18-458e-b6c3-e03442eb1a77
+server-1  | {"time":"2026-12-22T11:00:14.586959753Z","level":"INFO","msg":"http","request_id":"e1ee8df8-b598-497a-9579-0d1efb33f575","client_request_id":"eb33c142-9f0b-476a-9821-ded6332736b8","action":"UpdateUser","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T11:00:14.591354003Z","level":"INFO","msg":"http","request_id":"8303700e-be5a-4c82-8b4c-407f15d0ac6f","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:14.591558711Z","level":"INFO","msg":"http","request_id":"a50971e2-af01-4136-abe6-8ffd68d9e17c","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:14.689250378Z","level":"INFO","msg":"http","request_id":"dfcc9d4d-afcd-4630-8615-7bc714fde4da","client_request_id":"5a81925c-a7e2-4ed1-b6ae-8e8892f2ff24","action":"Logout","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:15.052907753Z","level":"INFO","msg":"http","request_id":"a8f54ab4-d432-4a49-8c18-19cc27c297e4","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:15.076479628Z","level":"INFO","msg":"http","request_id":"fefb78e8-9cbb-4fe7-9a1b-8c167dcf79d1","client_request_id":"a4dadaeb-c6a7-4a64-b9b8-9b67b34b85f4","action":"ResetPassword","status":200,"reason":"","duration_ms":4}
+server-1  | {"time":"2026-12-22T11:00:15.080969628Z","level":"INFO","msg":"http","request_id":"6dee6299-c9ea-4c8c-8260-bbe03f0c2899","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:15.081793712Z","level":"INFO","msg":"http","request_id":"d611fb75-68e9-43ae-be41-431d1964482a","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:15.09340142Z","level":"INFO","msg":"http","request_id":"a126e5c5-a686-48fb-b882-162fdf7ffab7","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:15.144706003Z","level":"INFO","msg":"http","request_id":"831ca8e4-6cfe-4a76-8888-4cfa25e52e44","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:15.372847712Z","level":"INFO","msg":"http","request_id":"9a18fd7f-683e-41f4-91bd-699f318c2a4e","client_request_id":"c7cce41f-6fea-4eaf-801a-32b8f31fa1b8","action":"SetPassword","status":400,"reason":"INVALID_PASSWORD_TOKEN","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:15.619858629Z","level":"INFO","msg":"http","request_id":"92d2feea-7d36-49cf-8c34-bd0033841de0","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.003 d5721d1a-f223-47ee-b589-1ce0c9b2ca06
+web-1     | GET 200 0.004 82b19d17-68a2-4050-94e8-f35789ed4237
+web-1     | GET 200 0.005 8a99fad8-d0ae-44be-a86b-b25d7fa6c2a1
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.003 51f0c863-07fa-4c91-95e5-4cd70fe5ffbb
+server-1  | {"time":"2026-12-22T11:00:15.638978587Z","level":"INFO","msg":"http","request_id":"8afcb822-517f-489d-962d-593f3799b057","client_request_id":"5314a065-4c67-40ce-8386-097cc1e057c9","action":"ResetPassword","status":200,"reason":"","duration_ms":5}
+server-1  | {"time":"2026-12-22T11:00:15.645010629Z","level":"INFO","msg":"http","request_id":"0a9430b6-8d6b-4cee-ba59-7746f8c45677","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:15.645656004Z","level":"INFO","msg":"http","request_id":"b2b7dfea-4388-4517-8569-ba9dd577b402","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T11:00:15.656064337Z","level":"INFO","msg":"http","request_id":"033f49db-b761-4d14-bad6-b0ff3ea6cf06","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T11:00:15.750901587Z","level":"INFO","msg":"http","request_id":"b2668290-e255-4f27-891f-8a09fe5201f4","client_request_id":"05b76ac6-378d-4cc5-9488-6b514e108db0","action":"SetPassword","status":200,"reason":"","duration_ms":30}
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.003 39472888-8d33-4aab-9599-52c90b970851
+web-1     | GET 200 0.004 5603b2e7-c339-49b1-bd20-6c812b6ac737
+web-1     | GET 200 0.004 c114d277-6e27-4570-a312-8e7c39a24866
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+server-1  | {"time":"2026-12-22T11:00:15.811354754Z","level":"INFO","msg":"http","request_id":"d2a25ca3-1dc1-4267-aa52-1827af9caf24","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":0}
+server-1  | {"time":"2026-12-22T11:00:15.93309892Z","level":"INFO","msg":"http","request_id":"ca96bd10-5161-4c23-a004-1d725be6ae41","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":0}
+server-1  | {"time":"2026-12-22T11:00:16.049260754Z","level":"INFO","msg":"http","request_id":"57e00e85-3191-4628-90a3-35503ca5a4e1","client_request_id":"f6435004-7487-406d-a3fa-552d27710c52","action":"Login","status":200,"reason":"","duration_ms":27}
+server-1  | {"time":"2026-12-22T11:00:16.066893795Z","level":"INFO","msg":"http","request_id":"1e52db05-a191-4efe-93ed-08deb48a7e43","client_request_id":"","action":"ListRoles","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:16.06979742Z","level":"INFO","msg":"http","request_id":"5b6165a4-ef7d-4b89-ba39-c35bc0173e0d","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:16.092024254Z","level":"INFO","msg":"http","request_id":"b073429c-6297-49bb-a5ae-d1c4ec5afb82","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.005 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.002 d11ba09a-d7b7-490d-b4b9-ce7023508b45
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.002 8f14e773-d907-48ec-a605-d85bd73b5bdf
+web-1     | GET 200 0.003 580c496d-a95f-4ecf-9d96-3d17fae7c003
+web-1     | GET 200 0.004 154f0007-d886-4c53-916a-1d724dbff1c8
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.002 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.001 -
+web-1     | GET 200 0.000 -
+web-1     | GET 401 0.002 cc5ef72c-6479-4f96-b73f-144884782f58
+web-1     | GET 200 0.000 -
+web-1     | POST 200 0.028 2a9c197d-83ce-456d-b93f-27064d71cbc1
+web-1     | GET 200 0.003 1170a635-6482-4a60-ad4d-85dcf3e37a02
+web-1     | GET 200 0.003 893bf38b-bed0-4c50-8d82-af0c976c70c7
+web-1     | GET 200 0.003 71316a54-f3a6-4582-b63f-8328197e75bd
+web-1     | GET 200 0.002 8a610a08-8fd3-4bb7-8a0f-dc8a82f513ef
+web-1     | GET 200 0.002 b50239a3-ca55-4892-9820-77ddf7209918
+web-1     | POST 200 0.002 2514738b-adab-477b-ac06-a9d34eb38ac8
+web-1     | GET 200 0.000 -
+web-1     | GET 401 0.002 543e0166-c26d-465f-9136-ff34804da206
+web-1     | GET 304 0.000 -
+web-1     | POST 200 0.029 34efc52e-b729-49e5-8df1-fd52ed68c82b
+web-1     | GET 200 0.002 8aab373e-db72-4a93-aa2a-bc60da6bcad5
+web-1     | GET 200 0.003 bb3a14b1-b413-45fd-bb30-8dd8a0c21ed1
+web-1     | GET 200 0.003 e97a2753-0eba-4b98-9999-c2b55aaeaf52
+web-1     | GET 200 0.003 12f3ba7d-7fa1-4485-943a-506b287c0f17
+web-1     | POST 409 0.004 c6f2bb06-b2d2-456f-9e87-86061b427095
+web-1     | GET 200 0.003 c88a8d7f-3fe7-429f-aaca-5dda93406c6c
+web-1     | POST 200 0.005 60448e5e-170f-4d57-9b30-dc98d4339415
+web-1     | GET 200 0.001 a0076182-06db-4853-be72-10026a9b3521
+web-1     | GET 200 0.002 f7f40bb7-3923-4827-9a45-6196add14889
+web-1     | GET 200 0.002 52f28d7a-5239-43c8-88d5-0d76ac8fdfc8
+web-1     | GET 200 0.003 f3a25579-e124-46ba-b540-aacf3a46e7aa
+web-1     | GET 200 0.003 534d6929-32d7-4f10-8eeb-c4a1584622cd
+web-1     | GET 200 0.002 21c2ce49-e3e7-4e78-8a50-dc9e33786192
+web-1     | GET 200 0.003 88bfbe3a-6ee1-40a3-bbf8-c66013f869c5
+web-1     | GET 200 0.004 474147d5-a7d8-4832-adaa-35b312f351b2
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.002 0fba8808-3e46-4950-bb08-add1ad0ff1fc
+web-1     | GET 304 0.000 -
+server-1  | {"time":"2026-12-22T11:00:16.09881742Z","level":"INFO","msg":"http","request_id":"b1d9c65b-2b91-4484-8fdc-06cdec511b1b","client_request_id":"ab5693e9-377d-4bcf-99b7-9fb3cba1a9bd","action":"CreateUser","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T11:00:16.10591342Z","level":"INFO","msg":"http","request_id":"3c57fd8d-86fa-4d0e-b8df-6408a7ed688b","client_request_id":"2806275c-0107-41e6-8eed-1bc9d0fecd2b","action":"CreateUser","status":200,"reason":"","duration_ms":4}
+server-1  | {"time":"2026-12-22T11:00:16.113610087Z","level":"INFO","msg":"http","request_id":"5ebaf9cd-3280-480e-903f-e7373c9b2bc6","client_request_id":"01d6b177-b169-4c56-82cb-a54763f56117","action":"CreateUser","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:16.118705504Z","level":"INFO","msg":"http","request_id":"46397574-8141-4961-a0d3-4e87c64190be","client_request_id":"30e49dc9-6ac5-49ae-b843-99e43326c485","action":"CreateUser","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T11:00:16.12871067Z","level":"INFO","msg":"http","request_id":"dfbdd41d-10d6-4fc4-9152-e133f68d0d4e","client_request_id":"e35bbee5-7c30-4318-81c1-196bca344617","action":"CreateUser","status":200,"reason":"","duration_ms":5}
+server-1  | {"time":"2026-12-22T11:00:16.14280942Z","level":"INFO","msg":"http","request_id":"8ff44205-2623-4e21-820a-a7e8ce6ae80e","client_request_id":"8f49bc5a-68f8-4ee1-bb6a-2af0030244bd","action":"CreateUser","status":200,"reason":"","duration_ms":8}
+server-1  | {"time":"2026-12-22T11:00:16.15149717Z","level":"INFO","msg":"http","request_id":"fcf91e66-f805-4c56-899d-9b5e172c13b3","client_request_id":"5d4c9aae-b079-48dd-a503-15f2e97f4c22","action":"CreateUser","status":200,"reason":"","duration_ms":5}
+server-1  | {"time":"2026-12-22T11:00:16.158270504Z","level":"INFO","msg":"http","request_id":"ad39c9c2-fa35-4968-aead-15c9b0852ac6","client_request_id":"3f390f15-9622-4177-9c3b-c86b765c144a","action":"CreateUser","status":200,"reason":"","duration_ms":4}
+server-1  | {"time":"2026-12-22T11:00:16.179043962Z","level":"INFO","msg":"http","request_id":"1b7293c8-0bb8-4034-987a-da05281403bd","client_request_id":"dd825d60-ca6f-4ec8-bb6b-dd5d9f5faf70","action":"CreateUser","status":200,"reason":"","duration_ms":17}
+web-1     | GET 200 0.004 20a831d8-f0b8-41ea-a88d-dc65033ffb01
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.002 -
+web-1     | GET 200 0.000 -
+server-1  | {"time":"2026-12-22T11:00:16.186661504Z","level":"INFO","msg":"http","request_id":"7b08ac53-caa0-47bb-9e3b-55fbfc9f69ce","client_request_id":"8e8e016a-78c9-4c99-b626-1477242d7062","action":"CreateUser","status":200,"reason":"","duration_ms":5}
+server-1  | {"time":"2026-12-22T11:00:16.194451712Z","level":"INFO","msg":"http","request_id":"5405eac9-79e0-46ec-9cc1-11d2cbce4251","client_request_id":"b92edf1b-c794-41fc-997b-9f5ea839c9dd","action":"CreateUser","status":200,"reason":"","duration_ms":4}
+server-1  | {"time":"2026-12-22T11:00:16.252377546Z","level":"INFO","msg":"http","request_id":"b56fffee-3599-4358-b4de-4293fd148d0e","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:16.271679712Z","level":"INFO","msg":"http","request_id":"51293a74-b45e-4f97-9142-7c0e0e280518","client_request_id":"","action":"ListRoles","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:16.322429171Z","level":"INFO","msg":"http","request_id":"d83504c4-33b4-4647-86eb-62845a65a26c","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T11:00:16.608066212Z","level":"INFO","msg":"http","request_id":"3d75d322-c2e4-48c2-b5f8-eb5c0bde22ee","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":4}
+server-1  | {"time":"2026-12-22T11:00:16.677524837Z","level":"INFO","msg":"http","request_id":"6069e8d3-443b-45e1-9e45-ebc6501df42e","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T11:00:16.722100087Z","level":"INFO","msg":"http","request_id":"5d929689-f1cd-44ee-8f20-dcb0b1265714","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:16.793197962Z","level":"INFO","msg":"http","request_id":"8de49a33-975a-4b35-a845-74eaa788b7ed","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T11:00:16.827350212Z","level":"INFO","msg":"http","request_id":"9d8e3e6c-7af6-4546-9492-75b4659957f5","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":4}
+server-1  | {"time":"2026-12-22T11:00:16.838995879Z","level":"INFO","msg":"http","request_id":"6097b0e6-c92a-44fb-85af-82bab81f22fb","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":7}
+server-1  | {"time":"2026-12-22T11:00:16.873163462Z","level":"INFO","msg":"http","request_id":"8782356e-4757-4ba8-a1e8-4f24025238bc","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":4}
+server-1  | {"time":"2026-12-22T11:00:16.944553213Z","level":"INFO","msg":"http","request_id":"ca4334a5-fa31-42f3-9abd-5b9c11a660e2","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:17.014901254Z","level":"INFO","msg":"http","request_id":"1cbc9b28-ac7b-4c15-b8ab-aacfc05da32d","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":6}
+server-1  | {"time":"2026-12-22T11:00:17.033346546Z","level":"INFO","msg":"http","request_id":"9700ec4f-c0da-4f66-b5df-8187ea73d968","client_request_id":"","action":"ListRoles","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:17.033687088Z","level":"INFO","msg":"http","request_id":"17fabb1b-cf17-4c33-96f6-314519ae91c5","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:17.038618046Z","level":"ERROR","msg":"identity intervention required","requestId":"9a2515c1-57c3-456f-9c78-c4aae4ebb985","action":"ListUsers","reason":"DEPENDENCY_UNAVAILABLE"}
+server-1  | {"time":"2026-12-22T11:00:17.040125338Z","level":"INFO","msg":"http","request_id":"9a2515c1-57c3-456f-9c78-c4aae4ebb985","client_request_id":"","action":"ListUsers","status":503,"reason":"DEPENDENCY_UNAVAILABLE","duration_ms":8}
+server-1  | {"time":"2026-12-22T11:00:17.072273338Z","level":"INFO","msg":"http","request_id":"3690f70e-2397-49f7-9d63-0466a71b4d28","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:17.091973379Z","level":"INFO","msg":"http","request_id":"bbec2ef4-83cc-4197-9f1b-27319f911613","client_request_id":"","action":"ListRoles","status":200,"reason":"","duration_ms":4}
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.002 -
+web-1     | GET 401 0.002 e79602a8-841f-44bd-a1c3-bd40c5801c85
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.003 2bb362d2-e289-4543-ad97-5ffcf1045e4a
+web-1     | GET 200 0.004 1de3b664-0489-4eb4-b468-786203bdc03c
+web-1     | GET 200 0.003 e796b233-2488-46dd-b058-9f91c55683bf
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.002 4867698f-d4ab-4e51-a96b-594ab3eba253
+web-1     | GET 304 0.000 -
+web-1     | GET 200 0.003 fa0d9ba8-7b8e-4c1e-b160-d90d01c47a14
+web-1     | GET 200 0.000 -
+web-1     | GET 401 0.001 ac013a9b-25c7-47a8-91fd-80540f6444fc
+web-1     | GET 304 0.000 -
+web-1     | GET 200 0.002 f41b4e44-ae1c-4c71-ae67-265f224fb0db
+web-1     | GET 200 0.003 33a19ed5-aad0-458d-8817-f063269abef8
+web-1     | GET 200 0.003 76ed85f3-b391-4967-90be-a1c5972835ce
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.002 0fed75ff-bb5f-4095-b66f-49cc70b1e362
+web-1     | GET 304 0.000 -
+web-1     | GET 200 0.004 be194c07-3ef9-4b31-91e7-d31b7157e80e
+web-1     | GET 200 0.000 -
+web-1     | GET 401 0.002 ba7ac38d-3415-4d50-ad29-b51981c0aa85
+server-1  | {"time":"2026-12-22T11:00:17.095172546Z","level":"INFO","msg":"http","request_id":"7a233542-920b-4e54-9f91-3ef3480a6fda","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":5}
+server-1  | {"time":"2026-12-22T11:00:17.240543671Z","level":"INFO","msg":"http","request_id":"dae3bb3b-3435-4050-aa3a-7f69817b871a","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:17.246733921Z","level":"INFO","msg":"http","request_id":"d2f023bd-7c8a-461e-8247-a170667753c0","client_request_id":"","action":"ListRoles","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:17.248386379Z","level":"INFO","msg":"http","request_id":"799b4e21-7975-43bf-ab02-93bb36650bc5","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:17.355566004Z","level":"INFO","msg":"http","request_id":"df7dd4f0-749e-416d-b8db-bbc081a7e126","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:17.373284588Z","level":"INFO","msg":"http","request_id":"c977ea85-8c59-4575-9fae-8d5829de35f4","client_request_id":"917996fe-beb4-406d-be1b-4acff785504d","action":"UpdateUser","status":200,"reason":"","duration_ms":4}
+server-1  | {"time":"2026-12-22T11:00:17.379981338Z","level":"INFO","msg":"http","request_id":"e6439e82-8caa-4323-a23e-6e5520300a63","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T11:00:17.380613879Z","level":"INFO","msg":"http","request_id":"c59f91d1-c528-44ca-9afb-c16467cf475c","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:17.389469046Z","level":"INFO","msg":"http","request_id":"ae7af3ea-c1f5-400b-ae10-5ef120841609","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":4}
+server-1  | {"time":"2026-12-22T11:00:17.512875296Z","level":"INFO","msg":"http","request_id":"64bc64f8-90dd-4e6e-b8eb-8b70bca0a93e","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":4}
+server-1  | {"time":"2026-12-22T11:00:17.672308546Z","level":"INFO","msg":"http","request_id":"8855cc5b-4d8d-4e16-a18a-a73d01436629","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:17.738848213Z","level":"INFO","msg":"http","request_id":"e1ddff09-9b21-413c-838f-c2c577859d8c","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:17.75604188Z","level":"INFO","msg":"http","request_id":"b9e13700-c537-47bc-8634-9d2ba8ace187","client_request_id":"","action":"ListRoles","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:17.75691788Z","level":"INFO","msg":"http","request_id":"62c23496-08a8-47c7-8a91-0f9fcb7d35b6","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":2}
+web-1     | GET 304 0.000 -
+web-1     | GET 200 0.000 -
+server-1  | {"time":"2026-12-22T11:00:17.981310088Z","level":"INFO","msg":"http","request_id":"3eb9da72-3706-4e9e-8b21-e66a4b4a973c","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":0}
+server-1  | {"time":"2026-12-22T11:00:18.066330255Z","level":"INFO","msg":"http","request_id":"ec69459c-f78c-421d-a43d-414f34a77aab","client_request_id":"2ade1bf1-4628-4a3b-83f9-89919ba1d530","action":"Login","status":200,"reason":"","duration_ms":30}
+server-1  | {"time":"2026-12-22T11:00:18.079775171Z","level":"INFO","msg":"http","request_id":"87d4d76a-c404-472c-9e58-d859ccf0620f","client_request_id":"","action":"ListRoles","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:18.080835713Z","level":"INFO","msg":"http","request_id":"5070da7f-eded-4af0-8c09-4e09469016f0","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:18.18909538Z","level":"INFO","msg":"http","request_id":"443fd458-a7ed-4c97-a2d2-ef419a347c59","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:18.207164338Z","level":"INFO","msg":"http","request_id":"b5faa176-9c08-4891-a51d-4621bc7f54a1","client_request_id":"24256ce9-0716-4e66-8902-95565ef95e54","action":"CreateUser","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T11:00:18.210988505Z","level":"INFO","msg":"http","request_id":"35a7099b-2147-4deb-85cc-393210937490","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":0}
+server-1  | {"time":"2026-12-22T11:00:18.212283963Z","level":"INFO","msg":"http","request_id":"4c582c2a-b38d-4baa-9dde-5a53b7731f43","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":2}
+web-1     | GET 401 0.001 7c871ad8-125d-4e0d-9a07-11d080a78b79
+web-1     | GET 304 0.000 -
+web-1     | POST 200 0.028 31ad136e-798c-4aba-a9ac-fc182485f9e7
+web-1     | GET 200 0.002 0232e83a-7a5e-457e-a3c9-9ce13f528ad5
+web-1     | GET 200 0.002 aeff7286-d96f-4f38-bd64-49e9267808f0
+web-1     | PATCH 200 0.005 68097c5c-05d0-42e0-a7bb-cb00163087d4
+web-1     | GET 200 0.003 af0438ab-2c25-45e7-be4c-c75c00e39624
+web-1     | GET 200 0.002 16e7e29e-6083-4747-92e3-fbd8be69a347
+server-1  | {"time":"2026-12-22T11:00:18.239252838Z","level":"INFO","msg":"http","request_id":"62961e44-d728-4307-94c7-38e9f07d53c1","client_request_id":"","action":"ListRoles","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T11:00:18.239899505Z","level":"INFO","msg":"http","request_id":"97e47d86-076a-409d-a1ec-4666001aff64","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":4}
+server-1  | {"time":"2026-12-22T11:00:18.318400088Z","level":"INFO","msg":"http","request_id":"8db331df-83d8-4c24-afa4-df3769cdd305","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:18.437143255Z","level":"INFO","msg":"http","request_id":"1a1c6936-7a97-4630-a06b-afa7fbcb6a02","client_request_id":"2b7b9ee1-5b53-4231-8063-4daa7907cf2b","action":"SetPassword","status":200,"reason":"","duration_ms":32}
+web-1     | GET 200 0.003 b1b5c4ef-b829-4b11-a787-56b033ac0a0b
+web-1     | PATCH 409 0.002 704d28e5-36b0-427b-9349-0b2f31034730
+web-1     | GET 200 0.003 8775c839-41df-48c9-bb0e-c56c3e3184af
+web-1     | GET 200 0.002 b067500a-9a0c-4b0e-9831-3dc73464bc5e
+web-1     | PATCH 200 0.004 e1ee8df8-b598-497a-9579-0d1efb33f575
+web-1     | GET 200 0.002 8303700e-be5a-4c82-8b4c-407f15d0ac6f
+web-1     | GET 200 0.001 a50971e2-af01-4136-abe6-8ffd68d9e17c
+web-1     | POST 200 0.002 dfcc9d4d-afcd-4630-8615-7bc714fde4da
+web-1     | GET 200 0.002 a8f54ab4-d432-4a49-8c18-19cc27c297e4
+web-1     | POST 200 0.005 fefb78e8-9cbb-4fe7-9a1b-8c167dcf79d1
+web-1     | GET 200 0.003 6dee6299-c9ea-4c8c-8260-bbe03f0c2899
+web-1     | GET 200 0.003 d611fb75-68e9-43ae-be41-431d1964482a
+web-1     | GET 200 0.003 a126e5c5-a686-48fb-b882-162fdf7ffab7
+server-1  | {"time":"2026-12-22T11:00:18.50420113Z","level":"INFO","msg":"http","request_id":"ba5b5e49-bb2e-4cab-94e8-b715fdede872","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:18.539273505Z","level":"INFO","msg":"http","request_id":"566af609-3a04-456f-9b76-5acd74c5abec","client_request_id":"","action":"ListRoles","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:18.540432463Z","level":"INFO","msg":"http","request_id":"c537e3d5-2583-41d8-9725-25807453b914","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:18.622502005Z","level":"INFO","msg":"http","request_id":"224b40d2-0f2a-46fe-95b0-49761eb5cfd1","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:18.777803838Z","level":"INFO","msg":"http","request_id":"d1720501-c567-46a4-9a9b-3bfdfe0d43ae","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:18.810621963Z","level":"INFO","msg":"http","request_id":"0921c812-16d6-4d32-a621-839962eb339c","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:18.943200963Z","level":"INFO","msg":"http","request_id":"a5b5885d-bc2b-4c10-a7f0-e0a3d7c5ce26","client_request_id":"901d323a-fb90-471d-8ebc-06dd7c1acd53","action":"Logout","status":200,"reason":"","duration_ms":7}
+server-1  | {"time":"2026-12-22T11:00:18.95047088Z","level":"INFO","msg":"http","request_id":"c9320fe6-e999-402f-b45c-b39b21f19dce","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":0}
+server-1  | {"time":"2026-12-22T11:00:18.951220213Z","level":"INFO","msg":"http","request_id":"90fbfb36-6138-45af-94db-15f5bf25285f","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":0}
+server-1  | {"time":"2026-12-22T11:00:19.046022672Z","level":"INFO","msg":"http","request_id":"35fedb72-fb3d-4c73-88a9-05d92113aef7","client_request_id":"1573bf0f-d7f2-4095-8c8f-d778c5497ba2","action":"Login","status":200,"reason":"","duration_ms":24}
+server-1  | {"time":"2026-12-22T11:00:19.050326589Z","level":"INFO","msg":"http","request_id":"f08e688e-d23d-4369-94f3-d26072d5f64f","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:19.101792297Z","level":"INFO","msg":"http","request_id":"a8861d32-3ea1-4be8-ac49-df38036f652d","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:19.139877214Z","level":"INFO","msg":"http","request_id":"9c5ef4b6-a5a9-4103-9a9a-c78daed97b4e","client_request_id":"aaa9f031-fdda-4145-90b2-c6be46c5f2d5","action":"Logout","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:19.15128188Z","level":"INFO","msg":"http","request_id":"f2d96f3c-d8c4-477e-8705-cb39d5a334b5","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":0}
+server-1  | {"time":"2026-12-22T11:00:19.198266797Z","level":"INFO","msg":"http","request_id":"166c4897-0ef2-4f22-9443-2b2b007251b1","client_request_id":"717aedda-9263-4c4a-912c-961caa27c92c","action":"Login","status":200,"reason":"","duration_ms":23}
+server-1  | {"time":"2026-12-22T11:00:19.202378714Z","level":"INFO","msg":"http","request_id":"196f0f39-779d-40a1-b60d-46a6eab41dc6","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:19.23868238Z","level":"INFO","msg":"http","request_id":"fe2bdbd3-a81e-4eed-9409-373b1e6c5823","client_request_id":"","action":"ListRoles","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:19.239712505Z","level":"INFO","msg":"http","request_id":"725f63d5-35b8-454a-964a-d4965aebfe76","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:19.308095505Z","level":"INFO","msg":"http","request_id":"8d509c29-bd24-478a-bc36-4ecd381bf138","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:19.535559547Z","level":"INFO","msg":"http","request_id":"7f911791-2cb2-4573-90d0-1d0993aa48d4","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:19.55349588Z","level":"INFO","msg":"http","request_id":"d4b8cc7b-6028-41b9-8bb1-abc4bc0ebccf","client_request_id":"0246b0f2-b598-4249-b4d8-c06410d0ee3b","action":"RevokeUserSessions","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T11:00:19.556392297Z","level":"INFO","msg":"http","request_id":"d40173cf-562c-4107-862b-f0a6a03ae1b4","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":0}
+server-1  | {"time":"2026-12-22T11:00:19.558193214Z","level":"INFO","msg":"http","request_id":"f31da33a-9fd2-4d2e-8d64-dd95af7a8701","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":0}
+server-1  | {"time":"2026-12-22T11:00:19.69116088Z","level":"INFO","msg":"http","request_id":"56c64a97-4215-4d1e-a5eb-6e2abaf6ed0f","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:19.759716006Z","level":"INFO","msg":"http","request_id":"3d93d399-c089-47d7-836d-74a589c22b7b","client_request_id":"5ca528db-318d-4b94-8d1b-9a025852b3f3","action":"Login","status":200,"reason":"","duration_ms":23}
+server-1  | {"time":"2026-12-22T11:00:19.763996297Z","level":"INFO","msg":"http","request_id":"7e3c7f4e-9491-4a8a-b6a8-a52b903b002a","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:19.768463422Z","level":"INFO","msg":"http","request_id":"a8edc16b-4ade-4c1f-bcb7-540b551069f6","client_request_id":"","action":"ListRoles","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:19.769572506Z","level":"INFO","msg":"http","request_id":"bbf2ed5d-8699-4b35-9a43-a594f93ccd61","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:19.891327589Z","level":"INFO","msg":"http","request_id":"a3fcd1fc-6714-4c6c-89cf-a58e3fc8cc46","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:20.112698381Z","level":"INFO","msg":"http","request_id":"f7d0c757-44e1-41a5-a812-9b988150b326","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":0}
+server-1  | {"time":"2026-12-22T11:00:20.191261422Z","level":"INFO","msg":"http","request_id":"1a904d45-b926-4c46-992d-c6e1cef2ee40","client_request_id":"e6d18092-afea-4d32-8364-6ec6c45c1db4","action":"Login","status":200,"reason":"","duration_ms":23}
+server-1  | {"time":"2026-12-22T11:00:20.202910756Z","level":"INFO","msg":"http","request_id":"da1ff1f9-1c81-4104-827c-59acacc20923","client_request_id":"","action":"ListRoles","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:20.204495172Z","level":"INFO","msg":"http","request_id":"ed28d444-7100-4efa-9369-7f2fc36412c5","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:20.326101839Z","level":"INFO","msg":"http","request_id":"57209b79-566d-48be-b874-6ab6ccc92338","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:20.341634964Z","level":"INFO","msg":"http","request_id":"e6aadbba-d29d-4d88-8b78-4718c08d6622","client_request_id":"4eda5fe2-c491-447f-b887-95fcfcb88db8","action":"CreateUser","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T11:00:20.345782631Z","level":"INFO","msg":"http","request_id":"b875ddc4-ce63-4a8b-9bac-beff932f88b8","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:20.346547672Z","level":"INFO","msg":"http","request_id":"1aa0eb40-857f-4270-a30c-0fbcdc969ce8","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:20.370593006Z","level":"INFO","msg":"http","request_id":"41e68838-a85e-4bc2-9eb8-e3921474ef69","client_request_id":"","action":"ListRoles","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:20.371201547Z","level":"INFO","msg":"http","request_id":"fe757375-cd49-4176-8e4c-397b99cc9a66","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:20.438183548Z","level":"INFO","msg":"http","request_id":"13a6cf7c-def3-42dd-9893-23ef1c1ab9d8","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:20.560203839Z","level":"INFO","msg":"http","request_id":"e031b465-1d7e-4974-a732-58878881849c","client_request_id":"1c77cf1e-5c14-40cc-9263-bfa6a7092da6","action":"SetPassword","status":200,"reason":"","duration_ms":24}
+server-1  | {"time":"2026-12-22T11:00:20.650454298Z","level":"INFO","msg":"http","request_id":"cbbdfaf5-7ae9-4564-8bfb-40c42531af7a","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:20.683211589Z","level":"INFO","msg":"http","request_id":"33165aa4-e902-46b6-9217-4f9fa07a2af0","client_request_id":"","action":"ListRoles","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:20.684205923Z","level":"INFO","msg":"http","request_id":"4c850c02-b204-4854-883c-6c1fdd598973","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:20.774391214Z","level":"INFO","msg":"http","request_id":"4ab9547d-9219-4dde-b537-9cfd78c49ad9","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:20.820124881Z","level":"INFO","msg":"http","request_id":"51e8512f-bb1e-466c-9da6-b74b1274357d","client_request_id":"2a5f37f6-5eef-4bbd-959c-73e122230f4c","action":"Logout","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:20.884188089Z","level":"INFO","msg":"http","request_id":"58177e67-2bdb-4d0c-a0af-e8edbdc9c40a","client_request_id":"bbe4e778-0d87-42a8-96a4-2c5d6f0cb6ab","action":"Login","status":200,"reason":"","duration_ms":27}
+server-1  | {"time":"2026-12-22T11:00:20.891639923Z","level":"INFO","msg":"http","request_id":"586a9c45-9c7d-483d-81ec-ddcea641f2d0","client_request_id":"","action":"ListRoles","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:20.892833256Z","level":"INFO","msg":"http","request_id":"0eb3b198-dd4f-40cf-94ad-04f4825a922a","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:20.912393256Z","level":"INFO","msg":"http","request_id":"9e4913ad-2774-4658-8b0a-d594f5beb686","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:20.932332881Z","level":"INFO","msg":"http","request_id":"5ad533a2-1b8c-4eba-b241-38f6c7bf9ff5","client_request_id":"","action":"ListRoles","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:20.933559298Z","level":"INFO","msg":"http","request_id":"bd8be4d9-fbea-4bd0-8e52-ca52f111a118","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T11:00:21.007038006Z","level":"INFO","msg":"http","request_id":"e41b9d39-a22c-4cf1-bef3-798f2903b851","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:21.110624298Z","level":"INFO","msg":"http","request_id":"368b98ea-f76f-4af2-8374-50fae3a076af","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:21.120422048Z","level":"INFO","msg":"http","request_id":"e2d972d4-e9b2-4aba-b6f9-3ab03543bdde","client_request_id":"e2d0caf5-902c-4f91-b52b-0d9314d26ea8","action":"CreateUser","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T11:00:21.124113548Z","level":"INFO","msg":"http","request_id":"439cf387-cb04-4a86-a81a-cf2725076367","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:21.124718256Z","level":"INFO","msg":"http","request_id":"d3cb0207-c83c-4313-a131-1d5a42fb0116","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:21.128899798Z","level":"INFO","msg":"http","request_id":"8c261a2c-88f9-472c-ada9-7efcdec05709","client_request_id":"","action":"ListRoles","status":200,"reason":"","duration_ms":1}
+web-1     | GET 200 0.000 -
+web-1     | GET 401 0.001 831ca8e4-6cfe-4a76-8888-4cfa25e52e44
+web-1     | GET 304 0.000 -
+web-1     | POST 400 0.002 9a18fd7f-683e-41f4-91bd-699f318c2a4e
+server-1  | {"time":"2026-12-22T11:00:21.130552381Z","level":"INFO","msg":"http","request_id":"10130b24-d82a-4306-9bdf-97e3a624681c","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:21.132390298Z","level":"INFO","msg":"http","request_id":"1d569f42-855e-4c3e-8e50-71e46cade9f5","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":8}
+web-1     | GET 200 0.001 92d2feea-7d36-49cf-8c34-bd0033841de0
+web-1     | POST 200 0.006 8afcb822-517f-489d-962d-593f3799b057
+web-1     | GET 200 0.003 0a9430b6-8d6b-4cee-ba59-7746f8c45677
+web-1     | GET 200 0.003 b2b7dfea-4388-4517-8569-ba9dd577b402
+web-1     | GET 200 0.004 033f49db-b761-4d14-bad6-b0ff3ea6cf06
+web-1     | POST 200 0.031 b2668290-e255-4f27-891f-8a09fe5201f4
+web-1     | GET 200 0.000 -
+web-1     | GET 401 0.001 d2a25ca3-1dc1-4267-aa52-1827af9caf24
+web-1     | GET 304 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.001 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.001 -
+web-1     | GET 200 0.001 -
+web-1     | GET 401 0.002 ca96bd10-5161-4c23-a004-1d725be6ae41
+web-1     | GET 200 0.000 -
+web-1     | POST 200 0.028 57e00e85-3191-4628-90a3-35503ca5a4e1
+web-1     | GET 200 0.004 1e52db05-a191-4efe-93ed-08deb48a7e43
+web-1     | GET 200 0.003 5b6165a4-ef7d-4b89-ba39-c35bc0173e0d
+web-1     | GET 200 0.003 b073429c-6297-49bb-a5ae-d1c4ec5afb82
+web-1     | POST 200 0.004 b1d9c65b-2b91-4484-8fdc-06cdec511b1b
+web-1     | POST 200 0.006 3c57fd8d-86fa-4d0e-b8df-6408a7ed688b
+web-1     | POST 200 0.003 5ebaf9cd-3280-480e-903f-e7373c9b2bc6
+web-1     | POST 200 0.003 46397574-8141-4961-a0d3-4e87c64190be
+web-1     | POST 200 0.008 dfbdd41d-10d6-4fc4-9152-e133f68d0d4e
+server-1  | {"time":"2026-12-22T11:00:21.141389381Z","level":"INFO","msg":"http","request_id":"f52ff522-ff63-406e-9efd-c0c530e2a4ac","client_request_id":"","action":"ListRoles","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:21.142639048Z","level":"ERROR","msg":"identity intervention required","requestId":"35af7e91-1c16-4bc7-ab91-4ff38a7aad96","action":"ListUsers","reason":"DEPENDENCY_UNAVAILABLE"}
+server-1  | {"time":"2026-12-22T11:00:21.143198798Z","level":"INFO","msg":"http","request_id":"35af7e91-1c16-4bc7-ab91-4ff38a7aad96","client_request_id":"","action":"ListUsers","status":503,"reason":"DEPENDENCY_UNAVAILABLE","duration_ms":3}
+server-1  | {"time":"2026-12-22T11:00:21.184894631Z","level":"INFO","msg":"http","request_id":"0d6f42b5-7127-4758-af17-fab5ee7b8d00","client_request_id":"371d1a37-d427-49d1-a68c-f5259b73464a","action":"Logout","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:21.249618465Z","level":"INFO","msg":"http","request_id":"760214d8-64c2-4e17-bd10-9262ffd5f0af","client_request_id":"91a94102-64f3-4ec6-8b09-d75bc6228bbd","action":"Login","status":200,"reason":"","duration_ms":28}
+web-1     | POST 200 0.011 8ff44205-2623-4e21-820a-a7e8ce6ae80e
+web-1     | POST 200 0.006 fcf91e66-f805-4c56-899d-9b5e172c13b3
+web-1     | POST 200 0.005 ad39c9c2-fa35-4968-aead-15c9b0852ac6
+server-1  | {"time":"2026-12-22T11:00:21.275635048Z","level":"INFO","msg":"http","request_id":"5971e58e-f051-4d34-91e5-0c0065dd42c5","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:21.299010465Z","level":"INFO","msg":"http","request_id":"66e1e1a7-11c3-491d-b0cb-b42cd1c05538","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:21.459288173Z","level":"INFO","msg":"http","request_id":"d11c40a1-fd38-4d91-8dd1-4765b3d2fd17","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:21.549269173Z","level":"INFO","msg":"http","request_id":"604bc169-2e97-445f-ae90-9553b7d5be14","client_request_id":"0dd1c9d6-8c45-47c9-bd74-40137c249e1c","action":"Login","status":200,"reason":"","duration_ms":30}
+server-1  | {"time":"2026-12-22T11:00:21.567792006Z","level":"INFO","msg":"http","request_id":"fa64940c-02a5-436b-98fa-39c71d5305de","client_request_id":"","action":"ListRoles","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:21.569003465Z","level":"INFO","msg":"http","request_id":"ec77e264-28a7-47b9-9b29-2191a05dd2fd","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:21.693236631Z","level":"INFO","msg":"http","request_id":"a3563d20-b31d-43ba-be9d-79457c109ff6","client_request_id":"d1f96828-dd3b-410b-b72a-3075bf7a76b4","action":"PreviewChange","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:21.861821173Z","level":"INFO","msg":"http","request_id":"cf081e0f-fe76-46db-95f8-a9059d15a614","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":2}
+web-1     | POST 200 0.018 1b7293c8-0bb8-4034-987a-da05281403bd
+web-1     | POST 200 0.006 7b08ac53-caa0-47bb-9e3b-55fbfc9f69ce
+web-1     | POST 200 0.005 5405eac9-79e0-46ec-9cc1-11d2cbce4251
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.005 b56fffee-3599-4358-b4de-4293fd148d0e
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.002 51293a74-b45e-4f97-9142-7c0e0e280518
+web-1     | GET 200 0.003 d83504c4-33b4-4647-86eb-62845a65a26c
+web-1     | GET 200 0.006 3d75d322-c2e4-48c2-b5f8-eb5c0bde22ee
+server-1  | {"time":"2026-12-22T11:00:21.880491298Z","level":"INFO","msg":"http","request_id":"ef89c6fb-a040-4e30-8d0d-84cdd18f4998","client_request_id":"5c8e9fd5-6d66-4373-a2fb-fc559be9ee1b","action":"CreateUser","status":200,"reason":"","duration_ms":5}
+server-1  | {"time":"2026-12-22T11:00:21.891316048Z","level":"INFO","msg":"http","request_id":"5ca87ea2-26de-4df2-be1c-d196d21267ba","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+web-1     | GET 200 0.004 6069e8d3-443b-45e1-9e45-ebc6501df42e
+web-1     | GET 200 0.002 5d929689-f1cd-44ee-8f20-dcb0b1265714
+web-1     | GET 200 0.004 8de49a33-975a-4b35-a845-74eaa788b7ed
+web-1     | GET 200 0.005 9d8e3e6c-7af6-4546-9492-75b4659957f5
+web-1     | GET 200 0.008 6097b0e6-c92a-44fb-85af-82bab81f22fb
+web-1     | GET 200 0.005 8782356e-4757-4ba8-a1e8-4f24025238bc
+web-1     | GET 200 0.002 ca4334a5-fa31-42f3-9abd-5b9c11a660e2
+web-1     | GET 200 0.006 1cbc9b28-ac7b-4c15-b8ab-aacfc05da32d
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.002 9700ec4f-c0da-4f66-b5df-8187ea73d968
+web-1     | GET 200 0.002 17fabb1b-cf17-4c33-96f6-314519ae91c5
+server-1  | {"time":"2026-12-22T11:00:21.893516715Z","level":"INFO","msg":"http","request_id":"d95294da-a65a-4e7c-b5b9-7e302913548f","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T11:00:21.919124673Z","level":"INFO","msg":"http","request_id":"59ad5dbe-6fa7-4783-9fc2-289b2b10985d","client_request_id":"","action":"ListRoles","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:21.920753965Z","level":"INFO","msg":"http","request_id":"26d63dfc-6d86-4838-bfcf-ec482159189c","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T11:00:21.983615965Z","level":"INFO","msg":"http","request_id":"97be881c-9eb7-4273-871d-c87b7cee585a","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:22.097125048Z","level":"INFO","msg":"http","request_id":"3342016e-f14f-498a-832e-c693ea83dbce","client_request_id":"bcef681f-dded-4170-86cc-814df0d30f97","action":"SetPassword","status":200,"reason":"","duration_ms":24}
+server-1  | {"time":"2026-12-22T11:00:22.163197923Z","level":"INFO","msg":"http","request_id":"c2adb498-d74f-44d6-b5d6-d16023a41fa4","client_request_id":"511cd6e2-d939-4233-95a4-a2f7bdd86c01","action":"Login","status":200,"reason":"","duration_ms":24}
+server-1  | {"time":"2026-12-22T11:00:22.205499757Z","level":"INFO","msg":"http","request_id":"02a1ce30-a684-43c4-bdac-0d70f124d5da","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:22.293147173Z","level":"INFO","msg":"http","request_id":"1244c291-2861-4fac-9e00-121cda092643","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:22.306417173Z","level":"INFO","msg":"http","request_id":"4c04f91d-c84e-4e82-a887-fa2874cc3655","client_request_id":"","action":"ListRoles","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:22.308502007Z","level":"INFO","msg":"http","request_id":"be2f1ce7-f53b-4ff5-8708-e2dd0db05a97","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T11:00:22.319978507Z","level":"INFO","msg":"http","request_id":"5b9d5da2-f9ad-4c49-8940-527ae746572c","client_request_id":"2494e6e2-a0c6-42b3-a8f9-2ccb389770b6","action":"CreateUser","status":200,"reason":"","duration_ms":14}
+server-1  | {"time":"2026-12-22T11:00:22.332724423Z","level":"INFO","msg":"http","request_id":"acb341fe-40a8-4f9a-8cfd-1258d7501614","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:22.334081673Z","level":"INFO","msg":"http","request_id":"f9a1704b-c60b-45cb-8d08-518e9079e017","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:22.491963798Z","level":"INFO","msg":"http","request_id":"b907dcd4-db99-4076-91d7-b2962fd0a81f","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T11:00:22.544491257Z","level":"INFO","msg":"http","request_id":"1658be5d-025c-44cf-b327-052b0c990d8b","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T11:00:22.64277959Z","level":"INFO","msg":"http","request_id":"43f79240-4fde-48ee-8114-203784a8b7ff","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:22.655534049Z","level":"INFO","msg":"http","request_id":"eb539c20-a7f5-4964-b10c-b13e067cb8d0","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:22.656380174Z","level":"INFO","msg":"http","request_id":"3f507e52-b0ca-4b55-adcc-8838a6cd763f","client_request_id":"8e11f881-f1f8-4991-b2d6-4e867fc34010","action":"UpdateUser","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T11:00:22.663273049Z","level":"INFO","msg":"http","request_id":"bdf7caf0-f674-4589-93ef-3abeaab144c0","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:22.663895924Z","level":"INFO","msg":"http","request_id":"1d9b1cbc-1ab8-4b1d-98de-6086e81b1a2c","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:22.87086684Z","level":"INFO","msg":"http","request_id":"0ad00049-61cf-40f5-b575-dbe13b6fe373","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:22.897172924Z","level":"INFO","msg":"http","request_id":"f5319bfd-6a6a-4a4a-bce6-df2132f4571d","client_request_id":"e542aaba-73d9-49f7-8156-26226706c614","action":"ResetPassword","status":200,"reason":"","duration_ms":12}
+server-1  | {"time":"2026-12-22T11:00:22.904287882Z","level":"INFO","msg":"http","request_id":"b7ff960b-6c20-40f2-864c-7f10d616dee3","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:22.904287924Z","level":"INFO","msg":"http","request_id":"6deca847-12de-4a9f-bac2-fd0a304e4278","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:23.103776507Z","level":"INFO","msg":"http","request_id":"5af81ac8-4d46-4035-bf53-5a1b9f8e876d","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:23.123868507Z","level":"INFO","msg":"http","request_id":"adb244ff-5b88-41a7-ba65-47c1e3291ea4","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:23.125599382Z","level":"INFO","msg":"http","request_id":"c867d64b-dd73-4f49-94b3-96831e968aa4","client_request_id":"37461254-3de2-4c5a-872d-88dc109e3317","action":"ResetPassword","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T11:00:23.134707299Z","level":"INFO","msg":"http","request_id":"a8322134-070b-4b64-8d0e-14c9689ca4e1","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:23.135004632Z","level":"INFO","msg":"http","request_id":"17d3e228-3e0b-4a3b-93d3-9be6dade5c29","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":1}
+web-1     | GET 499 0.007 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.003 3690f70e-2397-49f7-9d63-0466a71b4d28
+web-1     | GET 200 0.006 bbec2ef4-83cc-4197-9f1b-27319f911613
+web-1     | GET 200 0.006 7a233542-920b-4e54-9f91-3ef3480a6fda
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.002 dae3bb3b-3435-4050-aa3a-7f69817b871a
+server-1  | {"time":"2026-12-22T11:00:23.14428509Z","level":"INFO","msg":"http","request_id":"8f725894-f597-4e28-988b-332610c098da","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:23.212947007Z","level":"INFO","msg":"http","request_id":"53f25fd1-a031-41ce-a04b-1e07024e08e1","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:23.334214757Z","level":"INFO","msg":"http","request_id":"386b14bb-1666-4b79-9121-c30eb1253f41","client_request_id":"15942710-e797-4cb0-a9af-0fc30aeea841","action":"SetPassword","status":200,"reason":"","duration_ms":28}
+server-1  | {"time":"2026-12-22T11:00:23.406978299Z","level":"INFO","msg":"http","request_id":"b91dbe62-b10e-4dbe-a27c-d4e8ebc77837","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":1}
+web-1     | GET 200 0.001 d2f023bd-7c8a-461e-8247-a170667753c0
+web-1     | GET 200 0.003 799b4e21-7975-43bf-ab02-93bb36650bc5
+web-1     | GET 200 0.002 df7dd4f0-749e-416d-b8db-bbc081a7e126
+web-1     | PATCH 200 0.005 c977ea85-8c59-4575-9fae-8d5829de35f4
+web-1     | GET 200 0.004 e6439e82-8caa-4323-a23e-6e5520300a63
+web-1     | GET 200 0.002 c59f91d1-c528-44ca-9afb-c16467cf475c
+web-1     | GET 200 0.005 ae7af3ea-c1f5-400b-ae10-5ef120841609
+web-1     | GET 200 0.004 64bc64f8-90dd-4e6e-b8eb-8b70bca0a93e
+web-1     | GET 200 0.003 8855cc5b-4d8d-4e16-a18a-a73d01436629
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.002 e1ddff09-9b21-413c-838f-c2c577859d8c
+web-1     | GET 200 0.003 b9e13700-c537-47bc-8634-9d2ba8ace187
+server-1  | {"time":"2026-12-22T11:00:23.603535591Z","level":"INFO","msg":"http","request_id":"4cf53108-25b2-40cd-b328-5966c38792aa","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:23.621790841Z","level":"INFO","msg":"http","request_id":"42c71714-409d-45bf-8ad6-10043b32adc2","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:23.624390466Z","level":"INFO","msg":"http","request_id":"59f3cfe9-9bbe-4bc4-b502-4817d7641a38","client_request_id":"7ffda720-ab01-47cd-b59e-743198d0738c","action":"RevokeUserSessions","status":200,"reason":"","duration_ms":4}
+web-1     | GET 200 0.004 62c23496-08a8-47c7-8a91-0f9fcb7d35b6
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.002 -
+server-1  | {"time":"2026-12-22T11:00:23.631097799Z","level":"INFO","msg":"http","request_id":"156a0d78-42f4-4f91-8c43-bd29ef779605","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:23.631314132Z","level":"INFO","msg":"http","request_id":"d8e0691a-2aec-4f83-919d-9030c7a1589c","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:23.757758007Z","level":"INFO","msg":"http","request_id":"792dd678-3c96-4767-8ca6-403b5a5d2128","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:23.780549007Z","level":"INFO","msg":"http","request_id":"8797258f-2437-46c5-b52a-ca8534b5578a","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:23.906485008Z","level":"INFO","msg":"http","request_id":"b69ee02b-6c09-499c-a00c-2df0dbe45688","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:23.920013883Z","level":"INFO","msg":"http","request_id":"4691b549-4af3-44e7-bf80-d1fa9b3fe46a","client_request_id":"d73fb947-e738-42b8-9280-308c2eea502b","action":"RevokeUserSessions","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T11:00:23.924523258Z","level":"INFO","msg":"http","request_id":"9bd058f0-06a6-4489-b8d5-81fc2a28147d","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:23.925232674Z","level":"INFO","msg":"http","request_id":"584ae0b5-9c84-425e-addd-686d87a6cb95","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:23.939581883Z","level":"INFO","msg":"http","request_id":"199e7139-3091-41ad-b9c2-f321eab17771","client_request_id":"","action":"ListRoles","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:23.940385758Z","level":"INFO","msg":"http","request_id":"af0b1514-2c32-481d-b5d8-685696993b50","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:23.976231716Z","level":"INFO","msg":"http","request_id":"0967610d-187e-4708-a4b3-d0c7e5c8d041","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:24.075164966Z","level":"INFO","msg":"http","request_id":"1c34945a-79a5-420b-ac8c-9046f3cca94c","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:24.090651383Z","level":"INFO","msg":"http","request_id":"befd18c9-baee-4a21-8509-61b219d9d2a7","client_request_id":"f5883354-d1cd-4a02-802b-139f8bafdc27","action":"CreateUser","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T11:00:24.103278508Z","level":"INFO","msg":"http","request_id":"44342fd7-29f3-4ffa-bd4d-ee2ed9fbb0d0","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:24.103847424Z","level":"INFO","msg":"http","request_id":"0800f866-1245-4a83-9d62-5555a30d4f92","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:24.275636174Z","level":"INFO","msg":"http","request_id":"fa7400d1-ee7c-43c5-a28d-aab1179966ea","client_request_id":"","action":"ListUsers","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:24.323927174Z","level":"INFO","msg":"http","request_id":"c46a7fa9-44cc-41c2-aa64-7c9488b054b1","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:24.439881299Z","level":"INFO","msg":"http","request_id":"ee2bdc18-5c51-4194-98da-e2d9b893c836","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:24.456303883Z","level":"INFO","msg":"http","request_id":"50836901-beaa-4292-ad32-60e12ef5f371","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:24.458057174Z","level":"INFO","msg":"http","request_id":"b560aa97-8a5d-445e-9430-bd8c4546efdd","client_request_id":"0d5da61f-767a-4c80-a269-79854248e08d","action":"UpdateUser","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T11:00:24.466834299Z","level":"INFO","msg":"http","request_id":"f7b6c17f-e6d3-4951-bd61-1aa2323dc00f","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:24.467059799Z","level":"INFO","msg":"http","request_id":"249a440e-9263-46fc-a44f-bf846220da84","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:24.673106675Z","level":"INFO","msg":"http","request_id":"2bf9aa2e-2cd3-4d3e-94be-b3dced4de1ef","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:24.691220841Z","level":"INFO","msg":"http","request_id":"9907420b-5934-4102-86f4-1cc1ff4ef9d3","client_request_id":"40020cba-0231-4c61-bd41-6c4d9604fb3a","action":"ResetPassword","status":200,"reason":"","duration_ms":4}
+server-1  | {"time":"2026-12-22T11:00:24.704531966Z","level":"INFO","msg":"http","request_id":"fb8b2ccc-4993-471c-a6e6-d548c9aded75","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:24.704967425Z","level":"INFO","msg":"http","request_id":"be5c9c8b-0669-4d2e-b250-bdced4a23b41","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:24.921326258Z","level":"INFO","msg":"http","request_id":"bf76dd04-2f12-46cc-af85-bf7084991cfa","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:24.939020341Z","level":"INFO","msg":"http","request_id":"412a0d02-d010-4588-b73e-aa37e8ca1d3a","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:24.941605841Z","level":"INFO","msg":"http","request_id":"0eaf396b-94cc-4569-950a-dfd73b6a2ad7","client_request_id":"c3f6a191-4baf-4369-8eca-a249b65c86d8","action":"ResetPassword","status":200,"reason":"","duration_ms":4}
+server-1  | {"time":"2026-12-22T11:00:24.950963466Z","level":"INFO","msg":"http","request_id":"9a64ed50-7dd2-4dae-89d1-dc613c80aad1","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:24.951481008Z","level":"INFO","msg":"http","request_id":"0e7a5a90-8cb3-4137-94f9-5c924269158e","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:24.960371633Z","level":"INFO","msg":"http","request_id":"130e958b-5d3b-400d-8111-a561c1a879a9","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:25.066820508Z","level":"INFO","msg":"http","request_id":"82395e0d-19ba-4739-9452-1758f05fa36a","client_request_id":"7e2d27cf-cf24-4f55-b1dd-1f2871a510f2","action":"SetPassword","status":200,"reason":"","duration_ms":27}
+server-1  | {"time":"2026-12-22T11:00:25.129204925Z","level":"INFO","msg":"http","request_id":"a1a6270e-02f6-42e1-83d1-30462e5a7f73","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:25.337937258Z","level":"INFO","msg":"http","request_id":"7249fe4e-aa76-4f34-9dd3-bde0bba36a0d","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:25.35519755Z","level":"INFO","msg":"http","request_id":"7f1528f3-f4f7-4e41-8cdb-73ff70072b93","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:25.357056425Z","level":"INFO","msg":"http","request_id":"f06e8865-8905-4361-ba23-877763a0e361","client_request_id":"906d182e-7b54-4646-93d7-47df4b6cab4b","action":"RevokeUserSessions","status":200,"reason":"","duration_ms":3}
+server-1  | {"time":"2026-12-22T11:00:25.364537592Z","level":"INFO","msg":"http","request_id":"5457a09b-cfe7-4e89-8f14-8dbd88a21415","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:25.364759175Z","level":"INFO","msg":"http","request_id":"03d79e1b-c5d7-4232-8b7d-99f9addd8c5e","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:25.491502217Z","level":"INFO","msg":"http","request_id":"60237c19-3b95-4bb9-874e-0d5c11332afd","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:25.499530967Z","level":"INFO","msg":"http","request_id":"5134aff0-d815-4822-9f3d-6f9f1992ae2e","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:25.617652758Z","level":"INFO","msg":"http","request_id":"5a06c9bb-aebd-4cf3-8c98-a76c9fba968c","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":1}
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 401 0.001 3eb9da72-3706-4e9e-8b21-e66a4b4a973c
+web-1     | GET 200 0.000 -
+web-1     | POST 200 0.030 ec69459c-f78c-421d-a43d-414f34a77aab
+web-1     | GET 200 0.002 87d4d76a-c404-472c-9e58-d859ccf0620f
+web-1     | GET 200 0.002 5070da7f-eded-4af0-8c09-4e09469016f0
+server-1  | {"time":"2026-12-22T11:00:25.634746592Z","level":"INFO","msg":"http","request_id":"fcf50454-6567-41b4-a747-f05964528370","client_request_id":"70c46f2a-860a-489f-a62d-784c06e53fa4","action":"RevokeUserSessions","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:25.638890133Z","level":"INFO","msg":"http","request_id":"f49dfffa-8fcb-4531-870e-a6593a14bfdf","client_request_id":"","action":"GetUser","status":200,"reason":"","duration_ms":1}
+server-1  | {"time":"2026-12-22T11:00:25.639353133Z","level":"INFO","msg":"http","request_id":"02b15a07-3cdd-4c9b-b263-9f4551b57ca5","client_request_id":"","action":"GetMe","status":200,"reason":"","duration_ms":0}
+server-1  | {"time":"2026-12-22T11:00:25.654656342Z","level":"INFO","msg":"http","request_id":"a95c05b5-a77a-4ce6-ab72-45f77284a239","client_request_id":"d3eb967e-2fba-4613-a849-d856afbd629e","action":"Logout","status":200,"reason":"","duration_ms":2}
+server-1  | {"time":"2026-12-22T11:00:25.670968633Z","level":"INFO","msg":"http","request_id":"de251686-148f-4715-ad21-09e6fb91128c","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":3}
+server-1  | 2026/12/22 11:00:26 INFO [HTTP] server stopping
+server-1  | {"time":"2026-12-22T11:00:26.155445967Z","level":"INFO","msg":"shutdown complete"}
+web-1     | GET 200 0.002 443fd458-a7ed-4c97-a2d2-ef419a347c59
+web-1     | POST 200 0.004 b5faa176-9c08-4891-a51d-4621bc7f54a1
+server-1  | 2026/12/22 11:00:26 INFO [HTTP] server listening addr=[::]:8080
+web-1     | GET 200 0.002 35a7099b-2147-4deb-85cc-393210937490
+web-1     | GET 200 0.003 4c582c2a-b38d-4baa-9dde-5a53b7731f43
+web-1     | GET 200 0.005 62961e44-d728-4307-94c7-38e9f07d53c1
+web-1     | GET 200 0.004 97e47d86-076a-409d-a1ec-4666001aff64
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.001 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.001 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.001 -
+web-1     | GET 401 0.002 8db331df-83d8-4c24-afa4-df3769cdd305
+web-1     | GET 200 0.000 -
+web-1     | POST 200 0.033 1a1c6936-7a97-4630-a06b-afa7fbcb6a02
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.002 ba5b5e49-bb2e-4cab-94e8-b715fdede872
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.002 566af609-3a04-456f-9b76-5acd74c5abec
+web-1     | GET 200 0.003 c537e3d5-2583-41d8-9725-25807453b914
+web-1     | GET 200 0.003 224b40d2-0f2a-46fe-95b0-49761eb5cfd1
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.001 d1720501-c567-46a4-9a9b-3bfdfe0d43ae
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.002 0921c812-16d6-4d32-a621-839962eb339c
+web-1     | POST 200 0.008 a5b5885d-bc2b-4c10-a7f0-e0a3d7c5ce26
+web-1     | GET 401 0.001 c9320fe6-e999-402f-b45c-b39b21f19dce
+web-1     | GET 401 0.001 90fbfb36-6138-45af-94db-15f5bf25285f
+web-1     | POST 200 0.025 35fedb72-fb3d-4c73-88a9-05d92113aef7
+web-1     | GET 200 0.002 f08e688e-d23d-4369-94f3-d26072d5f64f
+web-1     | GET 200 0.002 a8861d32-3ea1-4be8-ac49-df38036f652d
+web-1     | POST 200 0.002 9c5ef4b6-a5a9-4103-9a9a-c78daed97b4e
+web-1     | GET 401 0.001 f2d96f3c-d8c4-477e-8705-cb39d5a334b5
+web-1     | POST 200 0.024 166c4897-0ef2-4f22-9443-2b2b007251b1
+web-1     | GET 200 0.002 196f0f39-779d-40a1-b60d-46a6eab41dc6
+web-1     | GET 200 0.002 fe2bdbd3-a81e-4eed-9409-373b1e6c5823
+web-1     | GET 200 0.003 725f63d5-35b8-454a-964a-d4965aebfe76
+web-1     | GET 200 0.003 8d509c29-bd24-478a-bc36-4ecd381bf138
+web-1     | GET 200 0.002 7f911791-2cb2-4573-90d0-1d0993aa48d4
+web-1     | POST 200 0.004 d4b8cc7b-6028-41b9-8bb1-abc4bc0ebccf
+web-1     | GET 401 0.001 d40173cf-562c-4107-862b-f0a6a03ae1b4
+web-1     | GET 401 0.001 f31da33a-9fd2-4d2e-8d64-dd95af7a8701
+web-1     | GET 200 0.000 -
+web-1     | GET 401 0.002 56c64a97-4215-4d1e-a5eb-6e2abaf6ed0f
+web-1     | GET 304 0.000 -
+web-1     | POST 200 0.024 3d93d399-c089-47d7-836d-74a589c22b7b
+web-1     | GET 200 0.002 7e3c7f4e-9491-4a8a-b6a8-a52b903b002a
+web-1     | GET 200 0.002 a8edc16b-4ade-4c1f-bcb7-540b551069f6
+web-1     | GET 200 0.002 bbf2ed5d-8699-4b35-9a43-a594f93ccd61
+web-1     | GET 200 0.003 a3fcd1fc-6714-4c6c-89cf-a58e3fc8cc46
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.001 -
+web-1     | GET 200 0.001 -
+web-1     | GET 200 0.004 -
+web-1     | GET 200 0.000 -
+web-1     | GET 401 0.001 f7d0c757-44e1-41a5-a812-9b988150b326
+web-1     | GET 200 0.000 -
+web-1     | POST 200 0.024 1a904d45-b926-4c46-992d-c6e1cef2ee40
+web-1     | GET 200 0.001 da1ff1f9-1c81-4104-827c-59acacc20923
+web-1     | GET 200 0.003 ed28d444-7100-4efa-9369-7f2fc36412c5
+web-1     | GET 200 0.003 57209b79-566d-48be-b874-6ab6ccc92338
+web-1     | POST 200 0.004 e6aadbba-d29d-4d88-8b78-4718c08d6622
+web-1     | GET 200 0.001 b875ddc4-ce63-4a8b-9bac-beff932f88b8
+web-1     | GET 200 0.002 1aa0eb40-857f-4270-a30c-0fbcdc969ce8
+web-1     | GET 200 0.002 41e68838-a85e-4bc2-9eb8-e3921474ef69
+web-1     | GET 200 0.003 fe757375-cd49-4176-8e4c-397b99cc9a66
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.002 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.001 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.001 -
+web-1     | GET 401 0.002 13a6cf7c-def3-42dd-9893-23ef1c1ab9d8
+web-1     | GET 200 0.000 -
+web-1     | POST 200 0.025 e031b465-1d7e-4974-a732-58878881849c
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.002 cbbdfaf5-7ae9-4564-8bfb-40c42531af7a
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.002 33165aa4-e902-46b6-9217-4f9fa07a2af0
+web-1     | GET 200 0.003 4c850c02-b204-4854-883c-6c1fdd598973
+web-1     | GET 200 0.002 4ab9547d-9219-4dde-b537-9cfd78c49ad9
+web-1     | POST 200 0.002 51e8512f-bb1e-466c-9da6-b74b1274357d
+web-1     | POST 200 0.028 58177e67-2bdb-4d0c-a0af-e8edbdc9c40a
+web-1     | GET 200 0.001 586a9c45-9c7d-483d-81ec-ddcea641f2d0
+web-1     | GET 200 0.002 0eb3b198-dd4f-40cf-94ad-04f4825a922a
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.002 9e4913ad-2774-4658-8b0a-d594f5beb686
+web-1     | GET 304 0.000 -
+web-1     | GET 200 0.002 5ad533a2-1b8c-4eba-b241-38f6c7bf9ff5
+web-1     | GET 200 0.003 bd8be4d9-fbea-4bd0-8e52-ca52f111a118
+web-1     | GET 200 0.003 e41b9d39-a22c-4cf1-bef3-798f2903b851
+web-1     | GET 200 0.002 368b98ea-f76f-4af2-8374-50fae3a076af
+web-1     | POST 200 0.004 e2d972d4-e9b2-4aba-b6f9-3ab03543bdde
+web-1     | GET 200 0.002 439cf387-cb04-4a86-a81a-cf2725076367
+web-1     | GET 200 0.001 d3cb0207-c83c-4313-a131-1d5a42fb0116
+web-1     | GET 200 0.001 8c261a2c-88f9-472c-ada9-7efcdec05709
+web-1     | GET 200 0.003 10130b24-d82a-4306-9bdf-97e3a624681c
+web-1     | GET 200 0.009 1d569f42-855e-4c3e-8e50-71e46cade9f5
+web-1     | GET 200 0.002 f52ff522-ff63-406e-9efd-c0c530e2a4ac
+web-1     | GET 499 0.003 -
+web-1     | POST 200 0.001 0d6f42b5-7127-4758-af17-fab5ee7b8d00
+web-1     | POST 200 0.029 760214d8-64c2-4e17-bd10-9262ffd5f0af
+web-1     | GET 200 0.000 -
+web-1     | GET 304 0.000 -
+web-1     | GET 200 0.002 5971e58e-f051-4d34-91e5-0c0065dd42c5
+web-1     | GET 200 0.002 66e1e1a7-11c3-491d-b0cb-b42cd1c05538
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.002 -
+web-1     | GET 200 0.001 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.002 -
+web-1     | GET 401 0.002 d11c40a1-fd38-4d91-8dd1-4765b3d2fd17
+web-1     | GET 200 0.000 -
+web-1     | POST 200 0.032 604bc169-2e97-445f-ae90-9553b7d5be14
+web-1     | GET 200 0.002 fa64940c-02a5-436b-98fa-39c71d5305de
+web-1     | GET 200 0.003 ec77e264-28a7-47b9-9b29-2191a05dd2fd
+web-1     | POST 200 0.003 a3563d20-b31d-43ba-be9d-79457c109ff6
+web-1     | GET 200 0.002 cf081e0f-fe76-46db-95f8-a9059d15a614
+web-1     | POST 200 0.006 ef89c6fb-a040-4e30-8d0d-84cdd18f4998
+web-1     | GET 200 0.002 5ca87ea2-26de-4df2-be1c-d196d21267ba
+web-1     | GET 200 0.004 d95294da-a65a-4e7c-b5b9-7e302913548f
+web-1     | GET 200 0.003 59ad5dbe-6fa7-4783-9fc2-289b2b10985d
+web-1     | GET 200 0.003 26d63dfc-6d86-4838-bfcf-ec482159189c
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.001 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.001 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 401 0.001 97be881c-9eb7-4273-871d-c87b7cee585a
+web-1     | GET 200 0.000 -
+web-1     | POST 200 0.025 3342016e-f14f-498a-832e-c693ea83dbce
+web-1     | POST 200 0.025 c2adb498-d74f-44d6-b5d6-d16023a41fa4
+web-1     | GET 200 0.003 02a1ce30-a684-43c4-bdac-0d70f124d5da
+web-1     | GET 200 0.002 1244c291-2861-4fac-9e00-121cda092643
+web-1     | GET 200 0.002 4c04f91d-c84e-4e82-a887-fa2874cc3655
+web-1     | GET 200 0.003 be2f1ce7-f53b-4ff5-8708-e2dd0db05a97
+web-1     | POST 200 0.015 5b9d5da2-f9ad-4c49-8940-527ae746572c
+web-1     | GET 200 0.001 acb341fe-40a8-4f9a-8cfd-1258d7501614
+web-1     | GET 200 0.004 f9a1704b-c60b-45cb-8d08-518e9079e017
+web-1     | GET 200 0.004 b907dcd4-db99-4076-91d7-b2962fd0a81f
+web-1     | GET 200 0.004 1658be5d-025c-44cf-b327-052b0c990d8b
+web-1     | GET 200 0.002 43f79240-4fde-48ee-8114-203784a8b7ff
+web-1     | GET 200 0.003 eb539c20-a7f5-4964-b10c-b13e067cb8d0
+web-1     | PATCH 200 0.003 3f507e52-b0ca-4b55-adcc-8838a6cd763f
+web-1     | GET 200 0.002 bdf7caf0-f674-4589-93ef-3abeaab144c0
+web-1     | GET 200 0.002 1d9b1cbc-1ab8-4b1d-98de-6086e81b1a2c
+web-1     | GET 200 0.001 0ad00049-61cf-40f5-b575-dbe13b6fe373
+web-1     | POST 200 0.013 f5319bfd-6a6a-4a4a-bce6-df2132f4571d
+web-1     | GET 200 0.002 b7ff960b-6c20-40f2-864c-7f10d616dee3
+web-1     | GET 200 0.003 6deca847-12de-4a9f-bac2-fd0a304e4278
+web-1     | GET 200 0.002 5af81ac8-4d46-4035-bf53-5a1b9f8e876d
+web-1     | GET 200 0.002 adb244ff-5b88-41a7-ba65-47c1e3291ea4
+web-1     | POST 200 0.003 c867d64b-dd73-4f49-94b3-96831e968aa4
+web-1     | GET 200 0.001 a8322134-070b-4b64-8d0e-14c9689ca4e1
+web-1     | GET 200 0.003 17d3e228-3e0b-4a3b-93d3-9be6dade5c29
+web-1     | GET 200 0.003 8f725894-f597-4e28-988b-332610c098da
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.001 -
+web-1     | GET 200 0.001 -
+web-1     | GET 200 0.004 -
+web-1     | GET 200 0.001 -
+web-1     | GET 401 0.002 53f25fd1-a031-41ce-a04b-1e07024e08e1
+web-1     | GET 200 0.000 -
+web-1     | POST 200 0.029 386b14bb-1666-4b79-9121-c30eb1253f41
+web-1     | GET 200 0.003 b91dbe62-b10e-4dbe-a27c-d4e8ebc77837
+web-1     | GET 200 0.002 4cf53108-25b2-40cd-b328-5966c38792aa
+web-1     | GET 200 0.002 42c71714-409d-45bf-8ad6-10043b32adc2
+web-1     | POST 200 0.004 59f3cfe9-9bbe-4bc4-b502-4817d7641a38
+web-1     | GET 200 0.002 156a0d78-42f4-4f91-8c43-bd29ef779605
+web-1     | GET 200 0.002 d8e0691a-2aec-4f83-919d-9030c7a1589c
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.002 792dd678-3c96-4767-8ca6-403b5a5d2128
+web-1     | GET 304 0.000 -
+web-1     | GET 200 0.003 8797258f-2437-46c5-b52a-ca8534b5578a
+web-1     | GET 200 0.002 b69ee02b-6c09-499c-a00c-2df0dbe45688
+web-1     | POST 200 0.004 4691b549-4af3-44e7-bf80-d1fa9b3fe46a
+web-1     | GET 200 0.002 9bd058f0-06a6-4489-b8d5-81fc2a28147d
+web-1     | GET 200 0.002 584ae0b5-9c84-425e-addd-686d87a6cb95
+web-1     | GET 200 0.002 199e7139-3091-41ad-b9c2-f321eab17771
+web-1     | GET 200 0.002 af0b1514-2c32-481d-b5d8-685696993b50
+web-1     | GET 200 0.003 0967610d-187e-4708-a4b3-d0c7e5c8d041
+web-1     | GET 200 0.003 1c34945a-79a5-420b-ac8c-9046f3cca94c
+web-1     | POST 200 0.004 befd18c9-baee-4a21-8509-61b219d9d2a7
+web-1     | GET 200 0.002 44342fd7-29f3-4ffa-bd4d-ee2ed9fbb0d0
+web-1     | GET 200 0.003 0800f866-1245-4a83-9d62-5555a30d4f92
+web-1     | GET 200 0.002 fa7400d1-ee7c-43c5-a28d-aab1179966ea
+web-1     | GET 200 0.002 c46a7fa9-44cc-41c2-aa64-7c9488b054b1
+web-1     | GET 200 0.001 ee2bdc18-5c51-4194-98da-e2d9b893c836
+web-1     | GET 200 0.003 50836901-beaa-4292-ad32-60e12ef5f371
+web-1     | PATCH 200 0.004 b560aa97-8a5d-445e-9430-bd8c4546efdd
+web-1     | GET 200 0.002 f7b6c17f-e6d3-4951-bd61-1aa2323dc00f
+web-1     | GET 200 0.002 249a440e-9263-46fc-a44f-bf846220da84
+web-1     | GET 200 0.003 2bf9aa2e-2cd3-4d3e-94be-b3dced4de1ef
+web-1     | POST 200 0.005 9907420b-5934-4102-86f4-1cc1ff4ef9d3
+web-1     | GET 200 0.003 fb8b2ccc-4993-471c-a6e6-d548c9aded75
+web-1     | GET 200 0.003 be5c9c8b-0669-4d2e-b250-bdced4a23b41
+web-1     | GET 200 0.002 bf76dd04-2f12-46cc-af85-bf7084991cfa
+web-1     | GET 200 0.003 412a0d02-d010-4588-b73e-aa37e8ca1d3a
+web-1     | POST 200 0.004 0eaf396b-94cc-4569-950a-dfd73b6a2ad7
+web-1     | GET 200 0.002 9a64ed50-7dd2-4dae-89d1-dc613c80aad1
+web-1     | GET 200 0.002 0e7a5a90-8cb3-4137-94f9-5c924269158e
+web-1     | GET 200 0.002 130e958b-5d3b-400d-8111-a561c1a879a9
+web-1     | POST 200 0.028 82395e0d-19ba-4739-9452-1758f05fa36a
+web-1     | GET 200 0.003 a1a6270e-02f6-42e1-83d1-30462e5a7f73
+web-1     | GET 200 0.003 7249fe4e-aa76-4f34-9dd3-bde0bba36a0d
+web-1     | GET 200 0.003 7f1528f3-f4f7-4e41-8cdb-73ff70072b93
+web-1     | POST 200 0.004 f06e8865-8905-4361-ba23-877763a0e361
+web-1     | GET 200 0.002 5457a09b-cfe7-4e89-8f14-8dbd88a21415
+web-1     | GET 200 0.002 03d79e1b-c5d7-4232-8b7d-99f9addd8c5e
+web-1     | GET 200 0.000 -
+web-1     | GET 200 0.002 60237c19-3b95-4bb9-874e-0d5c11332afd
+web-1     | GET 304 0.000 -
+web-1     | GET 200 0.002 5134aff0-d815-4822-9f3d-6f9f1992ae2e
+web-1     | GET 200 0.001 5a06c9bb-aebd-4cf3-8c98-a76c9fba968c
+web-1     | POST 200 0.002 fcf50454-6567-41b4-a747-f05964528370
+web-1     | GET 200 0.002 f49dfffa-8fcb-4531-870e-a6593a14bfdf
+web-1     | GET 200 0.001 02b15a07-3cdd-4c9b-b263-9f4551b57ca5
+web-1     | POST 200 0.002 a95c05b5-a77a-4ce6-ab72-45f77284a239
+web-1     | GET 401 0.004 de251686-148f-4715-ad21-09e6fb91128c

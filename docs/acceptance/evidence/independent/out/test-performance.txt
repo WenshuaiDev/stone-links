@@ -1,0 +1,44 @@
+sha256:ae42e87f949eb8d33e93b4edadc61e841dd1d99ee3e43f07bcb9efd3a398cf38
+isolated project=slcheck-1797933061-41210-performance stage=performance
+migration applied=1
+account_id=ef042525-5f64-4a89-938c-cb3d9cefa497 request_id=1cd2bb6a-dd1d-4f48-a27a-958fe4c52d05
+cpu=14 memory=8318910464
+stone-links-web:independent Up Less than a second
+stone-links-server:independent Up Less than a second
+postgres:17.7-alpine Up 3 seconds (healthy)
+redis:7.4.7-alpine Up 3 seconds (healthy)
+expired_keys:0
+D4 seed=20261222 rows=10000 hits=120 independent-logins=22; login IP total=23
+{
+  phase: 'before',
+  waiting: 0,
+  transactions: 0,
+  dbOpen: 1,
+  dbBusy: 0,
+  redis: 1
+}
+{"label":"R03","count":500,"concurrency":10,"errors":{},"p50":2.285,"p95":4.076,"p99":8.811,"max":11.84,"limit":500}
+{"label":"R06_all","count":500,"concurrency":10,"errors":{},"p50":2.909,"p95":4.24,"p99":8.792,"max":11.242,"limit":500}
+{"label":"R06_filtered","count":500,"concurrency":10,"errors":{},"p50":5.891,"p95":8.056,"p99":9.862,"max":12.026,"limit":500}
+{"label":"R07","count":500,"concurrency":10,"errors":{},"p50":1.54,"p95":2.344,"p99":3.082,"max":3.54,"limit":500}
+{"label":"R09","count":100,"concurrency":5,"errors":{},"p50":5.31,"p95":7.312,"p99":9.658,"max":11.234,"limit":1000}
+{"label":"R01","count":20,"concurrency":2,"errors":{},"p50":24.946,"p95":31.302,"p99":32.111,"max":32.111,"limit":2000}
+{
+  phase: 'immediate',
+  waiting: 0,
+  transactions: 0,
+  dbOpen: 8,
+  dbBusy: 0,
+  redis: 7
+}
+{
+  phase: 'after',
+  waiting: 0,
+  transactions: 0,
+  dbOpen: 8,
+  dbBusy: 0,
+  redis: 7
+}
+expired_keys:1
+F04 resources and TTL verified
+S08 performance service and proxy log checks passed

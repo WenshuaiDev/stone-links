@@ -1,0 +1,12 @@
+{"engine":"chromium","slug":"W12","request":"efcf1f9f-cecb-4604-9143-eb42cb2ca4c1","operation":"f67c0e68-0b48-4552-987b-78cd9b28ba6a","keyboardActions":"login query create close cancel logout","status":200,"version":"1/1"}
+{"engine":"chromium","slug":"A14","delta":"past","clientYear":2001,"status":200,"request":"1a468a72-dc4d-45b6-a6f7-4ec8756c2cd4","expires":"2026-12-22T17:43:46.015Z"}
+{"engine":"chromium","slug":"A14","delta":"future","clientYear":2051,"status":200,"request":"00c0840e-2380-4ce9-aad4-9dc5fdd01734","expires":"2026-12-22T17:43:46.015Z"}
+{"engine":"chromium","slug":"W05","request":"0eb55369-6231-4e36-8d4d-6152aa32e283","operation":"1f355c2c-5447-43db-b36a-baab0189b2c8","prior":"92970b9e-9c60-4be7-8871-9ca6a016c9f4","draftIntact":true,"explicitReloadOffered":true}
+{"engine":"chromium","slug":"W07","lateReplies":["old 200","old 401"],"currentUserRetained":true,"draftCleared":true}
+{"engine":"chromium","slug":"W07","failures":2,"redirects":1,"errors":0}
+{"engine":"webkit","slug":"W12","request":"81d9b47d-7e83-4c58-b201-a7c8a44a51a8","operation":"01283326-c150-49c6-a8e3-af5a9ebcd2cd","keyboardActions":"login query create close cancel logout","status":200,"version":"1/1"}
+{"engine":"webkit","slug":"A14","delta":"past","clientYear":2001,"status":200,"request":"c4ea30d2-94d1-4062-a11d-429be3b167ee","expires":"2026-12-22T17:43:52.253Z"}
+{"engine":"webkit","slug":"A14","delta":"future","clientYear":2051,"status":200,"request":"42bd7147-4e09-47c5-b96a-f31a6eddd85c","expires":"2026-12-22T17:43:52.253Z"}
+{"engine":"webkit","slug":"W05","request":"8225a608-6c83-4d63-861f-2852c8eb6c5c","operation":"9201888b-269e-48e9-9e18-b11abd036d31","prior":"f678628d-ee21-4e63-8944-f320909401f5","draftIntact":true,"explicitReloadOffered":true}
+{"engine":"webkit","slug":"W07","lateReplies":["old 200","old 401"],"currentUserRetained":true,"draftCleared":true}
+{"engine":"webkit","slug":"W07","failures":2,"redirects":1,"errors":0}

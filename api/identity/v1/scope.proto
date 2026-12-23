@@ -1,0 +1,191 @@
+syntax = "proto3";
+
+package identity.v1;
+
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+import "identity/v1/permission.proto";
+
+option go_package = "stone-links/server/gen/identity/v1;identityv1";
+
+enum Intent {
+  INTENT_UNSPECIFIED = 0;
+  INTENT_CREATE = 1;
+  INTENT_UPDATE = 2;
+  INTENT_INSPECT = 3;
+}
+
+message ScopeOption {
+  string value = 1;
+  string label = 2;
+}
+
+message ScopeConstraints {
+  int32 minimum_count = 1;
+  int32 maximum_count = 2;
+  int32 precision = 3;
+  string minimum = 4;
+  string maximum = 5;
+  bool searchable = 6;
+}
+
+message ScopeDefinition {
+  string code = 1;
+  string module = 2;
+  string domain = 3;
+  string name = 4;
+  string description = 5;
+  int32 version = 6;
+  ParameterType parameter_type = 7;
+  string editor_key = 8;
+  bool dynamic = 9;
+  repeated string capabilities = 10;
+  ScopeConstraints constraints = 11;
+  repeated ScopeOption options = 12;
+}
+
+message NoParameters {}
+
+message Values {
+  repeated string values = 1;
+}
+
+message NumberRange {
+  string from = 1;
+  string until = 2;
+}
+
+message TimeRange {
+  google.protobuf.Timestamp from = 1;
+  google.protobuf.Timestamp until = 2;
+}
+
+message Parameters {
+  oneof value {
+    NoParameters none = 1;
+    string identifier = 2;
+    Values identifier_list = 3;
+    string string_value = 4;
+    Values string_list = 5;
+    string number = 6;
+    NumberRange number_range = 7;
+    bool boolean = 8;
+    string enum_value = 9;
+    Values enum_list = 10;
+    TimeRange time_range = 11;
+  }
+}
+
+message Condition {
+  string scope_code = 1;
+  int32 scope_version = 2;
+  Parameters parameters = 3;
+}
+
+message ConditionGroup {
+  repeated Condition conditions = 1;
+}
+
+service CatalogService {
+  rpc ListPermissions(ListPermissionsRequest) returns (ListPermissionsResponse) {
+    option (google.api.http) = {get: "/api/v1/permissions"};
+  }
+  rpc ListScopeDefinitions(ListScopeDefinitionsRequest) returns (ListScopeDefinitionsResponse) {
+    option (google.api.http) = {get: "/api/v1/scope-definitions"};
+  }
+  rpc ListScopeOptions(ListScopeOptionsRequest) returns (ListScopeOptionsResponse) {
+    option (google.api.http) = {get: "/api/v1/scope-definitions/{code}/options"};
+  }
+  rpc ValidateScope(ValidateScopeRequest) returns (ValidateScopeResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/scope-definitions/{code}/validate"
+      body: "change"
+    };
+  }
+  rpc ListGrantSubjects(ListGrantSubjectsRequest) returns (ListGrantSubjectsResponse) {
+    option (google.api.http) = {get: "/api/v1/grant-subjects"};
+  }
+}
+
+message ListPermissionsRequest {
+  optional int32 page = 1;
+  optional int32 page_size = 2;
+  optional string keyword = 3;
+  optional string module = 4;
+  optional string scope_domain = 5;
+  optional bool assignable = 6;
+}
+
+message ListPermissionsResponse {
+  repeated Permission permissions = 1;
+  int64 total = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+}
+
+message ListScopeDefinitionsRequest {
+  optional int32 page = 1;
+  optional int32 page_size = 2;
+  optional string keyword = 3;
+  string permission_code = 4;
+  Intent intent = 5;
+}
+
+message ListScopeDefinitionsResponse {
+  repeated ScopeDefinition definitions = 1;
+  int64 total = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+}
+
+message ListScopeOptionsRequest {
+  optional int32 page = 1;
+  optional int32 page_size = 2;
+  optional string keyword = 3;
+  string code = 4;
+  int32 scope_version = 5;
+  string permission_code = 6;
+  Intent intent = 7;
+}
+
+message ListScopeOptionsResponse {
+  repeated ScopeOption options = 1;
+  int64 total = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+}
+
+message ValidateScopeChange {
+  int32 scope_version = 1;
+  string permission_code = 2;
+  Intent intent = 3;
+  optional SubjectRef subject = 4;
+  Parameters parameters = 5;
+}
+
+message ValidateScopeRequest {
+  string code = 1;
+  ValidateScopeChange change = 2;
+}
+
+message ValidateScopeResponse {
+  Condition normalized = 1;
+  string description = 2;
+  repeated string warnings = 3;
+}
+
+message ListGrantSubjectsRequest {
+  optional int32 page = 1;
+  optional int32 page_size = 2;
+  optional string keyword = 3;
+  SubjectKind kind = 4;
+  optional string issuer = 5;
+  Intent intent = 6;
+}
+
+message ListGrantSubjectsResponse {
+  repeated SubjectSummary subjects = 1;
+  int64 total = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+}

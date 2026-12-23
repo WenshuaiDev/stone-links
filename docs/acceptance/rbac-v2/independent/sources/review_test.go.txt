@@ -1,0 +1,70 @@
+//go:build integration
+
+package integration
+
+import (
+ "context"
+ "fmt"
+ "strings"
+ "testing"
+ d "stone-links/server/internal/modules/identity/domain"
+ in "stone-links/server/internal/modules/identity/port/inbound"
+)
+
+type reviewCandidate struct{ boundaryStore; f *fixture; depth, blocked int }
+func (p *reviewCandidate) Options(c context.Context,v in.View,s in.Subject,action string,def in.ScopeDefinition,term string,page,size int32)([]in.Option,int64,error){
+ p.depth++
+ if p.depth>1 {p.f.t.Fatal("recursive candidate entry accepted")}
+ q:=in.Request{Code:def.Code,PermissionCode:action,ScopeVersion:1,Intent:"INTENT_CREATE",PageSize:1}
+ _,err:=p.f.service.Manage(c,next(p.f.admin),"ListScopeOptions",q)
+ expect(p.f.t,err,"FORBIDDEN");p.blocked++
+ _,err=p.f.service.Authenticate(c,p.f.admin,"GetMe","")
+ expect(p.f.t,err,"FORBIDDEN");p.blocked++
+ err=p.f.service.Execute(c,d.UserSubject(p.f.u.ID),1,actionRPC,false,func(in.View,in.Plan)error{p.f.t.Fatal("callback entered");return nil})
+ expect(p.f.t,err,"FORBIDDEN");p.blocked++
+ return p.boundaryStore.Options(c,v,s,action,def,term,page,size)
+}
+func TestReviewD07(t *testing.T){
+ f,_,runtime:=isolatedCatalog(t)
+ p:=&reviewCandidate{f:f}
+ f.config.Extensions[0].Provider=p; f.service=f.makeService(runtime,redisClient)
+ q:=in.Request{Code:"capacity.item.condition_1",PermissionCode:subjectAction,ScopeVersion:1,Intent:"INTENT_CREATE",PageSize:1}
+ x:=f.manage(f.admin,"ListScopeOptions",q,"")
+ if p.depth!=1||p.blocked!=3||x.Total!=101||len(x.Options)!=1{t.Fatal("candidate recursion protection")}
+ bad:=limitsCatalog()
+ bad.Permissions[0].Dependencies=[]string{bad.Permissions[1].Code}
+ bad.Permissions[1].Dependencies=[]string{bad.Permissions[0].Code}
+ if _,e:=d.Freeze([]d.Extension{bad});e==nil{t.Fatal("cycle accepted")}
+ t.Log("candidate provider could not re-enter Manage, Authenticate or Execute; initial lookup returned 1/101; two-node dependency cycle refused")
+}
+func TestReviewCT08(t *testing.T){
+ str:=func(s string)*string{return &s}
+ yes,no:=true,false
+ known:=make([]d.Option,101)
+ names:=make([]string,101)
+ for i:=range known{names[i]=fmt.Sprintf("v%03d",i);known[i]=d.Option{Value:names[i],Label:names[i]}}
+ vals:=func(n int)*d.Values{return &d.Values{Values:names[:n]}}
+ tests:=[]struct{name string; ok,bad []d.Parameters}{
+ {"NONE",[]d.Parameters{{None:&struct{}{}}},nil},
+ {"IDENTIFIER",[]d.Parameters{{Identifier:str("A")},{Identifier:str(strings.Repeat("甲",128))}},[]d.Parameters{{Identifier:str("")},{Identifier:str(strings.Repeat("甲",129))}}},
+ {"IDENTIFIER_LIST",[]d.Parameters{{IdentifierList:vals(1)},{IdentifierList:vals(100)}},[]d.Parameters{{IdentifierList:vals(0)},{IdentifierList:vals(101)}}},
+ {"STRING",[]d.Parameters{{StringValue:str("A")},{StringValue:str(strings.Repeat("甲",256))}},[]d.Parameters{{StringValue:str("")},{StringValue:str(strings.Repeat("甲",257))}}},
+ {"STRING_LIST",[]d.Parameters{{StringList:vals(1)},{StringList:vals(100)}},[]d.Parameters{{StringList:vals(0)},{StringList:vals(101)}}},
+ {"ENUM",[]d.Parameters{{EnumValue:str(names[0])},{EnumValue:str(names[100])}},[]d.Parameters{{EnumValue:str("")},{EnumValue:str("absent")}}},
+ {"ENUM_LIST",[]d.Parameters{{EnumList:vals(1)},{EnumList:vals(100)}},[]d.Parameters{{EnumList:vals(0)},{EnumList:vals(101)}}},
+ {"NUMBER",[]d.Parameters{{Number:str("-999999999999.999999")},{Number:str("0")},{Number:str("999999999999.999999")}},[]d.Parameters{{Number:str("-1000000000000")},{Number:str("1000000000000")},{Number:str("1.1234567")},{Number:str("1e6")},{Number:str("-0")}}},
+ {"NUMBER_RANGE",[]d.Parameters{{NumberRange:&d.Interval{From:"-999999999999.999999",Until:"999999999999.999999"}},{NumberRange:&d.Interval{From:"0",Until:"0.000001"}}},[]d.Parameters{{NumberRange:&d.Interval{From:"0",Until:"0"}},{NumberRange:&d.Interval{From:"1",Until:"0"}},{NumberRange:&d.Interval{From:"1",Until:"1000000000000"}}}},
+ {"BOOLEAN",[]d.Parameters{{Boolean:&yes},{Boolean:&no}},[]d.Parameters{{StringValue:str("false")}}},
+ {"TIME_RANGE",[]d.Parameters{{TimeRange:&d.Interval{From:"0001-01-01T00:00:00Z",Until:"9999-12-31T23:59:59.999999Z"}},{TimeRange:&d.Interval{From:"2026-01-01T00:00:00Z",Until:"2026-01-01T00:00:00.000001Z"}}},[]d.Parameters{{TimeRange:&d.Interval{From:"0000-01-01T00:00:00Z",Until:"2026-01-01T00:00:00Z"}},{TimeRange:&d.Interval{From:"2026-01-01T00:00:00Z",Until:"2026-01-01T00:00:00.0000001Z"}},{TimeRange:&d.Interval{From:"2026-01-01T00:00:00Z",Until:"2026-01-01T00:00:00Z"}},{TimeRange:&d.Interval{From:"2026-01-02T00:00:00Z",Until:"2026-01-01T00:00:00Z"}}}},
+ }
+ for i,c:=range tests{
+  t.Run(c.name,func(t *testing.T){
+   def:=d.ScopeDefinition{ParameterType:"PARAMETER_TYPE_"+c.name,Options:known}
+   for j,b:=range c.ok{if _,err:=b.Normalize(def);err!=nil{t.Fatalf("legal %d rejected",j)}}
+   failures:=append(c.bad,d.Parameters{},d.Parameters{Boolean:&no,Number:str("0")})
+   for k,o:=range tests{if k!=i{failures=append(failures,o.ok[0])}}
+   for j,b:=range failures{if _,err:=b.Normalize(def);err==nil{t.Fatalf("invalid %d accepted",j)}}
+   t.Logf("legal %d, illegal %d including all 10 incorrect types, empty and multiple",len(c.ok),len(failures))
+  })
+ }
+}

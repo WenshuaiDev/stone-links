@@ -1,0 +1,21 @@
+name: Stone Links
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild and verify
+        run: make verify
+        env:
+          EVIDENCE_DIR: ${{ runner.temp }}/stone-verify
+      - name: Retain sanitized results
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification
+          path: ${{ runner.temp }}/stone-verify
+          retention-days: 7

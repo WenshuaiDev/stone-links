@@ -1,0 +1,17 @@
+stone_requests_total{route="GetMe",status="200"} 2
+stone_duration_seconds_sum{route="GetMe",status="200"} 0.003554
+stone_requests_total{route="GetMe",status="503"} 2
+stone_duration_seconds_sum{route="GetMe",status="503"} 0.522529
+stone_requests_total{route="Login",status="503"} 2
+stone_duration_seconds_sum{route="Login",status="503"} 0.520865
+stone_requests_total{route="GetMe",status="401"} 1
+stone_duration_seconds_sum{route="GetMe",status="401"} 0.001811
+stone_auth_ok_total 2
+stone_auth_denied_total 3
+stone_limit_total 0
+stone_dependency_failures_total 4
+stone_db_open 1
+stone_db_busy 0
+stone_db_wait_total 0
+stone_redis_total 1
+stone_redis_idle 1

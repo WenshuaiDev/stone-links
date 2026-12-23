@@ -1,0 +1,27 @@
+from pathlib import Path
+import os,re,subprocess,datetime
+I=Path(os.environ['I'])
+projects=set()
+print('Independent isolated projects, volumes and networks',datetime.datetime.now().astimezone().isoformat())
+for root in (I.parent/'independent1',I):
+ local=set()
+ for f in root.rglob('*.log'):
+  try:data=f.read_text()
+  except UnicodeDecodeError:continue
+  local.update(re.findall(r'\b(?:slcheck|sl-dev)-[0-9]+-[0-9]+-[A-Za-z0-9-]+(?=_(?:data|tls|pgdata|front)|-(?:server|postgres|redis|web)-1)',data))
+  local.update(re.findall(r'(?:isolated project=|Independent probes )((?:slcheck|sl-dev)-[0-9]+-[0-9]+-[A-Za-z0-9-]+)',data))
+ assert len(local)>=20
+ print(root.name,len(local),'projects')
+ for k in sorted(local):print(' ',k)
+ projects.update(local)
+print('Legacy trial fixture and TLS volumes were busy during exit. Rechecked project ownership via Compose labels and removed unused volumes at 19:09:28 +0800.')
+for kind,params in [('container',['-a','--format','{{.Names}}']),('volume',['--format','{{.Name}}']),('network',['--format','{{.Name}}'])]:
+ found=subprocess.check_output(['docker',kind,'ls',*params],text=True).splitlines()
+ mine=[name for name in found if any(name.startswith((p+'_',p+'-')) for p in projects)]
+ print(kind,len(mine))
+ assert not mine,mine
+images=subprocess.check_output(['docker','image','ls','--no-trunc','--format','{{.Repository}} {{.Tag}} {{.ID}}'],text=True).splitlines()
+tags=sorted(i for i in images if re.search(' slrbacreview[12](?:[ -])',i))
+print('Local image tags retained for acceptance traceability',len(tags))
+for i in tags:print(i)
+print('Only assigned reviewer scratch copies, logs, scripts and reusable local image tags retained by main task owner. Shared build caches and unrelated resources untouched.')

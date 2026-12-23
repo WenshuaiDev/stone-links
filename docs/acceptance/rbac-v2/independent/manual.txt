@@ -1,0 +1,494 @@
+[generate]
+sha256:bd0291447f11bc2c09673a84575ca8bf120a3fdfd4ee657dedf20b8fdae85bc7
+[check-generated]
+sha256:bf494098d2f2fcc2a7d83eaba549e156283eabc72997e3ed1785fd585e798341
+G03 two reproducible generations, Go and TS trees match
+sha256:6e6f12457932cd08bf0df2daa6aa8ea9c25ca989df7165bc9a0f5bbf723ba830
+diff -ru expected/server/gen/common/v1/error.pb.go trial/server/gen/common/v1/error.pb.go
+diff -ru expected/web/src/gen/common/v1/error_pb.ts trial/web/src/gen/common/v1/error_pb.ts
+Only in trial/server/gen: unexpected.go
+Only in expected/web/src/gen/common/v1: error_pb.ts
+api/common/v1/error.proto:53:3:Field "3" with name "message" on message "ApiError" changed type from "string" to "bytes".
+G04 all five negative controls rejected
+[check-generated]
+sha256:dd1d1bc69eae6961af340346b2e2cfc7f742fa3bda5ea87ca2529fd90689ef7c
+sha256:1da0ab006dbb7619d7557080441397ca8bcfbc1168f2fb98ce1a052fcd7fc72a
+[check-generated]
+sha256:fcaf344c0bc21559f1de16b7178c4a64a99ba18c65ad3489c7d297bb48eebf68
+sha256:45429aea7acfec20536771d49af1768f7e33051979cf03b4b6c7abf07b3f341a
+OP01 base generation and independent checks for both packages reproduced
+[dev]
+ Image stone-links-server:slrbacreview2-manual Building
+ Image stone-links-tools:slrbacreview2-manual Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.50kB done
+#1 DONE 0.0s
+
+#2 [server internal] load build definition from server.Dockerfile
+#2 transferring dockerfile: 950B done
+#2 DONE 0.0s
+
+#3 [web internal] load build definition from web.Dockerfile
+#3 transferring dockerfile: 938B done
+#3 DONE 0.0s
+
+#4 [server internal] load metadata for docker.io/library/golang:1.25.5-bookworm
+#4 DONE 0.0s
+
+#5 [web internal] load metadata for docker.io/library/node:22.22.0-bookworm-slim
+#5 DONE 0.0s
+
+#6 [web tools 1/5] FROM docker.io/library/node:22.22.0-bookworm-slim@sha256:dd9d21971ec4395903fa6143c2b9267d048ae01ca6d3ea96f16cb30df6187d94
+#6 resolve docker.io/library/node:22.22.0-bookworm-slim@sha256:dd9d21971ec4395903fa6143c2b9267d048ae01ca6d3ea96f16cb30df6187d94 0.0s done
+#6 DONE 0.0s
+
+#7 [server build 1/9] FROM docker.io/library/golang:1.25.5-bookworm@sha256:d9132cce84391efab786495288756d60e1da215b1f94e87860aeefc3d4c45b6d
+#7 resolve docker.io/library/golang:1.25.5-bookworm@sha256:d9132cce84391efab786495288756d60e1da215b1f94e87860aeefc3d4c45b6d 0.0s done
+#7 DONE 0.0s
+
+#8 [server internal] load build context
+#8 transferring context: 898.78kB 0.0s done
+#8 DONE 0.0s
+
+#9 [web internal] load build context
+#9 transferring context: 109.98kB done
+#9 DONE 0.0s
+
+#10 [web tools 2/5] WORKDIR /workspace/web
+#10 CACHED
+
+#11 [web tools 4/5] COPY web/package.json web/pnpm-lock.yaml ./
+#11 CACHED
+
+#12 [web tools 3/5] RUN npm install -g pnpm@10.24.0
+#12 CACHED
+
+#13 [web tools 5/5] RUN --mount=type=cache,target=/pnpm/store pnpm install --frozen-lockfile --store-dir=/pnpm/store
+#13 CACHED
+
+#14 [server build 9/9] RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build     CGO_ENABLED=0 go build -mod=readonly -trimpath -ldflags="-s -w" -o /out/server ./cmd/server
+#14 CACHED
+
+#15 [server build 5/9] COPY server/cmd ./cmd
+#15 CACHED
+
+#16 [server build 6/9] COPY server/internal ./internal
+#16 CACHED
+
+#17 [server build 2/9] WORKDIR /src
+#17 CACHED
+
+#18 [server stage-1 1/3] COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
+#18 CACHED
+
+#19 [server stage-1 2/3] COPY --from=build /out/server /server
+#19 CACHED
+
+#20 [server build 3/9] COPY server/go.mod server/go.sum ./
+#20 CACHED
+
+#21 [server build 7/9] COPY server/migrations ./migrations
+#21 CACHED
+
+#22 [server build 8/9] COPY server/gen ./gen
+#22 CACHED
+
+#23 [server build 4/9] RUN --mount=type=cache,target=/go/pkg/mod go mod download
+#23 CACHED
+
+#24 [server stage-1 3/3] COPY deploy/password-deny-v1.txt /etc/stone/password-deny-v1.txt
+#24 CACHED
+
+#25 [server] exporting to image
+#25 exporting layers done
+#25 exporting manifest sha256:43d50459e81f11e65165897d3f318977f16e5223e34112d77d67c40a7cf258cd done
+#25 exporting config sha256:ff91abf63fc972cd914f8c408ef6dcb40a96b1185e786b22c74ea2b675eefb58 0.0s done
+#25 exporting attestation manifest sha256:736301a076fd2b2884785395084fa3a47d4b6bebab01acc52b1b52a091603573 0.0s done
+#25 exporting manifest list sha256:7592b2913ca8dbca9a5c466b694064a4fa56f8aa0730fc4f633b4798006390fb 0.0s done
+#25 naming to docker.io/library/stone-links-server:slrbacreview2-manual 0.0s done
+#25 unpacking to docker.io/library/stone-links-server:slrbacreview2-manual done
+#25 DONE 0.1s
+
+#26 [web] exporting to image
+#26 exporting layers done
+#26 exporting manifest sha256:191109a7860d6b740d1e6198f0a2b22080e12b9dbb5d56ef22f9f42182fad39e done
+#26 exporting config sha256:12b935b38621e799f0ccda0733a046a8e95d2ba4f3a44cf68ee9e87cbd30399e 0.0s done
+#26 exporting attestation manifest sha256:56527caeb2975b37f5359c6b3ba6d6896e7f00108141982c7a6299b16a56e991 0.0s done
+#26 exporting manifest list sha256:8a9849a221dfe9b5c68a138d18d6eed36340f3e571cf675a93876a82f3bb3ee2 0.0s done
+#26 naming to docker.io/library/stone-links-tools:slrbacreview2-manual done
+#26 unpacking to docker.io/library/stone-links-tools:slrbacreview2-manual done
+#26 DONE 0.2s
+
+#27 [server] resolving provenance for metadata file
+#27 DONE 0.1s
+
+#28 [web] resolving provenance for metadata file
+#28 DONE 0.1s
+ Image stone-links-server:slrbacreview2-manual Built
+ Image stone-links-tools:slrbacreview2-manual Built
+ Network sl-dev-1797937079-79163-review_data Creating
+ Volume sl-dev-1797937079-79163-review_pgdata Creating
+ Volume sl-dev-1797937079-79163-review_pgdata Created
+ Network sl-dev-1797937079-79163-review_data Created
+ Container sl-dev-1797937079-79163-review-postgres-1 Creating
+ Container sl-dev-1797937079-79163-review-redis-1 Creating
+ Container sl-dev-1797937079-79163-review-redis-1 Created
+ Container sl-dev-1797937079-79163-review-postgres-1 Created
+ Container sl-dev-1797937079-79163-review-redis-1 Starting
+ Container sl-dev-1797937079-79163-review-postgres-1 Starting
+ Container sl-dev-1797937079-79163-review-redis-1 Started
+ Container sl-dev-1797937079-79163-review-postgres-1 Started
+ Container sl-dev-1797937079-79163-review-postgres-1 Waiting
+ Container sl-dev-1797937079-79163-review-redis-1 Waiting
+ Container sl-dev-1797937079-79163-review-redis-1 Healthy
+ Container sl-dev-1797937079-79163-review-postgres-1 Healthy
+ Container sl-dev-1797937079-79163-review-migrate-run-56a178b9fb3a Creating
+ Container sl-dev-1797937079-79163-review-migrate-run-56a178b9fb3a Created
+migration applied=3
+ Container sl-dev-1797937079-79163-review-redis-1 Running
+ Container sl-dev-1797937079-79163-review-postgres-1 Running
+ Network sl-dev-1797937079-79163-review_front Creating
+ Network sl-dev-1797937079-79163-review_front Created
+ Container sl-dev-1797937079-79163-review-server-1 Creating
+ Container sl-dev-1797937079-79163-review-server-1 Created
+ Container sl-dev-1797937079-79163-review-web-1 Creating
+ Container sl-dev-1797937079-79163-review-web-1 Created
+ Container sl-dev-1797937079-79163-review-postgres-1 Waiting
+ Container sl-dev-1797937079-79163-review-redis-1 Waiting
+ Container sl-dev-1797937079-79163-review-redis-1 Healthy
+ Container sl-dev-1797937079-79163-review-postgres-1 Healthy
+ Container sl-dev-1797937079-79163-review-server-1 Starting
+ Container sl-dev-1797937079-79163-review-server-1 Started
+ Container sl-dev-1797937079-79163-review-web-1 Starting
+ Container sl-dev-1797937079-79163-review-web-1 Started
+ Container sl-dev-1797937079-79163-review-server-run-78f803ab19ce Creating
+ Container sl-dev-1797937079-79163-review-server-run-78f803ab19ce Created
+users=0 available_admins=0
+ready  http://127.0.0.1:37163
+[status]
+NAME                                        IMAGE                                     COMMAND                  SERVICE    CREATED         STATUS                   PORTS
+sl-dev-1797937079-79163-review-postgres-1   postgres:17.7-alpine                      "docker-entrypoint.s…"   postgres   4 seconds ago   Up 3 seconds (healthy)   5432/tcp
+sl-dev-1797937079-79163-review-redis-1      redis:7.4.7-alpine                        "docker-entrypoint.s…"   redis      4 seconds ago   Up 3 seconds (healthy)   6379/tcp
+sl-dev-1797937079-79163-review-server-1     stone-links-server:slrbacreview2-manual   "/server serve"          server     1 second ago    Up 1 second
+sl-dev-1797937079-79163-review-web-1        stone-links-tools:slrbacreview2-manual    "docker-entrypoint.s…"   web        1 second ago    Up 1 second              127.0.0.1:37163->5173/tcp
+ Container sl-dev-1797937079-79163-review-server-run-c3b7d83f7f29 Creating
+ Container sl-dev-1797937079-79163-review-server-run-c3b7d83f7f29 Created
+users=0 available_admins=0
+[bootstrap-admin]
+ Container sl-dev-1797937079-79163-review-server-run-8184f9fbc71e Creating
+ Container sl-dev-1797937079-79163-review-server-run-8184f9fbc71e Created
+account_id=cf183a33-1778-480d-a6cc-811211adbc60 request_id=a1421d0d-406d-4603-a33e-bdde0199157c
+[bootstrap-admin]
+ Container sl-dev-1797937079-79163-review-server-run-9c993e02e024 Creating
+ Container sl-dev-1797937079-79163-review-server-run-9c993e02e024 Created
+stone-links: INVALID_USER_STATE request_id=18fcf327-a538-4cf2-9969-dd0189eef868
+make: *** [bootstrap-admin] Error 1
+[recover-admin]
+ Container sl-dev-1797937079-79163-review-server-run-4a2fa7f633db Creating
+ Container sl-dev-1797937079-79163-review-server-run-4a2fa7f633db Created
+stone-links: INVALID_ARGUMENT request_id=2a5563b1-53c0-4bec-804b-fa4c4deccb92
+make: *** [recover-admin] Error 1
+[recover-admin]
+ Container sl-dev-1797937079-79163-review-server-run-bdb003a0811b Creating
+ Container sl-dev-1797937079-79163-review-server-run-bdb003a0811b Created
+account_id=cf183a33-1778-480d-a6cc-811211adbc60 request_id=9e053a17-da94-4547-a44c-5cde827ffe1d
+[status]
+NAME                                        IMAGE                                     COMMAND                  SERVICE    CREATED         STATUS                   PORTS
+sl-dev-1797937079-79163-review-postgres-1   postgres:17.7-alpine                      "docker-entrypoint.s…"   postgres   8 seconds ago   Up 6 seconds (healthy)   5432/tcp
+sl-dev-1797937079-79163-review-redis-1      redis:7.4.7-alpine                        "docker-entrypoint.s…"   redis      8 seconds ago   Up 7 seconds (healthy)   6379/tcp
+sl-dev-1797937079-79163-review-server-1     stone-links-server:slrbacreview2-manual   "/server serve"          server     5 seconds ago   Up 4 seconds
+sl-dev-1797937079-79163-review-web-1        stone-links-tools:slrbacreview2-manual    "docker-entrypoint.s…"   web        5 seconds ago   Up 4 seconds             127.0.0.1:37163->5173/tcp
+ Container sl-dev-1797937079-79163-review-server-run-aaa32169137e Creating
+ Container sl-dev-1797937079-79163-review-server-run-aaa32169137e Created
+users=1 available_admins=1
+[down]
+ Container sl-dev-1797937079-79163-review-web-1 Stopping
+ Container sl-dev-1797937079-79163-review-web-1 Stopped
+ Container sl-dev-1797937079-79163-review-web-1 Removing
+ Container sl-dev-1797937079-79163-review-web-1 Removed
+ Container sl-dev-1797937079-79163-review-server-1 Stopping
+ Container sl-dev-1797937079-79163-review-server-1 Stopped
+ Container sl-dev-1797937079-79163-review-server-1 Removing
+ Container sl-dev-1797937079-79163-review-server-1 Removed
+ Container sl-dev-1797937079-79163-review-postgres-1 Stopping
+ Container sl-dev-1797937079-79163-review-redis-1 Stopping
+ Container sl-dev-1797937079-79163-review-redis-1 Stopped
+ Container sl-dev-1797937079-79163-review-redis-1 Removing
+ Container sl-dev-1797937079-79163-review-postgres-1 Stopped
+ Container sl-dev-1797937079-79163-review-postgres-1 Removing
+ Container sl-dev-1797937079-79163-review-redis-1 Removed
+ Container sl-dev-1797937079-79163-review-postgres-1 Removed
+ Network sl-dev-1797937079-79163-review_front Removing
+ Network sl-dev-1797937079-79163-review_data Removing
+ Network sl-dev-1797937079-79163-review_data Removed
+ Network sl-dev-1797937079-79163-review_front Removed
+[migrate]
+ Image stone-links-server:slrbacreview2-manual Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 696B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from server.Dockerfile
+#2 transferring dockerfile: 950B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/golang:1.25.5-bookworm
+#3 DONE 0.0s
+
+#4 [internal] load build context
+#4 transferring context: 7.25kB done
+#4 DONE 0.0s
+
+#5 [build 1/9] FROM docker.io/library/golang:1.25.5-bookworm@sha256:d9132cce84391efab786495288756d60e1da215b1f94e87860aeefc3d4c45b6d
+#5 resolve docker.io/library/golang:1.25.5-bookworm@sha256:d9132cce84391efab786495288756d60e1da215b1f94e87860aeefc3d4c45b6d 0.0s done
+#5 DONE 0.0s
+
+#6 [build 7/9] COPY server/migrations ./migrations
+#6 CACHED
+
+#7 [build 5/9] COPY server/cmd ./cmd
+#7 CACHED
+
+#8 [build 9/9] RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build     CGO_ENABLED=0 go build -mod=readonly -trimpath -ldflags="-s -w" -o /out/server ./cmd/server
+#8 CACHED
+
+#9 [stage-1 2/3] COPY --from=build /out/server /server
+#9 CACHED
+
+#10 [build 4/9] RUN --mount=type=cache,target=/go/pkg/mod go mod download
+#10 CACHED
+
+#11 [build 3/9] COPY server/go.mod server/go.sum ./
+#11 CACHED
+
+#12 [build 8/9] COPY server/gen ./gen
+#12 CACHED
+
+#13 [build 6/9] COPY server/internal ./internal
+#13 CACHED
+
+#14 [stage-1 1/3] COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
+#14 CACHED
+
+#15 [build 2/9] WORKDIR /src
+#15 CACHED
+
+#16 [stage-1 3/3] COPY deploy/password-deny-v1.txt /etc/stone/password-deny-v1.txt
+#16 CACHED
+
+#17 exporting to image
+#17 exporting layers done
+#17 exporting manifest sha256:43d50459e81f11e65165897d3f318977f16e5223e34112d77d67c40a7cf258cd done
+#17 exporting config sha256:ff91abf63fc972cd914f8c408ef6dcb40a96b1185e786b22c74ea2b675eefb58 done
+#17 exporting attestation manifest sha256:e9b4f3f2beb8eb85062cf4fcac65560d3172edc067f7b6c9f5ac23facc2b522c done
+#17 exporting manifest list sha256:11eae01a56bd222c4f31ed267646d520b9d30fd18c4e0eb6388ee05d45e1ec58 done
+#17 naming to docker.io/library/stone-links-server:slrbacreview2-manual done
+#17 unpacking to docker.io/library/stone-links-server:slrbacreview2-manual done
+#17 DONE 0.0s
+
+#18 resolving provenance for metadata file
+#18 DONE 0.0s
+ Image stone-links-server:slrbacreview2-manual Built
+ Network sl-dev-1797937079-79163-review_data Creating
+ Network sl-dev-1797937079-79163-review_data Created
+ Container sl-dev-1797937079-79163-review-redis-1 Creating
+ Container sl-dev-1797937079-79163-review-postgres-1 Creating
+ Container sl-dev-1797937079-79163-review-postgres-1 Created
+ Container sl-dev-1797937079-79163-review-redis-1 Created
+ Container sl-dev-1797937079-79163-review-redis-1 Starting
+ Container sl-dev-1797937079-79163-review-postgres-1 Starting
+ Container sl-dev-1797937079-79163-review-redis-1 Started
+ Container sl-dev-1797937079-79163-review-postgres-1 Started
+ Container sl-dev-1797937079-79163-review-postgres-1 Waiting
+ Container sl-dev-1797937079-79163-review-redis-1 Waiting
+ Container sl-dev-1797937079-79163-review-postgres-1 Healthy
+ Container sl-dev-1797937079-79163-review-redis-1 Healthy
+ Container sl-dev-1797937079-79163-review-migrate-run-dc413f9cca6e Creating
+ Container sl-dev-1797937079-79163-review-migrate-run-dc413f9cca6e Created
+migration applied=0
+[dev]
+ Image stone-links-server:slrbacreview2-manual Building
+ Image stone-links-tools:slrbacreview2-manual Building
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.50kB done
+#1 DONE 0.0s
+
+#2 [web internal] load build definition from web.Dockerfile
+#2 transferring dockerfile: 938B done
+#2 DONE 0.0s
+
+#3 [server internal] load build definition from server.Dockerfile
+#3 transferring dockerfile: 950B done
+#3 DONE 0.0s
+
+#4 [server internal] load metadata for docker.io/library/golang:1.25.5-bookworm
+#4 DONE 0.0s
+
+#5 [web internal] load metadata for docker.io/library/node:22.22.0-bookworm-slim
+#5 DONE 0.0s
+
+#6 [server internal] load build context
+#6 transferring context: 7.25kB 0.0s done
+#6 DONE 0.0s
+
+#7 [server build 1/9] FROM docker.io/library/golang:1.25.5-bookworm@sha256:d9132cce84391efab786495288756d60e1da215b1f94e87860aeefc3d4c45b6d
+#7 resolve docker.io/library/golang:1.25.5-bookworm@sha256:d9132cce84391efab786495288756d60e1da215b1f94e87860aeefc3d4c45b6d 0.0s done
+#7 DONE 0.0s
+
+#8 [web tools 1/5] FROM docker.io/library/node:22.22.0-bookworm-slim@sha256:dd9d21971ec4395903fa6143c2b9267d048ae01ca6d3ea96f16cb30df6187d94
+#8 resolve docker.io/library/node:22.22.0-bookworm-slim@sha256:dd9d21971ec4395903fa6143c2b9267d048ae01ca6d3ea96f16cb30df6187d94 0.0s done
+#8 DONE 0.0s
+
+#9 [web internal] load build context
+#9 transferring context: 100B done
+#9 DONE 0.0s
+
+#10 [server build 2/9] WORKDIR /src
+#10 CACHED
+
+#11 [server stage-1 2/3] COPY --from=build /out/server /server
+#11 CACHED
+
+#12 [server build 3/9] COPY server/go.mod server/go.sum ./
+#12 CACHED
+
+#13 [server build 5/9] COPY server/cmd ./cmd
+#13 CACHED
+
+#14 [server build 4/9] RUN --mount=type=cache,target=/go/pkg/mod go mod download
+#14 CACHED
+
+#15 [server build 6/9] COPY server/internal ./internal
+#15 CACHED
+
+#16 [server stage-1 1/3] COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/
+#16 CACHED
+
+#17 [server build 9/9] RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build     CGO_ENABLED=0 go build -mod=readonly -trimpath -ldflags="-s -w" -o /out/server ./cmd/server
+#17 CACHED
+
+#18 [server build 8/9] COPY server/gen ./gen
+#18 CACHED
+
+#19 [server build 7/9] COPY server/migrations ./migrations
+#19 CACHED
+
+#20 [server stage-1 3/3] COPY deploy/password-deny-v1.txt /etc/stone/password-deny-v1.txt
+#20 CACHED
+
+#21 [web tools 3/5] RUN npm install -g pnpm@10.24.0
+#21 CACHED
+
+#22 [web tools 2/5] WORKDIR /workspace/web
+#22 CACHED
+
+#23 [web tools 4/5] COPY web/package.json web/pnpm-lock.yaml ./
+#23 CACHED
+
+#24 [web tools 5/5] RUN --mount=type=cache,target=/pnpm/store pnpm install --frozen-lockfile --store-dir=/pnpm/store
+#24 CACHED
+
+#25 [server] exporting to image
+#25 exporting layers done
+#25 exporting manifest sha256:43d50459e81f11e65165897d3f318977f16e5223e34112d77d67c40a7cf258cd done
+#25 exporting config sha256:ff91abf63fc972cd914f8c408ef6dcb40a96b1185e786b22c74ea2b675eefb58 done
+#25 exporting attestation manifest sha256:072e24de5626211f84503920469b516d0a6b42e2fbfc5e8f13256973ba90e634 0.0s done
+#25 exporting manifest list sha256:2a801d87981bd22c6178a2ca855aa5bc6ae0a65bf277fa808d9e3bfb87d94cd3 0.0s done
+#25 naming to docker.io/library/stone-links-server:slrbacreview2-manual done
+#25 unpacking to docker.io/library/stone-links-server:slrbacreview2-manual done
+#25 DONE 0.1s
+
+#26 [web] exporting to image
+#26 ...
+
+#27 [server] resolving provenance for metadata file
+#27 DONE 0.0s
+
+#26 [web] exporting to image
+#26 exporting layers 0.0s done
+#26 exporting manifest sha256:191109a7860d6b740d1e6198f0a2b22080e12b9dbb5d56ef22f9f42182fad39e done
+#26 exporting config sha256:12b935b38621e799f0ccda0733a046a8e95d2ba4f3a44cf68ee9e87cbd30399e done
+#26 exporting attestation manifest sha256:ab48b7473296be845320e1757dde373f52f6dc27d5ec5fee1005d5843fce1be5 0.0s done
+#26 exporting manifest list sha256:618779ab81ccd8ee255ce7660df61f4bbc9e10d694d1decafc8e031bdd294776 0.0s done
+#26 naming to docker.io/library/stone-links-tools:slrbacreview2-manual done
+#26 unpacking to docker.io/library/stone-links-tools:slrbacreview2-manual done
+#26 DONE 0.1s
+
+#28 [web] resolving provenance for metadata file
+#28 DONE 0.0s
+ Image stone-links-server:slrbacreview2-manual Built
+ Image stone-links-tools:slrbacreview2-manual Built
+ Container sl-dev-1797937079-79163-review-postgres-1 Running
+ Container sl-dev-1797937079-79163-review-redis-1 Running
+ Container sl-dev-1797937079-79163-review-postgres-1 Waiting
+ Container sl-dev-1797937079-79163-review-redis-1 Waiting
+ Container sl-dev-1797937079-79163-review-redis-1 Healthy
+ Container sl-dev-1797937079-79163-review-postgres-1 Healthy
+ Container sl-dev-1797937079-79163-review-migrate-run-b73382a87bf7 Creating
+ Container sl-dev-1797937079-79163-review-migrate-run-b73382a87bf7 Created
+migration applied=0
+ Container sl-dev-1797937079-79163-review-postgres-1 Running
+ Container sl-dev-1797937079-79163-review-redis-1 Running
+ Network sl-dev-1797937079-79163-review_front Creating
+ Network sl-dev-1797937079-79163-review_front Created
+ Container sl-dev-1797937079-79163-review-server-1 Creating
+ Container sl-dev-1797937079-79163-review-server-1 Created
+ Container sl-dev-1797937079-79163-review-web-1 Creating
+ Container sl-dev-1797937079-79163-review-web-1 Created
+ Container sl-dev-1797937079-79163-review-postgres-1 Waiting
+ Container sl-dev-1797937079-79163-review-redis-1 Waiting
+ Container sl-dev-1797937079-79163-review-redis-1 Healthy
+ Container sl-dev-1797937079-79163-review-postgres-1 Healthy
+ Container sl-dev-1797937079-79163-review-server-1 Starting
+ Container sl-dev-1797937079-79163-review-server-1 Started
+ Container sl-dev-1797937079-79163-review-web-1 Starting
+ Container sl-dev-1797937079-79163-review-web-1 Started
+ Container sl-dev-1797937079-79163-review-server-run-e34865302618 Creating
+ Container sl-dev-1797937079-79163-review-server-run-e34865302618 Created
+users=1 available_admins=1
+ready  http://127.0.0.1:37163
+[cleanup]
+ Container sl-dev-1797937079-79163-review-server-run-ef0bbc9c4415 Creating
+ Container sl-dev-1797937079-79163-review-server-run-ef0bbc9c4415 Created
+cleaned=0
+[status]
+NAME                                        IMAGE                                     COMMAND                  SERVICE    CREATED         STATUS                   PORTS
+sl-dev-1797937079-79163-review-postgres-1   postgres:17.7-alpine                      "docker-entrypoint.s…"   postgres   7 seconds ago   Up 6 seconds (healthy)   5432/tcp
+sl-dev-1797937079-79163-review-redis-1      redis:7.4.7-alpine                        "docker-entrypoint.s…"   redis      7 seconds ago   Up 6 seconds (healthy)   6379/tcp
+sl-dev-1797937079-79163-review-server-1     stone-links-server:slrbacreview2-manual   "/server serve"          server     2 seconds ago   Up 1 second
+sl-dev-1797937079-79163-review-web-1        stone-links-tools:slrbacreview2-manual    "docker-entrypoint.s…"   web        2 seconds ago   Up 1 second              127.0.0.1:37163->5173/tcp
+ Container sl-dev-1797937079-79163-review-server-run-8e1e22b6be9e Creating
+ Container sl-dev-1797937079-79163-review-server-run-8e1e22b6be9e Created
+users=1 available_admins=1
+[down]
+ Container sl-dev-1797937079-79163-review-web-1 Stopping
+ Container sl-dev-1797937079-79163-review-web-1 Stopped
+ Container sl-dev-1797937079-79163-review-web-1 Removing
+ Container sl-dev-1797937079-79163-review-web-1 Removed
+ Container sl-dev-1797937079-79163-review-server-1 Stopping
+ Container sl-dev-1797937079-79163-review-server-1 Stopped
+ Container sl-dev-1797937079-79163-review-server-1 Removing
+ Container sl-dev-1797937079-79163-review-server-1 Removed
+ Container sl-dev-1797937079-79163-review-postgres-1 Stopping
+ Container sl-dev-1797937079-79163-review-redis-1 Stopping
+ Container sl-dev-1797937079-79163-review-postgres-1 Stopped
+ Container sl-dev-1797937079-79163-review-postgres-1 Removing
+ Container sl-dev-1797937079-79163-review-redis-1 Stopped
+ Container sl-dev-1797937079-79163-review-redis-1 Removing
+ Container sl-dev-1797937079-79163-review-postgres-1 Removed
+ Container sl-dev-1797937079-79163-review-redis-1 Removed
+ Network sl-dev-1797937079-79163-review_data Removing
+ Network sl-dev-1797937079-79163-review_front Removing
+ Network sl-dev-1797937079-79163-review_data Removed
+ Network sl-dev-1797937079-79163-review_front Removed
+OP01 OP06 D0 recovery, rejected duplicate and target mismatch, down and restart persisted versions 2/2
+ Volume sl-dev-1797937079-79163-review_app-secrets Removing
+ Volume sl-dev-1797937079-79163-review_pgdata Removing
+ Volume sl-dev-1797937079-79163-review_catalog-secrets Removing
+ Volume sl-dev-1797937079-79163-review_database-secrets Removing
+ Volume sl-dev-1797937079-79163-review_owner-secrets Removing
+ Volume sl-dev-1797937079-79163-review_app-secrets Removed
+ Volume sl-dev-1797937079-79163-review_pgdata Removed
+ Volume sl-dev-1797937079-79163-review_catalog-secrets Removed
+ Volume sl-dev-1797937079-79163-review_database-secrets Removed
+ Volume sl-dev-1797937079-79163-review_owner-secrets Removed

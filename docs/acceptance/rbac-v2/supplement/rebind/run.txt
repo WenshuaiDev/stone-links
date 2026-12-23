@@ -1,0 +1,108 @@
+ Network slcheck-1797937804-88230-rebind_data Creating
+ Volume slcheck-1797937804-88230-rebind_pgdata Creating
+ Volume slcheck-1797937804-88230-rebind_pgdata Created
+ Network slcheck-1797937804-88230-rebind_data Created
+ Container slcheck-1797937804-88230-rebind-redis-1 Creating
+ Container slcheck-1797937804-88230-rebind-postgres-1 Creating
+ Container slcheck-1797937804-88230-rebind-redis-1 Created
+ Container slcheck-1797937804-88230-rebind-postgres-1 Created
+ Container slcheck-1797937804-88230-rebind-redis-1 Starting
+ Container slcheck-1797937804-88230-rebind-postgres-1 Starting
+ Container slcheck-1797937804-88230-rebind-redis-1 Started
+ Container slcheck-1797937804-88230-rebind-postgres-1 Started
+ Container slcheck-1797937804-88230-rebind-redis-1 Waiting
+ Container slcheck-1797937804-88230-rebind-postgres-1 Waiting
+ Container slcheck-1797937804-88230-rebind-redis-1 Healthy
+ Container slcheck-1797937804-88230-rebind-postgres-1 Healthy
+ Container slcheck-1797937804-88230-rebind-migrate-run-4c75003e68c2 Creating
+ Container slcheck-1797937804-88230-rebind-migrate-run-4c75003e68c2 Created
+migration applied=3
+ Network slcheck-1797937804-88230-rebind_front Creating
+ Network slcheck-1797937804-88230-rebind_front Created
+ Container slcheck-1797937804-88230-rebind-server-run-3b0b43a50196 Creating
+ Container slcheck-1797937804-88230-rebind-server-run-3b0b43a50196 Created
+account_id=d6f83fc3-08ba-4b60-b503-9d4d2daa3be5 request_id=dae22a9a-f5d4-40e8-9cb3-729107c0ecc8
+ Container slcheck-1797937804-88230-rebind-catalog-run-51cae00fcd54 Creating
+ Container slcheck-1797937804-88230-rebind-catalog-run-51cae00fcd54 Created
+ Container slcheck-1797937804-88230-rebind-redis-1 Running
+ Container slcheck-1797937804-88230-rebind-postgres-1 Running
+ Container slcheck-1797937804-88230-rebind-server-1 Creating
+ Container slcheck-1797937804-88230-rebind-server-1 Created
+ Container slcheck-1797937804-88230-rebind-web-1 Creating
+ Container slcheck-1797937804-88230-rebind-web-1 Created
+ Container slcheck-1797937804-88230-rebind-postgres-1 Waiting
+ Container slcheck-1797937804-88230-rebind-redis-1 Waiting
+ Container slcheck-1797937804-88230-rebind-redis-1 Healthy
+ Container slcheck-1797937804-88230-rebind-postgres-1 Healthy
+ Container slcheck-1797937804-88230-rebind-server-1 Starting
+ Container slcheck-1797937804-88230-rebind-server-1 Started
+ Container slcheck-1797937804-88230-rebind-web-1 Starting
+ Container slcheck-1797937804-88230-rebind-web-1 Started
+ Container slcheck-1797937804-88230-rebind-harness-run-02b6ddb2f76b Creating
+ Container slcheck-1797937804-88230-rebind-harness-run-02b6ddb2f76b Created
+ Container slcheck-1797937804-88230-rebind-web-1 Stopping
+ Container slcheck-1797937804-88230-rebind-web-1 Stopped
+ Container slcheck-1797937804-88230-rebind-server-1 Stopping
+ Container slcheck-1797937804-88230-rebind-server-1 Stopped
+ Container slcheck-1797937804-88230-rebind-catalog-run-66b312cb6003 Creating
+ Container slcheck-1797937804-88230-rebind-catalog-run-66b312cb6003 Created
+NOTICE:  drop cascades to 2 other objects
+DETAIL:  drop cascades to table sample_a.facts
+drop cascades to table sample_a.records
+NOTICE:  drop cascades to 2 other objects
+DETAIL:  drop cascades to table sample_b.facts
+drop cascades to table sample_b.entries
+NOTICE:  drop cascades to 3 other objects
+DETAIL:  drop cascades to table fixture_apps.identities
+drop cascades to table fixture_apps.steps
+drop cascades to table fixture_apps.events
+ Container slcheck-1797937804-88230-rebind-postgres-1 Running
+ Container slcheck-1797937804-88230-rebind-redis-1 Running
+ Container slcheck-1797937804-88230-rebind-server-1 Recreate
+ Container slcheck-1797937804-88230-rebind-server-1 Recreated
+ Container slcheck-1797937804-88230-rebind-web-1 Recreate
+ Container slcheck-1797937804-88230-rebind-web-1 Recreated
+ Container slcheck-1797937804-88230-rebind-redis-1 Waiting
+ Container slcheck-1797937804-88230-rebind-postgres-1 Waiting
+ Container slcheck-1797937804-88230-rebind-redis-1 Healthy
+ Container slcheck-1797937804-88230-rebind-postgres-1 Healthy
+ Container slcheck-1797937804-88230-rebind-server-1 Starting
+ Container slcheck-1797937804-88230-rebind-server-1 Started
+ Container slcheck-1797937804-88230-rebind-web-1 Starting
+ Container slcheck-1797937804-88230-rebind-web-1 Started
+ Container slcheck-1797937804-88230-rebind-harness-run-12159e5638ef Creating
+ Container slcheck-1797937804-88230-rebind-harness-run-12159e5638ef Created
+ Container slcheck-1797937804-88230-rebind-web-1 Stopping
+ Container slcheck-1797937804-88230-rebind-web-1 Stopped
+ Container slcheck-1797937804-88230-rebind-web-1 Removing
+ Container slcheck-1797937804-88230-rebind-web-1 Removed
+ Container slcheck-1797937804-88230-rebind-server-1 Stopping
+ Container slcheck-1797937804-88230-rebind-server-1 Stopped
+ Container slcheck-1797937804-88230-rebind-server-1 Removing
+ Container slcheck-1797937804-88230-rebind-server-1 Removed
+ Container slcheck-1797937804-88230-rebind-redis-1 Stopping
+ Container slcheck-1797937804-88230-rebind-postgres-1 Stopping
+ Container slcheck-1797937804-88230-rebind-postgres-1 Stopped
+ Container slcheck-1797937804-88230-rebind-postgres-1 Removing
+ Container slcheck-1797937804-88230-rebind-redis-1 Stopped
+ Container slcheck-1797937804-88230-rebind-redis-1 Removing
+ Container slcheck-1797937804-88230-rebind-postgres-1 Removed
+ Container slcheck-1797937804-88230-rebind-redis-1 Removed
+ Volume slcheck-1797937804-88230-rebind_owner-secrets Removing
+ Network slcheck-1797937804-88230-rebind_front Removing
+ Network slcheck-1797937804-88230-rebind_data Removing
+ Volume slcheck-1797937804-88230-rebind_database-secrets Removing
+ Volume slcheck-1797937804-88230-rebind_fixtures Removing
+ Volume slcheck-1797937804-88230-rebind_tls Removing
+ Volume slcheck-1797937804-88230-rebind_app-secrets Removing
+ Volume slcheck-1797937804-88230-rebind_pgdata Removing
+ Volume slcheck-1797937804-88230-rebind_catalog-secrets Removing
+ Volume slcheck-1797937804-88230-rebind_app-secrets Removed
+ Volume slcheck-1797937804-88230-rebind_owner-secrets Removed
+ Volume slcheck-1797937804-88230-rebind_catalog-secrets Removed
+ Volume slcheck-1797937804-88230-rebind_database-secrets Removed
+ Volume slcheck-1797937804-88230-rebind_tls Removed
+ Volume slcheck-1797937804-88230-rebind_fixtures Removed
+ Volume slcheck-1797937804-88230-rebind_pgdata Removed
+ Network slcheck-1797937804-88230-rebind_front Removed
+ Network slcheck-1797937804-88230-rebind_data Removed

@@ -1,0 +1,62 @@
+#!/bin/sh
+set -eu
+: "${I:?isolated root}"
+unset COMPOSE_FILE COMPOSE_PROFILES COMPOSE_PROJECT_NAME WEB_PORT LOCAL_HTTP LOG_LEVEL TRUSTED_PROXY
+unset VITE_SITE_NAME VITE_SITE_TITLE VITE_SITE_ICON VITE_SITE_BACKGROUND VITE_SITE_PRIMARY
+unset DEPLOY_FILE DEPLOY_PROJECT SITE_ID COOKIE_NAME STONE_ENV STONE_DB SITE_ORIGIN
+unset SESSION_IDLE SESSION_ABSOLUTE TOKEN_TTL HASH_CONCURRENCY HASH_WAIT IP_WINDOW IP_LIMIT FAILURE_WINDOW FAILURE_LIMIT
+unset DB_POOL REDIS_POOL REDIS_TIMEOUT DB_LOCK_TIMEOUT API_TIMEOUT
+export STONE_TAG=slrbacreview2-manual
+export EVIDENCE_DIR="$I/extra-results"
+cd "$I"
+test ! -e manual
+cp -R source manual
+cd manual
+make generate
+make check-generated
+for fixture in a b; do
+ GEN_FIXTURE=$fixture make check-generated
+done
+diff -qr ../source .
+echo "OP01 base generation and independent checks for both packages reproduced"
+export DEV_PROJECT="sl-dev-$(date +%s)-$$-review"
+export WEB_PORT=$((37000+$$%1000))
+dc(){
+ docker compose --env-file /dev/null -p "$DEV_PROJECT" -f compose.yaml -f deploy/dev.yaml "$@"
+}
+for volume in pgdata app-secrets owner-secrets catalog-secrets database-secrets;do
+ if docker volume inspect "${DEV_PROJECT}_$volume" >/dev/null 2>&1;then exit 1;fi
+done
+test -z "$(dc ps -aq)" || exit 1
+finish(){
+ rc=$?
+ trap - EXIT
+ dc --profile maintenance down -v --remove-orphans || rc=1
+ exit "$rc"
+}
+trap finish EXIT
+trap 'exit 2' HUP INT TERM
+safepipe(){ docker run --rm --network none golang:1.25.5-bookworm openssl rand -hex 24; }
+query(){ dc exec -T postgres psql -XqAt -U postgres -d stone -v ON_ERROR_STOP=1 -c "$1"; }
+make dev
+make status
+test "$(query 'select count(*) from users')" = 0
+safepipe | make bootstrap-admin ADMIN_USERNAME=ops.review ADMIN_NAME=值班维护员
+id=$(query 'select id from users')
+test -n "$id"
+test "$(query 'select count(*) from users')" = 1
+if safepipe | make bootstrap-admin ADMIN_USERNAME=ops.review2 ADMIN_NAME=重复维护员;then exit 1;fi
+if safepipe | make recover-admin CONFIRM_ENV=development ADMIN_ID="$id" CONFIRM_ID=00000000-0000-0000-0000-000000000001 REASON=independent-trial;then exit 1;fi
+test "$(query 'select version,auth_version from users')" = '1|1'
+safepipe | make recover-admin CONFIRM_ENV=development ADMIN_ID="$id" CONFIRM_ID="$id" REASON=independent-trial
+test "$(query 'select version,auth_version from users')" = '2|2'
+make status
+make down
+make migrate
+make dev
+test "$(query 'select id from users')" = "$id"
+test "$(query 'select version,auth_version from users')" = '2|2'
+make cleanup
+make status
+make down
+echo "OP01 OP06 D0 recovery, rejected duplicate and target mismatch, down and restart persisted versions 2/2"

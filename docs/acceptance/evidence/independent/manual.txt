@@ -1,0 +1,32 @@
+review project=slrev-doc-1797932546-36757 port=47357
+[dev]
+migration applied=1
+users=0 available_admins=0
+ready  http://127.0.0.1:47357
+[status]
+users=0 available_admins=0
+[migrate]
+migration applied=0
+[bootstrap-admin]
+account_id=ad5a75bf-3b1d-42cc-879e-9cc8ad88eb55 request_id=4d743872-a96a-4ded-8f6c-a05061157bbf
+[bootstrap-admin]
+stone-links: INVALID_USER_STATE request_id=9a6036ae-a0e0-4d42-9d2e-c1a0c7a09da6
+make: *** [bootstrap-admin] Error 1
+[migrate]
+migration applied=0
+[down]
+[dev]
+migration applied=0
+users=1 available_admins=1
+ready  http://127.0.0.1:47357
+PASS G01 G06 post-restart identity and audit unchanged, one guard, migration=1
+[status]
+users=1 available_admins=1
+[recover-admin]
+account_id=ad5a75bf-3b1d-42cc-879e-9cc8ad88eb55 request_id=03e699b2-f024-4fc9-925e-9d32410df854
+[status]
+users=1 available_admins=1
+[cleanup]
+cleaned=0
+[down]
+PASS A01 A02 F09 controlled stdin, repeated bootstrap rejected, recovery version 2/2, cleanup and shutdown

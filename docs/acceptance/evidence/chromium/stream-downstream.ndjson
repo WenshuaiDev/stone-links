@@ -1,0 +1,9 @@
+{"method":"POST","route":"/api/v1/users"}
+{"method":"PATCH","route":"/api/v1/users/1acf3e60-7df8-4993-82d6-e49430c3ad4d"}
+{"method":"POST","route":"/api/v1/users/1acf3e60-7df8-4993-82d6-e49430c3ad4d/reset-password"}
+{"method":"POST","route":"/api/v1/users/1acf3e60-7df8-4993-82d6-e49430c3ad4d/revoke-sessions"}
+{"method":"POST","route":"/api/v1/users"}
+{"method":"PATCH","route":"/api/v1/users/bbb8140f-cc93-4a7c-912e-cfd722d5a1a0"}
+{"method":"POST","route":"/api/v1/users/bbb8140f-cc93-4a7c-912e-cfd722d5a1a0/reset-password"}
+{"method":"POST","route":"/api/v1/users/bbb8140f-cc93-4a7c-912e-cfd722d5a1a0/revoke-sessions"}
+{"method":"POST","route":"/api/v1/auth/logout"}

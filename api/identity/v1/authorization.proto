@@ -1,0 +1,310 @@
+syntax = "proto3";
+
+package identity.v1;
+
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+import "identity/v1/grant.proto";
+import "identity/v1/permission.proto";
+import "identity/v1/role.proto";
+import "identity/v1/scope.proto";
+import "identity/v1/user.proto";
+
+option go_package = "stone-links/server/gen/identity/v1;identityv1";
+
+enum Decision {
+  DECISION_UNSPECIFIED = 0;
+  DECISION_DENY = 1;
+  DECISION_ALLOW_ALL = 2;
+  DECISION_RESTRICTED = 3;
+}
+
+enum InspectionDecision {
+  INSPECTION_DECISION_UNSPECIFIED = 0;
+  INSPECTION_DECISION_DENY = 1;
+  INSPECTION_DECISION_ALLOW = 2;
+}
+
+enum ChangeOperation {
+  CHANGE_OPERATION_UNSPECIFIED = 0;
+  CHANGE_OPERATION_CREATE_USER = 1;
+  CHANGE_OPERATION_ENABLE_USER = 2;
+  CHANGE_OPERATION_SET_PLATFORM_ADMIN = 3;
+  CHANGE_OPERATION_SET_ROLE_PERMISSIONS = 4;
+  CHANGE_OPERATION_ENABLE_ROLE = 5;
+  CHANGE_OPERATION_DISABLE_ROLE = 6;
+  CHANGE_OPERATION_DELETE_ROLE = 7;
+  CHANGE_OPERATION_CREATE_GRANT = 8;
+  CHANGE_OPERATION_BATCH_CREATE_GRANTS = 9;
+  CHANGE_OPERATION_REPLACE_GRANT = 10;
+  CHANGE_OPERATION_SUSPEND_GRANT = 11;
+  CHANGE_OPERATION_RESUME_GRANT = 12;
+  CHANGE_OPERATION_REVOKE_GRANT = 13;
+  CHANGE_OPERATION_BATCH_REVOKE_GRANTS = 14;
+}
+
+message AccessSource {
+  RoleRef role = 1;
+  optional string grant_id = 2;
+  optional google.protobuf.Timestamp valid_from = 3;
+  optional google.protobuf.Timestamp valid_until = 4;
+  repeated string group_ids = 5;
+}
+
+message AccessGroup {
+  string id = 1;
+  string grant_id = 2;
+  repeated Condition conditions = 3;
+  repeated string dependencies = 4;
+  string description = 5;
+}
+
+message AccessAction {
+  string code = 1;
+  string domain = 2;
+  Decision decision = 3;
+  repeated AccessGroup groups = 4;
+  repeated AccessSource sources = 5;
+  repeated string limitations = 6;
+}
+
+message EffectiveAccess {
+  SubjectSummary subject = 1;
+  google.protobuf.Timestamp as_of = 2;
+  int64 authorization_version = 3;
+  string access_revision = 4;
+  optional google.protobuf.Timestamp next_change_at = 5;
+  repeated AccessAction actions = 6;
+}
+
+message TargetRef {
+  string domain = 1;
+  string id = 2;
+}
+
+message ContextValue {
+  string name = 1;
+  Parameters value = 2;
+}
+
+message Inspection {
+  google.protobuf.Timestamp as_of = 1;
+  InspectionDecision decision = 2;
+  repeated string reason_codes = 3;
+  repeated AccessSource matched_sources = 4;
+  repeated string failed_conditions = 5;
+  string access_revision = 6;
+}
+
+message Preview {
+  string preview_token = 1;
+  google.protobuf.Timestamp expires_at = 2;
+  int64 authorization_version = 3;
+  repeated string added = 4;
+  repeated string removed = 5;
+  int64 affected_subjects = 6;
+  int64 affected_grants = 7;
+  optional int64 affected_objects = 8;
+  repeated string warnings = 9;
+  repeated string requires_rebind = 10;
+}
+
+message PreviewCreateUser {
+  string username = 1;
+  string display_name = 2;
+  InitialIdentity initial_identity = 3;
+  optional string email = 4;
+  optional string phone = 5;
+  string reason = 6;
+}
+
+message PreviewEnableUserChange {
+  int64 expected_version = 1;
+}
+
+message PreviewEnableUser {
+  string id = 1;
+  PreviewEnableUserChange change = 2;
+}
+
+message PreviewSetPlatformAdminChange {
+  int64 expected_version = 1;
+  bool enabled = 2;
+  string reason = 3;
+}
+
+message PreviewSetPlatformAdmin {
+  string id = 1;
+  PreviewSetPlatformAdminChange change = 2;
+}
+
+message PreviewSetRolePermissionsChange {
+  int64 expected_version = 1;
+  repeated string permission_codes = 2;
+  string reason = 3;
+}
+
+message PreviewSetRolePermissions {
+  string id = 1;
+  PreviewSetRolePermissionsChange change = 2;
+}
+
+message PreviewEnableRoleChange {
+  int64 expected_version = 1;
+  string reason = 2;
+}
+
+message PreviewEnableRole {
+  string id = 1;
+  PreviewEnableRoleChange change = 2;
+}
+
+message PreviewDisableRoleChange {
+  int64 expected_version = 1;
+  string reason = 2;
+}
+
+message PreviewDisableRole {
+  string id = 1;
+  PreviewDisableRoleChange change = 2;
+}
+
+message PreviewDeleteRoleChange {
+  int64 expected_version = 1;
+  string reason = 2;
+}
+
+message PreviewDeleteRole {
+  string id = 1;
+  PreviewDeleteRoleChange change = 2;
+}
+
+message PreviewCreateGrant {
+  SubjectRef subject = 1;
+  GrantDraft draft = 2;
+  string reason = 3;
+}
+
+message PreviewBatchCreateGrants {
+  repeated SubjectRef subjects = 1;
+  GrantDraft draft = 2;
+  string reason = 3;
+}
+
+message PreviewReplaceGrantChange {
+  int64 expected_version = 1;
+  GrantDraft draft = 2;
+  string reason = 3;
+}
+
+message PreviewReplaceGrant {
+  string id = 1;
+  PreviewReplaceGrantChange change = 2;
+}
+
+message PreviewSuspendGrantChange {
+  int64 expected_version = 1;
+  string reason = 2;
+}
+
+message PreviewSuspendGrant {
+  string id = 1;
+  PreviewSuspendGrantChange change = 2;
+}
+
+message PreviewResumeGrantChange {
+  int64 expected_version = 1;
+  string reason = 2;
+}
+
+message PreviewResumeGrant {
+  string id = 1;
+  PreviewResumeGrantChange change = 2;
+}
+
+message PreviewRevokeGrantChange {
+  int64 expected_version = 1;
+  string reason = 2;
+}
+
+message PreviewRevokeGrant {
+  string id = 1;
+  PreviewRevokeGrantChange change = 2;
+}
+
+message PreviewBatchRevokeGrants {
+  repeated GrantVersion items = 1;
+  string reason = 2;
+}
+
+message PreviewChangeRequest {
+  ChangeOperation operation = 1;
+  oneof input {
+    PreviewCreateUser create_user = 2;
+    PreviewEnableUser enable_user = 3;
+    PreviewSetPlatformAdmin set_platform_admin = 4;
+    PreviewSetRolePermissions set_role_permissions = 5;
+    PreviewEnableRole enable_role = 6;
+    PreviewDisableRole disable_role = 7;
+    PreviewDeleteRole delete_role = 8;
+    PreviewCreateGrant create_grant = 9;
+    PreviewBatchCreateGrants batch_create_grants = 10;
+    PreviewReplaceGrant replace_grant = 11;
+    PreviewSuspendGrant suspend_grant = 12;
+    PreviewResumeGrant resume_grant = 13;
+    PreviewRevokeGrant revoke_grant = 14;
+    PreviewBatchRevokeGrants batch_revoke_grants = 15;
+  }
+}
+
+message PreviewChangeResponse {
+  Preview preview = 1;
+}
+
+service AuthorizationService {
+  rpc PreviewChange(PreviewChangeRequest) returns (PreviewChangeResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/authorization/preview"
+      body: "*"
+    };
+  }
+  rpc GetMyPermissions(GetMyPermissionsRequest) returns (GetMyPermissionsResponse) {
+    option (google.api.http) = {get: "/api/v1/auth/my-permissions"};
+  }
+  rpc GetEffectivePermissions(GetEffectivePermissionsRequest) returns (GetEffectivePermissionsResponse) {
+    option (google.api.http) = {get: "/api/v1/authorization/effective-permissions"};
+  }
+  rpc InspectAccess(InspectAccessRequest) returns (InspectAccessResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/authorization/inspect"
+      body: "*"
+    };
+  }
+}
+
+message GetMyPermissionsRequest {}
+
+message GetMyPermissionsResponse {
+  EffectiveAccess access = 1;
+}
+
+message GetEffectivePermissionsRequest {
+  SubjectKind kind = 1;
+  string issuer = 2;
+  string subject_id = 3;
+}
+
+message GetEffectivePermissionsResponse {
+  EffectiveAccess access = 1;
+}
+
+message InspectAccessRequest {
+  SubjectRef subject = 1;
+  string permission_code = 2;
+  optional TargetRef target_ref = 3;
+  repeated ContextValue context = 4;
+}
+
+message InspectAccessResponse {
+  Inspection inspection = 1;
+}

@@ -1,0 +1,1409 @@
+ Network slcheck-1797936840-75425-integration_front Creating
+ Network slcheck-1797936840-75425-integration_front Created
+ Container slcheck-1797936840-75425-integration-integration-run-68faf07df69b Creating
+ Container slcheck-1797936840-75425-integration-integration-run-68faf07df69b Created
+=== RUN   TestA01BootstrapRace
+--- PASS: TestA01BootstrapRace (0.14s)
+=== RUN   TestA02Recovery
+--- PASS: TestA02Recovery (0.16s)
+=== RUN   TestA03PasswordPolicyAllEntries
+=== RUN   TestA03PasswordPolicyAllEntries/14
+=== RUN   TestA03PasswordPolicyAllEntries/15
+=== RUN   TestA03PasswordPolicyAllEntries/128
+=== RUN   TestA03PasswordPolicyAllEntries/129
+=== RUN   TestA03PasswordPolicyAllEntries/NFC
+=== RUN   TestA03PasswordPolicyAllEntries/spaces
+=== RUN   TestA03PasswordPolicyAllEntries/blank
+=== RUN   TestA03PasswordPolicyAllEntries/deny
+=== RUN   TestA03PasswordPolicyAllEntries/username
+--- PASS: TestA03PasswordPolicyAllEntries (2.33s)
+    --- PASS: TestA03PasswordPolicyAllEntries/14 (0.19s)
+    --- PASS: TestA03PasswordPolicyAllEntries/15 (0.35s)
+    --- PASS: TestA03PasswordPolicyAllEntries/128 (0.33s)
+    --- PASS: TestA03PasswordPolicyAllEntries/129 (0.19s)
+    --- PASS: TestA03PasswordPolicyAllEntries/NFC (0.34s)
+    --- PASS: TestA03PasswordPolicyAllEntries/spaces (0.36s)
+    --- PASS: TestA03PasswordPolicyAllEntries/blank (0.19s)
+    --- PASS: TestA03PasswordPolicyAllEntries/deny (0.18s)
+    --- PASS: TestA03PasswordPolicyAllEntries/username (0.21s)
+=== RUN   TestA04A05A09A10SessionsAndEvents
+--- PASS: TestA04A05A09A10SessionsAndEvents (0.22s)
+=== RUN   TestA06A08LoginWindow
+    auth_test.go:232: A08 correct=map[INVALID_CREDENTIALS:5 RATE_LIMITED:5] TTL=15m0s
+--- PASS: TestA06A08LoginWindow (0.47s)
+=== RUN   TestA07IPQuotas
+--- PASS: TestA07IPQuotas (1.51s)
+=== RUN   TestA11A12ChangePassword
+--- PASS: TestA11A12ChangePassword (0.37s)
+=== RUN   TestA13A14SessionBoundaries
+    auth_test.go:339: elapsed=1799s refreshed TTL=30m0s
+    auth_test.go:352: absolute remaining TTL=999ms
+--- PASS: TestA13A14SessionBoundaries (1.11s)
+=== RUN   TestS07S08S12SecretBoundaries
+--- PASS: TestS07S08S12SecretBoundaries (0.09s)
+=== RUN   TestA13RealShortIdleAndMissingExpiry
+    auth_test.go:400: scaled idle=250ms absolute=4s observed TTL=249ms
+--- PASS: TestA13RealShortIdleAndMissingExpiry (0.33s)
+=== RUN   TestS12AuditTrail
+    auth_test.go:419: BootstrapAdmin request=77e9bd53-e608-480d-b85e-eae994af57b6 operation=44d8fa58-dcfe-4c32-8958-a4a0002bcb2a result=SUCCESS version=0/1
+    auth_test.go:423: RecoverAdmin request=23403873-e93b-406c-9f21-f16224f76a90 operation=7ad31b22-21a7-4e6a-9bc8-1feae0d8302f result=SUCCESS version=1/2
+    auth_test.go:427: Login request=8d7e52d9-010d-413e-9745-17655e6eccd3 operation=16d28e3c-c560-40db-ba6d-0aee056f12ec result=FAILURE version=0/0
+    auth_test.go:431: Login request=12d64903-9d25-4083-bfd8-a29af403be40 operation=32238f70-0877-45fe-8914-0924caf09f90 result=SUCCESS version=0/0
+    auth_test.go:436: CreateUser request=1625ed36-f9f8-43a3-8d45-14a7492e005b operation=f8ee0779-27b5-4b34-9769-388c457c7d90 result=SUCCESS version=0/1
+    auth_test.go:439: SetPassword request=48fb62ee-d997-424d-9572-344423bed301 operation=43a21e36-ddf3-4473-b91d-c658412c8f42 result=SUCCESS version=1/2
+    auth_test.go:443: ChangePassword request=f9287970-ff8d-4426-a73c-0d21f14bae31 operation=f9a40428-61ac-4165-bdf5-3413be71db5d result=SUCCESS version=2/3
+    auth_test.go:447: SetPlatformAdmin request=5c8aa4df-f974-45a2-b3f5-811a61df8e63 operation=53fcb151-1fbe-4c25-bab7-f52f7be101e4 result=SUCCESS version=3/4
+    auth_test.go:451: RevokeUserSessions request=faba8941-8d54-498a-a7ef-cb0e772936ab operation=83f7ecfd-b7c0-4b62-be2a-e838c2bf12d5 result=SUCCESS version=4/5
+    auth_test.go:455: ResetPassword request=15b43f8d-38a0-40a4-af47-abc0e462b7b8 operation=e296cb97-2c74-40c0-9d16-bb21c69012e5 result=SUCCESS version=5/6
+    auth_test.go:459: DisableUser request=7d86a282-8ad4-4604-86eb-ddd6f156d7d9 operation=c99e34b8-851a-4e81-9bf9-18b55ce60b4c result=SUCCESS version=6/7
+    auth_test.go:464: EnableUser request=5aaabb24-e394-4058-a3bb-9d617e2f066c operation=dc6de142-fbc5-4104-ba15-199478fa92ef result=FAILURE version=0/0
+    auth_test.go:467: Logout request=0a752ce3-8e2f-445e-8777-77e044ddc8d7 operation=75a8a436-43fd-4523-8e5e-4bf0ac872490 result=SUCCESS version=0/0
+--- PASS: TestS12AuditTrail (0.23s)
+=== RUN   TestSC11SC12RestrictedCollectionConsumers
+    authorization_collections_test.go:41: CreateRole request=f4fba50d-1a9e-4430-8e0d-529a5b509aef client=11fe09c7-3c5e-443d-8fda-4a5c470f199c result=SUCCESS
+    authorization_collections_test.go:41: PreviewChange request=59d646de-1e35-4b8a-97ad-6fce2bfb909c client=eceb3a5b-65da-4f6a-809e-be926d3c6493 result=SUCCESS
+    authorization_collections_test.go:41: SetRolePermissions request=75529cfd-77a9-4c99-b2b2-0ea92a5e3086 client=82f5df8e-4e02-48ec-8709-d5b8a2092c44 result=SUCCESS
+    authorization_collections_test.go:42: CreateRole request=978b621e-1c0a-44f6-89e3-2a0f8a2e3528 client=e521498e-e4f4-44ab-ae34-9dcab74f2d53 result=SUCCESS
+    authorization_collections_test.go:42: PreviewChange request=2dd401aa-f4b6-43d6-992e-813bde7ccd23 client=742ac22f-1840-43c4-9882-588bedd5fb8f result=SUCCESS
+    authorization_collections_test.go:42: SetRolePermissions request=156eca61-6a6f-40da-8366-919894d8912c client=c40e184a-e650-4652-bff1-eef88cb0da72 result=SUCCESS
+    authorization_collections_test.go:43: PreviewChange request=5188c996-d2cb-49d9-942f-598f8eaf3232 client=ddc9b1ab-ff4a-410e-8ea9-2a00401737b7 result=SUCCESS
+    authorization_collections_test.go:43: CreateGrant request=6d07f461-191b-4317-8e08-196d5e0fca87 client=16701f27-3d31-448c-9746-290c07dc748b result=SUCCESS
+    authorization_collections_test.go:44: PreviewChange request=5d27eb6b-5699-42ac-a308-15d16996abe6 client=41e505c8-6067-46ec-aeb6-f9278c946748 result=SUCCESS
+    authorization_collections_test.go:44: CreateGrant request=57cfc42f-f604-4cd0-b7c3-8496e8233081 client=9951ed45-7a09-4f29-ba36-ee9c3d19ac60 result=SUCCESS
+    authorization_collections_test.go:45: InspectAccess request=70dacebd-11c5-47b7-88f8-f5e2749b4267 client=35487889-7e9c-4c74-a530-c4c1d7c9597e result=SUCCESS
+    authorization_collections_test.go:82: SC11 SC12 list=001,002,003
+    authorization_collections_test.go:82: SC11 SC12 suggest=001,002,003
+    authorization_collections_test.go:82: SC11 SC12 selector=002
+    authorization_collections_test.go:95: SC11 SC12 groups=0=1,1=2 sources=[b850819f-2b88-4d4c-b778-d80aba2b0229 9efb2d8c-d6bf-46ca-8631-4265507c70ae] empty-plan=FORBIDDEN hidden=absent
+    authorization_collections_test.go:125: SC12 write [001,002] forbidden, persisted=0, absent=0, authorized [001] persisted=1
+--- PASS: TestSC11SC12RestrictedCollectionConsumers (0.24s)
+=== RUN   TestR39AX07GrantDifferencesAndRemainingSources
+    authorization_impact_test.go:43: CreateRole request=5f4bffc9-114a-4410-820e-2432492abfdc client=b8d94ab9-777e-4137-88c1-f3d780e6bede result=SUCCESS
+    authorization_impact_test.go:43: PreviewChange request=1babf322-391c-4b37-ba6f-95b45cb702c7 client=f6b6a7a9-0cc0-40cc-971d-0b16f722309f result=SUCCESS
+    authorization_impact_test.go:43: SetRolePermissions request=b9e44d24-9266-41ff-8af9-1af6039869f1 client=dd30cf73-fc86-465f-84b5-73ac62be00fe result=SUCCESS
+    authorization_impact_test.go:44: CreateRole request=c7891d26-4124-46ec-9543-ff7ee8ffb388 client=a098c5ca-f147-4e72-b1ac-5914ff0e09f4 result=SUCCESS
+    authorization_impact_test.go:44: PreviewChange request=b5591285-ace6-4e5d-b1d1-2948d635e603 client=206d293c-ab94-43d5-a8f0-6d7fc05c7412 result=SUCCESS
+    authorization_impact_test.go:44: SetRolePermissions request=913a78a8-5b8d-40da-a05d-52b1c0b82f38 client=d16b75cd-c632-44b6-9c14-d63df9d0ea62 result=SUCCESS
+    authorization_impact_test.go:48: PreviewChange request=687f56be-5037-44bb-a2eb-b77a60cda203 client=53f934b8-a935-469c-b910-59966e34eb9f result=SUCCESS
+    authorization_impact_test.go:48: CreateGrant request=80422da0-a041-46c1-bb95-7ade36a57925 client=613a0282-f8e4-4416-aa56-6ebf17f8ca94 result=SUCCESS
+    authorization_impact_test.go:49: PreviewChange request=73bf66c0-aa0b-4834-924f-6527f867d5e9 client=40c67674-33a2-4bd5-8729-4303a5fcf499 result=SUCCESS
+    authorization_impact_test.go:49: CreateGrant request=3e998a2e-9d6d-435d-95b3-3d24b61a46c8 client=6009f2fb-a521-47e6-bbea-220850778db6 result=SUCCESS
+    authorization_impact_test.go:50: PreviewChange request=70535ad5-03cc-4471-bc7f-b7e38ec65e65 client=06f6c125-9159-4274-80b4-2717edbdbcbd result=SUCCESS
+    authorization_impact_test.go:50: CreateGrant request=5a027ff2-96e1-4b85-a14a-ba5d09c6f934 client=094aeb07-7348-4ff2-a23c-5fdd8d26a913 result=SUCCESS
+    authorization_impact_test.go:53: PreviewChange request=c7004619-b332-4922-a072-8932809d6552 client=7c553623-9f62-44e4-8e92-011d7c92d693 result=SUCCESS
+    authorization_impact_test.go:58: R39 time-only added=[] removed=[] warnings=有效期变更 · 2026-12-22T10:54:12.641439Z 至 长期 → 2026-12-22T10:54:12.641439Z 至 2026-12-22T11:54:12.649826Z
+        其他有效来源 · identity.user.read · 授权 7de52e48-57f6-418b-83b2-1a176ac3a619 · 范围不同，不覆盖本次指定目标
+        其他有效来源 · identity.user.read · 授权 8fa1666b-0000-4ee5-98c9-32be9bb062f4 · 范围不同，不覆盖本次指定目标
+    authorization_impact_test.go:60: ReplaceGrant request=1f0f053b-14df-4ebb-ac5e-2e1da36512e6 client=0d06ab51-93c0-4181-a56a-8aee8ebedf17 result=SUCCESS
+    authorization_impact_test.go:61: ListAuthorizationAudits request=1b1dffa6-a7a0-4514-b5bf-d5f0a6c38afa client=480fbba9-8ad8-40ff-a920-bf6da9267341 result=SUCCESS
+    authorization_impact_test.go:61: AX07 ReplaceGrant grant=c7a3777d-2254-4841-bcb2-36ffd2b94253 added=[] removed=[] scopeChanged=[]
+    authorization_impact_test.go:67: PreviewChange request=451b2ddd-353e-4f75-9e57-da1318a68be5 client=53bf6a76-b776-42d9-b897-410647f5099b result=SUCCESS
+    authorization_impact_test.go:72: R39 revoke narrow grant 7de52e48-57f6-418b-83b2-1a176ac3a619 warnings=其他有效来源 · identity.user.read · 授权 8fa1666b-0000-4ee5-98c9-32be9bb062f4 · 覆盖本次全部 1 个指定目标
+        其他有效来源 · identity.user.read · 授权 c7a3777d-2254-4841-bcb2-36ffd2b94253 · 范围不同，不覆盖本次指定目标
+    authorization_impact_test.go:74: PreviewChange request=2020181e-e34e-4750-95dc-e9cc147b9821 client=835f4fa7-9e57-4b8c-9de8-34703ce6d059 result=SUCCESS
+    authorization_impact_test.go:78: R39 revoke broad grant 8fa1666b-0000-4ee5-98c9-32be9bb062f4 warnings=其他有效来源 · identity.user.read · 授权 7de52e48-57f6-418b-83b2-1a176ac3a619 · 范围部分重叠，覆盖本次 2 个指定目标中的 1 个
+        其他有效来源 · identity.user.read · 授权 c7a3777d-2254-4841-bcb2-36ffd2b94253 · 范围不同，不覆盖本次指定目标
+        无其他有效来源 · identity.user.update
+    authorization_impact_test.go:81: PreviewChange request=8db409df-bfcd-46d2-ba50-1f4f928727b2 client=178ef4d6-99be-4356-b56f-04af48806ed8 result=SUCCESS
+    authorization_impact_test.go:86: R39 DisableRole warnings=其他有效来源 · identity.user.read · 授权 7de52e48-57f6-418b-83b2-1a176ac3a619 · 范围部分重叠，覆盖本次 2 个指定目标中的 1 个 · 对应原授权 8fa1666b-0000-4ee5-98c9-32be9bb062f4
+        其他有效来源 · identity.user.read · 授权 c7a3777d-2254-4841-bcb2-36ffd2b94253 · 范围不同，不覆盖本次指定目标 · 对应原授权 8fa1666b-0000-4ee5-98c9-32be9bb062f4
+        无其他有效来源 · identity.user.update · 对应原授权 8fa1666b-0000-4ee5-98c9-32be9bb062f4
+    authorization_impact_test.go:81: PreviewChange request=29e5361e-7365-4cb9-a5f3-90ac6730828e client=4c79f112-f4fe-426c-80cb-280af3930b0c result=SUCCESS
+    authorization_impact_test.go:86: R39 SetRolePermissions warnings=其他有效来源 · identity.user.read · 授权 7de52e48-57f6-418b-83b2-1a176ac3a619 · 范围部分重叠，覆盖本次 2 个指定目标中的 1 个 · 对应原授权 8fa1666b-0000-4ee5-98c9-32be9bb062f4
+        其他有效来源 · identity.user.read · 授权 c7a3777d-2254-4841-bcb2-36ffd2b94253 · 范围不同，不覆盖本次指定目标 · 对应原授权 8fa1666b-0000-4ee5-98c9-32be9bb062f4
+        无其他有效来源 · identity.user.update · 对应原授权 8fa1666b-0000-4ee5-98c9-32be9bb062f4
+    authorization_impact_test.go:91: PreviewChange request=f0440a02-c639-4892-b733-221999e82a32 client=c481d29e-7982-46ad-9472-54cfa5928a05 result=SUCCESS
+    authorization_impact_test.go:97: PreviewChange request=dd43e062-ae7f-400e-a80d-282d9c03389b client=a791c7ea-61de-4cb3-9544-7116350eb4b3 result=SUCCESS
+    authorization_impact_test.go:99: ReplaceGrant request=f497256c-3f57-4d53-b301-2151703876c7 client=67af6c98-7713-4f5e-a9d4-68ac6b41d31e result=SUCCESS
+    authorization_impact_test.go:100: RevokeGrant request=d86e6947-f9ea-4ceb-ba23-181de347ce54 client=97421dc1-6949-41e8-84eb-305ee71e8f08 result=PREVIEW_STALE
+    authorization_impact_test.go:102: PreviewChange request=76479365-857e-4c49-b926-8b332fbc7953 client=b011c701-b65d-42dc-a6bd-ae2d81c740b2 result=SUCCESS
+    authorization_impact_test.go:107: R39 batch revoke warnings=其他有效来源 · identity.user.read · 授权 c7a3777d-2254-4841-bcb2-36ffd2b94253 · 范围不同，不覆盖本次指定目标 · 本批第 2 项
+        其他有效来源 · identity.user.read · 授权 c7a3777d-2254-4841-bcb2-36ffd2b94253 · 范围部分重叠，覆盖本次 2 个指定目标中的 1 个 · 本批第 1 项
+        无其他有效来源 · identity.user.update · 本批第 1 项
+        整批同时生效，任一项失败则全部回滚
+    authorization_impact_test.go:109: BatchRevokeGrants request=ba359f47-f309-4d8f-897a-ec554389df36 client=68b55971-5c77-4720-9457-fd17feb90dd7 result=SUCCESS
+    authorization_impact_test.go:110: ListAuthorizationAudits request=be15f2ab-7384-4599-85b5-05e55b211fa8 client=48a46824-16d7-469d-b25a-47671d38a37d result=SUCCESS
+    authorization_impact_test.go:110: AX07 BatchRevokeGrants grant=8fa1666b-0000-4ee5-98c9-32be9bb062f4 added=[] removed=[identity.user.read identity.user.update] scopeChanged=[]
+    authorization_impact_test.go:111: ListAuthorizationAudits request=0c40598f-9ec7-4358-9b04-2d76529dd8d1 client=204f260f-e22a-4016-9ba1-ba678df6c19c result=SUCCESS
+    authorization_impact_test.go:111: AX07 BatchRevokeGrants grant=7de52e48-57f6-418b-83b2-1a176ac3a619 added=[] removed=[identity.user.read] scopeChanged=[]
+--- PASS: TestR39AX07GrantDifferencesAndRemainingSources (0.10s)
+=== RUN   TestR39AX07UnavailableSourcesAndScopeChange
+    authorization_impact_test.go:119: CreateRole request=0a1284f9-07a9-4b59-a7db-5f6835ac5f6a client=07a618a4-3e4d-4e46-8bdb-9ecdc8e0be68 result=SUCCESS
+    authorization_impact_test.go:119: PreviewChange request=8922ffdd-2cfc-4463-a3a6-0cd0be04938e client=54931ff2-021e-47cc-adea-1597a1ab0309 result=SUCCESS
+    authorization_impact_test.go:119: SetRolePermissions request=c11f8c67-2664-4201-bcb4-deb23b380314 client=fdfa24f6-4e41-42a6-bfde-3ab901c5621c result=SUCCESS
+    authorization_impact_test.go:120: CreateRole request=4dafa7d5-1494-4ffa-9938-d02713f9a9f7 client=81602f4a-5529-4d8f-a079-017b3c29c949 result=SUCCESS
+    authorization_impact_test.go:120: PreviewChange request=a08033fa-6a64-4e5d-9383-92fc13df390f client=878b73ad-4204-440e-84c0-d79583c5f603 result=SUCCESS
+    authorization_impact_test.go:120: SetRolePermissions request=7cbe854d-776a-40f3-9f8f-c587f27a2299 client=7e6c3556-cf62-4aec-ac19-e0c4a21fb9a1 result=SUCCESS
+    authorization_impact_test.go:125: PreviewChange request=3f7da5c0-625b-44f2-9ea9-f7054866cea6 client=7e3fde31-f16c-4046-a31d-e39346101887 result=SUCCESS
+    authorization_impact_test.go:125: CreateGrant request=1b4fe198-226c-4ab5-a2bc-c36186471f4f client=18b3bb19-f2e5-44fe-a08c-c21c9844dd6d result=SUCCESS
+    authorization_impact_test.go:126: PreviewChange request=40f79adf-95ad-4164-9da9-fd84360f9862 client=3af3c2e5-ae81-4ebb-9b72-58ecdfc5bd79 result=SUCCESS
+    authorization_impact_test.go:126: CreateGrant request=d979123c-bbf0-48f9-8c94-e1bf180be383 client=6321b910-71e4-4364-993f-d570bd5ec89f result=SUCCESS
+    authorization_impact_test.go:127: PreviewChange request=3ebb5d9a-07b2-477b-8932-77d56c99c8d0 client=bd60c774-1dd5-442d-a8ca-c4a3341480fa result=SUCCESS
+    authorization_impact_test.go:127: SuspendGrant request=e04a9589-14d6-4687-b28c-9dfc481e464a client=d9ca2af6-0105-4549-af6b-0f5340f7992f result=SUCCESS
+    authorization_impact_test.go:128: PreviewChange request=4e8ca7eb-e001-4f12-9a02-7382c652f4e0 client=4d1fdccf-46ea-40d1-9cfa-e5eb1a874879 result=SUCCESS
+    authorization_impact_test.go:128: CreateGrant request=b1192415-efdf-41c1-9c80-6f02a8f57d09 client=f0a02519-ddc5-4003-be31-ccc58f1648ee result=SUCCESS
+    authorization_impact_test.go:129: PreviewChange request=afde5ee8-e9ca-4084-96e4-d650a3633b0a client=e5cb1121-3b3f-4478-89a2-36bcdc69ed53 result=SUCCESS
+    authorization_impact_test.go:129: DisableRole request=db620f5d-9eb1-4bad-b2a7-fae1dcef8726 client=1a2c6410-f66d-4f06-a405-c0c3adb07017 result=SUCCESS
+    authorization_impact_test.go:130: PreviewChange request=939152fe-dc2a-48ff-bdd1-98cdb611378e client=9f902571-18fe-4d80-a68e-fe7fd552d102 result=SUCCESS
+    authorization_impact_test.go:130: CreateGrant request=92094b1e-9799-4c51-beab-42ac1174707a client=d94d0889-db5b-4b91-ab9f-bb86760d6e00 result=SUCCESS
+    authorization_impact_test.go:134: PreviewChange request=256f514f-5df8-4c19-89e1-a6673f0f1376 client=2e30aaa6-4c7e-4192-a43a-03cffa6d1190 result=SUCCESS
+    authorization_impact_test.go:134: CreateGrant request=97dbc037-19ad-481a-b68f-7d00be821a4e client=5652b83d-8b25-4a6a-b890-1871cde29390 result=SUCCESS
+    authorization_impact_test.go:136: PreviewChange request=874fad42-a786-452a-80f1-edbb0c3db754 client=b40202db-5b50-4afd-ab96-919f69221cab result=SUCCESS
+    authorization_impact_test.go:147: ReplaceGrant request=9cac95fb-d03a-4c64-a79c-95b938b02ad5 client=74365765-d734-46d0-8ce0-8c91c5ac957c result=SUCCESS
+    authorization_impact_test.go:148: ListAuthorizationAudits request=6a6e6433-4af5-4be0-a754-ae034ed0ca88 client=91d89b27-4e4a-4fe8-a993-8a086abced79 result=SUCCESS
+    authorization_impact_test.go:148: AX07 ReplaceGrant grant=ff1bb3c0-a60d-4249-98ba-4c7c0b479e81 added=[] removed=[] scopeChanged=[identity.user.read]
+--- PASS: TestR39AX07UnavailableSourcesAndScopeChange (0.08s)
+=== RUN   TestRL07GR04IsolatedQuantityLimits
+    authorization_limits_test.go:191: ListScopeOptions request=b4b2498e-59f3-48cc-8b41-062b79d1d9a2 client=64eaa485-37d5-4769-bf1c-2bc2e14fbc36 result=SUCCESS
+    authorization_limits_test.go:191: ListScopeOptions request=11ab9bad-a0bb-48c0-957c-0fd05c987cca client=1a8e3096-fcbe-44d2-a65b-4830dacd4449 result=SUCCESS
+    authorization_limits_test.go:191: ListScopeOptions request=f0d2e772-77c7-470c-8c10-b08e4a114187 client=64319122-342a-4f3b-b394-e34aa33d432c result=SUCCESS
+    authorization_limits_test.go:196: CreateRole request=f9e28d3f-85c5-416e-aea0-ef0322272e4b client=5fd9f570-ab8e-4c62-8038-baccdbfa17fe result=SUCCESS
+    authorization_limits_test.go:196: PreviewChange request=6faecd0b-6a94-4746-bda4-6f2a06cb090f client=1a29b3b6-9c7c-4137-8ef7-e6c7846022cd result=SUCCESS
+    authorization_limits_test.go:196: SetRolePermissions request=0b2e25fb-5b6b-485c-ae85-eaf495f41e8b client=46140bef-d01d-45cd-a447-9ee0d95bc2a6 result=SUCCESS
+    authorization_limits_test.go:202: PreviewChange request=a195b39c-134d-4533-9bce-c142a49a2fe4 client=02cff699-288d-406a-a8bf-536791e87a53 result=INVALID_ARGUMENT
+    authorization_limits_test.go:205: RL07 installed=101 submitted=100 committed=100 rejected=101
+    authorization_limits_test.go:210: PreviewChange request=65575f51-cf70-48a1-8075-44d8f1e07077 client=098cf195-7a5a-4d4c-9419-a0863378640a result=SUCCESS
+    authorization_limits_test.go:210: CreateGrant request=99337617-313f-4dcb-9ad8-faffc826ad3c client=11dbe18d-3917-45ab-96e2-3faafb5bd82a result=SUCCESS
+    authorization_limits_test.go:226: PreviewChange request=fd9e8955-7435-492e-9c33-54fc8fdb9b99 client=c1302156-7c24-41bf-8cbf-ec889f4c8e79 result=SUCCESS
+    authorization_limits_test.go:226: RevokeGrant request=49d5fd8c-c2fc-42cb-b571-85da58b44e87 client=2edcad61-24cd-439e-b954-be53779043a9 result=SUCCESS
+    authorization_limits_test.go:228: PreviewChange request=c8fc9d03-13d5-4e06-8d94-a130b600c322 client=992d0d22-58c7-4b73-bd5a-3d61f68ac5b0 result=SUCCESS
+    authorization_limits_test.go:228: SetRolePermissions request=cb17f1c1-dc24-4e52-8d7a-8ada7ea357ea client=8aa24bb4-6347-4961-b780-b1f89d02c244 result=SUCCESS
+    authorization_limits_test.go:231: CreateRole request=920ea1ed-28db-4a77-a10a-835ebe6e66fe client=88e0ffe0-0e15-49bf-9b95-5541812c3c44 result=SUCCESS
+    authorization_limits_test.go:231: PreviewChange request=944b1398-cf4e-4925-a320-9afb82ddc51d client=f7a3a6a4-2a5c-4602-9fb9-2ef6c8275158 result=SUCCESS
+    authorization_limits_test.go:231: SetRolePermissions request=be7a4139-4150-4810-88cb-758ae17976a3 client=dea2a5a2-b741-4ea0-b786-df950d6d7c0d result=SUCCESS
+    authorization_limits_test.go:239: GR04 groups=1 conditions=1 values=1 valid=true
+    authorization_limits_test.go:247: PreviewChange request=ee752090-7c3c-4de0-8329-dcb960c3bdd3 client=154c9ea5-6c59-4965-9388-26fcbabd153b result=SUCCESS
+    authorization_limits_test.go:247: CreateGrant request=3d4c37cb-b899-4bf8-ae27-24ec224c3251 client=6298c221-c079-4ad1-b748-7d00dc4f4097 result=SUCCESS
+    authorization_limits_test.go:250: PreviewChange request=5b66fe08-5525-49dd-a36d-424c60f4e73a client=b543ae4f-2b54-4c56-b422-10afb4543207 result=SUCCESS
+    authorization_limits_test.go:250: RevokeGrant request=d25b6b7b-fdf3-4cb4-8740-7c8d1d84b522 client=ebca381d-1a77-4ada-ac9d-8e1580a028c1 result=SUCCESS
+    authorization_limits_test.go:239: GR04 groups=10 conditions=1 values=1 valid=true
+    authorization_limits_test.go:247: PreviewChange request=11a9f9f7-11ea-4156-94e8-be60bb9673f9 client=b3186f4e-001d-4b1d-8529-0d51bd2c0f75 result=SUCCESS
+    authorization_limits_test.go:247: CreateGrant request=c7960910-53ab-41f3-9193-367e9a42e748 client=4b1e6207-9c4e-48b4-a659-710d145ff9ac result=SUCCESS
+    authorization_limits_test.go:250: PreviewChange request=995a7746-d720-46e2-86dc-a87c48956236 client=dde68bfd-b032-4206-ada3-5e834e710f4a result=SUCCESS
+    authorization_limits_test.go:250: RevokeGrant request=8619f1e4-be2a-42e9-a5c4-b6366df13dc2 client=ed6789a1-e224-4c96-b494-4151842035da result=SUCCESS
+    authorization_limits_test.go:239: GR04 groups=11 conditions=1 values=1 valid=false
+    authorization_limits_test.go:243: PreviewChange request=dace48d6-2224-467c-bcba-e7c1b601f181 client=a8580a99-60d4-4cb2-9ad4-5703304f6e50 result=INVALID_ARGUMENT
+    authorization_limits_test.go:239: GR04 groups=1 conditions=8 values=1 valid=true
+    authorization_limits_test.go:247: PreviewChange request=a9212692-5f24-4b4b-931c-c656b9a1ac8b client=8259747a-f32c-4ecf-9dfc-6ec7367eb618 result=SUCCESS
+    authorization_limits_test.go:247: CreateGrant request=eaf6dd4d-5a0d-463e-9eef-50ce1d19a007 client=40036ac9-eddf-484c-b57c-5ad118518000 result=SUCCESS
+    authorization_limits_test.go:250: PreviewChange request=9153ce52-fb98-4450-a0fb-ea8a55074af7 client=db0f95ab-5f3d-4049-b67e-73b77f74300e result=SUCCESS
+    authorization_limits_test.go:250: RevokeGrant request=3763b284-590a-4fdd-a18d-039011e732d3 client=c8ba1aa5-b61d-439a-8b96-5a71859e998c result=SUCCESS
+    authorization_limits_test.go:239: GR04 groups=1 conditions=9 values=1 valid=false
+    authorization_limits_test.go:243: PreviewChange request=9a972812-1af6-4d96-bfde-435cae1ab9fc client=3207dc77-6742-44c3-b84d-d2a053bb57ba result=INVALID_ARGUMENT
+    authorization_limits_test.go:239: GR04 groups=1 conditions=1 values=100 valid=true
+    authorization_limits_test.go:247: PreviewChange request=ace78a36-1b2e-45e8-b597-3939bb669775 client=b1e2dddb-2451-4c35-b97d-e1bb3dfc59af result=SUCCESS
+    authorization_limits_test.go:247: CreateGrant request=d3a30c8a-5eec-4308-ad53-894c18839466 client=65bcea89-22e7-45dd-aa03-6e40724fb2f2 result=SUCCESS
+    authorization_limits_test.go:250: PreviewChange request=57d7f4b5-9683-4073-ad87-ab9d13de9765 client=06e68b93-c784-4534-84b5-8f05b17dceb7 result=SUCCESS
+    authorization_limits_test.go:250: RevokeGrant request=7f387b42-5a3e-4251-b266-b4a9001fe223 client=f1de39c2-cc3f-4a37-99f1-4af4019b127d result=SUCCESS
+    authorization_limits_test.go:239: GR04 groups=1 conditions=1 values=101 valid=false
+    authorization_limits_test.go:243: PreviewChange request=e2435048-dc3e-4bc3-bed2-f2844fd47ee1 client=a24cb095-3cda-489b-afaa-344406186fc9 result=INVALID_ARGUMENT
+    authorization_limits_test.go:239: GR04 groups=0 conditions=1 values=1 valid=false
+    authorization_limits_test.go:243: PreviewChange request=543b54ac-0db0-45a1-88f6-6e89cc5c2c64 client=07c78b42-4a7c-4b9a-b2fc-0f16edefcb53 result=INVALID_ARGUMENT
+    authorization_limits_test.go:239: GR04 groups=1 conditions=0 values=1 valid=false
+    authorization_limits_test.go:243: PreviewChange request=61ef7270-6d85-420e-b8bf-220c8a5732d6 client=e41743c3-4448-4b62-ad7c-af7568ddefec result=INVALID_ARGUMENT
+    authorization_limits_test.go:239: GR04 groups=1 conditions=1 values=0 valid=false
+    authorization_limits_test.go:243: PreviewChange request=4dfccc39-a564-4e30-acf3-18c4326ca4ca client=fb41ac16-d71c-4ee0-9c0f-51efb561be84 result=INVALID_ARGUMENT
+    authorization_limits_test.go:257: PreviewChange request=160049f9-021c-4c8f-90e2-3144c361777b client=a11877dd-2dbd-4cdb-8fbf-1c7001bba253 result=INVALID_ARGUMENT
+    authorization_limits_test.go:273: PreviewChange request=83e1ecb2-39a2-48d3-aabf-ad235b202539 client=a76884aa-f7ac-4337-83f6-3bd792bdd811 result=SUCCESS
+    authorization_limits_test.go:273: CreateGrant request=d2f8fe42-2dd9-4fc9-b016-0facd79141b3 client=0426654e-093a-42d4-873e-5ec6da6cb39f result=SUCCESS
+    authorization_limits_test.go:278: InspectAccess request=421e22be-7f33-4460-a0e6-ec7f42a85fae client=618f2115-e77f-495c-b040-54c9eea0c111 result=SUCCESS
+    authorization_limits_test.go:282: SC10 target=001 decision=INSPECTION_DECISION_DENY
+    authorization_limits_test.go:278: InspectAccess request=215fdea7-f553-446d-bede-6815aa731bea client=24e0fc6b-91e0-4456-8a27-fc69466b72ee result=SUCCESS
+    authorization_limits_test.go:282: SC10 target=002 decision=INSPECTION_DECISION_ALLOW
+    authorization_limits_test.go:292: SC10 driver deadline while locked provider rejected request, no handler executed
+    authorization_limits_test.go:293: PreviewChange request=800afe3f-0ff1-49fb-a3f6-3d375705a87f client=5adcc0b9-0883-4b68-8ef3-e1e8c67c0e50 result=SUCCESS
+    authorization_limits_test.go:293: RevokeGrant request=2a77144f-c86a-4ada-a634-767ce5dbf1dc client=73754738-a347-40af-8d37-7afff98caea1 result=SUCCESS
+    authorization_limits_test.go:294: PreviewChange request=38ef356c-c87e-4f03-b3c3-31d8eafeb981 client=d0f2a77a-6869-4fa2-9108-d2cf59436c4a result=SUCCESS
+    authorization_limits_test.go:294: CreateGrant request=6a2372e3-13a3-4107-be82-3c8ccf86dbdd client=cfc1e747-18fd-441f-b1ad-39c0dded0e89 result=SUCCESS
+    authorization_limits_test.go:296: InspectAccess request=8ca2128d-3bee-4ad0-833d-595e84f8cf67 client=b8d0b41e-ecb4-46d7-a4cd-5153921ff731 result=SUCCESS
+    authorization_limits_test.go:300: AX06 id=001 decision=INSPECTION_DECISION_ALLOW
+    authorization_limits_test.go:305: PreviewChange request=2e9f7e37-3546-4ed7-9b0f-6cc809566407 client=a5d22af6-4645-4b0e-99ee-39f612201170 result=SUCCESS
+    authorization_limits_test.go:305: ReplaceGrant request=9a6a18bc-7e72-4cdc-80ee-0cef677044c2 client=ef8cc473-d81d-48be-a725-7e2af5d20473 result=SUCCESS
+    authorization_limits_test.go:296: InspectAccess request=cb3fff59-f866-406c-b45b-6dfe191de73e client=46a9014a-7a77-4ced-bc6d-ae0a5976e47d result=SUCCESS
+    authorization_limits_test.go:300: AX06 id=001 decision=INSPECTION_DECISION_DENY
+    authorization_limits_test.go:296: InspectAccess request=9055ee28-28b9-4d63-b567-db2d818f00bb client=b83324e3-e848-475c-9ff2-75bdce631662 result=SUCCESS
+    authorization_limits_test.go:300: AX06 id=002 decision=INSPECTION_DECISION_ALLOW
+    authorization_limits_test.go:319: GetGrant request=c96a5017-1385-47f7-a825-2e255183adcc client=3ead903a-025d-4f87-adda-6192d8e01e93 result=SUCCESS
+    authorization_limits_test.go:323: GetRolePermissions request=1b4956a3-aa92-4cba-8366-f66e59064613 client=65e5be68-aca8-4742-9f0d-a0ec779576db result=SUCCESS
+    authorization_limits_test.go:334: PreviewChange request=46240851-e4fa-4e6e-9d74-5afa61735ee0 client=c93eac2a-8f19-4c36-ad45-bb3722268d97 result=SUCCESS
+    authorization_limits_test.go:334: RevokeGrant request=f00572d4-776f-4940-8bea-2f10ddea6d73 client=f2b5ef78-d93c-4977-9c85-7e537dde9888 result=SUCCESS
+    authorization_limits_test.go:335: AX06 GR15 provider removed, historical causes=[ROLE_UNAVAILABLE] visible, execution rejected, revoked
+--- PASS: TestRL07GR04IsolatedQuantityLimits (0.76s)
+=== RUN   TestXC14BatchTransferAndDisable
+    authorization_limits_test.go:340: CreateRole request=c271add7-2ece-4aea-8357-029b1a35fb42 client=995ee04a-e5e3-47ab-9fc2-cfd2c7bc2a29 result=SUCCESS
+    authorization_limits_test.go:340: PreviewChange request=0318b823-7a62-4e13-94ef-633547dc1c39 client=af43039f-e844-44b9-a938-5c7b87a50397 result=SUCCESS
+    authorization_limits_test.go:340: SetRolePermissions request=88455f18-7220-49bc-adb6-d73e597165dc client=26e2fa9d-29e9-49eb-a71c-2891cad4ac16 result=SUCCESS
+    authorization_limits_test.go:342: CreateRole request=01282b88-3c02-4a4f-b1a5-f02ce25456fb client=a2cdaf88-b0b0-41e7-8741-c29704db7e35 result=SUCCESS
+    authorization_limits_test.go:342: PreviewChange request=52741815-4323-4426-925f-993f293c96c4 client=7b914612-50b3-4619-9d31-f6b2f1fa0068 result=SUCCESS
+    authorization_limits_test.go:342: SetRolePermissions request=bcba5da4-8cbc-4df0-a564-1bc4ef0d01a0 client=35d52b1b-c074-4b8a-922c-866984491828 result=SUCCESS
+    authorization_limits_test.go:348: PreviewChange request=8976ce06-ee82-420e-a19e-bcde6889b87b client=7396a15d-f6b7-44e3-99e9-68c5fc5448c3 result=SUCCESS
+    authorization_limits_test.go:348: CreateGrant request=46348eeb-95ea-4e46-b4e1-b8a8ebfaecae client=9911f5a8-8e0a-4c64-804e-b56faaa77a74 result=SUCCESS
+    authorization_limits_test.go:361: PreviewChange request=bcc61dc7-ebbc-48d8-aded-f1cb7e7de11a client=5821764c-efae-410f-bff5-296b77c307d7 result=SUCCESS
+    authorization_limits_test.go:414: round=0 blocked=[176 178 179] order=[transfer batch disable] transfer=SUCCESS batch=PREVIEW_STALE disable=SUCCESS
+    authorization_limits_test.go:348: PreviewChange request=73e5255d-a64f-4db4-b5f1-6442ad569ad4 client=9fa314cc-2637-4562-a811-d08eb3d053c6 result=SUCCESS
+    authorization_limits_test.go:348: CreateGrant request=b9cc1260-b61f-448d-ab71-3b410593675a client=2af0c3b0-b495-4c60-9a98-60702f196833 result=SUCCESS
+    authorization_limits_test.go:361: PreviewChange request=68866432-c052-41c5-ad5a-ef1b503cb7b6 client=e12b9d9d-3a91-4c0e-ad41-7c71d011aeb1 result=SUCCESS
+    authorization_limits_test.go:414: round=1 blocked=[178 176 180] order=[batch transfer disable] transfer=SUCCESS batch=SUCCESS disable=SUCCESS
+    authorization_limits_test.go:348: PreviewChange request=26d45a8a-d9f7-4b22-814d-75e9d47044be client=6a29b804-8bf5-4405-8f31-1654ca7cb658 result=SUCCESS
+    authorization_limits_test.go:348: CreateGrant request=ce8c84e6-e58b-45f5-9ee0-82635957cd54 client=16c13975-96de-4131-9230-f90bcdf489cb result=SUCCESS
+    authorization_limits_test.go:361: PreviewChange request=2e1779d6-4be6-401b-94ce-3ced10acb65e client=00028781-220c-43d4-aab4-f5af96a211f8 result=SUCCESS
+    authorization_limits_test.go:414: round=2 blocked=[176 178 181] order=[disable batch transfer] transfer=SESSION_INVALID batch=PREVIEW_STALE disable=SUCCESS
+    authorization_limits_test.go:348: PreviewChange request=5315d459-4269-4182-9c44-49e70844b802 client=fec50d37-6000-4c47-bd85-3fd70e87f24e result=SUCCESS
+    authorization_limits_test.go:348: CreateGrant request=c945a3ce-6c36-4224-a237-10a221bc5db2 client=cc1a580e-91a7-468f-baf1-fd56d23cb43f result=SUCCESS
+    authorization_limits_test.go:361: PreviewChange request=a0a83239-0710-4881-984b-796c0d317ad0 client=65014233-6311-4920-b234-02de38373d81 result=SUCCESS
+    authorization_limits_test.go:414: round=3 blocked=[178 176 182] order=[disable transfer batch] transfer=SESSION_INVALID batch=PREVIEW_STALE disable=SUCCESS
+    authorization_limits_test.go:348: PreviewChange request=9c082501-0473-4864-a0db-1efd7154732e client=e9f0cd28-0a57-4dcb-aeff-70fecddad8df result=SUCCESS
+    authorization_limits_test.go:348: CreateGrant request=1fc3fd27-65dc-4c6f-96f4-dbb8987b97d4 client=19b4c7ef-6ab5-4795-b4e0-42277aea6624 result=SUCCESS
+    authorization_limits_test.go:361: PreviewChange request=e9eb45c7-7d38-4a39-9993-8244351017d1 client=cc75a330-23f2-449f-bdda-425a03cacef1 result=SUCCESS
+    authorization_limits_test.go:414: round=4 blocked=[176 178 183] order=[transfer batch disable] transfer=SUCCESS batch=PREVIEW_STALE disable=SUCCESS
+    authorization_limits_test.go:348: PreviewChange request=20630147-7b04-4329-b5a3-c6c3c898e8c7 client=b9eef3a9-a33d-4e81-80a4-763bfc3281b4 result=SUCCESS
+    authorization_limits_test.go:348: CreateGrant request=2acf1570-042a-4f3a-9ba1-662f8c7ca455 client=53d1f2ba-0ab9-4b7f-9dda-c0a79f0f4d62 result=SUCCESS
+    authorization_limits_test.go:361: PreviewChange request=43296596-7734-47b7-906f-cbfbeae6d9ff client=cdfd5564-56b3-4810-b021-466d7c536b31 result=SUCCESS
+    authorization_limits_test.go:414: round=5 blocked=[178 176 184] order=[batch transfer disable] transfer=SUCCESS batch=SUCCESS disable=SUCCESS
+    authorization_limits_test.go:348: PreviewChange request=974ef1c2-6e69-4026-b85e-20e9f2c548d4 client=8ebcc8c8-cf26-4bcb-932a-dbf3023252cb result=SUCCESS
+    authorization_limits_test.go:348: CreateGrant request=56c10b58-de9f-4b01-914c-84eaf13117f3 client=886d13f7-2560-4e9e-9c9a-369c99f4fe3d result=SUCCESS
+    authorization_limits_test.go:361: PreviewChange request=dce3ea96-b17e-429f-864a-faafed6ff1da client=d0e9c238-c916-4f5b-a012-4821bba1d296 result=SUCCESS
+    authorization_limits_test.go:414: round=6 blocked=[176 178 185] order=[disable batch transfer] transfer=SESSION_INVALID batch=PREVIEW_STALE disable=SUCCESS
+    authorization_limits_test.go:348: PreviewChange request=b08ee389-89e2-4097-b439-0817a610a798 client=4c29c846-c25d-43dc-93c2-7a99c5b42fac result=SUCCESS
+    authorization_limits_test.go:348: CreateGrant request=1ab51df4-e2ad-480a-8787-64af80b94832 client=0c647c1f-0a43-458b-ae4a-4b3ddf0050e6 result=SUCCESS
+    authorization_limits_test.go:361: PreviewChange request=4007d331-57cd-4814-aae3-fc84255a1d75 client=f0a5daba-2505-45cd-8f73-1fffa339237d result=SUCCESS
+    authorization_limits_test.go:414: round=7 blocked=[178 176 193] order=[disable transfer batch] transfer=SESSION_INVALID batch=PREVIEW_STALE disable=SUCCESS
+    authorization_limits_test.go:348: PreviewChange request=97e0234d-7b56-4464-b990-7f0f519d3830 client=fbccdc26-6131-4b7f-8d2e-ac7e1c2524c0 result=SUCCESS
+    authorization_limits_test.go:348: CreateGrant request=4f4b7308-53b6-4a0f-987b-70d50d1890e6 client=226dff17-caab-4894-ba41-22693afdb298 result=SUCCESS
+    authorization_limits_test.go:361: PreviewChange request=c347cc82-7cfe-4f06-8903-c3bb883b1f12 client=52c183ab-7a26-4cf7-a533-f16483c4d44f result=SUCCESS
+    authorization_limits_test.go:414: round=8 blocked=[176 178 194] order=[transfer batch disable] transfer=SUCCESS batch=PREVIEW_STALE disable=SUCCESS
+    authorization_limits_test.go:348: PreviewChange request=de530714-270a-427b-999c-4b432690f4dd client=73ba26b7-3a76-4937-887f-635f18856c85 result=SUCCESS
+    authorization_limits_test.go:348: CreateGrant request=4e1807d3-0dd8-49ac-b4c0-de6bcf9ab093 client=ac801fcb-780b-45e1-beb9-c20cbd1093ee result=SUCCESS
+    authorization_limits_test.go:361: PreviewChange request=14b39b8b-d9c4-4893-bd5b-3fb1603bbe98 client=7d3baa2b-eefa-4de0-8b53-b68b98568d21 result=SUCCESS
+    authorization_limits_test.go:414: round=9 blocked=[178 176 195] order=[batch transfer disable] transfer=SUCCESS batch=SUCCESS disable=SUCCESS
+    authorization_limits_test.go:348: PreviewChange request=df3a70a7-e75a-4f37-b30b-72b568410aae client=11cd84ef-e5d3-4256-bc49-a35b01cf147c result=SUCCESS
+    authorization_limits_test.go:348: CreateGrant request=369092aa-f4e6-4ac1-b5be-71844a93f557 client=0a4c98f1-ac13-4dff-8d15-a0fe4926e7ba result=SUCCESS
+    authorization_limits_test.go:361: PreviewChange request=ae1f6944-9686-467b-bfb5-5d7e2a2ffc73 client=299bab3b-9de4-46cc-82cf-fe57c2239a42 result=SUCCESS
+    authorization_limits_test.go:414: round=10 blocked=[176 178 196] order=[disable batch transfer] transfer=SESSION_INVALID batch=PREVIEW_STALE disable=SUCCESS
+    authorization_limits_test.go:348: PreviewChange request=70867253-6fa9-465e-9568-65c437a66e88 client=153cec2f-663c-44d0-bb59-3d6aded8c21e result=SUCCESS
+    authorization_limits_test.go:348: CreateGrant request=409c41c1-37b2-4d6a-96d0-f1bf147886a6 client=396c3795-5182-47d0-84b0-3c8161f08b55 result=SUCCESS
+    authorization_limits_test.go:361: PreviewChange request=c94b812c-a8d8-4b51-8851-19eddab888f7 client=bd55ed80-8cd4-42e6-bdd9-4b7d5a29a05e result=SUCCESS
+    authorization_limits_test.go:414: round=11 blocked=[178 176 197] order=[disable transfer batch] transfer=SESSION_INVALID batch=PREVIEW_STALE disable=SUCCESS
+    authorization_limits_test.go:348: PreviewChange request=7757ffdf-c8b4-46b8-830e-09526ea9f645 client=2601c0f0-e890-4016-b471-e9bba9ed44e6 result=SUCCESS
+    authorization_limits_test.go:348: CreateGrant request=05c5f784-9c47-4d69-8014-bd8b989d818a client=b1fb7f57-f8ab-4be0-b152-14327d9ae04a result=SUCCESS
+    authorization_limits_test.go:361: PreviewChange request=7b48ecaf-8e10-4472-9c54-a30d6b0a0321 client=dd3fed2b-c1fd-4d1e-ab9f-ca8a9f7300a1 result=SUCCESS
+    authorization_limits_test.go:414: round=12 blocked=[176 178 198] order=[transfer batch disable] transfer=SUCCESS batch=PREVIEW_STALE disable=SUCCESS
+    authorization_limits_test.go:348: PreviewChange request=463c3b7f-4ee2-4538-912c-14a5eae57264 client=7571df50-767c-492a-8f08-f515f1f46256 result=SUCCESS
+    authorization_limits_test.go:348: CreateGrant request=637d50e4-1797-4465-9b0f-6dc22c46315c client=092bee41-bc60-4cd1-9de6-3d3dfb827d16 result=SUCCESS
+    authorization_limits_test.go:361: PreviewChange request=897585d0-a9a7-4833-a4a6-df29c79dc87d client=ba0d5cea-79ea-4948-8e7e-dec570ff720e result=SUCCESS
+    authorization_limits_test.go:414: round=13 blocked=[178 176 199] order=[batch transfer disable] transfer=SUCCESS batch=SUCCESS disable=SUCCESS
+    authorization_limits_test.go:348: PreviewChange request=7f3345ec-6981-4ba4-ac2c-9613ef9dcbe8 client=db88e799-1474-4f37-8d93-3f7293173e18 result=SUCCESS
+    authorization_limits_test.go:348: CreateGrant request=b2354ede-da32-4c71-a964-b40772682304 client=0fb9b7de-6b64-4917-b27f-d6b75556d2af result=SUCCESS
+    authorization_limits_test.go:361: PreviewChange request=2f84ef78-e8a6-4946-a0fa-e1e212a36e07 client=9791ca9a-7b93-4421-bfc0-bb328e68df5c result=SUCCESS
+    authorization_limits_test.go:414: round=14 blocked=[176 178 200] order=[disable batch transfer] transfer=SESSION_INVALID batch=PREVIEW_STALE disable=SUCCESS
+    authorization_limits_test.go:348: PreviewChange request=4b540ca6-b02a-43ef-bc04-bf3b88caf906 client=7a11e36a-ed26-4a90-b44e-a17a711d33a0 result=SUCCESS
+    authorization_limits_test.go:348: CreateGrant request=cbfa61b2-44a0-4f3b-949c-8591a8471c8b client=41a01b24-097f-433c-a0da-b64d049eaeeb result=SUCCESS
+    authorization_limits_test.go:361: PreviewChange request=5038aac2-c2fa-4f64-9b94-e1ad515b4cca client=78e7035a-dc1e-4dbd-b373-44c2a31f5627 result=SUCCESS
+    authorization_limits_test.go:414: round=15 blocked=[178 176 201] order=[disable transfer batch] transfer=SESSION_INVALID batch=PREVIEW_STALE disable=SUCCESS
+    authorization_limits_test.go:348: PreviewChange request=78e6635a-45af-44b0-a006-1bd145dc3443 client=f44fa0b3-d493-47f4-a1c7-c640cffc32a2 result=SUCCESS
+    authorization_limits_test.go:348: CreateGrant request=fcc618a1-8153-4e83-bf5a-b9a69095c8ed client=232377a9-df01-4348-929b-3c241869d105 result=SUCCESS
+    authorization_limits_test.go:361: PreviewChange request=a3fc7edf-6498-4c69-a1e8-165bc26192a7 client=2961e531-a822-4590-8521-9c5599fd716d result=SUCCESS
+    authorization_limits_test.go:414: round=16 blocked=[176 178 202] order=[transfer batch disable] transfer=SUCCESS batch=PREVIEW_STALE disable=SUCCESS
+    authorization_limits_test.go:348: PreviewChange request=b128aeb4-e449-454c-9eed-fd2eab8c84a3 client=f03166bb-9d66-4988-baa9-c26f6e5ed953 result=SUCCESS
+    authorization_limits_test.go:348: CreateGrant request=9bcbd3d5-994a-49ec-a9f0-a49fd90d9d75 client=b53edaba-d49d-430a-b6ea-b82f5b576822 result=SUCCESS
+    authorization_limits_test.go:361: PreviewChange request=6f0232ff-708c-4bff-9795-51b0f277edc6 client=952254fd-890c-4a64-84aa-1f2df4a41fed result=SUCCESS
+    authorization_limits_test.go:414: round=17 blocked=[178 176 203] order=[batch transfer disable] transfer=SUCCESS batch=SUCCESS disable=SUCCESS
+    authorization_limits_test.go:348: PreviewChange request=0d7c2e18-b048-4078-b401-ba03ce123d02 client=75de83a2-70b3-4211-a8c6-66849a5c6605 result=SUCCESS
+    authorization_limits_test.go:348: CreateGrant request=c0b30f6f-53ae-47e7-90a8-cf4a7d755c85 client=e74bc81e-be8c-499e-ab8e-e4af6c48cddc result=SUCCESS
+    authorization_limits_test.go:361: PreviewChange request=1eb93537-6d3d-4542-923c-6e48aee4f300 client=838bbf5c-5f2c-4b79-ac9e-590d0c969288 result=SUCCESS
+    authorization_limits_test.go:414: round=18 blocked=[176 178 204] order=[disable batch transfer] transfer=SESSION_INVALID batch=PREVIEW_STALE disable=SUCCESS
+    authorization_limits_test.go:348: PreviewChange request=00332966-87a8-4375-ae21-0aa25e1e9215 client=50c748a7-d2f6-485f-82e2-03fad48a3ed2 result=SUCCESS
+    authorization_limits_test.go:348: CreateGrant request=30c0193d-56a1-4603-977f-b949a08d83a6 client=70942b47-9ace-4b1d-8698-3ca86399fa72 result=SUCCESS
+    authorization_limits_test.go:361: PreviewChange request=f515b0a3-3e35-447b-ab08-afbe67264eca client=2bb1c1d0-c044-4d32-bc9e-d769520082f7 result=SUCCESS
+    authorization_limits_test.go:414: round=19 blocked=[178 176 205] order=[disable transfer batch] transfer=SESSION_INVALID batch=PREVIEW_STALE disable=SUCCESS
+--- PASS: TestXC14BatchTransferAndDisable (1.16s)
+=== RUN   TestXC01ConcurrentRoleAndGrant
+    authorization_races_test.go:27: CreateRole request=b3cffefc-26ca-4d7d-b334-4481d472c6ea client=33b115f1-d03d-4084-91a2-4e256b8f8894 result=SUCCESS
+    authorization_races_test.go:27: PreviewChange request=f24b0956-9e3f-435e-911b-b1df7584494e client=0623c630-8472-4737-9970-9bee8791ceb9 result=SUCCESS
+    authorization_races_test.go:27: SetRolePermissions request=4659027d-c63b-41ca-8771-9093c09c7fda client=d7499c6b-695f-47f1-aa8a-2ef4e08c2997 result=SUCCESS
+    authorization_races_test.go:28: PreviewChange request=eb891eb3-ce5b-4eba-a4d3-3f1277b30851 client=8d90daf1-8a26-4c17-970f-0a5b4f59eca2 result=SUCCESS
+    authorization_races_test.go:57: CreateRole winners=map[ROLE_NAME_TAKEN:19 SUCCESS:1]
+    authorization_races_test.go:57: CreateGrant winners=map[PREVIEW_STALE:19 SUCCESS:1]
+--- PASS: TestXC01ConcurrentRoleAndGrant (0.20s)
+=== RUN   TestXC02SameVersionRoleGrant
+    authorization_races_test.go:65: CreateRole request=c10ebc97-1a67-473b-8511-5a1b111757e8 client=f3ea1c07-0c5f-4c11-92c2-cd6e091560f3 result=SUCCESS
+    authorization_races_test.go:65: PreviewChange request=e944c05b-82e9-4910-8232-1bb07ff7c5ac client=9314b430-b04b-4ac3-8cd3-a8feffe1c94c result=SUCCESS
+    authorization_races_test.go:65: SetRolePermissions request=699b8299-259e-4954-94cf-d57b14aeafbf client=67eac7c0-cf9c-4d8c-91c5-7bbd23b337a4 result=SUCCESS
+    authorization_races_test.go:67: PreviewChange request=41d40ca8-bd6b-4200-a4cb-20d62c80a8e4 client=6b321a53-238c-4bfb-9062-f3090c4f1d99 result=SUCCESS
+    authorization_races_test.go:71: guard waiters=[218 103] commit order=SUCCESS then VERSION_CONFLICT
+    authorization_races_test.go:73: CreateRole request=1c88e996-552b-4818-8b6e-e7f78eb2f323 client=326c5d1f-d647-4621-8ca0-64b58716dbc2 result=SUCCESS
+    authorization_races_test.go:73: PreviewChange request=6f0f44d8-d45a-4472-bf26-33089130dfd9 client=8cf97b7e-bf38-47a4-b5d7-e8754724a839 result=SUCCESS
+    authorization_races_test.go:73: SetRolePermissions request=93a25fe5-a2ba-4554-8225-85d742db7608 client=749b1740-7cac-4c4e-bdd6-0f48a185db64 result=SUCCESS
+    authorization_races_test.go:74: PreviewChange request=730759e1-3250-4f36-b2dc-36ee8aa3cd0d client=89701c1e-6ffc-4a4c-91ea-2cab25685561 result=SUCCESS
+    authorization_races_test.go:74: CreateGrant request=75fa98e4-cdbd-4184-babd-58769c1beea2 client=9cc69e3f-0f77-4c0f-a96a-6124e6c5f819 result=SUCCESS
+    authorization_races_test.go:75: PreviewChange request=6d50936c-0768-4e67-b0a6-a934f516286f client=eb8c267f-9133-4e9d-8646-c6d0e2e6f511 result=SUCCESS
+    authorization_races_test.go:76: PreviewChange request=c3ff0403-744b-4f45-8e0f-cfd5ae07e3cd client=82a0f0cc-0f44-42c7-99b0-f23b865cc61b result=SUCCESS
+    authorization_races_test.go:80: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    authorization_races_test.go:65: CreateRole request=661d0fa5-92b5-4d82-8bfd-26bbc582c8d6 client=a1206016-a3be-4fac-b70e-67d69bf63b58 result=SUCCESS
+    authorization_races_test.go:65: PreviewChange request=53746641-f231-47c5-bdd6-f3c5d120e5f4 client=4540c101-6a50-4f4a-bb06-9709fa44aceb result=SUCCESS
+    authorization_races_test.go:65: SetRolePermissions request=ce06275a-fe59-47e5-8464-4d19bd5e900b client=c69f7d70-1d08-41e4-939d-1d5ab44e104a result=SUCCESS
+    authorization_races_test.go:67: PreviewChange request=e8a93031-d1e1-458b-bd9f-7ecdb5cbfa5d client=6f2458d6-7046-4896-a24c-d598b1c36995 result=SUCCESS
+    authorization_races_test.go:71: guard waiters=[218 103] commit order=SUCCESS then VERSION_CONFLICT
+    authorization_races_test.go:73: CreateRole request=71e73a12-9074-43c9-a6ac-3acb75b46d1d client=4963ba13-1f13-441c-b030-d170051fa172 result=SUCCESS
+    authorization_races_test.go:73: PreviewChange request=612db698-a9a0-4065-82ce-ad62f0e4e49f client=10cad945-5fbe-4992-9cec-ef4cf827d4fa result=SUCCESS
+    authorization_races_test.go:73: SetRolePermissions request=5c2deab0-4f05-41aa-80a0-3db48cda3f4a client=ecbd58d1-2c23-4356-a695-5f361704ba47 result=SUCCESS
+    authorization_races_test.go:74: PreviewChange request=a8423cf3-8881-4546-adc7-7d1196f3ce5d client=ba987780-b01d-460d-ab89-95f0ffc2b2ab result=SUCCESS
+    authorization_races_test.go:74: CreateGrant request=711951b3-eda8-425e-8f92-c3a4d4bb5636 client=6dd169e5-585e-4db1-b98f-017cd105ed3d result=SUCCESS
+    authorization_races_test.go:75: PreviewChange request=819fd0dd-7d5a-4b03-8610-5dfabaae6b5a client=d6f9456e-c5e3-4463-bf3c-36183523d57c result=SUCCESS
+    authorization_races_test.go:76: PreviewChange request=3713232d-3b05-4671-98de-ee21bfbc072f client=8e3a3f72-fa8c-4919-9b39-38d68e9b0865 result=SUCCESS
+    authorization_races_test.go:80: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+--- PASS: TestXC02SameVersionRoleGrant (0.22s)
+=== RUN   TestXC04XC05XC06LockOrder
+    authorization_races_test.go:87: CreateRole request=0921061a-b5d5-4219-9860-503e4c9e6078 client=80e93dbb-af9e-4ac6-8df9-1f812cb947a1 result=SUCCESS
+    authorization_races_test.go:87: PreviewChange request=9668ac18-ddbe-43c2-b31e-1415541de192 client=c4863901-0c0f-498c-8799-1167be02a502 result=SUCCESS
+    authorization_races_test.go:87: SetRolePermissions request=1deccb6e-5e14-47c8-9d5b-1812fc82c176 client=b6681ed8-8b08-4fb2-8640-e00ed496d09c result=SUCCESS
+    authorization_races_test.go:89: PreviewChange request=878e58fa-9f37-4dd1-938b-1afd26dc97fa client=555b11c3-59de-490c-b18d-d8fa66244104 result=SUCCESS
+    authorization_races_test.go:89: CreateGrant request=3f482b1f-d8d1-43c3-8390-b2bf6118ed18 client=6f2d6871-063f-474d-8f6d-3383899a7772 result=SUCCESS
+    authorization_races_test.go:95: PreviewChange request=0e21eb6f-5128-4ad4-a86d-f2252febfdf3 client=fa69f336-c350-45e0-8383-de296917fc61 result=SUCCESS
+    authorization_races_test.go:100: guard waiters=[218 103] commit order=SUCCESS then SUCCESS
+    authorization_races_test.go:87: CreateRole request=d59220e6-b81a-47d1-86da-14d3da0f3da4 client=d7145567-8128-449d-8b33-164ea39f1770 result=SUCCESS
+    authorization_races_test.go:87: PreviewChange request=5e75c7cc-cb29-4cc5-956e-aad17ac73f46 client=604e19c0-feaa-4cb0-afca-7193cf31013f result=SUCCESS
+    authorization_races_test.go:87: SetRolePermissions request=026642b9-7040-4ad8-9c8a-2fee0244ecb4 client=453bae1d-1fc3-4383-9730-f9f5feef8ab0 result=SUCCESS
+    authorization_races_test.go:89: PreviewChange request=992a31b9-111a-4836-bab5-f16b7d9560a3 client=8e51137b-5252-4cc9-a4f3-e4a52548c281 result=SUCCESS
+    authorization_races_test.go:89: CreateGrant request=9c382ba0-d41f-4623-9a6b-e15eb99d6823 client=b0bab04a-0a34-4035-baee-731c82362fac result=SUCCESS
+    authorization_races_test.go:95: PreviewChange request=c3a9dcee-5387-49e8-86ee-14d839af9dfc client=e7112442-d3bc-47b4-868e-2e9e18f052ab result=SUCCESS
+    authorization_races_test.go:97: guard waiters=[103 218] commit order=SUCCESS then FORBIDDEN
+    authorization_races_test.go:110: CreateRole request=de99f665-778f-4b87-be88-49cde6e7a016 client=cecc7da1-f1ce-44cd-b03b-e886056982fc result=SUCCESS
+    authorization_races_test.go:110: PreviewChange request=8b902b34-29c4-4607-8525-684259775bb1 client=f0329676-e2b9-4fec-9689-b42520f0ab68 result=SUCCESS
+    authorization_races_test.go:110: SetRolePermissions request=1d17ba8d-8c7a-4df5-8099-36592832ad0a client=a436212b-4d5d-4ebe-936f-19abd1753d15 result=SUCCESS
+    authorization_races_test.go:112: PreviewChange request=1b43d376-cb10-43fa-9f69-82810d86fead client=4709aab5-cfd2-4f6f-8dda-fbf2d08d6361 result=SUCCESS
+    authorization_races_test.go:112: CreateGrant request=2f76f59b-41c4-4585-8e7d-4b4f081c6bb2 client=b77bc3b0-67b5-4046-b043-761190e9084a result=SUCCESS
+    authorization_races_test.go:122: waiting PID=[218] change=expiry
+    authorization_races_test.go:110: CreateRole request=339533e4-7fc6-4eda-8d2b-91a84af10a4d client=35a17f72-9969-4aa5-937e-59156e0718bb result=SUCCESS
+    authorization_races_test.go:110: PreviewChange request=b3b60f40-30b2-4557-9990-e90493d0eeb1 client=65fb767f-d400-41f2-873c-8f330b277efd result=SUCCESS
+    authorization_races_test.go:110: SetRolePermissions request=b4ce1993-e8de-49a0-a88c-bc6b0a47a496 client=e349df7d-bd55-44f9-845d-1bfb37610847 result=SUCCESS
+    authorization_races_test.go:112: PreviewChange request=cfb12f54-80d9-46af-8725-77085d4d323c client=4fc486cb-9ce8-4906-99f0-6e0c59b6d61a result=SUCCESS
+    authorization_races_test.go:112: CreateGrant request=b8513fff-189a-4259-900e-5d683f7c1c2d client=14ee6324-4d5d-42bf-bd2e-f7e740a02cdd result=SUCCESS
+    authorization_races_test.go:122: waiting PID=[218] change=disable
+    authorization_races_test.go:110: CreateRole request=053352b7-2d17-4054-ae44-58a43b20c278 client=2fa18b82-738d-4b3a-9022-e820891c306f result=SUCCESS
+    authorization_races_test.go:110: PreviewChange request=a0836d18-2c14-4829-be0b-27ad04d3b655 client=374ee0fc-a213-40de-9dd6-8d2157a6efcb result=SUCCESS
+    authorization_races_test.go:110: SetRolePermissions request=8b23eefc-781e-4d2b-952f-9bd8504e8cad client=1b5ba192-410e-4549-be01-63f1079d3544 result=SUCCESS
+    authorization_races_test.go:112: PreviewChange request=164b80fa-b582-46a6-b4ba-735bc091b0a4 client=e433a606-354e-4f12-822a-cf6afcab0be4 result=SUCCESS
+    authorization_races_test.go:112: CreateGrant request=3e203ebb-b6af-4797-8bcd-1188016fdfe3 client=b54c5722-2fb8-43a1-ba4c-04f35b2e9fb3 result=SUCCESS
+    authorization_races_test.go:122: waiting PID=[218] change=role
+    authorization_races_test.go:110: CreateRole request=2a319006-b2b4-421d-9b49-0f8ff19fc78d client=b9faa9b7-e847-4b44-975a-ba5a28176da3 result=SUCCESS
+    authorization_races_test.go:110: PreviewChange request=abaa21ba-2a80-4500-acf8-02d35c54c1e6 client=ded28b28-871a-4a7e-9572-89c69592cac4 result=SUCCESS
+    authorization_races_test.go:110: SetRolePermissions request=79544cf3-bd20-4eb9-9780-94b4d278c43f client=e545200f-2aff-48da-980a-8d967c2a39e6 result=SUCCESS
+    authorization_races_test.go:112: PreviewChange request=4c939a10-073b-4ddb-bd21-d078aa4261eb client=07ae99cf-5879-45a1-82a1-477f19f90da7 result=SUCCESS
+    authorization_races_test.go:112: CreateGrant request=bdf38cdb-ba92-47cb-88e0-64b97400b899 client=4926c5ed-3f52-4620-a913-c54c9112871e result=SUCCESS
+    authorization_races_test.go:122: waiting PID=[218] change=target
+--- PASS: TestXC04XC05XC06LockOrder (0.39s)
+=== RUN   TestXC09VersionsAndCatalogReadiness
+    authorization_races_test.go:148: CreateRole request=39503179-ec76-4876-a33d-924757d49900 client=96a32463-448d-4c49-a780-e4b5aba6ec96 result=SUCCESS
+    authorization_races_test.go:148: PreviewChange request=64743974-f7b2-4bfd-933a-ffd7a777b126 client=f2ad6196-fa91-4c46-a53d-68cbb3a3fe56 result=SUCCESS
+    authorization_races_test.go:148: SetRolePermissions request=9e5ccaf3-898e-4bf3-8a9f-4df472dde6ba client=8664d8de-b994-4d86-bcf8-e2878dafc763 result=SUCCESS
+    authorization_races_test.go:149: PreviewChange request=6c99e73d-801b-4b8b-9362-57e8c1ffb00e client=59f93146-1a41-47b2-a9b6-ecfcfd546bd5 result=SUCCESS
+    authorization_races_test.go:149: CreateGrant request=6b486d47-8472-48b2-9369-be0535206f4d client=c8ef8ab3-384b-49d5-8314-8071c4df275d result=SUCCESS
+    authorization_races_test.go:164: UpdateRole request=9ef641d0-d5b3-47dd-b8b3-83d5f1b142b1 client=f4688390-0a56-4e30-a6e6-247171a59cd6 result=VERSION_EXHAUSTED
+    authorization_races_test.go:164: PreviewChange request=337fae24-256f-4c71-a4ca-3f3b0980b945 client=b57b2132-6e9e-4a7e-9968-2e77802dddb5 result=VERSION_EXHAUSTED
+--- PASS: TestXC09VersionsAndCatalogReadiness (0.05s)
+=== RUN   TestXC10FaultsAndGR11GR12Batch
+    authorization_races_test.go:183: CreateRole request=0b794ee1-9009-451f-a824-457a3b33ab04 client=a7842824-87d1-42d6-91e5-ea7a1c7defc4 result=SUCCESS
+    authorization_races_test.go:183: PreviewChange request=298591b8-4e58-4d06-8266-2ee63b03491d client=0f55f4c7-2cca-4bb3-9e95-c8025d93b3bd result=SUCCESS
+    authorization_races_test.go:183: SetRolePermissions request=81d8033b-aa14-449c-b9ad-20aef8d66716 client=fd69a80a-8465-4273-a919-7d583bbe3825 result=SUCCESS
+    authorization_races_test.go:196: PreviewChange request=13a62a9b-7fbb-423b-9569-dcff83f258d6 client=4a7e156b-34ed-4def-97db-de2a3e3def7c result=INVALID_ARGUMENT
+    authorization_races_test.go:196: PreviewChange request=a6ac03f6-8449-4faa-a7af-ff7a7166a383 client=a61c2872-4d21-4797-bc23-7b824add9c01 result=INVALID_ARGUMENT
+    authorization_races_test.go:200: PreviewChange request=aadc8a08-2dd6-47d8-ac42-684ae6ce2954 client=01dbb189-ec47-40e5-9917-5bb62ee404b7 result=FORBIDDEN
+    authorization_races_test.go:206: PreviewChange request=140b8e1f-a95e-408d-b11c-77374a491f6d client=fd29a354-4ed3-40f9-9243-183241570a5f result=SUCCESS
+    authorization_races_test.go:215: fault=grants all rows rolled back revision=3
+    authorization_races_test.go:206: PreviewChange request=db09be7b-c839-4893-82fd-8709fef3c177 client=9a006d3d-71d9-4869-a18b-99b5e12d29e5 result=SUCCESS
+    authorization_races_test.go:215: fault=grant_scope_groups all rows rolled back revision=3
+    authorization_races_test.go:206: PreviewChange request=a22e288b-276e-4353-8477-357155b9ec6b client=75d80371-bc1c-474d-b28b-d766dcc2c40c result=SUCCESS
+    authorization_races_test.go:215: fault=grant_scope_conditions all rows rolled back revision=3
+    authorization_races_test.go:206: PreviewChange request=b708b021-beb8-4f23-b4f5-b031b630f5c7 client=09a9318f-e535-4b1b-8c75-3442bf815da2 result=SUCCESS
+    authorization_races_test.go:215: fault=authorization_state all rows rolled back revision=3
+    authorization_races_test.go:206: PreviewChange request=cdc8cc7b-8162-4c7b-82ca-30bfefebd583 client=8f0f3a9f-3aa5-4a34-ac0a-bc2b8c1d6eed result=SUCCESS
+    authorization_races_test.go:215: fault=audit_logs all rows rolled back revision=3
+    authorization_races_test.go:217: PreviewChange request=772d9b2e-b4af-4387-835f-2c0a67aec3f6 client=232086d6-cc7a-4de2-977c-46e3a6b2a7a3 result=SUCCESS
+    authorization_races_test.go:217: BatchCreateGrants request=2f9939e7-735a-4362-84af-41130a113761 client=69d055ce-3da5-4865-8a16-bc8354b29b16 result=SUCCESS
+    authorization_races_test.go:230: ListAuthorizationAudits request=aa839659-90f1-4fa6-822a-8d99f34dbd81 client=1b33d534-ecca-494c-83e5-8485cdee2910 result=SUCCESS
+    authorization_races_test.go:241: PreviewChange request=6f6bfa22-21b7-4e0f-8dc3-1453f841e6e6 client=0787779e-7933-4148-a039-204e588aab97 result=VERSION_CONFLICT
+    authorization_races_test.go:244: PreviewChange request=36072971-ae4e-44e3-83d8-38f1bdb44123 client=a057c110-8aee-4669-b1b7-b0c84796a303 result=SUCCESS
+    authorization_races_test.go:244: BatchRevokeGrants request=e686faa3-9ab2-4830-8dfa-881f7a9095bb client=9ef9fa08-24c8-4a94-ae7e-ec470046f227 result=SUCCESS
+--- PASS: TestXC10FaultsAndGR11GR12Batch (0.55s)
+=== RUN   TestXC10RoleAndRetirementRollback
+    authorization_races_test.go:251: CreateRole request=0d7be223-946c-4ec2-81cd-c65260308975 client=77830e4c-bacf-43a0-a11b-53bb63f7d5c0 result=SUCCESS
+    authorization_races_test.go:251: PreviewChange request=8d15959b-53c1-480b-92b9-5cf79fdc2c8d client=0a1c121c-dcd5-4faf-ace1-86f7fda92f6f result=SUCCESS
+    authorization_races_test.go:251: SetRolePermissions request=3f1005c9-6638-49d4-a64d-646cbf539b94 client=f929e515-eeb7-4e97-8c08-8e110ee19b93 result=SUCCESS
+    authorization_races_test.go:254: PreviewChange request=42738603-6dda-4763-a065-b1f03a6bcb6a client=a882af7b-4a33-46ae-a73e-39dd029db477 result=SUCCESS
+    authorization_races_test.go:254: PreviewChange request=038674ab-34ad-408e-ad67-4c188834d57e client=ee8e3721-8f0b-4355-bfb3-e7a795db603a result=SUCCESS
+    authorization_races_test.go:254: PreviewChange request=fa2c4e57-cca9-47b4-b613-41815eae6858 client=f8d25bbb-cec5-47ef-9f08-1c841bd9de9a result=SUCCESS
+    authorization_races_test.go:254: PreviewChange request=48c85c62-dbe5-470d-9286-077699c8bef7 client=e30619ee-4d28-4a6f-93c5-c1f372de851e result=SUCCESS
+--- PASS: TestXC10RoleAndRetirementRollback (0.09s)
+=== RUN   TestXC11PreviewLossAndPassiveTTL
+    authorization_races_test.go:270: CreateRole request=814ba670-50aa-4644-8a70-469289fb10d4 client=21e2dad2-12a7-4446-926c-13726678b03f result=SUCCESS
+    authorization_races_test.go:270: PreviewChange request=5d248eca-e6ae-455e-86a1-1e6eeba2c2f3 client=a763c022-4e5d-42c2-8b61-13b33d77218a result=SUCCESS
+    authorization_races_test.go:270: SetRolePermissions request=ed22df19-9d97-4e0b-8622-fa1a84aefab0 client=b355e2dd-871b-452b-a422-e8ad7637a255 result=SUCCESS
+    authorization_races_test.go:271: PreviewChange request=c21923ff-279f-468c-8e51-f37d1b4063a4 client=4db8f66f-2ef5-4069-b12d-059392e72d57 result=SUCCESS
+    authorization_races_test.go:285: CreateGrant request=8b3e22e0-c7f4-40b5-87ff-5cd25db96572 client=66391e10-e861-4ac7-89b5-3a9886ac4c8d result=PREVIEW_STALE
+--- PASS: TestXC11PreviewLossAndPassiveTTL (0.04s)
+=== RUN   TestXC06XC07RevocationInsideReadSnapshot
+    authorization_races_test.go:303: CreateRole request=301e1d63-7ba3-4015-9bce-e01666126561 client=41ab95b9-f25b-4070-b311-0ac6b63421d3 result=SUCCESS
+    authorization_races_test.go:303: PreviewChange request=e3e9ca74-46e0-4063-9425-6754e3652d9d client=583cb629-ddad-4619-ae73-ccf8a7f05bed result=SUCCESS
+    authorization_races_test.go:303: SetRolePermissions request=c286eb35-9cf5-47b4-b045-87a43272b15d client=3c15e19e-8e05-4f8b-91ee-f47a9c96caf2 result=SUCCESS
+    authorization_races_test.go:305: PreviewChange request=f0775f2f-a1ee-46f2-aaab-e1a0040c68f7 client=1cffc5f6-83ef-4f29-be4b-c3ca8e94ab0c result=SUCCESS
+    authorization_races_test.go:305: CreateGrant request=de5854f1-031d-4280-9f31-1141b9026170 client=97791823-c29a-49c3-a913-3b1322ce9b4d result=SUCCESS
+    authorization_races_test.go:329: PreviewChange request=fd50d949-8e80-4051-bc98-8c0f9c9efd3c client=32f35451-852e-4cd5-bdd7-7858ea5c6b76 result=SUCCESS
+    authorization_races_test.go:329: RevokeGrant request=13b27458-10dc-4ad3-9bd6-eda28372a462 client=c3906b2f-01ac-4a2f-8eb3-aac157e1f6c3 result=SUCCESS
+    authorization_races_test.go:339: count and row actions agree before revocation, next read denied with same session, pending credential consumed
+--- PASS: TestXC06XC07RevocationInsideReadSnapshot (0.08s)
+=== RUN   TestXC08ConcurrentLoginAndPrivilegeChange
+    authorization_races_test.go:344: CreateRole request=9b41b606-c21c-4b63-838d-0b61eb75af58 client=e34847b4-7153-4c4f-87cf-779221eb6a9b result=SUCCESS
+    authorization_races_test.go:344: PreviewChange request=8046d4e2-d14d-4dbb-ac0f-2871032d1cff client=dc54ef9d-e321-4a4d-b6ab-dad7a0755eed result=SUCCESS
+    authorization_races_test.go:344: SetRolePermissions request=e40731a2-07b2-4b46-8ecb-a6a0c2ffca35 client=b5b8f7e4-b3bd-4cd2-86ac-5ed6b936f1f3 result=SUCCESS
+    authorization_races_test.go:370: PreviewChange request=84e36fd2-24ee-477d-8457-4564ec6f0b2f client=fdd01c83-8d52-424e-9e78-bf6b89658e45 result=SUCCESS
+    authorization_races_test.go:370: CreateGrant request=8872b253-2214-4b60-a92c-2c41411242c4 client=d7a784a5-76ed-49f4-a6c2-c811ed55015a result=SUCCESS
+    authorization_races_test.go:396: login after CreateGrant result=SUCCESS
+    authorization_races_test.go:344: CreateRole request=44c6306f-2418-4f83-bf16-44a779f245d9 client=25b24da4-8b1c-4e7c-b8f2-268f0a863f53 result=SUCCESS
+    authorization_races_test.go:344: PreviewChange request=17b52a20-6469-442c-8a1f-02af76e6fc69 client=f00d6df6-34e5-4e07-b3cf-5279fc63e3f6 result=SUCCESS
+    authorization_races_test.go:344: SetRolePermissions request=515b9aa3-2b08-44b0-b40c-57d752940a2b client=9d146342-d00d-453e-899b-d8ed4b8b4edc result=SUCCESS
+    authorization_races_test.go:351: PreviewChange request=9548f41b-5219-4ccc-a883-9c1078cb4dd3 client=0fc0c805-4b2f-4462-9217-9a230f3cc4ce result=SUCCESS
+    authorization_races_test.go:351: CreateGrant request=7927ce0b-0baf-4d35-9325-7e7426cfaa67 client=1fabb876-74b4-4d30-995f-e1271dd91693 result=SUCCESS
+    authorization_races_test.go:372: PreviewChange request=4ae61ca5-3664-46d3-9a3d-92eef54edbe0 client=2f87765b-bae4-40b0-9448-05cb0e8015fb result=SUCCESS
+    authorization_races_test.go:372: RevokeGrant request=eeecd8ef-9928-4a33-a1b7-ab38aea70092 client=4c039646-6ff4-456e-b4de-826e17f5d278 result=SUCCESS
+    authorization_races_test.go:396: login after RevokeGrant result=SUCCESS
+    authorization_races_test.go:344: CreateRole request=e10e8520-25d2-48c3-a6c5-6be74d07c1a5 client=3f249627-f980-489a-b4e0-87c33e465703 result=SUCCESS
+    authorization_races_test.go:344: PreviewChange request=b7e36af6-8bf8-4c26-aca9-d37009920991 client=5c609d55-dda1-4bf5-839e-3339e1376ad3 result=SUCCESS
+    authorization_races_test.go:344: SetRolePermissions request=f45aef94-0b73-4692-a292-4c7274aa49ed client=b6e46545-34c0-433b-bec4-a785eef821d2 result=SUCCESS
+    authorization_races_test.go:396: login after ResetPassword result=INVALID_CREDENTIALS
+    authorization_races_test.go:344: CreateRole request=47e3d33d-a028-437c-b90c-8f6385c09c5d client=6efafde6-a16c-464a-bc6c-3502b76956c3 result=SUCCESS
+    authorization_races_test.go:344: PreviewChange request=ea326bc1-f30f-4f8c-8e5e-8c74c679133c client=9770bd64-0670-4cea-b42b-f71ead58bb68 result=SUCCESS
+    authorization_races_test.go:344: SetRolePermissions request=339f619e-52f6-43d9-a3dd-51f845de364b client=d78b42b5-c21d-4892-abce-4335a9673b82 result=SUCCESS
+    authorization_races_test.go:396: login after SetPlatformAdmin result=INVALID_CREDENTIALS
+    authorization_races_test.go:344: CreateRole request=6ffa6d38-bf9c-4bef-9fa5-f9f883489f23 client=962b4a5f-7e4e-438b-84f3-81d68d4518c8 result=SUCCESS
+    authorization_races_test.go:344: PreviewChange request=23b4273d-41b3-4f0c-bf4e-a58f1e51acf1 client=518d1c76-7fb1-41bb-a3a8-b5c46231772c result=SUCCESS
+    authorization_races_test.go:344: SetRolePermissions request=80ca436a-fe59-491c-a2d9-4e330acc2255 client=6bbab8fd-c7d7-45a5-8e15-f63633fa85bb result=SUCCESS
+    authorization_races_test.go:396: login after RevokeUserSessions result=INVALID_CREDENTIALS
+--- PASS: TestXC08ConcurrentLoginAndPrivilegeChange (0.29s)
+=== RUN   TestMG07AX10RuntimeStorageBoundary
+    authorization_storage_test.go:22: CreateRole request=11a54480-e07f-4cfe-a4d5-d2d461081add client=43e50544-8511-4f1c-a136-129535839edf result=SUCCESS
+    authorization_storage_test.go:22: PreviewChange request=84c2897b-5fc2-4b43-86f2-52fa9011dafc client=80b1eefd-bb15-49bc-b0be-b6c8e67f368d result=SUCCESS
+    authorization_storage_test.go:22: SetRolePermissions request=6581635c-d9a1-4d19-9002-f1e70c82b31a client=ffe18d35-8302-4d36-a0cc-4e51346da111 result=SUCCESS
+    authorization_storage_test.go:23: CreateRole request=3277a731-69b9-4a02-aa36-8d7eb7c98e40 client=6e5a8f5a-f860-4c91-8524-a6529871abbf result=SUCCESS
+    authorization_storage_test.go:23: PreviewChange request=0cdd1794-b144-4b07-a3fb-74391ea5f325 client=ec93ed12-6434-48ce-9b76-98846cfdd6b8 result=SUCCESS
+    authorization_storage_test.go:23: SetRolePermissions request=aa7a5e77-8e9b-4bef-8140-23be38f7294c client=9fecb78d-1010-4714-a0d5-45c3448d1e3c result=SUCCESS
+    authorization_storage_test.go:24: PreviewChange request=49dae233-c1a6-4fb5-8a47-28977a337725 client=d7c606c7-3a6c-4185-a245-1563e9194223 result=SUCCESS
+    authorization_storage_test.go:24: CreateGrant request=0e283aab-506c-487a-b69c-2b32954aaabe client=ce929047-bf03-4576-bba0-8b7c21496a9d result=SUCCESS
+    authorization_storage_test.go:57: read raw audit SQLSTATE=42501
+    authorization_storage_test.go:57: edit audit SQLSTATE=42501
+    authorization_storage_test.go:57: delete audit SQLSTATE=42501
+    authorization_storage_test.go:57: edit projection SQLSTATE=42501
+    authorization_storage_test.go:57: edit catalog SQLSTATE=42501
+    authorization_storage_test.go:57: insert authorization state SQLSTATE=42501
+    authorization_storage_test.go:57: delete authorization state SQLSTATE=42501
+    authorization_storage_test.go:57: rewind authorization state SQLSTATE=23514
+    authorization_storage_test.go:57: role version SQLSTATE=23514
+    authorization_storage_test.go:57: role status SQLSTATE=23514
+    authorization_storage_test.go:57: role protected SQLSTATE=23514
+    authorization_storage_test.go:57: grant status SQLSTATE=23514
+    authorization_storage_test.go:57: grant interval SQLSTATE=23514
+    authorization_storage_test.go:57: grant version SQLSTATE=23514
+    authorization_storage_test.go:57: grant terminal fields SQLSTATE=23514
+    authorization_storage_test.go:57: duplicate protected SQLSTATE=23505
+    authorization_storage_test.go:57: orphan grant SQLSTATE=23503
+    authorization_storage_test.go:57: cross-role group SQLSTATE=23514
+    authorization_storage_test.go:57: orphan leaf SQLSTATE=23514
+--- PASS: TestMG07AX10RuntimeStorageBoundary (0.05s)
+=== RUN   TestAX08AX09AX11AuditProjection
+    authorization_storage_test.go:83: ListAuthorizationAudits request=6c2bd333-d05c-4db6-8b0c-1f19793d4240 client=19b39d1d-3d72-448d-968a-370622b3cad9 result=SUCCESS
+    authorization_storage_test.go:95: GetAuthorizationAudit request=01f9f459-eb94-4b56-a963-dfa887db76e0 client=a5d1f7d8-efa8-4512-a616-4ab4a284b371 result=SUCCESS
+    authorization_storage_test.go:95: GetAuthorizationAudit request=832ec6b0-1719-4200-a011-bcd515c4a130 client=da80b4a0-93c3-40fe-bc77-4ca8b2f37a45 result=SUCCESS
+    authorization_storage_test.go:83: ListAuthorizationAudits request=f9685d43-6ba0-46ed-b597-1d858627584b client=2dbdb0c5-7e17-4ae1-9f30-96e0eb7d9e5e result=SUCCESS
+    authorization_storage_test.go:95: GetAuthorizationAudit request=7dc96d8f-d24f-4cb4-a8d8-c5ca6233d4f1 client=024d7dcd-df83-485e-8f7f-cfe69c09d2d8 result=SUCCESS
+    authorization_storage_test.go:83: ListAuthorizationAudits request=6c8b891d-17f6-47b7-9495-fc6027649bff client=a4aa8ed8-57f2-4008-ae55-305b16a069fd result=SUCCESS
+    authorization_storage_test.go:104: ListAuthorizationAudits request=8903c83a-bc42-4f5c-abaf-64439bfb0dd1 client=9f873c71-3a69-4b81-b580-0c7afe4a37c7 result=SUCCESS
+    authorization_storage_test.go:108: ListAuthorizationAudits request=4fe582e3-b579-4423-94d2-f28593d61d68 client=68fb2380-d023-47ad-a265-2cf796ba3653 result=INVALID_ARGUMENT
+    authorization_storage_test.go:113: ListAuthorizationAudits request=683a9a27-2e8c-4ce1-9da8-0fec0ff97331 client=360d265b-5626-4818-9c36-cafa635fb39b result=INVALID_ARGUMENT
+    authorization_storage_test.go:114: GetAuthorizationAudit request=ccee8a87-001a-4e67-a84b-1f4d1cb51a55 client=14353dff-e6de-4d4b-938a-f5b025cfd11b result=FORBIDDEN
+    authorization_storage_test.go:115: GetAuthorizationAudit request=6044e6a5-b8e7-410f-9a9e-0293137f007f client=7df9a469-77a8-4427-b23c-7fc6c725d140 result=TARGET_NOT_FOUND
+--- PASS: TestAX08AX09AX11AuditProjection (0.03s)
+=== RUN   TestXC10StorageMetrics
+    authorization_storage_test.go:132: rollbacks=1 lockNanos=124583 auditFailures=1
+--- PASS: TestXC10StorageMetrics (0.02s)
+=== RUN   TestAX03AX04AX05UserSimulation
+    authorization_storage_test.go:141: CreateRole request=b0f0dd51-8da9-49cc-9182-342e7bd5288c client=d0d74ffb-30ee-4b60-887a-4d3e03e1c770 result=SUCCESS
+    authorization_storage_test.go:141: PreviewChange request=cc33f6db-5425-45e7-83c4-269a9b0558fc client=525a6a35-d270-4786-b844-f84f989ededa result=SUCCESS
+    authorization_storage_test.go:141: SetRolePermissions request=eb7d7fb5-46f7-4ec2-b76b-838216f09014 client=c97bd4b5-e76a-457a-9422-8d685b6e1018 result=SUCCESS
+    authorization_storage_test.go:145: PreviewChange request=fd781980-4cb5-4f6c-9c29-aae07e63e558 client=e5c8becd-79b8-4575-bddb-a70cc07734e7 result=SUCCESS
+    authorization_storage_test.go:145: CreateGrant request=b31e53a7-8a7c-421f-b52c-3e7d0770f349 client=9ca4044f-c3cc-41b9-aba5-3ecdf583727a result=SUCCESS
+    authorization_storage_test.go:186: AX03/04 label=allowed code=identity.user.update decision=INSPECTION_DECISION_ALLOW real=true sources=1 request=c0d6f6d5-4fcb-4ae1-9c66-bdb760a7fda4
+    authorization_storage_test.go:186: AX03/04 label=revoke_sessions code=identity.user.revoke_sessions decision=INSPECTION_DECISION_ALLOW real=true sources=1 request=78ae2890-533f-49e8-a36f-e7116f499df4
+    authorization_storage_test.go:186: AX03/04 label=outside code=identity.user.update decision=INSPECTION_DECISION_DENY real=false sources=0 request=29dd8819-a6c3-4b23-962d-537f703367fb
+    authorization_storage_test.go:186: AX03/04 label=absent code=identity.user.update decision=INSPECTION_DECISION_DENY real=false sources=0 request=8a249cd1-90a4-4707-9ac6-b9fcd3adc323
+    authorization_storage_test.go:186: AX03/04 label=missing code=identity.user.disable decision=INSPECTION_DECISION_DENY real=false sources=0 request=94d16506-5c51-4bd4-9a30-ad81b26b00e7
+    authorization_storage_test.go:193: InspectAccess request=1d30ca1b-d72b-41f5-84eb-022ff6ea43de client=c163b6bb-e537-449b-8d9a-fc2e451bcba7 result=FORBIDDEN
+    authorization_storage_test.go:194: InspectAccess request=c4d82d6f-190a-4e01-b494-ff0478fe10c4 client=4f770863-5586-418d-b445-81b39cb0c716 result=INVALID_ARGUMENT
+    authorization_storage_test.go:196: PreviewChange request=3a9e1d6a-1ef4-4654-b61d-9e84b45d7ae0 client=4ebe1201-531e-4801-801e-ff6f1e16bd22 result=SUCCESS
+    authorization_storage_test.go:196: DisableRole request=787cbb41-895f-4fbe-91c7-2428bb806d38 client=bc4fb552-0a54-4a3f-9e34-5ba70b1e9c6a result=SUCCESS
+    authorization_storage_test.go:186: AX03/04 label=role_disabled code=identity.user.update decision=INSPECTION_DECISION_DENY real=false sources=0 request=5234dc0a-a49c-4422-ad4e-8b923c1c377a
+    authorization_storage_test.go:198: PreviewChange request=21ad4900-4de1-4ba0-b628-e28db8075010 client=cb5bbd52-6e4d-4bbe-a12c-5de9269ae05f result=SUCCESS
+    authorization_storage_test.go:198: EnableRole request=3f8a46a8-d9bd-404c-9287-910d4379f659 client=c5f02e0e-36b2-4853-8a7d-10d9e84e60f0 result=SUCCESS
+    authorization_storage_test.go:186: AX03/04 label=expired code=identity.user.update decision=INSPECTION_DECISION_DENY real=false sources=0 request=9eef085d-c9e1-407d-91e9-234a8dbe2bf7
+--- PASS: TestAX03AX04AX05UserSimulation (0.08s)
+=== RUN   TestAX07ConfirmedChangeTrail
+    authorization_storage_test.go:207: CreateRole request=46d5bf20-4a1a-4d11-bc2b-53e4a4df353b client=027c694d-cabd-41ff-8c00-c3ee846c80ec result=SUCCESS
+    authorization_storage_test.go:245: ListAuthorizationAudits request=25821cc9-2bc0-4da6-9410-efa1043a92dd client=7482a50a-bcce-4af6-8c94-0d5197a4dabd result=SUCCESS
+    authorization_storage_test.go:254: AX07 action=SetRolePermissions target=0023c1ce-3c02-4077-94a4-846821f2bb46 revision=2->3 version=2 previewSuccessEvents=0 request=ddfb632e-adb5-4af1-9781-291f9648691a client=0e6421bc-98be-4296-9741-315f0a130974
+    authorization_storage_test.go:214: GetRole request=fd37db33-9658-42e2-bf40-b0a538079973 client=d5470c96-618f-4a92-8161-d0604c68d8a5 result=SUCCESS
+    authorization_storage_test.go:245: ListAuthorizationAudits request=5456b0e0-b770-4410-8d38-f73e4a69d099 client=20f0e483-cd1f-4591-be0e-55955e3e5aff result=SUCCESS
+    authorization_storage_test.go:254: AX07 action=CreateGrant target=6c3f3863-829d-49b9-bddf-ad18f27d78c2 revision=3->4 version=1 previewSuccessEvents=0 request=eeabf26f-e896-4d05-8045-c0b57355fd7f client=a0fa1fe5-e318-4f3f-874f-b7abfcea5394
+    authorization_storage_test.go:245: ListAuthorizationAudits request=bac9c0d2-6105-4d6e-9399-1293d505b2a1 client=017cdeb4-4e9f-4cf7-8acf-21c7dda38e6b result=SUCCESS
+    authorization_storage_test.go:254: AX07 action=SetPlatformAdmin target=cf790773-4bd0-4421-835b-bbba83b6eaaf revision=4->5 version=2 previewSuccessEvents=0 request=b8665345-b255-4698-9569-f38e03fcc515 client=9b33768b-b970-42fd-922a-5a20b9eeaed1
+    authorization_storage_test.go:245: ListAuthorizationAudits request=48ab6157-2d4f-4ad2-bc14-f6030e2bd167 client=bfbd8943-ed4e-472c-ad2c-05731c9c8fa5 result=SUCCESS
+    authorization_storage_test.go:254: AX07 action=RevokeGrant target=6c3f3863-829d-49b9-bddf-ad18f27d78c2 revision=5->6 version=2 previewSuccessEvents=0 request=a15b2253-4139-431f-8adb-ce77ba0970c5 client=5c235714-e90d-438c-9bbd-6f83c7c28b39
+--- PASS: TestAX07ConfirmedChangeTrail (0.06s)
+=== RUN   TestUS01To10S2Delegation
+    authorization_test.go:88: CreateRole request=a66e5ecf-e793-4c52-b584-49fcf289a162 client=d678eef2-e85b-4077-b26d-bd67c1a20c89 result=SUCCESS
+    authorization_test.go:88: PreviewChange request=e26baf40-68c1-4bf2-91bb-ec9679b5bd69 client=c11d46cd-6176-487f-9e5a-34ff996ca823 result=SUCCESS
+    authorization_test.go:88: SetRolePermissions request=676b9fd9-3849-4b94-84d9-053eedd22c61 client=e20e7dab-455b-4bcb-866f-7f30ee136444 result=SUCCESS
+    authorization_test.go:89: CreateRole request=675054ac-1e10-4fd7-84ab-ff66a0c445b7 client=add7a6a5-47df-4f30-b376-85945a90e6d9 result=SUCCESS
+    authorization_test.go:89: PreviewChange request=90608451-0a1f-4261-afa8-ba9d6b957b32 client=49ce9756-0888-467f-b6b1-2d7adfb59df1 result=SUCCESS
+    authorization_test.go:89: SetRolePermissions request=984d854b-0f00-4399-908c-fbec65b10258 client=be1f263d-114a-48da-b1ce-8f236df863aa result=SUCCESS
+    authorization_test.go:90: PreviewChange request=8fa89dac-4ef9-4922-be22-ecec04751348 client=f14bcf59-ff3d-4d43-b00c-c311c6fa62bf result=SUCCESS
+    authorization_test.go:90: CreateGrant request=81d029c3-d208-418b-9e99-434e15820199 client=98535916-a7b8-4137-b17c-24e27fed725a result=SUCCESS
+    authorization_test.go:91: PreviewChange request=5a4c11b1-13ac-4177-a86b-577c304fe681 client=a72da0db-1de5-4c7d-a611-3486ca4e9299 result=SUCCESS
+    authorization_test.go:91: CreateGrant request=2cfa9573-393d-4695-af73-036359636f42 client=f5f32194-9dcf-4c72-817c-951e7f6c2b95 result=SUCCESS
+    authorization_test.go:92: PreviewChange request=45962975-e3b4-467e-84a5-c87841d19cf2 client=7a0624be-9490-418a-bbd1-f1b88a46025d result=SUCCESS
+    authorization_test.go:92: CreateGrant request=7ad4b324-e2d6-4f49-b620-51646efb2698 client=4630df8e-75b6-4183-93f1-cd005cbd5b48 result=SUCCESS
+    authorization_test.go:114: S2 ordered read=[ff6bfeb9-a44d-4182-8739-df60750fe3b0 feb8deec-a4a7-4a01-a453-f0a3247e7224 fcb09511-08d0-46be-a225-6704640c8ff8 f6bbf918-71b8-4477-b632-39e7a3d162f7 f2b7d57d-15ae-4942-9348-d7674a4bc7fc e80c9f01-12e8-4c87-a0f2-f60d25ff5569 e209a07d-23d7-4638-8c22-7dbc026b245e de3b50cb-bf7e-4bf4-8c71-d9e2def28e9a dd493df1-687f-4b1c-aaf4-51e6b3e35e89 db04596f-b591-4642-a65b-1e26ff0bda69 cdef406e-3c10-4f30-8f6c-af63e5cc42a2 cd3e82d0-4a48-4ea0-9c10-1608e8777c35 caa38678-eaa7-48fb-bf66-a6000e2335a9 c83313ef-3b24-43ee-b61b-df3a1913db90 bdda2deb-22d6-49e1-954d-9646aad8c25e b7a91df7-f223-4643-b58e-a4934562b9ae b6f26c1d-1cea-4677-ba1a-2804114a6df4 a0813edd-ed5b-45b7-9df2-993bd877b515 832da4ff-8edc-4ad6-9901-f6b00c95579b 7afffb5e-c322-4ba6-85de-cc7a8812fd67 757b968c-a2a2-44dc-b1dc-89966b710902 5db9d168-0ac2-4a66-a74c-79db41deb4bf 5b1a20e2-f8bd-40f3-8d9e-0035c43e5597 521bae76-fd75-4647-9e2e-df6d6d24ddfd 4a2b45a4-ac89-435c-9319-13d095440c03 3751cf6c-5d1f-40a7-aa45-599d936b727e 36665ce1-229c-4107-9cc3-af109745014d 2fd68830-e035-4474-b254-198c4c7733ac 2b80ea10-c8cb-4ddc-87dc-a2eba260891b 150f793b-4c70-44ef-b394-142af5d98481] write=[7afffb5e-c322-4ba6-85de-cc7a8812fd67 36665ce1-229c-4107-9cc3-af109745014d 150f793b-4c70-44ef-b394-142af5d98481 fcb09511-08d0-46be-a225-6704640c8ff8 521bae76-fd75-4647-9e2e-df6d6d24ddfd bdda2deb-22d6-49e1-954d-9646aad8c25e 4a2b45a4-ac89-435c-9319-13d095440c03 2b80ea10-c8cb-4ddc-87dc-a2eba260891b cdef406e-3c10-4f30-8f6c-af63e5cc42a2 de3b50cb-bf7e-4bf4-8c71-d9e2def28e9a]
+    authorization_test.go:114: S2 ordered read=[ff6bfeb9-a44d-4182-8739-df60750fe3b0 feb8deec-a4a7-4a01-a453-f0a3247e7224 fcb09511-08d0-46be-a225-6704640c8ff8 f6bbf918-71b8-4477-b632-39e7a3d162f7 f2b7d57d-15ae-4942-9348-d7674a4bc7fc e80c9f01-12e8-4c87-a0f2-f60d25ff5569 e209a07d-23d7-4638-8c22-7dbc026b245e de3b50cb-bf7e-4bf4-8c71-d9e2def28e9a dd493df1-687f-4b1c-aaf4-51e6b3e35e89 db04596f-b591-4642-a65b-1e26ff0bda69 cdef406e-3c10-4f30-8f6c-af63e5cc42a2 cd3e82d0-4a48-4ea0-9c10-1608e8777c35 caa38678-eaa7-48fb-bf66-a6000e2335a9 c83313ef-3b24-43ee-b61b-df3a1913db90 bdda2deb-22d6-49e1-954d-9646aad8c25e b7a91df7-f223-4643-b58e-a4934562b9ae b6f26c1d-1cea-4677-ba1a-2804114a6df4 a0813edd-ed5b-45b7-9df2-993bd877b515 832da4ff-8edc-4ad6-9901-f6b00c95579b 7afffb5e-c322-4ba6-85de-cc7a8812fd67 757b968c-a2a2-44dc-b1dc-89966b710902 5db9d168-0ac2-4a66-a74c-79db41deb4bf 5b1a20e2-f8bd-40f3-8d9e-0035c43e5597 521bae76-fd75-4647-9e2e-df6d6d24ddfd 4a2b45a4-ac89-435c-9319-13d095440c03 3751cf6c-5d1f-40a7-aa45-599d936b727e 36665ce1-229c-4107-9cc3-af109745014d 2fd68830-e035-4474-b254-198c4c7733ac 2b80ea10-c8cb-4ddc-87dc-a2eba260891b 150f793b-4c70-44ef-b394-142af5d98481] write=[7afffb5e-c322-4ba6-85de-cc7a8812fd67 36665ce1-229c-4107-9cc3-af109745014d 150f793b-4c70-44ef-b394-142af5d98481 fcb09511-08d0-46be-a225-6704640c8ff8 521bae76-fd75-4647-9e2e-df6d6d24ddfd bdda2deb-22d6-49e1-954d-9646aad8c25e 4a2b45a4-ac89-435c-9319-13d095440c03 2b80ea10-c8cb-4ddc-87dc-a2eba260891b cdef406e-3c10-4f30-8f6c-af63e5cc42a2 de3b50cb-bf7e-4bf4-8c71-d9e2def28e9a]
+    authorization_test.go:139: InspectAccess request=b6573ed5-6e4c-47c4-9735-a43b0342fffc client=44cbfaee-f388-4b7d-87ea-7dd2d089a183 result=SUCCESS
+    authorization_test.go:145: InspectAccess request=4d673022-1435-46a8-990a-5df2c11290ec client=5d9a252a-2be7-4062-a262-26d8d4ca330f result=SUCCESS
+    authorization_test.go:139: InspectAccess request=2627ff3d-af97-4ef6-be73-0ef68a105e22 client=854aa8a3-c875-4c9a-aef9-32121b4e7e69 result=SUCCESS
+    authorization_test.go:139: InspectAccess request=ab44f03a-c744-4620-aa53-b717d4b029aa client=72e7dc85-235f-432f-949b-81fdcdaa227e result=SUCCESS
+    authorization_test.go:167: PreviewChange request=8d20429e-485f-4594-972d-5b7e1f60b06c client=d6ee31e6-02c2-48dd-baa7-621a05fcf9b9 result=SUCCESS
+    authorization_test.go:167: RevokeGrant request=3a99ed63-a206-4c04-a2ee-88b8d8ff89f7 client=56b4c3d4-0563-48f2-91c6-aca62b4a69a0 result=SUCCESS
+    authorization_test.go:180: PreviewChange request=534c5fdf-a106-4a68-b31d-853e72b0a7d9 client=f0f6f4a1-6650-40d1-87f3-cc6131ff3f38 result=SUCCESS
+    authorization_test.go:180: BatchRevokeGrants request=e9d95584-8cea-40ff-9042-f2318b7dda4e client=50fef964-dc4d-4621-928f-33214bd9d4b2 result=SUCCESS
+--- PASS: TestUS01To10S2Delegation (0.24s)
+=== RUN   TestUS06S3CreatedByAndStatus
+    authorization_test.go:188: CreateRole request=67b6da7e-d2f6-4170-aea6-f72390d4b4d6 client=80e7c738-766f-4597-93db-1c231cb95d60 result=SUCCESS
+    authorization_test.go:188: PreviewChange request=10d81acd-64e7-418b-a77d-8fc7670b0019 client=f347c2c3-2b47-4f0a-ad8f-375f47fe4b8a result=SUCCESS
+    authorization_test.go:188: SetRolePermissions request=300d96a8-bdd7-4fba-ad65-36611b5e21f9 client=62860f88-90c7-410f-b26d-32367c721bce result=SUCCESS
+    authorization_test.go:190: PreviewChange request=b6c34330-f63b-4aba-a7ee-346aeed32e8b client=185240c7-83e1-44e1-ba90-480fbba1fdaa result=SUCCESS
+    authorization_test.go:190: CreateGrant request=bb82554b-7f0c-4a66-9a41-de2a9ca21110 client=5c1aa15f-a392-44d3-a4a0-e356301c619c result=SUCCESS
+--- PASS: TestUS06S3CreatedByAndStatus (0.10s)
+=== RUN   TestRL01To12GrantGeneration
+    authorization_test.go:213: CreateRole request=04f07955-978a-42b4-966d-1d9366991473 client=0d308bc2-2789-498b-a3b1-05980db13c93 result=INVALID_ARGUMENT
+    authorization_test.go:213: CreateRole request=ad93729f-d93d-47b5-8df4-adb4e2d2da1a client=511a069c-654a-4290-9c92-2b59be0227b5 result=INVALID_ARGUMENT
+    authorization_test.go:213: CreateRole request=00a7c387-b5aa-489a-ab2f-8e977798796a client=8a4711b8-0b25-4756-bf26-fa65c1db89cb result=INVALID_ARGUMENT
+    authorization_test.go:213: CreateRole request=de735be9-0009-4623-84ea-2a85fbc05952 client=89cd270e-5656-4e66-b111-6a7e8621037e result=INVALID_ARGUMENT
+    authorization_test.go:216: CreateRole request=0a7e95cb-2ac7-49d7-a45a-42721099976a client=f75a7a89-9c61-41af-bb50-fe9ca1b5abae result=SUCCESS
+    authorization_test.go:216: PreviewChange request=7cd9ed77-d39c-4031-8ab0-b391089b0e05 client=d77211a0-4332-4d2b-b814-968da4451c93 result=SUCCESS
+    authorization_test.go:216: SetRolePermissions request=f565a182-7071-4b06-ab14-f7ace70d27f8 client=97c8db5d-06bf-4ce4-a703-723825dd5c06 result=SUCCESS
+    authorization_test.go:218: CreateRole request=2437d1a5-3d70-4049-8dfd-0c713b6c3034 client=d6ea7c8a-0ede-403e-aa9d-91acec32507b result=ROLE_NAME_TAKEN
+    authorization_test.go:218: CreateRole request=927e68fe-4502-4963-aa08-c418330fb24e client=958f2b35-9579-435b-8659-ccbf7178b726 result=ROLE_NAME_TAKEN
+    authorization_test.go:218: CreateRole request=fb78ac80-a4c4-46f7-8565-422905eca819 client=cc8ad7a1-2433-49fc-9040-ec04a22aa180 result=ROLE_NAME_TAKEN
+    authorization_test.go:223: UpdateRole request=8b26fd8e-24a9-4334-906e-babb306af9e0 client=db810935-2725-42fd-9492-e4682c966a58 result=PROTECTED_OPERATION
+    authorization_test.go:224: CopyRole request=29490cf6-1b55-4f1f-bbd8-65c186691623 client=06395954-a777-4a32-8d2b-2fee5aaeb211 result=PROTECTED_OPERATION
+    authorization_test.go:223: UpdateRole request=72fc7040-2627-4bf3-9074-a62f410205ee client=e08331cd-5223-4385-86bd-ae60f84e6cc8 result=PROTECTED_OPERATION
+    authorization_test.go:224: CopyRole request=79b6c2df-60f0-4b8e-90f2-a342c41514e2 client=b15a2208-a0e9-41c9-8cde-eacad6637a6a result=PROTECTED_OPERATION
+    authorization_test.go:227: PreviewChange request=e1d8791d-5e24-4d6e-928c-b5bce9a00f9d client=b47574cf-31aa-4642-b253-887066c6549e result=SUCCESS
+    authorization_test.go:227: CreateGrant request=e0b2bd30-a26a-4d0d-81cf-10de4ca0cf68 client=ef4b6d52-488e-4f88-93d5-498555608acf result=SUCCESS
+    authorization_test.go:228: CopyRole request=a6ea6b12-4190-4b6a-b466-3dc40d5a498f client=5d84fda3-20fe-4d46-8469-89d8e3e84598 result=SUCCESS
+    authorization_test.go:232: PreviewChange request=ea9a2ea6-92ff-465d-9004-d00c483cb6c7 client=456f2626-d728-4ef6-916c-d9677372bf9f result=SUCCESS
+    authorization_test.go:232: DeleteRole request=db7a62da-1314-4ebd-b04c-8c8700e59c2d client=94fb12f7-128c-4704-a742-48a7098ad0af result=SUCCESS
+    authorization_test.go:233: CreateRole request=b49d7cad-2cc4-4931-ae14-a931448721ba client=75c19acf-4ea4-4aab-a6e6-4c601b15eeaf result=ROLE_NAME_TAKEN
+    authorization_test.go:235: PreviewChange request=3d02f946-97e0-43e7-9ef2-9a573008d39f client=7f7770cb-93cc-4e47-a03c-4c062672ee00 result=INVALID_ARGUMENT
+    authorization_test.go:235: PreviewChange request=d4136901-1338-4ac7-a39f-b9ad48bc2a04 client=3a23a320-8fb4-4fdf-ae31-877eef690c95 result=INVALID_ARGUMENT
+    authorization_test.go:235: PreviewChange request=0922a982-49cf-4dd1-bfc5-e313a74744c6 client=a94bc507-01b7-471c-9941-9246379a29b2 result=INVALID_ARGUMENT
+    authorization_test.go:237: PreviewChange request=26ead0ca-594f-472a-8d1b-4ededadb2261 client=5f7179f8-fb24-4f4c-bc6d-d2eaae56a298 result=SUCCESS
+    authorization_test.go:237: SetRolePermissions request=f2105cad-bb75-4ee2-bee3-7e29fa94b05e client=67925ee2-4fcb-4b5b-8899-8c76ce175efb result=SUCCESS
+    authorization_test.go:238: PreviewChange request=fc4676ba-44c0-4b00-b0ed-a3eb636505dd client=ac0b4fde-d159-4b72-9bc2-520586c2e7d1 result=SUCCESS
+    authorization_test.go:238: SetRolePermissions request=9cbdc54f-b125-4e0f-b2e7-b9fd79205867 client=763c7112-7cfd-4329-9fe7-953818cfdbec result=SUCCESS
+    authorization_test.go:239: GetGrant request=c4ef6889-6ad5-4b81-a8db-3d16135384c7 client=971122dd-4294-464d-b934-d40c695f1a43 result=SUCCESS
+    authorization_test.go:245: PreviewChange request=51d5ae72-230f-434a-8ecf-e4be5d1db3fd client=6072d2b6-af90-4f32-ae37-f41da6c770b7 result=SUCCESS
+    authorization_test.go:245: ReplaceGrant request=e50646b4-9d2d-41cc-8d2f-482fabd6aaa4 client=99d6adce-db06-4668-83fa-66c0c2f8e90a result=SUCCESS
+    authorization_test.go:247: PreviewChange request=0f18dc70-71fd-4cc7-a763-0baa5677db4e client=86dcd48a-b4f9-4ed6-b005-026def6437a5 result=SUCCESS
+    authorization_test.go:247: DisableRole request=8974e72d-a694-48e7-b126-415dd6bdaaac client=3ce4f27a-b646-4bd0-93dc-a0e5edd1e504 result=SUCCESS
+    authorization_test.go:249: PreviewChange request=78d4610f-adf3-49ce-bcad-a150702a0a76 client=7295ccb9-3410-44b9-b0d0-4d5201cbe2b9 result=ROLE_IN_USE
+    authorization_test.go:250: PreviewChange request=29aeb229-58be-4bb1-a83c-5595e30bfcde client=5cd3d4ed-29da-4c57-9c85-9b6fc3237bba result=SUCCESS
+    authorization_test.go:250: EnableRole request=668fc13d-dfa8-4bdd-a369-3275344c5c3d client=043c5b48-271b-4840-a745-5345219c6ce9 result=SUCCESS
+--- PASS: TestRL01To12GrantGeneration (0.12s)
+=== RUN   TestGR01To12MutationBoundaries
+    authorization_test.go:255: CreateRole request=bd65ebcb-32c2-4269-9041-e3036c87f02a client=94c55c1d-f61c-4cfb-b509-4d4e11b3a43b result=SUCCESS
+    authorization_test.go:255: PreviewChange request=5a222f0a-0373-48f6-bef4-081e6a5897e6 client=04b0ea26-f462-4a8a-95b1-5fb8118acc0d result=SUCCESS
+    authorization_test.go:255: SetRolePermissions request=39486e6b-cd42-4733-8216-486a4f7a12e9 client=379c8ea4-336b-4c83-97d5-0ee6a3fa8004 result=SUCCESS
+    authorization_test.go:258: PreviewChange request=b920ebd2-3b0d-4233-8846-cc57efeca196 client=323b5b52-c7b5-4806-9819-e1af77d25d52 result=SUCCESS
+    authorization_test.go:260: CreateGrant request=96b98ac9-6176-4452-a540-39b68ff0dd01 client=0142c9fb-098f-4a46-8845-1dca47d589ba result=PREVIEW_STALE
+    authorization_test.go:262: CreateGrant request=b1146ff9-d1ef-4917-86e8-cc19965a7d31 client=082718c8-99b0-4c29-8a0e-6ba8f2021888 result=PREVIEW_STALE
+    authorization_test.go:263: CreateGrant request=4bf3cb6a-30a7-440b-ba48-0ec5344435c0 client=5fc94036-efa6-4375-866d-2145bea93ae1 result=SUCCESS
+    authorization_test.go:264: CreateGrant request=3c48f1e7-e652-43b1-95ff-957d04da22d2 client=47d85c17-f401-4b6c-a98c-396832e08546 result=PREVIEW_STALE
+    authorization_test.go:266: PreviewChange request=52841fd6-baaa-4360-afa7-c83befea9923 client=febd8a1b-6cdf-49ee-abda-7ff8450f2fa2 result=DUPLICATE_GRANT
+    authorization_test.go:267: PreviewChange request=562eaf18-fd87-4bdb-8d34-ca0f638a039e client=b892edbf-5510-43eb-8b20-0d459a1d1e60 result=SUCCESS
+    authorization_test.go:267: SuspendGrant request=e407c82e-7b53-4f80-8bda-73c9a71ec803 client=5b37bfc4-9f06-4025-83d1-663d2be80b66 result=SUCCESS
+    authorization_test.go:268: PreviewChange request=342feb84-8930-412f-ae9e-bba757def27e client=81905fb2-8ed5-435d-b78e-426b504bdfd4 result=DUPLICATE_GRANT
+    authorization_test.go:270: PreviewChange request=16e3d336-3172-4163-b66a-0b05c58eb531 client=1c6d4f57-9f65-4597-a356-3400562e8f1f result=SUCCESS
+    authorization_test.go:270: ResumeGrant request=6da491ff-6bb2-419f-afe3-113b77a28109 client=ffc9d6dd-2df5-46c3-a455-06ffc07dc5ea result=SUCCESS
+    authorization_test.go:271: PreviewChange request=5d778dd5-794c-4df0-82b3-1690a010c5a9 client=11aa7b32-a2ad-429b-a057-06537109fd7c result=SUCCESS
+    authorization_test.go:271: RevokeGrant request=10bd4d87-062c-4936-841a-93c5fd38a777 client=4d8d2796-c49c-4bbe-8cd4-a66a3227cc2d result=SUCCESS
+    authorization_test.go:272: PreviewChange request=efe4b85b-ea3e-40b1-8c0b-28c08e3b2bc0 client=95f2d01e-90ca-4098-a2cc-51d45960912e result=INVALID_GRANT_STATE
+    authorization_test.go:275: PreviewChange request=b18285da-557c-4ce1-818b-1e346d39cf51 client=85990f7f-d2b7-49d4-a586-ce45b48225e4 result=INVALID_GRANT_STATE
+    authorization_test.go:275: PreviewChange request=7411bec9-3001-4b49-9e89-af2f263acac5 client=3d215945-ee10-4a37-ac8d-12607712041b result=INVALID_GRANT_STATE
+    authorization_test.go:278: PreviewChange request=313cd032-ce61-4104-a884-5070422ed287 client=968955a3-6a7f-463b-9d55-30c78a1ffd71 result=SELF_OPERATION_FORBIDDEN
+    authorization_test.go:281: PreviewChange request=4707af42-a682-4fdf-a203-a77da1107002 client=24b6ede2-3ced-45b8-bb61-53d10fbc8969 result=VERSION_EXHAUSTED
+--- PASS: TestGR01To12MutationBoundaries (0.07s)
+=== RUN   TestRL02RL04RL12RoleProtection
+    authorization_test.go:293: CreateRole request=df4ec172-72b7-473a-a3a7-5bdf703a3646 client=081ef98a-8d3d-45e0-8599-db9e5462a5c1 result=SUCCESS
+    authorization_test.go:302: UpdateRole request=941d9d58-16e2-4ddf-9038-a7db26ca6d2d client=308e5204-42bf-4c60-b4a5-90b242d8df75 result=INVALID_ARGUMENT
+    authorization_test.go:304: UpdateRole request=c57e58c6-5615-45d4-b85c-8e74bd9cbe62 client=a9273f1e-84a9-48ec-89b0-ab33418b3c76 result=INVALID_ARGUMENT
+    authorization_test.go:293: CreateRole request=2e027619-13ad-4f2c-9cfb-309c722900b2 client=ff33f485-2fbf-4bcf-8940-e1b9fdc713a0 result=SUCCESS
+    authorization_test.go:302: UpdateRole request=f45c275f-9791-4a3d-a22d-48d9ec8b2689 client=f90f4c4b-48cd-4130-8996-168ce9e0c766 result=INVALID_ARGUMENT
+    authorization_test.go:304: UpdateRole request=604913ce-050a-4caf-a650-bb956cc37c6b client=e2e9b75b-3b26-494f-8aa2-2973d4683895 result=INVALID_ARGUMENT
+    authorization_test.go:308: UpdateRole request=6d625d6c-95a6-4d2f-93a9-9858c8e8f549 client=cb10ecae-d5f1-41cf-b321-9d2f68dc75a3 result=SUCCESS
+    authorization_test.go:293: CreateRole request=257f5156-e95b-4271-90d7-b9cd0c4300c1 client=992a4610-a169-490f-b116-585aa5ced2ce result=INVALID_ARGUMENT
+    authorization_test.go:315: CreateRole request=b2208bd3-2dcd-404f-8ff9-9f772cf0611b client=3c295452-2407-46d5-b981-bb0903bfbea5 result=SUCCESS
+    authorization_test.go:315: PreviewChange request=57849b87-94e6-43c9-a2ed-c8735280d18e client=b609c9e4-8a75-473a-9875-c0219e848032 result=SUCCESS
+    authorization_test.go:315: SetRolePermissions request=0f49f5b0-a18d-4e60-87fe-d4fd4ca5471c client=90bbeaf2-b83b-4910-abc2-55455ea8d9fe result=SUCCESS
+    authorization_test.go:319: PreviewChange request=961ca4d9-41e1-4b27-bec1-4f21dda37cbd client=0850f70c-01a6-4d16-aa71-e5b8cb10d4a8 result=SUCCESS
+    authorization_test.go:319: CreateGrant request=e9cbbd9d-f05e-42a2-8be7-fd89073a784b client=9fb58c7b-002a-4c85-9b9a-18e25af0b4bd result=SUCCESS
+    authorization_test.go:321: RL12 future grant state=GRANT_STATUS_ACTIVE holder tries configure, disable, enable and revoke
+    authorization_test.go:324: PreviewChange request=4759b6ba-0bb8-421e-932c-7e2aab25eef3 client=cdab0e58-380c-497c-8a8e-e3d111d301d4 result=SELF_OPERATION_FORBIDDEN
+    authorization_test.go:324: PreviewChange request=106318e6-aded-47a8-ba68-129fd5ec9e70 client=1890c4c9-973d-4f5a-86f1-05b443ca9758 result=SELF_OPERATION_FORBIDDEN
+    authorization_test.go:324: PreviewChange request=4efc4aca-8bc1-4a9a-aa2f-8bfc424b8453 client=909204bf-83ae-4eca-89c7-7e4cda8da284 result=SELF_OPERATION_FORBIDDEN
+    authorization_test.go:326: PreviewChange request=513966a9-e11d-46a2-8044-bdb5e8a91ec3 client=78ce4d5f-9128-47c1-a950-ea3e66e7b007 result=SELF_OPERATION_FORBIDDEN
+    authorization_test.go:328: PreviewChange request=095685a6-4c99-4a0c-8ffd-0ae92d465d3b client=9ac789d0-f4eb-4a88-8059-13f3b49bb270 result=SUCCESS
+    authorization_test.go:328: SuspendGrant request=78e9f5c7-f0c3-421a-8b41-f820a7f8eff5 client=144714d1-8305-468e-b32a-eff387beea08 result=SUCCESS
+    authorization_test.go:321: RL12 future grant state=GRANT_STATUS_SUSPENDED holder tries configure, disable, enable and revoke
+    authorization_test.go:324: PreviewChange request=f1ab8291-5811-4326-972e-de2c85ad5981 client=54f13e93-6a0c-4558-9596-e94080893657 result=SELF_OPERATION_FORBIDDEN
+    authorization_test.go:324: PreviewChange request=3a4cbe18-d0f7-42a2-8875-daceee06f749 client=a5f30b94-e2a6-48fb-b987-c25bc4ca8513 result=SELF_OPERATION_FORBIDDEN
+    authorization_test.go:324: PreviewChange request=fa6c2de4-9528-41dc-b816-3aea2e8ae858 client=00d53678-20ec-47ee-95df-6b8b7adf2d21 result=SELF_OPERATION_FORBIDDEN
+    authorization_test.go:326: PreviewChange request=10b1f911-d957-479a-9eef-b98a7920d50c client=8d04db03-cb8e-4e15-b595-b3a5b1102352 result=SELF_OPERATION_FORBIDDEN
+    authorization_test.go:331: PreviewChange request=2f4a449f-8e9b-4614-8954-a5826b1741e0 client=194a9973-f825-40c8-8ca1-e7709470cba6 result=SUCCESS
+    authorization_test.go:331: RevokeGrant request=3d6c8a75-e998-4b32-8b19-9f880eb5a7b3 client=cb90b46a-f7cc-4dd8-8194-6455d41210c3 result=SUCCESS
+    authorization_test.go:332: PreviewChange request=d7393a0f-978d-4fe9-aa48-23fcfca24237 client=fbdf0f5d-70ab-4f4b-afce-472a55b813d5 result=SUCCESS
+    authorization_test.go:336: GR14 protected grant ordinary action=SuspendGrant
+    authorization_test.go:338: PreviewChange request=441bc6e7-59b3-4da2-aa5c-8b18031c0a4a client=f344842d-940e-4c47-8ba0-67b6135c99f5 result=PROTECTED_OPERATION
+    authorization_test.go:336: GR14 protected grant ordinary action=ResumeGrant
+    authorization_test.go:338: PreviewChange request=56b9b706-b821-4f93-bf94-c55145e3b81f client=9e705fad-3e80-41c6-9178-eaf0082fef3d result=PROTECTED_OPERATION
+    authorization_test.go:336: GR14 protected grant ordinary action=ReplaceGrant
+    authorization_test.go:338: PreviewChange request=ee74bbb4-31c5-4d79-90d1-3692dfb1c04e client=aa6cdf41-b8d8-42a1-b04b-9770e05d260b result=PROTECTED_OPERATION
+    authorization_test.go:336: GR14 protected grant ordinary action=RevokeGrant
+    authorization_test.go:338: PreviewChange request=8df6b6dd-409b-47ab-9dd3-ba9098d63e6f client=5f1bcd93-d011-4d11-b2f1-f3fbf3fec502 result=PROTECTED_OPERATION
+    authorization_test.go:336: GR14 protected grant ordinary action=BatchRevokeGrants
+    authorization_test.go:338: PreviewChange request=39be40d0-9e4a-459d-96f5-d26d640d885c client=5b251b6c-dba8-40fb-a82a-22eeb4b209d0 result=PROTECTED_OPERATION
+--- PASS: TestRL02RL04RL12RoleProtection (0.10s)
+=== RUN   TestGR05GR06GR07GR08GR09IntervalsAndReasons
+    authorization_test.go:344: CreateRole request=2aa19eb5-991d-45fe-b51f-5c0a5598bec1 client=e080455a-95bd-4f42-9ba0-04a532e9c938 result=SUCCESS
+    authorization_test.go:344: PreviewChange request=f7b63d0a-91a6-4114-a964-6f6df81183d9 client=cc4efe64-b58c-4f88-aa8e-3756c2dc51b3 result=SUCCESS
+    authorization_test.go:344: SetRolePermissions request=60d26429-5c88-44a8-9b32-b206cce96e92 client=466aa550-b60c-4d3e-bfb1-5488bc18e41e result=SUCCESS
+    authorization_test.go:350: PreviewChange request=c436b36e-5f1e-4fff-83de-f8a2e4e412fa client=c7408ba4-a6e2-435c-b1ee-fd17afc065f2 result=INVALID_ARGUMENT
+    authorization_test.go:350: PreviewChange request=923fef4f-97ea-4879-b0d6-c3940e0c155c client=1c69bcc4-154e-424b-af8b-d0b8c1a8d50d result=INVALID_ARGUMENT
+    authorization_test.go:350: PreviewChange request=45f0cdd8-4128-4263-95c3-bf69d759febe client=b5dd2c07-a5e9-4c5d-9872-a8f9d4958b7a result=INVALID_ARGUMENT
+    authorization_test.go:356: PreviewChange request=9d72014e-0ae6-4e33-9b53-7eae5b57139d client=72c7106f-59e9-446f-9c09-58f4afb3d242 result=INVALID_ARGUMENT
+    authorization_test.go:356: PreviewChange request=d9c2c280-85dd-4e2a-9434-c86ab43bc306 client=4ff124d4-8734-4fef-82d7-ca3977b5d8b4 result=INVALID_ARGUMENT
+    authorization_test.go:356: PreviewChange request=1a6a93bd-3309-484d-abde-7d12478781e0 client=4aec97a1-b7bb-4f37-bf0d-b94d5d7f81d2 result=INVALID_ARGUMENT
+    authorization_test.go:356: PreviewChange request=e6714bff-b880-45cd-b956-720298ee4d01 client=d5b84a32-5be5-4041-868e-82bc41c1cf9a result=INVALID_ARGUMENT
+    authorization_test.go:359: PreviewChange request=734ccba7-ef20-46aa-bdf8-23343b22de17 client=cc55bea6-9198-422b-ba52-82bc154cdce4 result=SUCCESS
+    authorization_test.go:359: CreateGrant request=1c6d0fca-1f73-42c2-9c7d-f1f8cc0648a9 client=164d1935-35b5-45a7-8d02-015ff72a1744 result=SUCCESS
+    authorization_test.go:366: PreviewChange request=ff104f6b-423b-459b-a260-96e8f7ba85f6 client=17c10a54-ee16-4b3c-8082-9f214a717506 result=SUCCESS
+    authorization_test.go:366: CreateGrant request=9b2bdf01-0652-4b9c-ad10-eb6e08071ba0 client=340dba3a-d2b3-432e-bb9f-9c633e7270e2 result=SUCCESS
+    authorization_test.go:370: GR06 adjacent first=ab7b6d9d-4ad3-47ba-8b02-597bb9599e06 next=b51d7e41-f478-4191-90db-2c7434dfb3b2, 1 microsecond overlap must fail
+    authorization_test.go:373: PreviewChange request=53e700c1-7412-4e67-adc5-572455bc4c85 client=dde30341-0af1-4786-8f9d-3f9f4cabe48b result=DUPLICATE_GRANT
+    authorization_test.go:378: PreviewChange request=38fed070-6e60-47ee-b693-15a75ce2b3ef client=14b4ca62-ff07-4fe2-bac1-3148b3ee9f63 result=INVALID_ARGUMENT
+    authorization_test.go:381: PreviewChange request=8e4c218b-7ff9-4116-bcc0-4b7ad43816b9 client=2fafd99a-0dc0-4363-95ec-a35dd29efd03 result=SUCCESS
+    authorization_test.go:381: ReplaceGrant request=e2cb46c2-5405-4ca8-92f1-aa6dc0928061 client=194bd8c8-4c9f-4d21-9fa1-6bcabc4992d5 result=SUCCESS
+    authorization_test.go:389: PreviewChange request=0db317e3-4a1e-4214-ad88-3261f311bbcf client=6053b134-b4b7-43d2-be12-26eb24b01dae result=SUCCESS
+    authorization_test.go:389: SuspendGrant request=b0d3ae4f-25ba-4f28-8972-c095a75d1750 client=57b15159-cd90-4d52-bbfb-fc5c55fe105b result=SUCCESS
+    authorization_test.go:391: PreviewChange request=1cbe081e-96d2-4e5b-907e-74943f1888fd client=5e8e993e-0631-428e-91a9-23a006a19677 result=INVALID_GRANT_STATE
+    authorization_test.go:392: PreviewChange request=8f3bf7c0-20d6-447d-ac22-6416004bc21c client=7ac42426-acd9-4fee-bf23-d6b0267b5266 result=SUCCESS
+    authorization_test.go:392: ResumeGrant request=fa41f7d8-dc30-4a94-be05-302652b11044 client=eae473bf-9dcc-4501-9060-73c48beb119a result=SUCCESS
+    authorization_test.go:395: PreviewChange request=a0a8308a-7e2c-404c-b74d-25da72592793 client=9b9cd972-5cb0-41cc-89c7-40938252fd3d result=INVALID_GRANT_STATE
+    authorization_test.go:396: PreviewChange request=c991381f-f77b-46be-a157-4ab3b2556668 client=539ef176-ac5a-46e9-af9f-c39ddb52e7b9 result=SUCCESS
+    authorization_test.go:396: RevokeGrant request=04bedae6-edf0-433f-9584-15d24825c512 client=5efd940e-13c0-41ea-a2c7-1d4da8645c1f result=SUCCESS
+    authorization_test.go:397: GR07/09 elapsed interval denied, suspended interval not editable, expired record remains revocable
+    authorization_test.go:398: GetGrant request=d12877b8-1da0-471f-9d23-a47deca934e8 client=8052e30b-33e0-4756-a4be-41aa4ffbbc34 result=SUCCESS
+    authorization_test.go:403: PreviewChange request=3ddb3e33-0830-42fb-aeeb-040123450976 client=8e01ca63-39be-427d-bda2-ab479927bc91 result=SUCCESS
+    authorization_test.go:403: RevokeGrant request=55f43c0c-eb23-4972-995a-8fda87d45137 client=095e1039-904b-41b5-9e4a-2279d7850bb0 result=SUCCESS
+--- PASS: TestGR05GR06GR07GR08GR09IntervalsAndReasons (0.11s)
+=== RUN   TestSC04SC10RL05EffectiveCountsAndLostReferences
+    authorization_test.go:408: CreateRole request=3cc27a6d-9ef4-458b-8a4b-49f1c4796e3c client=c167b771-948e-4c63-b980-fb0eae5593cb result=SUCCESS
+    authorization_test.go:408: PreviewChange request=2202d0c0-c2f9-4129-9599-d5ef04e08a4e client=76d99d31-3ffb-467f-b873-add327f86a21 result=SUCCESS
+    authorization_test.go:408: SetRolePermissions request=50180bb5-9c08-4b00-a692-74e7f52aa5e3 client=dc4c49f5-ffc7-4202-89ed-15f5619a335e result=SUCCESS
+    authorization_test.go:411: PreviewChange request=d434362a-9c00-44c5-a8be-125ad53d5635 client=5ccfb811-e4c4-438d-9591-6f85fe722fb4 result=SUCCESS
+    authorization_test.go:411: CreateGrant request=79158c1c-6c61-4b8a-92b2-118871d3bf3c client=13225ec3-ee2e-4e5e-9b7b-fefc5a546f33 result=SUCCESS
+    authorization_test.go:412: PreviewChange request=854e3e40-e030-4b13-99c1-b71a49101f0a client=6109fc57-c372-45f8-ac3b-675a40655fa2 result=SUCCESS
+    authorization_test.go:412: CreateGrant request=81fd456b-fcfb-46ce-8b6b-19dd600056f1 client=2c5dbf65-faa6-4ecf-afba-054782f204dd result=SUCCESS
+    authorization_test.go:414: GetRole request=c70581e0-062d-494c-bc42-f74cc519abc8 client=7cd65104-bbfc-4825-8911-b5603d980b84 result=SUCCESS
+    authorization_test.go:414: GetRole request=43c420f8-06cc-4689-b426-eaa2cc8bb832 client=c6c76f1e-8845-4bf0-ba4c-8cc5cdd5c553 result=SUCCESS
+    authorization_test.go:427: GetGrant request=abdb8210-c628-4ca7-b9cd-7cb370d6081a client=115761f6-91d6-4f90-8eec-337fda11de8d result=SUCCESS
+    authorization_test.go:414: GetRole request=84e8296a-5840-4ce3-a2ce-dcf5018af0cb client=70fac990-dc09-4314-8b3d-7140f0dca7ed result=SUCCESS
+    authorization_test.go:414: GetRole request=d529438b-3b39-4640-a74c-47a0e946cd06 client=2d076cf1-23e0-4580-969e-6171c4446e99 result=SUCCESS
+--- PASS: TestSC04SC10RL05EffectiveCountsAndLostReferences (0.08s)
+=== RUN   TestGR07PrimaryClockWithoutScanner
+    authorization_test.go:445: CreateRole request=339892ff-6762-4250-bb15-c445b81e9861 client=60338c90-1817-49f9-8b75-3815dc8c64a9 result=SUCCESS
+    authorization_test.go:445: PreviewChange request=b8f95783-76b0-48f1-979c-25e53d538875 client=5d965441-65d9-4adc-978b-761a988ee08b result=SUCCESS
+    authorization_test.go:445: SetRolePermissions request=72069892-ed7c-48cd-914d-e3853d5f7438 client=3ede5c80-533f-47e6-8fc4-eb9d74868fe0 result=SUCCESS
+    authorization_test.go:447: PreviewChange request=8614115c-cbef-4a1b-b247-03566846749b client=0a55328a-e985-4310-8ae9-5aba6147f0e4 result=SUCCESS
+    authorization_test.go:447: CreateGrant request=0ba121e2-223a-4d46-a21e-f6988567f3fc client=0bf05571-d10e-469d-b6bc-44ef6969903e result=SUCCESS
+    authorization_test.go:479: GR07 start=2026-12-22T10:54:18.084365Z end=2026-12-22T10:54:19.084365Z before=DENY active=ALLOW expired=DENY revision=4
+--- PASS: TestGR07PrimaryClockWithoutScanner (1.45s)
+=== RUN   TestG06MigrateTwice
+--- PASS: TestG06MigrateTwice (0.10s)
+=== RUN   TestG07StorageConstraintsAndS12AppendOnly
+--- PASS: TestG07StorageConstraintsAndS12AppendOnly (0.02s)
+=== RUN   TestF07CleanupAndAudit
+--- PASS: TestF07CleanupAndAudit (0.05s)
+=== RUN   TestQ01ToQ05D2
+--- PASS: TestQ01ToQ05D2 (0.17s)
+=== RUN   TestStatusCountsEligibleAdmins
+--- PASS: TestStatusCountsEligibleAdmins (0.05s)
+=== RUN   TestX01UniqueCreate
+    concurrency_test.go:91: 20 concurrent requests results=map[SUCCESS:1 USERNAME_TAKEN:19]
+--- PASS: TestX01UniqueCreate (0.11s)
+=== RUN   TestX02SameVersion
+    concurrency_test.go:121: round=0 scenario=edit-edit swapped=false winner=261e0e7e-62ed-4af0-989a-6821faaff9ed
+    concurrency_test.go:122: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=0 scenario=edit-edit swapped=true winner=eda987eb-3631-4531-9f9a-451d14b23155
+    concurrency_test.go:122: guard waiters=[218 103] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=0 scenario=edit-disable swapped=false winner=16755aa2-dc3f-4cce-be7f-682fb7a1a751
+    concurrency_test.go:122: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=0 scenario=edit-disable swapped=true winner=d5f65027-d1f8-43c5-a898-e26a0c7676e9
+    concurrency_test.go:122: guard waiters=[218 103] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=0 scenario=reset-role swapped=false winner=a82e0a6d-7846-4f4b-a1aa-800a9b36f63e
+    concurrency_test.go:122: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=0 scenario=reset-role swapped=true winner=7d0ae545-51ee-4f1f-b0bd-1fd0b91ab957
+    concurrency_test.go:122: guard waiters=[218 103] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=1 scenario=edit-edit swapped=false winner=d89fc1c6-a39b-4186-a176-f6ebda78f584
+    concurrency_test.go:122: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=1 scenario=edit-edit swapped=true winner=ef79235d-2ec1-4104-98ef-91fe58a16ce8
+    concurrency_test.go:122: guard waiters=[218 103] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=1 scenario=edit-disable swapped=false winner=d3bfe22c-2ffb-47c9-8fe2-0bb768cd8398
+    concurrency_test.go:122: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=1 scenario=edit-disable swapped=true winner=1974f77f-24da-4434-a9a5-62c88fb6ae39
+    concurrency_test.go:122: guard waiters=[218 103] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=1 scenario=reset-role swapped=false winner=1f976d74-c66b-455a-a654-d8169de801ad
+    concurrency_test.go:122: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=1 scenario=reset-role swapped=true winner=913ed183-94f2-4466-b4e1-b74cbd964a9b
+    concurrency_test.go:122: guard waiters=[218 103] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=2 scenario=edit-edit swapped=false winner=80e8bd7c-8765-4c88-b9e0-953b24129b9e
+    concurrency_test.go:122: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=2 scenario=edit-edit swapped=true winner=45300f19-fe9f-46b2-b828-fb23f00eddcb
+    concurrency_test.go:122: guard waiters=[218 103] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=2 scenario=edit-disable swapped=false winner=2d3402e0-3a36-4581-b4e2-1bab338add92
+    concurrency_test.go:122: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=2 scenario=edit-disable swapped=true winner=f0a060da-af21-42ac-ad5f-e190a8b087b1
+    concurrency_test.go:122: guard waiters=[218 103] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=2 scenario=reset-role swapped=false winner=8e4bdbb4-cab1-457d-b803-bc76d2c16b47
+    concurrency_test.go:122: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=2 scenario=reset-role swapped=true winner=b9787558-7e6e-48c3-9c30-a8d5e63a5325
+    concurrency_test.go:122: guard waiters=[218 103] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=3 scenario=edit-edit swapped=false winner=47f964cf-a3c1-4736-9a1d-165ecd9a8051
+    concurrency_test.go:122: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=3 scenario=edit-edit swapped=true winner=12d48959-3c4a-49e3-8b15-bfa351499dab
+    concurrency_test.go:122: guard waiters=[218 103] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=3 scenario=edit-disable swapped=false winner=f2469b99-bb39-47e0-9c93-a7b0ea3cda92
+    concurrency_test.go:122: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=3 scenario=edit-disable swapped=true winner=3210d0bb-2c0f-4362-9a1e-b7562a3c1d82
+    concurrency_test.go:122: guard waiters=[218 103] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=3 scenario=reset-role swapped=false winner=3bac783c-4101-4a8f-8a96-4922de710da5
+    concurrency_test.go:122: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=3 scenario=reset-role swapped=true winner=689c920e-79af-493a-bbf1-aef1a1a6791b
+    concurrency_test.go:122: guard waiters=[218 103] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=4 scenario=edit-edit swapped=false winner=de5ba08c-e5ee-41e3-82e3-f9c6fcf3bb0a
+    concurrency_test.go:122: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=4 scenario=edit-edit swapped=true winner=d5c7ae55-34db-46e3-8022-9cc3fa19b4a4
+    concurrency_test.go:122: guard waiters=[218 103] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=4 scenario=edit-disable swapped=false winner=a0069d93-463d-4269-bdca-c98b60246644
+    concurrency_test.go:122: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=4 scenario=edit-disable swapped=true winner=71ff6331-58fe-4cc7-af64-422ec6ac10e0
+    concurrency_test.go:122: guard waiters=[218 103] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=4 scenario=reset-role swapped=false winner=75654e80-1261-4f6e-9ecf-6c494e8bf300
+    concurrency_test.go:122: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=4 scenario=reset-role swapped=true winner=18e276f1-2ade-4de7-8cda-c34b06483525
+    concurrency_test.go:122: guard waiters=[218 103] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=5 scenario=edit-edit swapped=false winner=ff4984e4-2781-4b87-b7a0-47fe9b58afef
+    concurrency_test.go:122: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=5 scenario=edit-edit swapped=true winner=88b886cb-d4a0-4582-aec6-1c452cc78dac
+    concurrency_test.go:122: guard waiters=[218 103] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=5 scenario=edit-disable swapped=false winner=04e1b61d-616a-4754-9a0c-a391f7ad48da
+    concurrency_test.go:122: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=5 scenario=edit-disable swapped=true winner=092522a5-4a9b-436c-87ae-bc18395b0f1e
+    concurrency_test.go:122: guard waiters=[218 103] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=5 scenario=reset-role swapped=false winner=51396c47-3b1e-4260-b7ba-9dd989c00869
+    concurrency_test.go:122: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=5 scenario=reset-role swapped=true winner=13088ea5-074c-4957-b6ce-029fad23b2cc
+    concurrency_test.go:122: guard waiters=[218 103] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=6 scenario=edit-edit swapped=false winner=ef9fb323-a253-4f03-b622-953917b1ec90
+    concurrency_test.go:122: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=6 scenario=edit-edit swapped=true winner=934d2f9b-0670-4af4-890b-56169b6b4d33
+    concurrency_test.go:122: guard waiters=[218 103] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=6 scenario=edit-disable swapped=false winner=77c5ddd3-e064-477f-8eac-7b4602ab47fc
+    concurrency_test.go:122: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=6 scenario=edit-disable swapped=true winner=5823a43b-4276-497c-97bc-89ae84edb2ee
+    concurrency_test.go:122: guard waiters=[218 103] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=6 scenario=reset-role swapped=false winner=ad8bdcf1-010a-47a6-a1eb-f76be6f17598
+    concurrency_test.go:122: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=6 scenario=reset-role swapped=true winner=d7e2a89c-cf93-4e07-9ee5-46cc445f7a7a
+    concurrency_test.go:122: guard waiters=[218 103] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=7 scenario=edit-edit swapped=false winner=76525262-2820-4261-b72a-0a2d31e1e33f
+    concurrency_test.go:122: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=7 scenario=edit-edit swapped=true winner=2eb0727e-5551-4395-a934-b711df5e096d
+    concurrency_test.go:122: guard waiters=[218 103] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=7 scenario=edit-disable swapped=false winner=b12e14fd-6c61-435a-a406-2a231dd99e7e
+    concurrency_test.go:122: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=7 scenario=edit-disable swapped=true winner=1f520fde-717d-4329-962c-f9c6d92f79a6
+    concurrency_test.go:122: guard waiters=[218 103] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=7 scenario=reset-role swapped=false winner=bcdca152-4057-441c-be6f-165fd58f70e4
+    concurrency_test.go:122: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=7 scenario=reset-role swapped=true winner=54684a82-1972-4bd8-b3c6-235f38a0c399
+    concurrency_test.go:122: guard waiters=[218 103] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=8 scenario=edit-edit swapped=false winner=63b03e48-6aa8-4250-8243-44759e630b59
+    concurrency_test.go:122: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=8 scenario=edit-edit swapped=true winner=941854b8-68a9-4d1c-909a-6c0f2d7eb539
+    concurrency_test.go:122: guard waiters=[218 103] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=8 scenario=edit-disable swapped=false winner=92979882-2d62-4c7e-b8cb-b048fb7bbb91
+    concurrency_test.go:122: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=8 scenario=edit-disable swapped=true winner=21bd6113-ac8e-43c9-bfec-d71bca9c2c02
+    concurrency_test.go:122: guard waiters=[218 103] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=8 scenario=reset-role swapped=false winner=ba22439e-b958-4e0a-ad2a-c05e47578d8c
+    concurrency_test.go:122: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=8 scenario=reset-role swapped=true winner=05e52c13-cff8-4c84-82d2-e27238d0428f
+    concurrency_test.go:122: guard waiters=[218 103] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=9 scenario=edit-edit swapped=false winner=ca13d367-c51e-4d4a-b2f5-43f07ed4e87c
+    concurrency_test.go:122: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=9 scenario=edit-edit swapped=true winner=9b7bbb63-176c-4daa-911a-7e8d43e542c6
+    concurrency_test.go:122: guard waiters=[218 103] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=9 scenario=edit-disable swapped=false winner=e7be909a-4047-47e0-abdf-2cb7e88749de
+    concurrency_test.go:122: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=9 scenario=edit-disable swapped=true winner=cef6ada0-0c85-47c0-ba73-5dd2c0ae0a8c
+    concurrency_test.go:122: guard waiters=[218 103] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=9 scenario=reset-role swapped=false winner=4c29a38b-8530-499d-a166-eab1927aaa83
+    concurrency_test.go:122: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:121: round=9 scenario=reset-role swapped=true winner=c93f79df-f6e9-457e-919c-cc23759024b4
+    concurrency_test.go:122: guard waiters=[218 103] commit order=SUCCESS then VERSION_CONFLICT
+--- PASS: TestX02SameVersion (2.35s)
+=== RUN   TestX03AdminGuard
+    concurrency_test.go:180: round=0 action=DisableUser swapped=false winner=ad97877c-5fc4-4734-b489-6bbc694ff416
+    concurrency_test.go:181: guard waiters=[103 218] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=0 action=DisableUser swapped=true winner=91d91901-d80e-4bfc-8b48-1f15b9f57d7d
+    concurrency_test.go:181: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=0 action=SetPlatformAdmin swapped=false winner=a25753b1-346d-4d6b-bf45-1f8609ed02e7
+    concurrency_test.go:181: guard waiters=[103 218] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=0 action=SetPlatformAdmin swapped=true winner=1e1b2712-6c9f-4c99-91b5-722acc782b2c
+    concurrency_test.go:181: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=0 action=ResetPassword swapped=false winner=20695997-6d2d-4d3b-bd98-ed98b3b48c26
+    concurrency_test.go:181: guard waiters=[103 218] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=0 action=ResetPassword swapped=true winner=c4f35aa1-9e6e-424d-9aa0-7bcd5081a3bd
+    concurrency_test.go:181: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=1 action=DisableUser swapped=false winner=b09eb5a1-3a1e-48b4-8cc2-ae3d6e8e701d
+    concurrency_test.go:181: guard waiters=[103 218] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=1 action=DisableUser swapped=true winner=fd6d6e95-2ce2-4222-b2ae-375ad6a002de
+    concurrency_test.go:181: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=1 action=SetPlatformAdmin swapped=false winner=c359e894-c459-4365-ba99-78edfe63aab4
+    concurrency_test.go:181: guard waiters=[103 218] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=1 action=SetPlatformAdmin swapped=true winner=a88a67c4-7c61-449f-8697-f41b1dc40354
+    concurrency_test.go:181: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=1 action=ResetPassword swapped=false winner=2f5f58b6-d878-414e-96e2-7ee1fabf193f
+    concurrency_test.go:181: guard waiters=[103 218] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=1 action=ResetPassword swapped=true winner=8adfa6b4-52ae-4368-adc3-f438fd7360fe
+    concurrency_test.go:181: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=2 action=DisableUser swapped=false winner=35bef246-37fd-49f9-be73-e94763900202
+    concurrency_test.go:181: guard waiters=[103 218] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=2 action=DisableUser swapped=true winner=c98e130e-c0ff-4a8e-95a6-30fe12d1eb7b
+    concurrency_test.go:181: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=2 action=SetPlatformAdmin swapped=false winner=26cac7c5-e076-4c84-809d-256b3934a0cb
+    concurrency_test.go:181: guard waiters=[103 218] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=2 action=SetPlatformAdmin swapped=true winner=1b672616-1104-44f0-b79e-968e148828f0
+    concurrency_test.go:181: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=2 action=ResetPassword swapped=false winner=cb643126-ffc2-4f18-9274-1468e59d4227
+    concurrency_test.go:181: guard waiters=[103 218] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=2 action=ResetPassword swapped=true winner=a85319ce-520e-449c-9092-6bee9f5d5b1e
+    concurrency_test.go:181: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=3 action=DisableUser swapped=false winner=24b72309-a06f-4f2b-8313-1426fc314caa
+    concurrency_test.go:181: guard waiters=[103 218] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=3 action=DisableUser swapped=true winner=e6ce2019-2eda-4661-9161-6240543f928f
+    concurrency_test.go:181: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=3 action=SetPlatformAdmin swapped=false winner=1024b2b6-cddd-465a-933d-600e61666f6c
+    concurrency_test.go:181: guard waiters=[103 218] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=3 action=SetPlatformAdmin swapped=true winner=bf1c478f-cf19-4c4b-b6a7-cba1457b928e
+    concurrency_test.go:181: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=3 action=ResetPassword swapped=false winner=13beb314-9d93-4fe3-a0b6-7224431cd115
+    concurrency_test.go:181: guard waiters=[103 218] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=3 action=ResetPassword swapped=true winner=e339b37c-5a09-4994-a32b-1087b05cfbaf
+    concurrency_test.go:181: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=4 action=DisableUser swapped=false winner=f7a6924d-122c-4001-ae67-9dc5c45c0dff
+    concurrency_test.go:181: guard waiters=[103 218] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=4 action=DisableUser swapped=true winner=96a6c5da-d831-485a-915e-c2fd8c2f3ac4
+    concurrency_test.go:181: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=4 action=SetPlatformAdmin swapped=false winner=afa0a6f3-482f-4822-8789-42c9da459939
+    concurrency_test.go:181: guard waiters=[103 218] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=4 action=SetPlatformAdmin swapped=true winner=8b20db2e-fc18-4233-9967-49cf90c1168e
+    concurrency_test.go:181: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=4 action=ResetPassword swapped=false winner=dc870cc8-3755-43db-892b-484653cbb30d
+    concurrency_test.go:181: guard waiters=[103 218] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=4 action=ResetPassword swapped=true winner=106d554e-f3c6-4f52-878b-96e53d4167f0
+    concurrency_test.go:181: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=5 action=DisableUser swapped=false winner=20e0a806-a7e1-4e96-b718-a02ee3b0dab5
+    concurrency_test.go:181: guard waiters=[103 218] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=5 action=DisableUser swapped=true winner=b210a828-6576-4fde-82e4-fb38e655a72c
+    concurrency_test.go:181: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=5 action=SetPlatformAdmin swapped=false winner=1373da2a-3181-4c89-945a-786bd61ce4b7
+    concurrency_test.go:181: guard waiters=[103 218] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=5 action=SetPlatformAdmin swapped=true winner=1c46d6af-e178-4a05-86e2-5181563956de
+    concurrency_test.go:181: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=5 action=ResetPassword swapped=false winner=44fe9284-c17d-4f2a-aeba-893cb11dc728
+    concurrency_test.go:181: guard waiters=[103 218] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=5 action=ResetPassword swapped=true winner=79cfc9fe-3b60-41a2-a217-e3856316496e
+    concurrency_test.go:181: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=6 action=DisableUser swapped=false winner=ac564a2a-e33c-48b4-b12f-69789d740e59
+    concurrency_test.go:181: guard waiters=[103 218] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=6 action=DisableUser swapped=true winner=ccea0bdf-8aba-4097-825c-02ffd944c0ca
+    concurrency_test.go:181: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=6 action=SetPlatformAdmin swapped=false winner=702c2b4a-6f39-4571-8aab-2e273de9db6c
+    concurrency_test.go:181: guard waiters=[103 218] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=6 action=SetPlatformAdmin swapped=true winner=a972d654-cb01-4903-83a9-3f34bce7c76d
+    concurrency_test.go:181: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=6 action=ResetPassword swapped=false winner=c8538fa2-559a-4eb6-91b9-79e325f084ec
+    concurrency_test.go:181: guard waiters=[103 218] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=6 action=ResetPassword swapped=true winner=b10f68fe-7820-40cd-9a42-022106743c3f
+    concurrency_test.go:181: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=7 action=DisableUser swapped=false winner=1abb18bc-0d75-4e9b-a3dd-53586a587d95
+    concurrency_test.go:181: guard waiters=[103 218] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=7 action=DisableUser swapped=true winner=7ae1694c-d4ca-4c9e-b076-c479ee9974dd
+    concurrency_test.go:181: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=7 action=SetPlatformAdmin swapped=false winner=7569ae1b-ef0c-43e4-a098-912e7bfb6825
+    concurrency_test.go:181: guard waiters=[103 218] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=7 action=SetPlatformAdmin swapped=true winner=5ac9e196-58e7-481c-90f6-398962beee6d
+    concurrency_test.go:181: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=7 action=ResetPassword swapped=false winner=fe6dd885-bdf3-4123-8986-e1524ac8fef4
+    concurrency_test.go:181: guard waiters=[103 218] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=7 action=ResetPassword swapped=true winner=31d3f9ea-d95c-4408-a2e7-cafcb84b73e8
+    concurrency_test.go:181: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=8 action=DisableUser swapped=false winner=267020cb-0fad-465b-b78d-f7e84f21525b
+    concurrency_test.go:181: guard waiters=[103 218] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=8 action=DisableUser swapped=true winner=89f8fdad-818f-449c-a65b-fbfadd4a2d85
+    concurrency_test.go:181: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=8 action=SetPlatformAdmin swapped=false winner=ef429749-1222-47c4-bcc9-9bfd0e488e5b
+    concurrency_test.go:181: guard waiters=[103 218] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=8 action=SetPlatformAdmin swapped=true winner=75353da7-3696-412b-867c-92a185d866e7
+    concurrency_test.go:181: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=8 action=ResetPassword swapped=false winner=e58d6802-e132-4af2-88c8-bf8f0ba07c29
+    concurrency_test.go:181: guard waiters=[103 218] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=8 action=ResetPassword swapped=true winner=6a8833ec-52c3-4867-a189-0548879d307d
+    concurrency_test.go:181: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=9 action=DisableUser swapped=false winner=33daa9d2-85f6-4dbc-b213-2f223a7353cc
+    concurrency_test.go:181: guard waiters=[103 218] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=9 action=DisableUser swapped=true winner=24b415f6-13e9-497d-8fff-4c20e9951e19
+    concurrency_test.go:181: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=9 action=SetPlatformAdmin swapped=false winner=10e0e7bf-79b0-40e2-b636-915f2f961acf
+    concurrency_test.go:181: guard waiters=[103 218] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=9 action=SetPlatformAdmin swapped=true winner=9739a4a9-8180-4dd3-a89e-9641991ea271
+    concurrency_test.go:181: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=9 action=ResetPassword swapped=false winner=5ffda084-b710-463b-831e-96e4110bfbe8
+    concurrency_test.go:181: guard waiters=[103 218] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:180: round=9 action=ResetPassword swapped=true winner=3d8602a4-2340-4084-9d2c-edb72d7fb01e
+    concurrency_test.go:181: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+--- PASS: TestX03AdminGuard (4.00s)
+=== RUN   TestX04Reauthorization
+    concurrency_test.go:212: round=0 action=SetPlatformAdmin revoke first=false
+    concurrency_test.go:217: guard waiters=[103 218] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=0 action=SetPlatformAdmin revoke first=true
+    concurrency_test.go:214: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:212: round=0 action=RevokeUserSessions revoke first=false
+    concurrency_test.go:217: guard waiters=[103 218] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=0 action=RevokeUserSessions revoke first=true
+    concurrency_test.go:214: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:212: round=1 action=SetPlatformAdmin revoke first=false
+    concurrency_test.go:217: guard waiters=[103 218] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=1 action=SetPlatformAdmin revoke first=true
+    concurrency_test.go:214: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:212: round=1 action=RevokeUserSessions revoke first=false
+    concurrency_test.go:217: guard waiters=[103 218] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=1 action=RevokeUserSessions revoke first=true
+    concurrency_test.go:214: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:212: round=2 action=SetPlatformAdmin revoke first=false
+    concurrency_test.go:217: guard waiters=[103 218] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=2 action=SetPlatformAdmin revoke first=true
+    concurrency_test.go:214: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:212: round=2 action=RevokeUserSessions revoke first=false
+    concurrency_test.go:217: guard waiters=[103 218] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=2 action=RevokeUserSessions revoke first=true
+    concurrency_test.go:214: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:212: round=3 action=SetPlatformAdmin revoke first=false
+    concurrency_test.go:217: guard waiters=[103 218] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=3 action=SetPlatformAdmin revoke first=true
+    concurrency_test.go:214: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:212: round=3 action=RevokeUserSessions revoke first=false
+    concurrency_test.go:217: guard waiters=[103 218] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=3 action=RevokeUserSessions revoke first=true
+    concurrency_test.go:214: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:212: round=4 action=SetPlatformAdmin revoke first=false
+    concurrency_test.go:217: guard waiters=[103 218] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=4 action=SetPlatformAdmin revoke first=true
+    concurrency_test.go:214: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:212: round=4 action=RevokeUserSessions revoke first=false
+    concurrency_test.go:217: guard waiters=[103 218] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=4 action=RevokeUserSessions revoke first=true
+    concurrency_test.go:214: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:212: round=5 action=SetPlatformAdmin revoke first=false
+    concurrency_test.go:217: guard waiters=[103 218] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=5 action=SetPlatformAdmin revoke first=true
+    concurrency_test.go:214: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:212: round=5 action=RevokeUserSessions revoke first=false
+    concurrency_test.go:217: guard waiters=[103 218] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=5 action=RevokeUserSessions revoke first=true
+    concurrency_test.go:214: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:212: round=6 action=SetPlatformAdmin revoke first=false
+    concurrency_test.go:217: guard waiters=[103 218] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=6 action=SetPlatformAdmin revoke first=true
+    concurrency_test.go:214: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:212: round=6 action=RevokeUserSessions revoke first=false
+    concurrency_test.go:217: guard waiters=[103 218] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=6 action=RevokeUserSessions revoke first=true
+    concurrency_test.go:214: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:212: round=7 action=SetPlatformAdmin revoke first=false
+    concurrency_test.go:217: guard waiters=[103 218] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=7 action=SetPlatformAdmin revoke first=true
+    concurrency_test.go:214: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:212: round=7 action=RevokeUserSessions revoke first=false
+    concurrency_test.go:217: guard waiters=[103 218] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=7 action=RevokeUserSessions revoke first=true
+    concurrency_test.go:214: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:212: round=8 action=SetPlatformAdmin revoke first=false
+    concurrency_test.go:217: guard waiters=[103 218] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=8 action=SetPlatformAdmin revoke first=true
+    concurrency_test.go:214: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:212: round=8 action=RevokeUserSessions revoke first=false
+    concurrency_test.go:217: guard waiters=[103 218] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=8 action=RevokeUserSessions revoke first=true
+    concurrency_test.go:214: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:212: round=9 action=SetPlatformAdmin revoke first=false
+    concurrency_test.go:217: guard waiters=[103 218] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=9 action=SetPlatformAdmin revoke first=true
+    concurrency_test.go:214: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:212: round=9 action=RevokeUserSessions revoke first=false
+    concurrency_test.go:217: guard waiters=[103 218] commit order=SUCCESS then SUCCESS
+    concurrency_test.go:212: round=9 action=RevokeUserSessions revoke first=true
+    concurrency_test.go:214: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+--- PASS: TestX04Reauthorization (1.10s)
+=== RUN   TestX05GrantRace
+    concurrency_test.go:248: round=0 scenario=consume swapped=false
+    concurrency_test.go:249: guard waiters=[103 218] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=0 scenario=consume swapped=true
+    concurrency_test.go:249: guard waiters=[218 103] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=0 scenario=reset swapped=false
+    concurrency_test.go:249: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=0 scenario=reset swapped=true
+    concurrency_test.go:249: guard waiters=[218 103] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=0 scenario=disable swapped=false
+    concurrency_test.go:249: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=0 scenario=disable swapped=true
+    concurrency_test.go:249: guard waiters=[218 103] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=1 scenario=consume swapped=false
+    concurrency_test.go:249: guard waiters=[103 218] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=1 scenario=consume swapped=true
+    concurrency_test.go:249: guard waiters=[218 103] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=1 scenario=reset swapped=false
+    concurrency_test.go:249: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=1 scenario=reset swapped=true
+    concurrency_test.go:249: guard waiters=[218 103] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=1 scenario=disable swapped=false
+    concurrency_test.go:249: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=1 scenario=disable swapped=true
+    concurrency_test.go:249: guard waiters=[218 103] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=2 scenario=consume swapped=false
+    concurrency_test.go:249: guard waiters=[103 218] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=2 scenario=consume swapped=true
+    concurrency_test.go:249: guard waiters=[218 103] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=2 scenario=reset swapped=false
+    concurrency_test.go:249: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=2 scenario=reset swapped=true
+    concurrency_test.go:249: guard waiters=[218 103] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=2 scenario=disable swapped=false
+    concurrency_test.go:249: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=2 scenario=disable swapped=true
+    concurrency_test.go:249: guard waiters=[218 103] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=3 scenario=consume swapped=false
+    concurrency_test.go:249: guard waiters=[103 218] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=3 scenario=consume swapped=true
+    concurrency_test.go:249: guard waiters=[218 103] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=3 scenario=reset swapped=false
+    concurrency_test.go:249: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=3 scenario=reset swapped=true
+    concurrency_test.go:249: guard waiters=[218 103] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=3 scenario=disable swapped=false
+    concurrency_test.go:249: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=3 scenario=disable swapped=true
+    concurrency_test.go:249: guard waiters=[218 103] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=4 scenario=consume swapped=false
+    concurrency_test.go:249: guard waiters=[103 218] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=4 scenario=consume swapped=true
+    concurrency_test.go:249: guard waiters=[218 103] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=4 scenario=reset swapped=false
+    concurrency_test.go:249: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=4 scenario=reset swapped=true
+    concurrency_test.go:249: guard waiters=[218 103] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=4 scenario=disable swapped=false
+    concurrency_test.go:249: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=4 scenario=disable swapped=true
+    concurrency_test.go:249: guard waiters=[218 103] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=5 scenario=consume swapped=false
+    concurrency_test.go:249: guard waiters=[103 218] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=5 scenario=consume swapped=true
+    concurrency_test.go:249: guard waiters=[218 103] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=5 scenario=reset swapped=false
+    concurrency_test.go:249: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=5 scenario=reset swapped=true
+    concurrency_test.go:249: guard waiters=[218 103] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=5 scenario=disable swapped=false
+    concurrency_test.go:249: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=5 scenario=disable swapped=true
+    concurrency_test.go:249: guard waiters=[218 103] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=6 scenario=consume swapped=false
+    concurrency_test.go:249: guard waiters=[103 218] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=6 scenario=consume swapped=true
+    concurrency_test.go:249: guard waiters=[218 103] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=6 scenario=reset swapped=false
+    concurrency_test.go:249: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=6 scenario=reset swapped=true
+    concurrency_test.go:249: guard waiters=[218 103] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=6 scenario=disable swapped=false
+    concurrency_test.go:249: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=6 scenario=disable swapped=true
+    concurrency_test.go:249: guard waiters=[218 103] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=7 scenario=consume swapped=false
+    concurrency_test.go:249: guard waiters=[103 218] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=7 scenario=consume swapped=true
+    concurrency_test.go:249: guard waiters=[218 103] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=7 scenario=reset swapped=false
+    concurrency_test.go:249: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=7 scenario=reset swapped=true
+    concurrency_test.go:249: guard waiters=[218 103] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=7 scenario=disable swapped=false
+    concurrency_test.go:249: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=7 scenario=disable swapped=true
+    concurrency_test.go:249: guard waiters=[218 103] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=8 scenario=consume swapped=false
+    concurrency_test.go:249: guard waiters=[103 218] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=8 scenario=consume swapped=true
+    concurrency_test.go:249: guard waiters=[218 103] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=8 scenario=reset swapped=false
+    concurrency_test.go:249: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=8 scenario=reset swapped=true
+    concurrency_test.go:249: guard waiters=[218 103] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=8 scenario=disable swapped=false
+    concurrency_test.go:249: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=8 scenario=disable swapped=true
+    concurrency_test.go:249: guard waiters=[218 103] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=9 scenario=consume swapped=false
+    concurrency_test.go:249: guard waiters=[103 218] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=9 scenario=consume swapped=true
+    concurrency_test.go:249: guard waiters=[218 103] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=9 scenario=reset swapped=false
+    concurrency_test.go:249: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=9 scenario=reset swapped=true
+    concurrency_test.go:249: guard waiters=[218 103] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+    concurrency_test.go:248: round=9 scenario=disable swapped=false
+    concurrency_test.go:249: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:248: round=9 scenario=disable swapped=true
+    concurrency_test.go:249: guard waiters=[218 103] commit order=SUCCESS then INVALID_PASSWORD_TOKEN
+--- PASS: TestX05GrantRace (4.31s)
+=== RUN   TestX06LoginRecheck
+    concurrency_test.go:319: round=0 LoginTx paused after password check, action=DisableUser revoke first=false
+    concurrency_test.go:319: round=0 LoginTx paused after password check, action=DisableUser revoke first=true
+    concurrency_test.go:319: round=0 LoginTx paused after password check, action=ChangePassword revoke first=false
+    concurrency_test.go:319: round=0 LoginTx paused after password check, action=ChangePassword revoke first=true
+    concurrency_test.go:319: round=0 LoginTx paused after password check, action=SetPlatformAdmin revoke first=false
+    concurrency_test.go:319: round=0 LoginTx paused after password check, action=SetPlatformAdmin revoke first=true
+    concurrency_test.go:319: round=0 LoginTx paused after password check, action=RevokeUserSessions revoke first=false
+    concurrency_test.go:319: round=0 LoginTx paused after password check, action=RevokeUserSessions revoke first=true
+    concurrency_test.go:330: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:328: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:319: round=1 LoginTx paused after password check, action=DisableUser revoke first=false
+    concurrency_test.go:319: round=1 LoginTx paused after password check, action=DisableUser revoke first=true
+    concurrency_test.go:319: round=1 LoginTx paused after password check, action=ChangePassword revoke first=false
+    concurrency_test.go:319: round=1 LoginTx paused after password check, action=ChangePassword revoke first=true
+    concurrency_test.go:319: round=1 LoginTx paused after password check, action=SetPlatformAdmin revoke first=false
+    concurrency_test.go:319: round=1 LoginTx paused after password check, action=SetPlatformAdmin revoke first=true
+    concurrency_test.go:319: round=1 LoginTx paused after password check, action=RevokeUserSessions revoke first=false
+    concurrency_test.go:319: round=1 LoginTx paused after password check, action=RevokeUserSessions revoke first=true
+    concurrency_test.go:330: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:328: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:319: round=2 LoginTx paused after password check, action=DisableUser revoke first=false
+    concurrency_test.go:319: round=2 LoginTx paused after password check, action=DisableUser revoke first=true
+    concurrency_test.go:319: round=2 LoginTx paused after password check, action=ChangePassword revoke first=false
+    concurrency_test.go:319: round=2 LoginTx paused after password check, action=ChangePassword revoke first=true
+    concurrency_test.go:319: round=2 LoginTx paused after password check, action=SetPlatformAdmin revoke first=false
+    concurrency_test.go:319: round=2 LoginTx paused after password check, action=SetPlatformAdmin revoke first=true
+    concurrency_test.go:319: round=2 LoginTx paused after password check, action=RevokeUserSessions revoke first=false
+    concurrency_test.go:319: round=2 LoginTx paused after password check, action=RevokeUserSessions revoke first=true
+    concurrency_test.go:330: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:328: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:319: round=3 LoginTx paused after password check, action=DisableUser revoke first=false
+    concurrency_test.go:319: round=3 LoginTx paused after password check, action=DisableUser revoke first=true
+    concurrency_test.go:319: round=3 LoginTx paused after password check, action=ChangePassword revoke first=false
+    concurrency_test.go:319: round=3 LoginTx paused after password check, action=ChangePassword revoke first=true
+    concurrency_test.go:319: round=3 LoginTx paused after password check, action=SetPlatformAdmin revoke first=false
+    concurrency_test.go:319: round=3 LoginTx paused after password check, action=SetPlatformAdmin revoke first=true
+    concurrency_test.go:319: round=3 LoginTx paused after password check, action=RevokeUserSessions revoke first=false
+    concurrency_test.go:319: round=3 LoginTx paused after password check, action=RevokeUserSessions revoke first=true
+    concurrency_test.go:330: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:328: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:319: round=4 LoginTx paused after password check, action=DisableUser revoke first=false
+    concurrency_test.go:319: round=4 LoginTx paused after password check, action=DisableUser revoke first=true
+    concurrency_test.go:319: round=4 LoginTx paused after password check, action=ChangePassword revoke first=false
+    concurrency_test.go:319: round=4 LoginTx paused after password check, action=ChangePassword revoke first=true
+    concurrency_test.go:319: round=4 LoginTx paused after password check, action=SetPlatformAdmin revoke first=false
+    concurrency_test.go:319: round=4 LoginTx paused after password check, action=SetPlatformAdmin revoke first=true
+    concurrency_test.go:319: round=4 LoginTx paused after password check, action=RevokeUserSessions revoke first=false
+    concurrency_test.go:319: round=4 LoginTx paused after password check, action=RevokeUserSessions revoke first=true
+    concurrency_test.go:330: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:328: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:319: round=5 LoginTx paused after password check, action=DisableUser revoke first=false
+    concurrency_test.go:319: round=5 LoginTx paused after password check, action=DisableUser revoke first=true
+    concurrency_test.go:319: round=5 LoginTx paused after password check, action=ChangePassword revoke first=false
+    concurrency_test.go:319: round=5 LoginTx paused after password check, action=ChangePassword revoke first=true
+    concurrency_test.go:319: round=5 LoginTx paused after password check, action=SetPlatformAdmin revoke first=false
+    concurrency_test.go:319: round=5 LoginTx paused after password check, action=SetPlatformAdmin revoke first=true
+    concurrency_test.go:319: round=5 LoginTx paused after password check, action=RevokeUserSessions revoke first=false
+    concurrency_test.go:319: round=5 LoginTx paused after password check, action=RevokeUserSessions revoke first=true
+    concurrency_test.go:330: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:328: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:319: round=6 LoginTx paused after password check, action=DisableUser revoke first=false
+    concurrency_test.go:319: round=6 LoginTx paused after password check, action=DisableUser revoke first=true
+    concurrency_test.go:319: round=6 LoginTx paused after password check, action=ChangePassword revoke first=false
+    concurrency_test.go:319: round=6 LoginTx paused after password check, action=ChangePassword revoke first=true
+    concurrency_test.go:319: round=6 LoginTx paused after password check, action=SetPlatformAdmin revoke first=false
+    concurrency_test.go:319: round=6 LoginTx paused after password check, action=SetPlatformAdmin revoke first=true
+    concurrency_test.go:319: round=6 LoginTx paused after password check, action=RevokeUserSessions revoke first=false
+    concurrency_test.go:319: round=6 LoginTx paused after password check, action=RevokeUserSessions revoke first=true
+    concurrency_test.go:330: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:328: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:319: round=7 LoginTx paused after password check, action=DisableUser revoke first=false
+    concurrency_test.go:319: round=7 LoginTx paused after password check, action=DisableUser revoke first=true
+    concurrency_test.go:319: round=7 LoginTx paused after password check, action=ChangePassword revoke first=false
+    concurrency_test.go:319: round=7 LoginTx paused after password check, action=ChangePassword revoke first=true
+    concurrency_test.go:319: round=7 LoginTx paused after password check, action=SetPlatformAdmin revoke first=false
+    concurrency_test.go:319: round=7 LoginTx paused after password check, action=SetPlatformAdmin revoke first=true
+    concurrency_test.go:319: round=7 LoginTx paused after password check, action=RevokeUserSessions revoke first=false
+    concurrency_test.go:319: round=7 LoginTx paused after password check, action=RevokeUserSessions revoke first=true
+    concurrency_test.go:330: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:328: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:319: round=8 LoginTx paused after password check, action=DisableUser revoke first=false
+    concurrency_test.go:319: round=8 LoginTx paused after password check, action=DisableUser revoke first=true
+    concurrency_test.go:319: round=8 LoginTx paused after password check, action=ChangePassword revoke first=false
+    concurrency_test.go:319: round=8 LoginTx paused after password check, action=ChangePassword revoke first=true
+    concurrency_test.go:319: round=8 LoginTx paused after password check, action=SetPlatformAdmin revoke first=false
+    concurrency_test.go:319: round=8 LoginTx paused after password check, action=SetPlatformAdmin revoke first=true
+    concurrency_test.go:319: round=8 LoginTx paused after password check, action=RevokeUserSessions revoke first=false
+    concurrency_test.go:319: round=8 LoginTx paused after password check, action=RevokeUserSessions revoke first=true
+    concurrency_test.go:330: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:328: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+    concurrency_test.go:319: round=9 LoginTx paused after password check, action=DisableUser revoke first=false
+    concurrency_test.go:319: round=9 LoginTx paused after password check, action=DisableUser revoke first=true
+    concurrency_test.go:319: round=9 LoginTx paused after password check, action=ChangePassword revoke first=false
+    concurrency_test.go:319: round=9 LoginTx paused after password check, action=ChangePassword revoke first=true
+    concurrency_test.go:319: round=9 LoginTx paused after password check, action=SetPlatformAdmin revoke first=false
+    concurrency_test.go:319: round=9 LoginTx paused after password check, action=SetPlatformAdmin revoke first=true
+    concurrency_test.go:319: round=9 LoginTx paused after password check, action=RevokeUserSessions revoke first=false
+    concurrency_test.go:319: round=9 LoginTx paused after password check, action=RevokeUserSessions revoke first=true
+    concurrency_test.go:330: guard waiters=[103 218] commit order=SUCCESS then VERSION_CONFLICT
+    concurrency_test.go:328: guard waiters=[218 103] commit order=SUCCESS then SESSION_INVALID
+--- PASS: TestX06LoginRecheck (5.71s)
+=== RUN   TestX07NoSessionResurrection
+    concurrency_test.go:379: round=0 order=logout-first initialTTL=29m59.996s finalExists=0
+    concurrency_test.go:379: round=0 order=renew-first initialTTL=29m59.996s finalExists=0
+    concurrency_test.go:379: round=0 order=expire initialTTL=29m59.996s finalExists=0
+    concurrency_test.go:379: round=1 order=logout-first initialTTL=29m59.996s finalExists=0
+    concurrency_test.go:379: round=1 order=renew-first initialTTL=29m59.997s finalExists=0
+    concurrency_test.go:379: round=1 order=expire initialTTL=29m59.996s finalExists=0
+    concurrency_test.go:379: round=2 order=logout-first initialTTL=29m59.996s finalExists=0
+    concurrency_test.go:379: round=2 order=renew-first initialTTL=29m59.996s finalExists=0
+    concurrency_test.go:379: round=2 order=expire initialTTL=29m59.996s finalExists=0
+    concurrency_test.go:379: round=3 order=logout-first initialTTL=29m59.996s finalExists=0
+    concurrency_test.go:379: round=3 order=renew-first initialTTL=29m59.997s finalExists=0
+    concurrency_test.go:379: round=3 order=expire initialTTL=29m59.995s finalExists=0
+    concurrency_test.go:379: round=4 order=logout-first initialTTL=29m59.996s finalExists=0
+    concurrency_test.go:379: round=4 order=renew-first initialTTL=29m59.996s finalExists=0
+    concurrency_test.go:379: round=4 order=expire initialTTL=29m59.996s finalExists=0
+    concurrency_test.go:379: round=5 order=logout-first initialTTL=29m59.995s finalExists=0
+    concurrency_test.go:379: round=5 order=renew-first initialTTL=29m59.996s finalExists=0
+    concurrency_test.go:379: round=5 order=expire initialTTL=29m59.996s finalExists=0
+    concurrency_test.go:379: round=6 order=logout-first initialTTL=29m59.997s finalExists=0
+    concurrency_test.go:379: round=6 order=renew-first initialTTL=29m59.997s finalExists=0
+    concurrency_test.go:379: round=6 order=expire initialTTL=29m59.994s finalExists=0
+    concurrency_test.go:379: round=7 order=logout-first initialTTL=29m59.994s finalExists=0
+    concurrency_test.go:379: round=7 order=renew-first initialTTL=29m59.995s finalExists=0
+    concurrency_test.go:379: round=7 order=expire initialTTL=29m59.995s finalExists=0
+    concurrency_test.go:379: round=8 order=logout-first initialTTL=29m59.995s finalExists=0
+    concurrency_test.go:379: round=8 order=renew-first initialTTL=29m59.995s finalExists=0
+    concurrency_test.go:379: round=8 order=expire initialTTL=29m59.995s finalExists=0
+    concurrency_test.go:379: round=9 order=logout-first initialTTL=29m59.994s finalExists=0
+    concurrency_test.go:379: round=9 order=renew-first initialTTL=29m59.994s finalExists=0
+    concurrency_test.go:379: round=9 order=expire initialTTL=29m59.994s finalExists=0
+--- PASS: TestX07NoSessionResurrection (0.59s)
+=== RUN   TestX12Snapshot
+    concurrency_test.go:422: round=0 first=41 next=42
+    concurrency_test.go:422: round=1 first=41 next=42
+    concurrency_test.go:422: round=2 first=41 next=42
+    concurrency_test.go:422: round=3 first=41 next=42
+    concurrency_test.go:422: round=4 first=41 next=42
+    concurrency_test.go:422: round=5 first=41 next=42
+    concurrency_test.go:422: round=6 first=41 next=42
+    concurrency_test.go:422: round=7 first=41 next=42
+    concurrency_test.go:422: round=8 first=41 next=42
+    concurrency_test.go:422: round=9 first=41 next=42
+--- PASS: TestX12Snapshot (0.19s)
+=== RUN   TestX08Rollback
+=== RUN   TestX08Rollback/users
+    faults_test.go:66: trigger=users request=372f3b0e-6c26-43e1-aaec-3369dcca14dd state=1/1 grants=0 success=0
+=== RUN   TestX08Rollback/password_tokens
+    faults_test.go:66: trigger=password_tokens request=c2663158-53be-4c25-afce-bd1cf0925c8b state=1/1 grants=0 success=0
+=== RUN   TestX08Rollback/audit_logs
+    faults_test.go:66: trigger=audit_logs request=5c44fd5f-72be-47c2-946f-418f079a8177 state=1/1 grants=0 success=0
+=== NAME  TestX08Rollback
+    faults_test.go:81: lock timeout=2.017458584s
+--- PASS: TestX08Rollback (2.11s)
+    --- PASS: TestX08Rollback/users (0.03s)
+    --- PASS: TestX08Rollback/password_tokens (0.02s)
+    --- PASS: TestX08Rollback/audit_logs (0.02s)
+=== RUN   TestX09RedisTimeoutAndNoEviction
+--- PASS: TestX09RedisTimeoutAndNoEviction (0.83s)
+=== RUN   TestX10LoginDependencyFailures
+    faults_test.go:213: login request=673abf0a-ff94-4345-87df-f3fa13dcfbb2 reason=DEPENDENCY_UNAVAILABLE cookie=no RedisKey=absent success=0
+    faults_test.go:218: login request=a479eb75-ae12-445d-b098-81461c13c2a5 reason=DEPENDENCY_UNAVAILABLE cookie=no RedisKey=absent success=0
+    faults_test.go:224: login request=c3e66984-bb97-4a8f-8128-8f668b93e367 reason=OUTCOME_UNKNOWN cookie=no RedisKey=absent success=1
+--- PASS: TestX10LoginDependencyFailures (0.11s)
+=== RUN   TestF07AuditFallback
+--- PASS: TestF07AuditFallback (0.02s)
+=== RUN   TestX10X11LostCommitReplyNoAutomaticReplay
+    faults_test.go:268: CreateUser request=3f020eac-6fcf-431f-93dc-217d14d66d42 operation=33fda60d-7ae8-4636-b7e8-7633ac8cf38b committed=1 acknowledgement=unknown
+    faults_test.go:274: UpdateUser request=02c57ac6-88db-4c0b-a855-e1356083fdea operation=d4fdfd03-fb76-48e0-9da3-de843636e95a committed=1 acknowledgement=unknown
+    faults_test.go:282: ResetPassword request=8f68df52-a0cf-42a5-99c5-edf0466a6598 operation=5473580e-9f91-4aec-9d43-2396b49b0f0d committed=1 acknowledgement=unknown
+    faults_test.go:288: RevokeUserSessions request=781f5db7-acd8-4bd2-b5e8-8e9b4320ae83 operation=bff271bd-9fa0-4e2a-b239-d9bd94d3231e committed=1 acknowledgement=unknown
+--- PASS: TestX10X11LostCommitReplyNoAutomaticReplay (0.04s)
+=== RUN   TestAX12CommittedGrantWithoutReply
+    faults_test.go:299: CreateRole request=e3a4d10f-f319-406a-918c-4aa45783ccd6 client=780d59dd-6b14-4a5b-beaf-8cab0df3c854 result=SUCCESS
+    faults_test.go:299: PreviewChange request=d8777bf3-1a54-4eaf-a01f-bcf0278aeb6b client=52355097-c207-4587-9f6e-17abbd5413ee result=SUCCESS
+    faults_test.go:299: SetRolePermissions request=05fd78ba-ccfd-4ea2-9689-bd761d62ea9f client=2c19a799-ac7a-4d9c-a4ab-4239ed9fd629 result=SUCCESS
+    faults_test.go:300: PreviewChange request=b0e013ba-527c-4ae7-8726-57bfbd0d2180 client=eb8c14c6-3c7c-4f63-823f-f0892cf63601 result=SUCCESS
+    faults_test.go:314: ListAuthorizationAudits request=b3661643-6228-41e8-a798-c78fad9cfaf9 client=dbae84e1-0713-4e98-b94e-a5aa70ff6cc5 result=SUCCESS
+    faults_test.go:319: ListAuthorizationAudits request=55256d9e-c30b-4bc2-955d-77a87157ab07 client=f51b6f82-67a4-4a80-b36e-7e2013197087 result=SUCCESS
+    faults_test.go:327: ListAuthorizationAudits request=8de6e6d6-a759-488a-ac63-8b1ed7497c50 client=bddbec90-13c1-4961-b5af-282faf751292 result=SUCCESS
+    faults_test.go:330: AX12 commit reply lost request=e4bade3b-0c1e-41a3-b1df-318e14185cc5 client=2177e991-ad20-4db4-8157-65371bc06fec committedRows=1 matched=1 mismatched=0 ambiguous=2
+--- PASS: TestAX12CommittedGrantWithoutReply (0.04s)
+=== RUN   TestU01U02U03U05Users
+--- PASS: TestU01U02U03U05Users (0.20s)
+=== RUN   TestU04GrantBoundaries
+--- PASS: TestU04GrantBoundaries (1.12s)
+=== RUN   TestU06U07U08ProfileAndC06C08
+--- PASS: TestU06U07U08ProfileAndC06C08 (0.06s)
+=== RUN   TestU09U10U11StatusAndRoles
+--- PASS: TestU09U10U11StatusAndRoles (0.16s)
+=== RUN   TestU12S01S02S03S11Authorization
+--- PASS: TestU12S01S02S03S11Authorization (0.08s)
+=== RUN   TestU13U14U15U16ResetAndRevocation
+--- PASS: TestU13U14U15U16ResetAndRevocation (0.21s)
+=== RUN   TestU02InvisibleDisplayNames
+    users_test.go:327: R08/R09 invalid pairs=9 no writes, valid combining characters retained
+--- PASS: TestU02InvisibleDisplayNames (0.03s)
+=== RUN   TestUS07R10ProjectedIdentity
+--- PASS: TestUS07R10ProjectedIdentity (0.02s)
+PASS
+ok  	stone-links/server/tests/integration	37.519s

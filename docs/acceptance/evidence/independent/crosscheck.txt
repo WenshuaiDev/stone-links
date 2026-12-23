@@ -1,0 +1,18 @@
+G01-G08 F01 nine stages; top-level Go [11, 36] Vitest 15 5
+C01-C09 RPC success and error 14 client operations cross-checked 30 links (74, 63)
+Q01-Q04 U02 U04 U08 supplemental probes 62
+S01-S07 X01 security denials [(('CSRF_REJECTED', 403), 95), (('FORBIDDEN', 403), 36), (('INVALID_ARGUMENT', 400), 2), (('INVALID_PASSWORD_TOKEN', 400), 29), (('METHOD_NOT_ALLOWED', 405), 1), (('RATE_LIMITED', 429), 1), (('ROUTE_NOT_FOUND', 404), 4), (('SELF_OPERATION_FORBIDDEN', 403), 4), (('SESSION_INVALID', 401), 50), (('USERNAME_TAKEN', 409), 19)]
+X02-X07 X12 locks/login/renew/snapshot 240 80 30 10 outcomes {'VERSION_CONFLICT': 90, 'SESSION_INVALID': 90, 'SUCCESS': 20, 'INVALID_PASSWORD_TOKEN': 40}
+F03 W01-W12 X11 chromium 141.0.7390.37 cases 8 steps 43 full-flow audit / interruptions / service / audits 28 9 296 150
+F03 W01-W12 X11 webkit 26.0 cases 8 steps 43 full-flow audit / interruptions / service / audits 28 9 296 150
+F04 R03 500 10 p95_ms 4.076 errors=0
+F04 R06_all 500 10 p95_ms 4.24 errors=0
+F04 R06_filtered 500 10 p95_ms 8.056 errors=0
+F04 R07 500 10 p95_ms 2.344 errors=0
+F04 R09 100 5 p95_ms 7.312 errors=0
+F04 R01 20 2 p95_ms 31.302 errors=0
+F04 recovery {'phase': 'after', 'waiting': 0, 'transactions': 0, 'dbOpen': 8, 'dbBusy': 0, 'redis': 7}
+F04 routes including warm-ups and setup 2328 {'GetUser': 550, 'UpdateUser': 105, 'Login': 23, 'GetMe': 550, 'ListUsers': 1100} authenticated 2305
+F03 after restart audits:users [('150', '20'), ('150', '20')]
+F05-F08 health, restore, drain and isolation evidence present
+S08 evidence checked 58

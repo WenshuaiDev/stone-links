@@ -1,0 +1,30 @@
+web-1  | /docker-entrypoint.sh: /docker-entrypoint.d/ is not empty, will attempt to perform configuration
+web-1  | /docker-entrypoint.sh: Looking for shell scripts in /docker-entrypoint.d/
+web-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/10-listen-on-ipv6-by-default.sh
+web-1  | 10-listen-on-ipv6-by-default.sh: info: Getting the checksum of /etc/nginx/conf.d/default.conf
+web-1  | 10-listen-on-ipv6-by-default.sh: info: Enabled listen on IPv6 in /etc/nginx/conf.d/default.conf
+web-1  | /docker-entrypoint.sh: Sourcing /docker-entrypoint.d/15-local-resolvers.envsh
+web-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/20-envsubst-on-templates.sh
+web-1  | /docker-entrypoint.sh: Launching /docker-entrypoint.d/30-tune-worker-processes.sh
+web-1  | /docker-entrypoint.sh: Configuration complete; ready for start up
+web-1  | GET 401 0.003 b5b20f70-4691-4979-a06a-72d37010c743
+web-1  | POST 200 0.029 2e03db34-98c8-4bdc-8c41-a967fb841338
+web-1  | POST 404 0.000 197ecd79-0ad9-43ca-9269-1b9e4868cfca
+web-1  | PUT 404 0.000 909924d4-e1cc-4e77-bbee-e7d030b90d8e
+web-1  | POST 400 0.002 0dcf6e6e-bece-4628-9a9b-088aedd1281a
+web-1  | POST 400 0.001 a4a732b6-77c7-4efc-9f4e-c2dc2df437d8
+web-1  | POST 400 0.001 09fb824b-d82b-486c-8ed4-168f87b10111
+web-1  | POST 200 0.026 28a84789-f64c-460c-8d3d-28b5fc2d7373
+web-1  | POST 400 0.001 6d645d48-f0bf-485f-b1c5-535f1f6a3d5e
+web-1  | POST 200 0.025 58cc9d24-97e3-4fcd-924a-ca099e39a9b6
+server-1  | 2026/12/22 10:55:04 INFO [HTTP] server listening addr=[::]:8080
+server-1  | {"time":"2026-12-22T10:55:05.342040513Z","level":"INFO","msg":"http","request_id":"b5b20f70-4691-4979-a06a-72d37010c743","client_request_id":"","action":"GetMe","status":401,"reason":"SESSION_INVALID","duration_ms":1}
+server-1  | {"time":"2026-12-22T10:55:05.378085346Z","level":"INFO","msg":"http","request_id":"2e03db34-98c8-4bdc-8c41-a967fb841338","client_request_id":"0473f832-494e-4a07-b703-250f59098e0c","action":"Login","status":200,"reason":"","duration_ms":28}
+server-1  | {"time":"2026-12-22T10:55:05.380789638Z","level":"INFO","msg":"http","request_id":"197ecd79-0ad9-43ca-9269-1b9e4868cfca","client_request_id":"","action":"unmatched","status":404,"reason":"ROUTE_NOT_FOUND","duration_ms":0}
+server-1  | {"time":"2026-12-22T10:55:05.381846096Z","level":"INFO","msg":"http","request_id":"909924d4-e1cc-4e77-bbee-e7d030b90d8e","client_request_id":"","action":"unmatched","status":404,"reason":"ROUTE_NOT_FOUND","duration_ms":0}
+server-1  | {"time":"2026-12-22T10:55:05.384074138Z","level":"INFO","msg":"http","request_id":"0dcf6e6e-bece-4628-9a9b-088aedd1281a","client_request_id":"eb36df70-53f0-4c21-8257-c2de77bd44ea","action":"SetPassword","status":400,"reason":"INVALID_PASSWORD_TOKEN","duration_ms":1}
+server-1  | {"time":"2026-12-22T10:55:05.386378096Z","level":"INFO","msg":"http","request_id":"a4a732b6-77c7-4efc-9f4e-c2dc2df437d8","client_request_id":"d90ec2ce-df3f-4e01-ac89-d07943eb7c7c","action":"SetPassword","status":400,"reason":"INVALID_PASSWORD_TOKEN","duration_ms":0}
+server-1  | {"time":"2026-12-22T10:55:05.388212596Z","level":"INFO","msg":"http","request_id":"09fb824b-d82b-486c-8ed4-168f87b10111","client_request_id":"5cef941d-2897-4a48-adcf-e16d84cddb4f","action":"SetPassword","status":400,"reason":"INVALID_PASSWORD_TOKEN","duration_ms":0}
+server-1  | {"time":"2026-12-22T10:55:05.41569543Z","level":"INFO","msg":"http","request_id":"28a84789-f64c-460c-8d3d-28b5fc2d7373","client_request_id":"1c8a6f4d-0517-4c60-bd4c-ccb0e4e480ec","action":"SetPassword","status":200,"reason":"","duration_ms":26}
+server-1  | {"time":"2026-12-22T10:55:05.418588138Z","level":"INFO","msg":"http","request_id":"6d645d48-f0bf-485f-b1c5-535f1f6a3d5e","client_request_id":"c4a75988-7dd6-4ef0-bde4-befd1e8cfd96","action":"SetPassword","status":400,"reason":"INVALID_PASSWORD_TOKEN","duration_ms":0}
+server-1  | {"time":"2026-12-22T10:55:05.445075721Z","level":"INFO","msg":"http","request_id":"58cc9d24-97e3-4fcd-924a-ca099e39a9b6","client_request_id":"509e98bf-7bec-4a97-abeb-a5557d3470f1","action":"Login","status":200,"reason":"","duration_ms":24}

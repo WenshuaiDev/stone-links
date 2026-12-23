@@ -1,0 +1,9 @@
+sha256:3f62d786c3204751958450b8280a3b63f98a601b54139cd7ce39ba83e362fdc0
+G03 two reproducible generations, Go and TS trees match
+sha256:93ec9a631c999e5db0a5cffb3056d05e44195471a54e8afc3821d71536a174d9
+diff -ru expected/server/gen/common/v1/error.pb.go trial/server/gen/common/v1/error.pb.go
+diff -ru expected/web/src/gen/common/v1/error_pb.ts trial/web/src/gen/common/v1/error_pb.ts
+Only in trial/server/gen: unexpected.go
+Only in expected/web/src/gen/common/v1: error_pb.ts
+api/common/v1/error.proto:53:3:Field "3" with name "message" on message "ApiError" changed type from "string" to "bytes".
+G04 all five negative controls rejected

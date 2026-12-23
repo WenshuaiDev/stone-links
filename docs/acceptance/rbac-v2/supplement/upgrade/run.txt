@@ -1,0 +1,121 @@
+ Network slcheck-1797936956-77031-upgrade_data Creating
+ Volume slcheck-1797936956-77031-upgrade_pgdata Creating
+ Volume slcheck-1797936956-77031-upgrade_pgdata Created
+ Network slcheck-1797936956-77031-upgrade_data Created
+ Container slcheck-1797936956-77031-upgrade-redis-1 Creating
+ Container slcheck-1797936956-77031-upgrade-postgres-1 Creating
+ Container slcheck-1797936956-77031-upgrade-postgres-1 Created
+ Container slcheck-1797936956-77031-upgrade-redis-1 Created
+ Container slcheck-1797936956-77031-upgrade-redis-1 Starting
+ Container slcheck-1797936956-77031-upgrade-postgres-1 Starting
+ Container slcheck-1797936956-77031-upgrade-redis-1 Started
+ Container slcheck-1797936956-77031-upgrade-postgres-1 Started
+ Container slcheck-1797936956-77031-upgrade-postgres-1 Waiting
+ Container slcheck-1797936956-77031-upgrade-redis-1 Waiting
+ Container slcheck-1797936956-77031-upgrade-redis-1 Healthy
+ Container slcheck-1797936956-77031-upgrade-postgres-1 Healthy
+ Container slcheck-1797936956-77031-upgrade-migrate-run-b996d5773365 Creating
+ Container slcheck-1797936956-77031-upgrade-migrate-run-b996d5773365 Created
+migration applied=3
+ Network slcheck-1797936956-77031-upgrade_front Creating
+ Network slcheck-1797936956-77031-upgrade_front Created
+ Container slcheck-1797936956-77031-upgrade-server-run-5fde6a7629ca Creating
+ Container slcheck-1797936956-77031-upgrade-server-run-5fde6a7629ca Created
+account_id=52e3eb67-8740-4f5e-9a45-635c0d58f323 request_id=3dae06e6-97a6-4af2-9e8d-13a763cb140c
+NOTICE:  drop cascades to 15 other objects
+DETAIL:  drop cascades to table goose_db_version
+drop cascades to table identity_guard
+drop cascades to table users
+drop cascades to table password_tokens
+drop cascades to table audit_logs
+drop cascades to table roles
+drop cascades to table permissions
+drop cascades to table permission_dependencies
+drop cascades to table role_permissions
+drop cascades to table grants
+drop cascades to table grant_scope_groups
+drop cascades to table grant_scope_conditions
+drop cascades to table authorization_state
+drop cascades to view authorization_audits
+drop cascades to function protect_access_records()
+ Container slcheck-1797936956-77031-upgrade-harness-run-9fee822321e6 Creating
+ Container slcheck-1797936956-77031-upgrade-harness-run-9fee822321e6 Created
+MG09 restored before V2 traffic
+MG06 MG08 rejected no-admin at version 1
+MG06 MG08 rejected missing-guard at version 1
+MG06 MG08 rejected unknown-role at version 1
+MG06 MG08 rejected bad-version at version 1
+MG06 MG08 rejected rejected-audit at version 1
+MG06 MG08 rejected blocked-catalog at version 1
+MG06 MG08 rejected blocked-contraction at version 2
+ Container slcheck-1797936956-77031-upgrade-migrate-run-14eed6d4ee07 Creating
+ Container slcheck-1797936956-77031-upgrade-migrate-run-14eed6d4ee07 Created
+MG08 contraction acknowledgement discarded, confirmed version 3 in ledger
+ Container slcheck-1797936956-77031-upgrade-migrate-run-ddb27df8e115 Creating
+ Container slcheck-1797936956-77031-upgrade-migrate-run-ddb27df8e115 Created
+migration applied=0
+MG01 MG02 MG03 MG05 all 8 old users, credentials, 4 permanent grants, audit and versions reconciled
+ Container slcheck-1797936956-77031-upgrade-server-run-c91888d9a797 Creating
+ Container slcheck-1797936956-77031-upgrade-server-run-c91888d9a797 Created
+users=8 available_admins=1
+ Container slcheck-1797936956-77031-upgrade-redis-1 Running
+ Container slcheck-1797936956-77031-upgrade-postgres-1 Running
+ Container slcheck-1797936956-77031-upgrade-server-1 Creating
+ Container slcheck-1797936956-77031-upgrade-server-1 Created
+ Container slcheck-1797936956-77031-upgrade-web-1 Creating
+ Container slcheck-1797936956-77031-upgrade-web-1 Created
+ Container slcheck-1797936956-77031-upgrade-postgres-1 Waiting
+ Container slcheck-1797936956-77031-upgrade-redis-1 Waiting
+ Container slcheck-1797936956-77031-upgrade-redis-1 Healthy
+ Container slcheck-1797936956-77031-upgrade-postgres-1 Healthy
+ Container slcheck-1797936956-77031-upgrade-server-1 Starting
+ Container slcheck-1797936956-77031-upgrade-server-1 Started
+ Container slcheck-1797936956-77031-upgrade-web-1 Starting
+ Container slcheck-1797936956-77031-upgrade-web-1 Started
+ Container slcheck-1797936956-77031-upgrade-harness-run-a3b6450918a3 Creating
+ Container slcheck-1797936956-77031-upgrade-harness-run-a3b6450918a3 Created
+MG03 MG04 original login, pending administrator activation, single-use token, old session and routes rejected
+MG09 post-cutover downgrade refused, ledger unchanged
+NOTICE:  drop cascades to 5 other objects
+DETAIL:  drop cascades to table verification.audit
+drop cascades to table verification.history
+drop cascades to table verification.seed
+drop cascades to table verification.snapshot
+drop cascades to table verification.tokens
+ Container slcheck-1797936956-77031-upgrade-harness-run-0832d4ef82fe Creating
+ Container slcheck-1797936956-77031-upgrade-harness-run-0832d4ef82fe Created
+RL01 RL03 RL05 RL11 GR02 GR03 GR08 GR12 GR14 GR15 upgrade pass
+ Container slcheck-1797936956-77031-upgrade-web-1 Stopping
+ Container slcheck-1797936956-77031-upgrade-web-1 Stopped
+ Container slcheck-1797936956-77031-upgrade-web-1 Removing
+ Container slcheck-1797936956-77031-upgrade-web-1 Removed
+ Container slcheck-1797936956-77031-upgrade-server-1 Stopping
+ Container slcheck-1797936956-77031-upgrade-server-1 Stopped
+ Container slcheck-1797936956-77031-upgrade-server-1 Removing
+ Container slcheck-1797936956-77031-upgrade-server-1 Removed
+ Container slcheck-1797936956-77031-upgrade-postgres-1 Stopping
+ Container slcheck-1797936956-77031-upgrade-redis-1 Stopping
+ Container slcheck-1797936956-77031-upgrade-redis-1 Stopped
+ Container slcheck-1797936956-77031-upgrade-redis-1 Removing
+ Container slcheck-1797936956-77031-upgrade-postgres-1 Stopped
+ Container slcheck-1797936956-77031-upgrade-postgres-1 Removing
+ Container slcheck-1797936956-77031-upgrade-redis-1 Removed
+ Container slcheck-1797936956-77031-upgrade-postgres-1 Removed
+ Volume slcheck-1797936956-77031-upgrade_database-secrets Removing
+ Network slcheck-1797936956-77031-upgrade_data Removing
+ Network slcheck-1797936956-77031-upgrade_front Removing
+ Volume slcheck-1797936956-77031-upgrade_catalog-secrets Removing
+ Volume slcheck-1797936956-77031-upgrade_tls Removing
+ Volume slcheck-1797936956-77031-upgrade_owner-secrets Removing
+ Volume slcheck-1797936956-77031-upgrade_pgdata Removing
+ Volume slcheck-1797936956-77031-upgrade_app-secrets Removing
+ Volume slcheck-1797936956-77031-upgrade_fixtures Removing
+ Volume slcheck-1797936956-77031-upgrade_app-secrets Removed
+ Volume slcheck-1797936956-77031-upgrade_pgdata Removed
+ Volume slcheck-1797936956-77031-upgrade_tls Removed
+ Volume slcheck-1797936956-77031-upgrade_owner-secrets Removed
+ Volume slcheck-1797936956-77031-upgrade_database-secrets Removed
+ Volume slcheck-1797936956-77031-upgrade_catalog-secrets Removed
+ Volume slcheck-1797936956-77031-upgrade_fixtures Removed
+ Network slcheck-1797936956-77031-upgrade_data Removed
+ Network slcheck-1797936956-77031-upgrade_front Removed

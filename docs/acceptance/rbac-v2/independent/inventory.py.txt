@@ -1,0 +1,50 @@
+import os,json,pathlib,subprocess,hashlib,collections,shutil,stat,sys
+root=pathlib.Path.cwd()
+S=pathlib.Path(os.environ["S"]); I=pathlib.Path(os.environ["I"])
+initial=(S/"initial.files").read_text().splitlines()
+final=json.loads((S/"final2.json").read_text())
+old=S/'initial'
+source=I/'source'
+def entry(p):
+ if not p.exists(): return ('absent',)
+ assert p.is_file() and not p.is_symlink()
+ return ("file",stat.S_IMODE(p.stat().st_mode),hashlib.sha256(p.read_bytes()).hexdigest())
+def stamp(orig,paths):
+ total=hashlib.sha256()
+ for name in sorted(paths,key=pathlib.Path):
+  total.update(json.dumps((str(root/name),entry(orig/name)),ensure_ascii=True).encode("ascii")+b"\n")
+ return total.hexdigest()
+first=stamp(old,initial)
+print("initial stamp",first)
+assert first=="2822b98ae7ff68c8617b6fd6378546f67e20d5441ab5cd670a4fb60887031334"
+print("baseline matches",first=="2822b98ae7ff68c8617b6fd6378546f67e20d5441ab5cd670a4fb60887031334")
+assert stamp(root,final)==os.environ['HASH']
+print("final stamp",os.environ["HASH"])
+assert set(initial)<=set(final)
+modes={}
+for f,v in final.items():
+ a=entry(root/f)
+ if "state" in v: assert f in initial and a==('absent',) and v["state"]=="removed"
+ else: assert a==("file",int(v["mode"],8),v["sha256"])
+ b=entry(old/f) if f in initial else ('absent',)
+ modes[f]="same" if a==b else "new" if f not in initial else "removed" if "state" in v else "changed"
+print("delta",collections.Counter(modes.values()))
+if "create" in sys.argv:
+ (I/"delta.json").write_text(json.dumps(modes,ensure_ascii=False,indent=2))
+ source.mkdir()
+ for group in ("base","extensions"):
+  copied=[]
+  for f,v in final.items():
+   if "state" in v or f.startswith("docs/") or f in {"README.md","AGENTS.md",".env.example",".gitignore"}:continue
+   extension=f.startswith(("web/tests/fixtures/","server/tests/fixtures/"))
+   if extension!=(group=="extensions"):continue
+   (source/f).parent.mkdir(parents=True,exist_ok=True)
+   shutil.copy2(root/f,source/f)
+   assert entry(source/f)==entry(root/f)
+   copied.append(f)
+  print(group,len(copied))
+  (I/(group+".files")).write_text('\n'.join(sorted(copied))+"\n")
+for group in ("base","extensions"):
+ for f in (I/(group+".files")).read_text().splitlines():
+  assert entry(source/f)==entry(root/f),f
+print("copy verified")

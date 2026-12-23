@@ -1,0 +1,280 @@
+Tue Dec 22 19:05:55 CST 2026
+ Network slcheck-1797937555-85943-supplement_data Creating
+ Volume slcheck-1797937555-85943-supplement_pgdata Creating
+ Volume slcheck-1797937555-85943-supplement_pgdata Created
+ Network slcheck-1797937555-85943-supplement_data Created
+ Container slcheck-1797937555-85943-supplement-redis-1 Creating
+ Container slcheck-1797937555-85943-supplement-postgres-1 Creating
+ Container slcheck-1797937555-85943-supplement-redis-1 Created
+ Container slcheck-1797937555-85943-supplement-postgres-1 Created
+ Container slcheck-1797937555-85943-supplement-redis-1 Starting
+ Container slcheck-1797937555-85943-supplement-postgres-1 Starting
+ Container slcheck-1797937555-85943-supplement-redis-1 Started
+ Container slcheck-1797937555-85943-supplement-postgres-1 Started
+ Container slcheck-1797937555-85943-supplement-redis-1 Waiting
+ Container slcheck-1797937555-85943-supplement-postgres-1 Waiting
+ Container slcheck-1797937555-85943-supplement-redis-1 Healthy
+ Container slcheck-1797937555-85943-supplement-postgres-1 Healthy
+ Container slcheck-1797937555-85943-supplement-migrate-run-3cfd11f1513e Creating
+ Container slcheck-1797937555-85943-supplement-migrate-run-3cfd11f1513e Created
+migration applied=3
+ Network slcheck-1797937555-85943-supplement_front Creating
+ Network slcheck-1797937555-85943-supplement_front Created
+ Container slcheck-1797937555-85943-supplement-server-run-6016a18b7889 Creating
+ Container slcheck-1797937555-85943-supplement-server-run-6016a18b7889 Created
+account_id=90254af1-7298-40d6-989e-6b2905ef3067 request_id=a3ba0031-4ebf-4cae-98f2-9fd57fb5df4a
+ Container slcheck-1797937555-85943-supplement-redis-1 Running
+ Container slcheck-1797937555-85943-supplement-postgres-1 Running
+ Container slcheck-1797937555-85943-supplement-server-1 Creating
+ Container slcheck-1797937555-85943-supplement-server-1 Created
+ Container slcheck-1797937555-85943-supplement-web-1 Creating
+ Container slcheck-1797937555-85943-supplement-web-1 Created
+ Container slcheck-1797937555-85943-supplement-postgres-1 Waiting
+ Container slcheck-1797937555-85943-supplement-redis-1 Waiting
+ Container slcheck-1797937555-85943-supplement-postgres-1 Healthy
+ Container slcheck-1797937555-85943-supplement-redis-1 Healthy
+ Container slcheck-1797937555-85943-supplement-server-1 Starting
+ Container slcheck-1797937555-85943-supplement-server-1 Started
+ Container slcheck-1797937555-85943-supplement-web-1 Starting
+ Container slcheck-1797937555-85943-supplement-web-1 Started
+ Container slcheck-1797937555-85943-supplement-harness-run-67baaab352ab Creating
+ Container slcheck-1797937555-85943-supplement-harness-run-67baaab352ab Created
+ Container slcheck-1797937555-85943-supplement-harness-run-ba156b8c9461 Creating
+ Container slcheck-1797937555-85943-supplement-harness-run-ba156b8c9461 Created
+ Container slcheck-1797937555-85943-supplement-web-1 Stopping
+ Container slcheck-1797937555-85943-supplement-web-1 Stopped
+ Container slcheck-1797937555-85943-supplement-server-1 Stopping
+ Container slcheck-1797937555-85943-supplement-server-1 Stopped
+ Container slcheck-1797937555-85943-supplement-migrate-run-2685ecda2788 Creating
+ Container slcheck-1797937555-85943-supplement-migrate-run-2685ecda2788 Created
+migration applied=0
+ Container slcheck-1797937555-85943-supplement-migrate-run-63041f01589d Creating
+ Container slcheck-1797937555-85943-supplement-migrate-run-63041f01589d Created
+migration applied=0
+ Container slcheck-1797937555-85943-supplement-redis-1 Running
+ Container slcheck-1797937555-85943-supplement-postgres-1 Running
+ Container slcheck-1797937555-85943-supplement-server-1 Recreate
+ Container slcheck-1797937555-85943-supplement-server-1 Recreated
+ Container slcheck-1797937555-85943-supplement-web-1 Recreate
+ Container slcheck-1797937555-85943-supplement-web-1 Recreated
+ Container slcheck-1797937555-85943-supplement-postgres-1 Waiting
+ Container slcheck-1797937555-85943-supplement-redis-1 Waiting
+ Container slcheck-1797937555-85943-supplement-redis-1 Healthy
+ Container slcheck-1797937555-85943-supplement-postgres-1 Healthy
+ Container slcheck-1797937555-85943-supplement-server-1 Starting
+ Container slcheck-1797937555-85943-supplement-server-1 Started
+ Container slcheck-1797937555-85943-supplement-web-1 Starting
+ Container slcheck-1797937555-85943-supplement-web-1 Started
+ Container slcheck-1797937555-85943-supplement-harness-run-e8f77f880102 Creating
+ Container slcheck-1797937555-85943-supplement-harness-run-e8f77f880102 Created
+B12 F0 restart and repeated migration preserved data, expiry and revocation
+ Container slcheck-1797937555-85943-supplement-harness-run-62f4e5205100 Creating
+ Container slcheck-1797937555-85943-supplement-harness-run-62f4e5205100 Created
+ Container slcheck-1797937555-85943-supplement-web-1 Stopping
+ Container slcheck-1797937555-85943-supplement-web-1 Stopped
+ Container slcheck-1797937555-85943-supplement-server-1 Stopping
+ Container slcheck-1797937555-85943-supplement-server-1 Stopped
+ Container slcheck-1797937555-85943-supplement-catalog-run-aa88aa88661e Creating
+ Container slcheck-1797937555-85943-supplement-catalog-run-aa88aa88661e Created
+ Container slcheck-1797937555-85943-supplement-redis-1 Running
+ Container slcheck-1797937555-85943-supplement-postgres-1 Running
+ Container slcheck-1797937555-85943-supplement-server-1 Recreate
+ Container slcheck-1797937555-85943-supplement-server-1 Recreated
+ Container slcheck-1797937555-85943-supplement-web-1 Recreate
+ Container slcheck-1797937555-85943-supplement-web-1 Recreated
+ Container slcheck-1797937555-85943-supplement-postgres-1 Waiting
+ Container slcheck-1797937555-85943-supplement-redis-1 Waiting
+ Container slcheck-1797937555-85943-supplement-postgres-1 Healthy
+ Container slcheck-1797937555-85943-supplement-redis-1 Healthy
+ Container slcheck-1797937555-85943-supplement-server-1 Starting
+ Container slcheck-1797937555-85943-supplement-server-1 Started
+ Container slcheck-1797937555-85943-supplement-web-1 Starting
+ Container slcheck-1797937555-85943-supplement-web-1 Started
+ Container slcheck-1797937555-85943-supplement-harness-run-b1521f8b60f1 Creating
+ Container slcheck-1797937555-85943-supplement-harness-run-b1521f8b60f1 Created
+ Container slcheck-1797937555-85943-supplement-browser-run-f6e8f50a130b Creating
+ Container slcheck-1797937555-85943-supplement-browser-run-f6e8f50a130b Created
+EX a GR16 Chromium WebKit grant inspect copy revoke OK
+ Container slcheck-1797937555-85943-supplement-harness-run-b9aeb818f865 Creating
+ Container slcheck-1797937555-85943-supplement-harness-run-b9aeb818f865 Created
+ Container slcheck-1797937555-85943-supplement-harness-run-c65fdbb5b76f Creating
+ Container slcheck-1797937555-85943-supplement-harness-run-c65fdbb5b76f Created
+ Container slcheck-1797937555-85943-supplement-web-1 Stopping
+ Container slcheck-1797937555-85943-supplement-web-1 Stopped
+ Container slcheck-1797937555-85943-supplement-server-1 Stopping
+ Container slcheck-1797937555-85943-supplement-server-1 Stopped
+ Container slcheck-1797937555-85943-supplement-catalog-run-6dac34299a97 Creating
+ Container slcheck-1797937555-85943-supplement-catalog-run-6dac34299a97 Created
+NOTICE:  drop cascades to 2 other objects
+DETAIL:  drop cascades to table sample_a.facts
+drop cascades to table sample_a.records
+ Container slcheck-1797937555-85943-supplement-postgres-1 Running
+ Container slcheck-1797937555-85943-supplement-redis-1 Running
+ Container slcheck-1797937555-85943-supplement-server-1 Recreate
+ Container slcheck-1797937555-85943-supplement-server-1 Recreated
+ Container slcheck-1797937555-85943-supplement-web-1 Recreate
+ Container slcheck-1797937555-85943-supplement-web-1 Recreated
+ Container slcheck-1797937555-85943-supplement-redis-1 Waiting
+ Container slcheck-1797937555-85943-supplement-postgres-1 Waiting
+ Container slcheck-1797937555-85943-supplement-postgres-1 Healthy
+ Container slcheck-1797937555-85943-supplement-redis-1 Healthy
+ Container slcheck-1797937555-85943-supplement-server-1 Starting
+ Container slcheck-1797937555-85943-supplement-server-1 Started
+ Container slcheck-1797937555-85943-supplement-web-1 Starting
+ Container slcheck-1797937555-85943-supplement-web-1 Started
+ Container slcheck-1797937555-85943-supplement-harness-run-fe2892c990bf Creating
+ Container slcheck-1797937555-85943-supplement-harness-run-fe2892c990bf Created
+ Container slcheck-1797937555-85943-supplement-browser-run-430797e27f2e Creating
+ Container slcheck-1797937555-85943-supplement-browser-run-430797e27f2e Created
+EX b GR16 Chromium WebKit grant inspect copy revoke OK
+ Container slcheck-1797937555-85943-supplement-harness-run-fff8b69bef09 Creating
+ Container slcheck-1797937555-85943-supplement-harness-run-fff8b69bef09 Created
+ Container slcheck-1797937555-85943-supplement-harness-run-bf7c9b360d0e Creating
+ Container slcheck-1797937555-85943-supplement-harness-run-bf7c9b360d0e Created
+ Container slcheck-1797937555-85943-supplement-harness-run-527759760531 Creating
+ Container slcheck-1797937555-85943-supplement-harness-run-527759760531 Created
+ Container slcheck-1797937555-85943-supplement-web-1 Stopping
+ Container slcheck-1797937555-85943-supplement-web-1 Stopped
+ Container slcheck-1797937555-85943-supplement-server-1 Stopping
+ Container slcheck-1797937555-85943-supplement-server-1 Stopped
+ Container slcheck-1797937555-85943-supplement-catalog-run-b7fcd763fa37 Creating
+ Container slcheck-1797937555-85943-supplement-catalog-run-b7fcd763fa37 Created
+ Container slcheck-1797937555-85943-supplement-postgres-1 Running
+ Container slcheck-1797937555-85943-supplement-redis-1 Running
+ Container slcheck-1797937555-85943-supplement-server-1 Recreate
+ Container slcheck-1797937555-85943-supplement-server-1 Recreated
+ Container slcheck-1797937555-85943-supplement-web-1 Recreate
+ Container slcheck-1797937555-85943-supplement-web-1 Recreated
+ Container slcheck-1797937555-85943-supplement-postgres-1 Waiting
+ Container slcheck-1797937555-85943-supplement-redis-1 Waiting
+ Container slcheck-1797937555-85943-supplement-redis-1 Healthy
+ Container slcheck-1797937555-85943-supplement-postgres-1 Healthy
+ Container slcheck-1797937555-85943-supplement-server-1 Starting
+ Container slcheck-1797937555-85943-supplement-server-1 Started
+ Container slcheck-1797937555-85943-supplement-web-1 Starting
+ Container slcheck-1797937555-85943-supplement-web-1 Started
+ Container slcheck-1797937555-85943-supplement-harness-run-e012400d92c9 Creating
+ Container slcheck-1797937555-85943-supplement-harness-run-e012400d92c9 Created
+ Container slcheck-1797937555-85943-supplement-web-1 Stopping
+ Container slcheck-1797937555-85943-supplement-web-1 Stopped
+ Container slcheck-1797937555-85943-supplement-server-1 Stopping
+ Container slcheck-1797937555-85943-supplement-server-1 Stopped
+sha256:73cd5ce11f92b3b114796a3b5e10fb6b09833c225ca579cbb8d0e32b678d7c92
+ Container slcheck-1797937555-85943-supplement-catalog-run-dbeb70ad9a63 Creating
+ Container slcheck-1797937555-85943-supplement-catalog-run-dbeb70ad9a63 Created
+fixture command failed permission version conflict: sample_a.record.create
+same-version catalog exit=1
+sha256:8a55075396138ae9f601204e8633421eaac0ea003b77fb4fae518f56f4e5759d
+ Container slcheck-1797937555-85943-supplement-catalog-run-997fdf4eeddb Creating
+ Container slcheck-1797937555-85943-supplement-catalog-run-997fdf4eeddb Created
+ Container slcheck-1797937555-85943-supplement-postgres-1 Running
+ Container slcheck-1797937555-85943-supplement-redis-1 Running
+ Container slcheck-1797937555-85943-supplement-server-1 Recreate
+ Container slcheck-1797937555-85943-supplement-server-1 Recreated
+ Container slcheck-1797937555-85943-supplement-web-1 Recreate
+ Container slcheck-1797937555-85943-supplement-web-1 Recreated
+ Container slcheck-1797937555-85943-supplement-postgres-1 Waiting
+ Container slcheck-1797937555-85943-supplement-redis-1 Waiting
+ Container slcheck-1797937555-85943-supplement-redis-1 Healthy
+ Container slcheck-1797937555-85943-supplement-postgres-1 Healthy
+ Container slcheck-1797937555-85943-supplement-server-1 Starting
+ Container slcheck-1797937555-85943-supplement-server-1 Started
+ Container slcheck-1797937555-85943-supplement-web-1 Starting
+ Container slcheck-1797937555-85943-supplement-web-1 Started
+ Container slcheck-1797937555-85943-supplement-harness-run-f95faf448683 Creating
+ Container slcheck-1797937555-85943-supplement-harness-run-f95faf448683 Created
+ Container slcheck-1797937555-85943-supplement-web-1 Stopping
+ Container slcheck-1797937555-85943-supplement-web-1 Stopped
+ Container slcheck-1797937555-85943-supplement-server-1 Stopping
+ Container slcheck-1797937555-85943-supplement-server-1 Stopped
+ Container slcheck-1797937555-85943-supplement-catalog-run-df29f9d99d38 Creating
+ Container slcheck-1797937555-85943-supplement-catalog-run-df29f9d99d38 Created
+NOTICE:  drop cascades to 2 other objects
+DETAIL:  drop cascades to table sample_a.facts
+drop cascades to table sample_a.records
+NOTICE:  drop cascades to 2 other objects
+DETAIL:  drop cascades to table sample_b.facts
+drop cascades to table sample_b.entries
+NOTICE:  drop cascades to 3 other objects
+DETAIL:  drop cascades to table fixture_apps.identities
+drop cascades to table fixture_apps.steps
+drop cascades to table fixture_apps.events
+ Container slcheck-1797937555-85943-supplement-postgres-1 Running
+ Container slcheck-1797937555-85943-supplement-redis-1 Running
+ Container slcheck-1797937555-85943-supplement-server-1 Recreate
+ Container slcheck-1797937555-85943-supplement-server-1 Recreated
+ Container slcheck-1797937555-85943-supplement-web-1 Recreate
+ Container slcheck-1797937555-85943-supplement-web-1 Recreated
+ Container slcheck-1797937555-85943-supplement-postgres-1 Waiting
+ Container slcheck-1797937555-85943-supplement-redis-1 Waiting
+ Container slcheck-1797937555-85943-supplement-postgres-1 Healthy
+ Container slcheck-1797937555-85943-supplement-redis-1 Healthy
+ Container slcheck-1797937555-85943-supplement-server-1 Starting
+ Container slcheck-1797937555-85943-supplement-server-1 Started
+ Container slcheck-1797937555-85943-supplement-web-1 Starting
+ Container slcheck-1797937555-85943-supplement-web-1 Started
+ Container slcheck-1797937555-85943-supplement-harness-run-f7cf2de77ce6 Creating
+ Container slcheck-1797937555-85943-supplement-harness-run-f7cf2de77ce6 Created
+ Container slcheck-1797937555-85943-supplement-web-1 Stopping
+ Container slcheck-1797937555-85943-supplement-web-1 Stopped
+ Container slcheck-1797937555-85943-supplement-server-1 Stopping
+ Container slcheck-1797937555-85943-supplement-server-1 Stopped
+ Container slcheck-1797937555-85943-supplement-migrate-run-cc0446e02eac Creating
+ Container slcheck-1797937555-85943-supplement-migrate-run-cc0446e02eac Created
+migration applied=0
+ Container slcheck-1797937555-85943-supplement-migrate-run-ea0947710d5b Creating
+ Container slcheck-1797937555-85943-supplement-migrate-run-ea0947710d5b Created
+migration applied=0
+ Container slcheck-1797937555-85943-supplement-redis-1 Running
+ Container slcheck-1797937555-85943-supplement-postgres-1 Running
+ Container slcheck-1797937555-85943-supplement-server-1 Recreate
+ Container slcheck-1797937555-85943-supplement-server-1 Recreated
+ Container slcheck-1797937555-85943-supplement-web-1 Recreate
+ Container slcheck-1797937555-85943-supplement-web-1 Recreated
+ Container slcheck-1797937555-85943-supplement-postgres-1 Waiting
+ Container slcheck-1797937555-85943-supplement-redis-1 Waiting
+ Container slcheck-1797937555-85943-supplement-postgres-1 Healthy
+ Container slcheck-1797937555-85943-supplement-redis-1 Healthy
+ Container slcheck-1797937555-85943-supplement-server-1 Starting
+ Container slcheck-1797937555-85943-supplement-server-1 Started
+ Container slcheck-1797937555-85943-supplement-web-1 Starting
+ Container slcheck-1797937555-85943-supplement-web-1 Started
+ Container slcheck-1797937555-85943-supplement-harness-run-feab3bf5b674 Creating
+ Container slcheck-1797937555-85943-supplement-harness-run-feab3bf5b674 Created
+B12 F5 restart and repeated migration preserved data, expiry and revocation
+ Container slcheck-1797937555-85943-supplement-web-1 Stopping
+ Container slcheck-1797937555-85943-supplement-web-1 Stopped
+ Container slcheck-1797937555-85943-supplement-web-1 Removing
+ Container slcheck-1797937555-85943-supplement-web-1 Removed
+ Container slcheck-1797937555-85943-supplement-server-1 Stopping
+ Container slcheck-1797937555-85943-supplement-server-1 Stopped
+ Container slcheck-1797937555-85943-supplement-server-1 Removing
+ Container slcheck-1797937555-85943-supplement-server-1 Removed
+ Container slcheck-1797937555-85943-supplement-redis-1 Stopping
+ Container slcheck-1797937555-85943-supplement-postgres-1 Stopping
+ Container slcheck-1797937555-85943-supplement-postgres-1 Stopped
+ Container slcheck-1797937555-85943-supplement-postgres-1 Removing
+ Container slcheck-1797937555-85943-supplement-postgres-1 Removed
+ Container slcheck-1797937555-85943-supplement-redis-1 Stopped
+ Container slcheck-1797937555-85943-supplement-redis-1 Removing
+ Container slcheck-1797937555-85943-supplement-redis-1 Removed
+ Volume slcheck-1797937555-85943-supplement_catalog-secrets Removing
+ Volume slcheck-1797937555-85943-supplement_database-secrets Removing
+ Volume slcheck-1797937555-85943-supplement_tls Removing
+ Volume slcheck-1797937555-85943-supplement_app-secrets Removing
+ Volume slcheck-1797937555-85943-supplement_owner-secrets Removing
+ Volume slcheck-1797937555-85943-supplement_pgdata Removing
+ Network slcheck-1797937555-85943-supplement_front Removing
+ Volume slcheck-1797937555-85943-supplement_fixtures Removing
+ Network slcheck-1797937555-85943-supplement_data Removing
+ Volume slcheck-1797937555-85943-supplement_tls Removed
+ Volume slcheck-1797937555-85943-supplement_pgdata Removed
+ Volume slcheck-1797937555-85943-supplement_fixtures Removed
+ Volume slcheck-1797937555-85943-supplement_catalog-secrets Removed
+ Volume slcheck-1797937555-85943-supplement_owner-secrets Removed
+ Volume slcheck-1797937555-85943-supplement_app-secrets Removed
+ Volume slcheck-1797937555-85943-supplement_database-secrets Removed
+ Network slcheck-1797937555-85943-supplement_data Removed
+ Network slcheck-1797937555-85943-supplement_front Removed
+Tue Dec 22 19:08:59 CST 2026
+exit=0

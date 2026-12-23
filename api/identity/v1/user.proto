@@ -1,0 +1,205 @@
+syntax = "proto3";
+
+package identity.v1;
+
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+import "identity/v1/role.proto";
+
+option go_package = "stone-links/server/gen/identity/v1;identityv1";
+
+enum InitialIdentity {
+  INITIAL_IDENTITY_UNSPECIFIED = 0;
+  INITIAL_IDENTITY_ADMIN = 1;
+  INITIAL_IDENTITY_MEMBER = 2;
+}
+
+enum UserStatus {
+  USER_STATUS_UNSPECIFIED = 0;
+  USER_STATUS_ENABLED = 1;
+  USER_STATUS_DISABLED = 2;
+}
+
+message User {
+  string id = 1;
+  string username = 2;
+  string display_name = 3;
+  string email = 4;
+  string phone = 5;
+  UserStatus status = 6;
+  bool password_set = 7;
+  int64 version = 8;
+  google.protobuf.Timestamp created_at = 9;
+  google.protobuf.Timestamp updated_at = 10;
+  google.protobuf.Timestamp last_login_at = 11;
+  bool platform_admin = 12;
+  repeated RoleRef roles = 13;
+  repeated string allowed_actions = 14;
+}
+
+// Plain text is returned only in the issuing response.
+message PasswordGrant {
+  string token = 1;
+  google.protobuf.Timestamp expires_at = 2;
+}
+
+service UserService {
+  rpc ListUsers(ListUsersRequest) returns (ListUsersResponse) {
+    option (google.api.http) = {get: "/api/v1/users"};
+  }
+  rpc GetUser(GetUserRequest) returns (GetUserResponse) {
+    option (google.api.http) = {get: "/api/v1/users/{id}"};
+  }
+  rpc CreateUser(CreateUserRequest) returns (CreateUserResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/users"
+      body: "*"
+    };
+  }
+  rpc UpdateUser(UpdateUserRequest) returns (UpdateUserResponse) {
+    option (google.api.http) = {
+      patch: "/api/v1/users/{id}"
+      body: "change"
+    };
+  }
+  rpc EnableUser(EnableUserRequest) returns (EnableUserResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/users/{id}/enable"
+      body: "change"
+    };
+  }
+  rpc DisableUser(DisableUserRequest) returns (DisableUserResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/users/{id}/disable"
+      body: "change"
+    };
+  }
+  rpc SetPlatformAdmin(SetPlatformAdminRequest) returns (SetPlatformAdminResponse) {
+    option (google.api.http) = {
+      put: "/api/v1/users/{id}/platform-admin"
+      body: "change"
+    };
+  }
+  rpc ResetPassword(ResetPasswordRequest) returns (ResetPasswordResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/users/{id}/reset-password"
+      body: "change"
+    };
+  }
+  rpc RevokeUserSessions(RevokeUserSessionsRequest) returns (RevokeUserSessionsResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/users/{id}/revoke-sessions"
+      body: "change"
+    };
+  }
+}
+
+message ListUsersRequest {
+  optional int32 page = 1;
+  optional int32 page_size = 2;
+  optional string keyword = 3;
+  optional UserStatus status = 4;
+  optional string role_id = 5;
+  optional bool platform_admin = 6;
+}
+message ListUsersResponse {
+  repeated User users = 1;
+  int64 total = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+}
+
+message GetUserRequest {
+  string id = 1;
+}
+message GetUserResponse {
+  User user = 1;
+}
+
+message CreateUserRequest {
+  string username = 1;
+  string display_name = 2;
+  InitialIdentity initial_identity = 3;
+  optional string email = 4;
+  optional string phone = 5;
+  optional string reason = 6;
+  optional string preview_token = 7;
+}
+message CreateUserResponse {
+  User user = 1;
+  PasswordGrant grant = 2;
+}
+
+message UpdateUserChange {
+  int64 expected_version = 1;
+  optional string display_name = 2;
+  optional string email = 3;
+  optional string phone = 4;
+}
+message UpdateUserRequest {
+  string id = 1;
+  UpdateUserChange change = 2;
+}
+message UpdateUserResponse {
+  User user = 1;
+}
+
+message EnableUserChange {
+  int64 expected_version = 1;
+  string preview_token = 2;
+}
+message EnableUserRequest {
+  string id = 1;
+  EnableUserChange change = 2;
+}
+message EnableUserResponse {
+  User user = 1;
+}
+
+message DisableUserChange {
+  int64 expected_version = 1;
+}
+message DisableUserRequest {
+  string id = 1;
+  DisableUserChange change = 2;
+}
+message DisableUserResponse {
+  User user = 1;
+}
+
+message SetPlatformAdminChange {
+  int64 expected_version = 1;
+  bool enabled = 2;
+  string reason = 3;
+  string preview_token = 4;
+}
+message SetPlatformAdminRequest {
+  string id = 1;
+  SetPlatformAdminChange change = 2;
+}
+message SetPlatformAdminResponse {
+  User user = 1;
+}
+
+message ResetPasswordChange {
+  int64 expected_version = 1;
+}
+message ResetPasswordRequest {
+  string id = 1;
+  ResetPasswordChange change = 2;
+}
+message ResetPasswordResponse {
+  User user = 1;
+  PasswordGrant grant = 2;
+}
+
+message RevokeUserSessionsChange {
+  int64 expected_version = 1;
+}
+message RevokeUserSessionsRequest {
+  string id = 1;
+  RevokeUserSessionsChange change = 2;
+}
+message RevokeUserSessionsResponse {
+  User user = 1;
+}

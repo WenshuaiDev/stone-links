@@ -1,0 +1,2 @@
+ERROR:  restore a verified pre-cutover backup instead
+CONTEXT:  PL/pgSQL function inline_code_block line 1 at RAISE

@@ -1,0 +1,102 @@
+D03 D04 EX11 private tables, Proto edges, protected files and additions refused
+protected 225 31148f705d7a50370fd2340ac5ae47f43da8a94432b59015c7eeff12b00e8341
+Verification evidence  $TASK/independent2/out/base
+29.10.2 linux arm64
+Docker Compose version v5.8.1
+CPU=14 memory=8318910464
+[2026-12-22T10:56:47Z] START check-generated
+G03 two reproducible generations, Go and TS trees match
+G04 all five negative controls rejected
+PASS check-generated exit=0 duration=3s
+[2026-12-22T10:56:50Z] START lint
+PASS lint exit=0 duration=3s
+[2026-12-22T10:56:53Z] START typecheck
+PASS typecheck exit=0 duration=5s
+[2026-12-22T10:56:58Z] START test
+ok  	stone-links/server/internal/modules/identity/adapter/inbound/http	1.042s
+ok  	stone-links/server/internal/modules/identity/adapter/outbound/password	2.862s
+ok  	stone-links/server/internal/modules/identity/application	1.020s
+ok  	stone-links/server/internal/modules/identity/domain	1.030s
+ok  	stone-links/server/internal/modules/identity/port/inbound/delivery	1.015s
+ok  	stone-links/server/internal/platform/config	1.027s
+ok  	stone-links/server/tests/api	1.098s
+ok  	stone-links/server/tests/architecture	1.623s
+PASS test exit=0 duration=7s
+[2026-12-22T10:57:05Z] START test-integration
+ok  	stone-links/server/tests/integration	42.421s
+S08 upgrade service and proxy log checks passed
+PASS test-integration exit=0 duration=71s
+[2026-12-22T10:58:16Z] START test-contract
+S08 contract service and proxy log checks passed
+S01 independent login PTTL=1799993ms, shortened to 30ms, verified PTTL=-2
+S01-S03 anonymous/member denied=84; self=4; forged fields=2
+S04-S07 origin=55 preflight=11 csrf=27 client=2 cookie attributes and distinct sessions
+S09 S10 S12 no extra fields or writes; maintenance blocked
+X01 20-way barrier: 1 committed, 19 conflicts, one token and one success audit
+U16 actor and second device invalid, member unaffected, login restored
+A07 R05 through TLS, 30 allowed, forged forwarding headers still limited at 31
+S08 security service and proxy log checks passed
+S08 boundaries service and proxy log checks passed
+S08 rbac service and proxy log checks passed
+PASS test-contract exit=0 duration=34s
+[2026-12-22T10:58:50Z] START build
+F02 cold production build --no-cache
+PASS build exit=0 duration=30s
+[2026-12-22T10:59:20Z] START test-e2e
+[webkit] RBAC UI02–06 UI11 UI12 · 独立边界样本、并发版本、键盘和 50 人批次
+Browser suite passed
+F03 after restart audits:users:roles:grants:revision=243:58:6:58:35
+S08 rbac-webkit service and proxy log checks passed
+G02 refused DIGEST_KEY_FILE
+G02 refused DENY_LIST
+G02 refused FAILURE_LIMIT
+G02 refused SESSION_IDLE
+G02 refused SESSION_IDLE
+G02 refused SESSION_ABSOLUTE
+G02 refused LOCAL_HTTP
+G02 refused SITE_ORIGIN
+G02 refused SITE_ID
+G02 refused COOKIE_NAME
+A03 packaged deny list enforced by CLI
+A01 one CLI winner, two repeats rejected
+A02 rejected member, disabled, pending admin, unknown; deployment blocked with zero available admins
+A02 maintenance event, G06 migrations, F02 no unintended published ports
+F08 server drained in 0s
+A02 previously valid password and session rejected, recovery sign-in f7bd7755-dff1-42ee-b53c-2ef2b186d4d1
+F02 TLS deep link, cache, API 404, ops private; fixture request 499204ce-1ffb-4496-ada0-2bd5aa906c19
+G02 F05 postgres 503 request f371af5a-8295-4f7e-a757-4a6209094a36 liveness 200
+G02 F05 redis 503 request 1c7b12c9-e667-49a9-9745-950b31c480bb liveness 200
+F08 waiting backend 39 then unready, commit version 3, audit=1, request 7e96a2fd-1fe2-484b-8dcb-cab22e748709
+F06 restored version=1, old session=401, pre-restore grant=400; request 5eea277d-79fa-470b-b44a-3502f112abd5
+F06 restored audit_count=29
+S08 operations service and proxy log checks passed
+G01 G08 isolated loopback ports 44102 44103, volume marker and Chromium readiness transitions passed
+PASS test-e2e exit=0 duration=300s
+[2026-12-22T11:04:20Z] START test-performance
+{"label":"R03","count":500,"concurrency":10,"errors":{},"p50":3.29,"p95":7.317,"p99":17.205,"max":21.095,"limit":500}
+{"label":"R06_all","count":500,"concurrency":10,"errors":{},"p50":5.458,"p95":8.863,"p99":12.517,"max":16.045,"limit":500}
+{"label":"R06_filtered","count":500,"concurrency":10,"errors":{},"p50":11.205,"p95":18.175,"p99":21.708,"max":25.473,"limit":500}
+{"label":"R07","count":500,"concurrency":10,"errors":{},"p50":4.442,"p95":8.585,"p99":12.927,"max":19.81,"limit":500}
+{"label":"R09","count":100,"concurrency":5,"errors":{},"p50":15.134,"p95":21.709,"p99":25.693,"max":26.675,"limit":1000}
+{"label":"R01","count":20,"concurrency":2,"errors":{},"p50":27.716,"p95":36.549,"p99":37.816,"max":37.816,"limit":2000}
+F04 resources and TTL verified
+S08 performance service and proxy log checks passed
+{"label":"R03_authorized","count":500,"concurrency":10,"errors":{},"p50":6.062,"p95":19.53,"p99":36.211,"max":40.796,"limit":500}
+{"label":"R06_scope","count":500,"concurrency":10,"errors":{},"p50":15.245,"p95":22.601,"p99":26.933,"max":35.351,"limit":500}
+{"label":"R06_scope_filtered","count":500,"concurrency":10,"errors":{},"p50":12.916,"p95":17.562,"p99":20.65,"max":30.463,"limit":500}
+{"label":"R15","count":500,"concurrency":10,"errors":{},"p50":115.756,"p95":156.311,"p99":182.797,"max":198.321,"limit":500}
+{"label":"R15_filtered","count":500,"concurrency":10,"errors":{},"p50":76.842,"p95":122.477,"p99":146.475,"max":317.867,"limit":500}
+{"label":"R30","count":500,"concurrency":10,"errors":{},"p50":10.078,"p95":15.569,"p99":20.231,"max":28.102,"limit":500}
+{"label":"R30_filtered","count":500,"concurrency":10,"errors":{},"p50":5.123,"p95":10.154,"p99":16.631,"max":19.49,"limit":500}
+{"label":"R41","count":500,"concurrency":10,"errors":{},"p50":12.063,"p95":22.009,"p99":30.329,"max":41.632,"limit":500}
+{"label":"preview","count":100,"p50":9.24708400000236,"p95":12.199459000003117,"max":13.271750000003522,"errors":0}
+{"label":"create","count":100,"p50":11.296542000000045,"p95":15.822709000000032,"max":22.2690410000032,"errors":0}
+{"label":"batch","count":20,"p50":87.86658399999942,"p95":122.34329199999775,"max":156.0972499999989,"errors":0}
+F04 resources and TTL verified
+S08 authorization service and proxy log checks passed
+PASS test-performance exit=0 duration=169s
+PASS base-suite 9/9 duration=622s
+OP01 discovered {"rpc": 44, "Go test": 18, "TS test": 30, "Go integration/go": 65, "TS test-contract": 5, "chromium": 8, "rbac-chromium": 2, "webkit": 8, "rbac-webkit": 2, "performance": 2120, "authorization": 4000}
+OP01 omitted RPC blocked
+protected 225 31148f705d7a50370fd2340ac5ae47f43da8a94432b59015c7eeff12b00e8341
+PASS verify-base

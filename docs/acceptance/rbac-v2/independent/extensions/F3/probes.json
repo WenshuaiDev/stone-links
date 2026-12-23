@@ -1,0 +1,304 @@
+{
+  "phase": "F3",
+  "selection": "both",
+  "revision": "103",
+  "audit": [
+    {
+      "module": "a",
+      "path": "records",
+      "status": 403,
+      "reason": "ERROR_REASON_FORBIDDEN",
+      "request": "199dddc5-a475-4082-9601-45802941beab"
+    },
+    {
+      "module": "b",
+      "path": "entries",
+      "status": 403,
+      "reason": "ERROR_REASON_FORBIDDEN",
+      "request": "437703ce-3322-4535-842e-534275c3d237"
+    },
+    {
+      "module": "b",
+      "path": "update",
+      "status": 404,
+      "reason": "ERROR_REASON_TARGET_NOT_FOUND",
+      "request": "4f730f7d-8f4e-4ff7-96d5-9a98bd5a4b2e",
+      "client": "1a86842b-f2c2-424f-a666-c6eef41916aa"
+    },
+    {
+      "id": "B1",
+      "action": "update",
+      "decision": "INSPECTION_DECISION_DENY",
+      "sources": [],
+      "request": "b30fd2d0-9274-4eeb-b499-afa09471b48a"
+    },
+    {
+      "module": "b",
+      "path": "update",
+      "status": 404,
+      "reason": "ERROR_REASON_TARGET_NOT_FOUND",
+      "request": "e7ad2247-370e-4d47-9478-f991d9b4b9a0",
+      "client": "3ee31ace-7705-4618-af70-7a361ecf19d7"
+    },
+    {
+      "id": "B2",
+      "action": "update",
+      "decision": "INSPECTION_DECISION_DENY",
+      "sources": [],
+      "request": "22085eb0-fc05-42ac-9105-a02cad7e4cb5"
+    },
+    {
+      "module": "b",
+      "path": "update",
+      "status": 200,
+      "request": "50d6dcbf-1c6a-4daf-847e-807635889885",
+      "client": "f8339b71-c4ec-484e-a5d3-81435e9be142"
+    },
+    {
+      "id": "B3",
+      "action": "update",
+      "decision": "INSPECTION_DECISION_ALLOW",
+      "sources": [
+        "649eab67-5db0-4373-a7c1-8152dd90a2cb"
+      ],
+      "request": "b48f1c85-6737-4f97-aa74-646559c620dc"
+    },
+    {
+      "module": "b",
+      "path": "update",
+      "status": 404,
+      "reason": "ERROR_REASON_TARGET_NOT_FOUND",
+      "request": "2c40dc77-84db-46d3-98d9-21867935de5b",
+      "client": "b9a5e204-9467-48a0-b051-c807b81bd718"
+    },
+    {
+      "id": "B4",
+      "action": "update",
+      "decision": "INSPECTION_DECISION_DENY",
+      "sources": [],
+      "request": "eca26b4f-3f3f-49bd-97d7-b163c110fc9a"
+    },
+    {
+      "module": "b",
+      "path": "update",
+      "status": 404,
+      "reason": "ERROR_REASON_TARGET_NOT_FOUND",
+      "request": "2a9eb04e-5bf8-4795-9d4b-fd1a077ee94b",
+      "client": "0e6f60d0-7d11-4842-9e61-e1c954873e3c"
+    },
+    {
+      "id": "B5",
+      "action": "update",
+      "decision": "INSPECTION_DECISION_DENY",
+      "sources": [],
+      "request": "651d577e-61fb-4f17-8f25-1fccfa81d30c"
+    },
+    {
+      "module": "b",
+      "path": "update",
+      "status": 404,
+      "reason": "ERROR_REASON_TARGET_NOT_FOUND",
+      "request": "86fe06bd-58d3-46d9-ad87-52d9ac02de70",
+      "client": "4edbeec9-26eb-4893-b69a-98c64579266b"
+    },
+    {
+      "id": "B6",
+      "action": "update",
+      "decision": "INSPECTION_DECISION_DENY",
+      "sources": [],
+      "request": "eaed400a-ab3b-4720-8640-4f493173975e"
+    },
+    {
+      "module": "a",
+      "path": "records",
+      "status": 200,
+      "request": "93de9b3d-a8e3-4053-8a43-488b62692d75"
+    },
+    {
+      "module": "a",
+      "ids": [
+        "A2",
+        "A3",
+        "A6",
+        "A7"
+      ],
+      "total": "4"
+    },
+    {
+      "module": "a",
+      "path": "records?recordId=B3",
+      "status": 404,
+      "reason": "ERROR_REASON_TARGET_NOT_FOUND",
+      "request": "4c4d6b36-7968-4d07-9c62-4af9a634f43e"
+    },
+    {
+      "module": "b",
+      "path": "entries?entryId=A3",
+      "status": 404,
+      "reason": "ERROR_REASON_TARGET_NOT_FOUND",
+      "request": "a22a9d59-5aa8-44c3-9e62-4ce40a9f1ca5"
+    },
+    {
+      "id": "B3",
+      "action": "read",
+      "decision": "INSPECTION_DECISION_DENY",
+      "sources": [],
+      "request": "477b0ae7-d488-4697-8ba9-03f3ff40a6be"
+    },
+    {
+      "id": "A3",
+      "action": "read",
+      "decision": "INSPECTION_DECISION_DENY",
+      "sources": [],
+      "request": "13f02ee3-b775-40a8-9a32-7bf3ccba7fd1"
+    },
+    {
+      "module": "a",
+      "path": "records",
+      "status": 200,
+      "request": "8389d2fb-7d34-4a37-a1fd-e9a302ac398d"
+    },
+    {
+      "module": "a",
+      "ids": [
+        "A6"
+      ],
+      "total": "1"
+    },
+    {
+      "module": "a",
+      "path": "records",
+      "status": 200,
+      "request": "c6abbb73-538a-4f50-a012-dccc54e3e173"
+    },
+    {
+      "module": "a",
+      "ids": [
+        "A2",
+        "A3",
+        "A6",
+        "A7"
+      ],
+      "total": "4"
+    },
+    {
+      "module": "a",
+      "path": "records",
+      "status": 200,
+      "request": "f60e9a5a-7c4e-4b99-b8cb-f20b389804ca"
+    },
+    {
+      "module": "a",
+      "ids": [
+        "A2"
+      ],
+      "total": "1"
+    },
+    {
+      "module": "a",
+      "path": "update",
+      "status": 403,
+      "reason": "ERROR_REASON_FORBIDDEN",
+      "request": "132c1303-3472-431d-944a-536d16defd32",
+      "client": "20eebad1-78f9-4cf8-b01e-881ddf01addb"
+    },
+    {
+      "module": "b",
+      "path": "entries",
+      "status": 403,
+      "reason": "ERROR_REASON_FORBIDDEN",
+      "request": "97c0b6ff-1326-4a14-bd67-bf21f4a7c0a9"
+    },
+    {
+      "module": "a",
+      "path": "records",
+      "status": 401,
+      "reason": "ERROR_REASON_SESSION_INVALID",
+      "request": "63733d5c-b5bb-427c-ac51-9711d6f774d8"
+    },
+    {
+      "module": "a",
+      "path": "records",
+      "status": 200,
+      "request": "53e604be-9065-4bdf-8ad6-2bf8fa2f63c8"
+    },
+    {
+      "module": "a",
+      "ids": [
+        "A6"
+      ],
+      "total": "1"
+    },
+    {
+      "module": "a",
+      "path": "update",
+      "status": 403,
+      "reason": "ERROR_REASON_FORBIDDEN",
+      "request": "7ffc432c-8bc9-43ce-a882-07dd63b80391",
+      "client": "65b819dd-9fbc-438e-89bc-e911f2c88fb5"
+    },
+    {
+      "module": "b",
+      "path": "entries",
+      "status": 403,
+      "reason": "ERROR_REASON_FORBIDDEN",
+      "request": "ae1e714f-7e9b-4d5f-a27c-7bd256417217"
+    },
+    {
+      "module": "a",
+      "path": "records",
+      "status": 401,
+      "reason": "ERROR_REASON_SESSION_INVALID",
+      "request": "29b614d2-73b1-4ee7-8439-46714db4b041"
+    },
+    {
+      "module": "b",
+      "path": "entries",
+      "status": 200,
+      "request": "7c55dc8d-d79c-47f8-b804-a730eb5e1f03"
+    },
+    {
+      "module": "b",
+      "ids": [
+        "B5",
+        "B6"
+      ],
+      "total": "2"
+    },
+    {
+      "module": "a",
+      "path": "records",
+      "status": 401,
+      "reason": "ERROR_REASON_SESSION_INVALID",
+      "request": "941ceefa-8d4d-4c81-af49-fa88610bd639"
+    },
+    {
+      "module": "a",
+      "path": "records",
+      "status": 200,
+      "request": "86cd0ff3-8345-49bf-93da-97d3a78dd394"
+    },
+    {
+      "module": "a",
+      "ids": [
+        "A6"
+      ],
+      "total": "1"
+    },
+    {
+      "module": "b",
+      "path": "entries",
+      "status": 200,
+      "request": "6ef00fce-d5ce-4513-895f-cc522744a5b0"
+    },
+    {
+      "module": "b",
+      "ids": [
+        "B2",
+        "B3",
+        "B6"
+      ],
+      "total": "3"
+    }
+  ]
+}

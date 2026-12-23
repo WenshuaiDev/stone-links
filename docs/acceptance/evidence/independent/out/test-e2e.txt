@@ -1,0 +1,189 @@
+sha256:7d1e884026566ac56422e2ad3b4211d147732a661a9aaffa7e0bed134c4b96f1
+sha256:adec71445e265e5780d4a5be44bdbc43b8da7d40ee9a49780cf73331af5178a6
+isolated project=slcheck-1797932894-40223-chromium stage=chromium
+migration applied=1
+account_id=4f99dacc-cfac-4254-81eb-d3ce39065ed8 request_id=5cd91980-1870-48b1-b9d8-9212311b60db
+> stone-links-web@1.0.0 test:e2e /workspace/web
+> playwright test --project=chromium
+[chromium] F03 · 从唯一管理员到普通用户全生命周期
+  A04 A09 W01 W12 · 受保护地址登录返回，刷新后只有首位管理员
+  U01 U03 U05 W03 · 创建普通用户，核对一次性凭证和未设密状态
+  W04 U03 · 本人设密，不自动登录，重放无效
+  Q06 U06 U07 · 查询、详情编辑，原会话读取新资料
+  U09 W06 · 禁用，启用后旧会话仍失效
+  U11 W02 · 提升再降级，分别检查菜单和服务端权限
+  U15 · 强退两台设备后原密码仍可使用
+  U13 A11 · 重置、设密、改密，重放旧凭证、密码和会话
+  S08 S12 F03 · 跨设备核对最终资料、成功与失败事件、操作编号
+  passed  4933 ms
+[chromium] W01 · 外站、协议相对和多重编码返回地址
+  passed  801 ms
+[chromium] W09 · 登录和已认证页面的协议错误、超时、离线、网关及恢复
+  登录 403
+  登录 409
+  登录 429
+  登录 503
+  登录 offline
+  登录 html
+  登录 timeout
+  用户列表 403
+  用户列表 409
+  用户列表 429
+  用户列表 503
+  用户列表 offline
+  用户列表 html
+  用户列表 timeout
+  passed  25391 ms
+[chromium] W03 W04 W05 W06 W10 W11 W12 · 创建、冲突、重发和非敏感界面检查
+  全程键盘登录、查询、表单错误、取消及恢复焦点
+  重复用户名保留草稿，连续点击仅发送一次，筛选不包含新用户
+  窄屏、笔记本和桌面均可操作详情、抽屉、列表、确认页、设密和登录
+  跨入口草稿冲突，主动加载后再确认
+  凭证确认不一致、粘贴显隐、真实到期及重发
+  passed  4640 ms
+[chromium] Q06 Q07 W10 · 列表上下文、刷新失败、乱序响应和末页回退
+  用正式写接口创建 11 个匹配用户
+  故障、刷新重试、空结果，并发查询以最后一次提交为准
+  筛选翻页、详情返回、刷新、移出筛选、重置
+  Q06 · 缓存页面恢复时先隐藏旧列表，仅在原管理员会话核验成功后恢复筛选
+  末页移出筛选后仅回退一次，再重置
+  S09 · 包含引号、HTML 和通配符的姓名按纯文本显示和匹配
+  Q06 · 缓存恢复时验证失败，重试也不能复用上次关键词
+  passed  1675 ms
+[chromium] W07 W08 U16 · 标签页换号、后退、会话撤销和并发 401
+  W07 · 固定时钟下从另一标签退出，详情和编辑页均回到可用登录表单
+  passed  1957 ms
+[chromium] W08 · 离开站点再后退，同账号新会话和换号均清除上次筛选
+  重新登录管理员，旧筛选已清空
+  切换到普通用户，403 页面不保留管理员筛选及凭证
+  passed  1319 ms
+[chromium] X11 · 明确提交后断开浏览器连接，不盲目重试
+  headers · R08、R09、R13 断流，按操作编号查证
+  headers · R14 后另一管理员再次强退，核验不同操作归属
+  body · R08、R09、R13 断流，按操作编号查证
+  body · R14 后另一管理员再次强退，核验不同操作归属
+  R02 删除后断流，仅在 R03 证实失效后返回登录页
+  passed  4292 ms
+Browser suite passed
+F03 after restart audits:users=150:20
+S08 chromium service and proxy log checks passed
+isolated project=slcheck-1797932946-40344-webkit stage=webkit
+migration applied=1
+account_id=b86e10ba-14f9-4b3c-ab2d-d6a08f000db0 request_id=866ce1a1-0d90-48e5-a3fd-3b85ec546a13
+> stone-links-web@1.0.0 test:e2e /workspace/web
+> playwright test --project=webkit
+[webkit] F03 · 从唯一管理员到普通用户全生命周期
+  A04 A09 W01 W12 · 受保护地址登录返回，刷新后只有首位管理员
+  U01 U03 U05 W03 · 创建普通用户，核对一次性凭证和未设密状态
+  W04 U03 · 本人设密，不自动登录，重放无效
+  Q06 U06 U07 · 查询、详情编辑，原会话读取新资料
+  U09 W06 · 禁用，启用后旧会话仍失效
+  U11 W02 · 提升再降级，分别检查菜单和服务端权限
+  U15 · 强退两台设备后原密码仍可使用
+  U13 A11 · 重置、设密、改密，重放旧凭证、密码和会话
+  S08 S12 F03 · 跨设备核对最终资料、成功与失败事件、操作编号
+  passed  14669 ms
+[webkit] W01 · 外站、协议相对和多重编码返回地址
+  passed  1721 ms
+[webkit] W09 · 登录和已认证页面的协议错误、超时、离线、网关及恢复
+  登录 403
+  登录 409
+  登录 429
+  登录 503
+  登录 offline
+  登录 html
+  登录 timeout
+  用户列表 403
+  用户列表 409
+  用户列表 429
+  用户列表 503
+  用户列表 offline
+  用户列表 html
+  用户列表 timeout
+  passed  25094 ms
+[webkit] W03 W04 W05 W06 W10 W11 W12 · 创建、冲突、重发和非敏感界面检查
+  全程键盘登录、查询、表单错误、取消及恢复焦点
+  重复用户名保留草稿，连续点击仅发送一次，筛选不包含新用户
+  窄屏、笔记本和桌面均可操作详情、抽屉、列表、确认页、设密和登录
+  跨入口草稿冲突，主动加载后再确认
+  凭证确认不一致、粘贴显隐、真实到期及重发
+  passed  9756 ms
+[webkit] Q06 Q07 W10 · 列表上下文、刷新失败、乱序响应和末页回退
+  用正式写接口创建 11 个匹配用户
+  故障、刷新重试、空结果，并发查询以最后一次提交为准
+  筛选翻页、详情返回、刷新、移出筛选、重置
+  Q06 · 缓存页面恢复时先隐藏旧列表，仅在原管理员会话核验成功后恢复筛选
+  末页移出筛选后仅回退一次，再重置
+  S09 · 包含引号、HTML 和通配符的姓名按纯文本显示和匹配
+  Q06 · 缓存恢复时验证失败，重试也不能复用上次关键词
+  passed  2625 ms
+[webkit] W07 W08 U16 · 标签页换号、后退、会话撤销和并发 401
+  W07 · 固定时钟下从另一标签退出，详情和编辑页均回到可用登录表单
+  passed  5188 ms
+[webkit] W08 · 离开站点再后退，同账号新会话和换号均清除上次筛选
+  重新登录管理员，旧筛选已清空
+  切换到普通用户，403 页面不保留管理员筛选及凭证
+  passed  3861 ms
+[webkit] X11 · 明确提交后断开浏览器连接，不盲目重试
+  headers · R08、R09、R13 断流，按操作编号查证
+  headers · R14 后另一管理员再次强退，核验不同操作归属
+  body · R08、R09、R13 断流，按操作编号查证
+  body · R14 后另一管理员再次强退，核验不同操作归属
+  R02 删除后断流，仅在 R03 证实失效后返回登录页
+  passed  7429 ms
+Browser suite passed
+F03 after restart audits:users=150:20
+S08 webkit service and proxy log checks passed
+isolated project=slcheck-1797933023-40601-operations stage=operations
+migration applied=1
+G02 refused DIGEST_KEY_FILE
+G02 refused DENY_LIST
+G02 refused FAILURE_LIMIT
+G02 refused SESSION_IDLE
+G02 refused SESSION_IDLE
+G02 refused SESSION_ABSOLUTE
+G02 refused LOCAL_HTTP
+G02 refused SITE_ORIGIN
+stone-links: PASSWORD_POLICY request_id=5b462c89-e308-4589-9921-02897531628e
+A03 packaged deny list enforced by CLI
+stone-links: INVALID_USER_STATE request_id=90ade4f0-5eeb-42ad-8c4b-68bb9a8fbe4b
+stone-links: INVALID_USER_STATE request_id=7d30fbc5-ca60-4c83-a76e-031efa71eaaa
+A01 one CLI winner, two repeats rejected
+stone-links: INVALID_USER_STATE request_id=f7d41d23-ace1-4b7d-8e27-cea865d7b034
+stone-links: INVALID_USER_STATE request_id=bc273be7-d1d6-4818-bd84-c8bb595becc0
+stone-links: INVALID_USER_STATE request_id=65fa3d69-4125-473a-94d2-aecf898b1771
+stone-links: USER_NOT_FOUND request_id=da330a88-8d63-4b5f-b10c-1d26438733a9
+stone-links: no available admin, stop rollout and recover from backup
+users=4 available_admins=0
+A02 rejected member, disabled, pending admin, unknown; deployment blocked with zero available admins
+stone-links: INVALID_ARGUMENT request_id=9fa352ab-2f7b-4530-bc4e-938955988e12
+stone-links: INVALID_ARGUMENT request_id=00f76905-7cfc-4a67-be90-74f358108f76
+migration applied=0
+users=1 available_admins=1
+A02 maintenance event, G06 migrations, F02 no unintended published ports
+account_id=25ced096-e8da-4c21-8a93-a585f012593e request_id=31a39a7f-65cd-4252-a39e-36508f08a5cf
+F08 server drained in 1s
+migration applied=0
+A02 previously valid password and session rejected, recovery sign-in 35fa5c59-5251-459b-b0c3-2eb5a8f7e3fe
+F02 TLS deep link, cache, API 404, ops private; fixture request 1fb49e88-9b27-4c98-a478-93f0351746d8
+G02 F05 postgres 503 request 495a0fca-fbd4-403d-875c-ea31272d169f liveness 200
+G02 F05 redis 503 request a0b65d83-8b88-4841-8e8e-cda6746a7a27 liveness 200
+F08 waiting backend 39 then unready, commit version 3, audit=1, request 7ce8b286-10fb-414f-88f0-ba4559a6884f
+F06 restored version=1, old session=401, pre-restore grant=400; request 83cbaa9e-940f-420f-94a5-89a5c6f40dff
+users=2 available_admins=1
+cleaned=0
+cleaned=0
+F06 restored audit_count=23
+S08 operations service and proxy log checks passed
+migration applied=1
+migration applied=1
+users=0 available_admins=0
+users=0 available_admins=0
+ready  http://127.0.0.1:43922
+ready  http://127.0.0.1:43923
+OK
+OK
+migration applied=0
+users=0 available_admins=0
+ready  http://127.0.0.1:43922
+G01 G08 isolated loopback ports 43922 43923, volume marker and Chromium readiness transitions passed

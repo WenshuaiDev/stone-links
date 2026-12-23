@@ -1,0 +1,130 @@
+// Package access declares the permission catalog and built-in roles shared by
+// the installer and the application. It has no dependency on runtime modules.
+package access
+
+import "slices"
+
+const (
+	UserKind        = "SUBJECT_KIND_USER"
+	ApplicationKind = "SUBJECT_KIND_APPLICATION"
+	RiskNormal      = "RISK_LEVEL_NORMAL"
+	RiskHigh        = "RISK_LEVEL_HIGH"
+	RiskProtected   = "RISK_LEVEL_PROTECTED"
+)
+
+// Module describes one selected set of actions. Put new definitions in
+// permissions_<module>.go and include them only when assembling that module.
+type Module struct {
+	Module      string
+	Version     int32
+	Permissions []Permission
+	Scopes      []ScopeDefinition
+	RPCs        map[string]string
+	Editors     []string
+}
+
+type ContextField struct {
+	Label         string `json:"label"`
+	Name          string `json:"name"`
+	ParameterType string `json:"parameterType"`
+	Required      bool   `json:"required"`
+	Domain        string `json:"domain,omitempty"`
+}
+
+type Permission struct {
+	Code           string         `json:"code"`
+	Module         string         `json:"module"`
+	Name           string         `json:"name"`
+	Description    string         `json:"description"`
+	ScopeDomain    string         `json:"scopeDomain"`
+	ScopeRequired  bool           `json:"scopeRequired"`
+	Dependencies   []string       `json:"dependencies"`
+	Assignable     bool           `json:"assignable"`
+	RiskLevel      string         `json:"riskLevel"`
+	SubjectKinds   []string       `json:"subjectKinds"`
+	Status         string         `json:"status"`
+	Version        int32          `json:"version"`
+	SortOrder      int32          `json:"sortOrder"`
+	InspectionMode string         `json:"inspectionMode"`
+	ContextFields  []ContextField `json:"contextFields"`
+}
+
+type Option struct {
+	Value string `json:"value"`
+	Label string `json:"label"`
+}
+
+type Constraints struct {
+	MinimumCount int32  `json:"minimumCount"`
+	MaximumCount int32  `json:"maximumCount"`
+	Precision    int32  `json:"precision"`
+	Minimum      string `json:"minimum"`
+	Maximum      string `json:"maximum"`
+	Searchable   bool   `json:"searchable"`
+}
+
+type ScopeDefinition struct {
+	Code          string      `json:"code"`
+	Module        string      `json:"module"`
+	Domain        string      `json:"domain"`
+	Name          string      `json:"name"`
+	Description   string      `json:"description"`
+	Version       int32       `json:"version"`
+	ParameterType string      `json:"parameterType"`
+	EditorKey     string      `json:"editorKey"`
+	Dynamic       bool        `json:"dynamic"`
+	Capabilities  []string    `json:"capabilities"`
+	Constraints   Constraints `json:"constraints"`
+	Options       []Option    `json:"options"`
+}
+
+func (p *Permission) defaults() {
+	if p.Status == "" {
+		p.Status = "PERMISSION_STATUS_ACTIVE"
+	}
+	if p.RiskLevel == "" {
+		p.RiskLevel = RiskNormal
+	}
+	if p.InspectionMode == "" {
+		p.InspectionMode = "INSPECTION_MODE_GLOBAL"
+		if p.ScopeRequired {
+			p.InspectionMode = "INSPECTION_MODE_TARGET"
+		}
+	}
+}
+
+func (p Permission) valid(module string, categories map[string]bool) bool {
+	if !validCode(p.Code, module) || p.Module != module || p.Version <= 0 || !validLabel(p.Name) ||
+		p.ScopeRequired != (p.ScopeDomain != "") || p.ScopeRequired && !categories[p.ScopeDomain] || len(p.SubjectKinds) == 0 {
+		return false
+	}
+	if p.Status != "PERMISSION_STATUS_ACTIVE" || !slices.Contains([]string{RiskNormal, RiskHigh, RiskProtected}, p.RiskLevel) || p.Assignable && p.RiskLevel == RiskProtected {
+		return false
+	}
+	switch p.InspectionMode {
+	case "INSPECTION_MODE_GLOBAL", "INSPECTION_MODE_TARGET":
+		if (p.InspectionMode == "INSPECTION_MODE_TARGET") != p.ScopeRequired || len(p.ContextFields) != 0 {
+			return false
+		}
+	case "INSPECTION_MODE_CREATE", "INSPECTION_MODE_TRANSFER":
+		if !p.ScopeRequired || len(p.ContextFields) == 0 {
+			return false
+		}
+	default:
+		return false
+	}
+	seen := map[string]bool{}
+	for _, k := range p.SubjectKinds {
+		if k != UserKind && k != ApplicationKind || seen[k] {
+			return false
+		}
+		seen[k] = true
+	}
+	for _, f := range p.ContextFields {
+		if !segment.MatchString(f.Name) || seen[f.Name] || !validParameterType(f.ParameterType) || f.Domain != "" && !validCode(f.Domain, module) {
+			return false
+		}
+		seen[f.Name] = true
+	}
+	return true
+}

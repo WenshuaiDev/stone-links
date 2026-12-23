@@ -1,0 +1,11 @@
+[verify]
+Verification evidence  [local-path]
+29.10.2 linux arm64
+Docker Compose version v5.8.1
+CPU=14 memory=8318910464
+[2026-12-22T09:41:58Z] START check-generated
+sha256:9493c7098ba0e47c0c9abc96c2dbdbd8a61c0cb0803c5a75fc66617bc49695b8
+Only in web/src/gen: obsolete.fixture
+FAIL check-generated
+make: *** [verify] Error 1
+F01 obsolete.fixture exit=2

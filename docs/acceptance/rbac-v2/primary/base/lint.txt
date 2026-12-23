@@ -1,0 +1,8 @@
+sha256:5ff7beaf5a6fbd339057d4d021e83d474b854e15866277cbeaa8ece229d3fcf2
+sha256:6d83057d6e7b0b169a13860a325830c33f447c81e6c7c811227b66fcd79b6672
+
+> stone-links-web@1.0.0 lint /workspace/web
+> oxlint --deny-warnings --ignore-pattern 'src/gen/**' src tests *.ts
+
+Found 0 warnings and 0 errors.
+Finished in 82ms on 52 files with 90 rules using 14 threads.

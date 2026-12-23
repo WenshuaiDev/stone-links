@@ -1,0 +1,147 @@
+import {createRequire} from "node:module"
+import {appendFileSync} from "node:fs"
+import {check,rows,run,login,send,base} from "/checks/http.mjs"
+import {binding,scope,draft,state,grant,subject,userAction,role as newRole,seed,commit} from "/checks/access.mjs"
+import {randomUUID} from "node:crypto"
+const require=createRequire("/workspace/web/package.json")
+const {chromium,webkit}=require("@playwright/test")
+const rec=(data)=>appendFileSync("/evidence/review-A.ndjson",JSON.stringify(data)+"\n")
+const role=(p,type,name)=>p.getByRole(type,{name,exact:typeof name==="string"})
+const button=(p,name)=>role(p,"button",name)
+const field=(p,name)=>p.getByLabel(name,{exact:true})
+const wait=(n)=>new Promise(r=>setTimeout(r,n))
+const enter=async(p,name)=>{
+ await field(p,"用户名").fill(name)
+ await field(p,"密码").fill(process.env.ADMIN_PASSWORD)
+ await field(p,"密码").press("Enter")
+ await p.getByRole("navigation").waitFor()
+}
+const mode=process.argv[2]
+const read="sample_a.record.read",title="独立装配记录读取",api="/api/sample_a/v1/records"
+let stage="boot",which
+const event=(data)=>rec({which,mode,stage,...data})
+const result=async(actor,status)=>{
+ const r=await fetch(base+api,{headers:{Accept:"application/protojson",Cookie:actor.cookie}})
+ const parsed=await r.json()
+ event({url:api,status:r.status,request:r.headers.get("x-request-id"),total:parsed.total,ids:parsed.records?.map(item=>item.id)})
+ check(r.status===status,"actual decision")
+ if(status===200)check(parsed.total==="1"&&parsed.records.length===1&&parsed.records[0].id==="A3","scope")
+}
+const explain=async(admin,user,expect,grantId)=>{
+ const r=await send("POST","/authorization/inspect",{subject:subject(user.id),permissionCode:read,targetRef:{domain:"sample_a.record",id:"A3"}},admin)
+ const {decision,matchedSources}=r.value.inspection
+ event({request:r.request,decision,sources:matchedSources.map(i=>i.grantId)})
+ check(decision==="INSPECTION_DECISION_"+expect,"explain")
+ if(grantId)check(matchedSources.length===1&&matchedSources[0].grantId===grantId,"grantId")
+}
+const confirm=async(p)=>{
+ await button(p,"预览影响").click()
+ await field(p,"已核对变更范围和影响").check()
+ await button(p,"确认提交").click()
+}
+const current=async(id)=>rows("select id,version::text from grants where status='ACTIVE' and kind='CUSTOM' and user_id=$1",[id])
+await run(async()=>{
+ const admin=await login()
+ if(mode==="installed"){
+  const u=await seed(3,"moduleuser")
+  await rows("insert into sample_a.records(id,name,category_id,owner_id,created_at) select 'A'||n,'记录'||n,'X',$1,'2026-01-01T00:00:00Z' from generate_series(1,3)n",[u[0]])
+  await newRole(admin,title,[read])
+ }
+ const [r]=await rows("select id from roles where name=$1",[title])
+ let n=0
+ for(const engine of [chromium,webkit]){
+  const browser=await engine.launch()
+  which=engine.name()
+  n++
+  try{
+   stage="admin"
+   const p=await browser.newPage({baseURL:base,ignoreHTTPSErrors:true,locale:"zh-CN",viewport:{width:1280,height:720}})
+   p.setDefaultTimeout(7000)
+   p.on("response",async response=>{
+     const path=new URL(response.url()).pathname
+     if(!path.startsWith("/api/"))return
+     const h=await response.request().allHeaders()
+     event({path,status:response.status(),request:response.headers()["x-request-id"],operation:h["x-client-request-id"]})
+   })
+   const username="moduleuser00"+n,actor=await login(username)
+   await p.goto("/login")
+   await enter(p,"admin")
+   if(mode==="installed"){
+    stage="baseline denial"
+    await result(actor,403)
+    stage="select target"
+    await p.goto("/system/grants/new")
+    await role(p,"checkbox",new RegExp(username)).check()
+    await button(p,"下一步，选择角色").click()
+    await role(p,"radio",title).check()
+    await button(p,"下一步，配置范围").click()
+    const group=role(p,"group",read)
+    await role(group,"combobox",/条件 1/).selectOption("sample_a.record.by_id")
+    await role(group,"searchbox",/搜索候选/).fill("记录3")
+    await button(group,"搜索").press("Enter")
+    await role(group,"checkbox",/记录3/).check()
+    await field(p,"变更事由").fill("独立接入授权核查")
+    stage="cancel preview"
+    await button(p,"下一步，核对授权").click()
+    await button(p,"预览影响").click()
+    await button(p,"取消预览").click()
+    check((await current(actor.user.id)).length===0,"cancel changed business state")
+    stage="create real grant"
+    await confirm(p)
+    await role(p,"heading","授权详情").waitFor()
+    const [g]=await current(actor.user.id)
+    check(g.version==="1","initial version")
+    await result(actor,200)
+    await explain(admin,actor.user,"ALLOW",g.id)
+    stage="revoke"
+    await button(p,"撤销").click()
+    await field(p,"变更事由").fill("独立接入撤回")
+    await confirm(p)
+    await p.getByRole("dialog").last().waitFor({state:"hidden"})
+    check((await current(actor.user.id)).length===0,"revoke failed")
+    await result(actor,403)
+    await explain(admin,actor.user,"DENY")
+    const actual=(await send("GET","/roles/"+r.id+"/permissions",undefined,admin)).value.role
+    const second=await grant(admin,subject(actor.user.id),draft(actual,[binding(read,[scope("sample_a.record.by_id",{identifierList:{values:["A3"]}})])]))
+    await result(actor,200)
+    await explain(admin,actor.user,"ALLOW",second.id)
+   } else {
+    stage="after removal"
+    await result(actor,404)
+   }
+   stage="filter"
+   await p.goto("/system/roles")
+   await p.getByRole("searchbox",{name:"角色名称"}).fill("独立装配")
+   await button(p,"查询").press("Enter")
+   await role(p,"combobox",/角色类型/).selectOption("CUSTOM")
+   await role(p,"combobox",/角色状态/).selectOption("ENABLED")
+   await role(p,"link",title).click()
+   const members=mode==="installed"?n:2
+   await p.getByText(new RegExp(members+" 个主体 · "+members+" 条授权")).waitFor()
+   if(mode==="installed"){
+    stage="permissions"
+    await field(p,"权限模块").selectOption("sample_a")
+    await field(p,"搜索权限").fill("record.read")
+    await field(p,"只看已选").check()
+    check(await role(p,"checkbox",read).isChecked(),"missing permission")
+   } else {
+    stage="retired permission"
+    await p.getByText(/失效权限.*sample_a.record.read/).waitFor()
+    await p.screenshot({path:"/evidence/review-A-"+which+"-retired.png"})
+   }
+   stage="linked grants"
+   await button(p,"关联授权").click()
+   await p.getByRole("table").waitFor()
+   const links=await p.getByRole("table").getByRole("link",{name:"详情",exact:true}).count()
+   check(links>=members,"missing source")
+   event({members,links})
+   await role(p,"link","返回角色列表").click()
+   await role(p,"link",title).waitFor()
+   check(await p.getByRole("searchbox",{name:"角色名称"}).inputValue()==="独立装配","name filter lost")
+   check(await role(p,"combobox",/角色类型/).inputValue()==="CUSTOM"&&await role(p,"combobox",/角色状态/).inputValue()==="ENABLED","status filter lost")
+   event({conclusion:"pass",cases:"UI02 UI03 EX12",filters:true})
+   console.log("independent A controls",which,mode)
+  }catch(e){event({problem:e.name});console.log("probe stopped",which,mode,stage,e.name);process.exitCode=1}
+  finally{await browser.close()}
+ }
+})

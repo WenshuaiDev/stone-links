@@ -1,0 +1,42 @@
+from pathlib import Path
+import hashlib,subprocess,json,stat,shutil,re
+root=Path('/tree')
+temp=Path('/work')
+def entry(p):
+ assert p.is_file() and not p.is_symlink(),p
+ return [stat.S_IMODE(p.stat().st_mode),hashlib.sha256(p.read_bytes()).hexdigest()]
+def inspect():
+ return {str(p.relative_to(temp)):entry(p) for p in sorted(temp.rglob('*')) if p.is_file()}
+report={}
+for phase,mode in [('F0','base'),('F1','a'),('F2','b'),('F3','both'),('F4','b'),('reinstall','both'),('F5','base')]:
+ if temp.exists():shutil.rmtree(temp)
+ subprocess.run(['python','-B',str(root/'server/tests/fixtures/stage.py'),mode],check=True)
+ files=inspect()
+ if phase=='F0':base=files
+ else:assert all(files[f]==v for f,v in base.items())
+ fixtures={f:v for f,v in files.items() if f not in base}
+ assert all(f.startswith(('web/tests/fixtures/','server/tests/fixtures/')) for f in fixtures)
+ assert all(entry(root/f)==v for f,v in files.items())
+ assert not any(f.startswith(('web/tests/fixtures/','server/tests/fixtures/')) for f in base)
+ assert bool(fixtures)==(mode!='base')
+ for feature in ['a','b']:
+  enabled=mode in (feature,'both')
+  assert ('server/tests/fixtures/assembly/include_'+feature+'.go' in fixtures)==enabled
+  assert ('server/tests/fixtures/'+feature+'/module.go' in fixtures)==enabled
+  assert ('web/tests/fixtures/'+feature+'/entry.tsx' in fixtures)==enabled
+ fmt=json.dumps(files,sort_keys=True,separators=(',',':'))
+ digest=hashlib.sha256(fmt.encode()).hexdigest()
+ imports={}
+ for f in fixtures:
+  src=(temp/f).read_text()
+  if f.endswith('.go') and '/gen/' not in f:
+   imports[f]=sorted(set(re.findall(r'(?m)^\s*(?:import\s+)?(?:[a-z0-9_.]+\s+)?"([a-z][\w/.\-]+)"$',src)))
+  if f.endswith('.tsx'):
+   imports[f]=sorted(set(re.findall(r"(?m)from '([^']+)'",src)))
+ report[phase]={'mode':mode,'core':len(base),'added':len(fixtures),'digest':digest,'extra':fixtures,'imports':imports}
+ assert not any('/internal/modules/identity/' in item and '/port/inbound' not in item for deps in imports.values() for item in deps)
+assert report['F0']['digest']==report['F5']['digest']
+assert report['F2']['digest']==report['F4']['digest']
+assert report['F3']['digest']==report['reinstall']['digest']
+report['protected']=base
+print(json.dumps(report,indent=2))

@@ -1,0 +1,8 @@
+{"at":"2026-12-22T10:58:14.313Z","method":"GET","path":"/auth/me","status":401,"error":"SESSION_INVALID","request":"fd8190fa-b4dd-4717-a29e-413df2f8b8c3"}
+{"at":"2026-12-22T10:58:14.369Z","method":"POST","path":"/auth/login","status":200,"request":"b78f86e3-396c-4892-8f84-bd96d63579ca","client":"b5665f6b-c8e5-4961-ac2b-47d0a8409b82"}
+{"at":"2026-12-22T10:58:14.377Z","method":"POST","path":"/auth/set-password","status":400,"error":"INVALID_PASSWORD_TOKEN","request":"13120775-d749-4800-8f79-7d2c7877bcbe","client":"db605511-e0e3-44d3-a1fd-b9c49a5e99d6"}
+{"at":"2026-12-22T10:58:14.381Z","method":"POST","path":"/auth/set-password","status":400,"error":"INVALID_PASSWORD_TOKEN","request":"7ddb7f2a-985e-4b24-a3fd-5423e9dd743f","client":"5d703ac1-3225-45b5-9fa5-ba22d198b65c"}
+{"at":"2026-12-22T10:58:14.386Z","method":"POST","path":"/auth/set-password","status":400,"error":"INVALID_PASSWORD_TOKEN","request":"baa0ef2f-8a53-48c7-935e-e7d7ce0aacea","client":"2bd65896-526e-4553-b986-cc84957a839a"}
+{"at":"2026-12-22T10:58:14.441Z","method":"POST","path":"/auth/set-password","status":200,"request":"5fc8c46f-8dc7-43a5-ad6c-0104294b4896","client":"3a836eaf-b120-4633-b0e7-25534d3e01e3"}
+{"at":"2026-12-22T10:58:14.449Z","method":"POST","path":"/auth/set-password","status":400,"error":"INVALID_PASSWORD_TOKEN","request":"74d75dfe-cdb1-4937-977b-e36bed5a3df8","client":"6da48863-698e-4440-9f4a-98987bd6c573"}
+{"at":"2026-12-22T10:58:14.493Z","method":"POST","path":"/auth/login","status":200,"request":"39fc98d5-71ed-49c7-95d4-d27abe3531fd","client":"6c06783d-4a52-4371-86a5-ac0eb3b9a6f3"}

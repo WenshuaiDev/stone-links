@@ -1,0 +1,12 @@
+{"actor":"member.flow","version":"1","auth_version":"1","role":"USER_ROLE_MEMBER","status":"USER_STATUS_ENABLED","ready":false}
+{"actor":"member.flow","version":"2","auth_version":"2","role":"USER_ROLE_MEMBER","status":"USER_STATUS_ENABLED","ready":true}
+{"actor":"member.flow","version":"3","auth_version":"2","role":"USER_ROLE_MEMBER","status":"USER_STATUS_ENABLED","ready":true}
+{"actor":"member.flow","version":"4","auth_version":"3","role":"USER_ROLE_MEMBER","status":"USER_STATUS_DISABLED","ready":true}
+{"actor":"member.flow","version":"5","auth_version":"3","role":"USER_ROLE_MEMBER","status":"USER_STATUS_ENABLED","ready":true}
+{"actor":"member.flow","version":"6","auth_version":"4","role":"USER_ROLE_ADMIN","status":"USER_STATUS_ENABLED","ready":true}
+{"actor":"member.flow","version":"7","auth_version":"5","role":"USER_ROLE_MEMBER","status":"USER_STATUS_ENABLED","ready":true}
+{"actor":"member.flow","version":"8","auth_version":"6","role":"USER_ROLE_MEMBER","status":"USER_STATUS_ENABLED","ready":true}
+{"actor":"member.flow","version":"9","auth_version":"7","role":"USER_ROLE_MEMBER","status":"USER_STATUS_ENABLED","ready":false}
+{"actor":"member.flow","version":"10","auth_version":"8","role":"USER_ROLE_MEMBER","status":"USER_STATUS_ENABLED","ready":true}
+{"actor":"member.flow","version":"11","auth_version":"9","role":"USER_ROLE_MEMBER","status":"USER_STATUS_ENABLED","ready":true}
+{"actor":"member.flow","version":"11","auth_version":"9","role":"USER_ROLE_MEMBER","status":"USER_STATUS_ENABLED","ready":true}

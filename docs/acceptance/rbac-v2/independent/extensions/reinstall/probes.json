@@ -1,0 +1,43 @@
+{
+  "phase": "reinstall",
+  "selection": "both",
+  "revision": "105",
+  "audit": [
+    {
+      "module": "a",
+      "path": "records",
+      "status": 403,
+      "reason": "ERROR_REASON_FORBIDDEN",
+      "request": "3914f3a9-d5b1-434a-bcb1-c264f760014c"
+    },
+    {
+      "module": "b",
+      "path": "entries",
+      "status": 403,
+      "reason": "ERROR_REASON_FORBIDDEN",
+      "request": "c647313f-7317-4a17-9566-f19016734579"
+    },
+    {
+      "module": "b",
+      "path": "entries",
+      "status": 200,
+      "request": "cc3b4a30-48e7-4253-b821-89c2edd096cb"
+    },
+    {
+      "module": "b",
+      "ids": [
+        "B2",
+        "B3",
+        "B6"
+      ],
+      "total": "3"
+    },
+    {
+      "module": "a",
+      "path": "records",
+      "status": 403,
+      "reason": "ERROR_REASON_FORBIDDEN",
+      "request": "15cb8182-3b3c-44ee-91aa-970894e84f94"
+    }
+  ]
+}

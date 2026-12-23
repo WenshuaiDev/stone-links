@@ -1,0 +1,87 @@
+syntax = "proto3";
+
+package identity.v1;
+
+option go_package = "stone-links/server/gen/identity/v1;identityv1";
+
+enum SubjectKind {
+  SUBJECT_KIND_UNSPECIFIED = 0;
+  SUBJECT_KIND_USER = 1;
+  SUBJECT_KIND_APPLICATION = 2;
+}
+
+enum RiskLevel {
+  RISK_LEVEL_UNSPECIFIED = 0;
+  RISK_LEVEL_NORMAL = 1;
+  RISK_LEVEL_HIGH = 2;
+  RISK_LEVEL_PROTECTED = 3;
+}
+
+enum InspectionMode {
+  INSPECTION_MODE_UNSPECIFIED = 0;
+  INSPECTION_MODE_GLOBAL = 1;
+  INSPECTION_MODE_TARGET = 2;
+  INSPECTION_MODE_CREATE = 3;
+  INSPECTION_MODE_TRANSFER = 4;
+}
+
+enum PermissionStatus {
+  PERMISSION_STATUS_UNSPECIFIED = 0;
+  PERMISSION_STATUS_ACTIVE = 1;
+  PERMISSION_STATUS_RETIRED = 2;
+}
+
+enum ParameterType {
+  PARAMETER_TYPE_UNSPECIFIED = 0;
+  PARAMETER_TYPE_NONE = 1;
+  PARAMETER_TYPE_IDENTIFIER = 2;
+  PARAMETER_TYPE_IDENTIFIER_LIST = 3;
+  PARAMETER_TYPE_STRING = 4;
+  PARAMETER_TYPE_STRING_LIST = 5;
+  PARAMETER_TYPE_NUMBER = 6;
+  PARAMETER_TYPE_NUMBER_RANGE = 7;
+  PARAMETER_TYPE_BOOLEAN = 8;
+  PARAMETER_TYPE_ENUM = 9;
+  PARAMETER_TYPE_ENUM_LIST = 10;
+  PARAMETER_TYPE_TIME_RANGE = 11;
+}
+
+message SubjectRef {
+  SubjectKind kind = 1;
+  string issuer = 2;
+  string id = 3;
+}
+
+message SubjectSummary {
+  SubjectKind kind = 1;
+  string issuer = 2;
+  string id = 3;
+  string label = 4;
+  bool available = 5;
+}
+
+message ContextField {
+  string name = 1;
+  string label = 2;
+  ParameterType parameter_type = 3;
+  bool required = 4;
+  string domain = 5;
+}
+
+message Permission {
+  string code = 1;
+  string module = 2;
+  string name = 3;
+  string description = 4;
+  string scope_domain = 5;
+  bool scope_required = 6;
+  repeated string dependencies = 7;
+  bool assignable = 8;
+  RiskLevel risk_level = 9;
+  repeated SubjectKind subject_kinds = 10;
+  PermissionStatus status = 11;
+  int32 version = 12;
+  int32 sort_order = 13;
+  InspectionMode inspection_mode = 14;
+  repeated ContextField context_fields = 15;
+}

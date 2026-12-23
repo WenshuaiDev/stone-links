@@ -1,0 +1,6 @@
+A02 previously valid password and session rejected, recovery sign-in 4d8d2402-4689-4509-8224-b76795de4145
+F02 TLS deep link, cache, API 404, ops private; fixture request e3b5e322-d789-478a-be4f-da0522b5fefc
+G02 F05 postgres 503 request e9f49d11-0a08-479c-8cbb-5a3c6c2383f9 liveness 200
+G02 F05 redis 503 request 8559eef2-6f41-4d64-b8e3-127918625813 liveness 200
+F08 waiting backend 40 then unready, commit version 3, audit=1, request 3649d189-7307-448b-929b-f2953a5b670b
+F06 restored version=1, old session=401, pre-restore grant=400; request bc1c1314-d4b3-4018-920b-cb791c4642c1

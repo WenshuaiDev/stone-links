@@ -1,0 +1,65 @@
+const {chromium,webkit}=require('@playwright/test')
+const {appendFileSync}=require('node:fs')
+const {createHash}=require('node:crypto')
+const {createConnection}=require('node:net')
+const {setTimeout:delay}=require('node:timers/promises')
+const save=obj=>appendFileSync('/evidence/idle.ndjson',JSON.stringify({time:new Date(),...obj})+'\n')
+function remaining(value){
+ const hash=createHash('sha256').update(value).digest('hex')
+ return new Promise((resolve,reject)=>{
+  const socket=createConnection({host:'redis',port:6379})
+  socket.on('error',reject)
+  socket.once('connect',()=>socket.write('PTTL admin:verify:identity:v2:session:'+hash+'\r\n'))
+  let data=''
+  socket.on('data',more=>{
+   data+=more
+   if(data.endsWith('\r\n')){
+    socket.end()
+    if(!/^:-?\d+\r\n$/.test(data))return reject(Error('response'))
+    resolve(Number(data.slice(1)))
+   }
+  })
+ })
+}
+async function observe(engine) {
+ const browser=await engine.launch()
+ const name=engine.name()
+ try{
+  const page=await browser.newPage({baseURL:'https://web',ignoreHTTPSErrors:true,locale:'zh-CN'})
+  await page.goto('/login')
+  await page.getByLabel('用户名',{exact:true}).fill('admin')
+  await page.getByLabel('密码',{exact:true}).fill(process.env.ADMIN_PASSWORD)
+  await page.getByLabel('密码',{exact:true}).press('Enter')
+  await page.getByRole('navigation').waitFor()
+  const start=Date.now()
+  const value=(await page.context().cookies()).find(x=>x.name==='__Host-admin_sid').value
+  const first=await remaining(value)
+  save({name,version:browser.version(),first})
+  if(first<1780000||first>1800000)throw Error('initial TTL')
+  let actual=0,bad=0,expired=0
+  page.on('response',response=>{
+   if(new URL(response.url()).pathname!=='/api/v2/auth/me')return
+   const passive=response.request().headers()['x-session-refresh']==='passive'
+   if(!passive)bad++
+   if(response.status()===200)actual++
+   if(response.status()===401)expired=Date.now()-start
+   save({name,request:response.headers()['x-request-id'],passive,status:response.status(),elapsed:Date.now()-start})
+  })
+  let last=first
+  while(!expired&&Date.now()-start<1860000){
+    await delay(10000)
+    const ttl=await remaining(value)
+    save({name,elapsed:Date.now()-start,ttl})
+    if(ttl>=0&&ttl>last-8500)bad++
+    last=ttl
+  }
+  const login=new URL(page.url()).pathname==='/login'
+  save({name,actual,bad,expired,login,last})
+  if(bad||expired<first-400||expired>first+31000||actual<59||last!==-2||!login)throw Error('idle rule')
+  await page.screenshot({path:'/evidence/'+name+'-idle.png'})
+  console.log(name,'UI08 verified',actual,expired)
+ }finally{await browser.close()}
+}
+Promise.allSettled([observe(chromium),observe(webkit)]).then(results=>{
+ for(const r of results)if(r.status==='rejected'){console.log('failed',r.reason.name);process.exitCode=1}
+})

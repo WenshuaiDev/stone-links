@@ -1,0 +1,74 @@
+import {createRequire} from "node:module"
+import {appendFileSync,writeFileSync,existsSync} from "node:fs"
+import {randomUUID} from "node:crypto"
+const {chromium,webkit}=createRequire("/workspace/web/package.json")("@playwright/test")
+const rec=x=>appendFileSync("/evidence/transition.ndjson",JSON.stringify(x)+"\n")
+const browsers=[]
+const active=[]
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))
+const check=(x)=>{if (!x)throw Error("assertion failed")}
+let stage="V1 startup",which=""
+const call=async(p,method,path,body,csrf,status)=>{
+ stage=method+" "+path
+ const operation=method!=="GET"?randomUUID():undefined
+ const headers={Accept:"application/protojson"}
+ if(operation)Object.assign(headers,{"X-Client-Request-Id":operation,"X-CSRF-Token":csrf,Origin:"https://web","Content-Type":"application/protojson","X-Stone-Client":"web"})
+ const res=await p.request.fetch(path,{method,headers,data:body,timeout:8000})
+ let json={}
+ try{json=await res.json()}catch{}
+ rec({which,stage,operation,request:res.headers()["x-request-id"],status:res.status(),reason:json.reason})
+ check(res.status()===status)
+ return json
+}
+try{
+ for(const engine of [chromium,webkit]){
+  const browser=await engine.launch()
+  browsers.push(browser)
+  which=engine.name()
+  const p=await browser.newPage({baseURL:"https://web",ignoreHTTPSErrors:true,locale:"zh-CN",viewport:{width:1280,height:720}})
+  p.setDefaultTimeout(9000)
+  stage="V1 old page login"
+  await p.goto("/system/users")
+  await p.getByLabel("用户名",{exact:true}).fill("admin")
+  await p.getByLabel("密码",{exact:true}).fill(process.env.ADMIN_PASSWORD)
+  const pending=p.waitForResponse(r=>r.url().endsWith("/api/v1/auth/login"))
+  await p.getByLabel("密码",{exact:true}).press("Enter")
+  const r=await pending
+  rec({which,stage,status:r.status(),request:r.headers()["x-request-id"]})
+  check(r.status()===200)
+  const {session}=await r.json()
+  await p.getByRole("table").waitFor()
+  const data={username:"legacy"+which,displayName:"回档演练"+which,role:"USER_ROLE_MEMBER"}
+  const user=(await call(p,"POST","/api/v1/users",data,session.csrfToken,200)).user
+  check(!!user.id)
+  const raw=(await call(p,"GET","/api/v1/auth/me",undefined,undefined,200)).session
+  check(raw.user.id===session.user.id)
+  active.push({which,p,csrf:session.csrfToken,data,user})
+ }
+ stage="wait for server replacement"
+ writeFileSync("/evidence/logged","v1-ready\n")
+ for(let i=0;i<90&&!existsSync("/evidence/upgraded");i++)await wait(1000)
+ check(existsSync("/evidence/upgraded"))
+ for(const a of active){
+  const {p,data,user,csrf}=a
+  which=a.which
+  stage="V1 old page refresh"
+  const reply=p.waitForResponse(r=>r.url().startsWith("https://web/api/v1/users")&&r.request().method()==="GET")
+  await p.getByRole("button",{name:"刷新",exact:true}).click()
+  const obsolete=await reply
+  rec({which,stage,request:obsolete.headers()["x-request-id"],status:obsolete.status()})
+  check(obsolete.status()===404)
+  const blocked=await call(p,"GET","/api/v2/auth/me",undefined,undefined,401)
+  check(blocked.reason==="ERROR_REASON_SESSION_INVALID")
+  await call(p,"PUT","/api/v1/users/"+user.id+"/role",{expectedVersion:user.version,role:"USER_ROLE_ADMIN"},csrf,404)
+  await call(p,"POST","/api/v1/users",data,csrf,404)
+  await call(p,"GET","/api/v1/auth/me",undefined,undefined,404)
+  stage="V2 reload"
+  await p.reload()
+  await p.getByLabel("用户名",{exact:true}).waitFor()
+  check(await p.getByRole("table").count()===0)
+  rec({which,stage,login:true,retainedPrivilegedTable:false})
+ }
+ console.log("MG04 real V1 to V2 passed on both engines")
+}catch(e){rec({which,stage,problem:e.name});console.log("MG04 script stopped",which,stage,e.name);process.exitCode=1}
+finally{for(const b of browsers)await b.close()}

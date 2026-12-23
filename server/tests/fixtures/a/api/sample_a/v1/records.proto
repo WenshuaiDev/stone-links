@@ -1,0 +1,83 @@
+syntax = "proto3";
+package sample_a.v1;
+
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "stone-links/server/tests/fixtures/a/gen/sample_a/v1;recordv1";
+
+service DataService {
+  rpc List(ListRequest) returns (ListResponse) {
+    option (google.api.http) = {get: "/api/sample_a/v1/records"};
+  }
+  rpc Update(UpdateRequest) returns (UpdateResponse) {
+    option (google.api.http) = {
+      post: "/api/sample_a/v1/update"
+      body: "*"
+    };
+  }
+  rpc Create(CreateRequest) returns (CreateResponse) {
+    option (google.api.http) = {
+      post: "/api/sample_a/v1/create"
+      body: "*"
+    };
+  }
+  rpc Transfer(TransferRequest) returns (TransferResponse) {
+    option (google.api.http) = {
+      post: "/api/sample_a/v1/transfer"
+      body: "*"
+    };
+  }
+  rpc Delete(DeleteRequest) returns (DeleteResponse) {
+    option (google.api.http) = {
+      post: "/api/sample_a/v1/delete"
+      body: "*"
+    };
+  }
+  rpc Export(ExportRequest) returns (ExportResponse) {
+    option (google.api.http) = {get: "/api/sample_a/v1/export"};
+  }
+}
+message Record {
+  string id = 1;
+  string name = 2;
+  repeated string allowed_actions = 3;
+}
+message ListRequest {
+  optional string record_id = 1;
+  optional int32 page_size = 2;
+  optional string category = 3;
+  optional google.protobuf.Timestamp created_from = 4;
+  optional google.protobuf.Timestamp created_until = 5;
+}
+message ListResponse {
+  repeated Record records = 1;
+  int64 total = 2;
+}
+message UpdateRequest {
+  string record_id = 1;
+  string name = 2;
+}
+message UpdateResponse {}
+message CreateRequest {
+  string category = 1;
+  string name = 2;
+}
+message CreateResponse {
+  string record_id = 1;
+}
+message DeleteRequest {
+  string record_id = 1;
+}
+message DeleteResponse {}
+message TransferRequest {
+  string record_id = 1;
+  string category = 2;
+}
+message TransferResponse {}
+message ExportRequest {
+  optional string record_id = 1;
+}
+message ExportResponse {
+  repeated Record records = 1;
+}

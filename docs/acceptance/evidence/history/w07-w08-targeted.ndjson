@@ -1,0 +1,6 @@
+{"project":"chromium","title":"W07 W08 U16 · 标签页换号、后退、会话撤销和并发 401","status":"failed","duration":8153,"location":"interactions.spec.ts:289"}
+{"project":"chromium","title":"W08 · 离开站点再后退，同账号新会话和换号均清除上次筛选","status":"failed","duration":7836,"location":"interactions.spec.ts:355"}
+{"project":"chromium","title":"W07 W08 U16 · 标签页换号、后退、会话撤销和并发 401","status":"passed","duration":2012}
+{"project":"chromium","title":"W08 · 离开站点再后退，同账号新会话和换号均清除上次筛选","status":"passed","duration":1229}
+{"project":"webkit","title":"W07 W08 U16 · 标签页换号、后退、会话撤销和并发 401","status":"passed","duration":11114}
+{"project":"webkit","title":"W08 · 离开站点再后退，同账号新会话和换号均清除上次筛选","status":"passed","duration":3968}

@@ -1,0 +1,48 @@
+#!/bin/sh
+# Run the CLI shipped with the selected instance. Never start a service here.
+set -eu
+script=$(realpath "$0")
+root=$(dirname "$script")
+if [ "${DEPLOY_FILE+x}${DEPLOY_PROJECT+x}" ]; then
+  env_file=${DEPLOY_FILE:?请同时指定 DEPLOY_FILE 和 DEPLOY_PROJECT}
+  project=${DEPLOY_PROJECT:?请同时指定 DEPLOY_FILE 和 DEPLOY_PROJECT}
+  overlay=publish
+else
+  env_file=/dev/null
+  project=${DEV_PROJECT:-stone-links}
+  overlay=dev
+fi
+compose() {
+  docker compose --env-file "$env_file" -p "$project" \
+    -f "$root/compose.yaml" -f "$root/deploy/$overlay.yaml" "$@"
+}
+
+running=$(compose ps -q --status running server </dev/null)
+container=${running%%[[:space:]]*}
+if [ -z "$container" ]; then
+  case "${1:-help}" in
+    help|-h|--help|version|--version)
+      # Read metadata from the local image without mounting the site's secrets.
+      image=$(compose config --images server | grep '^stone-links-server:')
+      exec docker run --rm --pull never --network none --read-only --entrypoint /stone "$image" "$@" ;;
+  esac
+  echo "项目 $project 的 server 服务未运行，请先启动并确认就绪。" >&2
+  exit 1
+fi
+
+# Compose finds containers by project name. Compare the rendered server config
+# with the running instance before forwarding any input, including piped secrets.
+if [ "${1:-}" = create ]; then
+  expected=$(compose config --hash server </dev/null)
+  actual=$(docker inspect -f '{{index .Config.Labels "com.docker.compose.config-hash"}}' "$container" </dev/null)
+  if [ -z "$actual" ] || [ "$expected" != "server $actual" ]; then
+    echo "项目 $project 的运行配置与当前 Compose 配置不符，请核对项目名、配置文件及启动时使用的环境变量。" >&2
+    exit 1
+  fi
+fi
+
+# Execute in the exact container checked above, even during a rolling restart.
+if [ -t 0 ]; then
+  exec docker exec -it "$container" /stone "$@"
+fi
+exec docker exec -i "$container" /stone "$@"

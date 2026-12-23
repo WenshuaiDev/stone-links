@@ -1,0 +1,123 @@
+import {createRequire} from "node:module"
+import {appendFileSync} from "node:fs"
+import {check,rows,run,login} from "/checks/http.mjs"
+import {binding,scope,draft,grant,subject,userAction,role as newRole,seed,commit} from "/checks/access.mjs"
+import {randomUUID} from "node:crypto"
+const require=createRequire("/workspace/web/package.json")
+const {chromium,webkit}=require("@playwright/test")
+const rec=(data)=>appendFileSync("/evidence/late.ndjson",JSON.stringify(data)+"\n")
+const role=(p,type,name)=>p.getByRole(type,{name,exact:typeof name==="string"})
+const button=(p,name)=>role(p,"button",name)
+const field=(p,name)=>p.getByLabel(name,{exact:true})
+const wait=(n)=>new Promise(r=>setTimeout(r,n))
+const enter=async(p,name)=>{
+ await field(p,"用户名").fill(name)
+ await field(p,"密码").fill(process.env.ADMIN_PASSWORD)
+ await field(p,"密码").press("Enter")
+ await p.getByRole("navigation").waitFor()
+}
+await run(async()=>{
+ const ids=await seed(6,"shift")
+ const admin=await login()
+ for(const engine of [chromium,webkit]){
+  const which=engine.name(),browser=await engine.launch()
+  let stage="start"
+  try{
+   const ctx=await browser.newContext({baseURL:"https://web",ignoreHTTPSErrors:true,locale:"zh-CN",viewport:{width:1280,height:720}})
+   ctx.setDefaultTimeout(6000)
+   const a=await ctx.newPage(),b=await ctx.newPage()
+   await a.goto("/login")
+   await enter(a,"admin")
+   for(const mode of ["users-200","users-401","users-403","grants-200"]){
+    const [name,code]=mode.split("-")
+    const status=Number(code)
+    let held,release,done
+    const started=new Promise(r=>held=r),allow=new Promise(r=>release=r),fulfilled=new Promise(r=>done=r)
+    stage="prepare "+mode
+    const pattern=new RegExp("/api/v2/"+name+"(?:\\?.*)?$")
+    let staleRequest="",delivery="unknown"
+    await b.route(pattern,async route=>{
+     let item
+     if(status===200){
+      const source=await route.fetch()
+      check(source.status()===200,"original request")
+      staleRequest=source.headers()["x-request-id"]
+      item={response:source}
+     }else{
+      staleRequest=randomUUID()
+      const reason=status===401?"SESSION_INVALID":"FORBIDDEN"
+      item={status,headers:{"X-Request-Id":staleRequest},contentType:"application/protojson",json:{code:status,requestId:staleRequest,reason:"ERROR_REASON_"+reason,message:"controlled",violations:[]}}
+     }
+     held()
+     await allow
+     try{await route.fulfill(item);delivery="completed"}catch{delivery="discarded by browser"}
+     done()
+    },{times:1})
+    await b.goto("/system/"+name)
+    await Promise.race([started,wait(5000).then(()=>{throw Error("not held")})])
+    stage="switch "+mode
+    await button(a,"退出登录").click()
+    await role(b,"heading","登录工作台").waitFor()
+    await enter(a,"shift001")
+    await role(b,"heading","已登录").waitFor()
+    release()
+    await fulfilled
+    await b.bringToFront()
+    await role(b,"link","进入工作台").click()
+    await b.getByRole("navigation").waitFor()
+    const me=await b.request.get("/api/v2/auth/me",{headers:{Accept:"application/protojson"}})
+    const session=(await me.json()).session
+    check(me.status()===200&&session.user.id===ids[0],"new identity")
+    check(await b.getByRole("table").count()===0&&await role(b,"link","用户管理").count()===0,"stale privileged rendering")
+    rec({which,case:"UI09 W07 W08",mode,staleRequest,delivery,me:me.headers()["x-request-id"],status:me.status(),active:session.user.id,tables:0})
+    await button(a,"退出登录").click()
+    await enter(a,"admin")
+   }
+   await b.close()
+   stage="role preparation"
+   const oper=userAction("read")
+   const roleName="复核预览"+which
+   const r=await newRole(admin,roleName,[oper])
+   await a.goto("/system/grants/new")
+   const pick=role(a,"checkbox",/shift005/)
+   await pick.check()
+   await button(a,"下一步，选择角色").click()
+   await role(a,"radio",roleName).check()
+   await button(a,"下一步，配置范围").click()
+   const g=role(a,"group",oper)
+   await role(g,"combobox",/条件 1/).selectOption("identity.user.all")
+   await field(a,'变更事由').fill('预览到期重新复核')
+   let writes=0
+   a.on("request",r=>{if(r.method()==="POST"&&new URL(r.url()).pathname==="/api/v2/grants")writes++})
+   stage="expire"
+   const deadline=Date.now()+6500
+   await field(a,"截止时间").fill(new Date(deadline+28800000).toISOString().slice(0,19))
+   await button(a,"下一步，核对授权").click()
+   const pending=a.waitForResponse(r=>r.url().endsWith("/authorization/preview"))
+   await button(a,"预览影响").click()
+   const answer=await pending
+   await field(a,"已核对变更范围和影响").check()
+   await a.getByText("预览已失效，请返回重新预览。",{exact:true}).waitFor({timeout:12000})
+   check(await button(a,"确认提交").isDisabled(),"expired control")
+   await button(a,'取消预览').click()
+   await button(a,'上一步').click()
+   check((await field(a,'变更事由').inputValue())==='预览到期重新复核',"lost draft")
+   rec({which,case:"UI06 expiry",status:answer.status(),previewRequest:answer.headers()["x-request-id"],writes,deadline,now:Date.now()})
+   await field(a,"截止时间").fill("")
+   await button(a,"下一步，核对授权").click()
+   await button(a,"预览影响").click()
+   await field(a,"已核对变更范围和影响").check()
+   stage="disabled role while reviewing"
+   const disabled=await commit(admin,"DisableRole","POST","/roles/"+r.id+"/disable",r.id,{expectedVersion:r.version,reason:"角色停用"})
+   await button(a,"确认提交").click()
+   await a.getByText(/角色版本已变化|资料已被修改|权限.*变化|权限.*更新|草稿保留|当前状态.*允许|预览.*失效/).first().waitFor({timeout:6000}).catch(()=>{})
+   const grants=await rows("select count(*) as n from grants where role_id=$1",[r.id])
+   check(grants[0].n==="0","disabled role granted")
+   const evidence={which,case:"UI06 disabled",writes,actual:grants[0].n,disabled:disabled.request,reviewOpen:await role(a,"dialog","确认变更影响").isVisible(),canSubmit:await button(a,"确认提交").isEnabled({timeout:300}).catch(()=>false),errorVisible:await a.getByText(/角色版本已变化|资料已被修改|权限.*变化|权限.*更新|草稿保留|当前状态.*允许|预览.*失效/).first().isVisible()}
+   rec(evidence)
+   await a.screenshot({path:"/evidence/"+which+"-disabled.png",mask:[a.locator("input"),a.locator("dd")]})
+   console.log("Additional stale response controls completed",which)
+  }catch(e){console.log("Stale UI probe failure",which,stage,e.name);rec({which,stage,error:e.name});process.exitCode=1}
+  finally{await browser.close()}
+ }
+})

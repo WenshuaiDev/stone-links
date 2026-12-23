@@ -1,0 +1,16 @@
+{"time":"2026-12-22T10:59:37.841Z","name":"chromium","case":"UI07","edit":1,"readOnly":1,"bulk":0,"roleHeader":0,"shortcutWrites":0}
+{"time":"2026-12-22T10:59:42.116Z","name":"chromium","by":"webkit","grant":"bce31d19-da15-4002-9ab1-80e7b3c5a997","request":"96fa855d-5b88-4690-aaf1-7c922251b3ff","client":"bbeb72d5-236d-46b3-b97d-84c3a74e505a","status":200}
+{"time":"2026-12-22T10:59:42.142Z","name":"chromium","case":"UI08","direct":403,"request":"c5b0c5ae-ea50-4e07-aaa7-b3b96c748a46","afterMs":27}
+{"time":"2026-12-22T10:59:42.183Z","name":"chromium","tab":"other","passive":"passive","status":200,"request":"c6c9df40-5caa-4356-82cd-a98b3baba145","sinceRevoke":68}
+{"time":"2026-12-22T10:59:42.196Z","name":"chromium","case":"UI08","focusMasked":true,"retainedRows":0,"dialogs":0,"writes":0}
+{"time":"2026-12-22T11:00:06.570Z","name":"chromium","tab":"front","passive":"passive","status":200,"request":"42230408-50bd-4462-8ebc-4fefaa86bb9b","sinceRevoke":24455}
+{"time":"2026-12-22T11:00:07.231Z","name":"chromium","tab":"other","passive":"passive","status":200,"request":"2f89e920-02df-458b-8c18-5f19d1f99adf","sinceRevoke":25116}
+{"time":"2026-12-22T11:00:07.249Z","name":"chromium","case":"UI08","elapsed":25030,"historyRows":0,"writes":0}
+{"time":"2026-12-22T11:00:09.535Z","name":"webkit","case":"UI07","edit":1,"readOnly":1,"bulk":0,"roleHeader":0,"shortcutWrites":0}
+{"time":"2026-12-22T11:00:09.863Z","name":"webkit","by":"chromium","grant":"cac4377f-b85e-4369-accb-538835a1533a","request":"816885b7-c8e1-4bb8-a1a6-d38b0a07985d","client":"56ac56ad-5fdc-4115-a039-62704bc56abc","status":200}
+{"time":"2026-12-22T11:00:09.879Z","name":"webkit","case":"UI08","direct":403,"request":"4cdb7457-62c8-4f28-92e8-9fde279bb643","afterMs":16}
+{"time":"2026-12-22T11:00:09.893Z","name":"webkit","tab":"other","passive":"passive","status":200,"request":"34870337-0f10-4899-b0c3-98d20476f59e","sinceRevoke":30}
+{"time":"2026-12-22T11:00:09.897Z","name":"webkit","case":"UI08","focusMasked":true,"retainedRows":0,"dialogs":0,"writes":0}
+{"time":"2026-12-22T11:00:37.610Z","name":"webkit","tab":"front","passive":"passive","status":200,"request":"59ac9d18-17ec-4396-ac59-1491b871e67f","sinceRevoke":27747}
+{"time":"2026-12-22T11:00:37.959Z","name":"webkit","tab":"other","passive":"passive","status":200,"request":"346e0692-b89f-450c-bd65-42d222fb1c47","sinceRevoke":28096}
+{"time":"2026-12-22T11:00:37.980Z","name":"webkit","case":"UI08","elapsed":27963,"historyRows":0,"writes":0}

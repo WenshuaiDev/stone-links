@@ -1,0 +1,2038 @@
+[
+  {
+    "name": "stone-links-web",
+    "version": "1.0.0",
+    "path": "/workspace/web",
+    "private": true,
+    "dependencies": {
+      "@bufbuild/protobuf": {
+        "from": "@bufbuild/protobuf",
+        "version": "2.17.0",
+        "resolved": "https://registry.npmjs.org/@bufbuild/protobuf/-/protobuf-2.17.0.tgz",
+        "path": "/workspace/web/node_modules/.pnpm/@bufbuild+protobuf@2.17.0/node_modules/@bufbuild/protobuf"
+      },
+      "clsx": {
+        "from": "clsx",
+        "version": "2.1.1",
+        "resolved": "https://registry.npmjs.org/clsx/-/clsx-2.1.1.tgz",
+        "path": "/workspace/web/node_modules/.pnpm/clsx@2.1.1/node_modules/clsx"
+      },
+      "react": {
+        "from": "react",
+        "version": "19.2.3",
+        "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+        "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+      },
+      "tailwind-merge": {
+        "from": "tailwind-merge",
+        "version": "3.4.0",
+        "resolved": "https://registry.npmjs.org/tailwind-merge/-/tailwind-merge-3.4.0.tgz",
+        "path": "/workspace/web/node_modules/.pnpm/tailwind-merge@3.4.0/node_modules/tailwind-merge"
+      },
+      "zod": {
+        "from": "zod",
+        "version": "4.3.5",
+        "resolved": "https://registry.npmjs.org/zod/-/zod-4.3.5.tgz",
+        "path": "/workspace/web/node_modules/.pnpm/zod@4.3.5/node_modules/zod"
+      },
+      "@tanstack/react-query": {
+        "from": "@tanstack/react-query",
+        "version": "5.90.12",
+        "resolved": "https://registry.npmjs.org/@tanstack/react-query/-/react-query-5.90.12.tgz",
+        "path": "/workspace/web/node_modules/.pnpm/@tanstack+react-query@5.90.12_react@19.2.3/node_modules/@tanstack/react-query",
+        "dependencies": {
+          "@tanstack/query-core": {
+            "from": "@tanstack/query-core",
+            "version": "5.90.12",
+            "resolved": "https://registry.npmjs.org/@tanstack/query-core/-/query-core-5.90.12.tgz",
+            "path": "/workspace/web/node_modules/.pnpm/@tanstack+query-core@5.90.12/node_modules/@tanstack/query-core"
+          },
+          "react": {
+            "from": "react",
+            "version": "19.2.3",
+            "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+            "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+          }
+        }
+      },
+      "class-variance-authority": {
+        "from": "class-variance-authority",
+        "version": "0.7.1",
+        "resolved": "https://registry.npmjs.org/class-variance-authority/-/class-variance-authority-0.7.1.tgz",
+        "path": "/workspace/web/node_modules/.pnpm/class-variance-authority@0.7.1/node_modules/class-variance-authority",
+        "dependencies": {
+          "clsx": {
+            "from": "clsx",
+            "version": "2.1.1",
+            "resolved": "https://registry.npmjs.org/clsx/-/clsx-2.1.1.tgz",
+            "path": "/workspace/web/node_modules/.pnpm/clsx@2.1.1/node_modules/clsx"
+          }
+        }
+      },
+      "lucide-react": {
+        "from": "lucide-react",
+        "version": "0.561.0",
+        "resolved": "https://registry.npmjs.org/lucide-react/-/lucide-react-0.561.0.tgz",
+        "path": "/workspace/web/node_modules/.pnpm/lucide-react@0.561.0_react@19.2.3/node_modules/lucide-react",
+        "dependencies": {
+          "react": {
+            "from": "react",
+            "version": "19.2.3",
+            "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+            "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+          }
+        }
+      },
+      "react-dom": {
+        "from": "react-dom",
+        "version": "19.2.3",
+        "resolved": "https://registry.npmjs.org/react-dom/-/react-dom-19.2.3.tgz",
+        "path": "/workspace/web/node_modules/.pnpm/react-dom@19.2.3_react@19.2.3/node_modules/react-dom",
+        "dependencies": {
+          "react": {
+            "from": "react",
+            "version": "19.2.3",
+            "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+            "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+          },
+          "scheduler": {
+            "from": "scheduler",
+            "version": "0.27.0",
+            "resolved": "https://registry.npmjs.org/scheduler/-/scheduler-0.27.0.tgz",
+            "path": "/workspace/web/node_modules/.pnpm/scheduler@0.27.0/node_modules/scheduler"
+          }
+        }
+      },
+      "react-hook-form": {
+        "from": "react-hook-form",
+        "version": "7.69.0",
+        "resolved": "https://registry.npmjs.org/react-hook-form/-/react-hook-form-7.69.0.tgz",
+        "path": "/workspace/web/node_modules/.pnpm/react-hook-form@7.69.0_react@19.2.3/node_modules/react-hook-form",
+        "dependencies": {
+          "react": {
+            "from": "react",
+            "version": "19.2.3",
+            "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+            "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+          }
+        }
+      },
+      "@hookform/resolvers": {
+        "from": "@hookform/resolvers",
+        "version": "5.2.2",
+        "resolved": "https://registry.npmjs.org/@hookform/resolvers/-/resolvers-5.2.2.tgz",
+        "path": "/workspace/web/node_modules/.pnpm/@hookform+resolvers@5.2.2_react-hook-form@7.69.0_react@19.2.3_/node_modules/@hookform/resolvers",
+        "dependencies": {
+          "@standard-schema/utils": {
+            "from": "@standard-schema/utils",
+            "version": "0.3.0",
+            "resolved": "https://registry.npmjs.org/@standard-schema/utils/-/utils-0.3.0.tgz",
+            "path": "/workspace/web/node_modules/.pnpm/@standard-schema+utils@0.3.0/node_modules/@standard-schema/utils"
+          },
+          "react-hook-form": {
+            "from": "react-hook-form",
+            "version": "7.69.0",
+            "resolved": "https://registry.npmjs.org/react-hook-form/-/react-hook-form-7.69.0.tgz",
+            "path": "/workspace/web/node_modules/.pnpm/react-hook-form@7.69.0_react@19.2.3/node_modules/react-hook-form",
+            "dependencies": {
+              "react": {
+                "from": "react",
+                "version": "19.2.3",
+                "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+              }
+            }
+          }
+        }
+      },
+      "@radix-ui/react-slot": {
+        "from": "@radix-ui/react-slot",
+        "version": "1.2.4",
+        "resolved": "https://registry.npmjs.org/@radix-ui/react-slot/-/react-slot-1.2.4.tgz",
+        "path": "/workspace/web/node_modules/.pnpm/@radix-ui+react-slot@1.2.4_@types+react@19.2.7_react@19.2.3/node_modules/@radix-ui/react-slot",
+        "dependencies": {
+          "react": {
+            "from": "react",
+            "version": "19.2.3",
+            "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+            "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+          },
+          "@types/react": {
+            "from": "@types/react",
+            "version": "19.2.7",
+            "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+            "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+            "dependencies": {
+              "csstype": {
+                "from": "csstype",
+                "version": "3.2.4",
+                "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+              }
+            }
+          },
+          "@radix-ui/react-compose-refs": {
+            "from": "@radix-ui/react-compose-refs",
+            "version": "1.1.2",
+            "resolved": "https://registry.npmjs.org/@radix-ui/react-compose-refs/-/react-compose-refs-1.1.2.tgz",
+            "path": "/workspace/web/node_modules/.pnpm/@radix-ui+react-compose-refs@1.1.2_@types+react@19.2.7_react@19.2.3/node_modules/@radix-ui/react-compose-refs",
+            "dependencies": {
+              "react": {
+                "from": "react",
+                "version": "19.2.3",
+                "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+              },
+              "@types/react": {
+                "from": "@types/react",
+                "version": "19.2.7",
+                "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                "dependencies": {
+                  "csstype": {
+                    "from": "csstype",
+                    "version": "3.2.4",
+                    "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "@tanstack/react-router": {
+        "from": "@tanstack/react-router",
+        "version": "1.141.2",
+        "resolved": "https://registry.npmjs.org/@tanstack/react-router/-/react-router-1.141.2.tgz",
+        "path": "/workspace/web/node_modules/.pnpm/@tanstack+react-router@1.141.2_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@tanstack/react-router",
+        "dependencies": {
+          "@tanstack/history": {
+            "from": "@tanstack/history",
+            "version": "1.141.0",
+            "resolved": "https://registry.npmjs.org/@tanstack/history/-/history-1.141.0.tgz",
+            "path": "/workspace/web/node_modules/.pnpm/@tanstack+history@1.141.0/node_modules/@tanstack/history"
+          },
+          "isbot": {
+            "from": "isbot",
+            "version": "5.2.6",
+            "resolved": "https://registry.npmjs.org/isbot/-/isbot-5.2.6.tgz",
+            "path": "/workspace/web/node_modules/.pnpm/isbot@5.2.6/node_modules/isbot"
+          },
+          "react": {
+            "from": "react",
+            "version": "19.2.3",
+            "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+            "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+          },
+          "tiny-invariant": {
+            "from": "tiny-invariant",
+            "version": "1.3.3",
+            "resolved": "https://registry.npmjs.org/tiny-invariant/-/tiny-invariant-1.3.3.tgz",
+            "path": "/workspace/web/node_modules/.pnpm/tiny-invariant@1.3.3/node_modules/tiny-invariant"
+          },
+          "tiny-warning": {
+            "from": "tiny-warning",
+            "version": "1.0.3",
+            "resolved": "https://registry.npmjs.org/tiny-warning/-/tiny-warning-1.0.3.tgz",
+            "path": "/workspace/web/node_modules/.pnpm/tiny-warning@1.0.3/node_modules/tiny-warning"
+          },
+          "react-dom": {
+            "from": "react-dom",
+            "version": "19.2.3",
+            "resolved": "https://registry.npmjs.org/react-dom/-/react-dom-19.2.3.tgz",
+            "path": "/workspace/web/node_modules/.pnpm/react-dom@19.2.3_react@19.2.3/node_modules/react-dom",
+            "dependencies": {
+              "react": {
+                "from": "react",
+                "version": "19.2.3",
+                "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+              },
+              "scheduler": {
+                "from": "scheduler",
+                "version": "0.27.0",
+                "resolved": "https://registry.npmjs.org/scheduler/-/scheduler-0.27.0.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/scheduler@0.27.0/node_modules/scheduler"
+              }
+            }
+          },
+          "@tanstack/react-store": {
+            "from": "@tanstack/react-store",
+            "version": "0.8.1",
+            "resolved": "https://registry.npmjs.org/@tanstack/react-store/-/react-store-0.8.1.tgz",
+            "path": "/workspace/web/node_modules/.pnpm/@tanstack+react-store@0.8.1_react-dom@19.2.3_react@19.2.3__react@19.2.3/node_modules/@tanstack/react-store",
+            "dependencies": {
+              "@tanstack/store": {
+                "from": "@tanstack/store",
+                "version": "0.8.1",
+                "resolved": "https://registry.npmjs.org/@tanstack/store/-/store-0.8.1.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/@tanstack+store@0.8.1/node_modules/@tanstack/store"
+              },
+              "react": {
+                "from": "react",
+                "version": "19.2.3",
+                "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+              },
+              "react-dom": {
+                "from": "react-dom",
+                "version": "19.2.3",
+                "resolved": "https://registry.npmjs.org/react-dom/-/react-dom-19.2.3.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/react-dom@19.2.3_react@19.2.3/node_modules/react-dom",
+                "dependencies": {
+                  "react": {
+                    "from": "react",
+                    "version": "19.2.3",
+                    "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                  },
+                  "scheduler": {
+                    "from": "scheduler",
+                    "version": "0.27.0",
+                    "resolved": "https://registry.npmjs.org/scheduler/-/scheduler-0.27.0.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/scheduler@0.27.0/node_modules/scheduler"
+                  }
+                }
+              },
+              "use-sync-external-store": {
+                "from": "use-sync-external-store",
+                "version": "1.7.0",
+                "resolved": "https://registry.npmjs.org/use-sync-external-store/-/use-sync-external-store-1.7.0.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/use-sync-external-store@1.7.0_react@19.2.3/node_modules/use-sync-external-store",
+                "dependencies": {
+                  "react": {
+                    "from": "react",
+                    "version": "19.2.3",
+                    "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                  }
+                }
+              }
+            }
+          },
+          "@tanstack/router-core": {
+            "from": "@tanstack/router-core",
+            "version": "1.141.2",
+            "resolved": "https://registry.npmjs.org/@tanstack/router-core/-/router-core-1.141.2.tgz",
+            "path": "/workspace/web/node_modules/.pnpm/@tanstack+router-core@1.141.2/node_modules/@tanstack/router-core",
+            "dependencies": {
+              "@tanstack/history": {
+                "from": "@tanstack/history",
+                "version": "1.141.0",
+                "resolved": "https://registry.npmjs.org/@tanstack/history/-/history-1.141.0.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/@tanstack+history@1.141.0/node_modules/@tanstack/history"
+              },
+              "@tanstack/store": {
+                "from": "@tanstack/store",
+                "version": "0.8.1",
+                "resolved": "https://registry.npmjs.org/@tanstack/store/-/store-0.8.1.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/@tanstack+store@0.8.1/node_modules/@tanstack/store"
+              },
+              "cookie-es": {
+                "from": "cookie-es",
+                "version": "2.0.1",
+                "resolved": "https://registry.npmjs.org/cookie-es/-/cookie-es-2.0.1.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/cookie-es@2.0.1/node_modules/cookie-es"
+              },
+              "seroval": {
+                "from": "seroval",
+                "version": "1.9.5",
+                "resolved": "https://registry.npmjs.org/seroval/-/seroval-1.9.5.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/seroval@1.9.5/node_modules/seroval"
+              },
+              "tiny-invariant": {
+                "from": "tiny-invariant",
+                "version": "1.3.3",
+                "resolved": "https://registry.npmjs.org/tiny-invariant/-/tiny-invariant-1.3.3.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/tiny-invariant@1.3.3/node_modules/tiny-invariant"
+              },
+              "tiny-warning": {
+                "from": "tiny-warning",
+                "version": "1.0.3",
+                "resolved": "https://registry.npmjs.org/tiny-warning/-/tiny-warning-1.0.3.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/tiny-warning@1.0.3/node_modules/tiny-warning"
+              },
+              "seroval-plugins": {
+                "from": "seroval-plugins",
+                "version": "1.9.1",
+                "resolved": "https://registry.npmjs.org/seroval-plugins/-/seroval-plugins-1.9.1.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/seroval-plugins@1.9.1_seroval@1.9.5/node_modules/seroval-plugins",
+                "dependencies": {
+                  "seroval": {
+                    "from": "seroval",
+                    "version": "1.9.5",
+                    "resolved": "https://registry.npmjs.org/seroval/-/seroval-1.9.5.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/seroval@1.9.5/node_modules/seroval"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "@radix-ui/react-dialog": {
+        "from": "@radix-ui/react-dialog",
+        "version": "1.1.15",
+        "resolved": "https://registry.npmjs.org/@radix-ui/react-dialog/-/react-dialog-1.1.15.tgz",
+        "path": "/workspace/web/node_modules/.pnpm/@radix-ui+react-dialog@1.1.15_@types+react-dom@19.2.3_@types+react@19.2.7__@types+react_66d7d575cbd072ce29e52afb89085e9d/node_modules/@radix-ui/react-dialog",
+        "dependencies": {
+          "@radix-ui/primitive": {
+            "from": "@radix-ui/primitive",
+            "version": "1.1.3",
+            "resolved": "https://registry.npmjs.org/@radix-ui/primitive/-/primitive-1.1.3.tgz",
+            "path": "/workspace/web/node_modules/.pnpm/@radix-ui+primitive@1.1.3/node_modules/@radix-ui/primitive"
+          },
+          "react": {
+            "from": "react",
+            "version": "19.2.3",
+            "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+            "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+          },
+          "aria-hidden": {
+            "from": "aria-hidden",
+            "version": "1.2.6",
+            "resolved": "https://registry.npmjs.org/aria-hidden/-/aria-hidden-1.2.6.tgz",
+            "path": "/workspace/web/node_modules/.pnpm/aria-hidden@1.2.6/node_modules/aria-hidden",
+            "dependencies": {
+              "tslib": {
+                "from": "tslib",
+                "version": "2.9.1",
+                "resolved": "https://registry.npmjs.org/tslib/-/tslib-2.9.1.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/tslib@2.9.1/node_modules/tslib"
+              }
+            }
+          },
+          "react-dom": {
+            "from": "react-dom",
+            "version": "19.2.3",
+            "resolved": "https://registry.npmjs.org/react-dom/-/react-dom-19.2.3.tgz",
+            "path": "/workspace/web/node_modules/.pnpm/react-dom@19.2.3_react@19.2.3/node_modules/react-dom",
+            "dependencies": {
+              "react": {
+                "from": "react",
+                "version": "19.2.3",
+                "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+              },
+              "scheduler": {
+                "from": "scheduler",
+                "version": "0.27.0",
+                "resolved": "https://registry.npmjs.org/scheduler/-/scheduler-0.27.0.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/scheduler@0.27.0/node_modules/scheduler"
+              }
+            }
+          },
+          "@types/react": {
+            "from": "@types/react",
+            "version": "19.2.7",
+            "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+            "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+            "dependencies": {
+              "csstype": {
+                "from": "csstype",
+                "version": "3.2.4",
+                "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+              }
+            }
+          },
+          "@radix-ui/react-compose-refs": {
+            "from": "@radix-ui/react-compose-refs",
+            "version": "1.1.2",
+            "resolved": "https://registry.npmjs.org/@radix-ui/react-compose-refs/-/react-compose-refs-1.1.2.tgz",
+            "path": "/workspace/web/node_modules/.pnpm/@radix-ui+react-compose-refs@1.1.2_@types+react@19.2.7_react@19.2.3/node_modules/@radix-ui/react-compose-refs",
+            "dependencies": {
+              "react": {
+                "from": "react",
+                "version": "19.2.3",
+                "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+              },
+              "@types/react": {
+                "from": "@types/react",
+                "version": "19.2.7",
+                "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                "dependencies": {
+                  "csstype": {
+                    "from": "csstype",
+                    "version": "3.2.4",
+                    "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                  }
+                }
+              }
+            }
+          },
+          "@radix-ui/react-context": {
+            "from": "@radix-ui/react-context",
+            "version": "1.1.2",
+            "resolved": "https://registry.npmjs.org/@radix-ui/react-context/-/react-context-1.1.2.tgz",
+            "path": "/workspace/web/node_modules/.pnpm/@radix-ui+react-context@1.1.2_@types+react@19.2.7_react@19.2.3/node_modules/@radix-ui/react-context",
+            "dependencies": {
+              "react": {
+                "from": "react",
+                "version": "19.2.3",
+                "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+              },
+              "@types/react": {
+                "from": "@types/react",
+                "version": "19.2.7",
+                "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                "dependencies": {
+                  "csstype": {
+                    "from": "csstype",
+                    "version": "3.2.4",
+                    "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                  }
+                }
+              }
+            }
+          },
+          "@radix-ui/react-focus-guards": {
+            "from": "@radix-ui/react-focus-guards",
+            "version": "1.1.3",
+            "resolved": "https://registry.npmjs.org/@radix-ui/react-focus-guards/-/react-focus-guards-1.1.3.tgz",
+            "path": "/workspace/web/node_modules/.pnpm/@radix-ui+react-focus-guards@1.1.3_@types+react@19.2.7_react@19.2.3/node_modules/@radix-ui/react-focus-guards",
+            "dependencies": {
+              "react": {
+                "from": "react",
+                "version": "19.2.3",
+                "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+              },
+              "@types/react": {
+                "from": "@types/react",
+                "version": "19.2.7",
+                "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                "dependencies": {
+                  "csstype": {
+                    "from": "csstype",
+                    "version": "3.2.4",
+                    "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                  }
+                }
+              }
+            }
+          },
+          "@types/react-dom": {
+            "from": "@types/react-dom",
+            "version": "19.2.3",
+            "resolved": "https://registry.npmjs.org/@types/react-dom/-/react-dom-19.2.3.tgz",
+            "path": "/workspace/web/node_modules/.pnpm/@types+react-dom@19.2.3_@types+react@19.2.7/node_modules/@types/react-dom",
+            "dependencies": {
+              "@types/react": {
+                "from": "@types/react",
+                "version": "19.2.7",
+                "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                "dependencies": {
+                  "csstype": {
+                    "from": "csstype",
+                    "version": "3.2.4",
+                    "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                  }
+                }
+              }
+            }
+          },
+          "@radix-ui/react-id": {
+            "from": "@radix-ui/react-id",
+            "version": "1.1.1",
+            "resolved": "https://registry.npmjs.org/@radix-ui/react-id/-/react-id-1.1.1.tgz",
+            "path": "/workspace/web/node_modules/.pnpm/@radix-ui+react-id@1.1.1_@types+react@19.2.7_react@19.2.3/node_modules/@radix-ui/react-id",
+            "dependencies": {
+              "react": {
+                "from": "react",
+                "version": "19.2.3",
+                "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+              },
+              "@types/react": {
+                "from": "@types/react",
+                "version": "19.2.7",
+                "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                "dependencies": {
+                  "csstype": {
+                    "from": "csstype",
+                    "version": "3.2.4",
+                    "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                  }
+                }
+              },
+              "@radix-ui/react-use-layout-effect": {
+                "from": "@radix-ui/react-use-layout-effect",
+                "version": "1.1.1",
+                "resolved": "https://registry.npmjs.org/@radix-ui/react-use-layout-effect/-/react-use-layout-effect-1.1.1.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/@radix-ui+react-use-layout-effect@1.1.1_@types+react@19.2.7_react@19.2.3/node_modules/@radix-ui/react-use-layout-effect",
+                "dependencies": {
+                  "react": {
+                    "from": "react",
+                    "version": "19.2.3",
+                    "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                  },
+                  "@types/react": {
+                    "from": "@types/react",
+                    "version": "19.2.7",
+                    "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                    "dependencies": {
+                      "csstype": {
+                        "from": "csstype",
+                        "version": "3.2.4",
+                        "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "@radix-ui/react-presence": {
+            "from": "@radix-ui/react-presence",
+            "version": "1.1.5",
+            "resolved": "https://registry.npmjs.org/@radix-ui/react-presence/-/react-presence-1.1.5.tgz",
+            "path": "/workspace/web/node_modules/.pnpm/@radix-ui+react-presence@1.1.5_@types+react-dom@19.2.3_@types+react@19.2.7__@types+reac_90b29b5754215655309320557426a63a/node_modules/@radix-ui/react-presence",
+            "dependencies": {
+              "react": {
+                "from": "react",
+                "version": "19.2.3",
+                "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+              },
+              "react-dom": {
+                "from": "react-dom",
+                "version": "19.2.3",
+                "resolved": "https://registry.npmjs.org/react-dom/-/react-dom-19.2.3.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/react-dom@19.2.3_react@19.2.3/node_modules/react-dom",
+                "dependencies": {
+                  "react": {
+                    "from": "react",
+                    "version": "19.2.3",
+                    "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                  },
+                  "scheduler": {
+                    "from": "scheduler",
+                    "version": "0.27.0",
+                    "resolved": "https://registry.npmjs.org/scheduler/-/scheduler-0.27.0.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/scheduler@0.27.0/node_modules/scheduler"
+                  }
+                }
+              },
+              "@types/react": {
+                "from": "@types/react",
+                "version": "19.2.7",
+                "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                "dependencies": {
+                  "csstype": {
+                    "from": "csstype",
+                    "version": "3.2.4",
+                    "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                  }
+                }
+              },
+              "@radix-ui/react-compose-refs": {
+                "from": "@radix-ui/react-compose-refs",
+                "version": "1.1.2",
+                "resolved": "https://registry.npmjs.org/@radix-ui/react-compose-refs/-/react-compose-refs-1.1.2.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/@radix-ui+react-compose-refs@1.1.2_@types+react@19.2.7_react@19.2.3/node_modules/@radix-ui/react-compose-refs",
+                "dependencies": {
+                  "react": {
+                    "from": "react",
+                    "version": "19.2.3",
+                    "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                  },
+                  "@types/react": {
+                    "from": "@types/react",
+                    "version": "19.2.7",
+                    "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                    "dependencies": {
+                      "csstype": {
+                        "from": "csstype",
+                        "version": "3.2.4",
+                        "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                      }
+                    }
+                  }
+                }
+              },
+              "@radix-ui/react-use-layout-effect": {
+                "from": "@radix-ui/react-use-layout-effect",
+                "version": "1.1.1",
+                "resolved": "https://registry.npmjs.org/@radix-ui/react-use-layout-effect/-/react-use-layout-effect-1.1.1.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/@radix-ui+react-use-layout-effect@1.1.1_@types+react@19.2.7_react@19.2.3/node_modules/@radix-ui/react-use-layout-effect",
+                "dependencies": {
+                  "react": {
+                    "from": "react",
+                    "version": "19.2.3",
+                    "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                  },
+                  "@types/react": {
+                    "from": "@types/react",
+                    "version": "19.2.7",
+                    "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                    "dependencies": {
+                      "csstype": {
+                        "from": "csstype",
+                        "version": "3.2.4",
+                        "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                      }
+                    }
+                  }
+                }
+              },
+              "@types/react-dom": {
+                "from": "@types/react-dom",
+                "version": "19.2.3",
+                "resolved": "https://registry.npmjs.org/@types/react-dom/-/react-dom-19.2.3.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/@types+react-dom@19.2.3_@types+react@19.2.7/node_modules/@types/react-dom",
+                "dependencies": {
+                  "@types/react": {
+                    "from": "@types/react",
+                    "version": "19.2.7",
+                    "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                    "dependencies": {
+                      "csstype": {
+                        "from": "csstype",
+                        "version": "3.2.4",
+                        "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "@radix-ui/react-slot": {
+            "from": "@radix-ui/react-slot",
+            "version": "1.2.3",
+            "resolved": "https://registry.npmjs.org/@radix-ui/react-slot/-/react-slot-1.2.3.tgz",
+            "path": "/workspace/web/node_modules/.pnpm/@radix-ui+react-slot@1.2.3_@types+react@19.2.7_react@19.2.3/node_modules/@radix-ui/react-slot",
+            "dependencies": {
+              "react": {
+                "from": "react",
+                "version": "19.2.3",
+                "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+              },
+              "@types/react": {
+                "from": "@types/react",
+                "version": "19.2.7",
+                "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                "dependencies": {
+                  "csstype": {
+                    "from": "csstype",
+                    "version": "3.2.4",
+                    "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                  }
+                }
+              },
+              "@radix-ui/react-compose-refs": {
+                "from": "@radix-ui/react-compose-refs",
+                "version": "1.1.2",
+                "resolved": "https://registry.npmjs.org/@radix-ui/react-compose-refs/-/react-compose-refs-1.1.2.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/@radix-ui+react-compose-refs@1.1.2_@types+react@19.2.7_react@19.2.3/node_modules/@radix-ui/react-compose-refs",
+                "dependencies": {
+                  "react": {
+                    "from": "react",
+                    "version": "19.2.3",
+                    "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                  },
+                  "@types/react": {
+                    "from": "@types/react",
+                    "version": "19.2.7",
+                    "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                    "dependencies": {
+                      "csstype": {
+                        "from": "csstype",
+                        "version": "3.2.4",
+                        "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "@radix-ui/react-primitive": {
+            "from": "@radix-ui/react-primitive",
+            "version": "2.1.3",
+            "resolved": "https://registry.npmjs.org/@radix-ui/react-primitive/-/react-primitive-2.1.3.tgz",
+            "path": "/workspace/web/node_modules/.pnpm/@radix-ui+react-primitive@2.1.3_@types+react-dom@19.2.3_@types+react@19.2.7__@types+rea_5f3d28fea11cf58eed3830d0189b6e2d/node_modules/@radix-ui/react-primitive",
+            "dependencies": {
+              "react": {
+                "from": "react",
+                "version": "19.2.3",
+                "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+              },
+              "react-dom": {
+                "from": "react-dom",
+                "version": "19.2.3",
+                "resolved": "https://registry.npmjs.org/react-dom/-/react-dom-19.2.3.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/react-dom@19.2.3_react@19.2.3/node_modules/react-dom",
+                "dependencies": {
+                  "react": {
+                    "from": "react",
+                    "version": "19.2.3",
+                    "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                  },
+                  "scheduler": {
+                    "from": "scheduler",
+                    "version": "0.27.0",
+                    "resolved": "https://registry.npmjs.org/scheduler/-/scheduler-0.27.0.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/scheduler@0.27.0/node_modules/scheduler"
+                  }
+                }
+              },
+              "@types/react": {
+                "from": "@types/react",
+                "version": "19.2.7",
+                "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                "dependencies": {
+                  "csstype": {
+                    "from": "csstype",
+                    "version": "3.2.4",
+                    "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                  }
+                }
+              },
+              "@types/react-dom": {
+                "from": "@types/react-dom",
+                "version": "19.2.3",
+                "resolved": "https://registry.npmjs.org/@types/react-dom/-/react-dom-19.2.3.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/@types+react-dom@19.2.3_@types+react@19.2.7/node_modules/@types/react-dom",
+                "dependencies": {
+                  "@types/react": {
+                    "from": "@types/react",
+                    "version": "19.2.7",
+                    "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                    "dependencies": {
+                      "csstype": {
+                        "from": "csstype",
+                        "version": "3.2.4",
+                        "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                      }
+                    }
+                  }
+                }
+              },
+              "@radix-ui/react-slot": {
+                "from": "@radix-ui/react-slot",
+                "version": "1.2.3",
+                "resolved": "https://registry.npmjs.org/@radix-ui/react-slot/-/react-slot-1.2.3.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/@radix-ui+react-slot@1.2.3_@types+react@19.2.7_react@19.2.3/node_modules/@radix-ui/react-slot",
+                "dependencies": {
+                  "react": {
+                    "from": "react",
+                    "version": "19.2.3",
+                    "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                  },
+                  "@types/react": {
+                    "from": "@types/react",
+                    "version": "19.2.7",
+                    "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                    "dependencies": {
+                      "csstype": {
+                        "from": "csstype",
+                        "version": "3.2.4",
+                        "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                      }
+                    }
+                  },
+                  "@radix-ui/react-compose-refs": {
+                    "from": "@radix-ui/react-compose-refs",
+                    "version": "1.1.2",
+                    "resolved": "https://registry.npmjs.org/@radix-ui/react-compose-refs/-/react-compose-refs-1.1.2.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/@radix-ui+react-compose-refs@1.1.2_@types+react@19.2.7_react@19.2.3/node_modules/@radix-ui/react-compose-refs",
+                    "dependencies": {
+                      "react": {
+                        "from": "react",
+                        "version": "19.2.3",
+                        "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                      },
+                      "@types/react": {
+                        "from": "@types/react",
+                        "version": "19.2.7",
+                        "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                        "dependencies": {
+                          "csstype": {
+                            "from": "csstype",
+                            "version": "3.2.4",
+                            "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                            "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "@radix-ui/react-use-controllable-state": {
+            "from": "@radix-ui/react-use-controllable-state",
+            "version": "1.2.2",
+            "resolved": "https://registry.npmjs.org/@radix-ui/react-use-controllable-state/-/react-use-controllable-state-1.2.2.tgz",
+            "path": "/workspace/web/node_modules/.pnpm/@radix-ui+react-use-controllable-state@1.2.2_@types+react@19.2.7_react@19.2.3/node_modules/@radix-ui/react-use-controllable-state",
+            "dependencies": {
+              "react": {
+                "from": "react",
+                "version": "19.2.3",
+                "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+              },
+              "@types/react": {
+                "from": "@types/react",
+                "version": "19.2.7",
+                "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                "dependencies": {
+                  "csstype": {
+                    "from": "csstype",
+                    "version": "3.2.4",
+                    "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                  }
+                }
+              },
+              "@radix-ui/react-use-layout-effect": {
+                "from": "@radix-ui/react-use-layout-effect",
+                "version": "1.1.1",
+                "resolved": "https://registry.npmjs.org/@radix-ui/react-use-layout-effect/-/react-use-layout-effect-1.1.1.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/@radix-ui+react-use-layout-effect@1.1.1_@types+react@19.2.7_react@19.2.3/node_modules/@radix-ui/react-use-layout-effect",
+                "dependencies": {
+                  "react": {
+                    "from": "react",
+                    "version": "19.2.3",
+                    "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                  },
+                  "@types/react": {
+                    "from": "@types/react",
+                    "version": "19.2.7",
+                    "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                    "dependencies": {
+                      "csstype": {
+                        "from": "csstype",
+                        "version": "3.2.4",
+                        "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                      }
+                    }
+                  }
+                }
+              },
+              "@radix-ui/react-use-effect-event": {
+                "from": "@radix-ui/react-use-effect-event",
+                "version": "0.0.2",
+                "resolved": "https://registry.npmjs.org/@radix-ui/react-use-effect-event/-/react-use-effect-event-0.0.2.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/@radix-ui+react-use-effect-event@0.0.2_@types+react@19.2.7_react@19.2.3/node_modules/@radix-ui/react-use-effect-event",
+                "dependencies": {
+                  "react": {
+                    "from": "react",
+                    "version": "19.2.3",
+                    "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                  },
+                  "@types/react": {
+                    "from": "@types/react",
+                    "version": "19.2.7",
+                    "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                    "dependencies": {
+                      "csstype": {
+                        "from": "csstype",
+                        "version": "3.2.4",
+                        "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                      }
+                    }
+                  },
+                  "@radix-ui/react-use-layout-effect": {
+                    "from": "@radix-ui/react-use-layout-effect",
+                    "version": "1.1.1",
+                    "resolved": "https://registry.npmjs.org/@radix-ui/react-use-layout-effect/-/react-use-layout-effect-1.1.1.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/@radix-ui+react-use-layout-effect@1.1.1_@types+react@19.2.7_react@19.2.3/node_modules/@radix-ui/react-use-layout-effect",
+                    "dependencies": {
+                      "react": {
+                        "from": "react",
+                        "version": "19.2.3",
+                        "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                      },
+                      "@types/react": {
+                        "from": "@types/react",
+                        "version": "19.2.7",
+                        "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                        "dependencies": {
+                          "csstype": {
+                            "from": "csstype",
+                            "version": "3.2.4",
+                            "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                            "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "react-remove-scroll": {
+            "from": "react-remove-scroll",
+            "version": "2.7.2",
+            "resolved": "https://registry.npmjs.org/react-remove-scroll/-/react-remove-scroll-2.7.2.tgz",
+            "path": "/workspace/web/node_modules/.pnpm/react-remove-scroll@2.7.2_@types+react@19.2.7_react@19.2.3/node_modules/react-remove-scroll",
+            "dependencies": {
+              "react": {
+                "from": "react",
+                "version": "19.2.3",
+                "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+              },
+              "tslib": {
+                "from": "tslib",
+                "version": "2.9.1",
+                "resolved": "https://registry.npmjs.org/tslib/-/tslib-2.9.1.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/tslib@2.9.1/node_modules/tslib"
+              },
+              "@types/react": {
+                "from": "@types/react",
+                "version": "19.2.7",
+                "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                "dependencies": {
+                  "csstype": {
+                    "from": "csstype",
+                    "version": "3.2.4",
+                    "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                  }
+                }
+              },
+              "react-style-singleton": {
+                "from": "react-style-singleton",
+                "version": "2.2.3",
+                "resolved": "https://registry.npmjs.org/react-style-singleton/-/react-style-singleton-2.2.3.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/react-style-singleton@2.2.3_@types+react@19.2.7_react@19.2.3/node_modules/react-style-singleton",
+                "dependencies": {
+                  "get-nonce": {
+                    "from": "get-nonce",
+                    "version": "1.0.1",
+                    "resolved": "https://registry.npmjs.org/get-nonce/-/get-nonce-1.0.1.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/get-nonce@1.0.1/node_modules/get-nonce"
+                  },
+                  "react": {
+                    "from": "react",
+                    "version": "19.2.3",
+                    "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                  },
+                  "tslib": {
+                    "from": "tslib",
+                    "version": "2.9.1",
+                    "resolved": "https://registry.npmjs.org/tslib/-/tslib-2.9.1.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/tslib@2.9.1/node_modules/tslib"
+                  },
+                  "@types/react": {
+                    "from": "@types/react",
+                    "version": "19.2.7",
+                    "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                    "dependencies": {
+                      "csstype": {
+                        "from": "csstype",
+                        "version": "3.2.4",
+                        "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                      }
+                    }
+                  }
+                }
+              },
+              "use-callback-ref": {
+                "from": "use-callback-ref",
+                "version": "1.3.3",
+                "resolved": "https://registry.npmjs.org/use-callback-ref/-/use-callback-ref-1.3.3.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/use-callback-ref@1.3.3_@types+react@19.2.7_react@19.2.3/node_modules/use-callback-ref",
+                "dependencies": {
+                  "react": {
+                    "from": "react",
+                    "version": "19.2.3",
+                    "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                  },
+                  "tslib": {
+                    "from": "tslib",
+                    "version": "2.9.1",
+                    "resolved": "https://registry.npmjs.org/tslib/-/tslib-2.9.1.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/tslib@2.9.1/node_modules/tslib"
+                  },
+                  "@types/react": {
+                    "from": "@types/react",
+                    "version": "19.2.7",
+                    "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                    "dependencies": {
+                      "csstype": {
+                        "from": "csstype",
+                        "version": "3.2.4",
+                        "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                      }
+                    }
+                  }
+                }
+              },
+              "use-sidecar": {
+                "from": "use-sidecar",
+                "version": "1.1.3",
+                "resolved": "https://registry.npmjs.org/use-sidecar/-/use-sidecar-1.1.3.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/use-sidecar@1.1.3_@types+react@19.2.7_react@19.2.3/node_modules/use-sidecar",
+                "dependencies": {
+                  "detect-node-es": {
+                    "from": "detect-node-es",
+                    "version": "1.1.0",
+                    "resolved": "https://registry.npmjs.org/detect-node-es/-/detect-node-es-1.1.0.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/detect-node-es@1.1.0/node_modules/detect-node-es"
+                  },
+                  "react": {
+                    "from": "react",
+                    "version": "19.2.3",
+                    "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                  },
+                  "tslib": {
+                    "from": "tslib",
+                    "version": "2.9.1",
+                    "resolved": "https://registry.npmjs.org/tslib/-/tslib-2.9.1.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/tslib@2.9.1/node_modules/tslib"
+                  },
+                  "@types/react": {
+                    "from": "@types/react",
+                    "version": "19.2.7",
+                    "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                    "dependencies": {
+                      "csstype": {
+                        "from": "csstype",
+                        "version": "3.2.4",
+                        "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                      }
+                    }
+                  }
+                }
+              },
+              "react-remove-scroll-bar": {
+                "from": "react-remove-scroll-bar",
+                "version": "2.3.9",
+                "resolved": "https://registry.npmjs.org/react-remove-scroll-bar/-/react-remove-scroll-bar-2.3.9.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/react-remove-scroll-bar@2.3.9_@types+react@19.2.7_react@19.2.3/node_modules/react-remove-scroll-bar",
+                "dependencies": {
+                  "react": {
+                    "from": "react",
+                    "version": "19.2.3",
+                    "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                  },
+                  "tslib": {
+                    "from": "tslib",
+                    "version": "2.9.1",
+                    "resolved": "https://registry.npmjs.org/tslib/-/tslib-2.9.1.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/tslib@2.9.1/node_modules/tslib"
+                  },
+                  "@types/react": {
+                    "from": "@types/react",
+                    "version": "19.2.7",
+                    "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                    "dependencies": {
+                      "csstype": {
+                        "from": "csstype",
+                        "version": "3.2.4",
+                        "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                      }
+                    }
+                  },
+                  "react-style-singleton": {
+                    "from": "react-style-singleton",
+                    "version": "2.2.3",
+                    "resolved": "https://registry.npmjs.org/react-style-singleton/-/react-style-singleton-2.2.3.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/react-style-singleton@2.2.3_@types+react@19.2.7_react@19.2.3/node_modules/react-style-singleton",
+                    "dependencies": {
+                      "get-nonce": {
+                        "from": "get-nonce",
+                        "version": "1.0.1",
+                        "resolved": "https://registry.npmjs.org/get-nonce/-/get-nonce-1.0.1.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/get-nonce@1.0.1/node_modules/get-nonce"
+                      },
+                      "react": {
+                        "from": "react",
+                        "version": "19.2.3",
+                        "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                      },
+                      "tslib": {
+                        "from": "tslib",
+                        "version": "2.9.1",
+                        "resolved": "https://registry.npmjs.org/tslib/-/tslib-2.9.1.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/tslib@2.9.1/node_modules/tslib"
+                      },
+                      "@types/react": {
+                        "from": "@types/react",
+                        "version": "19.2.7",
+                        "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                        "dependencies": {
+                          "csstype": {
+                            "from": "csstype",
+                            "version": "3.2.4",
+                            "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                            "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "@radix-ui/react-dismissable-layer": {
+            "from": "@radix-ui/react-dismissable-layer",
+            "version": "1.1.11",
+            "resolved": "https://registry.npmjs.org/@radix-ui/react-dismissable-layer/-/react-dismissable-layer-1.1.11.tgz",
+            "path": "/workspace/web/node_modules/.pnpm/@radix-ui+react-dismissable-layer@1.1.11_@types+react-dom@19.2.3_@types+react@19.2.7__@_d3b8d348a25db9227f3697eddbb26378/node_modules/@radix-ui/react-dismissable-layer",
+            "dependencies": {
+              "@radix-ui/primitive": {
+                "from": "@radix-ui/primitive",
+                "version": "1.1.3",
+                "resolved": "https://registry.npmjs.org/@radix-ui/primitive/-/primitive-1.1.3.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/@radix-ui+primitive@1.1.3/node_modules/@radix-ui/primitive"
+              },
+              "react": {
+                "from": "react",
+                "version": "19.2.3",
+                "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+              },
+              "react-dom": {
+                "from": "react-dom",
+                "version": "19.2.3",
+                "resolved": "https://registry.npmjs.org/react-dom/-/react-dom-19.2.3.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/react-dom@19.2.3_react@19.2.3/node_modules/react-dom",
+                "dependencies": {
+                  "react": {
+                    "from": "react",
+                    "version": "19.2.3",
+                    "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                  },
+                  "scheduler": {
+                    "from": "scheduler",
+                    "version": "0.27.0",
+                    "resolved": "https://registry.npmjs.org/scheduler/-/scheduler-0.27.0.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/scheduler@0.27.0/node_modules/scheduler"
+                  }
+                }
+              },
+              "@types/react": {
+                "from": "@types/react",
+                "version": "19.2.7",
+                "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                "dependencies": {
+                  "csstype": {
+                    "from": "csstype",
+                    "version": "3.2.4",
+                    "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                  }
+                }
+              },
+              "@radix-ui/react-compose-refs": {
+                "from": "@radix-ui/react-compose-refs",
+                "version": "1.1.2",
+                "resolved": "https://registry.npmjs.org/@radix-ui/react-compose-refs/-/react-compose-refs-1.1.2.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/@radix-ui+react-compose-refs@1.1.2_@types+react@19.2.7_react@19.2.3/node_modules/@radix-ui/react-compose-refs",
+                "dependencies": {
+                  "react": {
+                    "from": "react",
+                    "version": "19.2.3",
+                    "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                  },
+                  "@types/react": {
+                    "from": "@types/react",
+                    "version": "19.2.7",
+                    "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                    "dependencies": {
+                      "csstype": {
+                        "from": "csstype",
+                        "version": "3.2.4",
+                        "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                      }
+                    }
+                  }
+                }
+              },
+              "@radix-ui/react-use-callback-ref": {
+                "from": "@radix-ui/react-use-callback-ref",
+                "version": "1.1.1",
+                "resolved": "https://registry.npmjs.org/@radix-ui/react-use-callback-ref/-/react-use-callback-ref-1.1.1.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/@radix-ui+react-use-callback-ref@1.1.1_@types+react@19.2.7_react@19.2.3/node_modules/@radix-ui/react-use-callback-ref",
+                "dependencies": {
+                  "react": {
+                    "from": "react",
+                    "version": "19.2.3",
+                    "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                  },
+                  "@types/react": {
+                    "from": "@types/react",
+                    "version": "19.2.7",
+                    "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                    "dependencies": {
+                      "csstype": {
+                        "from": "csstype",
+                        "version": "3.2.4",
+                        "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                      }
+                    }
+                  }
+                }
+              },
+              "@types/react-dom": {
+                "from": "@types/react-dom",
+                "version": "19.2.3",
+                "resolved": "https://registry.npmjs.org/@types/react-dom/-/react-dom-19.2.3.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/@types+react-dom@19.2.3_@types+react@19.2.7/node_modules/@types/react-dom",
+                "dependencies": {
+                  "@types/react": {
+                    "from": "@types/react",
+                    "version": "19.2.7",
+                    "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                    "dependencies": {
+                      "csstype": {
+                        "from": "csstype",
+                        "version": "3.2.4",
+                        "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                      }
+                    }
+                  }
+                }
+              },
+              "@radix-ui/react-use-escape-keydown": {
+                "from": "@radix-ui/react-use-escape-keydown",
+                "version": "1.1.1",
+                "resolved": "https://registry.npmjs.org/@radix-ui/react-use-escape-keydown/-/react-use-escape-keydown-1.1.1.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/@radix-ui+react-use-escape-keydown@1.1.1_@types+react@19.2.7_react@19.2.3/node_modules/@radix-ui/react-use-escape-keydown",
+                "dependencies": {
+                  "react": {
+                    "from": "react",
+                    "version": "19.2.3",
+                    "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                  },
+                  "@types/react": {
+                    "from": "@types/react",
+                    "version": "19.2.7",
+                    "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                    "dependencies": {
+                      "csstype": {
+                        "from": "csstype",
+                        "version": "3.2.4",
+                        "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                      }
+                    }
+                  },
+                  "@radix-ui/react-use-callback-ref": {
+                    "from": "@radix-ui/react-use-callback-ref",
+                    "version": "1.1.1",
+                    "resolved": "https://registry.npmjs.org/@radix-ui/react-use-callback-ref/-/react-use-callback-ref-1.1.1.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/@radix-ui+react-use-callback-ref@1.1.1_@types+react@19.2.7_react@19.2.3/node_modules/@radix-ui/react-use-callback-ref",
+                    "dependencies": {
+                      "react": {
+                        "from": "react",
+                        "version": "19.2.3",
+                        "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                      },
+                      "@types/react": {
+                        "from": "@types/react",
+                        "version": "19.2.7",
+                        "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                        "dependencies": {
+                          "csstype": {
+                            "from": "csstype",
+                            "version": "3.2.4",
+                            "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                            "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "@radix-ui/react-primitive": {
+                "from": "@radix-ui/react-primitive",
+                "version": "2.1.3",
+                "resolved": "https://registry.npmjs.org/@radix-ui/react-primitive/-/react-primitive-2.1.3.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/@radix-ui+react-primitive@2.1.3_@types+react-dom@19.2.3_@types+react@19.2.7__@types+rea_5f3d28fea11cf58eed3830d0189b6e2d/node_modules/@radix-ui/react-primitive",
+                "dependencies": {
+                  "react": {
+                    "from": "react",
+                    "version": "19.2.3",
+                    "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                  },
+                  "react-dom": {
+                    "from": "react-dom",
+                    "version": "19.2.3",
+                    "resolved": "https://registry.npmjs.org/react-dom/-/react-dom-19.2.3.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/react-dom@19.2.3_react@19.2.3/node_modules/react-dom",
+                    "dependencies": {
+                      "react": {
+                        "from": "react",
+                        "version": "19.2.3",
+                        "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                      },
+                      "scheduler": {
+                        "from": "scheduler",
+                        "version": "0.27.0",
+                        "resolved": "https://registry.npmjs.org/scheduler/-/scheduler-0.27.0.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/scheduler@0.27.0/node_modules/scheduler"
+                      }
+                    }
+                  },
+                  "@types/react": {
+                    "from": "@types/react",
+                    "version": "19.2.7",
+                    "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                    "dependencies": {
+                      "csstype": {
+                        "from": "csstype",
+                        "version": "3.2.4",
+                        "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                      }
+                    }
+                  },
+                  "@types/react-dom": {
+                    "from": "@types/react-dom",
+                    "version": "19.2.3",
+                    "resolved": "https://registry.npmjs.org/@types/react-dom/-/react-dom-19.2.3.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/@types+react-dom@19.2.3_@types+react@19.2.7/node_modules/@types/react-dom",
+                    "dependencies": {
+                      "@types/react": {
+                        "from": "@types/react",
+                        "version": "19.2.7",
+                        "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                        "dependencies": {
+                          "csstype": {
+                            "from": "csstype",
+                            "version": "3.2.4",
+                            "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                            "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "@radix-ui/react-slot": {
+                    "from": "@radix-ui/react-slot",
+                    "version": "1.2.3",
+                    "resolved": "https://registry.npmjs.org/@radix-ui/react-slot/-/react-slot-1.2.3.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/@radix-ui+react-slot@1.2.3_@types+react@19.2.7_react@19.2.3/node_modules/@radix-ui/react-slot",
+                    "dependencies": {
+                      "react": {
+                        "from": "react",
+                        "version": "19.2.3",
+                        "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                      },
+                      "@types/react": {
+                        "from": "@types/react",
+                        "version": "19.2.7",
+                        "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                        "dependencies": {
+                          "csstype": {
+                            "from": "csstype",
+                            "version": "3.2.4",
+                            "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                            "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                          }
+                        }
+                      },
+                      "@radix-ui/react-compose-refs": {
+                        "from": "@radix-ui/react-compose-refs",
+                        "version": "1.1.2",
+                        "resolved": "https://registry.npmjs.org/@radix-ui/react-compose-refs/-/react-compose-refs-1.1.2.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/@radix-ui+react-compose-refs@1.1.2_@types+react@19.2.7_react@19.2.3/node_modules/@radix-ui/react-compose-refs",
+                        "dependencies": {
+                          "react": {
+                            "from": "react",
+                            "version": "19.2.3",
+                            "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                            "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                          },
+                          "@types/react": {
+                            "from": "@types/react",
+                            "version": "19.2.7",
+                            "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                            "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                            "dependencies": {
+                              "csstype": {
+                                "from": "csstype",
+                                "version": "3.2.4",
+                                "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                                "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "@radix-ui/react-focus-scope": {
+            "from": "@radix-ui/react-focus-scope",
+            "version": "1.1.7",
+            "resolved": "https://registry.npmjs.org/@radix-ui/react-focus-scope/-/react-focus-scope-1.1.7.tgz",
+            "path": "/workspace/web/node_modules/.pnpm/@radix-ui+react-focus-scope@1.1.7_@types+react-dom@19.2.3_@types+react@19.2.7__@types+r_4bc0a4f7a0f317379d2e6b46c577ea20/node_modules/@radix-ui/react-focus-scope",
+            "dependencies": {
+              "react": {
+                "from": "react",
+                "version": "19.2.3",
+                "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+              },
+              "react-dom": {
+                "from": "react-dom",
+                "version": "19.2.3",
+                "resolved": "https://registry.npmjs.org/react-dom/-/react-dom-19.2.3.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/react-dom@19.2.3_react@19.2.3/node_modules/react-dom",
+                "dependencies": {
+                  "react": {
+                    "from": "react",
+                    "version": "19.2.3",
+                    "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                  },
+                  "scheduler": {
+                    "from": "scheduler",
+                    "version": "0.27.0",
+                    "resolved": "https://registry.npmjs.org/scheduler/-/scheduler-0.27.0.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/scheduler@0.27.0/node_modules/scheduler"
+                  }
+                }
+              },
+              "@types/react": {
+                "from": "@types/react",
+                "version": "19.2.7",
+                "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                "dependencies": {
+                  "csstype": {
+                    "from": "csstype",
+                    "version": "3.2.4",
+                    "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                  }
+                }
+              },
+              "@radix-ui/react-compose-refs": {
+                "from": "@radix-ui/react-compose-refs",
+                "version": "1.1.2",
+                "resolved": "https://registry.npmjs.org/@radix-ui/react-compose-refs/-/react-compose-refs-1.1.2.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/@radix-ui+react-compose-refs@1.1.2_@types+react@19.2.7_react@19.2.3/node_modules/@radix-ui/react-compose-refs",
+                "dependencies": {
+                  "react": {
+                    "from": "react",
+                    "version": "19.2.3",
+                    "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                  },
+                  "@types/react": {
+                    "from": "@types/react",
+                    "version": "19.2.7",
+                    "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                    "dependencies": {
+                      "csstype": {
+                        "from": "csstype",
+                        "version": "3.2.4",
+                        "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                      }
+                    }
+                  }
+                }
+              },
+              "@radix-ui/react-use-callback-ref": {
+                "from": "@radix-ui/react-use-callback-ref",
+                "version": "1.1.1",
+                "resolved": "https://registry.npmjs.org/@radix-ui/react-use-callback-ref/-/react-use-callback-ref-1.1.1.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/@radix-ui+react-use-callback-ref@1.1.1_@types+react@19.2.7_react@19.2.3/node_modules/@radix-ui/react-use-callback-ref",
+                "dependencies": {
+                  "react": {
+                    "from": "react",
+                    "version": "19.2.3",
+                    "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                  },
+                  "@types/react": {
+                    "from": "@types/react",
+                    "version": "19.2.7",
+                    "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                    "dependencies": {
+                      "csstype": {
+                        "from": "csstype",
+                        "version": "3.2.4",
+                        "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                      }
+                    }
+                  }
+                }
+              },
+              "@types/react-dom": {
+                "from": "@types/react-dom",
+                "version": "19.2.3",
+                "resolved": "https://registry.npmjs.org/@types/react-dom/-/react-dom-19.2.3.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/@types+react-dom@19.2.3_@types+react@19.2.7/node_modules/@types/react-dom",
+                "dependencies": {
+                  "@types/react": {
+                    "from": "@types/react",
+                    "version": "19.2.7",
+                    "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                    "dependencies": {
+                      "csstype": {
+                        "from": "csstype",
+                        "version": "3.2.4",
+                        "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                      }
+                    }
+                  }
+                }
+              },
+              "@radix-ui/react-primitive": {
+                "from": "@radix-ui/react-primitive",
+                "version": "2.1.3",
+                "resolved": "https://registry.npmjs.org/@radix-ui/react-primitive/-/react-primitive-2.1.3.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/@radix-ui+react-primitive@2.1.3_@types+react-dom@19.2.3_@types+react@19.2.7__@types+rea_5f3d28fea11cf58eed3830d0189b6e2d/node_modules/@radix-ui/react-primitive",
+                "dependencies": {
+                  "react": {
+                    "from": "react",
+                    "version": "19.2.3",
+                    "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                  },
+                  "react-dom": {
+                    "from": "react-dom",
+                    "version": "19.2.3",
+                    "resolved": "https://registry.npmjs.org/react-dom/-/react-dom-19.2.3.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/react-dom@19.2.3_react@19.2.3/node_modules/react-dom",
+                    "dependencies": {
+                      "react": {
+                        "from": "react",
+                        "version": "19.2.3",
+                        "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                      },
+                      "scheduler": {
+                        "from": "scheduler",
+                        "version": "0.27.0",
+                        "resolved": "https://registry.npmjs.org/scheduler/-/scheduler-0.27.0.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/scheduler@0.27.0/node_modules/scheduler"
+                      }
+                    }
+                  },
+                  "@types/react": {
+                    "from": "@types/react",
+                    "version": "19.2.7",
+                    "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                    "dependencies": {
+                      "csstype": {
+                        "from": "csstype",
+                        "version": "3.2.4",
+                        "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                      }
+                    }
+                  },
+                  "@types/react-dom": {
+                    "from": "@types/react-dom",
+                    "version": "19.2.3",
+                    "resolved": "https://registry.npmjs.org/@types/react-dom/-/react-dom-19.2.3.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/@types+react-dom@19.2.3_@types+react@19.2.7/node_modules/@types/react-dom",
+                    "dependencies": {
+                      "@types/react": {
+                        "from": "@types/react",
+                        "version": "19.2.7",
+                        "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                        "dependencies": {
+                          "csstype": {
+                            "from": "csstype",
+                            "version": "3.2.4",
+                            "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                            "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "@radix-ui/react-slot": {
+                    "from": "@radix-ui/react-slot",
+                    "version": "1.2.3",
+                    "resolved": "https://registry.npmjs.org/@radix-ui/react-slot/-/react-slot-1.2.3.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/@radix-ui+react-slot@1.2.3_@types+react@19.2.7_react@19.2.3/node_modules/@radix-ui/react-slot",
+                    "dependencies": {
+                      "react": {
+                        "from": "react",
+                        "version": "19.2.3",
+                        "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                      },
+                      "@types/react": {
+                        "from": "@types/react",
+                        "version": "19.2.7",
+                        "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                        "dependencies": {
+                          "csstype": {
+                            "from": "csstype",
+                            "version": "3.2.4",
+                            "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                            "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                          }
+                        }
+                      },
+                      "@radix-ui/react-compose-refs": {
+                        "from": "@radix-ui/react-compose-refs",
+                        "version": "1.1.2",
+                        "resolved": "https://registry.npmjs.org/@radix-ui/react-compose-refs/-/react-compose-refs-1.1.2.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/@radix-ui+react-compose-refs@1.1.2_@types+react@19.2.7_react@19.2.3/node_modules/@radix-ui/react-compose-refs",
+                        "dependencies": {
+                          "react": {
+                            "from": "react",
+                            "version": "19.2.3",
+                            "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                            "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                          },
+                          "@types/react": {
+                            "from": "@types/react",
+                            "version": "19.2.7",
+                            "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                            "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                            "dependencies": {
+                              "csstype": {
+                                "from": "csstype",
+                                "version": "3.2.4",
+                                "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                                "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "@radix-ui/react-portal": {
+            "from": "@radix-ui/react-portal",
+            "version": "1.1.9",
+            "resolved": "https://registry.npmjs.org/@radix-ui/react-portal/-/react-portal-1.1.9.tgz",
+            "path": "/workspace/web/node_modules/.pnpm/@radix-ui+react-portal@1.1.9_@types+react-dom@19.2.3_@types+react@19.2.7__@types+react@_7645cc20debbdc3166db2ed8e9fd2af5/node_modules/@radix-ui/react-portal",
+            "dependencies": {
+              "react": {
+                "from": "react",
+                "version": "19.2.3",
+                "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+              },
+              "react-dom": {
+                "from": "react-dom",
+                "version": "19.2.3",
+                "resolved": "https://registry.npmjs.org/react-dom/-/react-dom-19.2.3.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/react-dom@19.2.3_react@19.2.3/node_modules/react-dom",
+                "dependencies": {
+                  "react": {
+                    "from": "react",
+                    "version": "19.2.3",
+                    "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                  },
+                  "scheduler": {
+                    "from": "scheduler",
+                    "version": "0.27.0",
+                    "resolved": "https://registry.npmjs.org/scheduler/-/scheduler-0.27.0.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/scheduler@0.27.0/node_modules/scheduler"
+                  }
+                }
+              },
+              "@types/react": {
+                "from": "@types/react",
+                "version": "19.2.7",
+                "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                "dependencies": {
+                  "csstype": {
+                    "from": "csstype",
+                    "version": "3.2.4",
+                    "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                  }
+                }
+              },
+              "@radix-ui/react-use-layout-effect": {
+                "from": "@radix-ui/react-use-layout-effect",
+                "version": "1.1.1",
+                "resolved": "https://registry.npmjs.org/@radix-ui/react-use-layout-effect/-/react-use-layout-effect-1.1.1.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/@radix-ui+react-use-layout-effect@1.1.1_@types+react@19.2.7_react@19.2.3/node_modules/@radix-ui/react-use-layout-effect",
+                "dependencies": {
+                  "react": {
+                    "from": "react",
+                    "version": "19.2.3",
+                    "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                  },
+                  "@types/react": {
+                    "from": "@types/react",
+                    "version": "19.2.7",
+                    "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                    "dependencies": {
+                      "csstype": {
+                        "from": "csstype",
+                        "version": "3.2.4",
+                        "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                      }
+                    }
+                  }
+                }
+              },
+              "@types/react-dom": {
+                "from": "@types/react-dom",
+                "version": "19.2.3",
+                "resolved": "https://registry.npmjs.org/@types/react-dom/-/react-dom-19.2.3.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/@types+react-dom@19.2.3_@types+react@19.2.7/node_modules/@types/react-dom",
+                "dependencies": {
+                  "@types/react": {
+                    "from": "@types/react",
+                    "version": "19.2.7",
+                    "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                    "dependencies": {
+                      "csstype": {
+                        "from": "csstype",
+                        "version": "3.2.4",
+                        "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                      }
+                    }
+                  }
+                }
+              },
+              "@radix-ui/react-primitive": {
+                "from": "@radix-ui/react-primitive",
+                "version": "2.1.3",
+                "resolved": "https://registry.npmjs.org/@radix-ui/react-primitive/-/react-primitive-2.1.3.tgz",
+                "path": "/workspace/web/node_modules/.pnpm/@radix-ui+react-primitive@2.1.3_@types+react-dom@19.2.3_@types+react@19.2.7__@types+rea_5f3d28fea11cf58eed3830d0189b6e2d/node_modules/@radix-ui/react-primitive",
+                "dependencies": {
+                  "react": {
+                    "from": "react",
+                    "version": "19.2.3",
+                    "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                  },
+                  "react-dom": {
+                    "from": "react-dom",
+                    "version": "19.2.3",
+                    "resolved": "https://registry.npmjs.org/react-dom/-/react-dom-19.2.3.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/react-dom@19.2.3_react@19.2.3/node_modules/react-dom",
+                    "dependencies": {
+                      "react": {
+                        "from": "react",
+                        "version": "19.2.3",
+                        "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                      },
+                      "scheduler": {
+                        "from": "scheduler",
+                        "version": "0.27.0",
+                        "resolved": "https://registry.npmjs.org/scheduler/-/scheduler-0.27.0.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/scheduler@0.27.0/node_modules/scheduler"
+                      }
+                    }
+                  },
+                  "@types/react": {
+                    "from": "@types/react",
+                    "version": "19.2.7",
+                    "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                    "dependencies": {
+                      "csstype": {
+                        "from": "csstype",
+                        "version": "3.2.4",
+                        "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                      }
+                    }
+                  },
+                  "@types/react-dom": {
+                    "from": "@types/react-dom",
+                    "version": "19.2.3",
+                    "resolved": "https://registry.npmjs.org/@types/react-dom/-/react-dom-19.2.3.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/@types+react-dom@19.2.3_@types+react@19.2.7/node_modules/@types/react-dom",
+                    "dependencies": {
+                      "@types/react": {
+                        "from": "@types/react",
+                        "version": "19.2.7",
+                        "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                        "dependencies": {
+                          "csstype": {
+                            "from": "csstype",
+                            "version": "3.2.4",
+                            "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                            "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "@radix-ui/react-slot": {
+                    "from": "@radix-ui/react-slot",
+                    "version": "1.2.3",
+                    "resolved": "https://registry.npmjs.org/@radix-ui/react-slot/-/react-slot-1.2.3.tgz",
+                    "path": "/workspace/web/node_modules/.pnpm/@radix-ui+react-slot@1.2.3_@types+react@19.2.7_react@19.2.3/node_modules/@radix-ui/react-slot",
+                    "dependencies": {
+                      "react": {
+                        "from": "react",
+                        "version": "19.2.3",
+                        "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                      },
+                      "@types/react": {
+                        "from": "@types/react",
+                        "version": "19.2.7",
+                        "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                        "dependencies": {
+                          "csstype": {
+                            "from": "csstype",
+                            "version": "3.2.4",
+                            "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                            "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                          }
+                        }
+                      },
+                      "@radix-ui/react-compose-refs": {
+                        "from": "@radix-ui/react-compose-refs",
+                        "version": "1.1.2",
+                        "resolved": "https://registry.npmjs.org/@radix-ui/react-compose-refs/-/react-compose-refs-1.1.2.tgz",
+                        "path": "/workspace/web/node_modules/.pnpm/@radix-ui+react-compose-refs@1.1.2_@types+react@19.2.7_react@19.2.3/node_modules/@radix-ui/react-compose-refs",
+                        "dependencies": {
+                          "react": {
+                            "from": "react",
+                            "version": "19.2.3",
+                            "resolved": "https://registry.npmjs.org/react/-/react-19.2.3.tgz",
+                            "path": "/workspace/web/node_modules/.pnpm/react@19.2.3/node_modules/react"
+                          },
+                          "@types/react": {
+                            "from": "@types/react",
+                            "version": "19.2.7",
+                            "resolved": "https://registry.npmjs.org/@types/react/-/react-19.2.7.tgz",
+                            "path": "/workspace/web/node_modules/.pnpm/@types+react@19.2.7/node_modules/@types/react",
+                            "dependencies": {
+                              "csstype": {
+                                "from": "csstype",
+                                "version": "3.2.4",
+                                "resolved": "https://registry.npmjs.org/csstype/-/csstype-3.2.4.tgz",
+                                "path": "/workspace/web/node_modules/.pnpm/csstype@3.2.4/node_modules/csstype"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+]

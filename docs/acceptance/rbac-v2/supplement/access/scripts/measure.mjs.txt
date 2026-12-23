@@ -1,0 +1,90 @@
+import {send,login,rows,check,run} from '/checks/http.mjs'
+import {request,role,grant,state,draft,selected,subject,userAction,seed,revision,preview} from '/checks/access.mjs'
+import {appendFileSync} from 'node:fs'
+const report=detail=>appendFileSync('/evidence/result.ndjson',JSON.stringify({at:new Date(),...detail})+'\n')
+const get=(a,path,status=200)=>send('GET',path,undefined,a,{},status)
+const read=userAction("read")
+const mode=process.argv[2]
+await run(async()=>{
+const a=await login()
+if(mode==='setup'){
+ const [x,y,z,target,u,v]=await seed(6,"check")
+ const r=await role(a,"保留角色",[read])
+ const plan=draft(r,[selected('read',[target])])
+ const keep=await grant(a,subject(x),plan)
+ const gone=await state(a,await grant(a,subject(y),plan),"Revoke")
+ const expired=await grant(a,subject(z),{...plan,validUntil:new Date(Date.now()+3000).toISOString()})
+ check(!keep.validUntil,'open end')
+ report({case:"B12",keep:keep.id,gone:gone.id,expired:expired.id,target})
+ const b=await login("check002")
+ const address="/scope-definitions/identity.user.by_id/"
+ const params={scopeVersion:1,permissionCode:read,intent:'INTENT_CREATE'}
+ const options=(actor,p,code)=>get(actor,address+'options?'+new URLSearchParams(p),code)
+ const validate=(actor,p,code)=>send('POST',address+'validate',{parameters:{identifierList:{values:[x]}},...p},actor,{},code)
+ const inspect=(actor,p,code)=>send('POST','/authorization/inspect',{subject:subject(x),permissionCode:read,targetRef:{domain:"identity.user",id:target},...p},actor,{},code)
+ await validate(a,params,200)
+ for(const i of [1,2]){
+  const result=await options(a,{...params,pageSize:2,page:i,keyword:'check'},200)
+  report({case:'CT09',page:i,total:result.value.total,ids:result.value.options.map(o=>o.value)})
+ }
+ await options(b,params,403)
+ await validate(b,params,403)
+ for(const intent of ['INTENT_BAD','INTENT_UNSPECIFIED']){
+  await options(a,{...params,intent},400)
+  await validate(a,{...params,intent},400)
+ }
+ for(const [field,value] of Object.entries({targetFacts:"fake",hiddenId:y,script:"<script>test</script>",query:"select * from users",oversize:'字'.repeat(320)})){
+  const result=await Promise.all([options(a,{...params,[field]:value},400),validate(a,{...params,[field]:value},400),inspect(a,{[field]:value},400)])
+  report({case:"CT10",field,results:result.map(({request,status,error})=>({request,status,error}))})
+ }
+ for(const length of [1,256]){
+  const reason='复'.repeat(length)
+  const [first,second,third]=await seed(3,'m'+length+'v')
+  const call=async(name,method,path,id,payload)=>{
+    const rejected=[]
+    const before=await revision()
+    for(const bad of ['   ','复'.repeat(257)]){
+      const invalid={...payload,reason:bad}
+      const pre=await preview(a,name,id,invalid,400)
+      const write=await send(method,path,{...invalid,previewToken:'x'.repeat(43)},a,{},[400,409])
+      rejected.push([pre.status,pre.error,write.status,write.error])
+    }
+    check(before===await revision(),"bad input wrote state")
+    const change={...payload,reason}
+    const pre=await preview(a,name,id,change)
+    const ok=await send(method,path,{...change,previewToken:pre.value.preview.previewToken},a)
+    const audit=await rows("select action,result,char_length(reason) as len,version_before,version_after from authorization_audits where request_id=$1",[ok.request])
+    report({case:'GR05',name,length,rejected,before,after:await revision(),status:ok.status,request:ok.request,client:ok.client,audit})
+    check(audit.some(r=>r.len===length&&r.result==='SUCCESS'),"audit "+name)
+    return ok.value
+  }
+  await call("CreateUser","POST","/users","",{username:"extraadmin"+length,displayName:"管理样本",initialIdentity:"INITIAL_IDENTITY_ADMIN"})
+  await call("SetPlatformAdmin","PUT","/users/"+third+"/platform-admin",third,{expectedVersion:"1",enabled:true})
+  let fresh=(await send("POST","/roles",{name:"校验角色"+length},a)).value.role
+  const rp='/roles/'+fresh.id+'/'
+  fresh=(await call("SetRolePermissions","PUT",rp+"permissions",fresh.id,{expectedVersion:fresh.version,permissionCodes:[read]})).role
+  for(const action of ['disable','enable','disable','delete']){
+   const value=await call(action[0].toUpperCase()+action.slice(1)+"Role","POST",rp+action,fresh.id,{expectedVersion:fresh.version})
+   if(value.role)fresh=value.role
+  }
+  let g=(await call("CreateGrant","POST","/grants","",{subject:subject(first),draft:plan})).grant
+  const gid=g.id, gp='/grants/'+gid
+  g=(await call("ReplaceGrant","PUT",gp,gid,{expectedVersion:g.version,draft:draft(r,[selected('read',[u])],{validFrom:g.validFrom})})).grant
+  for(const action of ['suspend','resume','revoke']){
+    check(g.id===gid&&!g.validUntil,"stable ID and unbounded")
+    g=(await call(action[0].toUpperCase()+action.slice(1)+"Grant","POST",gp+"/"+action,gid,{expectedVersion:g.version})).grant
+  }
+  const {grants}=await call("BatchCreateGrants","POST","/grants/batch","",{subjects:[subject(second)],draft:plan})
+  await call("BatchRevokeGrants","POST","/grants/batch-revoke","",{items:grants.map(g=>({id:g.id,expectedVersion:g.version}))})
+ }
+}
+if(mode.startsWith('check')){
+ const target=(await rows("select id from users where username='check004'"))[0].id
+ for(const [name,status] of [['check001',200],['check002',403],['check003',403]]){
+ const s=await login(name)
+ const response=await get(s,'/users',status)
+ if(status===200)check(response.value.total==='1'&&response.value.users[0].id===target,"only permitted ID")
+ report({case:"B12",mode,name,status:response.status,request:response.request,ids:response.value.users?.map(x=>x.id),error:response.error})
+ }
+}
+})

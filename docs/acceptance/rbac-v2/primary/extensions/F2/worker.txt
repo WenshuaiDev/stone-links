@@ -1,0 +1,11 @@
+ Container slcheck-1797937442-84555-other-server-run-2d4f84841fb3 Creating
+ Container slcheck-1797937442-84555-other-server-run-2d4f84841fb3 Created
+sample_b queued discarded within 112.750916ms, subsequent download refused
+sample_b reading discarded within 118.477417ms, subsequent download refused
+sample_b generated discarded within 73.881125ms, subsequent download refused
+sample_b download discarded within 109.803417ms, subsequent download refused
+sample_b send discarded within 116.324208ms, subsequent download refused
+sample_b idle discarded within 4.041559377s, subsequent download refused
+sample_b expired discarded within 2.274889918s, subsequent download refused
+sample_b facts discarded within 73.486708ms, subsequent download refused
+sample_b disabled discarded within 115.804ms, subsequent download refused

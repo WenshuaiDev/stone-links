@@ -1,0 +1,176 @@
+?   	stone-links/server/cmd/server	[no test files]
+?   	stone-links/server/gen/common/v1	[no test files]
+?   	stone-links/server/gen/identity/v2	[no test files]
+?   	stone-links/server/internal/app	[no test files]
+?   	stone-links/server/internal/middleware	[no test files]
+?   	stone-links/server/internal/modules/identity	[no test files]
+?   	stone-links/server/internal/modules/identity/adapter/inbound/cli	[no test files]
+=== RUN   TestCT02ExhaustivePolicies
+    bind_test.go:48: CT02 44 RPCs, 5 invalid registries each
+--- PASS: TestCT02ExhaustivePolicies (0.02s)
+=== RUN   TestCT05CT06NestedInput
+--- PASS: TestCT05CT06NestedInput (0.00s)
+PASS
+ok  	stone-links/server/internal/modules/identity/adapter/inbound/http	1.042s
+=== RUN   TestArgon2idSaltsAndQueue
+--- PASS: TestArgon2idSaltsAndQueue (1.84s)
+PASS
+ok  	stone-links/server/internal/modules/identity/adapter/outbound/password	2.862s
+?   	stone-links/server/internal/modules/identity/adapter/outbound/postgres	[no test files]
+?   	stone-links/server/internal/modules/identity/adapter/outbound/redis	[no test files]
+=== RUN   TestG05S11PrincipalAndClock
+--- PASS: TestG05S11PrincipalAndClock (0.00s)
+=== RUN   TestPlaceholderAndInternalFailureRelease
+--- PASS: TestPlaceholderAndInternalFailureRelease (0.00s)
+PASS
+ok  	stone-links/server/internal/modules/identity/application	1.020s
+=== RUN   TestCT08SC03TypedParameters
+=== RUN   TestCT08SC03TypedParameters/NONE
+=== RUN   TestCT08SC03TypedParameters/IDENTIFIER
+=== RUN   TestCT08SC03TypedParameters/IDENTIFIER_LIST
+=== RUN   TestCT08SC03TypedParameters/STRING
+=== RUN   TestCT08SC03TypedParameters/STRING_LIST
+=== RUN   TestCT08SC03TypedParameters/NUMBER
+=== RUN   TestCT08SC03TypedParameters/NUMBER_RANGE
+=== RUN   TestCT08SC03TypedParameters/BOOLEAN
+=== RUN   TestCT08SC03TypedParameters/ENUM
+=== RUN   TestCT08SC03TypedParameters/ENUM_LIST
+=== RUN   TestCT08SC03TypedParameters/TIME_RANGE
+--- PASS: TestCT08SC03TypedParameters (0.00s)
+    --- PASS: TestCT08SC03TypedParameters/NONE (0.00s)
+    --- PASS: TestCT08SC03TypedParameters/IDENTIFIER (0.00s)
+    --- PASS: TestCT08SC03TypedParameters/IDENTIFIER_LIST (0.00s)
+    --- PASS: TestCT08SC03TypedParameters/STRING (0.00s)
+    --- PASS: TestCT08SC03TypedParameters/STRING_LIST (0.00s)
+    --- PASS: TestCT08SC03TypedParameters/NUMBER (0.00s)
+    --- PASS: TestCT08SC03TypedParameters/NUMBER_RANGE (0.00s)
+    --- PASS: TestCT08SC03TypedParameters/BOOLEAN (0.00s)
+    --- PASS: TestCT08SC03TypedParameters/ENUM (0.00s)
+    --- PASS: TestCT08SC03TypedParameters/ENUM_LIST (0.00s)
+    --- PASS: TestCT08SC03TypedParameters/TIME_RANGE (0.00s)
+=== RUN   TestCT07SC02Registry
+=== RUN   TestCT07SC02Registry/invalid_decimal_bounds
+=== RUN   TestCT07SC02Registry/unknown_editor
+=== RUN   TestCT07SC02Registry/duplicate
+=== RUN   TestCT07SC02Registry/reserved
+=== RUN   TestCT07SC02Registry/length
+=== RUN   TestCT07SC02Registry/unknown
+=== RUN   TestCT07SC02Registry/no_filter
+=== RUN   TestCT07SC02Registry/no_validator
+=== RUN   TestCT07SC02Registry/no_handler
+=== RUN   TestCT07SC02Registry/unknown_version
+=== RUN   TestCT07SC02Registry/editor_type_mismatch
+=== RUN   TestCT07SC02Registry/cycle
+=== RUN   TestCT07SC02Registry/invalid_bounds
+--- PASS: TestCT07SC02Registry (0.01s)
+    --- PASS: TestCT07SC02Registry/invalid_decimal_bounds (0.00s)
+    --- PASS: TestCT07SC02Registry/unknown_editor (0.00s)
+    --- PASS: TestCT07SC02Registry/duplicate (0.00s)
+    --- PASS: TestCT07SC02Registry/reserved (0.00s)
+    --- PASS: TestCT07SC02Registry/length (0.00s)
+    --- PASS: TestCT07SC02Registry/unknown (0.00s)
+    --- PASS: TestCT07SC02Registry/no_filter (0.00s)
+    --- PASS: TestCT07SC02Registry/no_validator (0.00s)
+    --- PASS: TestCT07SC02Registry/no_handler (0.00s)
+    --- PASS: TestCT07SC02Registry/unknown_version (0.00s)
+    --- PASS: TestCT07SC02Registry/editor_type_mismatch (0.00s)
+    --- PASS: TestCT07SC02Registry/cycle (0.00s)
+    --- PASS: TestCT07SC02Registry/invalid_bounds (0.00s)
+=== RUN   TestSC05SC06SC07SameGrantAndDependencies
+--- PASS: TestSC05SC06SC07SameGrantAndDependencies (0.00s)
+=== RUN   TestFields
+--- PASS: TestFields (0.00s)
+=== RUN   TestVersionAndLastAdmin
+--- PASS: TestVersionAndLastAdmin (0.00s)
+=== RUN   TestPasswordRules
+--- PASS: TestPasswordRules (0.00s)
+=== RUN   TestDisplayNameVisibility
+--- PASS: TestDisplayNameVisibility (0.00s)
+PASS
+ok  	stone-links/server/internal/modules/identity/domain	1.030s
+?   	stone-links/server/internal/modules/identity/port/inbound	[no test files]
+=== RUN   TestXC12Checkpoints
+=== RUN   TestXC12Checkpoints/READ
+=== RUN   TestXC12Checkpoints/COMPLETE
+=== RUN   TestXC12Checkpoints/DOWNLOAD
+=== RUN   TestXC12Checkpoints/SEND
+=== RUN   TestXC12Checkpoints/IDLE
+=== RUN   TestXC12Checkpoints/SUBSCRIBE
+--- PASS: TestXC12Checkpoints (0.00s)
+    --- PASS: TestXC12Checkpoints/READ (0.00s)
+    --- PASS: TestXC12Checkpoints/COMPLETE (0.00s)
+    --- PASS: TestXC12Checkpoints/DOWNLOAD (0.00s)
+    --- PASS: TestXC12Checkpoints/SEND (0.00s)
+    --- PASS: TestXC12Checkpoints/IDLE (0.00s)
+    --- PASS: TestXC12Checkpoints/SUBSCRIBE (0.00s)
+PASS
+ok  	stone-links/server/internal/modules/identity/port/inbound/delivery	1.015s
+?   	stone-links/server/internal/modules/identity/port/outbound	[no test files]
+?   	stone-links/server/internal/platform/cache	[no test files]
+=== RUN   TestG02DefaultsAndNegativeControls
+=== RUN   TestG02DefaultsAndNegativeControls/TRUSTED_PROXY
+=== RUN   TestG02DefaultsAndNegativeControls/DIGEST_KEY_FILE
+=== RUN   TestG02DefaultsAndNegativeControls/DENY_LIST
+=== RUN   TestG02DefaultsAndNegativeControls/TOKEN_TTL
+=== RUN   TestG02DefaultsAndNegativeControls/HASH_CONCURRENCY
+=== RUN   TestG02DefaultsAndNegativeControls/SITE_ORIGIN
+=== RUN   TestG02DefaultsAndNegativeControls/LOCAL_HTTP
+=== RUN   TestG02DefaultsAndNegativeControls/SESSION_IDLE
+=== RUN   TestG02DefaultsAndNegativeControls/SESSION_ABSOLUTE
+=== RUN   TestG02DefaultsAndNegativeControls/IP_LIMIT
+=== RUN   TestG02DefaultsAndNegativeControls/DB_POOL
+=== RUN   TestG02DefaultsAndNegativeControls/REDIS_TIMEOUT
+--- PASS: TestG02DefaultsAndNegativeControls (0.01s)
+    --- PASS: TestG02DefaultsAndNegativeControls/TRUSTED_PROXY (0.00s)
+    --- PASS: TestG02DefaultsAndNegativeControls/DIGEST_KEY_FILE (0.00s)
+    --- PASS: TestG02DefaultsAndNegativeControls/DENY_LIST (0.00s)
+    --- PASS: TestG02DefaultsAndNegativeControls/TOKEN_TTL (0.00s)
+    --- PASS: TestG02DefaultsAndNegativeControls/HASH_CONCURRENCY (0.00s)
+    --- PASS: TestG02DefaultsAndNegativeControls/SITE_ORIGIN (0.00s)
+    --- PASS: TestG02DefaultsAndNegativeControls/LOCAL_HTTP (0.00s)
+    --- PASS: TestG02DefaultsAndNegativeControls/SESSION_IDLE (0.00s)
+    --- PASS: TestG02DefaultsAndNegativeControls/SESSION_ABSOLUTE (0.00s)
+    --- PASS: TestG02DefaultsAndNegativeControls/IP_LIMIT (0.00s)
+    --- PASS: TestG02DefaultsAndNegativeControls/DB_POOL (0.00s)
+    --- PASS: TestG02DefaultsAndNegativeControls/REDIS_TIMEOUT (0.00s)
+PASS
+ok  	stone-links/server/internal/platform/config	1.027s
+?   	stone-links/server/internal/platform/database	[no test files]
+?   	stone-links/server/internal/platform/logging	[no test files]
+?   	stone-links/server/migrations	[no test files]
+=== RUN   TestC02C03C04C09HTTP
+--- PASS: TestC02C03C04C09HTTP (0.01s)
+=== RUN   TestNoAnonymousProxySpoof
+--- PASS: TestNoAnonymousProxySpoof (0.00s)
+=== RUN   TestCT04V2BudgetsAndLegacyRoutes
+--- PASS: TestCT04V2BudgetsAndLegacyRoutes (0.06s)
+PASS
+ok  	stone-links/server/tests/api	1.098s
+=== RUN   TestG05ModuleBoundaries
+    dependencies_test.go:126: build tags="" rejected [stone-links/server/internal/modules/example -> stone-links/server/internal/modules/identity/adapter/outbound/postgres stone-links/server/internal/modules/identity/application -> stone-links/server/gen/identity/v2 stone-links/server/internal/modules/identity/domain -> gorm.io/gorm stone-links/server/internal/modules/identity/port/inbound -> github.com/redis/go-redis/v9]
+    dependencies_test.go:126: build tags="integration" rejected [stone-links/server/internal/modules/example -> stone-links/server/internal/modules/identity/adapter/outbound/postgres stone-links/server/internal/modules/identity/application -> stone-links/server/gen/identity/v2 stone-links/server/internal/modules/identity/domain -> gorm.io/gorm stone-links/server/internal/modules/identity/port/inbound -> github.com/redis/go-redis/v9]
+--- PASS: TestG05ModuleBoundaries (0.61s)
+PASS
+ok  	stone-links/server/tests/architecture	1.623s
+sha256:d5d177db98d1144695f4138a537e8b82b189c1c6d0b9b88e81c5b8d8fcef774b
+
+> stone-links-web@1.0.0 test /workspace/web
+> vitest run tests/unit
+
+
+ RUN  v4.0.16 /workspace/web
+
+ ✓ tests/unit/client.test.ts (5 tests) 34ms
+ ✓ tests/unit/brand.test.tsx (3 tests) 140ms
+ ✓ tests/unit/validation.test.ts (7 tests) 9ms
+ ✓ tests/unit/architecture.test.ts (2 tests) 272ms
+ ✓ tests/unit/session.test.ts (3 tests) 23ms
+ ✓ tests/unit/component.test.tsx (1 test) 132ms
+ ✓ tests/unit/access.test.ts (7 tests) 24ms
+ ✓ tests/unit/review.test.tsx (2 tests) 285ms
+
+ Test Files  8 passed (8)
+      Tests  30 passed (30)
+   Start at  10:57:03
+   Duration  1.41s (transform 2.22s, setup 0ms, import 4.64s, tests 920ms, environment 1.50s)
+

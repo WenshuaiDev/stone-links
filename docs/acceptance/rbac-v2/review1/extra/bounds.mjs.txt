@@ -1,0 +1,105 @@
+import {randomUUID} from "node:crypto"
+import {appendFileSync} from "node:fs"
+import {send,rows,run,login,check} from "/checks/http.mjs"
+import {subject,userAction,scope,binding,selected,draft,preview,commit,role,config,grant,state,revision,seed,member,request} from "/checks/access.mjs"
+const rec=(cases,label,actual)=>appendFileSync("/evidence/reviewer.ndjson",JSON.stringify({cases,label,actual})+"\n")
+const get=(s,path,status=200)=>send("GET",path,undefined,s,{},status)
+const read=userAction("read"),edit=userAction("update"),reason="独立验收"
+const idsort=(a,b)=>b.localeCompare(a)
+const snapshot=async()=> (await rows(`SELECT
+ (SELECT count(*) FROM users) as accounts,
+ (SELECT sum(version)||':'||sum(auth_version) FROM users) AS user_versions,
+ (SELECT count(*) FROM grants) AS grants,
+ (SELECT coalesce(sum(version),0) FROM grants) AS grant_versions,
+ (SELECT coalesce(sum(version),0) FROM roles) AS role_versions,
+ (SELECT count(*) FROM password_tokens) AS credentials,
+ (SELECT count(*) FROM audit_logs WHERE result='SUCCESS' AND action NOT IN ('GetRolePermissions','GetGrant','InspectAccess','GetEffectivePermissions')) AS successful,
+ (SELECT revision FROM authorization_state) AS revision`))[0]
+const same=(a,b,m)=>check(JSON.stringify(a)===JSON.stringify(b),m)
+const op=async(actor,name,id,args)=>{
+ let before=await snapshot()
+ const x=await preview(actor,name,id,args)
+ same(before,await snapshot(),"R39 unexpectedly mutated state")
+ return x
+}
+await run(async()=>{
+ const admin=await login()
+ const users=await seed(56,"review")
+ const [lin,bai,d,e,f,t]=users.slice(45)
+ const a=await login("review046"),b=await login("review047")
+ const u=users.slice(0,45),receiver=subject(lin)
+ const grantPlan=(r,x)=>draft(r,[selected("read",x)])
+ const rr=await role(admin,"只读",[read])
+ const rw=await role(admin,"维护",[read,edit])
+ const g1=await grant(admin,receiver,draft(rw,[selected("read",u.slice(0,10)),selected("update",u.slice(0,10))]))
+ const g2=await grant(admin,receiver,grantPlan(rr,u.slice(10,30)))
+ const g3=await grant(admin,receiver,grantPlan(rr,[u[4]]))
+ const all=await get(admin,"/users?pageSize=100")
+ const visible=(await get(a,"/users?pageSize=50")).value
+ same(visible.users.map(x=>x.id),u.slice(0,30).sort(idsort),"S2 visibility")
+ same(visible.users.filter(x=>x.allowedActions.includes(edit)).map(x=>x.id),u.slice(0,10).sort(idsort),"S2 edit")
+ check(all.value.total==="57"&&all.value.users.length===57,"admin 57")
+ await get(b,"/users",403)
+ let decisions=[]
+ for(let i=0;i<u.length;i++){
+  const target=u[i]
+  const detail=await get(a,"/users/"+target,i<30?200:404)
+  if(i<30)check(detail.value.user.allowedActions.includes(edit)===(i<10),"detail eligibility")
+  for(const [permissionCode,limit] of [[read,30],[edit,10]]){
+   const inspect=await send("POST","/authorization/inspect",{subject:receiver,permissionCode,targetRef:{domain:"identity.user",id:target}},admin)
+   const expected=i<limit?"INSPECTION_DECISION_ALLOW":"INSPECTION_DECISION_DENY"
+   same(inspect.value.inspection.decision,expected,"simulation "+i+" "+permissionCode)
+   check(inspect.value.inspection.matchedSources.length===(i>=limit?0:i===4&&permissionCode===read?2:1),"sources")
+   decisions.push([target,detail.status,permissionCode,i<limit,inspect.request])
+  }
+ }
+ rec("US01 US10 AX02 AX03","S2 row-by-row",decisions)
+ const summaries=[]
+ for(const [name,id,args] of [
+  ["ReplaceGrant",g2.id,{expectedVersion:g2.version,draft:{...grantPlan(rr,u.slice(10,30)),validFrom:g2.validFrom,validUntil:new Date(Date.now()+7200000).toISOString()},reason}],
+  ["RevokeGrant",g1.id,{expectedVersion:g1.version,reason}],
+  ["RevokeGrant",g3.id,{expectedVersion:g3.version,reason}]]){
+    const response=await op(admin,name,id,args)
+    const {added,removed,warnings,affectedGrants,affectedSubjects}=response.value.preview
+    summaries.push({name,id,added,removed,warnings,affectedGrants,affectedSubjects,req:response.request})
+ }
+ rec("R39 AX07","only end time changed and overlapping sources",summaries)
+ const promoted=await commit(admin,"SetPlatformAdmin","PUT","/users/"+bai+"/platform-admin",bai,{expectedVersion:"1",enabled:true,reason})
+ const second=await login("review047")
+ const forNew={subject:subject(d),draft:grantPlan(rr,[u[0]]),reason}
+ const other=(await op(admin,"CreateGrant","",forNew)).value.preview
+ const old=await snapshot()
+ await send("POST","/grants",{...forNew,previewToken:other.previewToken},second,{},409,"PREVIEW_STALE")
+ same(old,await snapshot(),"stale actor")
+ rec("GR10","different qualified administrator",old)
+ const at=()=>new Date(Date.now()+3600000).toISOString()
+ const only=await grant(admin,subject(e),grantPlan(rr,[u[1]]))
+ const future=await grant(admin,subject(f),{...grantPlan(rr,[u[1]]),validFrom:at()})
+ const paused=await state(admin,only,"Suspend")
+ const oldT=await grant(admin,subject(t),grantPlan(rr,[u[1]]))
+ const revoked=await state(admin,oldT,"Revoke")
+ let inactive=await commit(admin,"DisableRole","POST","/roles/"+rr.id+"/disable",rr.id,{expectedVersion:rr.version,reason})
+ const disabled=inactive.value.role
+ const pr=await op(admin,"EnableRole",rr.id,{expectedVersion:disabled.version,reason})
+ check(pr.value.preview.affectedSubjects==="1"&&pr.value.preview.affectedGrants==="2","RL10 recovery counts")
+ let active=(await commit(admin,"EnableRole","POST","/roles/"+rr.id+"/enable",rr.id,{expectedVersion:disabled.version,reason})).value.role
+ const outcomes=[]
+ for(const g of [g2,g3,future,paused,revoked]){
+  const r=await get(admin,"/grants/"+g.id)
+  outcomes.push([r.value.grant.id,r.value.grant.effectiveState])
+ }
+ same(outcomes.map(x=>x[1]),["EFFECTIVE","EFFECTIVE","SCHEDULED","SUSPENDED","REVOKED"].map(x=>"EFFECTIVE_STATE_"+x),"RL10 grant states")
+ rec("RL10 GR09","reenable selection",outcomes)
+ const id=randomUUID()
+ let one=await send("POST","/roles",{name:"待核验角色一"},admin,{"X-Client-Request-Id":id})
+ const lookup=async(clientId)=>await get(admin,"/authorization/audits?category=AUDIT_CATEGORY_AUTHORIZATION&clientRequestId="+clientId)
+ const confirmed=await lookup(id)
+ check(confirmed.value.events.length===1&&confirmed.value.events[0].targetId===one.value.role.id&&confirmed.value.events[0].requestId===one.request,"unique")
+ const missing=await lookup(randomUUID())
+ check(missing.value.events.length===0,"absent")
+ let two=await send("POST","/roles",{name:"待核验角色二"},admin,{"X-Client-Request-Id":id})
+ const duplicate=await lookup(id)
+ check(duplicate.value.events.length===2,"multiple")
+ rec("AX12","review ledger",[id,one.request,two.request,confirmed.request,missing.request,duplicate.request,confirmed.value.total,missing.value.total,duplicate.value.total])
+ console.log("Independent HTTP and DB probes passed")
+})

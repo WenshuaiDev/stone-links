@@ -1,0 +1,36 @@
+#!/bin/sh
+set -eu
+: "${I:?isolated root}"
+export STONE_TAG=slrbacreview2-probes
+export STONE_DB=stone_test STONE_ENV=verify SITE_ORIGIN=https://web
+unset COMPOSE_FILE COMPOSE_PROFILES COMPOSE_PROJECT_NAME WEB_PORT LOCAL_HTTP LOG_LEVEL TRUSTED_PROXY
+unset VITE_SITE_NAME VITE_SITE_TITLE VITE_SITE_ICON VITE_SITE_BACKGROUND VITE_SITE_PRIMARY
+unset DEPLOY_FILE DEPLOY_PROJECT SITE_ID COOKIE_NAME
+unset SESSION_IDLE SESSION_ABSOLUTE TOKEN_TTL HASH_CONCURRENCY HASH_WAIT IP_WINDOW IP_LIMIT FAILURE_WINDOW FAILURE_LIMIT
+unset DB_POOL REDIS_POOL REDIS_TIMEOUT DB_LOCK_TIMEOUT API_TIMEOUT
+export EVIDENCE_DIR="$I/extra-results"
+cd "$I/source"
+. ./tools/stack.sh
+PROJECT="slcheck-$(date +%s)-$$-review"
+MODE=verify
+OVERLAY=deploy/check.yaml
+export INTEGRATION_INSTANCE="$PROJECT"
+echo "Independent probes $PROJECT"
+assert_fresh
+cleanup(){
+ rc=$?
+ trap - EXIT
+ compose --profile tests --profile maintenance down -v --remove-orphans || rc=1
+ exit "$rc"
+}
+trap cleanup EXIT
+trap 'exit 2' HUP INT TERM
+
+database_up
+
+bootstrap_fixture
+compose up -d --no-build server web
+ready
+
+compose run --rm -T --no-deps -v "$EVIDENCE_DIR:/evidence" -v "$I/extra:/extra:ro" browser node /extra/edge.mjs
+echo "Edge controls complete"

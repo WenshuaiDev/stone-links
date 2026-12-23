@@ -1,0 +1,5 @@
+{"method":"POST","route":"/api/v2/users"}
+{"method":"PATCH","route":"/api/v2/users/2260adac-f69c-456c-ac5f-37e7a43310ce"}
+{"method":"POST","route":"/api/v2/users/2260adac-f69c-456c-ac5f-37e7a43310ce/reset-password"}
+{"method":"POST","route":"/api/v2/users/2260adac-f69c-456c-ac5f-37e7a43310ce/revoke-sessions"}
+{"method":"POST","route":"/api/v2/auth/logout"}

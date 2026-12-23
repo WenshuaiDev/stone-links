@@ -1,0 +1,1 @@
+panic: refusing database or Redis with unexpected verification instance

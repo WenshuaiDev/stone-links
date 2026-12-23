@@ -1,0 +1,355 @@
+import { useRef, useState } from 'react'
+import { Link } from '@tanstack/react-router'
+import { ArrowLeft, CalendarClock, KeyRound, LockKeyhole, Plus } from 'lucide-react'
+import { issuers } from '@/app/extensions'
+import { api, notify, queryClient, useListDraft, usePrivateSession } from '@/app/session'
+import { Button, Panel } from '@/components/ui'
+import { DetailGrid, FormActions, PageHeader, Refresh } from '@/components/layout'
+import { captureFocus, DataList, Empty, FilterBar, Pagination, RecordActions, SelectionBar, usePageCorrection } from '@/components/list'
+import { Problem } from '@/components/Feedback'
+import { ChangeOperation } from '@/gen/identity/v1/authorization_pb'
+import { EffectiveState as State, GrantKind, GrantStatus, type Grant, type GrantSummary } from '@/gen/identity/v1/grant_pb'
+import { SubjectKind } from '@/gen/identity/v1/permission_pb'
+import { RoleStatus, RoleType, type Role } from '@/gen/identity/v1/role_pb'
+import { UserStatus, type User } from '@/gen/identity/v1/user_pb'
+import { ApiFailure, routes } from '@/lib/client'
+import { ErrorReason } from '@/gen/common/v1/error_pb'
+import { dateTime } from '@/lib/utils'
+import { keywordSchema } from '@/lib/validation'
+import { AuditTrail } from './Audits'
+import { BindingSummary } from './Bindings'
+import { OtherSources, useOtherSources } from './OtherSources'
+import { Reason, Review, validReason, type Draft } from './Review'
+import { DraftGuard, firstPage, hasDraft, Issue, Result, StateTag, useFilters, useRead, useRoles, useSubmission } from './Shared'
+import { instant, localTime } from './values'
+import { timestampFromDate } from '@bufbuild/protobuf/wkt'
+
+const labels: Record<State, string> = {
+  [State.UNSPECIFIED]: '未知', [State.EFFECTIVE]: '生效中', [State.INCOMPLETE]: '待补配',
+  [State.SCHEDULED]: '待生效', [State.INVALID_SCOPE]: '范围待修复', [State.REVOKED]: '已撤销',
+  [State.SUSPENDED]: '已暂停', [State.SUBJECT_UNAVAILABLE]: '主体不可用', [State.ROLE_UNAVAILABLE]: '角色不可用',
+  [State.EXPIRED]: '已过期',
+}
+
+function GrantState({ state }: { state: State }) {
+  const tone = state === State.EFFECTIVE ? 'green' : state === State.SCHEDULED ? 'blue'
+    : state === State.INCOMPLETE || state === State.INVALID_SCOPE ? 'amber' : 'gray'
+  return <StateTag tone={tone}>{labels[state]}</StateTag>
+}
+
+type Item = Grant | GrantSummary
+type Action = '暂停' | '恢复' | '撤销' | '批量撤销'
+const protectedItem = (item: Item, id: string) => item.kind !== GrantKind.CUSTOM ||
+  (item.subject?.kind === SubjectKind.USER && item.subject.id === id)
+function period(item: Item) {
+  return dateTime(item.validFrom) + ' 至 ' + (item.validUntil ? dateTime(item.validUntil) : '长期')
+}
+
+function ChangeSummary({ items }: { items: Item[] }) {
+  return <div className="my-4 max-h-60 space-y-3 overflow-y-auto break-all">{items.map(i => <div key={i.id} className="space-y-1 rounded-xl border p-3 text-sm">
+    <p>{i.subject?.label || i.subject?.id} · {i.subject?.issuer} · {i.role?.name} · {labels[i.effectiveState]}</p>
+    <p className="hint">授权 {i.id} · 版本 {String(i.version)}</p>
+    <p>有效期　{period(i)}（上海时间）</p>
+    {'bindings' in i ? <BindingSummary bindings={i.bindings} /> : <p>范围　{i.scopeSummary || '范围请查看授权详情'}</p>}
+  </div>)}</div>
+}
+
+function GrantAction({ items: initial, action, close, saved, restore }: {
+  items: Item[]; action: Action; close(): void; saved(): void; restore(): void
+}) {
+  const [reason, setReason] = useState('')
+  const [pending, setPending] = useState(false)
+  const [discard, confirmDiscard] = useState(false)
+  const [items, setItems] = useState(initial)
+  const [conflict, setConflict] = useState(false)
+  const latest = useSubmission()
+  const item = items[0]!
+  const cancel = () => reason ? confirmDiscard(true) : close()
+  const unavailable = items.some(i => i.status === GrantStatus.REVOKED ||
+    (action === '暂停' && i.status !== GrantStatus.ACTIVE) || (action === '恢复' && i.status !== GrantStatus.SUSPENDED))
+  const reload = () => latest.run(async () => {
+    const refreshed = []
+    for (const i of items) refreshed.push((await api(routes.getGrant, { id: i.id })).grant!)
+    setItems(refreshed)
+    setConflict(false)
+  })
+  const value = { id: item.id, change: { expectedVersion: item.version, reason: reason.trim() } }
+  const batch = { items: items.map(i => ({ id: i.id, expectedVersion: i.version })), reason: reason.trim() }
+  const draft: Draft = action === '暂停'
+    ? { operation: ChangeOperation.SUSPEND_GRANT, input: { case: 'suspendGrant', value } }
+    : action === '恢复' ? { operation: ChangeOperation.RESUME_GRANT, input: { case: 'resumeGrant', value } }
+    : action === '撤销' ? { operation: ChangeOperation.REVOKE_GRANT, input: { case: 'revokeGrant', value } }
+    : { operation: ChangeOperation.BATCH_REVOKE_GRANTS, input: { case: 'batchRevokeGrants', value: batch } }
+  const commit = async (previewToken: string) => {
+    const data = { id: value.id, change: { ...value.change, previewToken } }
+    if (action === '批量撤销') {
+      const { batchId, grants } = await api(routes.batchRevokeGrants, { ...batch, previewToken })
+      notify(`已撤销 ${grants.length} 条授权，批次编号 ${batchId}`)
+    } else {
+      if (action === '暂停') await api(routes.suspendGrant, data)
+      if (action === '恢复') await api(routes.resumeGrant, data)
+      if (action === '撤销') await api(routes.revokeGrant, data)
+      notify('授权已' + action + '，请核对更新后的有效范围')
+    }
+    saved()
+    void queryClient.invalidateQueries()
+  }
+  return <Panel title={action + '授权'} description="请核对主体、角色与范围，并在预览中确认权限变化及其他有效来源。" busy={pending || latest.pending} onClose={cancel} onRestore={restore}>
+    <DraftGuard dirty={!!reason} />
+    <ChangeSummary items={items} />
+    {action.includes('撤销') && <p className="note mb-4">撤销后无法恢复。若需再次授权，请创建新记录。</p>}
+    <Reason value={reason} change={setReason} />
+    <Issue error={latest.error} />
+    {items !== initial && <p className="note">已重读最新版本，请核对上述记录和状态。{unavailable && '当前状态不能继续此操作，请返回重新选择。'}</p>}
+    {conflict && <Button variant="link" disabled={latest.pending} onClick={reload}>加载最新版本</Button>}
+    <FormActions><Button variant="outline" disabled={pending || latest.pending} onClick={cancel}>取消</Button>
+      <Review key={items.map(i => String(i.version)).join('-')} draft={draft}
+        disabled={unavailable || conflict || !validReason(reason)} commit={commit} onPending={setPending}
+        onError={e => setConflict(e instanceof ApiFailure && e.reason === ErrorReason.VERSION_CONFLICT)}>
+        <p>{action} {items.length} 条授权。事由　{reason.trim()}</p>
+        <ChangeSummary items={items} />
+      </Review>
+    </FormActions>
+    {discard && <Panel title="放弃未保存的修改？" description="离开后将清空事由。" onClose={() => confirmDiscard(false)}>
+      <FormActions><Button variant="outline" onClick={() => confirmDiscard(false)}>继续编辑</Button>
+        <Button variant="destructive" onClick={close}>放弃修改</Button></FormActions>
+    </Panel>}
+  </Panel>
+}
+
+function useAction(saved?: () => void) {
+  const { revision } = usePrivateSession()
+  const [view, open] = useState<{ items: Item[]; action: Action; revision: string }>()
+  const restore = useRef<() => void>(undefined)
+  return {
+    show: (items: Item[], action: Action) => {
+      restore.current = captureFocus()
+      open({ items, action, revision })
+    },
+    panel: view && (view.action !== '批量撤销' || view.revision === revision) &&
+      <GrantAction {...view} close={() => open(undefined)} restore={() => restore.current?.()}
+        saved={() => { open(undefined); saved?.() }} />,
+  }
+}
+
+function Controls({ item, show, inList = false }: {
+  item: Item; show(items: Item[], action: Action): void; inList?: boolean
+}) {
+  const { user, permissions } = usePrivateSession()
+  const admin = item.kind === GrantKind.ADMIN
+  const own = protectedItem(item, user.id)
+  const active = item.status === GrantStatus.ACTIVE
+  const revoked = item.status === GrantStatus.REVOKED
+  const live = item.effectiveState !== State.EXPIRED && !revoked
+  const label = (item.subject?.label || item.subject?.id || '主体') + ' · ' + item.id
+  const name = (text: string) => inList ? text + ' ' + label : undefined
+  const note = admin ? <span className="hint inline-flex items-center gap-1.5"><LockKeyhole size={16} />受保护身份</span>
+    : own ? <span className="hint">不能调整本人授权</span>
+      : revoked ? <span className="hint">已撤销，不可再次撤销</span> : undefined
+  const edit = !own && live && active && item.subject?.available && item.effectiveState !== State.ROLE_UNAVAILABLE &&
+    permissions.includes('identity.grant.update') &&
+    <Link className="subtle-link" to="/system/grants/$id/edit" params={{ id: item.id }} aria-label={name('修改授权')}>修改授权</Link>
+  const copy = !admin && permissions.includes('identity.grant.create') &&
+    <Link className="subtle-link" to="/system/grants/new" search={{ copyId: item.id }} aria-label={name('复制授权')}>复制授权</Link>
+  const toggle = !own && live && permissions.includes(active ? 'identity.grant.suspend' : 'identity.grant.resume') &&
+    <Button size="sm" variant="link" aria-label={name(active ? '暂停' : '恢复')}
+      onClick={() => show([item], active ? '暂停' : '恢复')}>{active ? '暂停' : '恢复'}</Button>
+  const revoke = !own && !revoked && permissions.includes('identity.grant.revoke') &&
+    <Button size="sm" variant="link" className="text-destructive" aria-label={name('撤销')} onClick={() => show([item], '撤销')}>撤销</Button>
+  if (!inList) return <div className="access-actions">{copy}{edit}{toggle}{revoke}{note}</div>
+  const more = (edit && copy) || toggle || revoke ? <>{edit && copy}{toggle}{revoke}</> : undefined
+  return <RecordActions label={label} note={note} primary={edit || copy} more={more}
+    detail={<Link className="subtle-link" to="/system/grants/$id" params={{ id: item.id }} aria-label={name('详情')}>详情</Link>} />
+}
+
+const base = { ...firstPage, keyword: '', issuer: '', subjectId: '', roleId: '', module: '', scopeCode: '', status: '' as '' | keyof typeof GrantStatus,
+  effectiveState: '' as '' | keyof typeof State, from: '', until: '', expiresBefore: '' }
+type Filters = typeof base
+type LinkContext = { user?: User; role?: Role }
+export function LinkedGrants(context: LinkContext) {
+  return <section className="space-y-4"><Grants key={contextKey(context)} {...context} /></section>
+}
+
+const contextKey = ({ user, role }: LinkContext) =>
+  'identity.grants.' + (user ? 'user.' + user.id : role ? 'role.' + role.id : 'list')
+const statusNames = { ACTIVE: '有效记录', SUSPENDED: '已暂停', REVOKED: '已撤销', UNSPECIFIED: '未知' }
+const times = [['from', '创建自'], ['until', '创建至'], ['expiresBefore', '将在此之前到期']] as const
+
+export function Grants({ user: target, role }: LinkContext) {
+  const { user: actor, revision, permissions } = usePrivateSession()
+  const canSelect = permissions.includes('identity.grant.revoke')
+  const canReadRoles = permissions.includes('identity.role.read')
+  const initial = { ...base, roleId: role?.id ?? '', issuer: target ? 'identity' : '', subjectId: target?.id ?? '' }
+  const context = contextKey({ user: target, role })
+  const [filter, change] = useFilters(context, initial)
+  const [draft, set] = useListDraft(context + '.filters', filter)
+  const [error, setError] = useState<{ field: keyof Filters; message: string }>()
+  const [batch, select] = useListDraft<{ revision: string; values: Item[] }>(context + '.selection', { revision, values: [] })
+  const selected = canSelect && batch.revision === revision ? batch.values : []
+  const setSelected = (values: Item[]) => select({ revision, values })
+  const { show, panel } = useAction(() => setSelected([]))
+  const roles = useRoles(!role && canReadRoles)
+  const { page, pageSize, keyword, issuer, subjectId, roleId, module, scopeCode, status, effectiveState, from, until, expiresBefore } = filter
+  const query = useRead(routes.listGrants, { page, pageSize, keyword: keyword || undefined,
+    kind: !issuer ? undefined : issuer === 'identity' ? SubjectKind.USER : SubjectKind.APPLICATION,
+    issuer: issuer || undefined, subjectId: subjectId || undefined, roleId: roleId || undefined,
+    module: module || undefined, scopeCode: scopeCode || undefined, status: status ? GrantStatus[status] : undefined,
+    effectiveState: effectiveState ? State[effectiveState] : undefined,
+    from: instant(from), until: instant(until), expiresBefore: instant(expiresBefore),
+  })
+  usePageCorrection(page, pageSize, !query.isFetching && query.isSuccess ? query.data.total : undefined, change)
+  const apply = (v: Filters) => {
+    const parsed = keywordSchema.safeParse(v.keyword)
+    if (!parsed.success) { setError({ field: 'keyword', message: parsed.error.issues[0]!.message }); return }
+    const start = instant(v.from), end = instant(v.until)
+    if (start && end && end.seconds <= start.seconds) {
+      setError({ field: 'until', message: '创建截止时间须晚于开始时间。' })
+      return
+    }
+    const next = { ...v, keyword: parsed.data, pageSize, page: 1 }
+    setError(undefined); setSelected([]); set(next); change(next)
+  }
+  const remove = (patch: Partial<Filters>) => () => {
+    setError(undefined)
+    setSelected([])
+    set({ ...draft, ...patch })
+    change(patch)
+  }
+  const active = [
+    ...(keyword ? [{ label: '关键词 ' + keyword, clear: remove({ keyword: '' }) }] : []),
+    ...(roleId ? [{ label: '角色 ' + (role?.name || roles.data?.find(r => r.id === roleId)?.name || roleId),
+      clear: role ? undefined : remove({ roleId: '' }) }] : []),
+    ...(issuer || subjectId ? [{ label: '主体 ' + [target?.displayName || issuer, subjectId].filter(Boolean).join(' / '),
+      clear: target ? undefined : remove({ issuer: '', subjectId: '' }) }] : []),
+    ...(effectiveState ? [{ label: labels[State[effectiveState]], clear: remove({ effectiveState: '' }) }] : []),
+    ...(status ? [{ label: statusNames[status], clear: remove({ status: '' }) }] : []),
+    ...(module ? [{ label: '模块 ' + module, clear: remove({ module: '' }) }] : []),
+    ...(scopeCode ? [{ label: '范围 ' + scopeCode, clear: remove({ scopeCode: '' }) }] : []),
+    ...times.flatMap(([key, title]) => filter[key] ? [{ label: title + ' ' + filter[key].replace('T', ' '), clear: remove({ [key]: '' }) }] : []),
+  ]
+  const canAdd = permissions.includes('identity.grant.create') &&
+    (!target || (target.id !== actor.id && target.passwordSet && target.status === UserStatus.ENABLED)) &&
+    (!role || (role.type === RoleType.CUSTOM && role.status === RoleStatus.ENABLED && !!role.permissionCount))
+  const link = target ? { subjectId: target.id } : role ? { roleId: role.id } : {}
+  const embedded = !!(target || role)
+  const selectedIds = new Set(selected.map(item => item.id))
+  const selection = (g: GrantSummary) => {
+    const checked = selectedIds.has(g.id)
+    const reason = protectedItem(g, actor.id) ? '受保护身份或本人授权' : g.status === GrantStatus.REVOKED ? '授权已撤销'
+      : !checked && selected.length >= 50 ? '已选满 50 条' : ''
+    return <label className="access-selection">
+      <input aria-label={'选择授权 ' + g.id} aria-description={reason || undefined} type="checkbox" checked={checked} disabled={!!reason}
+        onChange={() => setSelected(checked ? selected.filter(v => v.id !== g.id) : [...selected, g])} />
+    </label>
+  }
+  return <>
+    <PageHeader title={embedded ? '关联授权' : '授权管理'} embedded={embedded}
+      description={!embedded && '为主体分配角色，限定操作范围和有效期。'}>
+      <Refresh query={query} />
+      {canAdd && <Button asChild><Link to="/system/grants/new" search={link}><Plus />新增授权</Link></Button>}
+    </PageHeader>
+    {role?.code === 'identity.member' && <p className="hint">所有可登录人员自动获得基础角色，没有手工授权记录。</p>}
+    <section className="space-y-4" aria-label="授权列表">
+      <FilterBar active={active} pending={hasDraft(filter, draft)} onApply={() => apply(draft)} onReset={() => apply(initial)}
+        error={error?.message}
+        search={<label>关键词<input type="search" autoComplete="off" placeholder="搜索授权" value={draft.keyword}
+          aria-invalid={error?.field === 'keyword'} onChange={e => { setError(undefined); set({ ...draft, keyword: e.target.value }) }} /></label>}
+        extra={<>
+          <label>授权状态<select value={draft.status} onChange={e => set({ ...draft, status: e.target.value as Filters['status'] })}>
+            <option value="">全部状态</option><option value="ACTIVE">有效记录</option><option value="SUSPENDED">已暂停</option><option value="REVOKED">已撤销</option>
+          </select></label>
+          {!target && <>
+            <label>主体提供方<select value={draft.issuer} onChange={e => set({ ...draft, issuer: e.target.value, subjectId: '' })}>
+              <option value="">全部</option><option value="identity">用户</option>{issuers().map(x => <option key={x}>{x}</option>)}
+            </select></label>
+            <label>主体 ID<input value={draft.subjectId} onChange={e => set({ ...draft, subjectId: e.target.value, issuer: draft.issuer || 'identity' })} /></label>
+          </>}
+          <label>模块<input value={draft.module} onChange={e => set({ ...draft, module: e.target.value })} /></label>
+          <label>范围代码<input value={draft.scopeCode} onChange={e => set({ ...draft, scopeCode: e.target.value })} /></label>
+          {times.map(([key, label]) => <label key={key}>{label}（上海时间）<input type="datetime-local" step="1" value={draft[key]}
+            aria-invalid={error?.field === key} onChange={e => { setError(undefined); set({ ...draft, [key]: e.target.value }) }} /></label>)}
+          <div className="access-actions col-span-full">
+            <Button variant="link" onClick={() => apply({ ...draft, effectiveState: 'INCOMPLETE' })}>待补配</Button>
+            <Button variant="link" onClick={() => apply({ ...draft, expiresBefore: localTime(timestampFromDate(new Date(Date.now() + 604800000))) })}><CalendarClock />七天内到期</Button>
+          </div>
+        </>}>
+        {!role && canReadRoles && <label>角色<select value={draft.roleId} onChange={e => set({ ...draft, roleId: e.target.value })}>
+          <option value="">全部角色</option>{roles.data?.map(r => <option key={r.id} value={r.id}>{r.name}</option>)}
+        </select></label>}
+        <label>生效情况<select value={draft.effectiveState} onChange={e => set({ ...draft, effectiveState: e.target.value as Filters['effectiveState'] })}>
+          <option value="">所有情况</option>{Object.entries(State).map(([name, n]) => n !== State.UNSPECIFIED &&
+            <option key={name} value={name}>{labels[n]}</option>)}
+        </select></label>
+      </FilterBar>
+      <Problem error={roles.error} onRetry={() => roles.refetch()} />
+      {canSelect && <SelectionBar count={selected.length} limit={50} onClear={() => setSelected([])}
+        pageCount={query.data?.grants.filter(g => selectedIds.has(g.id)).length ?? 0}
+        selected={<ChangeSummary items={selected} />}>
+        {selected.length >= 50 && <span className="hint">已选满 50 条，请取消部分选择再添加。</span>}
+        <Button variant="outline" onClick={() => show(selected, '批量撤销')}>批量撤销（{selected.length}）</Button>
+      </SelectionBar>}
+      <div className="surface">
+        <div className="table-title"><h2>授权列表</h2></div>
+        <Result query={query}>{data => <>
+          <DataList<GrantSummary> label="授权列表" records={data.grants} recordKey={g => g.id}
+            empty={<Empty total={data.total} noun="授权" filtered={active.some(f => f.clear)} />}
+            selection={canSelect ? selection : undefined} actions={g => <Controls item={g} show={show} inList />}
+            fields={[
+              { key: 'subject', label: '主体', kind: 'identity', group: '主体与角色', width: 164, render: g => <>
+                <Link className="subtle-link" to="/system/grants/$id" params={{ id: g.id }}>{g.subject?.label || g.subject?.id}</Link>
+                <small className="mt-1 block text-sm text-muted-foreground">{g.subject?.issuer}</small>
+              </> },
+              { key: 'role', label: '来源角色', group: '主体与角色', width: 128, render: g => g.role?.name },
+              { key: 'state', label: '生效情况', kind: 'status', width: 128, render: g => <>
+                <GrantState state={g.effectiveState} />
+                {g.causes.length > 0 && <p className="mt-1 text-sm text-muted-foreground">{g.causes.join('、')}</p>}
+              </> },
+              { key: 'scope', label: '范围', width: 145, compactDetail: true, render: g => g.scopeSummary || '见授权详情' },
+              { key: 'period', label: '有效期（上海时间）', width: 148, render: period },
+            ]} />
+          <Pagination page={page} pageSize={pageSize} total={data.total} change={change} />
+        </>}</Result>
+      </div>
+    </section>
+    {panel}
+  </>
+}
+
+export function GrantDetail({ id }: { id: string }) {
+  const query = useRead(routes.getGrant, { id })
+  const others = useOtherSources(query.data?.grant)
+  const { show, panel } = useAction()
+  const { permissions } = usePrivateSession()
+  return <>
+    <Link className="subtle-link inline-flex gap-2" to="/system/grants"><ArrowLeft size={18} />返回授权列表</Link>
+    <PageHeader title="授权详情"><Refresh query={{
+      isFetching: query.isFetching || others.query.isFetching,
+      refetch: () => {
+        if (others.enabled) void others.query.refetch()
+        return query.refetch()
+      },
+    }} /></PageHeader>
+    <Result query={query}>{data => {
+      const g = data.grant!
+      return <>
+        <section className="box space-y-4">
+          <div className="toolbar"><h2 className="flex items-center gap-2"><KeyRound className="shrink-0 text-primary" />{g.subject?.label} · {g.role?.name}</h2><Controls item={g} show={show} /></div>
+          <p><GrantState state={g.effectiveState} /> {g.causes.join('、')}</p>
+          <p className="hint">主体　{g.subject?.issuer} / {g.subject?.id} · 版本 {String(g.version)} · 授权 ID {g.id}</p>
+          <DetailGrid className="border-t pt-4 text-sm">
+            <div><dt className="hint">有效期（上海时间）</dt><dd>{period(g)}</dd></div>
+            <div><dt className="hint">创建人</dt><dd>{g.createdBy || '系统'}　{dateTime(g.createdAt)}（上海时间）</dd></div>
+            {g.revokedAt && <div><dt className="hint">撤销人</dt><dd>{g.revokedBy}　{dateTime(g.revokedAt)}（上海时间）</dd></div>}
+            <div className="col-span-full"><dt className="hint">事由</dt><dd>{g.remark || '无'}</dd></div>
+          </DetailGrid>
+          {!!g.missingPermissions.length && <p className="note">待补配　{g.missingPermissions.join('、')}。请修改授权，逐项补充范围。</p>}
+          <BindingSummary bindings={g.bindings} />
+          {g.subject?.kind === SubjectKind.USER && permissions.includes('identity.user.read') && <Link className="subtle-link inline-flex" to="/system/users/$id" params={{ id: g.subject.id }}>查看主体其他授权及实际权限</Link>}
+        </section>
+        <OtherSources grant={g} result={others} />
+        {permissions.includes('identity.audit.authorization.read') && <AuditTrail targetId={id} targetType="GRANT" />}
+      </>
+    }}</Result>
+    {panel}
+  </>
+}

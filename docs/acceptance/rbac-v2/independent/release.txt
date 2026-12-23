@@ -1,0 +1,91 @@
+D03 D04 EX11 private tables, Proto edges, protected files and additions refused
+protected 225 31148f705d7a50370fd2340ac5ae47f43da8a94432b59015c7eeff12b00e8341
+F02 cold production build --no-cache
+sha256:20d3cbed0ed6c2594e60596c96d0eff06cca51c9a0659bdaf86da5726f3a93f4
+sha256:85b125ee26321f9e22bf4642d3edfe3905e1b653606ff172a5dc5928b97290fb
+sha256:20d3cbed0ed6c2594e60596c96d0eff06cca51c9a0659bdaf86da5726f3a93f4 arm64 32771349
+sha256:85b125ee26321f9e22bf4642d3edfe3905e1b653606ff172a5dc5928b97290fb arm64 92316894
+P01 P02 P07 2 images 14 layers 2290 entries
+sha256:3315f9f35fad05c5bc2afe32d6291cd8cd7a5a0688ff7c20e9dcdc0a421e749c
+isolated project=slcheck-1797937786-88091-release stage=release
+ Network slcheck-1797937786-88091-release_data Creating
+ Volume slcheck-1797937786-88091-release_pgdata Creating
+ Volume slcheck-1797937786-88091-release_pgdata Created
+ Network slcheck-1797937786-88091-release_data Created
+ Container slcheck-1797937786-88091-release-redis-1 Creating
+ Container slcheck-1797937786-88091-release-postgres-1 Creating
+ Container slcheck-1797937786-88091-release-redis-1 Created
+ Container slcheck-1797937786-88091-release-postgres-1 Created
+ Container slcheck-1797937786-88091-release-redis-1 Starting
+ Container slcheck-1797937786-88091-release-postgres-1 Starting
+ Container slcheck-1797937786-88091-release-redis-1 Started
+ Container slcheck-1797937786-88091-release-postgres-1 Started
+ Container slcheck-1797937786-88091-release-postgres-1 Waiting
+ Container slcheck-1797937786-88091-release-redis-1 Waiting
+ Container slcheck-1797937786-88091-release-redis-1 Healthy
+ Container slcheck-1797937786-88091-release-postgres-1 Healthy
+ Container slcheck-1797937786-88091-release-migrate-run-a90359e7605c Creating
+ Container slcheck-1797937786-88091-release-migrate-run-a90359e7605c Created
+migration applied=3
+ Container slcheck-1797937786-88091-release-migrate-run-0c374dd72175 Creating
+ Container slcheck-1797937786-88091-release-migrate-run-0c374dd72175 Created
+migration applied=0
+ Network slcheck-1797937786-88091-release_front Creating
+ Network slcheck-1797937786-88091-release_front Created
+ Container slcheck-1797937786-88091-release-server-run-a0070989cde9 Creating
+ Container slcheck-1797937786-88091-release-server-run-a0070989cde9 Created
+account_id=0b8fcae4-8d2a-4354-b5b6-3aae89e7ffce request_id=e044f102-063e-4cd4-a3ed-320892bbe72a
+ Container slcheck-1797937786-88091-release-postgres-1 Running
+ Container slcheck-1797937786-88091-release-redis-1 Running
+ Container slcheck-1797937786-88091-release-server-1 Creating
+ Container slcheck-1797937786-88091-release-server-1 Created
+ Container slcheck-1797937786-88091-release-web-1 Creating
+ Container slcheck-1797937786-88091-release-web-1 Created
+ Container slcheck-1797937786-88091-release-postgres-1 Waiting
+ Container slcheck-1797937786-88091-release-redis-1 Waiting
+ Container slcheck-1797937786-88091-release-redis-1 Healthy
+ Container slcheck-1797937786-88091-release-postgres-1 Healthy
+ Container slcheck-1797937786-88091-release-server-1 Starting
+ Container slcheck-1797937786-88091-release-server-1 Started
+ Container slcheck-1797937786-88091-release-web-1 Starting
+ Container slcheck-1797937786-88091-release-web-1 Started
+ Container slcheck-1797937786-88091-release-harness-run-dc52802114c6 Creating
+ Container slcheck-1797937786-88091-release-harness-run-dc52802114c6 Created
+P03 P04 P05 P06 live release 29 actions, 2 roles, 1 administrator, 0 fixture endpoints
+S08 release service and proxy log checks passed
+ Container slcheck-1797937786-88091-release-web-1 Stopping
+ Container slcheck-1797937786-88091-release-web-1 Stopped
+ Container slcheck-1797937786-88091-release-web-1 Removing
+ Container slcheck-1797937786-88091-release-web-1 Removed
+ Container slcheck-1797937786-88091-release-server-1 Stopping
+ Container slcheck-1797937786-88091-release-server-1 Stopped
+ Container slcheck-1797937786-88091-release-server-1 Removing
+ Container slcheck-1797937786-88091-release-server-1 Removed
+ Container slcheck-1797937786-88091-release-redis-1 Stopping
+ Container slcheck-1797937786-88091-release-postgres-1 Stopping
+ Container slcheck-1797937786-88091-release-postgres-1 Stopped
+ Container slcheck-1797937786-88091-release-postgres-1 Removing
+ Container slcheck-1797937786-88091-release-redis-1 Stopped
+ Container slcheck-1797937786-88091-release-redis-1 Removing
+ Container slcheck-1797937786-88091-release-postgres-1 Removed
+ Container slcheck-1797937786-88091-release-redis-1 Removed
+ Volume slcheck-1797937786-88091-release_pgdata Removing
+ Volume slcheck-1797937786-88091-release_fixtures Removing
+ Volume slcheck-1797937786-88091-release_catalog-secrets Removing
+ Volume slcheck-1797937786-88091-release_database-secrets Removing
+ Volume slcheck-1797937786-88091-release_owner-secrets Removing
+ Volume slcheck-1797937786-88091-release_app-secrets Removing
+ Network slcheck-1797937786-88091-release_data Removing
+ Network slcheck-1797937786-88091-release_front Removing
+ Volume slcheck-1797937786-88091-release_tls Removing
+ Volume slcheck-1797937786-88091-release_pgdata Removed
+ Volume slcheck-1797937786-88091-release_database-secrets Removed
+ Volume slcheck-1797937786-88091-release_owner-secrets Removed
+ Volume slcheck-1797937786-88091-release_app-secrets Removed
+ Volume slcheck-1797937786-88091-release_fixtures Removed
+ Volume slcheck-1797937786-88091-release_tls Removed
+ Volume slcheck-1797937786-88091-release_catalog-secrets Removed
+ Network slcheck-1797937786-88091-release_front Removed
+ Network slcheck-1797937786-88091-release_data Removed
+protected 225 31148f705d7a50370fd2340ac5ae47f43da8a94432b59015c7eeff12b00e8341
+PASS verify-release

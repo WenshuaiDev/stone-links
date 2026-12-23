@@ -1,0 +1,32 @@
+isolated deployment slmanual-1797932577-37434 local TLS port 47434
+[migrate]
+migration applied=1
+[migrate]
+migration applied=0
+[status]
+users=0 available_admins=0
+[bootstrap-admin]
+account_id=480f1c18-a3bd-47b2-85b0-7ca0896cab09 request_id=862abd40-2e90-4b5c-82fb-f1827e2d2e9b
+[status]
+users=1 available_admins=1
+ slmanual-1797932577-37434-web-1 Copying slmanual-1797932577-37434-web-1:/tls/server.crt to [review]/test.crt
+ slmanual-1797932577-37434-web-1 Copied slmanual-1797932577-37434-web-1:/tls/server.crt to [review]/test.crt
+/login 200
+/system/users 200
+/metrics 404
+/readyz 404
+/healthz 404
+/api/v1/unknown 404
+published bindings web=1
+published bindings server=0
+published bindings postgres=0
+published bindings redis=0
+[recover-admin]
+account_id=480f1c18-a3bd-47b2-85b0-7ca0896cab09 request_id=f66f55d1-d830-4a2e-b620-1d6f6df982d3
+[cleanup]
+cleaned=0
+[status]
+users=1 available_admins=1
+862abd40-2e90-4b5c-82fb-f1827e2d2e9b|BootstrapAdmin|SUCCESS|cli
+f66f55d1-d830-4a2e-b620-1d6f6df982d3|RecoverAdmin|SUCCESS|cli
+PASS simulated publish, internal probes and controlled recovery 2/2

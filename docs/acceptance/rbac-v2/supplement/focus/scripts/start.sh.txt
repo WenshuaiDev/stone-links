@@ -1,0 +1,16 @@
+set -eu
+export STONE_ENV=verify STONE_DB=stone_test SITE_ORIGIN=https://web STONE_TAG=slrbacmain2-base
+PROJECT="slcheck-$(date +%s)-$$-foreground"
+MODE=verify
+OVERLAY=deploy/check.yaml
+. ./tools/stack.sh
+assert_fresh
+export EVIDENCE_DIR="$S/foreground/$1"
+mkdir "$EVIDENCE_DIR"
+trap 'compose --profile tests --profile maintenance down -v --remove-orphans' EXIT
+database_up
+bootstrap_fixture
+compose up -d --no-build server web
+ready
+compose run --rm -T --no-deps -v "$EVIDENCE_DIR:/evidence" -v "$S/foreground/monitor.cjs:/workspace/web/monitor.cjs:ro" browser node monitor.cjs
+sql -c 'select request_id,client_request_id,action,result,version_before,version_after from audit_logs order by occurred_at' > "$EVIDENCE_DIR/events.txt"

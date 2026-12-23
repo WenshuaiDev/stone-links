@@ -1,0 +1,66 @@
+import os,sys,re,collections,urllib.parse
+from pathlib import Path
+I=Path(os.environ["I"]);S=I.parent;R=S/"report"
+docs=Path("docs")
+root=(docs/"acceptance") if 'repo' in sys.argv else R
+E=root/'rbac-v2'
+doc=next(root.glob('*角色与权限管理验收记录.md'))
+content=doc.read_text()
+def canonical(s):return s.strip().replace('\\|','|').replace('&#124;','|').replace('<br>','')
+original={}
+for label,mark in [('V2','角色'),('V1','用户')]:
+ f=next(docs.glob('*'+mark+'*开发*'))
+ for number,row in enumerate(f.read_text().splitlines(),1):
+  if number <= f.read_text().split("## 12 ",1)[0].count("\n"):continue
+  m=re.fullmatch(r'\| ([A-Z]{1,2}\d\d) \| (.*?) \| (.*?) \|',row)
+  if not m:continue
+  code,scenario,expect=m.groups()
+  original[code]=[label,f.name,number,scenario,expect]
+assert len(original)==270
+seen={}
+for row in content.splitlines():
+ m=re.match(r'^\| \[([A-Z]{1,2}\d\d)\]\((.*?\.md)#L([0-9]+)\)',row)
+ if not m:continue
+ code,path,ln=m.groups()
+ assert code not in seen and code in original,code
+ parts=[canonical(x)for x in row.split(' | ')]
+ assert len(parts)==6,(code,len(parts))
+ label,name,n,scenario,expect=original[code]
+ assert path.endswith(name) and int(ln)==n,(code,path,ln,n)
+ assert parts[1:3]==[canonical(scenario),canonical(expect)],(code,parts[1:3],scenario,expect)
+ status=parts[-1].split()[0]
+ assert status in ('通过','失败','阻断','未执行'),(code,status)
+ assert len(parts[3])>6 and '](rbac-v2/' in parts[4],code
+ seen[code]=[label,status]
+assert set(original)==set(seen)
+for label in ['V2','V1']:
+ print(label,'statuses',dict(collections.Counter(s for l,s in seen.values() if l==label)))
+pending={k for k,(_,s) in seen.items() if s!='通过'}
+print('Open',sorted(pending))
+if 'gate' in sys.argv:assert pending=={'OP10','F09'}
+if 'final' in sys.argv:assert not pending
+def key(f):
+ return str((docs/'acceptance'/f.relative_to(root)).resolve())
+def mapped(f):
+ f=f.resolve()
+ a=(docs/'acceptance').resolve()
+ try:return root/f.relative_to(a)
+ except ValueError:return f
+bad=[];n=0
+for f in [doc,*E.rglob('*.md')]:
+ text=f.read_text()
+ for target in re.findall(r'\[[^\]]+\]\(([^)]+)\)',text):
+  address,_,anchor=target.partition('#')
+  if not address:continue
+  if address.startswith(('https://','mailto:')):continue
+  path=mapped(Path(key(f)).parent/urllib.parse.unquote(address))
+  if not path.exists():bad.append((f.name,'missing',address));continue
+  if path.is_symlink():bad.append((f.name,'symlink',address));continue
+  if re.fullmatch('L[0-9]+',anchor):
+   if int(anchor[1:])>len(path.read_text().splitlines()):bad.append((f.name,'line',target));continue
+  elif anchor:
+   if not any(x in path.read_text() for x in ('id="'+anchor+'"',"id='"+anchor+"'",'# '+anchor)):bad.append((f.name,'anchor',target));continue
+  n+=1
+print('Links checked',n,'unresolved',len(bad))
+for b in bad[:25]:print(b)
+assert not bad

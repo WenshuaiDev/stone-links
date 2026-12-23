@@ -1,0 +1,11 @@
+ Container slcheck-1797937631-86691-main-server-run-c9265b804a47 Creating
+ Container slcheck-1797937631-86691-main-server-run-c9265b804a47 Created
+sample_a queued discarded within 109.864083ms, subsequent download refused
+sample_a reading discarded within 108.943458ms, subsequent download refused
+sample_a generated discarded within 109.016749ms, subsequent download refused
+sample_a download discarded within 112.707875ms, subsequent download refused
+sample_a send discarded within 109.597917ms, subsequent download refused
+sample_a idle discarded within 4.089654918s, subsequent download refused
+sample_a expired discarded within 2.27310546s, subsequent download refused
+sample_a facts discarded within 74.854125ms, subsequent download refused
+sample_a disabled discarded within 108.87ms, subsequent download refused

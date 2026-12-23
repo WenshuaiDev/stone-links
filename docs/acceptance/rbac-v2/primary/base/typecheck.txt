@@ -1,0 +1,5 @@
+sha256:1b8abf2b9b48f00d339fcc0c729819f2df0211da8d678f5cefe792c0c3c6e7f9
+
+> stone-links-web@1.0.0 typecheck /workspace/web
+> tsc --noEmit
+

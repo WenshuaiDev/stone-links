@@ -1,0 +1,41 @@
+[verify]
+Verification evidence  [local-path]
+29.10.2 linux arm64
+Docker Compose version v5.8.1
+CPU=14 memory=8318910464
+[2026-12-22T08:46:40Z] START check-generated
+G03 two reproducible generations, Go and TS trees match
+G04 all five negative controls rejected
+PASS check-generated
+[2026-12-22T08:46:42Z] START lint
+PASS lint
+[2026-12-22T08:46:44Z] START typecheck
+PASS typecheck
+[2026-12-22T08:46:47Z] START test
+ok  	stone-links/server/internal/modules/identity/adapter/outbound/password	2.849s
+ok  	stone-links/server/internal/modules/identity/application	1.010s
+ok  	stone-links/server/internal/modules/identity/domain	1.010s
+ok  	stone-links/server/internal/platform/config	1.013s
+ok  	stone-links/server/tests/api	1.027s
+ok  	stone-links/server/tests/architecture	1.473s
+PASS test
+[2026-12-22T08:46:52Z] START test-integration
+ok  	stone-links/server/tests/integration	24.839s
+PASS test-integration
+[2026-12-22T08:47:22Z] START test-contract
+S08 contract service and proxy log checks passed
+S01 independent login PTTL=1799995ms, shortened to 30ms, verified PTTL=-2
+S01-S03 anonymous/member denied=84; self=4; forged fields=2
+S04-S07 origin=55 preflight=11 csrf=27 client=2 cookie attributes and distinct sessions
+S09 S10 S12 no extra fields or writes; maintenance blocked
+X01 20-way barrier: 1 committed, 19 conflicts, one token and one success audit
+U16 actor and second device invalid, member unaffected, login restored
+A07 R05 through TLS, 30 allowed, forged forwarding headers still limited at 31
+S08 security service and proxy log checks passed
+S08 boundaries service and proxy log checks passed
+PASS test-contract
+[2026-12-22T08:47:46Z] START build
+F02 cold production build --no-cache
+PASS build
+[2026-12-22T08:48:26Z] START test-e2e
+make: *** [verify] Terminated: 15

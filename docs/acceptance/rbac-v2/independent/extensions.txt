@@ -1,0 +1,427 @@
+D03 D04 EX11 private tables, Proto edges, protected files and additions refused
+protected 225 31148f705d7a50370fd2340ac5ae47f43da8a94432b59015c7eeff12b00e8341
+sha256:ef1528e9f1c81ce75cc977795b3dcd35e873bb1174c50c658de0e97ca0248fae
+sha256:5acc7e319f602a1bafd12c84c1dfcfb95a5634febbcc6b072412789c60a52ff1
+sha256:ec173d9d34bc432315038f03766ec39ee5a658726dc00d65060fddc33fe15aeb
+sha256:7130ba93d1a5ac678dfcb6f6377a3bb3234dc798a36bd7017fd082a77c52f08e
+sha256:6cd5e6ec98880636bffbdd3b630f14e7b6884cdc4d0a50ef66cdad7ab53c22ed
+sha256:201dfb6b445b5c65585f5478a604ba0ca90b942d59f4c36739112fbb2139fe26
+sha256:42e828bfb02cd57a09284b93fbed433cca62524622f331e6f1697cbb29984f88
+sha256:435a92fbd9f094073a5ae47bd6923c717e7a125089595c4983dc8b37ccecdb63
+ Network slcheck-1797937631-86691-main_data Creating
+ Volume slcheck-1797937631-86691-main_pgdata Creating
+ Volume slcheck-1797937631-86691-main_pgdata Created
+ Network slcheck-1797937631-86691-main_data Created
+ Container slcheck-1797937631-86691-main-redis-1 Creating
+ Container slcheck-1797937631-86691-main-postgres-1 Creating
+ Container slcheck-1797937631-86691-main-redis-1 Created
+ Container slcheck-1797937631-86691-main-postgres-1 Created
+ Container slcheck-1797937631-86691-main-redis-1 Starting
+ Container slcheck-1797937631-86691-main-postgres-1 Starting
+ Container slcheck-1797937631-86691-main-redis-1 Started
+ Container slcheck-1797937631-86691-main-postgres-1 Started
+ Container slcheck-1797937631-86691-main-redis-1 Waiting
+ Container slcheck-1797937631-86691-main-postgres-1 Waiting
+ Container slcheck-1797937631-86691-main-redis-1 Healthy
+ Container slcheck-1797937631-86691-main-postgres-1 Healthy
+ Container slcheck-1797937631-86691-main-migrate-run-9bd8b924c5ad Creating
+ Container slcheck-1797937631-86691-main-migrate-run-9bd8b924c5ad Created
+migration applied=3
+ Network slcheck-1797937631-86691-main_front Creating
+ Network slcheck-1797937631-86691-main_front Created
+ Container slcheck-1797937631-86691-main-server-run-f3c3d439e9bb Creating
+ Container slcheck-1797937631-86691-main-server-run-f3c3d439e9bb Created
+account_id=df734b84-05ee-4537-9f5f-005e122c86de request_id=7f3437ca-123c-494c-8c66-cbd0cf285824
+ Network slcheck-1797937631-86691-other_data Creating
+ Volume slcheck-1797937631-86691-other_pgdata Creating
+ Volume slcheck-1797937631-86691-other_pgdata Created
+ Network slcheck-1797937631-86691-other_data Created
+ Container slcheck-1797937631-86691-other-redis-1 Creating
+ Container slcheck-1797937631-86691-other-postgres-1 Creating
+ Container slcheck-1797937631-86691-other-redis-1 Created
+ Container slcheck-1797937631-86691-other-postgres-1 Created
+ Container slcheck-1797937631-86691-other-redis-1 Starting
+ Container slcheck-1797937631-86691-other-postgres-1 Starting
+ Container slcheck-1797937631-86691-other-redis-1 Started
+ Container slcheck-1797937631-86691-other-postgres-1 Started
+ Container slcheck-1797937631-86691-other-postgres-1 Waiting
+ Container slcheck-1797937631-86691-other-redis-1 Waiting
+ Container slcheck-1797937631-86691-other-redis-1 Healthy
+ Container slcheck-1797937631-86691-other-postgres-1 Healthy
+ Container slcheck-1797937631-86691-other-migrate-run-d7b4ccf746d7 Creating
+ Container slcheck-1797937631-86691-other-migrate-run-d7b4ccf746d7 Created
+migration applied=3
+ Network slcheck-1797937631-86691-other_front Creating
+ Network slcheck-1797937631-86691-other_front Created
+ Container slcheck-1797937631-86691-other-server-run-c993797bd51d Creating
+ Container slcheck-1797937631-86691-other-server-run-c993797bd51d Created
+account_id=7b208a0e-61c9-4d97-81ff-483af68491a3 request_id=2d5a3db7-d245-416a-8c40-0eb4415bfb8e
+ Container slcheck-1797937631-86691-main-catalog-run-0fb94aa11eb0 Creating
+ Container slcheck-1797937631-86691-main-catalog-run-0fb94aa11eb0 Created
+ Container slcheck-1797937631-86691-main-redis-1 Running
+ Container slcheck-1797937631-86691-main-postgres-1 Running
+ Container slcheck-1797937631-86691-main-server-1 Creating
+ Container slcheck-1797937631-86691-main-server-1 Created
+ Container slcheck-1797937631-86691-main-web-1 Creating
+ Container slcheck-1797937631-86691-main-web-1 Created
+ Container slcheck-1797937631-86691-main-redis-1 Waiting
+ Container slcheck-1797937631-86691-main-postgres-1 Waiting
+ Container slcheck-1797937631-86691-main-postgres-1 Healthy
+ Container slcheck-1797937631-86691-main-redis-1 Healthy
+ Container slcheck-1797937631-86691-main-server-1 Starting
+ Container slcheck-1797937631-86691-main-server-1 Started
+ Container slcheck-1797937631-86691-main-web-1 Starting
+ Container slcheck-1797937631-86691-main-web-1 Started
+ Container slcheck-1797937631-86691-main-harness-run-c0a059542884 Creating
+ Container slcheck-1797937631-86691-main-harness-run-c0a059542884 Created
+F0 verified 2 requests and scoped sets
+protected 225 31148f705d7a50370fd2340ac5ae47f43da8a94432b59015c7eeff12b00e8341
+F0 base live probes, schema, descriptor and immutable inputs checked
+ Container slcheck-1797937631-86691-main-web-1 Stopping
+ Container slcheck-1797937631-86691-main-web-1 Stopped
+ Container slcheck-1797937631-86691-main-server-1 Stopping
+ Container slcheck-1797937631-86691-main-server-1 Stopped
+sha256:747ca164db11f06899211edc3c481f49e0fea7123472b47abf090b8af49c1825
+vite v7.3.0 building client environment for production...
+transforming...
+✓ 2084 modules transformed.
+rendering chunks...
+computing gzip size...
+../../build/dist/index.html                     0.77 kB │ gzip:   0.40 kB
+../../build/dist/assets/index-D25WOmM7.css     33.34 kB │ gzip:   6.85 kB
+../../build/dist/assets/protobuf-C2qvV7qV.js  103.55 kB │ gzip:  28.11 kB
+../../build/dist/assets/tanstack-aDUsI9Cc.js  114.45 kB │ gzip:  35.62 kB
+../../build/dist/assets/react-CwCEoNtK.js     192.93 kB │ gzip:  60.53 kB
+../../build/dist/assets/index-B_viHPhz.js     346.55 kB │ gzip: 112.08 kB
+✓ built in 2.10s
+sha256:4a3d004bc273c0f08ac60e78a423f3794ef63877e5fbf436cbd212a9a353755d
+ Container slcheck-1797937631-86691-main-catalog-run-c206dff0e53d Creating
+ Container slcheck-1797937631-86691-main-catalog-run-c206dff0e53d Created
+ Container slcheck-1797937631-86691-main-redis-1 Running
+ Container slcheck-1797937631-86691-main-postgres-1 Running
+ Container slcheck-1797937631-86691-main-server-1 Recreate
+ Container slcheck-1797937631-86691-main-server-1 Recreated
+ Container slcheck-1797937631-86691-main-web-1 Recreate
+ Container slcheck-1797937631-86691-main-web-1 Recreated
+ Container slcheck-1797937631-86691-main-postgres-1 Waiting
+ Container slcheck-1797937631-86691-main-redis-1 Waiting
+ Container slcheck-1797937631-86691-main-redis-1 Healthy
+ Container slcheck-1797937631-86691-main-postgres-1 Healthy
+ Container slcheck-1797937631-86691-main-server-1 Starting
+ Container slcheck-1797937631-86691-main-server-1 Started
+ Container slcheck-1797937631-86691-main-web-1 Starting
+ Container slcheck-1797937631-86691-main-web-1 Started
+ Container slcheck-1797937631-86691-main-harness-run-6319d35296b8 Creating
+ Container slcheck-1797937631-86691-main-harness-run-6319d35296b8 Created
+F1 verified 57 requests and scoped sets
+ Container slcheck-1797937631-86691-main-harness-run-9959a253a66f Creating
+ Container slcheck-1797937631-86691-main-harness-run-9959a253a66f Created
+a 9 live task and stream changes, two sessions, no old result delivered
+ Container slcheck-1797937631-86691-main-browser-run-104f32f0a547 Creating
+ Container slcheck-1797937631-86691-main-browser-run-104f32f0a547 Created
+[chromium] F1 · 独立装配的页面、受限列表、候选和类型化编辑器
+  UI03 UI11 · 跨页读取 101 个独立权限，核对 100 项上限和三种视口
+  passed  2860 ms
+[webkit] F1 · 独立装配的页面、受限列表、候选和类型化编辑器
+  UI03 UI11 · 跨页读取 101 个独立权限，核对 100 项上限和三种视口
+  passed  7018 ms
+Browser suite passed
+protected 225 31148f705d7a50370fd2340ac5ae47f43da8a94432b59015c7eeff12b00e8341
+F1 a live probes, schema, descriptor and immutable inputs checked
+sha256:a9c0ffd167c8cbefd2285e845704f17f09b97ce28fe5ee2e6343494e932d5042
+vite v7.3.0 building client environment for production...
+transforming...
+✓ 2084 modules transformed.
+rendering chunks...
+computing gzip size...
+../../build/dist/index.html                     0.77 kB │ gzip:   0.40 kB
+../../build/dist/assets/index-D25WOmM7.css     33.34 kB │ gzip:   6.85 kB
+../../build/dist/assets/protobuf-C2qvV7qV.js  103.55 kB │ gzip:  28.11 kB
+../../build/dist/assets/tanstack-aDUsI9Cc.js  114.45 kB │ gzip:  35.62 kB
+../../build/dist/assets/react-CwCEoNtK.js     192.93 kB │ gzip:  60.53 kB
+../../build/dist/assets/index-BuSvQ6Uv.js     347.02 kB │ gzip: 112.25 kB
+✓ built in 1.88s
+sha256:0c58f8f48c96c51386066d6d46d170c58f680e17e4121f6e7e6499fdc981cbb6
+ Container slcheck-1797937631-86691-other-catalog-run-eb322e45a707 Creating
+ Container slcheck-1797937631-86691-other-catalog-run-eb322e45a707 Created
+ Container slcheck-1797937631-86691-other-redis-1 Running
+ Container slcheck-1797937631-86691-other-postgres-1 Running
+ Container slcheck-1797937631-86691-other-server-1 Creating
+ Container slcheck-1797937631-86691-other-server-1 Created
+ Container slcheck-1797937631-86691-other-web-1 Creating
+ Container slcheck-1797937631-86691-other-web-1 Created
+ Container slcheck-1797937631-86691-other-postgres-1 Waiting
+ Container slcheck-1797937631-86691-other-redis-1 Waiting
+ Container slcheck-1797937631-86691-other-redis-1 Healthy
+ Container slcheck-1797937631-86691-other-postgres-1 Healthy
+ Container slcheck-1797937631-86691-other-server-1 Starting
+ Container slcheck-1797937631-86691-other-server-1 Started
+ Container slcheck-1797937631-86691-other-web-1 Starting
+ Container slcheck-1797937631-86691-other-web-1 Started
+ Container slcheck-1797937631-86691-other-harness-run-69a47b412a9f Creating
+ Container slcheck-1797937631-86691-other-harness-run-69a47b412a9f Created
+F2 verified 16 requests and scoped sets
+ Container slcheck-1797937631-86691-other-harness-run-641a670e5f3c Creating
+ Container slcheck-1797937631-86691-other-harness-run-641a670e5f3c Created
+b 9 live task and stream changes, two sessions, no old result delivered
+ Container slcheck-1797937631-86691-other-browser-run-0c8e5b03e2e9 Creating
+ Container slcheck-1797937631-86691-other-browser-run-0c8e5b03e2e9 Created
+[chromium] F2 · 独立装配的页面、受限列表、候选和类型化编辑器
+  passed  1767 ms
+[webkit] F2 · 独立装配的页面、受限列表、候选和类型化编辑器
+  passed  5415 ms
+Browser suite passed
+protected 225 31148f705d7a50370fd2340ac5ae47f43da8a94432b59015c7eeff12b00e8341
+F2 b live probes, schema, descriptor and immutable inputs checked
+ Container slcheck-1797937631-86691-main-web-1 Stopping
+ Container slcheck-1797937631-86691-main-web-1 Stopped
+ Container slcheck-1797937631-86691-main-server-1 Stopping
+ Container slcheck-1797937631-86691-main-server-1 Stopped
+NOTICE:  schema "fixture_apps" already exists, skipping
+NOTICE:  relation "identities" already exists, skipping
+NOTICE:  relation "steps" already exists, skipping
+NOTICE:  relation "events" already exists, skipping
+NOTICE:  schema "sample_a" already exists, skipping
+NOTICE:  relation "facts" already exists, skipping
+NOTICE:  relation "records" already exists, skipping
+NOTICE:  relation "records_category_time" already exists, skipping
+sha256:afe773e3f626523cfb950cce3a2ea48bb6035a8d0e44913a282c27e326b97f2e
+vite v7.3.0 building client environment for production...
+transforming...
+✓ 2085 modules transformed.
+rendering chunks...
+computing gzip size...
+../../build/dist/index.html                     0.77 kB │ gzip:   0.40 kB
+../../build/dist/assets/index-D25WOmM7.css     33.34 kB │ gzip:   6.85 kB
+../../build/dist/assets/protobuf-C2qvV7qV.js  103.55 kB │ gzip:  28.11 kB
+../../build/dist/assets/tanstack-aDUsI9Cc.js  114.45 kB │ gzip:  35.62 kB
+../../build/dist/assets/react-CwCEoNtK.js     192.93 kB │ gzip:  60.53 kB
+../../build/dist/assets/index-Dq2Uu6j6.js     347.90 kB │ gzip: 112.33 kB
+✓ built in 1.92s
+sha256:95bcaaa9b52b11b2c3da1559292b7bf87d5c947446ced16550b10c4f0eede3fc
+ Container slcheck-1797937631-86691-main-catalog-run-451757c2d0e9 Creating
+ Container slcheck-1797937631-86691-main-catalog-run-451757c2d0e9 Created
+ Container slcheck-1797937631-86691-main-redis-1 Running
+ Container slcheck-1797937631-86691-main-postgres-1 Running
+ Container slcheck-1797937631-86691-main-server-1 Recreate
+ Container slcheck-1797937631-86691-main-server-1 Recreated
+ Container slcheck-1797937631-86691-main-web-1 Recreate
+ Container slcheck-1797937631-86691-main-web-1 Recreated
+ Container slcheck-1797937631-86691-main-postgres-1 Waiting
+ Container slcheck-1797937631-86691-main-redis-1 Waiting
+ Container slcheck-1797937631-86691-main-redis-1 Healthy
+ Container slcheck-1797937631-86691-main-postgres-1 Healthy
+ Container slcheck-1797937631-86691-main-server-1 Starting
+ Container slcheck-1797937631-86691-main-server-1 Started
+ Container slcheck-1797937631-86691-main-web-1 Starting
+ Container slcheck-1797937631-86691-main-web-1 Started
+ Container slcheck-1797937631-86691-main-harness-run-0de8b2d31a05 Creating
+ Container slcheck-1797937631-86691-main-harness-run-0de8b2d31a05 Created
+F3 verified 41 requests and scoped sets
+ Container slcheck-1797937631-86691-main-browser-run-00d84e9ae6cb Creating
+ Container slcheck-1797937631-86691-main-browser-run-00d84e9ae6cb Created
+[chromium] F3 · 独立装配的页面、受限列表、候选和类型化编辑器
+  UI03 UI11 · 跨页读取 101 个独立权限，核对 100 项上限和三种视口
+  passed  3453 ms
+[webkit] F3 · 独立装配的页面、受限列表、候选和类型化编辑器
+  UI03 UI11 · 跨页读取 101 个独立权限，核对 100 项上限和三种视口
+  passed  9902 ms
+Browser suite passed
+protected 225 31148f705d7a50370fd2340ac5ae47f43da8a94432b59015c7eeff12b00e8341
+F3 both live probes, schema, descriptor and immutable inputs checked
+ Container slcheck-1797937631-86691-main-web-1 Stopping
+ Container slcheck-1797937631-86691-main-web-1 Stopped
+ Container slcheck-1797937631-86691-main-server-1 Stopping
+ Container slcheck-1797937631-86691-main-server-1 Stopped
+NOTICE:  schema "fixture_apps" already exists, skipping
+NOTICE:  relation "identities" already exists, skipping
+NOTICE:  relation "steps" already exists, skipping
+NOTICE:  relation "events" already exists, skipping
+NOTICE:  schema "sample_b" already exists, skipping
+NOTICE:  relation "facts" already exists, skipping
+NOTICE:  relation "entries" already exists, skipping
+ Container slcheck-1797937631-86691-main-catalog-run-8ba4e3a7e6d2 Creating
+ Container slcheck-1797937631-86691-main-catalog-run-8ba4e3a7e6d2 Created
+NOTICE:  drop cascades to 2 other objects
+DETAIL:  drop cascades to table sample_a.facts
+drop cascades to table sample_a.records
+ Container slcheck-1797937631-86691-main-redis-1 Running
+ Container slcheck-1797937631-86691-main-postgres-1 Running
+ Container slcheck-1797937631-86691-main-server-1 Recreate
+ Container slcheck-1797937631-86691-main-server-1 Recreated
+ Container slcheck-1797937631-86691-main-web-1 Recreate
+ Container slcheck-1797937631-86691-main-web-1 Recreated
+ Container slcheck-1797937631-86691-main-postgres-1 Waiting
+ Container slcheck-1797937631-86691-main-redis-1 Waiting
+ Container slcheck-1797937631-86691-main-redis-1 Healthy
+ Container slcheck-1797937631-86691-main-postgres-1 Healthy
+ Container slcheck-1797937631-86691-main-server-1 Starting
+ Container slcheck-1797937631-86691-main-server-1 Started
+ Container slcheck-1797937631-86691-main-web-1 Starting
+ Container slcheck-1797937631-86691-main-web-1 Started
+ Container slcheck-1797937631-86691-main-harness-run-7f874ad12fb0 Creating
+ Container slcheck-1797937631-86691-main-harness-run-7f874ad12fb0 Created
+F4 verified 4 requests and scoped sets
+ Container slcheck-1797937631-86691-main-browser-run-950c57ba7bbd Creating
+ Container slcheck-1797937631-86691-main-browser-run-950c57ba7bbd Created
+[chromium] F4 · 独立装配的页面、受限列表、候选和类型化编辑器
+  passed  1752 ms
+[webkit] F4 · 独立装配的页面、受限列表、候选和类型化编辑器
+  passed  6188 ms
+Browser suite passed
+protected 225 31148f705d7a50370fd2340ac5ae47f43da8a94432b59015c7eeff12b00e8341
+F4 b live probes, schema, descriptor and immutable inputs checked
+ Container slcheck-1797937631-86691-main-web-1 Stopping
+ Container slcheck-1797937631-86691-main-web-1 Stopped
+ Container slcheck-1797937631-86691-main-server-1 Stopping
+ Container slcheck-1797937631-86691-main-server-1 Stopped
+ Container slcheck-1797937631-86691-main-web-1 Stopping
+ Container slcheck-1797937631-86691-main-web-1 Stopped
+ Container slcheck-1797937631-86691-main-server-1 Stopping
+ Container slcheck-1797937631-86691-main-server-1 Stopped
+NOTICE:  schema "fixture_apps" already exists, skipping
+NOTICE:  relation "identities" already exists, skipping
+NOTICE:  relation "steps" already exists, skipping
+NOTICE:  relation "events" already exists, skipping
+NOTICE:  schema "sample_b" already exists, skipping
+NOTICE:  relation "facts" already exists, skipping
+NOTICE:  relation "entries" already exists, skipping
+ Container slcheck-1797937631-86691-main-catalog-run-5be639839a0f Creating
+ Container slcheck-1797937631-86691-main-catalog-run-5be639839a0f Created
+ Container slcheck-1797937631-86691-main-postgres-1 Running
+ Container slcheck-1797937631-86691-main-redis-1 Running
+ Container slcheck-1797937631-86691-main-server-1 Recreate
+ Container slcheck-1797937631-86691-main-server-1 Recreated
+ Container slcheck-1797937631-86691-main-web-1 Recreate
+ Container slcheck-1797937631-86691-main-web-1 Recreated
+ Container slcheck-1797937631-86691-main-postgres-1 Waiting
+ Container slcheck-1797937631-86691-main-redis-1 Waiting
+ Container slcheck-1797937631-86691-main-redis-1 Healthy
+ Container slcheck-1797937631-86691-main-postgres-1 Healthy
+ Container slcheck-1797937631-86691-main-server-1 Starting
+ Container slcheck-1797937631-86691-main-server-1 Started
+ Container slcheck-1797937631-86691-main-web-1 Starting
+ Container slcheck-1797937631-86691-main-web-1 Started
+ Container slcheck-1797937631-86691-main-harness-run-9167e77fcf6c Creating
+ Container slcheck-1797937631-86691-main-harness-run-9167e77fcf6c Created
+reinstall verified 5 requests and scoped sets
+ Container slcheck-1797937631-86691-main-harness-run-dc0f90478e76 Creating
+ Container slcheck-1797937631-86691-main-harness-run-dc0f90478e76 Created
+page 10 SQL 8
+page 20 SQL 8
+page 100 SQL 8
+warmup {"count":50,"concurrency":10,"errors":0,"p50":21.479,"p95":42.442,"max":45.268}
+filter {"count":500,"concurrency":10,"errors":0,"p50":20.987,"p95":23.348,"max":38.951}
+sample_a 100000 rows, 50000 matches, no access from either session after revoke
+protected 225 31148f705d7a50370fd2340ac5ae47f43da8a94432b59015c7eeff12b00e8341
+reinstall both live probes, schema, descriptor and immutable inputs checked
+ Container slcheck-1797937631-86691-main-web-1 Stopping
+ Container slcheck-1797937631-86691-main-web-1 Stopped
+ Container slcheck-1797937631-86691-main-server-1 Stopping
+ Container slcheck-1797937631-86691-main-server-1 Stopped
+NOTICE:  drop cascades to 2 other objects
+DETAIL:  drop cascades to table sample_a.facts
+drop cascades to table sample_a.records
+ Container slcheck-1797937631-86691-main-web-1 Stopping
+ Container slcheck-1797937631-86691-main-web-1 Stopped
+ Container slcheck-1797937631-86691-main-server-1 Stopping
+ Container slcheck-1797937631-86691-main-server-1 Stopped
+ Container slcheck-1797937631-86691-main-catalog-run-3ba6d5d2a923 Creating
+ Container slcheck-1797937631-86691-main-catalog-run-3ba6d5d2a923 Created
+NOTICE:  schema "sample_a" does not exist, skipping
+NOTICE:  drop cascades to 2 other objects
+DETAIL:  drop cascades to table sample_b.entries
+drop cascades to table sample_b.facts
+NOTICE:  drop cascades to 3 other objects
+DETAIL:  drop cascades to table fixture_apps.events
+drop cascades to table fixture_apps.identities
+drop cascades to table fixture_apps.steps
+ Container slcheck-1797937631-86691-main-postgres-1 Running
+ Container slcheck-1797937631-86691-main-redis-1 Running
+ Container slcheck-1797937631-86691-main-server-1 Recreate
+ Container slcheck-1797937631-86691-main-server-1 Recreated
+ Container slcheck-1797937631-86691-main-web-1 Recreate
+ Container slcheck-1797937631-86691-main-web-1 Recreated
+ Container slcheck-1797937631-86691-main-postgres-1 Waiting
+ Container slcheck-1797937631-86691-main-redis-1 Waiting
+ Container slcheck-1797937631-86691-main-redis-1 Healthy
+ Container slcheck-1797937631-86691-main-postgres-1 Healthy
+ Container slcheck-1797937631-86691-main-server-1 Starting
+ Container slcheck-1797937631-86691-main-server-1 Started
+ Container slcheck-1797937631-86691-main-web-1 Starting
+ Container slcheck-1797937631-86691-main-web-1 Started
+ Container slcheck-1797937631-86691-main-harness-run-0e1dd889cb42 Creating
+ Container slcheck-1797937631-86691-main-harness-run-0e1dd889cb42 Created
+F5 verified 2 requests and scoped sets
+protected 225 31148f705d7a50370fd2340ac5ae47f43da8a94432b59015c7eeff12b00e8341
+F5 base live probes, schema, descriptor and immutable inputs checked
+ Container slcheck-1797937631-86691-main-web-1 Stopping
+ Container slcheck-1797937631-86691-main-web-1 Stopped
+ Container slcheck-1797937631-86691-main-web-1 Removing
+ Container slcheck-1797937631-86691-main-web-1 Removed
+ Container slcheck-1797937631-86691-main-server-1 Stopping
+ Container slcheck-1797937631-86691-main-server-1 Stopped
+ Container slcheck-1797937631-86691-main-server-1 Removing
+ Container slcheck-1797937631-86691-main-server-1 Removed
+ Container slcheck-1797937631-86691-main-postgres-1 Stopping
+ Container slcheck-1797937631-86691-main-redis-1 Stopping
+ Container slcheck-1797937631-86691-main-redis-1 Stopped
+ Container slcheck-1797937631-86691-main-redis-1 Removing
+ Container slcheck-1797937631-86691-main-postgres-1 Stopped
+ Container slcheck-1797937631-86691-main-postgres-1 Removing
+ Container slcheck-1797937631-86691-main-redis-1 Removed
+ Container slcheck-1797937631-86691-main-postgres-1 Removed
+ Volume slcheck-1797937631-86691-main_tls Removing
+ Volume slcheck-1797937631-86691-main_pgdata Removing
+ Volume slcheck-1797937631-86691-main_owner-secrets Removing
+ Network slcheck-1797937631-86691-main_data Removing
+ Volume slcheck-1797937631-86691-main_database-secrets Removing
+ Volume slcheck-1797937631-86691-main_fixtures Removing
+ Volume slcheck-1797937631-86691-main_app-secrets Removing
+ Volume slcheck-1797937631-86691-main_catalog-secrets Removing
+ Network slcheck-1797937631-86691-main_front Removing
+ Volume slcheck-1797937631-86691-main_owner-secrets Removed
+ Volume slcheck-1797937631-86691-main_database-secrets Removed
+ Volume slcheck-1797937631-86691-main_fixtures Removed
+ Volume slcheck-1797937631-86691-main_pgdata Removed
+ Volume slcheck-1797937631-86691-main_tls Removed
+ Volume slcheck-1797937631-86691-main_catalog-secrets Removed
+ Volume slcheck-1797937631-86691-main_app-secrets Removed
+ Network slcheck-1797937631-86691-main_data Removed
+ Network slcheck-1797937631-86691-main_front Removed
+ Container slcheck-1797937631-86691-other-web-1 Stopping
+ Container slcheck-1797937631-86691-other-web-1 Stopped
+ Container slcheck-1797937631-86691-other-web-1 Removing
+ Container slcheck-1797937631-86691-other-web-1 Removed
+ Container slcheck-1797937631-86691-other-server-1 Stopping
+ Container slcheck-1797937631-86691-other-server-1 Stopped
+ Container slcheck-1797937631-86691-other-server-1 Removing
+ Container slcheck-1797937631-86691-other-server-1 Removed
+ Container slcheck-1797937631-86691-other-redis-1 Stopping
+ Container slcheck-1797937631-86691-other-postgres-1 Stopping
+ Container slcheck-1797937631-86691-other-postgres-1 Stopped
+ Container slcheck-1797937631-86691-other-postgres-1 Removing
+ Container slcheck-1797937631-86691-other-postgres-1 Removed
+ Container slcheck-1797937631-86691-other-redis-1 Stopped
+ Container slcheck-1797937631-86691-other-redis-1 Removing
+ Container slcheck-1797937631-86691-other-redis-1 Removed
+ Volume slcheck-1797937631-86691-other_fixtures Removing
+ Volume slcheck-1797937631-86691-other_owner-secrets Removing
+ Volume slcheck-1797937631-86691-other_app-secrets Removing
+ Volume slcheck-1797937631-86691-other_pgdata Removing
+ Volume slcheck-1797937631-86691-other_tls Removing
+ Volume slcheck-1797937631-86691-other_database-secrets Removing
+ Volume slcheck-1797937631-86691-other_catalog-secrets Removing
+ Network slcheck-1797937631-86691-other_front Removing
+ Network slcheck-1797937631-86691-other_data Removing
+ Volume slcheck-1797937631-86691-other_pgdata Removed
+ Volume slcheck-1797937631-86691-other_app-secrets Removed
+ Volume slcheck-1797937631-86691-other_tls Removed
+ Volume slcheck-1797937631-86691-other_fixtures Removed
+ Volume slcheck-1797937631-86691-other_owner-secrets Removed
+ Volume slcheck-1797937631-86691-other_database-secrets Removed
+ Volume slcheck-1797937631-86691-other_catalog-secrets Removed
+ Network slcheck-1797937631-86691-other_data Removed
+ Network slcheck-1797937631-86691-other_front Removed
+protected 225 31148f705d7a50370fd2340ac5ae47f43da8a94432b59015c7eeff12b00e8341
+PASS verify-extensions

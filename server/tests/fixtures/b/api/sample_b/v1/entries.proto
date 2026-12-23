@@ -1,0 +1,34 @@
+syntax = "proto3";
+package sample_b.v1;
+
+import "google/api/annotations.proto";
+
+option go_package = "stone-links/server/tests/fixtures/b/gen/sample_b/v1;entryv1";
+
+service DataService {
+  rpc List(ListRequest) returns (ListResponse) {
+    option (google.api.http) = {get: "/api/sample_b/v1/entries"};
+  }
+  rpc Update(UpdateRequest) returns (UpdateResponse) {
+    option (google.api.http) = {
+      post: "/api/sample_b/v1/update"
+      body: "*"
+    };
+  }
+}
+message Entry {
+  string id = 1;
+  string title = 2;
+}
+message ListRequest {
+  optional string entry_id = 1;
+}
+message ListResponse {
+  repeated Entry entries = 1;
+  int64 total = 2;
+}
+message UpdateRequest {
+  string entry_id = 1;
+  string title = 2;
+}
+message UpdateResponse {}

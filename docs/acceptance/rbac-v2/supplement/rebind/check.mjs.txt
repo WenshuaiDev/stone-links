@@ -1,0 +1,86 @@
+import {login,rows,run,send,check,base} from '/checks/http.mjs'
+import {draft,selected,subject,config,preview,commit,grant,state,role,seed,binding,scope,userAction} from '/checks/access.mjs'
+import {appendFileSync} from 'node:fs'
+const note=v=>appendFileSync('/evidence/changes.ndjson',JSON.stringify({at:new Date(),...v})+'\n')
+const read='sample_a.record.read', extra='sample_b.entry.read'
+const reason='验证授权修复'
+const first=id=>binding(read,[scope('sample_a.record.by_id',{identifierList:{values:[id]}})])
+const second=binding(extra,[scope('sample_b.entry.by_level',{enumValue:'L2'})])
+await run(async()=>{
+ const admin=await login()
+ const get=async(path,status=200)=>(await send('GET',path,undefined,admin,{},status)).value
+ if(process.argv[2]==='retired'){
+  const [row]=await rows("select id,version from roles where name='范围增补'")
+  const result=await send('POST','/roles/'+row.id+'/copy',{name:'不应复制',expectedVersion:row.version},admin,{},409,'SCOPE_STALE')
+  note({case:'RL06',role:row.id,status:result.status,error:result.error,request:result.request})
+  const history=(await get('/grants?roleId='+row.id)).grants
+  for(const g of history){
+   note({case:'GR15',id:g.id,causes:g.causes,status:g.status})
+   if(g.status==='GRANT_STATUS_ACTIVE')await state(admin,g,'Revoke')
+  }
+  return
+ }
+ const ids=await seed(54,'repair')
+ const user=await login('repair001'),who=subject(ids[0])
+ let r=await role(admin,'范围增补',[read])
+ let g=await grant(admin,who,draft(r,[first('A3')]))
+ async function record(label){
+  const returned=(await get('/grants/'+g.id)).grant
+  note({case:label,id:g.id,version:returned.version,effective:returned.effectiveState,status:returned.status,missing:returned.missingPermissions,causes:returned.causes})
+  return returned
+ }
+ async function access(label,m,status,ids){
+  const arr=m==='a'?'records':'entries'
+  const response=await fetch(base+'/api/sample_'+m+'/v1/'+arr,{headers:{Accept:'application/protojson',Cookie:user.cookie}})
+  const body=await response.json()
+  const results=body[arr]?.map(x=>x.id)
+  note({case:label,m,status:response.status,ids:results,request:response.headers.get('x-request-id')})
+  check(response.status===status&&JSON.stringify(results)===JSON.stringify(ids),label+' '+m+' '+response.status)
+ }
+ async function replace(label,bindings){
+  const value=draft(r,bindings,{validFrom:g.validFrom})
+  const result=await commit(admin,'ReplaceGrant','PUT','/grants/'+g.id,g.id,{expectedVersion:g.version,draft:value,reason})
+  check(g.id===result.value.grant.id&&Number(result.value.grant.version)===Number(g.version)+1,'id version')
+  g=result.value.grant
+  await record(label)
+ }
+ r=await config(admin,r,[read,extra])
+ const pending=await record('RL09 different domain')
+ check(pending.effectiveState==='EFFECTIVE_STATE_INCOMPLETE'&&pending.missingPermissions.includes(extra),'missing added action')
+ await access('unbound','a',200,['A3'])
+ await access('unbound','b',403)
+ await replace('RL09 bind',[first('A3'),second])
+ await access('bound','b',200,['B5','B6'])
+ r=await config(admin,r,[read])
+ await access('removed','b',403)
+ r=await config(admin,r,[read,extra])
+ await access('re-added','b',403)
+ await replace('RL09 rebind',[first('A3'),second])
+ await access('explicit','b',200,['B5','B6'])
+ await rows("update sample_a.records set status='deleted' where id='A3'")
+ await rows("insert into sample_a.records(id,name,category_id,owner_id,created_at) values('A88','记录3','X','owner',now())")
+ await rows('update sample_a.facts set revision=revision+1')
+ await record('SC04 same name replacement')
+ await access('stale id','a',403)
+ await access('sibling','b',200,['B5','B6'])
+ await replace('GR08 repaired',[first('A88'),second])
+ await access('repaired','a',200,['A88'])
+ const batchRole=await role(admin,'批量保护',[userAction('read')])
+ const targets=ids.slice(1,51)
+ const batch={subjects:targets.map(subject),draft:draft(batchRole,[selected('read',[ids.at(-1)])]),reason}
+ const all=await commit(admin,'BatchCreateGrants','POST','/grants/batch','',batch)
+ const granted=all.value.grants
+ const order=granted.every((g,i)=>g.subject.id===targets[i])
+ check(order&&granted.length===50,'batch order')
+ const items=granted.map(g=>({id:g.id,expectedVersion:g.version}))
+ const counters=async()=>await rows('select status,version,count(*)::int n from grants where role_id=$1 group by status,version order by status',[batchRole.id])
+ const [adminGrant]=await rows("select id,version from grants where kind='ADMIN' and status='ACTIVE' limit 1")
+ const revoked=await state(admin,granted[49],'Revoke')
+ for(const [label,item,status] of [['protected',{id:adminGrant.id,expectedVersion:adminGrant.version},403],['stale',items.at(-1),409],['revoked',{id:revoked.id,expectedVersion:revoked.version},409],['nonexistent',{id:'10000000-0000-4000-8000-000000000002',expectedVersion:'1'},403]]){
+  const before=await counters()
+  const res=await preview(admin,'BatchRevokeGrants','',{items:[...items.slice(0,-1),item],reason},status)
+  const after=await counters()
+  check(JSON.stringify(before)===JSON.stringify(after),'partial batch')
+  note({case:'GR11 GR12 '+label,order,recipients:targets.length,status:res.status,error:res.error,request:res.request,before,after})
+ }
+})

@@ -1,0 +1,5 @@
+{"method":"POST","route":"/api/v2/users"}
+{"method":"PATCH","route":"/api/v2/users/8e20342b-4570-401e-aedc-e84fcc0454c9"}
+{"method":"POST","route":"/api/v2/users/8e20342b-4570-401e-aedc-e84fcc0454c9/reset-password"}
+{"method":"POST","route":"/api/v2/users/8e20342b-4570-401e-aedc-e84fcc0454c9/revoke-sessions"}
+{"method":"POST","route":"/api/v2/auth/logout"}

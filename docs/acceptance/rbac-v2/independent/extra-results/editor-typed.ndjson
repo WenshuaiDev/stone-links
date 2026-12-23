@@ -1,0 +1,12 @@
+{"which":"chromium","case":"UI10","stage":"refresh target, injected 404","id":"a1e38a59-46ce-4de9-beca-fee419887c58","count":1,"writes":0,"masked":true}
+{"which":"chromium","case":"UI10","stage":"refresh target, injected 200","id":"8c4974cc-7672-41d1-b67a-4b6a34bd2f71","count":1,"writes":0,"masked":true}
+{"which":"chromium","stage":"step button(p,\"下一步，配置范围\"","scopeCount":1,"net":200}
+{"which":"chromium","stage":"step button(p,\"下一步，配置范围\"","media":"application/protojson"}
+{"which":"chromium","stage":"step button(p,\"下一步，配置范围\"","fields":1,"unsupported":1,"alerts":0}
+{"which":"chromium","case":"UI05","stage":"step field(p,\"变更事由\")","scopeCount":1,"writes":0,"disabled":true,"pageErr":[]}
+{"which":"webkit","case":"UI10","stage":"refresh target, injected 404","id":"6d6b6d32-2971-40ea-9865-6c3aa644f873","count":1,"writes":0,"masked":true}
+{"which":"webkit","case":"UI10","stage":"refresh target, injected 200","id":"4a05e693-325e-4997-8841-27470ba05b5e","count":1,"writes":0,"masked":true}
+{"which":"webkit","stage":"step button(p,\"下一步，配置范围\"","scopeCount":1,"net":200}
+{"which":"webkit","stage":"step button(p,\"下一步，配置范围\"","media":"application/protojson"}
+{"which":"webkit","stage":"step button(p,\"下一步，配置范围\"","fields":1,"unsupported":1,"alerts":0}
+{"which":"webkit","case":"UI05","stage":"step field(p,\"变更事由\")","scopeCount":1,"writes":0,"disabled":true,"pageErr":[]}

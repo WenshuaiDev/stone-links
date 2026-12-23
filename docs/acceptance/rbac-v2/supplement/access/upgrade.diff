@@ -1,0 +1,30 @@
+--- v1
++++ upgrade
+@@ -20,9 +20,10 @@
+ type adapter struct{}
+
+ func New() sql.Module {
+-	def := in.Extension{Module: module, Version: 1, Provider: adapter{}, RPCs: map[string]string{}}
++	def := in.Extension{Module: module, Version: 2, Provider: adapter{}, RPCs: map[string]string{}}
+ 	for _, v := range [][2]string{{"all", "NONE"}, {"by_id", "IDENTIFIER_LIST"}, {"by_category", "IDENTIFIER_LIST"}, {"owned_by_me", "NONE"}, {"created_between", "TIME_RANGE"}} {
+ 		s := sql.Scope(module, domain, v[0], v[1])
++  if v[0] == "by_id" { s.Constraints.MaximumCount = 99; s.Version = 2 }
+ 		if v[0] == "all" {
+ 			s.Capabilities = append(s.Capabilities, "ALL")
+ 		}
+@@ -30,6 +31,7 @@
+ 	}
+ 	for i, name := range []string{"read", "update", "export", "create", "delete", "transfer"} {
+ 		p := sql.Permission(module, domain, name)
++  p.Version = 2
+ 		p.SortOrder = int32(i + 1)
+ 		switch name {
+ 		case "update", "export":
+@@ -52,6 +54,7 @@
+ 	// They add no new HTTP entry points.
+ 	for i := 1; i <= 101; i++ {
+ 		item := sql.Permission(module, domain, fmt.Sprintf("op_%03d", i))
++  item.Version = 2
+ 		item.SortOrder = int32(100 + i)
+ 		def.Permissions = append(def.Permissions, item)
+ 	}

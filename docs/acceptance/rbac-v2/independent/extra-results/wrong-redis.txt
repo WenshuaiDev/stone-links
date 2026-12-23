@@ -1,0 +1,1 @@
+panic: refusing non-test database

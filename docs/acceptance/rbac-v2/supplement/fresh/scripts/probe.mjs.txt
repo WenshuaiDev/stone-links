@@ -1,0 +1,86 @@
+import {send,login,rows,check,run} from '/checks/http.mjs'
+import {role,grant,state,draft,binding,scope,subject,commit,preview,request,selected,userAction} from '/checks/access.mjs'
+import {appendFileSync} from 'node:fs'
+import {randomUUID} from 'node:crypto'
+const legacy=process.argv[2]==='upgrade'
+const report=value=>appendFileSync('/evidence/checks.ndjson',JSON.stringify({at:new Date(),legacy,...value})+'\n')
+const read=userAction('read'),reason='边界复验'
+const snapshot=async()=> (await rows("select (select revision from authorization_state) revision,(select sum(version) from roles) roles,(select sum(version) from users) users,(select sum(version) from grants) grants,(select count(*) from audit_logs where result='SUCCESS' and action not in ('GetMe','Login')) success"))[0]
+await run(async()=>{
+ const admin=await login(legacy?'legacy1':'admin')
+ const get=async (p,status=200)=>send('GET',p,undefined,admin,{},status)
+ const protectedRoles=(await get('/roles')).value.roles
+ const other=(await rows("insert into users(username,display_name,status,password_hash) select 'case'||n,'样本'||n,'USER_STATUS_ENABLED',u.password_hash from users u cross join generate_series(1,7)n where u.id=$1 returning id,username",[admin.user.id])).sort((a,b)=>a.username.localeCompare(b.username)).map(x=>x.id)
+ const [u,v,x,y,z,d,p]=other
+ await rows("update users set status='USER_STATUS_DISABLED' where id=$1",[d])
+ await rows("update users set password_hash=null where id=$1",[p])
+ const initial=await snapshot()
+ const emit=(label,r)=>report({label,status:r.status,error:r.error,request:r.request,client:r.client})
+ const blocked=async(label,name,id,body,status=403,error)=>emit(label,await preview(admin,name,id,{...body,reason},status,error))
+ check(protectedRoles.length===2,'builtins')
+ for(const r of protectedRoles){
+  const path='/roles/'+r.id
+  for(const [method,suffix] of [['PATCH',''],['POST','/copy']])emit('RL01 '+r.code+' '+method,await send(method,path+suffix,{name:'越权',expectedVersion:r.version},admin,{},403,'PROTECTED_OPERATION'))
+  for(const verb of ['EnableRole','DisableRole','DeleteRole','SetRolePermissions'])await blocked('RL01 '+r.code+' '+verb,verb,r.id,{expectedVersion:r.version,...(verb==='SetRolePermissions'?{permissionCodes:[]}: {})},403,'PROTECTED_OPERATION')
+  await blocked('RL01 '+r.code+' assign','CreateGrant','',{subject:subject(u),draft:draft(r,[selected('read',[x])])},403,'PROTECTED_OPERATION')
+  emit('RL03 reserved',await send('POST','/roles',{name:r.name},admin,{},409,'ROLE_NAME_TAKEN'))
+ }
+ const [{id:gid,version,role_id}]=await rows("select id,version,role_id from grants where kind='ADMIN' order by subject_id limit 1")
+ const protectedRole=protectedRoles.find(r=>r.id===role_id)
+ for(const v of ['SuspendGrant','ResumeGrant','RevokeGrant'])await blocked('GR14 '+v,v,gid,{expectedVersion:version},403,'PROTECTED_OPERATION')
+ await blocked('GR14 batch','BatchRevokeGrants','',{items:[{id:gid,expectedVersion:version}]},403,'PROTECTED_OPERATION')
+ for(const data of [[selected('read',[x])],[]])await blocked('GR14 change scope and end','ReplaceGrant',gid,{expectedVersion:version,draft:draft(protectedRole,data,{validUntil:new Date(Date.now()+60000).toISOString()})},403,'PROTECTED_OPERATION')
+ const final=await snapshot()
+ report({label:'RL01 RL03 GR14 no write',initial,final})
+ check(JSON.stringify(initial)===JSON.stringify(final),'protected state changed')
+ const raw=(await send('POST','/roles',{name:'空角色'},admin)).value.role
+ const r=await role(admin,'复核读',[read]), r2=await role(admin,'其他读',[read])
+ const target=subject(u)
+ const by=ids=>selected('read',ids)
+ const plan=(r,ids)=>draft(r,[by(ids)])
+ const proposed=async(label,draft,subject=target)=>blocked(label,'CreateGrant','',{subject,draft},[400,403,404,409])
+ await proposed('GR02 empty',plan(raw,[x]))
+ await proposed('GR02 missing role',plan({...raw,id:randomUUID()},[x]))
+ for(const [id,label] of [[p,'pending'],[d,'disabled'],[randomUUID(),'missing']])await proposed('GR02 '+label,plan(r,[x]),subject(id))
+ await proposed('GR02 application',plan(r,[x]),{kind:'SUBJECT_KIND_APPLICATION',issuer:'unknown',id:'unverified'})
+ const active=await grant(admin,target,plan(r,[x,y]))
+ const second=await grant(admin,target,plan(r,[x]))
+ const missing=await get('/roles/'+r.id)
+ const detail=missing.value.role
+ report({label:'RL05 GR01',id:r.id,subjectCount:detail.subjectCount,grantCount:detail.grantCount})
+ check(Number(detail.subjectCount)===1&&Number(detail.grantCount)===2,'role counts')
+ const replacement=(bindings)=>draft(r,bindings,{validFrom:active.validFrom})
+ const base=by([x])
+ for(const [label,bindings] of [['extra',[base,selected('update',[x])]],['duplicate',[base,base]],['missing',[]],['wrong domain',[binding(read,[scope('other.entity.all')])]],['empty group',[binding(read,[])]],['global+conditions',[{...base,mode:'BINDING_MODE_GLOBAL'}]],['scoped empty',[{...base,groups:[]}]]]){
+  await blocked('GR03 create '+label,'CreateGrant','',{subject:subject(v),draft:draft(r,bindings)},[400,409])
+  await blocked('GR03 replace '+label,'ReplaceGrant',active.id,{expectedVersion:active.version,draft:replacement(bindings)},[400,409])
+ }
+ for(const [name,body,status] of [['no delta',{expectedVersion:active.version,draft:replacement([by([y,x])])},400],['old version',{expectedVersion:'10',draft:replacement([base])},409],['different role',{expectedVersion:active.version,draft:{...replacement([base]),roleId:r2.id}},409],['different user',{expectedVersion:active.version,draft:replacement([base]),subject:subject(v)},400]]){
+  await blocked('GR08 '+name,'ReplaceGrant',active.id,body,status)
+ }
+ const updated=(await commit(admin,'ReplaceGrant','PUT','/grants/'+active.id,active.id,{expectedVersion:active.version,draft:replacement([by([x,y,z])]),reason})).value.grant
+ check(updated.id===active.id&&updated.version==='2','replacement')
+ const revoked=await state(admin,second,'Revoke')
+ await blocked('GR12 revoked member','BatchRevokeGrants','',{items:[updated,revoked].map(g=>({id:g.id,expectedVersion:g.version}))},409)
+ await blocked('GR12 invalid member','BatchRevokeGrants','',{items:[{id:updated.id,expectedVersion:updated.version},{id:randomUUID(),expectedVersion:'1'}]},403)
+ check((await get('/grants/'+updated.id)).value.grant.version==='2','batch partially applied')
+ await blocked('RL11 delete enabled','DeleteRole',r.id,{expectedVersion:r.version},409)
+ const disable=async role=>(await commit(admin,'DisableRole','POST','/roles/'+role.id+'/disable',role.id,{expectedVersion:role.version,reason})).value.role
+ const paused=await disable(r)
+ await proposed('GR02 disabled role',plan(paused,[x]))
+ const staleGrant=(await get('/grants/'+updated.id)).value.grant
+ report({label:'GR15 disabled role',causes:staleGrant.causes})
+ await state(admin,staleGrant,'Revoke')
+ await blocked('RL11 referenced history','DeleteRole',r.id,{expectedVersion:paused.version},409,'ROLE_IN_USE')
+ const unused=await disable(raw)
+ const removed=await commit(admin,'DeleteRole','POST','/roles/'+raw.id+'/delete',raw.id,{expectedVersion:unused.version,reason})
+ emit('RL11 delete unused',removed)
+ await get('/roles/'+raw.id,404)
+ await blocked('RL11 replay','DeleteRole',raw.id,{expectedVersion:unused.version},[404,409])
+ emit('RL03 deleted name',await send('POST','/roles',{name:raw.name},admin,{},409,'ROLE_NAME_TAKEN'))
+ const hold=await grant(admin,subject(v),plan(r2,[x]))
+ await send('POST','/users/'+v+'/disable',{expectedVersion:'1'},admin)
+ const history=(await get('/grants/'+hold.id)).value.grant
+ report({label:'GR15 disabled user',causes:history.causes})
+ await state(admin,history,'Revoke')
+})

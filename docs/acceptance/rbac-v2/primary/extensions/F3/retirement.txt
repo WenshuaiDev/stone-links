@@ -1,0 +1,12 @@
+ Container slcheck-1797937442-84555-main-server-run-6280e8d2faf2 Creating
+ Container slcheck-1797937442-84555-main-server-run-6280e8d2faf2 Created
+/sample_a.v1.DataService/List START
+/sample_b.v1.DataService/List START
+/sample_a.v1.DataService/List SEND_CHECK
+discard /sample_a.v1.DataService/List
+/sample_a.v1.DataService/List CANCEL
+/sample_b.v1.DataService/List SEND_CHECK
+/sample_b.v1.DataService/List SEND
+discard /sample_b.v1.DataService/List
+/sample_b.v1.DataService/List CANCEL
+old deployment not ready, A denied, B2 B3 B6 delivered

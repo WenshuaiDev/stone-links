@@ -1,0 +1,18 @@
+{"which":"chromium","stage":"V1 old page login","status":200,"request":"cdb128d0-2bad-455b-a4f7-71dc8c4bc289"}
+{"which":"chromium","stage":"POST /api/v1/users","operation":"f05290dd-a2c0-4595-898e-9d041fcbc89e","request":"7aa0e5f7-555e-40ac-9061-03be7d254305","status":200}
+{"which":"chromium","stage":"GET /api/v1/auth/me","request":"c7e5f46a-3205-45d1-9900-2edb68a8bf22","status":200}
+{"which":"webkit","stage":"V1 old page login","status":200,"request":"7a9462ee-a062-4ee7-b5aa-d377b5084397"}
+{"which":"webkit","stage":"POST /api/v1/users","operation":"b89341c7-a062-45e6-b105-6924e45165b3","request":"0c00dd60-9c9a-4d8c-8384-99ebd3b3fac1","status":200}
+{"which":"webkit","stage":"GET /api/v1/auth/me","request":"f63c8070-865d-4135-8736-edea160f4062","status":200}
+{"which":"chromium","stage":"V1 old page refresh","request":"7743b646-f539-4b71-8bae-307d5651d601","status":404}
+{"which":"chromium","stage":"GET /api/v2/auth/me","request":"68adf97f-edd5-497c-a81b-fd4cf1c48c9c","status":401,"reason":"ERROR_REASON_SESSION_INVALID"}
+{"which":"chromium","stage":"PUT /api/v1/users/739f744c-cfe9-42eb-b545-a7f7c0b7470c/role","operation":"d12b7109-988a-4c75-a6ec-9529f182c548","request":"1c5159c8-f766-46a4-b6a1-d5010fee43dd","status":404,"reason":"ERROR_REASON_ROUTE_NOT_FOUND"}
+{"which":"chromium","stage":"POST /api/v1/users","operation":"59cd2b5c-ed95-4891-ad27-09b96a56bfee","request":"4b88bdaa-8f42-4e9b-8eac-1926f1524f0a","status":404,"reason":"ERROR_REASON_ROUTE_NOT_FOUND"}
+{"which":"chromium","stage":"GET /api/v1/auth/me","request":"3581e785-93e1-41bf-a184-e669a1f2a598","status":404,"reason":"ERROR_REASON_ROUTE_NOT_FOUND"}
+{"which":"chromium","stage":"V2 reload","login":true,"retainedPrivilegedTable":false}
+{"which":"webkit","stage":"V1 old page refresh","request":"0a278263-adf4-49bb-9269-02ae03bf1bde","status":404}
+{"which":"webkit","stage":"GET /api/v2/auth/me","request":"1e8ed0d6-a078-47a5-b85c-e911142885d1","status":401,"reason":"ERROR_REASON_SESSION_INVALID"}
+{"which":"webkit","stage":"PUT /api/v1/users/96e5736b-1df2-49ae-b615-e73c8fa7c475/role","operation":"8f7f0d09-a0db-4fea-bdff-de875717e4f2","request":"41ff6c73-b98b-40c7-b59b-c3b5ac0ee6e6","status":404,"reason":"ERROR_REASON_ROUTE_NOT_FOUND"}
+{"which":"webkit","stage":"POST /api/v1/users","operation":"efe203e1-ce3e-43cb-b992-e664f427cef7","request":"959d0239-bb2b-4fff-b4a3-e4cf13e03881","status":404,"reason":"ERROR_REASON_ROUTE_NOT_FOUND"}
+{"which":"webkit","stage":"GET /api/v1/auth/me","request":"b3219aeb-768f-4cb4-93ac-0d1b8578a0e0","status":404,"reason":"ERROR_REASON_ROUTE_NOT_FOUND"}
+{"which":"webkit","stage":"V2 reload","login":true,"retainedPrivilegedTable":false}

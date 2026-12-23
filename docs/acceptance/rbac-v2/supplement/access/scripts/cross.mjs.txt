@@ -1,0 +1,33 @@
+import {send,login,rows,check,run,base} from '/checks/http.mjs'
+import {role,grant,state,draft,binding,scope,subject,commit} from '/checks/access.mjs'
+import {appendFileSync} from 'node:fs'
+const mod=process.argv[2]
+const A=mod==='a', user=mod==="user"
+const domain=A?'sample_a.record':user?'identity.user':'sample_b.entry'
+const permissionCode=domain+'.read'
+await run(async()=>{
+ const a=await login(), u=await login('check005'), principal=subject(u.user.id)
+ const userIds=(await rows("select id from users where username in ('check001','check002') order by username")).map(r=>r.id)
+ const [inside,outside]=A?['A3','A4']:user?userIds:['B3','B2']
+ const condition=A||user?scope(domain+'.by_id',{identifierList:{values:[inside]}}):scope(domain+'.by_attribute',{stringValue:'red'})
+ const compare=async(label,id,expected,actual)=>{
+  const sim=await send('POST','/authorization/inspect',{subject:principal,permissionCode,targetRef:{domain,id}},a)
+  const suffix=A?'records?recordId=':'entries?entryId='
+  const response=await fetch(base+(user?'/api/v2/users/':'/api/sample_'+mod+'/v1/'+suffix)+id,{headers:{Accept:'application/protojson',Cookie:u.cookie}})
+  const m=sim.value.inspection
+  appendFileSync('/evidence/cross.ndjson',JSON.stringify({at:new Date(),domain,id,label,request:sim.request,inspectStatus:sim.status,decision:m.decision,grants:m.matchedSources.map(x=>x.grantId),actual:response.status,actualRequest:response.headers.get('x-request-id')})+'\n')
+  check(m.decision==='INSPECTION_DECISION_'+expected&&response.status===actual,'AX03 '+domain+' '+label+' '+m.decision+' '+response.status)
+ }
+ await compare('no action',inside,'DENY',403)
+ let r=await role(a,"模拟对照"+mod,[permissionCode])
+ const plan=draft(r,[binding(permissionCode,[condition])],{validUntil:new Date(Date.now()+4000).toISOString()})
+ await grant(a,principal,plan)
+ await compare('inside',inside,'ALLOW',200)
+ await compare('outside',outside,'DENY',404)
+ r=(await commit(a,'DisableRole','POST','/roles/'+r.id+'/disable',r.id,{expectedVersion:r.version,reason:'角色停用对照'})).value.role
+ await compare('role disabled',inside,'DENY',403)
+ await commit(a,'EnableRole','POST','/roles/'+r.id+'/enable',r.id,{expectedVersion:r.version,reason:'恢复角色对照'})
+ await compare('restored',inside,'ALLOW',200)
+ await new Promise(resolve=>setTimeout(resolve,4200))
+ await compare('expired',inside,'DENY',403)
+})

@@ -1,0 +1,8 @@
+{"requestId":"424e2de2-1f68-4e2f-ab46-ad7fa7d8d56d","code":403,"reason":"FORBIDDEN","login":true}
+{"requestId":"bed85f8d-d15b-4b04-892a-bc8186b04c02","code":409,"reason":"VERSION_CONFLICT","login":true}
+{"requestId":"d97ceb6b-e3a4-4002-a224-9d145b2e5b09","code":429,"reason":"RATE_LIMITED","login":true}
+{"requestId":"99706363-9bba-4a86-9dda-5d18cbc225d9","code":503,"reason":"DEPENDENCY_UNAVAILABLE","login":true}
+{"requestId":"28a59b04-5e5f-40f1-935d-b413352da5dc","code":403,"reason":"FORBIDDEN","login":false}
+{"requestId":"ac07e858-12ae-4859-bac3-9b3e917f0e7b","code":409,"reason":"VERSION_CONFLICT","login":false}
+{"requestId":"db7cfd33-a197-4a6e-a930-9da47b6adbc2","code":429,"reason":"RATE_LIMITED","login":false}
+{"requestId":"309e90a1-2f55-45a3-b2f1-fd41a46bd938","code":503,"reason":"DEPENDENCY_UNAVAILABLE","login":false}

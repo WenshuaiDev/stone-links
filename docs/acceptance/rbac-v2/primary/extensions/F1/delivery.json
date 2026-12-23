@@ -1,0 +1,732 @@
+{
+  "steps": [
+    {
+      "name": "begin-queued",
+      "recorded_at": "2026-12-22T11:04:31.621Z"
+    },
+    {
+      "name": "armed-queued",
+      "recorded_at": "2026-12-22T11:04:31.641Z"
+    },
+    {
+      "name": "changed-queued",
+      "recorded_at": "2026-12-22T11:04:31.674Z"
+    },
+    {
+      "name": "cancelled-queued",
+      "recorded_at": "2026-12-22T11:04:31.678Z"
+    },
+    {
+      "name": "restored-queued",
+      "recorded_at": "2026-12-22T11:04:31.729Z"
+    },
+    {
+      "name": "done-queued",
+      "recorded_at": "2026-12-22T11:04:31.755Z"
+    },
+    {
+      "name": "begin-reading",
+      "recorded_at": "2026-12-22T11:04:31.791Z"
+    },
+    {
+      "name": "armed-reading",
+      "recorded_at": "2026-12-22T11:04:31.831Z"
+    },
+    {
+      "name": "changed-reading",
+      "recorded_at": "2026-12-22T11:04:31.839Z"
+    },
+    {
+      "name": "cancelled-reading",
+      "recorded_at": "2026-12-22T11:04:31.869Z"
+    },
+    {
+      "name": "restored-reading",
+      "recorded_at": "2026-12-22T11:04:31.897Z"
+    },
+    {
+      "name": "done-reading",
+      "recorded_at": "2026-12-22T11:04:31.906Z"
+    },
+    {
+      "name": "begin-generated",
+      "recorded_at": "2026-12-22T11:04:31.959Z"
+    },
+    {
+      "name": "armed-generated",
+      "recorded_at": "2026-12-22T11:04:31.981Z"
+    },
+    {
+      "name": "changed-generated",
+      "recorded_at": "2026-12-22T11:04:32.009Z"
+    },
+    {
+      "name": "cancelled-generated",
+      "recorded_at": "2026-12-22T11:04:32.018Z"
+    },
+    {
+      "name": "restored-generated",
+      "recorded_at": "2026-12-22T11:04:32.069Z"
+    },
+    {
+      "name": "done-generated",
+      "recorded_at": "2026-12-22T11:04:32.092Z"
+    },
+    {
+      "name": "begin-download",
+      "recorded_at": "2026-12-22T11:04:32.138Z"
+    },
+    {
+      "name": "armed-download",
+      "recorded_at": "2026-12-22T11:04:32.169Z"
+    },
+    {
+      "name": "changed-download",
+      "recorded_at": "2026-12-22T11:04:32.188Z"
+    },
+    {
+      "name": "cancelled-download",
+      "recorded_at": "2026-12-22T11:04:32.206Z"
+    },
+    {
+      "name": "restored-download",
+      "recorded_at": "2026-12-22T11:04:32.244Z"
+    },
+    {
+      "name": "done-download",
+      "recorded_at": "2026-12-22T11:04:32.280Z"
+    },
+    {
+      "name": "begin-send",
+      "recorded_at": "2026-12-22T11:04:32.308Z"
+    },
+    {
+      "name": "expand",
+      "recorded_at": "2026-12-22T11:04:32.321Z"
+    },
+    {
+      "name": "expanded",
+      "recorded_at": "2026-12-22T11:04:32.361Z"
+    },
+    {
+      "name": "armed-send",
+      "recorded_at": "2026-12-22T11:04:32.395Z"
+    },
+    {
+      "name": "changed-send",
+      "recorded_at": "2026-12-22T11:04:32.419Z"
+    },
+    {
+      "name": "cancelled-send",
+      "recorded_at": "2026-12-22T11:04:32.432Z"
+    },
+    {
+      "name": "restored-send",
+      "recorded_at": "2026-12-22T11:04:32.473Z"
+    },
+    {
+      "name": "done-send",
+      "recorded_at": "2026-12-22T11:04:32.504Z"
+    },
+    {
+      "name": "begin-idle",
+      "recorded_at": "2026-12-22T11:04:32.535Z"
+    },
+    {
+      "name": "armed-idle",
+      "recorded_at": "2026-12-22T11:04:32.543Z"
+    },
+    {
+      "name": "changed-idle",
+      "recorded_at": "2026-12-22T11:04:32.585Z"
+    },
+    {
+      "name": "cancelled-idle",
+      "recorded_at": "2026-12-22T11:04:36.552Z"
+    },
+    {
+      "name": "restored-idle",
+      "recorded_at": "2026-12-22T11:04:36.621Z"
+    },
+    {
+      "name": "done-idle",
+      "recorded_at": "2026-12-22T11:04:36.625Z"
+    },
+    {
+      "name": "begin-expired",
+      "recorded_at": "2026-12-22T11:04:36.696Z"
+    },
+    {
+      "name": "armed-expired",
+      "recorded_at": "2026-12-22T11:04:36.703Z"
+    },
+    {
+      "name": "changed-expired",
+      "recorded_at": "2026-12-22T11:04:38.890Z"
+    },
+    {
+      "name": "cancelled-expired",
+      "recorded_at": "2026-12-22T11:04:38.919Z"
+    },
+    {
+      "name": "restored-expired",
+      "recorded_at": "2026-12-22T11:04:38.954Z"
+    },
+    {
+      "name": "done-expired",
+      "recorded_at": "2026-12-22T11:04:38.955Z"
+    },
+    {
+      "name": "begin-facts",
+      "recorded_at": "2026-12-22T11:04:39.019Z"
+    },
+    {
+      "name": "armed-facts",
+      "recorded_at": "2026-12-22T11:04:39.034Z"
+    },
+    {
+      "name": "changed-facts",
+      "recorded_at": "2026-12-22T11:04:39.061Z"
+    },
+    {
+      "name": "cancelled-facts",
+      "recorded_at": "2026-12-22T11:04:39.072Z"
+    },
+    {
+      "name": "restored-facts",
+      "recorded_at": "2026-12-22T11:04:39.109Z"
+    },
+    {
+      "name": "done-facts",
+      "recorded_at": "2026-12-22T11:04:39.144Z"
+    },
+    {
+      "name": "begin-disabled",
+      "recorded_at": "2026-12-22T11:04:39.167Z"
+    },
+    {
+      "name": "armed-disabled",
+      "recorded_at": "2026-12-22T11:04:39.183Z"
+    },
+    {
+      "name": "changed-disabled",
+      "recorded_at": "2026-12-22T11:04:39.219Z"
+    },
+    {
+      "name": "cancelled-disabled",
+      "recorded_at": "2026-12-22T11:04:39.257Z"
+    },
+    {
+      "name": "restored-disabled",
+      "recorded_at": "2026-12-22T11:04:39.275Z"
+    },
+    {
+      "name": "done-disabled",
+      "recorded_at": "2026-12-22T11:04:39.294Z"
+    }
+  ],
+  "events": [
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "START",
+      "recorded_at": "2026-12-22T11:04:31.629Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "READ_CHECK",
+      "recorded_at": "2026-12-22T11:04:31.630Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "READ",
+      "recorded_at": "2026-12-22T11:04:31.633Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "COMPLETE_CHECK",
+      "recorded_at": "2026-12-22T11:04:31.634Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "COMPLETE",
+      "recorded_at": "2026-12-22T11:04:31.636Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "DOWNLOAD_CHECK",
+      "recorded_at": "2026-12-22T11:04:31.636Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "DOWNLOAD",
+      "recorded_at": "2026-12-22T11:04:31.638Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "CANCEL",
+      "recorded_at": "2026-12-22T11:04:31.639Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "START",
+      "recorded_at": "2026-12-22T11:04:31.641Z"
+    },
+    {
+      "actor": "f30bc027-6ea1-490d-8ae2-721f8ce20885",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "DENY",
+      "recorded_at": "2026-12-22T11:04:31.641Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "READ_CHECK",
+      "recorded_at": "2026-12-22T11:04:31.677Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "CANCEL",
+      "recorded_at": "2026-12-22T11:04:31.678Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "DENY",
+      "recorded_at": "2026-12-22T11:04:31.754Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "START",
+      "recorded_at": "2026-12-22T11:04:31.829Z"
+    },
+    {
+      "actor": "44f93b8d-2238-4595-996f-ba329f8f223b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "DENY",
+      "recorded_at": "2026-12-22T11:04:31.829Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "READ_CHECK",
+      "recorded_at": "2026-12-22T11:04:31.830Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "READ",
+      "recorded_at": "2026-12-22T11:04:31.831Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "READ_CHECK",
+      "recorded_at": "2026-12-22T11:04:31.868Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "CANCEL",
+      "recorded_at": "2026-12-22T11:04:31.869Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "DENY",
+      "recorded_at": "2026-12-22T11:04:31.905Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "START",
+      "recorded_at": "2026-12-22T11:04:31.979Z"
+    },
+    {
+      "actor": "303b7b7e-a40d-4ca3-838d-4a1f496225f8",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "DENY",
+      "recorded_at": "2026-12-22T11:04:31.979Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "READ_CHECK",
+      "recorded_at": "2026-12-22T11:04:31.979Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "READ",
+      "recorded_at": "2026-12-22T11:04:31.980Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "COMPLETE_CHECK",
+      "recorded_at": "2026-12-22T11:04:32.017Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "CANCEL",
+      "recorded_at": "2026-12-22T11:04:32.018Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "DENY",
+      "recorded_at": "2026-12-22T11:04:32.091Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "START",
+      "recorded_at": "2026-12-22T11:04:32.165Z"
+    },
+    {
+      "actor": "223c9913-a1ff-4fe8-91b8-5b4abdcb2324",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "DENY",
+      "recorded_at": "2026-12-22T11:04:32.166Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "READ_CHECK",
+      "recorded_at": "2026-12-22T11:04:32.166Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "READ",
+      "recorded_at": "2026-12-22T11:04:32.167Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "COMPLETE_CHECK",
+      "recorded_at": "2026-12-22T11:04:32.167Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "COMPLETE",
+      "recorded_at": "2026-12-22T11:04:32.169Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "DOWNLOAD_CHECK",
+      "recorded_at": "2026-12-22T11:04:32.205Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "CANCEL",
+      "recorded_at": "2026-12-22T11:04:32.206Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "DENY",
+      "recorded_at": "2026-12-22T11:04:32.280Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "START",
+      "recorded_at": "2026-12-22T11:04:32.317Z"
+    },
+    {
+      "actor": "c3fc7b8e-6bb0-4a2d-8ee7-3c07bbccec2c",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "DENY",
+      "recorded_at": "2026-12-22T11:04:32.317Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "READ_CHECK",
+      "recorded_at": "2026-12-22T11:04:32.318Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "READ",
+      "recorded_at": "2026-12-22T11:04:32.318Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "COMPLETE_CHECK",
+      "recorded_at": "2026-12-22T11:04:32.319Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "COMPLETE",
+      "recorded_at": "2026-12-22T11:04:32.320Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "SUBSCRIBE_CHECK",
+      "recorded_at": "2026-12-22T11:04:32.320Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "SUBSCRIBE",
+      "recorded_at": "2026-12-22T11:04:32.321Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "SEND_CHECK",
+      "recorded_at": "2026-12-22T11:04:32.392Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "SEND",
+      "recorded_at": "2026-12-22T11:04:32.395Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "SEND_CHECK",
+      "recorded_at": "2026-12-22T11:04:32.431Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "CANCEL",
+      "recorded_at": "2026-12-22T11:04:32.432Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "DENY",
+      "recorded_at": "2026-12-22T11:04:32.503Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "START",
+      "recorded_at": "2026-12-22T11:04:32.541Z"
+    },
+    {
+      "actor": "53827134-f1cb-45e7-b0da-983ca80a42d9",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "DENY",
+      "recorded_at": "2026-12-22T11:04:32.541Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "READ_CHECK",
+      "recorded_at": "2026-12-22T11:04:32.541Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "READ",
+      "recorded_at": "2026-12-22T11:04:32.542Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "COMPLETE_CHECK",
+      "recorded_at": "2026-12-22T11:04:32.542Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "COMPLETE",
+      "recorded_at": "2026-12-22T11:04:32.543Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "CANCEL",
+      "recorded_at": "2026-12-22T11:04:36.552Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "DENY",
+      "recorded_at": "2026-12-22T11:04:36.624Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "START",
+      "recorded_at": "2026-12-22T11:04:36.701Z"
+    },
+    {
+      "actor": "2c5772d9-9cd7-4295-a420-1326bc07b0db",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "DENY",
+      "recorded_at": "2026-12-22T11:04:36.702Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "READ_CHECK",
+      "recorded_at": "2026-12-22T11:04:36.702Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "READ",
+      "recorded_at": "2026-12-22T11:04:36.703Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "SEND_CHECK",
+      "recorded_at": "2026-12-22T11:04:38.917Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "CANCEL",
+      "recorded_at": "2026-12-22T11:04:38.919Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "DENY",
+      "recorded_at": "2026-12-22T11:04:38.955Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "START",
+      "recorded_at": "2026-12-22T11:04:39.033Z"
+    },
+    {
+      "actor": "b62d5f11-8771-41da-bf35-8b7acaba4e72",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "DENY",
+      "recorded_at": "2026-12-22T11:04:39.033Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "READ_CHECK",
+      "recorded_at": "2026-12-22T11:04:39.033Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "READ",
+      "recorded_at": "2026-12-22T11:04:39.034Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "SEND_CHECK",
+      "recorded_at": "2026-12-22T11:04:39.071Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "CANCEL",
+      "recorded_at": "2026-12-22T11:04:39.072Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "DENY",
+      "recorded_at": "2026-12-22T11:04:39.144Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "START",
+      "recorded_at": "2026-12-22T11:04:39.182Z"
+    },
+    {
+      "actor": "484f09f0-5f3c-464b-826a-4a1a42dd7664",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "DENY",
+      "recorded_at": "2026-12-22T11:04:39.182Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "READ_CHECK",
+      "recorded_at": "2026-12-22T11:04:39.182Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "READ",
+      "recorded_at": "2026-12-22T11:04:39.183Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "SEND_CHECK",
+      "recorded_at": "2026-12-22T11:04:39.256Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "CANCEL",
+      "recorded_at": "2026-12-22T11:04:39.257Z"
+    },
+    {
+      "actor": "aec8ad68-db09-42da-80ff-4051d213f70b",
+      "rpc": "/sample_a.v1.DataService/Export",
+      "action": "DENY",
+      "recorded_at": "2026-12-22T11:04:39.293Z"
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "A2",
+      "request": "a98d37ec-5f4b-4cf1-a835-546dcb5cfde8",
+      "outcome": "INSPECTION_DECISION_DENY",
+      "sources": []
+    },
+    {
+      "id": "A2",
+      "request": "8de608a1-172f-4831-b879-7a1feaa851c3",
+      "outcome": "INSPECTION_DECISION_ALLOW",
+      "sources": [
+        "6e97de9f-26dd-44ba-8e37-386846021cc2"
+      ]
+    },
+    {
+      "id": "A2",
+      "request": "d355afe1-306b-4c94-831b-f5b406d8ea80",
+      "outcome": "INSPECTION_DECISION_DENY",
+      "sources": []
+    },
+    {
+      "id": "A2",
+      "request": "074cc640-114b-47a4-b002-f2059a5a4528",
+      "outcome": "INSPECTION_DECISION_DENY",
+      "sources": []
+    },
+    {
+      "id": "A2",
+      "request": "723a4793-4336-454f-98df-4803de5a7a3a",
+      "outcome": "INSPECTION_DECISION_DENY",
+      "sources": []
+    }
+  ]
+}

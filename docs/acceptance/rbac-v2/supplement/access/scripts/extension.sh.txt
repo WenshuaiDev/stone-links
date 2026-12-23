@@ -1,0 +1,49 @@
+d=server/tests/fixtures
+prefix=${SUPPLEMENT_TAG:-slrbacmain1}
+base_tag="$prefix-base"
+docker run --rm --network none -v "${PROJECT}_app-secrets:/app" -v "${PROJECT}_catalog-secrets:/catalog" -v "${PROJECT}_fixtures:/fixture" golang:1.25.5-bookworm sh -ec '
+ umask 077
+ for issuer in partner_one partner_two partner_twin;do
+   openssl rand -hex 32 > /fixture/$issuer
+   for path in /app /catalog;do cp /fixture/$issuer "$path/$issuer";chown 65532:65532 "$path/$issuer";done
+ done'
+sql < "$d/assembly/migration.sql"
+setup_a(){
+ sql < "$d/a/migration.sql"
+ sql -c "insert into sample_a.records(id,name,category_id,owner_id,created_at) select 'A'||n,'记录'||n,'X','owner',now() from generate_series(1,5)n on conflict do nothing"
+}
+replace_server(){
+ compose stop server web
+ export STONE_TAG="$1"
+ compose run -T --rm --no-deps catalog
+}
+portal(){
+ harness node /evidence/modules.mjs "$1"
+ compose run --rm -T --no-deps -v "$EVIDENCE_DIR:/evidence" -v "$S/supplement/portal.cjs:/workspace/web/portal.cjs:ro" browser node portal.cjs "$1"
+ echo "EX $1 GR16 Chromium WebKit grant inspect copy revoke OK"
+}
+setup_a
+replace_server "$prefix-extensions-a"
+up
+portal a
+harness node /evidence/cross.mjs a
+sleep 62
+harness node /evidence/modules.mjs new first
+sql < "$d/b/migration.sql"
+replace_server "$prefix-extensions-b"
+sql -c "drop schema sample_a cascade"
+up
+portal b
+harness node /evidence/cross.mjs b
+harness node /evidence/second-filter.mjs
+harness node /evidence/modules.mjs uninstalled
+setup_a
+replace_server "$prefix-extensions-both"
+up
+harness node /evidence/modules.mjs new reinstall
+if [ -f "$S/supplement/semantic.sh" ];then . "$S/supplement/semantic.sh"; fi
+replace_server "$base_tag"
+sleep 62
+sql -c 'drop schema sample_a cascade; drop schema sample_b cascade; drop schema fixture_apps cascade'
+up
+restart F5

@@ -1,0 +1,27 @@
+from pathlib import Path
+import re,sys,collections
+problems=[]
+n=0
+checks={
+ 'sid':rb'__Host-admin_sid=[a-zA-Z0-9_-]{16}',
+ 'cookie':rb'(?i)(?:set-cookie|cookie|authorization|x-csrf-token):\s*(?:bearer |__Host-|[\w+/=-]{20})',
+ 'encoded':rb'\$argon2id\$v=|-----BEGIN [A-Z ]*PRIVATE KEY-----|postgres(?:ql)?://[^\s\"\x27]{0,99}:[^\s\"\x27]{1,100}@',
+ 'secret': rb'(?i)(?:csrfToken|previewToken|password|token|passwordHash|clientSecret)"\s*:\s*"(?!\[)([^" ]{6,})"',
+ 'contact':rb"\b[a-z0-9_.+-]{1,64}@[a-z0-9_-]+\.[a-z]{2,15}\b",
+ 'ansi':rb'\x1b\['
+}
+for root in sys.argv[1:]:
+ for f in ([Path(root)] if Path(root).is_file() else Path(root).rglob('*')):
+  if f.is_symlink():raise Exception('symlink')
+  if not f.is_file() or f.suffix=='.png' or {'source','input','runner','node_modules'}&set(f.parts):continue
+  n+=1
+  b=f.read_bytes()
+  for title,expr in checks.items():
+   for m in re.finditer(expr,b):
+    if title=='ansi':break
+    problems.append((str(f.relative_to(root)),title,b[:m.start()].count(b'\n')+1))
+counts=collections.Counter(p[:2] for p in problems)
+for path,kind in list(counts)[:25]:
+ print(path,kind,counts[path,kind],next(v[2] for v in problems if v[:2]==(path,kind)))
+print('text files',n,'suspect matches',len(problems))
+if problems:sys.exit(1)

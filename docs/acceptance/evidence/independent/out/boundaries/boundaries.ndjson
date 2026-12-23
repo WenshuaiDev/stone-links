@@ -1,0 +1,62 @@
+{"code":"U02","label":"POST U+034F","status":400,"reason":"INVALID_ARGUMENT","requestId":"6dec5cc4-be04-4626-a735-fb9320f862c5","operationId":"21bb964d-2355-4adc-ab74-2137da7a4718"}
+{"code":"U02","label":"PATCH U+034F","status":400,"reason":"INVALID_ARGUMENT","requestId":"27595575-3085-46ee-ab52-b7ad57084096","operationId":"82fcfcb9-4804-457f-9a2d-d0d31355aa0d"}
+{"code":"U02","label":"POST U+FE0F","status":400,"reason":"INVALID_ARGUMENT","requestId":"318d3eac-d110-469d-af64-e2d64bfa5e02","operationId":"bb298ead-93d4-407e-9150-4f5d76a043a4"}
+{"code":"U02","label":"PATCH U+FE0F","status":400,"reason":"INVALID_ARGUMENT","requestId":"d6a69962-c35f-476e-a793-d8ee3b6df987","operationId":"e513d784-08a2-4433-ba70-283c69aeaca1"}
+{"code":"U02","label":"POST U+115F","status":400,"reason":"INVALID_ARGUMENT","requestId":"f0f8c9d2-d7c2-4501-b0c6-aaec58d7cb9b","operationId":"2b0a5449-cce7-42b0-adbd-bdc00f0a7c93"}
+{"code":"U02","label":"PATCH U+115F","status":400,"reason":"INVALID_ARGUMENT","requestId":"7af0ebf6-0c41-4bf3-a376-3fa561310b62","operationId":"b81db5c6-5b1a-4943-81c4-0740a87c2cff"}
+{"code":"U02","label":"POST U+1160","status":400,"reason":"INVALID_ARGUMENT","requestId":"0998a74f-3a11-4071-9f34-8e6d86ee4b10","operationId":"8c0f07bc-068c-45cf-afeb-55a5cc651b9b"}
+{"code":"U02","label":"PATCH U+1160","status":400,"reason":"INVALID_ARGUMENT","requestId":"47aee4d1-c3a1-4954-a42a-9ff20a611c97","operationId":"ecb67fcf-3bc2-4816-b712-5508e8ff0e92"}
+{"code":"U02","label":"POST U+3164","status":400,"reason":"INVALID_ARGUMENT","requestId":"bc0cdb58-ab63-4d3a-81ce-784673b58fcc","operationId":"2567dd87-5ee9-49e3-91cc-e73be4f95709"}
+{"code":"U02","label":"PATCH U+3164","status":400,"reason":"INVALID_ARGUMENT","requestId":"d63dc12c-dae1-4a99-a59a-bffd7e201e1b","operationId":"8d9cb1a7-d5fb-4ff9-9fe5-9fdf78ce03ab"}
+{"code":"U02","label":"POST U+FFA0","status":400,"reason":"INVALID_ARGUMENT","requestId":"08109a74-599b-444f-ac24-6d21b1a6b0ba","operationId":"fff5ae61-3b1b-48cb-b434-e641298adabd"}
+{"code":"U02","label":"PATCH U+FFA0","status":400,"reason":"INVALID_ARGUMENT","requestId":"a5cbd81c-7ab9-4e1c-9f5e-d8ddc411a89b","operationId":"430f71c0-1982-44eb-ad9e-9a9068d561ac"}
+{"code":"U02","label":"POST U+2800","status":400,"reason":"INVALID_ARGUMENT","requestId":"e6623203-7152-4050-bb7b-303b7798270e","operationId":"562c765d-0fff-49f6-815b-34e7b7c69499"}
+{"code":"U02","label":"PATCH U+2800","status":400,"reason":"INVALID_ARGUMENT","requestId":"210cf7a6-78c7-4513-a100-99c333dc0850","operationId":"2c45b294-86a0-4681-8834-197b8c63972b"}
+{"code":"U02","label":"POST visible base and variation selector","status":200,"requestId":"0fa082c6-03ee-41ee-9104-3b690df2e9eb","operationId":"c9a1392e-5dbb-4acd-bd0a-d4c33cf89866"}
+{"code":"U02","label":"PATCH combining sequence","status":200,"requestId":"2317cdb9-384c-4d8c-a7f1-f6cbfb947acf","operationId":"47330ef0-af4c-4835-a3e7-efb0f9853d3f"}
+{"code":"Q01-Q02","label":"default","status":200,"requestId":"cef4d1a1-40d3-455c-a1a5-1f5d83cdb81d"}
+{"code":"Q01-Q02","label":"page=1&pageSize=1","status":200,"requestId":"93c878c9-bf17-426e-b7b3-375be0e6add9"}
+{"code":"Q01-Q02","label":"page=1000000&pageSize=100","status":200,"requestId":"3e339efe-9c7a-4060-9d4d-ca9f1d75ca66"}
+{"code":"Q02","label":"page=0","status":400,"reason":"INVALID_ARGUMENT","requestId":"5f8f4419-5678-4f51-bb8a-292d8fbf1362"}
+{"code":"Q02","label":"page=01","status":400,"reason":"INVALID_ARGUMENT","requestId":"45fe5007-99b6-43d7-9a74-059e21d44d53"}
+{"code":"Q02","label":"page=-1","status":400,"reason":"INVALID_ARGUMENT","requestId":"f6eb2695-d50e-441e-99b3-8217b4ffefb8"}
+{"code":"Q02","label":"page=1.5","status":400,"reason":"INVALID_ARGUMENT","requestId":"e056bdd7-4ed8-4f9b-b88a-523f69ee0e80"}
+{"code":"Q02","label":"page=","status":400,"reason":"INVALID_ARGUMENT","requestId":"b718d4bc-b2e8-42c6-8ad4-624e43a64a0b"}
+{"code":"Q02","label":"page=99999999999999999999999999","status":400,"reason":"INVALID_ARGUMENT","requestId":"bc6ed8c7-69e2-469d-9072-303ac01adf18"}
+{"code":"Q02","label":"page=1&page=1","status":400,"reason":"INVALID_ARGUMENT","requestId":"ab56446b-04e1-4bc8-b1c9-e5c59343cb9e"}
+{"code":"Q02","label":"page=1000001","status":400,"reason":"INVALID_ARGUMENT","requestId":"26c4311a-fa14-45fc-8cfd-a851592c2b9b"}
+{"code":"Q02","label":"pageSize=0","status":400,"reason":"INVALID_ARGUMENT","requestId":"87329981-0f50-4a19-8f60-a1b8683f9ed1"}
+{"code":"Q02","label":"pageSize=01","status":400,"reason":"INVALID_ARGUMENT","requestId":"4d1d5022-7e55-4f1e-8e69-5e9cac11f93b"}
+{"code":"Q02","label":"pageSize=-1","status":400,"reason":"INVALID_ARGUMENT","requestId":"44a380dc-541e-44f7-a251-3afaecdcf1f1"}
+{"code":"Q02","label":"pageSize=1.5","status":400,"reason":"INVALID_ARGUMENT","requestId":"9bfda1c3-69d8-4fed-9410-6854a443247d"}
+{"code":"Q02","label":"pageSize=","status":400,"reason":"INVALID_ARGUMENT","requestId":"ad36a0bb-346b-4ae1-a179-c8bc23291ff9"}
+{"code":"Q02","label":"pageSize=99999999999999999999999999","status":400,"reason":"INVALID_ARGUMENT","requestId":"f4027c2e-054d-4eda-821f-d6298d81d73e"}
+{"code":"Q02","label":"pageSize=1&pageSize=1","status":400,"reason":"INVALID_ARGUMENT","requestId":"52e7a7fe-1401-4a63-b29a-9982c8bc35b2"}
+{"code":"Q02","label":"pageSize=101","status":400,"reason":"INVALID_ARGUMENT","requestId":"2bbf86ce-fdbb-41bf-b23c-ae1ca124dd3d"}
+{"code":"Q02-Q04","label":"extra=1","status":400,"reason":"INVALID_ARGUMENT","requestId":"a34e4839-31f6-443e-9ff0-41081ab9ed58"}
+{"code":"Q02-Q04","label":"role=1","status":400,"reason":"INVALID_ARGUMENT","requestId":"d6fb6e95-f220-4ab4-b030-ce5a8f8cb8f8"}
+{"code":"Q02-Q04","label":"role=USER_ROLE_UNSPECIFIED","status":400,"reason":"INVALID_ARGUMENT","requestId":"661fa620-bcc7-4b95-a5ca-2126ae1b69ba"}
+{"code":"Q02-Q04","label":"status=USER_STATUS_UNSPECIFIED","status":400,"reason":"INVALID_ARGUMENT","requestId":"bdcb48b0-3ce7-4b90-bc57-e0af3bbf1fc6"}
+{"code":"Q02-Q04","label":"role=","status":400,"reason":"INVALID_ARGUMENT","requestId":"2cc0d898-8171-419f-ad6a-fe149b015993"}
+{"code":"Q02-Q04","label":"status=","status":400,"reason":"INVALID_ARGUMENT","requestId":"54f712c4-8202-4ca4-954a-01d28f9b386b"}
+{"code":"Q02-Q04","label":"status=1","status":400,"reason":"INVALID_ARGUMENT","requestId":"00672ea2-0948-48c9-b987-1a14ea8efa43"}
+{"code":"Q02-Q04","label":"role=ADMIN","status":400,"reason":"INVALID_ARGUMENT","requestId":"51689d3f-5e9d-4db6-8a11-0b91f8b97db2"}
+{"code":"Q02-Q04","label":"keyword=%FF","status":400,"reason":"INVALID_ARGUMENT","requestId":"73cde4d8-5f61-4753-81f8-41964337e712"}
+{"code":"Q02-Q04","label":"keyword=%FG","status":400,"reason":"INVALID_ARGUMENT","requestId":"2dcd9ea8-8592-49ee-a833-9b65a84c1911"}
+{"code":"Q02-Q04","label":"keyword=x&keyword=y","status":400,"reason":"INVALID_ARGUMENT","requestId":"e17340c3-940a-4253-ae24-e1519437e203"}
+{"code":"Q02-Q04","label":"status=USER_STATUS_ENABLED&status=USER_STATUS_DISABLED","status":400,"reason":"INVALID_ARGUMENT","requestId":"8f6c6ec4-5272-4565-889a-f69a678dd3bf"}
+{"code":"Q03-Q04","label":"%","status":200,"requestId":"b3c63e41-9c8c-421f-94dd-a91fc549e290"}
+{"code":"Q03-Q04","label":"_","status":200,"requestId":"2fbd7e25-5f0d-4db4-b745-698bc88d1e3a"}
+{"code":"Q03-Q04","label":"+","status":200,"requestId":"e42a95ff-e891-4c8a-ac5c-56126e4d6071"}
+{"code":"Q03-Q04","label":"\\","status":200,"requestId":"61d7cf89-31a0-4b2c-9672-33990ae2f195"}
+{"code":"Q03-Q04","label":"同名","status":200,"requestId":"62104ed7-3cd4-408c-bc9b-7e2116d4391e"}
+{"code":"Q03-Q04","label":"SaMpLe.PrObE","status":200,"requestId":"eb0f1124-447f-47d3-aecf-af4cdcbba6fd"}
+{"code":"Q03-Q04","label":"64","status":200,"requestId":"758b8778-15b1-4ae3-81e5-24f51239bbbe"}
+{"code":"Q03-Q04","label":" ","status":200,"requestId":"9bb22fb0-70eb-411f-9d06-30964e08f939"}
+{"code":"Q03","label":"65","status":400,"reason":"INVALID_ARGUMENT","requestId":"cbedac6c-8978-4f73-919b-43b4eece37a8"}
+{"code":"U08","label":"username","status":400,"reason":"INVALID_ARGUMENT","requestId":"fcb6ba03-385a-4045-8f4c-e26d3372aac1","operationId":"7221545d-bdf9-481e-9123-828353bb8ff0"}
+{"code":"U08","label":"role","status":400,"reason":"INVALID_ARGUMENT","requestId":"1efaf195-4555-4cbf-a70e-b2ba958a9ced","operationId":"9c258c85-6dfb-4aa6-84f8-f649b0d68ca0"}
+{"code":"U08","label":"status","status":400,"reason":"INVALID_ARGUMENT","requestId":"a46937a1-0cbc-4397-9ac3-992461e4ab59","operationId":"490a24e0-1cd3-4336-a3e6-82db66285a7e"}
+{"code":"U08","label":"passwordHash","status":400,"reason":"INVALID_ARGUMENT","requestId":"434516d7-e6f0-4957-b802-3f226bb27640","operationId":"5bd5b754-5e57-48da-8325-52e044d534c6"}
+{"code":"U08","label":"createdBy","status":400,"reason":"INVALID_ARGUMENT","requestId":"526d5a05-b6ee-4a5b-9882-5a9b935fb4ee","operationId":"5da6b351-2db6-4c04-b40a-3effe93981eb"}
+{"code":"U04","label":"expired","status":400,"reason":"INVALID_PASSWORD_TOKEN","requestId":"e4f262b1-acf5-43e0-b401-cb3e0a275952","operationId":"4aec35cc-5678-4557-914b-65596c1f4744"}

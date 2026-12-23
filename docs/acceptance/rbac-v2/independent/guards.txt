@@ -1,0 +1,110 @@
+Independent probes slcheck-1797937020-78374-review
+sha256:42efb865c6ae833a20251532188cb6d07e7dba17f1110d86f884c7fc198e29cc
+sha256:44d0ea8cc19193a1a12313b4de4706e6d6c6fddbb4b986261e13d9e8d4610c14
+sha256:ddc10e1c0a8aae5747c5f3f71e2a63b85e53794db1a27c6bd29cf1efa88d711e
+sha256:ae474959e5ee23e1b8e814c670f03945e3e693d08ec0c67d45d50389bf030618
+ Network slcheck-1797937020-78374-review_data Creating
+ Volume slcheck-1797937020-78374-review_pgdata Creating
+ Volume slcheck-1797937020-78374-review_pgdata Created
+ Network slcheck-1797937020-78374-review_data Created
+ Container slcheck-1797937020-78374-review-redis-1 Creating
+ Container slcheck-1797937020-78374-review-postgres-1 Creating
+ Container slcheck-1797937020-78374-review-redis-1 Created
+ Container slcheck-1797937020-78374-review-postgres-1 Created
+ Container slcheck-1797937020-78374-review-redis-1 Starting
+ Container slcheck-1797937020-78374-review-postgres-1 Starting
+ Container slcheck-1797937020-78374-review-redis-1 Started
+ Container slcheck-1797937020-78374-review-postgres-1 Started
+ Container slcheck-1797937020-78374-review-postgres-1 Waiting
+ Container slcheck-1797937020-78374-review-redis-1 Waiting
+ Container slcheck-1797937020-78374-review-redis-1 Healthy
+ Container slcheck-1797937020-78374-review-postgres-1 Healthy
+ Container slcheck-1797937020-78374-review-migrate-run-8980eb332453 Creating
+ Container slcheck-1797937020-78374-review-migrate-run-8980eb332453 Created
+migration applied=3
+OP05 existing volume guard stopped before write
+OP05 wrong-db refused, database and cache counts unchanged
+OP05 wrong-redis refused, database and cache counts unchanged
+OP05 wrong-identity refused, database and cache counts unchanged
+OP05 wrong-db-marker refused, database and cache counts unchanged
+OP05 wrong-redis-marker refused, database and cache counts unchanged
+ Container slcheck-1797937020-78374-review-server-run-74442901a88f Creating
+ Container slcheck-1797937020-78374-review-server-run-74442901a88f Created
+account_id=5f403c00-cc7b-4fb0-ad2a-4d588573b5df request_id=1dc97ed4-d0e6-4f80-bb28-fb656b9c646c
+ Container slcheck-1797937020-78374-review-redis-1 Running
+ Container slcheck-1797937020-78374-review-postgres-1 Running
+ Container slcheck-1797937020-78374-review-server-1 Creating
+ Container slcheck-1797937020-78374-review-server-1 Created
+ Container slcheck-1797937020-78374-review-web-1 Creating
+ Container slcheck-1797937020-78374-review-web-1 Created
+ Container slcheck-1797937020-78374-review-postgres-1 Waiting
+ Container slcheck-1797937020-78374-review-redis-1 Waiting
+ Container slcheck-1797937020-78374-review-postgres-1 Healthy
+ Container slcheck-1797937020-78374-review-redis-1 Healthy
+ Container slcheck-1797937020-78374-review-server-1 Starting
+ Container slcheck-1797937020-78374-review-server-1 Started
+ Container slcheck-1797937020-78374-review-web-1 Starting
+ Container slcheck-1797937020-78374-review-web-1 Started
+ Container slcheck-1797937020-78374-review-harness-run-707a10b1949f Creating
+ Container slcheck-1797937020-78374-review-harness-run-707a10b1949f Created
+Independent HTTP and DB probes passed
+ Container slcheck-1797937020-78374-review-browser-run-7ac07e32c0f1 Creating
+ Container slcheck-1797937020-78374-review-browser-run-7ac07e32c0f1 Created
+Supplemental UI passed chromium
+Supplemental UI passed webkit
+OP07 and P07 unchanged image + undeclared runtime switches
+ Container slcheck-1797937020-78374-review-server-1 Stopping
+ Container slcheck-1797937020-78374-review-server-1 Stopped
+ Container slcheck-1797937020-78374-review-server-run-0ee766650116 Creating
+ Container slcheck-1797937020-78374-review-server-run-0ee766650116 Created
+P07 no sample API when switching runtime variables
+sha256:8c56fb292c798533a918abbb81d2db7671e5919438ee46c995a9ea395ab72c80
+ Container slcheck-1797937020-78374-review-migrate-run-c0c547162c57 Creating
+ Container slcheck-1797937020-78374-review-migrate-run-c0c547162c57 Created
+migration applied=1
+ Container slcheck-1797937020-78374-review-server-1 Recreate
+ Container slcheck-1797937020-78374-review-server-1 Recreated
+ Container slcheck-1797937020-78374-review-server-1 Starting
+ Container slcheck-1797937020-78374-review-server-1 Started
+OP07 additive migration 4 recognized, ready
+ Container slcheck-1797937020-78374-review-server-1 Recreate
+ Container slcheck-1797937020-78374-review-server-1 Recreated
+ Container slcheck-1797937020-78374-review-server-1 Starting
+ Container slcheck-1797937020-78374-review-server-1 Started
+alive
+OP07 outdated migration set refused
+Supplemental complete
+ Container slcheck-1797937020-78374-review-web-1 Stopping
+ Container slcheck-1797937020-78374-review-web-1 Stopped
+ Container slcheck-1797937020-78374-review-web-1 Removing
+ Container slcheck-1797937020-78374-review-web-1 Removed
+ Container slcheck-1797937020-78374-review-server-1 Stopping
+ Container slcheck-1797937020-78374-review-server-1 Stopped
+ Container slcheck-1797937020-78374-review-server-1 Removing
+ Container slcheck-1797937020-78374-review-server-1 Removed
+ Container slcheck-1797937020-78374-review-postgres-1 Stopping
+ Container slcheck-1797937020-78374-review-redis-1 Stopping
+ Container slcheck-1797937020-78374-review-redis-1 Stopped
+ Container slcheck-1797937020-78374-review-redis-1 Removing
+ Container slcheck-1797937020-78374-review-postgres-1 Stopped
+ Container slcheck-1797937020-78374-review-postgres-1 Removing
+ Container slcheck-1797937020-78374-review-redis-1 Removed
+ Container slcheck-1797937020-78374-review-postgres-1 Removed
+ Volume slcheck-1797937020-78374-review_tls Removing
+ Network slcheck-1797937020-78374-review_data Removing
+ Volume slcheck-1797937020-78374-review_app-secrets Removing
+ Network slcheck-1797937020-78374-review_front Removing
+ Volume slcheck-1797937020-78374-review_owner-secrets Removing
+ Volume slcheck-1797937020-78374-review_database-secrets Removing
+ Volume slcheck-1797937020-78374-review_pgdata Removing
+ Volume slcheck-1797937020-78374-review_fixtures Removing
+ Volume slcheck-1797937020-78374-review_catalog-secrets Removing
+ Volume slcheck-1797937020-78374-review_app-secrets Removed
+ Volume slcheck-1797937020-78374-review_pgdata Removed
+ Volume slcheck-1797937020-78374-review_fixtures Removed
+ Volume slcheck-1797937020-78374-review_tls Removed
+ Volume slcheck-1797937020-78374-review_owner-secrets Removed
+ Volume slcheck-1797937020-78374-review_database-secrets Removed
+ Volume slcheck-1797937020-78374-review_catalog-secrets Removed
+ Network slcheck-1797937020-78374-review_data Removed
+ Network slcheck-1797937020-78374-review_front Removed

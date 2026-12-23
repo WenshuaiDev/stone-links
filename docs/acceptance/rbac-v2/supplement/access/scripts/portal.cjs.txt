@@ -1,0 +1,104 @@
+const {chromium,webkit,expect}=require('@playwright/test')
+const {appendFileSync}=require('node:fs')
+const log=data=>appendFileSync('/evidence/portal.ndjson',JSON.stringify({at:new Date(),...data})+'\n')
+const mod=process.argv[2]
+const A=mod==="a"
+const moduleCode=A?'sample_a.record':'sample_b.entry'
+const read=moduleCode+'.read'
+const roleName=A?'名单测试':'属性测试'
+const key=A?'records':'entries'
+const expected=A?['A3']:['B1','B3','B4','B6']
+async function test(engine,receiver,copy){
+ const {login,send,check,base}=await import('/checks/http.mjs')
+ const name=engine.name()
+ const browser=await engine.launch()
+ const p=await browser.newPage({baseURL:base,ignoreHTTPSErrors:true,locale:'zh-CN'})
+ const field=label=>p.getByLabel(label,{exact:true})
+ const click=b=>p.getByRole('button',{name:b,exact:true}).click()
+ p.setDefaultTimeout(7000)
+ const subject=await login(receiver)
+ const admin=await login()
+ const list=async(status,expectIds)=>{
+  const r=await fetch(base+'/api/sample_'+mod+'/v1/'+key,{headers:{Accept:'application/protojson',Cookie:subject.cookie}})
+  const page=await r.json()
+  const ids=page[key]?.map(x=>x.id)
+  log({name,mod,receiver,request:r.headers.get('x-request-id'),status:r.status,ids})
+  check(r.status===status&&JSON.stringify(expectIds)===JSON.stringify(ids),'extension access mismatch')
+ }
+ const preview=async(path)=>{
+  await click('预览影响')
+  await field('已核对变更范围和影响').check()
+  const saved=p.waitForResponse(r=>r.request().method()==='POST'&&new URL(r.url()).pathname===path)
+  await click('确认提交')
+  const response=await saved
+  const v=await response.json()
+  log({name,mod,path,status:response.status(),request:response.headers()['x-request-id'],grant:v.grant?.id,version:v.grant?.version,client:response.request().headers()['x-client-request-id']})
+  check(response.status()===200,'submit')
+  return v.grant
+ }
+ const input=async(to,copying)=>{
+  if(copying)await expect(p.getByRole('heading',{name:'复制授权',exact:true})).toBeVisible()
+  const next=p.getByRole('button',{name:'下一步，选择角色'})
+  await expect(next).toBeDisabled()
+  await p.getByRole('checkbox',{name:new RegExp(to)}).check()
+  await next.click()
+  const r=p.getByRole('radio',{name:roleName,exact:true})
+  if(copying)await expect(r).toBeChecked()
+  else await r.check()
+  await click('下一步，配置范围')
+  if(copying){
+   for(const title of ['开始时间','截止时间','变更事由'])await expect(field(title)).toHaveValue('')
+  }else{
+   const group=p.getByRole('group',{name:read})
+   await group.getByRole('combobox',{name:'条件 1'}).selectOption(A?'sample_a.record.by_id':'sample_b.entry.by_attribute')
+   if(A){
+    await group.getByRole('searchbox',{name:'搜索候选'}).fill('记录3')
+    await group.getByRole('button',{name:'搜索',exact:true}).click()
+    await group.getByRole('checkbox',{name:'记录3'}).check()
+   }else await group.getByRole('combobox',{name:'by_attribute'}).selectOption('red')
+   const end=new Date(Date.now()+86400000).toISOString().slice(0,16)
+   await field('截止时间').fill(end)
+  }
+  await field('变更事由').fill('核对范围')
+  await click('下一步，核对授权')
+  const result=await preview('/api/v2/grants')
+  await p.waitForURL('**/system/grants/'+result.id)
+  await p.getByRole('link',{name:'复制授权'}).waitFor()
+  await p.screenshot({path:'/evidence/'+name+'-'+mod+'-'+to+'.png',fullPage:true,mask:[p.locator('input'),p.locator('dd'),p.getByRole('dialog')]})
+  return result
+ }
+ const revoke=async(g)=>{
+  await p.goto('/system/grants/'+g.id)
+  await click('撤销')
+  await field('变更事由').fill('验证撤销')
+  await preview('/api/v2/grants/'+g.id+'/revoke')
+  await expect(p.getByRole('dialog')).toHaveCount(0)
+ }
+ try{
+  await list(403)
+  await p.goto('/system/grants/new')
+  await field('用户名').fill('admin')
+  await field('密码').fill(process.env.ADMIN_PASSWORD)
+  await field('密码').press('Enter')
+  const g=await input(receiver,false)
+  await list(200,expected)
+  for(const id of [expected[0],A?'A4':'B2']){
+    const res=await send('POST','/authorization/inspect',{subject:{kind:'SUBJECT_KIND_USER',issuer:'identity',id:subject.user.id},permissionCode:read,targetRef:{domain:moduleCode,id}},admin)
+    const item=res.value.inspection, allow=expected.includes(id)
+    const sources=item.matchedSources.map(x=>x.grantId)
+    log({name,mod,id,request:res.request,decision:item.decision,sources})
+    check(item.decision==='INSPECTION_DECISION_'+(allow?'ALLOW':'DENY')&&sources.includes(g.id)===allow,'inspection')
+  }
+  if(copy){
+    await p.getByRole('link',{name:'复制授权'}).click()
+    const other=await input('check006',true)
+    const original=(await send('GET','/grants/'+g.id,undefined,admin)).value.grant
+    check(other.id!==g.id&&other.subject.id!==g.subject.id&&original.version===g.version&&original.validUntil===g.validUntil&&original.validUntil&&!other.validUntil,'GR16')
+    log({name,mod,case:'GR16',old:g.id,originalVersion:original.version,oldEnd:original.validUntil,new:other.id,newVersion:other.version,newEnd:'unbounded',sameSubject:false})
+    await revoke(other)
+  }
+  await revoke(g)
+  await list(403)
+ }finally{await browser.close()}
+}
+test(chromium,'check005',true).then(()=>test(webkit,'check005',false)).catch(e=>{console.error(e.message.slice(0,500));process.exitCode=1})

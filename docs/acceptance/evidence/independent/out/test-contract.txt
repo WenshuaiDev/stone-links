@@ -1,0 +1,37 @@
+sha256:13d206fc1592d4d8a08d84b0d92eaf311ab4b89376f1538411226f35742c0bfe
+sha256:a6c1124c4b43835521ba0aa788a01da94e79e7b8bf7246c84573d2d06f1359e1
+sha256:40b5f5d5939e2d8122dc6088ec298f6583c7588a19609b10fff88a6de0b50683
+isolated project=slcheck-1797932850-39976-contract stage=contract
+migration applied=1
+account_id=3546e062-211e-4bba-b345-22eb4a34d2e1 request_id=944a31d9-1a24-43c1-990a-a3fb871c139c
+> stone-links-web@1.0.0 test:contract /workspace/web
+> vitest run tests/contract --no-file-parallelism
+ RUN  v4.0.16 /workspace/web
+ ✓ tests/contract/rpc.test.ts (5 tests) 381ms
+     ✓ R01–R14 成功、拒绝和操作编号核验  300ms
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  09:47:33
+   Duration  591ms (transform 84ms, setup 0ms, import 147ms, tests 381ms, environment 0ms)
+S08 contract service and proxy log checks passed
+isolated project=slcheck-1797932855-40027-security stage=security
+migration applied=1
+account_id=ca03c922-3941-405b-b483-20e4500a102a request_id=96254d96-0a1b-4c44-a38b-7977de51a33a
+CreateUser 200 request_id=19701702-fd00-44c4-8ba0-d1a1143d16be client_id=23f2e588-f768-4262-8ddb-caa07351d9c5
+SetPassword 200 request_id=fbac0547-05fb-4f3f-a293-5c709d41480f client_id=4d90d8c3-8f0d-4279-a794-f51a86cfa3e0
+Logout 200 request_id=477c5ca3-3b76-4ec0-934f-7e6c175097dc client_id=317d36ed-ea6e-49c7-81fd-a7501db61441
+S01 independent login PTTL=1799997ms, shortened to 30ms, verified PTTL=-2
+S01-S03 anonymous/member denied=84; self=4; forged fields=2
+S04-S07 origin=55 preflight=11 csrf=27 client=2 cookie attributes and distinct sessions
+S09 S10 S12 no extra fields or writes; maintenance blocked
+CreateUser 200 request_id=8af8b5c0-f1be-4d02-8c3f-d6ea65188d8f client_id=982e156f-659c-4a8b-8ccb-8b3c71622d82
+X01 20-way barrier: 1 committed, 19 conflicts, one token and one success audit
+RevokeUserSessions 200 request_id=d278e9cc-d403-4578-81e4-d8504ba4f639 client_id=1b84c183-cc7f-44c9-81af-9636062d4f69
+U16 actor and second device invalid, member unaffected, login restored
+A07 R05 through TLS, 30 allowed, forged forwarding headers still limited at 31
+S08 security service and proxy log checks passed
+isolated project=slcheck-1797932860-40082-boundaries stage=boundaries
+migration applied=1
+account_id=e1c37093-bfee-4353-8ea2-396b2c6f929a request_id=b8df1a2d-814a-4611-91c5-d1d49e2a115f
+U02 Q01 Q02 Q03 Q04 U04 U08 real TLS probes=62
+S08 boundaries service and proxy log checks passed

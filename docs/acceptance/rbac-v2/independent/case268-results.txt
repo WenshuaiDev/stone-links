@@ -1,0 +1,4 @@
+Original Counter({'V2': 170, 'V1': 100})
+Published paths awaiting 0 touches 0
+Direct paths awaiting 0
+All direct references resolved 268

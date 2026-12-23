@@ -1,0 +1,10 @@
+**
+!web/index.html
+!web/tsconfig.json
+!web/vite.config.ts
+!web/pnpm-lock.yaml
+!web/package.json
+!web/public/**
+!web/src/**
+!deploy/api-proxy.inc
+!deploy/nginx.conf
