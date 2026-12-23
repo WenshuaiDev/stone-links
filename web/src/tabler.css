@@ -1,0 +1,2 @@
+@layer theme, tabler, components, utilities;
+@import "@tabler/core/dist/css/tabler.css" layer(tabler);

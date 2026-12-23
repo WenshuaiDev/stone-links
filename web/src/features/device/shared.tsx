@@ -4,6 +4,7 @@ import type { Difference, Receipt } from '@/gen/device/v1/shared_pb'
 import { DeviceStatus as S } from '@/gen/device/v1/shared_pb'
 import { Problem } from '@/components/Feedback'
 import { Button, Panel, StateTag } from '@/components/ui'
+import { FormActions } from '@/components/layout'
 import { Pagination, usePageCorrection } from '@/components/list'
 import { queryClient } from '@/app/session'
 import { ApiFailure } from '@/lib/client'
@@ -13,6 +14,8 @@ import { reasons } from './api'
 
 export { firstPage, Result, useRead, type Page } from '@/features/access/Shared'
 export { instant } from '@/features/access/values'
+export type DeviceHeader = { renderHeader(actions?: ReactNode): ReactNode }
+
 export function Pager({ page, pageSize, total, change }: {
   page: number; pageSize: number; total: bigint; change(patch: { page?: number; pageSize?: number }): void
 }) {
@@ -37,8 +40,11 @@ export function StatusCounts({ counts, devices = true }: { counts: Distribution;
 export const time = (value?: Timestamp) => value ? dateTime(value) : '未记录'
 export const fallback = (value?: string) => value || '未填写'
 export function Details({ rows }: { rows: [string, ReactNode][] }) {
-  return <dl className="device-facts">{rows.map(([title, value]) =>
-    <div key={title}><dt>{title}</dt><dd>{value || '未填写'}</dd></div>)}</dl>
+  return <dl className="datagrid datagrid-horizontal device-facts mb-0">{rows.map(([title, value]) =>
+    <div className="datagrid-item" key={title}>
+      <dt className="datagrid-title">{title}</dt>
+      <dd className="datagrid-content">{value || '未填写'}</dd>
+    </div>)}</dl>
 }
 
 const changeLabels: Record<string, string> = {
@@ -47,9 +53,10 @@ const changeLabels: Record<string, string> = {
   modelCode: '型号编码', directManufacturer: '直接厂商', vendorModel: '厂商型号', hardwareVersion: '硬件版本',
 }
 export function Changes({ items }: { items: Difference[] }) {
-  return <ul className="space-y-2">{items.map((item, i) => <li key={i} className="rounded-lg bg-muted/60 p-3 text-sm">
+  if (!items.length) return null
+  return <ul className="list-group">{items.map((item, i) => <li key={i} className="list-group-item">
     <strong>{labels[item.field as Field] || changeLabels[item.field] || item.field}</strong>
-    <p>{fallback(item.before)} → {fallback(item.after)}</p>
+    <p className="mb-0">{fallback(item.before)} → {fallback(item.after)}</p>
   </li>)}</ul>
 }
 
@@ -115,16 +122,16 @@ export function useTask() {
 }
 
 export function Sheet({ title, hint, children, busy, dirty = false, onCancel }: {
-  title: string; hint: ReactNode; children: ReactNode; busy?: boolean; dirty?: boolean; onCancel?(): void
+  title: string; hint?: ReactNode; children: ReactNode; busy?: boolean; dirty?: boolean; onCancel?(): void
 }) {
   const { close, restore } = useWorkspace()
   const [confirm, set] = useState(false)
   const exit = onCancel ?? close
   return <Panel title={title} description={hint} drawer busy={busy} onClose={() => dirty ? set(true) : exit()} onRestore={restore}>
-    <div className="device-sheet space-y-4">{children}</div>
-    {confirm && <Panel title="放弃未保存的修改？" description="关闭后草稿将清除。" onClose={() => set(false)}>
-      <div className="actions"><Button variant="outline" onClick={() => set(false)}>继续编辑</Button>
-        <Button variant="destructive" onClick={exit}>放弃修改</Button></div>
+    <div className="device-sheet d-flex flex-column gap-3">{children}</div>
+    {confirm && <Panel title="放弃未保存的修改？" onClose={() => set(false)}>
+      <FormActions><Button variant="outline" onClick={() => set(false)}>继续编辑</Button>
+        <Button variant="destructive" onClick={exit}>放弃修改</Button></FormActions>
     </Panel>}
   </Panel>
 }

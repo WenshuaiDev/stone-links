@@ -1,63 +1,44 @@
 @layer components {
   .ui-panel {
     --panel-bar: sticky;
-    --panel-pad: var(--card-padding);
     --visible-height: 100dvh;
     --visible-top: 0px;
+    overflow-wrap: anywhere;
+  }
+  .ui-panel.offcanvas {
+    --tblr-offcanvas-width: 32.5rem;
+    top: var(--visible-top);
+    height: var(--visible-height);
+  }
+  .ui-panel.modal-content {
     position: fixed;
-    z-index: 50;
     top: calc(var(--visible-top) + var(--visible-height) / 2);
     left: 50%;
     transform: translate(-50%, -50%);
-    width: min(520px, 100% - 24px);
+    width: min(var(--tblr-modal-width, 32rem), 100% - 24px);
     max-height: calc(var(--visible-height) - 24px);
-    border-radius: 8px;
+  }
+  .ui-panel > :is(.modal-header, .offcanvas-header) {
+    flex-shrink: 0;
+    padding-top: max(1rem, env(safe-area-inset-top));
+  }
+  .ui-panel > :is(.modal-body, .offcanvas-body) {
+    min-height: 0;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding-inline: max(var(--panel-pad), env(safe-area-inset-left)) max(var(--panel-pad), env(safe-area-inset-right));
-    padding-bottom: max(var(--panel-pad), env(safe-area-inset-bottom));
-    overflow-wrap: anywhere;
-    scroll-padding-block: 80px 108px;
-    background: white;
-    box-shadow: 0 12px 28px #10182821, 0 2px 6px #1018280d;
-  }
-  .ui-panel[data-drawer=true] {
-    top: var(--visible-top);
-    left: auto;
-    right: 0;
-    transform: none;
-    width: 100%;
-    height: var(--visible-height);
-    max-height: none;
-    border-radius: 0;
-  }
-  @media (width >= 640px) {
-    .ui-panel[data-drawer=true] { width: 520px; }
+    scroll-padding-block: 1rem 6.75rem;
+    padding-bottom: max(var(--card-padding), env(safe-area-inset-bottom));
   }
   .ui-panel :focus { scroll-margin-block: 8px; }
-  .panel-heading {
-    position: var(--panel-bar);
-    top: 0;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    padding-block: max(8px, env(safe-area-inset-top)) 8px;
-    background: white;
-  }
-  .panel-heading button { margin-right: -8px; }
-  .ui-panel:has(> .actions:last-child, > form:last-child > .actions:last-child) { padding-bottom: 0; }
-  .ui-panel > .actions:last-child, .ui-panel > :where(form:last-child) > .actions:last-child {
+  .ui-panel > :is(.modal-body,.offcanvas-body) > .actions:last-child,
+  .ui-panel > :is(.modal-body,.offcanvas-body) > form:last-child > .actions:last-child {
     position: var(--panel-bar);
     z-index: 1;
     bottom: 0;
-    background: white;
-    padding-block: 14px max(14px, env(safe-area-inset-bottom));
+    background: var(--tblr-bg-surface);
+    padding-block: .75rem max(.75rem, env(safe-area-inset-bottom));
   }
   .ui-panel .actions:last-child:has([role=alert]) { position: static; }
-  .ui-panel[data-short] { --panel-bar: static; scroll-padding-block: 8px; }
-  @media (height < 480px) {
-    .ui-panel { --panel-bar: static; scroll-padding-block: 8px; }
-  }
+  .ui-panel[data-short] { --panel-bar: static; }
+  .ui-panel[data-short] :is(.modal-body,.offcanvas-body) { scroll-padding-block: .5rem; }
 }

@@ -100,35 +100,56 @@ export function ModelEditor({ row, action, close, saved }: {
     {row && <p>{row.code} · {row.name} · {statuses[row.status]}<br />{path(row.effectiveType!.pathNames)}</p>}
     {task.feedback}
     {receipt ? <Done receipt={receipt} close={done}>{assigned && <p>型号编码　{assigned}</p>}</Done> : preview ? <>
-      {creating && !preview.modelInput?.code && <p className="note">确认提交后自动分配型号编码。</p>}
+      {creating && !preview.modelInput?.code && <p className="text-secondary">提交后自动分配型号编码。</p>}
       {reason && <p>事由　{reason}</p>}
       <Review value={preview} submit={submit} back={() => show(undefined)} blocked={blocked} destructive={deleting} existing={saved} />
-    </> : <form className="space-y-4" onChange={() => mark(true)} onSubmit={e => { e.preventDefault(); check() }}>
-      {creating && <>
-        <p className="hint">新建后为待启用状态，启用前可补充厂商及厂商型号。</p>
-        <TypeSelect value={type} change={select} />
-      </>}
+    </> : <form className="d-flex flex-column gap-3" onChange={() => mark(true)} onSubmit={e => { e.preventDefault(); check() }}>
+      {creating && <TypeSelect value={type} change={select} />}
       {(creating || editing) && <>
-        <label>型号名称<input required data-limit={100} value={name} onChange={e => setName(e.target.value)} /></label>
-        <label>型号编码<input required={editing} data-limit={64} readOnly={row?.codeLocked} placeholder="留空自动分配"
-          value={code} onChange={e => setCode(e.target.value)} data-code="true" /></label>
-        <p className="hint">{row?.codeLocked ? '已首次使用，编码永久锁定。' : '以字母或数字开头，可含点、下划线、短横线。字母自动转为大写。'}</p>
+        <label className="d-block">
+          <span className="form-label required">型号名称</span>
+          <input className="form-control" required data-limit={100} value={name} onChange={e => setName(e.target.value)} />
+        </label>
+        <label className="d-block">
+          <span className={editing ? 'form-label required' : 'form-label'}>型号编码</span>
+          <input className="form-control" required={editing} data-limit={64} readOnly={row?.codeLocked} placeholder="留空自动分配"
+            value={code} onChange={e => setCode(e.target.value)} data-code="true" />
+        </label>
+        <p className="form-hint">{row?.codeLocked ? '首次使用后编码永久锁定。' : '以字母或数字开头，可含点、下划线、短横线。字母自动转大写。'}</p>
       </>}
-      {correcting && <p className="note">身份更正将影响所有现有关联设备，退役快照保持原值。实际更换硬件款式请新建型号。</p>}
+      {correcting && <p className="alert alert-warning">身份更正将影响所有现有关联设备，退役快照保持原值。实际更换硬件款式请新建型号。</p>}
       {(creating || correcting) && <>
-        <label>厂商<input data-limit={128} required={identityRequired} value={manufacturer} onChange={e => maker(e.target.value)} /></label>
+        <label className="d-block">
+          <span className={identityRequired ? 'form-label required' : 'form-label'}>厂商</span>
+          <input className="form-control" data-limit={128} required={identityRequired} value={manufacturer} onChange={e => maker(e.target.value)} />
+        </label>
         <div className="catalog-pair">
-          <label>厂商型号<input data-limit={100} required={identityRequired} value={vendorModel} onChange={e => vendor(e.target.value)} /></label>
-          <label>硬件版本<input data-limit={64} value={hardwareVersion} onChange={e => version(e.target.value)} /></label>
+          <label className="d-block">
+            <span className={identityRequired ? 'form-label required' : 'form-label'}>厂商型号</span>
+            <input className="form-control" data-limit={100} required={identityRequired} value={vendorModel} onChange={e => vendor(e.target.value)} />
+          </label>
+          <label className="d-block">
+            <span className="form-label">硬件版本</span>
+            <input className="form-control" data-limit={64} value={hardwareVersion} onChange={e => version(e.target.value)} />
+          </label>
         </div>
       </>}
       {(creating || editing) && <>
-        <label>型号说明<textarea data-limit={2000} value={description} onChange={e => describe(e.target.value)} /></label>
-        <label>技术规格<textarea data-limit={4000} value={specification} onChange={e => specify(e.target.value)} /></label>
+        <label className="d-block">
+          <span className="form-label">型号说明</span>
+          <textarea className="form-control" rows={4} data-limit={2000} value={description} onChange={e => describe(e.target.value)} />
+        </label>
+        <label className="d-block">
+          <span className="form-label">技术规格</span>
+          <textarea className="form-control" rows={4} data-limit={4000} value={specification} onChange={e => specify(e.target.value)} />
+        </label>
       </>}
-      {deleting && <p className="note">删除将释放编码。曾被使用或仍有关联资料的型号无法删除。</p>}
-      {(correcting || deleting) && <label>事由<input required data-limit={256} value={reason} onChange={e => explain(e.target.value)} /></label>}
-      {issue && <p role="alert">{issue}</p>}
+      {deleting && <p className="alert alert-warning">删除将释放编码。曾被使用或仍有关联资料的型号无法删除。</p>}
+      {(correcting || deleting) && <label className="d-block">
+        <span className="form-label required">事由</span>
+        <input className="form-control" required data-limit={256} value={reason} onChange={e => explain(e.target.value)} />
+      </label>}
+      {issue && <p role="alert" className="alert alert-danger">{issue}</p>}
       <FormActions><Button type="submit" disabled={blocked}>预览变更</Button></FormActions>
     </form>}
   </CatalogSheet>

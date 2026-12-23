@@ -1,9 +1,9 @@
 import { modelText } from './Choices'
 import { useId, useState } from 'react'
-import { FolderPlus } from 'lucide-react'
+import { IconFolderPlus } from '@tabler/icons-react'
 import { api, useCan, useListDraft, usePrivateSession } from '@/app/session'
 import { Button } from '@/components/ui'
-import { FormActions, PageHeader, Refresh } from '@/components/layout'
+import { FormActions, Refresh } from '@/components/layout'
 import { DataList, Empty, FilterBar, RecordActions } from '@/components/list'
 import { ErrorReason } from '@/gen/common/v1/error_pb'
 import type { DeviceStatus, GroupRow, Preview, Receipt } from '@/gen/device/v1/shared_pb'
@@ -11,7 +11,7 @@ import { ApiFailure } from '@/lib/client'
 import { DraftGuard, useFilters } from '@/features/access/Shared'
 import { deviceRoutes as routes } from './api'
 import { grants, states, stateNames, useWorkspace, validate } from './model'
-import { Codes, Details, fallback, firstPage, Pager, refreshRecords, Result, Sheet, Status, time, useExpiry, useRead, useTask } from './shared'
+import { Codes, Details, fallback, firstPage, Pager, refreshRecords, Result, Sheet, Status, time, useExpiry, useRead, useTask, type DeviceHeader } from './shared'
 
 function visible(row: GroupRow) {
   return row.visibleCount === undefined ? '无设备查看权限' : String(row.visibleCount) + ' 台'
@@ -28,14 +28,14 @@ function GroupActions({ row, detail }: { row: GroupRow; detail?: boolean }) {
     <Button variant="link" onClick={() => open({ kind: 'batch', action: 'join', items: [], group: row })}>添加成员</Button>
     <Button variant="link" onClick={() => open({ kind: 'batch', action: 'leave', items: [], group: row })}>移出成员</Button>
   </>
-  if (detail) return <div className="device-tools">{edit}{members}{remove}</div>
+  if (detail) return <div className="btn-list align-items-center">{edit}{members}{remove}</div>
   return <RecordActions label={row.name}
     detail={<Button variant="link" onClick={() => open({ kind: 'group', id: row.groupId })}>详情</Button>}
     primary={edit} more={(members || remove) && <>{members}{remove}</>} />
 }
 
 const initial = { ...firstPage, keyword: '', sortBy: 'createdAt', descending: true }
-export function Groups() {
+export function Groups({ renderHeader }: DeviceHeader) {
   const { open } = useWorkspace()
   const create = useCan(grants.addGroup)
   const read = useCan(grants.groups)
@@ -51,46 +51,55 @@ export function Groups() {
     update({ ...next, page: 1, pageSize: params.pageSize, keyword: next.keyword.trim() })
     set(next)
   }
-  return <section className="surface device-list">
-    <div className="table-title">
-      <PageHeader title={read ? '分组目录' : '设备分组'} embedded>
-        {read && <Refresh query={query} />}
-        {create && <Button onClick={() => open({ kind: 'groupForm' })}><FolderPlus />新建分组</Button>}
-      </PageHeader>
-    </div>
-    {!read ? <p className="hint border-t p-5">可新建空组并核对本人创建结果。当前无分组目录查看权限。</p> : <>
-      <FilterBar onApply={() => apply(draft)} onReset={() => apply(initial)} error={error}
-        active={params.keyword ? [{ label: params.keyword, clear: () => apply({ ...params, keyword: '' }) }] : []}
-        pending={params.keyword !== draft.keyword || params.sortBy !== draft.sortBy || params.descending !== draft.descending}
-        search={<label>分组名称<input type="search" autoComplete="off" placeholder="搜索分组名称" value={draft.keyword} aria-invalid={!!error}
-          onChange={e => set({ ...draft, keyword: e.target.value })} /></label>}>
-        <label>排序<select value={draft.sortBy} onChange={e => set({ ...draft, sortBy: e.target.value })}>
-          <option value="createdAt">创建时间</option><option value="name">名称</option>
-        </select></label>
-        <label>顺序<select value={String(draft.descending)} onChange={e => set({ ...draft, descending: e.target.value === 'true' })}>
-          <option value="true">降序</option><option value="false">升序</option>
-        </select></label>
-      </FilterBar>
-      <Result query={query}>{data => <>
-        <DataList label="分组目录" records={data.items} recordKey={g => g.groupId}
-          empty={<Empty total={data.total} noun="分组" filtered={!!params.keyword} />}
-          fields={[
-            { key: 'name', label: '分组名称', kind: 'identity', render: g => <strong>{g.name}</strong> },
-            { key: 'count', label: '本人可见成员', render: visible },
-            { key: 'description', label: '说明', width: 220, kind: 'secondary', render: g => fallback(g.description) },
-            { key: 'createdAt', label: '创建时间（北京时间）', render: g => time(g.createdAt) },
-          ]} actions={g => <GroupActions row={g} />} />
-        <Pager {...params} total={data.total} change={v => update({ ...params, ...v })} />
-      </>}</Result>
-    </>}
-  </section>
+  return <>
+    {renderHeader(<>
+      {read && <Refresh query={query} />}
+      {create && <Button onClick={() => open({ kind: 'groupForm' })}><IconFolderPlus className="icon d-none d-sm-inline" aria-hidden />新建分组</Button>}
+    </>)}
+    <section className="card device-list">
+      {!read ? <div className="card-body text-secondary">无分组目录查看权限，可核对本人创建的分组。</div> : <>
+        <FilterBar onApply={() => apply(draft)} onReset={() => apply(initial)} error={error}
+          active={params.keyword ? [{ label: params.keyword, clear: () => apply({ ...params, keyword: '' }) }] : []}
+          pending={params.keyword !== draft.keyword || params.sortBy !== draft.sortBy || params.descending !== draft.descending}
+          search={<label>
+            <span className="form-label">分组名称</span>
+            <input className={error ? 'form-control is-invalid' : 'form-control'} type="search" autoComplete="off" placeholder="搜索分组名称" value={draft.keyword} aria-invalid={!!error}
+              onChange={e => set({ ...draft, keyword: e.target.value })} />
+          </label>}>
+          <label>
+            <span className="form-label">排序</span>
+            <select className="form-select" value={draft.sortBy} onChange={e => set({ ...draft, sortBy: e.target.value })}>
+              <option value="createdAt">创建时间</option><option value="name">名称</option>
+            </select>
+          </label>
+          <label>
+            <span className="form-label">顺序</span>
+            <select className="form-select" value={String(draft.descending)} onChange={e => set({ ...draft, descending: e.target.value === 'true' })}>
+              <option value="true">降序</option><option value="false">升序</option>
+            </select>
+          </label>
+        </FilterBar>
+        <Result query={query}>{data => <>
+          <DataList label="分组目录" records={data.items} recordKey={g => g.groupId}
+            empty={<Empty total={data.total} noun="分组" filtered={!!params.keyword} />}
+            fields={[
+              { key: 'name', label: '分组名称', kind: 'identity', render: g => <strong>{g.name}</strong> },
+              { key: 'count', label: '本人可见成员', render: visible },
+              { key: 'description', label: '说明', width: 220, kind: 'secondary', render: g => fallback(g.description) },
+              { key: 'createdAt', label: '创建时间（北京时间）', render: g => time(g.createdAt) },
+            ]} actions={g => <GroupActions row={g} />} />
+          <Pager {...params} total={data.total} change={v => update({ ...params, ...v })} />
+        </>}</Result>
+      </>}
+    </section>
+  </>
 }
 
 export function GroupDetails({ id }: { id: string }) {
   const { open } = useWorkspace()
   const [filter, set] = useState<{ page: number; pageSize: number; status?: DeviceStatus }>(firstPage)
   const query = useRead(routes.getDeviceGroup, { groupId: id, ...filter })
-  return <Sheet title="分组详情" hint="仅统计和展示你有权查阅的设备。">
+  return <Sheet title="分组详情">
     <Result query={query}>{data => {
       const row = data.group!
       return <>
@@ -99,10 +108,13 @@ export function GroupDetails({ id }: { id: string }) {
           ['创建时间（北京）', time(row.createdAt)], ['修改时间（北京）', time(row.updatedAt)]]} />
         <GroupActions row={row} detail />
         {row.visibleCount !== undefined && <>
-          <label>成员状态<select value={filter.status ?? ''} onChange={e => set({ ...filter, page: 1,
-            status: states.find(s => String(s) === e.target.value) })}>
-            <option value="">全部状态</option>{states.map(s => <option value={s} key={s}>{stateNames[s]}</option>)}
-          </select></label>
+          <label className="d-block">
+            <span className="form-label">成员状态</span>
+            <select className="form-select" value={filter.status ?? ''} onChange={e => set({ ...filter, page: 1,
+              status: states.find(s => String(s) === e.target.value) })}>
+              <option value="">全部状态</option>{states.map(s => <option value={s} key={s}>{stateNames[s]}</option>)}
+            </select>
+          </label>
           <DataList label="本人可见成员" records={data.items} recordKey={d => d.deviceId}
             empty={<Empty total={data.total} noun="可见成员" filtered={!!filter.status} />}
             fields={[
@@ -144,18 +156,23 @@ export function GroupForm({ row }: { row?: GroupRow }) {
       refreshRecords()
     }, { type: base ? 'group' : 'creation', id: input.operationId })
   }
-  return <Sheet title={row ? '编辑分组' : '新建分组'} busy={task.pending} dirty={!receipt && dirty && !task.unknown}
-    hint={row ? '改名保留原 ID、成员与关联授权。' : '新组为空，保存后可单独添加成员。'}>
+  return <Sheet title={row ? '编辑分组' : '新建分组'} busy={task.pending} dirty={!receipt && dirty && !task.unknown}>
     {task.feedback}
     {receipt ? <><h2>{row ? '分组已更新' : '空组已创建'}</h2><Codes receipt={receipt} /><Button onClick={close}>完成</Button></> :
-      !task.unknown && <form noValidate autoComplete="off" onSubmit={e => { e.preventDefault(); submit() }}>
+      !task.unknown && <form className="d-flex flex-column gap-3" noValidate autoComplete="off" onSubmit={e => { e.preventDefault(); submit() }}>
         <DraftGuard dirty={dirty} />
-        <label>分组名称（必填）<input required aria-label="分组名称" aria-invalid={!!nameError || nameTaken}
-          aria-describedby={nameError || nameTaken ? prefix + 'name' : undefined} placeholder="最多 80 个字符" value={name} onChange={e => setName(e.target.value)} /></label>
-        {(nameError || nameTaken) && <p role="alert" id={prefix + 'name'} className="text-destructive">{nameError || '分组名称已使用，请更换名称'}</p>}
-        <label>说明<input value={description} aria-invalid={!!descError} aria-describedby={descError ? prefix + 'desc' : undefined}
-          placeholder="选填，最多 500 个字符" onChange={e => setDescription(e.target.value)} /></label>
-        {descError && <p role="alert" id={prefix + 'desc'} className="text-destructive">{descError}</p>}
+        <label className="d-block">
+          <span className="form-label required">分组名称</span>
+          <input className={nameError || nameTaken ? 'form-control is-invalid' : 'form-control'} required aria-label="分组名称" aria-invalid={!!nameError || nameTaken}
+            aria-describedby={nameError || nameTaken ? prefix + 'name' : undefined} placeholder="最多 80 个字符" value={name} onChange={e => setName(e.target.value)} />
+        </label>
+        {(nameError || nameTaken) && <p role="alert" id={prefix + 'name'} className="invalid-feedback d-block">{nameError || '分组名称已使用，请更换名称'}</p>}
+        <label className="d-block">
+          <span className="form-label">说明</span>
+          <input className={descError ? 'form-control is-invalid' : 'form-control'} value={description} aria-invalid={!!descError} aria-describedby={descError ? prefix + 'desc' : undefined}
+            placeholder="选填，最多 500 个字符" onChange={e => setDescription(e.target.value)} />
+        </label>
+        {descError && <p role="alert" id={prefix + 'desc'} className="invalid-feedback d-block">{descError}</p>}
         {base && conflict && <Button variant="outline" onClick={() => task.run(async signal => {
           const { group } = await api(routes.getDeviceGroup, { groupId: base.groupId }, signal)
           if (!group?.allowedActions.includes(grants.editGroup)) return close()
@@ -187,15 +204,15 @@ export function RemoveGroup({ row }: { row: GroupRow }) {
       refreshRecords()
     }, { type: 'group', id: operationId })
   }
-  return <Sheet title="删除空组" hint="仅允许删除没有任何实际成员的分组。" busy={task.pending}>
+  return <Sheet title="删除空组" busy={task.pending}>
     {task.feedback}
     {receipt ? <><h2>分组已删除</h2><Codes receipt={receipt} /><Button onClick={close}>完成</Button></> :
       !task.unknown && <>
         <h2>{row.name}</h2>
         {preview && <>
-          <p>{preview.summary}</p>{preview.warnings.map(w => <p key={w} className="note">{w}</p>)}
+          <p>{preview.summary}</p>{preview.warnings.map(w => <p key={w} className="alert alert-warning">{w}</p>)}
           {!!preview.affectedActions.length && <p>关联操作　{preview.affectedActions.join('、')}</p>}
-          <p className="hint">{expired ? '预览已过期' : '有效至北京时间 ' + time(preview.expiresAt)}</p>
+          <p className={expired ? 'alert alert-warning' : 'text-secondary'}>{expired ? '预览已过期' : '有效至北京时间 ' + time(preview.expiresAt)}</p>
         </>}
         <FormActions>
           <Button variant="outline" disabled={task.pending} onClick={close}>取消</Button>

@@ -6,11 +6,32 @@ export const { db, password: adminPassword, origin } = isolated()
 export const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 export const field = (page: Page, name: string) => page.getByLabel(name, { exact: true })
 export const heading = (page: Page, name: string) => page.getByRole('heading', { name, exact: true })
-export const nav = (page: Page, name: string) => page.getByRole('navigation').getByRole('link', { name, exact: true })
+// Include collapsed links when checking that unauthorized entries are absent.
+export const nav = (page: Page, name: string) => page.getByRole('navigation', { name: '主导航' })
+  .locator('a[title="' + name + '"]')
 export const grantField = (page: Page) => page.getByRole('textbox', { name: '一次性设密凭证', exact: true })
-export async function navigate(page: Page, name: string) {
-  if (!await nav(page, name).isVisible()) await button(page, '打开导航菜单').click()
-  await nav(page, name).click()
+export async function navigate(page: Page, name: string, keyboard = false) {
+  const parent = [
+    ['设备管理', '设备台账', '设备分组', '设备类型', '设备型号'],
+    ['用户与角色', '用户管理', '角色管理', '新增角色'],
+    ['权限管理', '授权管理', '新增授权', '权限检查', '权限审计'],
+  ].find(([, ...items]) => items.includes(name))?.[0]
+  const drawer = await page.evaluate(() => matchMedia('(max-width: 991.98px)').matches)
+  await expect(page.locator('.workspace')).toHaveAttribute('data-navigation', drawer ? 'drawer' : 'desktop')
+  if (drawer && !await page.getByRole('dialog', { name: '导航菜单' }).isVisible()) {
+    const menu = button(page, '打开导航菜单')
+    if (keyboard) await menu.press('Enter')
+    else await menu.click()
+  }
+  const link = nav(page, name)
+  if (parent && !await link.isVisible()) {
+    const toggle = button(page, parent)
+    if (keyboard) await toggle.press('Enter')
+    else await toggle.click()
+  }
+  await expect(link).toBeVisible()
+  if (keyboard) await link.press('Enter')
+  else await link.click()
 }
 
 export const row = (page: Page, username: string) => page.getByRole('row').or(

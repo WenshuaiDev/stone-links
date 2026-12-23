@@ -1,4 +1,4 @@
-import { CheckCheck, Clock3, ShieldCheck } from 'lucide-react'
+import { IconChecks, IconClock, IconShieldCheck } from '@tabler/icons-react'
 import { UserStatus, type User } from '@/gen/identity/v1/user_pb'
 import { dateTime } from '@/lib/utils'
 import { cn } from '@/lib/cn'
@@ -6,15 +6,15 @@ import { DetailGrid } from './layout'
 import { StateTag } from './ui'
 
 const colors = [
-  'bg-blue-100 text-blue-700', 'bg-indigo-100 text-indigo-700', 'bg-teal-100 text-teal-700',
-  'bg-orange-100 text-orange-700', 'bg-purple-100 text-purple-700', 'bg-green-100 text-green-700',
+  'bg-blue-lt', 'bg-indigo-lt', 'bg-teal-lt',
+  'bg-orange-lt', 'bg-purple-lt', 'bg-green-lt',
 ]
 
 export function Avatar({ user, large }: { user: User; large?: boolean }) {
   const initial = Array.from(user.displayName)[0]
   const color = colors[(initial?.codePointAt(0) ?? 0) % colors.length]
-  return <span aria-hidden="true" className={cn('grid shrink-0 place-items-center rounded-full font-medium ring-1 ring-black/5 ring-inset', color,
-    large ? 'size-14 text-xl' : 'size-8 text-sm')}>
+  return <span aria-hidden="true" className={cn('avatar rounded-circle', color,
+    large ? 'avatar-lg' : 'avatar-sm')}>
     {initial}
   </span>
 }
@@ -25,15 +25,15 @@ export function Status({ user }: { user: User }) {
 }
 
 export function PasswordStatus({ user }: { user: User }) {
-  return user.passwordSet ? <span className="inline-flex items-center gap-1.5 text-muted-foreground"><CheckCheck size={16} />已设密</span>
-    : <span className="inline-flex items-center gap-1.5 text-warning"><Clock3 size={16} />待设密</span>
+  return user.passwordSet ? <span className="d-inline-flex align-items-center gap-1 text-secondary"><IconChecks className="icon icon-sm" />已设密</span>
+    : <span className="d-inline-flex align-items-center gap-1 text-warning"><IconClock className="icon icon-sm" />待设密</span>
 }
 
 export function Role({ user }: { user: User }) {
-  if (!user.roles.length) return <span className="hint">暂无有效角色</span>
+  if (!user.roles.length) return <span className="text-secondary">暂无有效角色</span>
   return <span className="inline-flex max-w-full flex-wrap items-center gap-1.5">
-    {user.roles.map(role => <span key={role.id} className="tag max-w-full break-all bg-primary/8 text-primary">
-      <ShieldCheck className="shrink-0" size={14} />{role.name}
+    {user.roles.map(role => <span key={role.id} className="badge bg-primary-lt text-wrap text-break max-w-full">
+      <IconShieldCheck className="icon" />{role.name}
     </span>)}
   </span>
 }
@@ -46,17 +46,17 @@ export function Profile({ user, roles = true }: { user: User; roles?: boolean })
     ['创建时间', dateTime(user.createdAt)], ['更新时间', dateTime(user.updatedAt)],
     ['用户 ID', user.id], ['资料版本', String(user.version)],
   ] as const
-  return <section className="surface overflow-hidden" aria-label="账号资料">
-    <div className="flex items-center gap-4 border-b p-(--card-padding)">
+  return <section className="card" aria-label="账号资料">
+    <div className="card-header gap-3">
       <Avatar user={user} large />
       <div className="min-w-0">
-        <h2 className="text-lg break-all">{user.displayName}</h2>
-        <p className="mt-1 break-all text-sm text-muted-foreground">@{user.username}</p>
+        <h2 className="card-title text-break">{user.displayName}</h2>
+        <p className="text-secondary text-break mb-0">@{user.username}</p>
       </div>
     </div>
-    <DetailGrid className="p-(--card-padding)">
-      {fields.filter(([label]) => roles || label !== '角色').map(([label, value]) => <div key={label} className="min-w-0">
-        <dt className="subheader mb-1">{label}</dt><dd className="break-all tabular-nums">{value}</dd>
+    <DetailGrid className="card-body mb-0">
+      {fields.filter(([label]) => roles || label !== '角色').map(([label, value]) => <div key={label} className="datagrid-item min-w-0">
+        <dt className="datagrid-title">{label}</dt><dd className="datagrid-content text-break mb-0">{value}</dd>
       </div>)}
     </DetailGrid>
   </section>

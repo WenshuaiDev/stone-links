@@ -1,5 +1,5 @@
 import { Fragment, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { IconChevronDown } from '@tabler/icons-react'
 import { Button } from '@/components/ui'
 import { Empty } from './controls'
 import { RecordMenu } from './RecordActions'
@@ -130,8 +130,8 @@ export function DataList<T>({ label, records, recordKey, fields, actions, select
   const rowActions = actions || details.length > 0
   const count = groups.length + Number(!!selection) + Number(!!rowActions)
   const render = (field: ListField<T>, record: T) => mode !== 'full' && field.summary ? field.summary(record) : field.render(record)
-  const pairs = (list: readonly ListField<T>[], record: T, complete = false) => <dl className="record-values">
-    {list.map(f => <div key={f.key} {...foldTargets(f)}><dt>{f.label}</dt><dd>{complete ? f.render(record) : render(f, record)}</dd></div>)}
+  const pairs = (list: readonly ListField<T>[], record: T, complete = false) => <dl className="record-values mb-0">
+    {list.map(f => <div key={f.key} {...foldTargets(f)}><dt className="text-secondary">{f.label}</dt><dd className="mb-0">{complete ? f.render(record) : render(f, record)}</dd></div>)}
   </dl>
 
   function row(record: T, index: number) {
@@ -151,9 +151,9 @@ export function DataList<T>({ label, records, recordKey, fields, actions, select
         if (open) next.delete(key)
         else next.add(key)
         return next
-      })}><ChevronDown />{open ? '收起信息' : '更多信息'}</Button>
+      })}><IconChevronDown className="icon" />{open ? '收起信息' : '更多信息'}</Button>
     const info = open && details.length > 0 && <div id={detailId}>{pairs(details, record, true)}</div>
-    if (cards) return <li key={key} data-record-key={key}>
+    if (cards) return <li key={key} className="list-group-item" data-record-key={key}>
       <div className="record-heading">
         {selection && <div className="record-select">{selection(record)}</div>}
         <div className="record-title">
@@ -173,7 +173,7 @@ export function DataList<T>({ label, records, recordKey, fields, actions, select
         {selection && <td className="record-select">{selection(record)}</td>}
         {groups.map(g => <td key={g.key}>
           {g.fields.map(f => <div key={f.key} {...foldTargets(f)} id={f === title ? titleId : undefined} className="record-cell">
-            {g.fields.length > 1 && !f.kind && <span className="hint">{f.label} </span>}
+            {g.fields.length > 1 && !f.kind && <span className="text-secondary">{f.label} </span>}
             {render(f, record)}
           </div>)}
         </td>)}
@@ -188,8 +188,8 @@ export function DataList<T>({ label, records, recordKey, fields, actions, select
   const fixed = (selection ? 62 : 0) + (rowActions ? actionWidth : 0)
   return <div className="data-list" data-list-mode={mode ?? 'measuring'} ref={ref} tabIndex={-1}>
     {!records.length ? empty ?? <Empty total={0n} /> : !mode ? <div className="min-h-32" aria-busy="true" />
-      : cards ? <ul aria-label={label} role="list">{records.map(row)}</ul>
-        : <table aria-label={label}>
+      : cards ? <ul className="list-group list-group-flush" aria-label={label} role="list">{records.map(row)}</ul>
+        : <table className="table table-vcenter table-hover card-table" aria-label={label}>
           <colgroup>
             {selection && <col style={{ width: 62 }} />}
             {groups.map(g => <col key={g.key} style={{ width: 'calc((100cqi - ' + fixed + 'px) * ' + g.width / weight + ')' }} />)}

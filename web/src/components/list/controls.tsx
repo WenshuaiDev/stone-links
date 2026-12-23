@@ -2,7 +2,8 @@ import {
   createContext, useContext, useEffect, useId, useLayoutEffect, useRef, useState,
   type MouseEvent, type ReactNode, type RefObject,
 } from 'react'
-import { ChevronLeft, ChevronRight, LoaderCircle, SearchX } from 'lucide-react'
+import { IconChevronLeft, IconChevronRight, IconSearchOff } from '@tabler/icons-react'
+import { Pending } from '../ui/pending'
 import { Button } from '@/components/ui'
 
 export function lastPage(total: bigint, pageSize: number) {
@@ -61,21 +62,29 @@ export function Pagination({ page, pageSize, total, change, sizes = [10, 20, 50,
     target?.focus()
     if (target?.matches(':disabled') || document.activeElement !== target) count.current?.focus()
   }, [focus, page])
-  return <footer className="list-pagination">
+  return <footer className="card-footer list-pagination text-secondary">
     <div>
       <span>共 {String(total)} 条</span>
-      <select aria-label="每页条数" value={pageSize} onChange={e => change({ pageSize: Number(e.target.value), page: 1 })}>
+      <select className="form-select form-select-sm" aria-label="每页条数" value={pageSize}
+        onChange={e => change({ pageSize: Number(e.target.value), page: 1 })}>
         {sizes.map(n => <option key={n} value={n}>{n} 条 / 页</option>)}
       </select>
     </div>
-    <div className="page-links">
-      <Button ref={previous} variant="ghost" size="icon" aria-label="上一页" disabled={page <= 1} onClick={go(page - 1, 'previous')}><ChevronLeft /></Button>
-      <span ref={count} tabIndex={-1} className="page-count">第 {page} / {last} 页</span>
-      {numbers.map(n => n === page ? <span key={n} ref={current} tabIndex={-1} className="page-number" aria-current="page">{n}</span>
-        : <Button key={n} className="page-number" variant="ghost" size="sm" aria-label={'第 ' + n + ' 页'}
-          onClick={go(n, 'number')}>{n}</Button>)}
-      <Button ref={next} variant="ghost" size="icon" aria-label="下一页" disabled={page >= last} onClick={go(page + 1, 'next')}><ChevronRight /></Button>
-    </div>
+    <ul className="page-links pagination mb-0 align-items-center" aria-label="分页">
+      <li className={'page-item' + (page <= 1 ? ' disabled' : '')}>
+        <button type="button" className="page-link" ref={previous} aria-label="上一页" disabled={page <= 1}
+          onClick={go(page - 1, 'previous')}><IconChevronLeft className="icon" /></button>
+      </li>
+      <li className="page-count"><span ref={count} tabIndex={-1}>第 {page} / {last} 页</span></li>
+      {numbers.map(n => <li key={n} className={'page-item page-number' + (n === page ? ' active' : '')}>
+        {n === page ? <span className="page-link" ref={current} tabIndex={-1} aria-current="page">{n}</span>
+          : <button type="button" className="page-link" aria-label={'第 ' + n + ' 页'} onClick={go(n, 'number')}>{n}</button>}
+      </li>)}
+      <li className={'page-item' + (page >= last ? ' disabled' : '')}>
+        <button type="button" className="page-link" ref={next} aria-label="下一页" disabled={page >= last}
+          onClick={go(page + 1, 'next')}><IconChevronRight className="icon" /></button>
+      </li>
+    </ul>
   </footer>
 }
 
@@ -87,19 +96,17 @@ export function ListState({ pending, refreshing, error, children }: {
 }) {
   const focus = useRef<PageFocus | null>(null)
   if (error) return <div className="p-4">{error}</div>
-  if (pending) return <div role="status" className="hint flex min-h-32 items-center justify-center gap-2">
-    <LoaderCircle className="size-5 animate-spin" />正在加载…
-  </div>
+  if (pending) return <Pending>正在加载…</Pending>
   return <PagingFocus.Provider value={focus}>
-    {refreshing && <p role="status" className="hint p-3">正在刷新…</p>}
+    {refreshing && <p role="status" className="text-secondary p-3">正在刷新…</p>}
     {children}
   </PagingFocus.Provider>
 }
 
 export function Empty({ total, filtered = false, noun = '记录' }: { total: bigint; filtered?: boolean; noun?: string }) {
-  return <div role="status" className="hint flex min-h-48 flex-col items-center justify-center gap-3 border-y px-4 text-center">
-    <SearchX size={40} strokeWidth={1.5} className="text-muted-foreground/70" aria-hidden="true" />
-    {total > 0n ? '本页已无记录，请重新查询' : filtered ? '没有符合条件的' + noun : '暂无' + noun}
+  return <div role="status" className="empty">
+    <div className="empty-icon"><IconSearchOff className="icon" aria-hidden /></div>
+    <p className="empty-title">{total > 0n ? '本页已无记录，请重新查询' : filtered ? '没有符合条件的' + noun : '暂无' + noun}</p>
   </div>
 }
 
@@ -115,7 +122,7 @@ export function SelectionBar({ count, pageCount, limit, onClear, selected, child
   const id = useId()
   useEffect(() => { if (!count) set(false) }, [count])
   if (!count) return null
-  return <div className="surface selection-bar">
+  return <div className="card-body selection-bar bg-primary-lt">
     <span role="status">本页已选 {pageCount}，共选 {count} / {limit}</span>
     <Button variant="link" aria-expanded={expanded} aria-controls={expanded ? id : undefined} onClick={() => set(!expanded)}>
       {expanded ? '收起已选' : '查看已选'}

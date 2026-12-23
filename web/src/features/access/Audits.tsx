@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from '@tanstack/react-router'
-import { ArrowLeft, FileClock } from 'lucide-react'
+import { IconArrowLeft, IconFileTime } from '@tabler/icons-react'
 import { issuers } from '@/app/extensions'
 import { useListDraft, usePrivateSession } from '@/app/session'
 import { AuditCategory as Category, AuditResult, type AuditEvent } from '@/gen/identity/v1/audit_pb'
@@ -9,7 +9,7 @@ import { routes } from '@/lib/client'
 import { dateTime } from '@/lib/utils'
 import { keywordSchema } from '@/lib/validation'
 import { DetailGrid, PageHeader, Refresh } from '@/components/layout'
-import { StateTag } from '@/components/ui'
+import { AccordionItem, StateTag } from '@/components/ui'
 import { DataList, Empty, FilterBar, Pagination, usePageCorrection } from '@/components/list'
 import { firstPage, hasDraft, Result, useFilters, useRead } from './Shared'
 import { instant } from './values'
@@ -99,39 +99,44 @@ export function Audits({ filter = {}, embedded = false }: { filter?: AuditFilter
     ...(v.until ? [{ label: '截止 ' + v.until.replace('T', ' '), clear: remove({ until: '' }) }] : []),
   ]
   return <section className="space-y-4" aria-label="审计事件">
-    <PageHeader title={embedded ? '变更记录' : '权限审计'} embedded={embedded}
-      description={!embedded && '按操作者、目标或请求编号追溯事件和处理结果。'}>
-      <Refresh query={query} />
-    </PageHeader>
-    <div className="surface">
-      <div className="table-title"><h2>审计事件</h2></div>
+    {!embedded && <PageHeader title="权限审计"><Refresh query={query} /></PageHeader>}
+    <div className="card">
+      {embedded && <PageHeader title="变更记录" embedded><Refresh query={query} /></PageHeader>}
       <FilterBar onApply={() => apply(draft)} onReset={() => apply(embedded ? start : defaults)} active={active}
-        pending={hasDraft(v, draft)} hint="默认最近 7 日，每次最多 90 日。" error={error?.message}
-        search={<label>关键词<input type="search" autoComplete="off" placeholder="搜索审计事件" value={draft.keyword}
-          aria-invalid={error?.field === 'keyword'} onChange={e => { setError(undefined); set({ ...draft, keyword: e.target.value }) }} /></label>}
+        pending={hasDraft(v, draft)} error={error?.message}
+        search={<label><span className="form-label">关键词</span>
+          <input className={error?.field === 'keyword' ? 'form-control is-invalid' : 'form-control'} type="search" autoComplete="off" placeholder="搜索审计事件" value={draft.keyword}
+            aria-invalid={error?.field === 'keyword'} onChange={e => { setError(undefined); set({ ...draft, keyword: e.target.value }) }} /></label>}
         extra={<>
-          <label>操作名称<input autoComplete="off" placeholder="输入操作名称" value={draft.action} onChange={e => set({ ...draft, action: e.target.value })} /></label>
+          <label><span className="form-label">操作名称</span>
+            <input className="form-control" autoComplete="off" value={draft.action} onChange={e => set({ ...draft, action: e.target.value })} /></label>
           {issuers().length > 0 && (['actorIssuer', 'subjectIssuer'] as const).map(key =>
-            <label key={key}>{key === 'actorIssuer' ? '操作者' : '接收方'}提供方
-              <select value={draft[key]} disabled={key === 'subjectIssuer' && locked('subjectId')}
+            <label key={key}><span className="form-label">{key === 'actorIssuer' ? '操作者' : '接收方'}提供方</span>
+              <select className="form-select" value={draft[key]} disabled={key === 'subjectIssuer' && locked('subjectId')}
                 onChange={e => set({ ...draft, [key]: e.target.value })}>
                 <option value="identity">用户</option>{issuers().map(x => <option key={x}>{x}</option>)}
               </select>
             </label>)}
           {identifiers.map(([key, label]) =>
-            <label key={key}>{label}<input autoComplete="off" readOnly={locked(key)}
-              value={draft[key]} onChange={e => set({ ...draft, [key]: e.target.value })} /></label>)}
-          {(['from', 'until'] as const).map(key => <label key={key}>{key === 'from' ? '开始' : '截止'}（上海时间）
-            <input type="datetime-local" step="1" value={draft[key]} aria-invalid={error?.field === key}
+            <label key={key}><span className="form-label">{label}</span>
+              <input className="form-control" autoComplete="off" readOnly={locked(key)}
+                value={draft[key]} onChange={e => set({ ...draft, [key]: e.target.value })} /></label>)}
+          {(['from', 'until'] as const).map(key => <label key={key}><span className="form-label">{key === 'from' ? '开始' : '截止'}（上海时间）</span>
+            <input className={error?.field === key ? 'form-control is-invalid' : 'form-control'} type="datetime-local" step="1" value={draft[key]} aria-invalid={error?.field === key}
               onChange={e => { setError(undefined); set({ ...draft, [key]: e.target.value }) }} /></label>)}
+          <span className="form-hint col-span-full">默认最近 7 日，每次最多 90 日。</span>
         </>}>
-        <label>事件类别<select value={draft.category}
-          onChange={e => apply({ ...draft, category: e.target.value === String(Category.SECURITY) ? Category.SECURITY : Category.AUTHORIZATION })}>
-          {categories.map(c => <option key={c} value={c}>{categoryLabel(c)}</option>)}
-        </select></label>
-        <label>结果<select value={draft.result} onChange={e => set({ ...draft, result: e.target.value as typeof result })}>
-          <option value="">全部结果</option>{Object.entries(AuditResult).filter(([, n]) => n).map(([key, n]) => <option key={key} value={key}>{labels[n]}</option>)}
-        </select></label>
+        <label><span className="form-label">事件类别</span>
+          <select className="form-select" value={draft.category}
+            onChange={e => apply({ ...draft, category: e.target.value === String(Category.SECURITY) ? Category.SECURITY : Category.AUTHORIZATION })}>
+            {categories.map(c => <option key={c} value={c}>{categoryLabel(c)}</option>)}
+          </select>
+        </label>
+        <label><span className="form-label">结果</span>
+          <select className="form-select" value={draft.result} onChange={e => set({ ...draft, result: e.target.value as typeof result })}>
+            <option value="">全部结果</option>{Object.entries(AuditResult).filter(([, n]) => n).map(([key, n]) => <option key={key} value={key}>{labels[n]}</option>)}
+          </select>
+        </label>
       </FilterBar>
       <Result query={query}>{data => <>
         <DataList label="审计事件" records={data.events} recordKey={e => e.id} fullWidth={960}
@@ -139,7 +144,7 @@ export function Audits({ filter = {}, embedded = false }: { filter?: AuditFilter
           fields={[
             { key: 'time', label: '时间（上海时间）', kind: 'subtitle', width: 136, render: e => dateTime(e.occurredAt) },
             { key: 'action', label: '操作', kind: 'identity', width: 162, render: e =>
-              <Link className="subtle-link" to="/system/audits/$id" params={{ id: e.id }}
+              <Link className="link-primary" to="/system/audits/$id" params={{ id: e.id }}
                 search={{ batchId: filter.batchId, clientRequestId: filter.clientRequestId }}>{actionLabel(e.action)}</Link> },
             { key: 'actor', label: '操作者', width: 134, compactDetail: true, render: e => who(e.actor) },
             { key: 'subject', label: '接收方', kind: 'secondary', width: 134, render: e => who(e.subject) },
@@ -147,16 +152,14 @@ export function Audits({ filter = {}, embedded = false }: { filter?: AuditFilter
             { key: 'result', label: '结果', kind: 'status', width: 96, render: e =>
               <StateTag tone={e.result === AuditResult.SUCCESS ? 'green' : e.result === AuditResult.FAILURE ? 'red' : 'amber'}>{labels[e.result]}</StateTag> },
             { key: 'request', label: '请求编号', kind: 'secondary', width: 154, render: e => <>
-              <span className="text-muted-foreground">{e.requestId || '未记录'}</span>
-              <details open={expanded.has(e.id)}>
-                <summary aria-label={'编号与差异 ' + e.id}
-                  onClick={event => { event.preventDefault(); toggleSummary(e.id) }}>编号与差异</summary>
+              <span className="text-secondary">{e.requestId || '未记录'}</span>
+              <AccordionItem title="编号与差异" label={'编号与差异 ' + e.id} open={expanded.has(e.id)} onOpenChange={() => toggleSummary(e.id)}>
                 {e.clientRequestId && <p>操作编号　{e.clientRequestId}</p>}
                 {e.operationId && <p>业务操作编号　{e.operationId}</p>}
                 {e.itemId && <p>批次项编号　{e.itemId}</p>}
                 {e.batchId && <p>批次编号　{e.batchId}</p>}
                 <p className="whitespace-pre-wrap">{e.changeSummary || '无变更摘要'}</p>
-              </details>
+              </AccordionItem>
             </> },
           ]} />
         <Pagination page={page} pageSize={pageSize} total={data.total} change={change} />
@@ -177,12 +180,16 @@ function EventDetails({ event }: { event: AuditEvent }) {
   let summary = event.changeSummary
   try { summary = JSON.stringify(JSON.parse(summary), null, 2) } catch { /* Older events can use plain text. */ }
   return <>
-    <section className="box space-y-6">
-      <DetailGrid>{fields.map(([key, value]) => <div key={key}>
-        <dt className="hint mb-1">{key}</dt><dd className="break-all font-medium">{value || '未记录'}</dd>
-      </div>)}</DetailGrid>
-      <h2 className="flex items-center gap-2 border-t pt-5"><FileClock className="text-primary" size={20} />变更摘要</h2>
-      <pre className="max-h-96 overflow-auto rounded-lg bg-muted p-4 text-sm leading-6 break-all whitespace-pre-wrap">{summary || '无'}</pre>
+    <section className="card">
+      <div className="card-body">
+        <DetailGrid>{fields.map(([key, value]) => <div key={key} className="datagrid-item">
+          <dt className="datagrid-title">{key}</dt><dd className="datagrid-content text-break">{value || '未记录'}</dd>
+        </div>)}</DetailGrid>
+      </div>
+      <div className="card-body">
+        <h2 className="card-title"><IconFileTime className="icon me-2" />变更摘要</h2>
+        <pre className="max-h-96 overflow-auto text-break whitespace-pre-wrap mb-0">{summary || '无'}</pre>
+      </div>
     </section>
     {event.batchId && <AuditTrail batchId={event.batchId} />}
   </>
@@ -191,7 +198,7 @@ function EventDetails({ event }: { event: AuditEvent }) {
 export function AuditDetail({ id, filter }: { id: string; filter: AuditFilter }) {
   const query = useRead(routes.getAuthorizationAudit, { id })
   return <>
-    <Link className="subtle-link inline-flex gap-2" to="/system/audits" search={filter}><ArrowLeft size={18} />返回审计列表</Link>
+    <Link className="link-primary d-inline-flex align-items-center gap-2" to="/system/audits" search={filter}><IconArrowLeft className="icon" />返回审计列表</Link>
     <PageHeader title="审计详情" />
     <Result query={query}>{data => <EventDetails event={data.event!} />}</Result>
   </>

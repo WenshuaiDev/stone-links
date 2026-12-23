@@ -6,7 +6,7 @@ test.afterAll(() => db.end())
 
 const sizes = [
   [390, 844], [320, 568], [360, 800], [768, 1024], [844, 390], [1024, 768], [1280, 720], [1440, 900], [1920, 1080],
-  ...[640, 896, 960, 1024, 1280].flatMap(w => [w - 1, w, w + 1].map(n => [n, 820] as const)),
+  ...[640, 896, 960, 992, 1024, 1280].flatMap(w => [w - 1, w, w + 1].map(n => [n, 820] as const)),
 ] as const
 
 async function resize(page: Page, width: number, height: number) {
@@ -30,7 +30,7 @@ test('布局 · 四页首屏、导航和容器边界，纯重排不重新查询'
     ['roles', '角色列表', ['角色名称', '类型', '权限数', '关联主体', '授权数', '状态', '最近修改（上海时间）', '操作'], 896],
     ['grants', '授权列表', ['选择', '主体', '来源角色', '生效情况', '范围', '有效期（上海时间）', '操作'], 896],
     ['audits', '审计事件', ['时间（上海时间）', '操作', '操作者', '接收方', '目标', '结果', '请求编号'], 960],
-  ] as const) await test.step(title + ' · 24 组视口及实际宽度', async () => {
+  ] as const) await test.step(title + ' · 27 组视口及实际宽度', async () => {
     await page.goto('/system/' + path)
     const list = page.locator('[data-list-mode]')
     await expect(list.locator('[data-record-key]').first()).toBeVisible()
@@ -57,7 +57,7 @@ test('布局 · 四页首屏、导航和容器边界，纯重排不重新查询'
       const context = engine + ' ' + path + ' ' + width
       expect(geometry.page, context).toBeLessThanOrEqual(width)
       expect(geometry.content, context).toBeLessThanOrEqual(geometry.client)
-      expect(geometry.frame, context).toBe(width < 1024 ? 'drawer' : width < 1280 ? 'rail' : 'desktop')
+      expect(geometry.frame, context).toBe(width < 992 ? 'drawer' : 'desktop')
       expect(geometry.mode, context).toBe(mode)
       expect(geometry.controls, context).toBeGreaterThan(0)
       expect(geometry.within, context).toBe(true)
@@ -103,7 +103,7 @@ test('布局 · 窄屏导航、筛选、键盘编辑、横竖切换和敏感操�
   await menu.press('Enter')
   await expect(nav(page, '角色管理')).toBeVisible()
   await expect(page.getByText('业务模块', { exact: true })).toBeVisible()
-  await expect(nav(page, '设备管理')).toBeVisible()
+  await expect(button(page, '设备管理')).toBeVisible()
   await expect(button(page, '关闭导航菜单')).toBeFocused()
   await page.keyboard.press('Shift+Tab')
   await expect(nav(page, '个人账号')).toBeFocused()
@@ -261,14 +261,15 @@ test('布局 · 固定侧栏、分组折叠、工作台概览和移动端账号�
   await expect(nav(page, '工作台')).toHaveAttribute('aria-current', 'page')
   await screenshot(page, 'dashboard')
   const marker = samples.length
-  const group = button(page, '系统管理')
-  await group.press('Enter')
+  const group = button(page, '用户与角色')
   await expect(group).toHaveAttribute('aria-expanded', 'false')
-  await expect(nav(page, '用户管理')).toHaveCount(0)
+  await expect(nav(page, '用户管理')).toBeHidden()
   await group.press('Space')
   await expect(nav(page, '用户管理')).toBeVisible()
+  await group.press('Enter')
+  await expect(nav(page, '用户管理')).toBeHidden()
   await button(page, '收起侧边栏').click()
-  await expect(rail).toHaveCSS('width', '80px')
+  await expect(rail).toHaveCSS('width', '64px')
   await expect(nav(page, '工作台')).toBeVisible()
   await button(page, '展开侧边栏').click()
   await resize(page, 390, 844)
@@ -279,5 +280,108 @@ test('布局 · 固定侧栏、分组折叠、工作台概览和移动端账号�
   await rights.click()
   await expect(heading(page, '我的权限')).toBeVisible()
   expect(errors).toEqual([])
+  await page.close()
+})
+
+test('布局 · Tabler 二级菜单、独立设备地址和触屏导航', async ({ browser }) => {
+  const page = await device(browser)
+  const { errors } = monitor([page], browser)
+  await asAdmin(page)
+  const sidebar = page.locator('aside.navbar-vertical')
+  const toggle = button(page, '设备管理')
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+  await expect(sidebar.locator('.dropdown-toggle .tabler-icon').first()).toBeVisible()
+  await toggle.press('Enter')
+  const entries = sidebar.locator('.dropdown-menu.show .dropdown-item')
+  await expect(entries).toHaveText(['设备台账', '设备分组', '设备类型', '设备型号'])
+  await entries.first().press('Escape')
+  await expect(toggle).toBeFocused()
+  await expect(entries).toHaveCount(0)
+  await navigate(page, '设备分组', true)
+  await expect(page).toHaveURL(/\/extensions\/device\/groups$/)
+  await expect(nav(page, '设备分组')).toHaveAttribute('aria-current', 'page')
+  await page.reload()
+  await expect(nav(page, '设备分组')).toHaveClass(/active/)
+  await expect(page.locator('main .page-title')).toHaveText('设备分组')
+  await navigate(page, '设备台账')
+  await expect(page.locator('main .page-title')).toHaveText('设备台账')
+  await expect(page.locator('main').getByText('设备台账', { exact: true })).toHaveCount(1)
+  await expect(page.locator('main .page-pretitle, main .page-description, main .section-tabs')).toHaveCount(0)
+  await expect(page.locator('main .page-header .btn-primary')).toContainText('登记设备')
+  await expect(page.locator('main .card .form-control').first()).toBeVisible()
+  for (const width of [320, 390, 576, 768, 1024, 1440]) {
+    await resize(page, width, 820)
+    const title = await page.locator('main h1').boundingBox()
+    const actions = await page.locator('main .page-tools').boundingBox()
+    expect(title && actions && (title.x + title.width <= actions.x || title.y + title.height <= actions.y),
+      '设备台账标题和操作区不得重叠 ' + width).toBe(true)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+  }
+  await page.goBack()
+  await expect(nav(page, '设备分组')).toHaveAttribute('aria-current', 'page')
+  await button(page, '收起侧边栏').click()
+  await toggle.click()
+  await expect(page.getByRole('dialog').getByRole('link', { name: '设备类型' })).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(toggle).toBeFocused()
+  await resize(page, 390, 844)
+  await navigate(page, '设备型号')
+  await expect(page.locator('main .page-title')).toHaveText('设备型号')
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await expect(page).toHaveURL(/\/extensions\/device\/models$/)
+  expect(errors).toEqual([])
+  await page.close()
+})
+
+test('布局 · 设备子菜单后退关闭原页弹窗，未保存的分组仍须确认', async ({ browser }) => {
+  const page = await device(browser)
+  const { errors } = monitor([page], browser)
+  await asAdmin(page, '/extensions/device/items')
+  const groups = nav(page, '设备分组')
+  const form = page.getByRole('dialog', { name: '新建分组' })
+  const name = form.getByLabel('分组名称', { exact: true })
+  const back = () => page.evaluate(() => window.history.back())
+  const onLedger = async () => {
+    await expect(page).toHaveURL(/\/extensions\/device\/items$/)
+    await expect(page.getByRole('dialog')).toHaveCount(0)
+    await expect(heading(page, '设备台账')).toBeFocused()
+    await expect(groups).toBeVisible()
+  }
+  await groups.click()
+  await button(page, '新建分组').click()
+  await expect(form).toBeVisible()
+  await back()
+  await onLedger()
+  await groups.click()
+  await button(page, '新建分组').click()
+  await name.fill('保留未提交的分组')
+  await back()
+  await button(page, '继续编辑').click()
+  await expect(page).toHaveURL(/\/extensions\/device\/groups$/)
+  await expect(name).toHaveValue('保留未提交的分组')
+  await back()
+  await button(page, '放弃修改').click()
+  await onLedger()
+  expect(errors).toEqual([])
+  await page.close()
+})
+
+test('布局 · 短窗口收起导航后仍能滚动到末项和退出', async ({ browser }) => {
+  const page = await device(browser)
+  await asAdmin(page)
+  await button(page, '收起侧边栏').click()
+  const last = nav(page, '个人账号')
+  const logout = button(page, '退出登录')
+  const account = page.getByRole('link', { name: '查看个人账号' })
+  for (const height of [450, 390, 320]) {
+    await resize(page, 1024, height)
+    await last.scrollIntoViewIfNeeded()
+    for (const target of [last, account, logout]) {
+      await expect(target).toBeInViewport()
+      await target.click({ trial: true, timeout: 3000 })
+    }
+  }
+  await logout.click()
+  await expect(heading(page, '登录工作台')).toBeVisible()
   await page.close()
 })

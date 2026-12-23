@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test'
-import { adminPassword, asAdmin, button, db, device, field, heading, login, monitor, nav, screenshot } from '../e2e/ui'
+import { adminPassword, asAdmin, button, db, device, field, heading, login, monitor, nav, screenshot, navigate } from '../e2e/ui'
 
 test.afterAll(() => db.end())
 const phase = process.env.EXTENSION_PHASE
@@ -129,7 +129,7 @@ test(phase + ' · 独立装配的页面、受限列表、候选和类型化编�
     await preview(admin)
   }
   if (phase === 'F4') await test.step('模块退役后托管角色只读，失效动作无需手动补配', async () => {
-    await nav(admin, '角色管理').click()
+    await navigate(admin, '角色管理')
     await field(admin, '角色名称').fill('超级管理员')
     await button(admin, '查询').click()
     await admin.getByRole('link', { name: '超级管理员', exact: true }).click()
@@ -138,7 +138,7 @@ test(phase + ' · 独立装配的页面、受限列表、候选和类型化编�
     await expect(button(admin, '预览影响')).toHaveCount(0)
   })
   if (installed.a) await test.step('UI03 UI11 · 跨页读取 101 个独立权限，核对 100 项上限和三种视口', async () => {
-    await nav(admin, '角色管理').click()
+    await navigate(admin, '角色管理')
     await field(admin, '角色名称').fill('第二段记录')
     await button(admin, '查询').click()
     await admin.getByRole('link', { name: '第二段记录', exact: true }).click()

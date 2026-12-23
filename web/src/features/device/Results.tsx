@@ -1,6 +1,6 @@
 import { useRef, useState, type ReactNode } from 'react'
 import { api, useCan } from '@/app/session'
-import { Button } from '@/components/ui'
+import { AccordionItem, Button, ProgressBar } from '@/components/ui'
 import { FormActions } from '@/components/layout'
 import type { BatchResult, Counts, ItemResult } from '@/gen/device/v1/shared_pb'
 import { deviceRoutes as routes } from './api'
@@ -23,16 +23,17 @@ function Versions({ item }: { item: ItemResult }) {
   const { version, membershipVersion, current } = item
   if (!version) return null
   return <>
-    <p className="hint">{item.result === 'SUCCESS' && '办理时 · '}资料版本 {String(version)} · 成员版本 {String(membershipVersion ?? '未记录')}</p>
-    {current && !item.catalogStamp && <p className="hint">实物或目录已变化，仅显示办理时的原始回执。</p>}
+    <p className="text-secondary">{item.result === 'SUCCESS' && '办理时 · '}资料版本 {String(version)} · 成员版本 {String(membershipVersion ?? '未记录')}</p>
+    {current && !item.catalogStamp && <p className="text-secondary">实物或目录已变化，仅显示办理时的原始回执。</p>}
     {current && (current.version !== version || current.membershipVersion !== membershipVersion) &&
       <p>当前 · {current.deviceCode} · {current.name} · 资料版本 {String(current.version)} · 成员版本 {String(current.membershipVersion)}</p>}
   </>
 }
 
 export function Items({ rows, control }: { rows: ItemResult[]; control?(row: ItemResult): ReactNode }) {
-  return <ul className="device-rows">{rows.map(r => <li key={r.itemId} data-failed={r.result === 'FAILED'}>
-    <div className="toolbar">
+  return <ul className="list-group list-group-flush device-rows">{rows.map(r => <li key={r.itemId} data-failed={r.result === 'FAILED'}
+    className={r.result === 'FAILED' ? 'list-group-item list-group-item-danger' : 'list-group-item'}>
+    <div className="d-flex align-items-center justify-content-between gap-2 flex-wrap">
       <strong>{r.rowNumber ? '第 ' + r.rowNumber + ' 行' : '第 ' + r.position + ' 项'} · {outcomes[r.result] ?? '待核对'}</strong>
       {r.status && <span>{r.result === 'SUCCESS' && '办理时　'}<Status value={r.status} /></span>}
     </div>
@@ -46,8 +47,8 @@ export function Items({ rows, control }: { rows: ItemResult[]; control?(row: Ite
     {r.effectiveType && <p>类型　{r.effectiveType.pathNames.join(' / ')} · {modelText(r.modelSummary)}</p>}
     {r.matchedBy && <p>匹配方式　{({ TYPE_PATH: '类型路径', MODEL_CODE: '型号编码', MANUFACTURER_MODEL: '厂商与厂商型号', VENDOR_MODEL: '厂商与厂商型号' } as Record<string, string>)[r.matchedBy] ?? r.matchedBy}</p>}
     {!!r.changes.length && <Changes items={r.changes} />}
-    {!!r.originalCells.length && <details><summary>查看原行</summary><Details rows={['设备编码', '设备名称', '设备类型路径', '型号编码', '设备厂商', '厂商型号', '出厂序列号', '备注'].map((key, i) => [key, r.originalCells[i]])} /></details>}
-    {r.requestId && <details><summary>核对编号</summary><p>请求编号　{r.requestId}</p><p>批次项编号　{r.itemId}</p></details>}
+    {!!r.originalCells.length && <AccordionItem title="查看原行"><Details rows={['设备编码', '设备名称', '设备类型路径', '型号编码', '设备厂商', '厂商型号', '出厂序列号', '备注'].map((key, i) => [key, r.originalCells[i]])} /></AccordionItem>}
+    {r.requestId && <AccordionItem title="核对编号"><p>请求编号　{r.requestId}</p><p>批次项编号　{r.itemId}</p></AccordionItem>}
     {control?.(r)}
   </li>)}</ul>
 }
@@ -96,10 +97,10 @@ export function useProgress() {
 }
 
 export function CountSummary({ counts }: { counts: Counts }) {
-  return <div className="space-y-1 rounded-lg border bg-background p-4 tabular-nums" role="status">
+  return <div className="card card-body gap-2" role="status">
     <p>共 {counts.total} 项 · 成功 {counts.success} · 失败 {counts.failed} · 跳过 {counts.skipped}</p>
     <p>待核对 {counts.unknown} · 未执行 {counts.pending} · 处理中 {counts.processing}</p>
-    <progress aria-label="办理进度" value={counts.total - counts.pending - counts.processing} max={counts.total} />
+    <ProgressBar label="办理进度" value={counts.total - counts.pending - counts.processing} max={counts.total} />
   </div>
 }
 
@@ -112,7 +113,7 @@ export function Progress({ task }: { task: ReturnType<typeof useProgress> }) {
       <CountSummary counts={batch.counts!} />
       <p>业务操作编号　{batch.operationId}</p><p>批次编号　{batch.batchId}</p>
     </>}
-    <p className="hint">每段最多 20 项。暂停后可到操作核对继续未开始的项目。</p>
+    <p className="text-secondary">每段最多 20 项。暂停后可在“操作核对”中继续。</p>
     <Button variant="outline" disabled={paused} onClick={() => { task.pause(); pause(true) }}>
       {paused ? '正在完成当前段…' : '本段完成后暂停'}
     </Button>
@@ -164,35 +165,38 @@ export function Results({ initial, action }: { initial: BatchResult; action?: Ba
     <h2>{status === 'COMPLETED' ? '办理完成' : status === 'STOPPED' ? '已停止办理' : '办理尚未完成'}</h2>
     <CountSummary counts={counts!} />
     <p>业务操作编号　{operationId}</p><p>批次编号　{batchId}</p>
-    {!!batch.message && <p className="note">{batch.message}</p>}
+    {!!batch.message && <p className="alert alert-warning">{batch.message}</p>}
     {resume.feedback}{task.feedback}
     {uncertain ? <Button onClick={() => open({ kind: 'check', check: { id: operationId, type, batchId } })}>重新核对进度</Button> : <>
       {continuation && canContinue && <Button onClick={start} disabled={task.pending}>继续未执行的项目</Button>}
       {downloadable && <>
-        <p className="hint">失败清单只包含确定失败的原行，24 小时内可下载。修正后重新上传，请勿重复登记已成功的设备。</p>
+        <p className="text-secondary">24 小时内可下载失败行。请只重新上传修正后的失败行。</p>
         <Button variant="outline" disabled={task.pending} onClick={() => task.run(async signal => {
           saveWorkbook((await api(routes.getImportFailures, { batchId }, signal)).workbook!)
         })}>下载失败清单</Button>
       </>}
-      {!code.startsWith('device.model.') && <div className="device-tools">
-        <label className="flex-1">按结果筛选<select aria-label="按结果筛选" disabled={task.pending} value={filter} onChange={e => {
-          select([]); void read(1, batch.pageSize, e.target.value)
-        }}>
-          <option value="">全部</option>{Object.keys(count).map(key => <option key={key} value={key}>{outcomes[key]}（{count[key]}）</option>)}
-        </select></label>
+      {!code.startsWith('device.model.') && <div className="d-flex align-items-end gap-2 flex-wrap">
+        <label className="flex-fill">
+          <span className="form-label">按结果筛选</span>
+          <select className="form-select" aria-label="按结果筛选" disabled={task.pending} value={filter} onChange={e => {
+            select([]); void read(1, batch.pageSize, e.target.value)
+          }}>
+            <option value="">全部</option>{Object.keys(count).map(key => <option key={key} value={key}>{outcomes[key]}（{count[key]}）</option>)}
+          </select>
+        </label>
         <Button variant="outline" disabled={task.pending} onClick={() => read(batch.page, batch.pageSize, filter)}>刷新结果</Button>
       </div>}
-      {canAdd && !selectedForJoin && <p className="hint">筛选“成功”后可单独选择设备加入分组。</p>}
-      {!!retryAction && code !== grants.import && !!counts!.failed && !chosenForRetry && <p className="hint">筛选“失败”后，可重新选择仍有权查看的项目并预览。</p>}
+      {canAdd && !selectedForJoin && <p className="text-secondary">筛选“成功”后可加入分组。</p>}
+      {!!retryAction && code !== grants.import && !!counts!.failed && !chosenForRetry && <p className="text-secondary">筛选“失败”后可重新预览。</p>}
       <Items rows={batch.items} control={r => {
         const row = selected(r)
         if (!row) return null
         const picked = selection.some(x => x.deviceId === row.deviceId)
-        return <div className="device-tools">
-          {(selectedForJoin || chosenForRetry) && <label className="choice">
-            <input type="checkbox" disabled={!picked && selection.length >= 200} checked={picked}
+        return <div className="btn-list align-items-center">
+          {(selectedForJoin || chosenForRetry) && <label className="form-check mb-0">
+            <input className="form-check-input" type="checkbox" disabled={!picked && selection.length >= 200} checked={picked}
               onChange={() => select(picked ? selection.filter(x => x.deviceId !== row.deviceId) : [...selection, row])} />
-            选择 {row.deviceCode}
+            <span className="form-check-label">选择 {row.deviceCode}</span>
           </label>}
           <Button variant="link" onClick={() => open({ kind: 'view', id: row.deviceId })}>设备详情</Button>
         </div>

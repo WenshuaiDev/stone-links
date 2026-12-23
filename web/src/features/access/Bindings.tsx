@@ -1,7 +1,7 @@
 import { useId, useState } from 'react'
 import { create } from '@bufbuild/protobuf'
 import { useQueries } from '@tanstack/react-query'
-import { Copy, Plus } from 'lucide-react'
+import { IconCopy, IconPlus } from '@tabler/icons-react'
 import { api, useIdentityKey } from '@/app/session'
 import { Problem } from '@/components/Feedback'
 import { Button } from '@/components/ui'
@@ -125,11 +125,11 @@ export async function validateBindings(bindings: Binding[], purpose: BindingInte
 }
 
 export function BindingSummary({ bindings }: { bindings: Binding[] }) {
-  return <div className="divide-y rounded-lg bg-muted/70 px-4 text-sm leading-6 break-words empty:hidden">
-    {bindings.map(b => <div key={b.permissionCode} className="py-3">
+  return <div className="list-group list-group-sm text-break empty:hidden">
+    {bindings.map(b => <div key={b.permissionCode} className="list-group-item">
       <strong>{b.permissionCode}</strong>
-      {b.mode === BindingMode.GLOBAL ? <p>全局操作</p> : b.groups.map((group, i) =>
-        <p key={i} className="break-all">{i ? '或 ' : ''}（{group.conditions.map(describe).join(' 且 ')}）</p>)}
+      {b.mode === BindingMode.GLOBAL ? <div>全局操作</div> : b.groups.map((group, i) =>
+        <div key={i}>{i ? '或 ' : ''}（{group.conditions.map(describe).join(' 且 ')}）</div>)}
     </div>)}
   </div>
 }
@@ -141,10 +141,11 @@ function ConditionEditor({ leaf, index, slot, definitions, taken, code, purpose,
   const errorId = useId()
   const definition = definitions.find(d => d.code === leaf.scopeCode && d.version === leaf.scopeVersion)
   const invalid = !!(leaf.scopeCode && !definition)
-  return <div className="grant-condition space-y-3 rounded-lg bg-muted/60 p-3" data-slot-name={slot}>
-    <div className="flex flex-wrap items-end gap-2">
-      <label className="mb-0 min-w-0 flex-[1_1_13rem]">{index ? '且 · ' : ''}{slot || '条件 ' + (index + 1)}
-        <select aria-invalid={invalid} aria-describedby={invalid ? errorId : undefined} value={definition?.code ?? ''} onChange={e => {
+  return <div className="grant-condition space-y-3" data-slot-name={slot}>
+    <div className="d-flex flex-wrap align-items-end gap-2">
+      <label className="min-w-0 flex-[1_1_13rem]">
+        <span className="form-label">{index ? '且 · ' : ''}{slot || '条件 ' + (index + 1)}</span>
+        <select className={invalid ? 'form-select is-invalid' : 'form-select'} aria-invalid={invalid} aria-describedby={invalid ? errorId : undefined} value={definition?.code ?? ''} onChange={e => {
           const d = definitions.find(v => v.code === e.target.value)!
           change(create(ConditionSchema, { scopeCode: d.code, scopeVersion: d.version,
             parameters: d.parameterType === ParameterType.NONE ? create(ParametersSchema, { value: { case: 'none', value: {} } }) : undefined,
@@ -156,15 +157,15 @@ function ConditionEditor({ leaf, index, slot, definitions, taken, code, purpose,
           </option>)}
         </select>
       </label>
-      {remove && <Button size="sm" variant="link" className="text-destructive" onClick={remove}>移除条件</Button>}
+      {remove && <Button size="sm" variant="link" className="text-danger" onClick={remove}>移除条件</Button>}
     </div>
-    {invalid && <p id={errorId} role="alert" className="note">原范围已失效，必须重新选择。</p>}
+    {invalid && <p id={errorId} role="alert" className="alert alert-warning">原范围已失效，必须重新选择。</p>}
     {definition && <>
-      <p className="hint">{definition.description}{definition.dynamic && ' 将来符合条件的新对象也会匹配。'}</p>
+      {(definition.description || definition.dynamic) && <div className="form-hint">{definition.description}{definition.dynamic && ' 新增对象满足条件时自动纳入。'}</div>}
       <ParameterEditor key={definition.code} definition={definition} value={leaf.parameters}
         change={parameters => change({ ...leaf, parameters })} permissionCode={code} purpose={purpose} unavailable={unavailable} />
       {leaf.parameters && !validParameters(definition.parameterType, leaf.parameters, definition) &&
-        <p className="note">参数不符合范围要求，请检查数量、格式和上下界。</p>}
+        <p className="alert alert-warning">参数不符合范围要求，请检查数量、格式和上下界。</p>}
     </>}
   </div>
 }
@@ -178,7 +179,7 @@ export function BindingEditor({ permissions, bindings, purpose, definitions, res
   return <>
     {definitions.loading && <p role="status">正在加载范围定义…</p>}
     {definitions.failure && <Problem error={definitions.failure.error} onRetry={() => definitions.failure?.refetch()} />}
-    <p className="hint">同组条件须同时满足。多个组满足任意一组即可。写入还必须满足本条授权内的读取范围。</p>
+    {permissions.some(p => p.scopeRequired) && <div className="text-secondary">组内条件须同时满足，组间满足任一组即可。写入须在同一授权的读取范围内。</div>}
     {bindings.map((binding, i) => {
       const p = permissions[i]!
       const defs = definitions.byCode.get(p.code) ?? []
@@ -187,27 +188,27 @@ export function BindingEditor({ permissions, bindings, purpose, definitions, res
         update(i, { ...binding, groups: binding.groups.map((g, j) => index === j ? { ...g, conditions } : g) })
       const sources = permissions.filter(op => op.code !== p.code && p.scopeDomain && op.scopeDomain === p.scopeDomain &&
         definitions.byCode.get(op.code)?.every(d => defs.some(x => x.code === d.code && x.groupSlot === d.groupSlot)))
-      return <fieldset key={p.code} aria-label={p.code} className="grant-binding space-y-4 rounded-lg border p-3">
-        <legend className="px-2 font-semibold">{p.name}</legend>
-        <p className="hint">{p.code} · {p.scopeDomain || '全局操作，随角色一并授予'}</p>
+      return <fieldset key={p.code} aria-label={p.code} className="form-fieldset grant-binding space-y-3 text-break">
+        <legend className="form-label">{p.name} · {p.scopeDomain || '全局操作'}</legend>
+        <div className="text-secondary">{p.code}</div>
         {p.scopeRequired && <>
-          {!definitions.loading && !definitions.failure && !defs.length && <p role="alert" className="note">当前角色没有可用范围，请检查前置权限。</p>}
-          {!!required.length && <p className="note">每组必须同时指定{required.join('和')}，不同组之间不交叉匹配。</p>}
-          {limit(defs) === 1 && defs.length === 1 && <p className="hint">{defs[0]?.description}</p>}
-          {!!sources.length && <div className="flex flex-wrap items-center gap-2">
-            <select className="w-auto max-w-full" aria-label="复用范围来源" value={reuse[p.code] ?? ''}
+          {!definitions.loading && !definitions.failure && !defs.length && <p role="alert" className="alert alert-warning">当前角色没有可用范围，请检查前置权限。</p>}
+          {!!required.length && <div className="alert alert-info">每组须同时指定{required.join('和')}，不同组之间不交叉匹配。</div>}
+          {limit(defs) === 1 && defs.length === 1 && !binding.groups[0]?.conditions[0]?.scopeCode && <div className="text-secondary">{defs[0]?.description}</div>}
+          {!!sources.length && <div className="d-flex flex-wrap align-items-center gap-2">
+            <select className="form-select w-auto mw-100" aria-label="复用范围来源" value={reuse[p.code] ?? ''}
               onChange={e => setReuse({ ...reuse, [p.code]: e.target.value })}>
               <option value="">选择同类操作</option>
               {sources.map(s => <option key={s.code} value={s.code}>{s.name}</option>)}
             </select>
-            <Button disabled={!reuse[p.code]} variant="outline" className="h-auto min-h-11 max-w-full whitespace-normal" onClick={() => {
+            <Button disabled={!reuse[p.code]} variant="outline" className="mw-100 text-wrap" onClick={() => {
               const source = bindings.find(b => b.permissionCode === reuse[p.code])
               if (source) update(i, { ...binding, groups: source.groups })
-            }}><Copy />复制范围并覆盖本项</Button>
+            }}><IconCopy className="icon" />复制范围并覆盖本项</Button>
           </div>}
           {binding.groups.map((g, j) => <div className="space-y-2" key={j}>
-            <div className="toolbar"><h3>{j ? '或 · ' : ''}第 {j + 1} 组</h3>
-              <Button size="sm" variant="link" className="text-destructive" onClick={() => update(i, { ...binding, groups: binding.groups.filter((_, n) => n !== j) })}>删除组</Button></div>
+            <div className="d-flex align-items-center flex-wrap justify-content-between gap-3"><h3 className="h4 mb-0">{j ? '或 · ' : ''}第 {j + 1} 组</h3>
+              <Button size="sm" variant="link" className="text-danger" onClick={() => update(i, { ...binding, groups: binding.groups.filter((_, n) => n !== j) })}>删除组</Button></div>
             {required.length ? required.map((slot, k) => {
               const options = defs.filter(d => d.groupSlot === slot)
               const leaf = g.conditions.find(c => options.some(d => d.code === c.scopeCode))
@@ -222,10 +223,10 @@ export function BindingEditor({ permissions, bindings, purpose, definitions, res
               remove={() => updateGroup(j, g.conditions.filter((_, n) => n !== k))} />)}
             {!required.length && <Button size="sm" variant="outline" disabled={g.conditions.length >= Math.min(8, defs.length) ||
               g.conditions.some(c => defs.some(d => d.code === c.scopeCode && d.standalone))}
-              onClick={() => updateGroup(j, [...g.conditions, create(ConditionSchema)])}><Plus />添加条件（且）</Button>}
+              onClick={() => updateGroup(j, [...g.conditions, create(ConditionSchema)])}><IconPlus className="icon" />添加条件（且）</Button>}
           </div>)}
           <Button size="sm" variant="outline" disabled={binding.groups.length >= limit(defs)}
-            onClick={() => update(i, { ...binding, groups: [...binding.groups, blank()] })}><Plus />添加条件组（或）</Button>
+            onClick={() => update(i, { ...binding, groups: [...binding.groups, blank()] })}><IconPlus className="icon" />添加条件组（或）</Button>
         </>}
       </fieldset>
     })}

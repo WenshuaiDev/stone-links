@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { z } from 'zod'
-import { ArrowLeft, LockKeyhole, Plus, ShieldCheck } from 'lucide-react'
+import { IconArrowLeft, IconLock, IconPlus, IconShieldCheck } from '@tabler/icons-react'
 import { api, notify, queryClient, useCan, useListDraft } from '@/app/session'
 import { Button, Panel, StateTag } from '@/components/ui'
 import { FormActions, FormGrid, PageHeader, Refresh } from '@/components/layout'
@@ -16,7 +16,7 @@ import { dateTime } from '@/lib/utils'
 import { keywordSchema } from '@/lib/validation'
 import { AuditTrail } from './Audits'
 import { LinkedGrants } from './Grants'
-import { DraftGuard, firstPage, Issue, Result, useDirectory, useFilters, useRead, useSubmission } from './Shared'
+import { AccessTabs, DraftGuard, firstPage, Issue, Result, useDirectory, useFilters, useRead, useSubmission } from './Shared'
 import { Reason, Review, validReason, type Draft } from './Review'
 
 const roleFields = z.object({
@@ -117,8 +117,8 @@ function RolePanel({ mode, role, close, restore, saved }: {
   return <Panel title={titles[mode]} description={role ? role.name + ' · 版本 ' + String(version) : '新角色默认启用，初始无权限。'}
     drawer={info} busy={save.pending || pending} onClose={onClose} onRestore={restore}>
     <DraftGuard dirty={dirty} />
-    {info ? <form className="space-y-5" onSubmit={e => { e.preventDefault(); void submit() }}>
-      {copy && <Result query={source}>{data => <div className="note">
+    {info ? <form onSubmit={e => { e.preventDefault(); void submit() }}>
+      {copy && <Result query={source}>{data => <div className="alert alert-warning">
         <p>副本初始停用，不复制成员、范围和历史。</p>
         <p>复制权限　{data.permissions.map(p => p.name).join('、') || '无'}</p>
         {!!data.retiredCodes.length && <p>存在已退役权限，请先在来源角色中移除。</p>}
@@ -128,18 +128,18 @@ function RolePanel({ mode, role, close, restore, saved }: {
       {!copy && <Field label="角色说明" ref={descInput} value={desc} error={validation?.field === 'description' ? validation.message : undefined}
         onChange={e => { setDesc(e.target.value); setValidation(undefined) }} placeholder="选填，最多 256 个字符" />}
       <Issue error={save.error} />
-      {latest && <p className="note">最新版本 {String(latest.version)} · {latest.name} · {latest.description || '无说明'}。请核对后再次保存。</p>}
+      {latest && <p className="alert alert-warning">最新版本 {String(latest.version)} · {latest.name} · {latest.description || '无说明'}。请核对后再次保存。</p>}
       {reload}
       <FormActions>
         <Button variant="outline" onClick={onClose}>取消</Button>
         <Button type="submit" disabled={conflict || save.pending || save.unknown || (copy && (!source.data || !!source.data.retiredCodes.length))}>保存角色</Button>
       </FormActions>
     </form> : <>
-      <p className="note mb-4">{mode === 'disable' ? '该角色下所有授权将暂停生效，授权记录保留。' :
+      <p className="alert alert-warning mb-4">{mode === 'disable' ? '该角色下所有授权将暂停生效，授权记录保留。' :
         mode === 'enable' ? '仅恢复仍有效且范围可用的授权。' : '仅可删除无历史授权的停用角色，删除后不能再使用原名。'}</p>
       <Reason value={reason} change={setReason} />
       <Issue error={save.error} />
-      {latest && <p className="note">最新版本 {String(latest.version)} · {latest.name} · {roleStatus(latest)}，请重新核对影响。</p>}
+      {latest && <p className="alert alert-warning">最新版本 {String(latest.version)} · {latest.name} · {roleStatus(latest)}，请重新核对影响。</p>}
       {reload}
       <FormActions>
         <Button variant="outline" onClick={onClose}>取消</Button>
@@ -149,7 +149,7 @@ function RolePanel({ mode, role, close, restore, saved }: {
         </Review>
       </FormActions>
     </>}
-    {discard && <Panel title="放弃未保存的修改？" description="关闭后草稿将丢失。" onClose={() => setDiscard(false)}>
+    {discard && <Panel title="放弃未保存的修改？" onClose={() => setDiscard(false)}>
       <FormActions><Button variant="outline" onClick={() => setDiscard(false)}>继续编辑</Button><Button variant="destructive" onClick={close}>放弃修改</Button></FormActions>
     </Panel>}
   </Panel>
@@ -168,12 +168,12 @@ function RoleActions({ role, show, inList = false }: {
   const label = role.name + ' · ' + role.id
   const action = (mode: Mode) => <Button key={mode} variant="link" size="sm"
     aria-label={inList ? titles[mode] + ' ' + label : undefined}
-    className={mode === 'delete' ? 'text-destructive' : ''} onClick={() => show(mode, role)}>{titles[mode]}</Button>
-  const note = builtIn && <span className="hint inline-flex items-center gap-1.5"><LockKeyhole size={16} />系统保护</span>
-  if (!inList) return <div className="access-actions">{note}{allowed.map(action)}</div>
+    className={mode === 'delete' ? 'text-danger' : ''} onClick={() => show(mode, role)}>{titles[mode]}</Button>
+  const note = builtIn && <span className="text-secondary d-inline-flex align-items-center gap-1"><IconLock className="icon icon-sm" />系统保护</span>
+  if (!inList) return <div className="btn-list align-items-center">{note}{allowed.map(action)}</div>
   const secondary = allowed.filter(mode => mode !== 'edit')
   return <RecordActions label={label} note={note}
-    detail={<Link className="subtle-link" to="/system/roles/$id" params={{ id: role.id }} aria-label={'详情 ' + label}>详情</Link>}
+    detail={<Link className="link-primary" to="/system/roles/$id" params={{ id: role.id }} aria-label={'详情 ' + label}>详情</Link>}
     primary={allowed.includes('edit') && action('edit')}
     more={!!secondary.length && secondary.map(action)} />
 }
@@ -183,11 +183,11 @@ export function NewRole() {
   const { show, panel } = useRolePanel()
   return <>
     <PageHeader title="新增角色" />
-    <section className="surface flex flex-col items-center gap-3 px-5 py-12 text-center">
-      <ShieldCheck size={40} className="text-primary" aria-hidden="true" />
-      <h2>创建自定义角色</h2>
-      <p className="hint mb-2">创建后角色默认启用，需另行配置权限。</p>
-      <Button onClick={() => show('new')}><Plus />新增角色</Button>
+    <section className="card">
+      <div className="empty">
+        <div className="empty-icon"><IconShieldCheck className="icon" aria-hidden="true" /></div>
+        <div className="empty-action"><Button onClick={() => show('new')}><IconPlus className="icon" />新增角色</Button></div>
+      </div>
     </section>
     {panel}
   </>
@@ -216,23 +216,27 @@ export function Roles() {
     ...(status ? [{ label: status === 'ENABLED' ? '已启用' : '已停用', clear: () => change({ status: '' }) }] : []),
   ]
   return <>
-    <PageHeader title="角色管理" description="配置角色可执行的操作，核对关联主体和授权记录。">
+    <PageHeader title="角色管理">
       <Refresh query={query} />
-      {canCreate && <Button onClick={() => show('new')}><Plus />新增角色</Button>}
+      {canCreate && <Button onClick={() => show('new')}><IconPlus className="icon" />新增角色</Button>}
     </PageHeader>
-    <section className="surface" aria-label="角色列表">
-      <div className="table-title"><h2>角色列表</h2></div>
+    <section className="card" aria-label="角色列表">
       <FilterBar active={active} pending={filter.keyword !== keyword} onApply={apply}
         onReset={() => { change(initial); setKeyword(''); setInvalid(false) }}
         error={invalid ? '关键词最多 64 个字符，不能包含控制字符。' : ''}
-        search={<label>角色名称<input type="search" autoComplete="off" value={keyword} aria-invalid={invalid} placeholder="搜索角色"
-          onChange={e => { setKeyword(e.target.value); setInvalid(false) }} /></label>}>
-        <label>角色类型<select value={type} onChange={e => change({ type: e.target.value as typeof type })}>
-          <option value="">全部类型</option><option value="BUILTIN">系统内置</option><option value="CUSTOM">自定义</option>
-        </select></label>
-        <label>角色状态<select value={status} onChange={e => change({ status: e.target.value as typeof status })}>
-          <option value="">全部状态</option><option value="ENABLED">已启用</option><option value="DISABLED">已停用</option>
-        </select></label>
+        search={<label><span className="form-label">角色名称</span>
+          <input className={invalid ? 'form-control is-invalid' : 'form-control'} type="search" autoComplete="off" value={keyword} aria-invalid={invalid} placeholder="搜索角色"
+            onChange={e => { setKeyword(e.target.value); setInvalid(false) }} /></label>}>
+        <label><span className="form-label">角色类型</span>
+          <select className="form-select" value={type} onChange={e => change({ type: e.target.value as typeof type })}>
+            <option value="">全部类型</option><option value="BUILTIN">系统内置</option><option value="CUSTOM">自定义</option>
+          </select>
+        </label>
+        <label><span className="form-label">角色状态</span>
+          <select className="form-select" value={status} onChange={e => change({ status: e.target.value as typeof status })}>
+            <option value="">全部状态</option><option value="ENABLED">已启用</option><option value="DISABLED">已停用</option>
+          </select>
+        </label>
       </FilterBar>
       <Result query={query}>{data => <>
         <DataList label="角色列表" records={data.roles} recordKey={role => role.id}
@@ -240,11 +244,11 @@ export function Roles() {
           actions={role => <RoleActions role={role} show={show} inList />}
           fields={[
             { key: 'name', label: '角色名称', kind: 'identity', group: '角色', width: 172, render: role =>
-              <Link className="subtle-link inline-flex items-center gap-2" to="/system/roles/$id" params={{ id: role.id }}>
-                <ShieldCheck className="shrink-0" size={19} aria-hidden="true" /><span>{role.name}</span>
+              <Link className="link-primary d-inline-flex align-items-center gap-2" to="/system/roles/$id" params={{ id: role.id }}>
+                <IconShieldCheck className="icon flex-shrink-0" aria-hidden="true" /><span className="text-break">{role.name}</span>
               </Link> },
             { key: 'type', label: '类型', kind: 'subtitle', group: '角色', width: 110, render: role =>
-              <span className={'tag ' + (role.type === RoleType.BUILTIN ? 'bg-blue-50 text-blue-800' : 'bg-purple-50 text-purple-800')}>{roleType(role)}</span> },
+              <span className={'badge ' + (role.type === RoleType.BUILTIN ? 'bg-blue-lt' : 'bg-purple-lt')}>{roleType(role)}</span> },
             { key: 'permissions', label: '权限数', group: '权限与关联', width: 76, render: role => role.permissionCount },
             { key: 'subjects', label: '关联主体', group: '权限与关联', width: 92, render: role => String(role.subjectCount) },
             { key: 'grants', label: '授权数', group: '权限与关联', width: 76, render: role => String(role.grantCount) },
@@ -333,67 +337,76 @@ function PermissionEditor({ id, role, current, retired, reload, form }: {
   const added = codes.filter(c => !current.some(p => p.code === c))
   const removed = current.filter(p => !selected.has(p.code)).map(p => p.code)
   const change = { expectedVersion: version, permissionCodes: codes, reason: reason.trim() }
-  return <section className="box space-y-4" aria-label="功能权限">
-    <div className="toolbar"><h2>功能权限 · 已选 {codes.length} 项</h2>
-      <label className="choice"><input type="checkbox" checked={only} onChange={e => setOnly(e.target.checked)} />只看已选</label>
+  return <section className="card" aria-label="功能权限">
+    <div className="card-header flex-wrap justify-content-between gap-3">
+      <h2 className="card-title">功能权限 · 已选 {codes.length} 项</h2>
+      <label className="form-check mb-0">
+        <input className="form-check-input" type="checkbox" checked={only} onChange={e => setOnly(e.target.checked)} />
+        <span className="form-check-label">只看已选</span>
+      </label>
     </div>
-    <FormGrid>
-      <input aria-label="搜索权限" type="search" value={search} onChange={e => setSearch(e.target.value.trim())} placeholder="搜索权限名称、模块或代码" />
-      <select aria-label="权限模块" value={module} onChange={e => setModule(e.target.value)}>
-        <option value="">全部模块</option>{[...new Set(permissions.map(p => p.module))].map(m => <option key={m}>{m}</option>)}
-      </select>
-    </FormGrid>
-    {role.systemManaged && <p className="note">超级管理员拥有全部用户权限和完整数据范围。新增模块后自动同步，仅可通过维护命令交接。</p>}
-    {!editable && !role.systemManaged && <p className="note">{role.type === RoleType.BUILTIN ? '系统维护的角色及权限只可查看。' : '该角色只读。请核对配置资格、受保护权限及本人的绑定。'}</p>}
-    {editable && !manageProtected && <p className="hint">配置受保护操作还需要管理受保护授权权限。</p>}
-    {!!retired.length && <p className="note">失效权限　{retired.join('、')}。
-      {role.systemManaged ? '以上权限已随目录停用，无需手动调整授权。' : editable ? '保存当前有效权限后重新配置关联授权。' : '请联系角色维护人员核对授权。'}
-    </p>}
-    <Result query={directory}>{() => <div className="space-y-5">
-      {[...new Set(shown.map(groupFor))].map(group => <fieldset key={group}>
-        <legend className="mb-2 font-semibold">{group === 'identity' ? '后台管理' : group}</legend>
-        <FormGrid>
-          {shown.filter(p => groupFor(p) === group).map(p => <label className="check" key={p.code}>
-            <input type="checkbox" aria-label={p.code} disabled={!editable || (p.riskLevel === RiskLevel.PROTECTED && !manageProtected) || p.status !== PermissionStatus.ACTIVE}
-              checked={selected.has(p.code)} onChange={() => toggle(p.code)} />
-            <span className="min-w-0"><strong className="text-sm font-medium">{p.name}</strong>{p.riskLevel === RiskLevel.PROTECTED ? ' · 受保护' : p.riskLevel !== RiskLevel.NORMAL ? <span className="text-destructive"> · 高风险</span> : ''}
-              <span className="mt-1 block text-sm text-muted-foreground">{p.code}</span>
-              <span className="hint mt-2 block">{p.description} {p.scopeRequired ? (role.systemManaged && selected.has(p.code) ? '完整范围' : '需配置范围') : '全局操作'}</span>
-              {!!p.dependencies.length && <span className="mt-1 block text-sm text-primary">依赖 {p.dependencies.map(name).join('、')}</span>}
-              {!!sources(p).length && <span className="mt-1 block text-sm text-primary">同一授权至少选择一个入口　{sources(p).map(name).join(' 或 ')}</span>}
-              {p.conditionalDependencies.filter(d => d.purpose).map(d =>
-                <span key={d.permissionCode} className="mt-1 block text-sm text-primary">{d.purpose}时，同一授权另需{name(d.permissionCode)}</span>)}
-            </span>
-          </label>)}
-        </FormGrid>
-      </fieldset>)}
-      {!shown.length && <p className="hint">没有匹配的权限</p>}
-    </div>}</Result>
-    {editable && <>
-      <p className="hint">新增操作需要逐条补配授权。移除后立即失效，重新添加也不会自动恢复。</p>
-      {!!incomplete.length && <p role="alert" className="note">请为{incomplete.map(p => p.name).join('、')}选择至少一个入口权限。</p>}
-      {codes.length > 100 && <p className="note">每个角色最多 100 项权限。</p>}
-      {changed && <p className="note">角色已更新至版本 {String(role.version)}。请核对新增、移除列表，再选择沿用草稿或重新配置。
-        <Button variant="link" onClick={() => set({ codes, version: role.version })}>确认沿用草稿</Button></p>}
-      <Reason value={reason} change={setReason} />
-      <div className="toolbar">
-        <div className="text-sm">新增 {added.length} 项　移除 {removed.length} 项</div>
-        <div className="flex flex-wrap gap-2">
-          <Button variant="outline" onClick={() => { set(undefined); setReason(''); reload() }}>重读角色</Button>
-          <Review disabled={changed || !validReason(reason) || incomplete.length > 0 || codes.length > 100 || (!added.length && !removed.length && !retired.length)}
-            draft={{ operation: ChangeOperation.SET_ROLE_PERMISSIONS, input: { case: 'setRolePermissions', value: { id, change } } }}
-            onError={reload} commit={async previewToken => {
-              await api(routes.setRolePermissions, { id, change: { ...change, previewToken } })
-              set(undefined); setReason(''); notify('功能权限已更新'); reload()
-            }}>
-            <p>角色　{role.name}</p>
-            <p>新增　{added.map(name).join('、') || '无'}</p>
-            <p>移除　{removed.map(name).join('、') || '无'}</p>
-            {!codes.length && <p className="note">将移除该角色的全部操作。</p>}
-          </Review>
+    <div className="card-body space-y-4">
+      <FormGrid>
+        <input className="form-control" aria-label="搜索权限" type="search" value={search} onChange={e => setSearch(e.target.value.trim())} placeholder="搜索权限名称、模块或代码" />
+        <select className="form-select" aria-label="权限模块" value={module} onChange={e => setModule(e.target.value)}>
+          <option value="">全部模块</option>{[...new Set(permissions.map(p => p.module))].map(m => <option key={m}>{m}</option>)}
+        </select>
+      </FormGrid>
+      {role.systemManaged && <p className="alert alert-info">新增模块后自动同步全部用户权限和完整数据范围。</p>}
+      {!editable && !role.systemManaged && <p className="alert alert-info">{role.type === RoleType.BUILTIN ? '系统内置角色只可查看。' : '该角色只读。'}</p>}
+      {editable && !manageProtected && <p className="alert alert-info">你无权配置受保护的操作。</p>}
+      {!!retired.length && <p className="alert alert-warning">失效权限　{retired.join('、')}。
+        {role.systemManaged ? '以上权限已随目录停用，无需手动调整授权。' : editable ? '保存当前有效权限后重新配置关联授权。' : '请联系角色维护人员核对授权。'}
+      </p>}
+      <Result query={directory}>{() => <div className="space-y-5">
+        {[...new Set(shown.map(groupFor))].map(group => <fieldset key={group}>
+          <legend className="form-label">{group === 'identity' ? '后台管理' : group}</legend>
+          <FormGrid>
+            {shown.filter(p => groupFor(p) === group).map(p => <label className="form-check mb-0 text-break" key={p.code}>
+              <input className="form-check-input" type="checkbox" aria-label={p.code} disabled={!editable || (p.riskLevel === RiskLevel.PROTECTED && !manageProtected) || p.status !== PermissionStatus.ACTIVE}
+                checked={selected.has(p.code)} onChange={() => toggle(p.code)} />
+              <span className="form-check-label min-w-0">
+                <span className="fw-medium">{p.name}</span>
+                {p.riskLevel === RiskLevel.PROTECTED ? <span className="badge bg-orange-lt ms-2">受保护</span> :
+                  p.riskLevel !== RiskLevel.NORMAL && <span className="badge bg-red-lt ms-2">高风险</span>}
+                <span className="form-check-description">{p.code} · {p.scopeRequired ? (role.systemManaged && selected.has(p.code) ? '完整范围' : '需配置范围') : '全局操作'}</span>
+                {p.description && p.description !== p.name && <span className="d-block">{p.description}</span>}
+                {!!p.dependencies.length && <span className="d-block">依赖 {p.dependencies.map(name).join('、')}</span>}
+                {!!sources(p).length && <span className="d-block">同一授权至少选择一个入口　{sources(p).map(name).join(' 或 ')}</span>}
+                {p.conditionalDependencies.filter(d => d.purpose).map(d =>
+                  <span key={d.permissionCode} className="d-block">{d.purpose}时，同一授权另需{name(d.permissionCode)}</span>)}
+              </span>
+            </label>)}
+          </FormGrid>
+        </fieldset>)}
+        {!shown.length && <p className="text-secondary">没有匹配的权限</p>}
+      </div>}</Result>
+      {editable && <>
+        {(!!added.length || !!removed.length) && <p className="alert alert-warning">新增操作需逐条补配授权。移除后立即失效，重新添加也不会自动恢复。</p>}
+        {!!incomplete.length && <p role="alert" className="alert alert-warning">请为{incomplete.map(p => p.name).join('、')}选择至少一个入口权限。</p>}
+        {codes.length > 100 && <p className="alert alert-warning">每个角色最多 100 项权限。</p>}
+        {changed && <p className="alert alert-warning">角色已更新至版本 {String(role.version)}。请核对新增、移除列表，再选择沿用草稿或重新配置。
+          <Button variant="link" onClick={() => set({ codes, version: role.version })}>确认沿用草稿</Button></p>}
+        <Reason value={reason} change={setReason} />
+        <div className="d-flex align-items-center flex-wrap justify-content-between gap-3">
+          <div>新增 {added.length} 项　移除 {removed.length} 项</div>
+          <div className="btn-list">
+            <Button variant="outline" onClick={() => { set(undefined); setReason(''); reload() }}>重读角色</Button>
+            <Review disabled={changed || !validReason(reason) || incomplete.length > 0 || codes.length > 100 || (!added.length && !removed.length && !retired.length)}
+              draft={{ operation: ChangeOperation.SET_ROLE_PERMISSIONS, input: { case: 'setRolePermissions', value: { id, change } } }}
+              onError={reload} commit={async previewToken => {
+                await api(routes.setRolePermissions, { id, change: { ...change, previewToken } })
+                set(undefined); setReason(''); notify('功能权限已更新'); reload()
+              }}>
+              <p>角色　{role.name}</p>
+              <p>新增　{added.map(name).join('、') || '无'}</p>
+              <p>移除　{removed.map(name).join('、') || '无'}</p>
+              {!codes.length && <p className="alert alert-warning">将移除该角色的全部操作。</p>}
+            </Review>
+          </div>
         </div>
-      </div>
-    </>}
+      </>}
+    </div>
     {pending && <Panel title={pending.remove ? '同时移除依赖项？' : '同时选中前置权限？'}
       description={pending.extra.map(name).join('、')} onClose={() => setPending(undefined)}>
       <FormActions><Button variant="outline" onClick={() => setPending(undefined)}>取消</Button>
@@ -412,23 +425,27 @@ export function RoleDetail({ id }: { id: string }) {
   const form = usePermissionDraft()
   return <>
     <DraftGuard dirty={!!form.draft || !!form.reason} />
-    <Link className="subtle-link inline-flex gap-2" to="/system/roles"><ArrowLeft size={18} />返回角色列表</Link>
+    <Link className="link-primary d-inline-flex align-items-center gap-2" to="/system/roles"><IconArrowLeft className="icon" />返回角色列表</Link>
     <PageHeader title="角色详情"><Refresh query={query} /></PageHeader>
     <Result query={query}>{data => {
       const role = data.role!
       return <>
-        <section className="box space-y-3">
-          <div className="toolbar"><h2 className="flex flex-wrap items-center gap-3"><ShieldCheck className="text-primary" />{role.name}
-            <StateTag tone={role.status === RoleStatus.ENABLED ? 'green' : 'gray'}>{roleType(role)} · {roleStatus(role)}</StateTag></h2>
-            <RoleActions role={role} show={show} /></div>
-          {!linked && role.allowedActions.includes('identity.grant.create') && <Button asChild>
-            <Link to="/system/grants/new" search={{ roleId: role.id }}>新增授权</Link>
-          </Button>}
-          <p>{role.description || '暂无说明'}</p>
-          <p className="hint">{role.code} · 版本 {String(role.version)} · {String(role.subjectCount)} 个主体 · {String(role.grantCount)} 条授权 · {String(role.effectiveGrantCount)} 条可生效</p>
+        <section className="card">
+          <div className="card-header flex-wrap justify-content-between gap-3">
+            <h2 className="card-title text-break"><IconShieldCheck className="icon me-2" />{role.name}{' '}
+              <StateTag tone={role.status === RoleStatus.ENABLED ? 'green' : 'gray'}>{roleType(role)} · {roleStatus(role)}</StateTag>
+            </h2>
+            <RoleActions role={role} show={show} />
+            {!linked && role.allowedActions.includes('identity.grant.create') && <Button asChild>
+              <Link to="/system/grants/new" search={{ roleId: role.id }}>新增授权</Link>
+            </Button>}
+          </div>
+          <div className="card-body text-break">
+            {role.description && <p>{role.description}</p>}
+            <div>{role.code} · 版本 {String(role.version)} · {String(role.subjectCount)} 个主体 · {String(role.grantCount)} 条授权 · {String(role.effectiveGrantCount)} 条可生效</div>
+          </div>
         </section>
-        <div className="section-tabs">{tabs.map(name =>
-          <Button variant="ghost" aria-pressed={name === tab} key={name} onClick={() => setTab(name)}>{name}</Button>)}</div>
+        <AccessTabs tabs={tabs} active={tab} choose={setTab} />
         <div hidden={tab !== '功能权限'}><PermissionEditor form={form} id={id} role={role} current={data.permissions} retired={data.retiredCodes}
           reload={() => { void query.refetch() }} /></div>
         {linked && tab === '关联授权' && <LinkedGrants role={role} />}

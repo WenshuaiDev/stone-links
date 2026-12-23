@@ -22,7 +22,7 @@ export function ComparisonTable({ label, children }: { label: string; children: 
     }
   }, [children])
   return <div className="comparison-table" data-direction={direction}>
-    {direction && <p className="hint" role="status">可向{direction}滚动查看更多列</p>}
-    <div role="region" aria-label={label} tabIndex={direction ? 0 : undefined} ref={ref}>{children}</div>
+    {direction && <p className="visually-hidden" role="status">可向{direction}滚动查看更多列</p>}
+    <div className="table-responsive" role="region" aria-label={label} tabIndex={direction ? 0 : undefined} ref={ref}>{children}</div>
   </div>
 }

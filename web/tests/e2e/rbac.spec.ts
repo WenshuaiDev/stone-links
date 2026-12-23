@@ -40,7 +40,7 @@ async function direct(page: Page, id: string, update = false) {
 }
 
 async function createRole(page: Page, name: string, edit: boolean) {
-  await nav(page, '角色管理').click()
+  await navigate(page, '角色管理')
   await button(page, '新增角色').click()
   await page.getByRole('dialog').getByLabel('角色名称', { exact: true }).fill(name)
   await button(page, '保存角色').click()
@@ -65,7 +65,7 @@ async function createRole(page: Page, name: string, edit: boolean) {
 }
 
 async function beginGrant(page: Page, title: string, people = [lin]) {
-  await nav(page, '授权管理').click()
+  await navigate(page, '授权管理')
   await link(page, '新增授权').click()
   await expect(heading(page, '选择授权主体')).toBeVisible()
   await expect(page.getByLabel('主体种类')).toHaveCount(0)
@@ -247,7 +247,7 @@ test('RBAC 11.1 · 双会话、独立来源、撤权、到期、身份失效与�
     await expect(reads).toContainText(bob)
     await expect(updates).toHaveCount(0)
     await visible(one, true, 2)
-    await nav(a, '权限检查').click()
+    await navigate(a, '权限检查')
     await a.getByRole('radio', { name: new RegExp(lin) }).check()
     for (const [key, target, decision, count] of [
       ['update', alice, '允许执行', 1], ['update', bob, '拒绝执行', 0], ['read', alice, '允许执行', 2],
@@ -402,7 +402,7 @@ test('RBAC 11.1 · 双会话、独立来源、撤权、到期、身份失效与�
     await login(one, lin, final)
     await button(one, '退出登录').click()
     await expect(heading(one, '登录工作台')).toBeVisible()
-    await nav(a, '用户管理').click()
+    await navigate(a, '用户管理')
     await row(a, 'admin').getByRole('link', { name: '详情' }).click()
     await button(a, '账号操作').click()
     for (const label of ['禁用账号', '重置密码']) {
@@ -564,7 +564,7 @@ test('RBAC UI02–06 UI11 UI12 · 独立边界样本、并发版本、键盘和 
     await a.setViewportSize({ width: 1440, height: 900 })
   })
   await test.step('UI04 UI11 · 跨页勾选、清空、50 人上限和三个视口', async () => {
-    await nav(a, '授权管理').press('Enter')
+    await navigate(a, '授权管理', true)
     await link(a, '新增授权').press('Enter')
     const search = a.getByRole('searchbox', { name: '搜索主体' })
     await search.press('Home')
@@ -835,13 +835,13 @@ test('RBAC A09 A10 · 单独授予创建、检查、模拟和审计权限，限�
     await transition(a, path, '撤销')
   })
   await only('role.read', async () => {
-    await nav(actor, '角色管理').click()
-    await expect(heading(actor, '角色列表')).toBeVisible()
+    await navigate(actor, '角色管理')
+    await expect(heading(actor, '角色管理')).toBeVisible()
     await expect(button(actor, '新增角色')).toHaveCount(0)
     await expect(button(actor, '复制角色')).toHaveCount(0)
   })
   await only('role.create', async () => {
-    await nav(actor, '新增角色').click()
+    await navigate(actor, '新增角色')
     await button(actor, '新增角色').click()
     await actor.getByRole('dialog').getByLabel('角色名称', { exact: true }).fill('单独创建的角色')
     await button(actor, '保存角色').click()
@@ -855,7 +855,7 @@ test('RBAC A09 A10 · 单独授予创建、检查、模拟和审计权限，限�
     await actor.getByRole(kind, { name: /matrix\.receiver/ }).check()
   }
   await only('grant.create', async () => {
-    await nav(actor, '新增授权').click()
+    await navigate(actor, '新增授权')
     await selectTarget('checkbox')
     await button(actor, '下一步，选择角色').click()
     const role = actor.getByRole('searchbox', { name: '搜索角色' })
@@ -873,13 +873,13 @@ test('RBAC A09 A10 · 单独授予创建、检查、模拟和审计权限，限�
     await expect(heading(actor, '工作台')).toBeVisible()
   })
   await only('grant.inspect', async () => {
-    await nav(actor, '权限检查').click()
+    await navigate(actor, '权限检查')
     await selectTarget('radio')
     await expect(actor.getByRole('heading', { name: /权限来源/ })).toBeVisible()
     await expect(button(actor, '模拟检查')).toHaveCount(0)
   })
   await only('grant.simulate', async () => {
-    await nav(actor, '权限检查').click()
+    await navigate(actor, '权限检查')
     await selectTarget('radio')
     await actor.getByRole('combobox', { name: '检查操作' }).selectOption('identity.self.read')
     await button(actor, '模拟检查').click()
@@ -888,7 +888,7 @@ test('RBAC A09 A10 · 单独授予创建、检查、模拟和审计权限，限�
   })
   for (const [category, label] of [['security', '安全事件'], ['authorization', '授权变更']] as const) {
     await only('audit.' + category + '.read', async () => {
-      await nav(actor, '权限审计').click()
+      await navigate(actor, '权限审计')
       await expect(actor.getByRole('combobox', { name: '事件类别' }).locator('option')).toHaveText([label])
       await expect(actor.locator('[data-record-key]').first()).toBeVisible()
     })

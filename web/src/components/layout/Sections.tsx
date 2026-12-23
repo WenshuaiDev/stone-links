@@ -1,39 +1,32 @@
-import { createContext, useContext, type ReactNode } from 'react'
-import { RefreshCw } from 'lucide-react'
+import type { ReactNode } from 'react'
+import { IconRefresh } from '@tabler/icons-react'
 import { cn } from '@/lib/cn'
 import { Button } from '../ui'
 
 type Content = { children: ReactNode; className?: string }
 
-export const PageSection = createContext<string | undefined>(undefined)
-
-export function PageHeader({ title, description, embedded, children }: {
-  title: string; description?: ReactNode; embedded?: boolean; children?: ReactNode
-}) {
+export function PageHeader({ title, embedded, children }: { title: string; embedded?: boolean; children?: ReactNode }) {
   const Heading = embedded ? 'h2' : 'h1'
-  const section = useContext(PageSection)
-  return <div className="page-header">
-    <div>
-      {!embedded && section && <p className="page-pretitle">{section}</p>}
-      <div className="page-heading">
-        <Heading tabIndex={-1}>{title}</Heading>
-        {description && <p className="page-description hint">{description}</p>}
+  return <div className={embedded ? 'card-header flex-wrap gap-2' : 'page-header'}>
+    <div className="row g-2 align-items-center">
+      <div className="col-auto">
+        <Heading className={embedded ? 'card-title' : 'page-title'} tabIndex={-1}>{title}</Heading>
       </div>
+      {children && <div className="col-auto ms-auto"><div className="btn-list page-tools">{children}</div></div>}
     </div>
-    {children && <div className="page-tools">{children}</div>}
   </div>
 }
 
 export function Refresh({ query }: { query: { isFetching: boolean; refetch(): unknown } }) {
   return <Button className="refresh-button" variant="outline" aria-label="刷新" title="刷新"
     disabled={query.isFetching} onClick={() => query.refetch()}>
-    <RefreshCw aria-hidden="true" className={query.isFetching ? 'animate-spin' : ''} />
+    <IconRefresh aria-hidden className={query.isFetching ? 'icon animate-spin' : 'icon'} />
     <span>刷新</span>
   </Button>
 }
 
 export function DetailGrid({ children, className }: Content) {
-  return <dl className={cn('section-grid', className)}>{children}</dl>
+  return <dl className={cn('datagrid', className)}>{children}</dl>
 }
 
 export function FormGrid({ children, className }: Content) {
@@ -41,5 +34,5 @@ export function FormGrid({ children, className }: Content) {
 }
 
 export function FormActions({ children, className }: Content) {
-  return <footer className={cn('actions', className)}>{children}</footer>
+  return <footer className={cn('actions btn-list justify-content-end', className)}>{children}</footer>
 }

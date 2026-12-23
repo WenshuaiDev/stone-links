@@ -1,5 +1,5 @@
 import { createContext, useContext, useId, useRef, useState, type ReactNode } from 'react'
-import { MoreHorizontal } from 'lucide-react'
+import { IconDots } from '@tabler/icons-react'
 import { Button } from '@/components/ui'
 
 export const RecordMenu = createContext<{ open: boolean; toggle(): void } | null>(null)
@@ -35,10 +35,9 @@ export function RecordActions({ label, detail, primary, more, onMore, note }: Pr
     {primary && <span data-action="primary">{primary}</span>}
     {(more || onMore) && <Button variant="ghost" size="icon" data-action="more" aria-label={'更多操作 ' + label}
       aria-expanded={onMore ? undefined : open} aria-controls={open ? id : undefined}
-      onClick={onMore ?? toggle}><MoreHorizontal /><span>更多</span></Button>}
-    {note && <div className="record-note hint">{note}</div>}
-    {open && more && <div id={id} className="record-more">
-      <p className="hint">{label}</p>
+      onClick={onMore ?? toggle}><IconDots className="icon" /><span>更多</span></Button>}
+    {note && <div className="record-note text-secondary">{note}</div>}
+    {open && more && <div id={id} className="record-more dropdown-menu show">
       {more}
     </div>}
   </div>

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test'
-import { adminPassword, db, heading, login, nav } from '../e2e/ui'
+import { adminPassword, db, heading, login, nav, button } from '../e2e/ui'
 
 const phase = process.env.EXTENSION_PHASE
 test.afterAll(() => db.end())
@@ -8,7 +8,7 @@ test('V03 · ' + phase + ' · 同号跨模块列表与入口', async ({ page }) 
   await login(page, 'devzhang', adminPassword)
   await expect(nav(page, '示例 A')).toBeVisible()
   await expect(nav(page, '示例 B')).toBeVisible()
-  await expect(nav(page, '设备管理')).toHaveCount(phase === 'installed' ? 1 : 0)
+  await expect(button(page, '设备管理')).toHaveCount(phase === 'installed' ? 1 : 0)
   await nav(page, '示例 A').click()
   await expect(page.getByText('同号记录', { exact: true })).toBeVisible()
   await nav(page, '示例 B').click()

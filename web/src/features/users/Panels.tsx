@@ -3,9 +3,9 @@ import { Link } from '@tanstack/react-router'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import {
-  AlertTriangle, ArrowRight, ChevronRight, Clock3, Copy, KeyRound,
-  LockKeyhole, LogOut, UserCheck, UserX,
-} from 'lucide-react'
+  IconAlertTriangle, IconArrowRight, IconChevronRight, IconClock, IconCopy, IconKey,
+  IconLock, IconLogout, IconUserCheck, IconUserX,
+} from '@tabler/icons-react'
 import { UserStatus, type User, type PasswordGrant } from '@/gen/identity/v1/user_pb'
 import { ErrorReason } from '@/gen/common/v1/error_pb'
 import { api, notify, queryClient, recheck, signedOut, usePrivateSession, useUser } from '@/app/session'
@@ -17,7 +17,7 @@ import { Notice, Problem } from '@/components/Feedback'
 import { Field } from '@/components/Field'
 import { Avatar } from '@/components/Profile'
 import { Panel, Button } from '@/components/ui'
-import { FormActions, FormGrid } from '@/components/layout'
+import { FormActions } from '@/components/layout'
 import { captureFocus } from '@/components/list'
 import { ChangeOperation } from '@/gen/identity/v1/authorization_pb'
 import { Review } from '../access/Review'
@@ -142,25 +142,21 @@ function Editor({ initial, open, saved, onClose }: Dispatch & { initial?: User }
     }
   })
   return <Panel title={user ? '编辑用户' : '新增用户'} drawer busy={busy} onClose={close}
-    description={user ? '用户名不可修改。留空邮箱或手机号可清除该项。' : '创建后将签发一次性设密凭证，用户完成设密后才能登录。'}>
+    description={user ? '留空将清除邮箱或手机号。' : undefined}>
     <DraftGuard dirty={isDirty} />
     <form noValidate onSubmit={submit}>
-      <FormGrid>
-        <Field label="用户名" readOnly={!!user} {...register('username')} placeholder="字母开头，3–32 位" error={errors.username?.message} autoComplete="off" />
-        <Field label="姓名" {...register('displayName')} placeholder="请输入姓名" error={errors.displayName?.message} autoComplete="off" />
-        <div className="col-span-full space-y-4 border-t pt-4">
-          <Field label="邮箱" type="email" placeholder="选填" {...register('email')} error={errors.email?.message} autoComplete="off" />
-          <Field label="手机号" type="tel" placeholder="选填" {...register('phone')} error={errors.phone?.message} autoComplete="off" />
-        </div>
-      </FormGrid>
+      <Field label="用户名" readOnly={!!user} {...register('username')} placeholder="字母开头，3–32 位" error={errors.username?.message} autoComplete="off" />
+      <Field label="姓名" {...register('displayName')} error={errors.displayName?.message} autoComplete="off" />
+      <Field label="邮箱" type="email" placeholder="选填" {...register('email')} error={errors.email?.message} autoComplete="off" />
+      <Field label="手机号" type="tel" placeholder="选填" {...register('phone')} error={errors.phone?.message} autoComplete="off" />
       <div className="mt-3 shrink-0 space-y-3 empty:hidden">
-        {unchanged && <p role="alert" className="text-sm text-destructive">请先修改资料再保存</p>}
+        {unchanged && <p role="alert" className="alert alert-warning">请先修改资料再保存</p>}
         <Problem error={failure} />
         {conflict && <Button variant="outline" disabled={busy} onClick={latest}>加载最新版本</Button>}
-        {loaded && user && <div className="space-y-1 rounded-lg bg-muted p-4 text-sm leading-6 break-all">
-          <p className="font-semibold">最新资料（版本 {String(user.version)}）</p>
+        {loaded && user && <div className="alert alert-info text-break">
+          <h3 className="alert-heading">最新资料（版本 {String(user.version)}）</h3>
           <p>{user.displayName} · {user.email || '无邮箱'} · {user.phone || '无手机号'}</p>
-          <p className="text-muted-foreground">草稿已保留。请核对后重新确认，仅保存你改过的字段。</p>
+          <p>草稿已保留，仅保存你改过的字段。</p>
         </div>}
       </div>
       <FormActions>
@@ -168,18 +164,18 @@ function Editor({ initial, open, saved, onClose }: Dispatch & { initial?: User }
         <Button disabled={busy || conflict} type="submit">{isSubmitting ? '提交中…' : !user ? '创建用户' : loaded ? '确认保存草稿' : '保存修改'}</Button>
       </FormActions>
     </form>
-    {discard && <Panel title="放弃未保存的修改？" description="关闭后，这些修改将丢失。" onClose={() => setDiscard(false)}>
+    {discard && <Panel title="放弃未保存的修改？" onClose={() => setDiscard(false)}>
       <FormActions><Button variant="outline" onClick={() => setDiscard(false)}>继续编辑</Button><Button variant="destructive" onClick={onClose}>放弃修改</Button></FormActions>
     </Panel>}
   </Panel>
 }
 
-const operationIcons = { enable: UserCheck, disable: UserX, reset: KeyRound, revoke: LogOut }
+const operationIcons = { enable: IconUserCheck, disable: IconUserX, reset: IconKey, revoke: IconLogout }
 
 function AccountLabel({ user }: { user: User }) {
-  return <div className="flex items-center gap-2.5">
+  return <div className="d-flex align-items-center gap-2">
     <Avatar user={user} />
-    <span className="min-w-0 break-all">{user.displayName} · @{user.username}</span>
+    <span className="text-break">{user.displayName} · @{user.username}</span>
   </div>
 }
 
@@ -187,14 +183,14 @@ function Operations({ user, open, onClose }: Dispatch & { user: User }) {
   const actor = useUser()
   const options = actions(user, user.id === actor.id)
   return <Panel title="账号操作" description={<AccountLabel user={user} />} onClose={onClose}>
-    <div className="divide-y divide-border">
+    <div className="list-group list-group-flush">
       {(Object.keys(options) as Action[]).map(key => {
         const action = options[key]
         const Icon = operationIcons[key]
-        return action.visible && <Button className="h-auto min-h-12 w-full justify-start gap-3 rounded-none border-0 px-3 py-2 disabled:text-muted-foreground disabled:opacity-100" variant="ghost" key={key}
+        return action.visible && <button type="button" className="list-group-item list-group-item-action d-flex align-items-center gap-3" key={key}
           onClick={() => open({ type: 'confirm', action: key, user })}>
-          <Icon className="text-primary" />{action.name}<ChevronRight className="ml-auto text-muted-foreground" />
-        </Button>
+          <Icon className="icon text-primary" />{action.name}<IconChevronRight className="icon ms-auto text-secondary" />
+        </button>
       })}
     </div>
   </Panel>
@@ -228,7 +224,7 @@ function Confirm({ user, action, saved, open, onClose }: Dispatch & { user: User
     } finally { setBusy(false) }
   }
   return <Panel title={option.name} busy={busy || reviewing} onClose={onClose} description={<AccountLabel user={user} />}>
-    <div className="note mb-4 flex gap-3"><AlertTriangle className="mt-0.5 size-5 shrink-0" />{option.consequence}</div>
+    <div className="alert alert-warning"><IconAlertTriangle className="icon alert-icon" />{option.consequence}</div>
     <Problem error={error} />
     <FormActions>
       <Button variant="outline" disabled={busy || reviewing} onClick={onClose}>取消</Button>
@@ -251,25 +247,23 @@ function Grant({ user, grant, message, onClose }: { user: User; grant: PasswordG
     catch { ref.current?.select(); setFeedback('无法自动复制，请手动复制已选内容') }
   }
   return <Panel title="一次性设密凭证" description={message} onClose={onClose}>
-    <div className="space-y-4 text-sm leading-6">
-      <div className="space-y-2">
-        <p>账号 <strong className="break-all">{user.username}</strong></p>
-        <p className="flex items-start gap-2 text-muted-foreground"><Clock3 className="mt-1 size-4 shrink-0" />凭证于 {dateTime(grant.expiresAt)}（北京时间）到期。</p>
-      </div>
-      <div className="flex items-center gap-2">
+    <div className="d-flex flex-column gap-3">
+      <div className="text-break">账号 <strong>{user.username}</strong></div>
+      <div><IconClock className="icon me-2" />{dateTime(grant.expiresAt)}（北京时间）到期</div>
+      <div className="input-group">
         <input aria-label="一次性设密凭证" readOnly spellCheck={false} autoComplete="off"
-          className="min-w-0 font-mono" value={grant.token} ref={ref} onFocus={e => e.target.select()} />
-        <Button variant="outline" onClick={copy}><Copy />复制</Button>
+          className="form-control font-monospace" value={grant.token} ref={ref} onFocus={e => e.target.select()} />
+        <Button variant="outline" onClick={copy}><IconCopy className="icon" />复制</Button>
       </div>
       {feedback && <Notice text={feedback} />}
-      <div className="note flex gap-3">
-        <LockKeyhole className="mt-1 size-4 shrink-0" />
-        <p><strong>关闭后无法再次查看。</strong>请通过单位认可的私密渠道交给本人，切勿发到群聊或公开页面。遗失后只能重发。</p>
+      <div className="alert alert-warning mb-0">
+        <IconLock className="icon alert-icon" />
+        <strong>关闭后无法再次查看。</strong>请通过单位认可的私密渠道交给本人，切勿公开。遗失后只能重发。
       </div>
     </div>
     <FormActions>
       <Button variant="outline" onClick={onClose}>关闭凭证</Button>
-      <Button asChild><Link to="/system/users/$id" params={{ id: user.id }} onClick={onClose}>查看用户详情<ArrowRight /></Link></Button>
+      <Button asChild><Link to="/system/users/$id" params={{ id: user.id }} onClick={onClose}>查看用户详情<IconArrowRight className="icon icon-end" /></Link></Button>
     </FormActions>
   </Panel>
 }
@@ -288,9 +282,9 @@ function Unknown({ username, user, error, onClose }: { username: string; user?: 
   }, [username, user, revision])
   return <Panel title="核对操作结果" description="请保存编号，联系维护人员核对审计记录。" onClose={onClose}>
     <Problem error={error} />
-    <div className="mt-4 space-y-2 text-sm leading-6">
-      <p role="status" className="rounded-lg bg-muted p-3 break-all">{summary}</p>
-      <p className="hint">当前状态不能证明本次操作已成功。若确认丢失凭证，请在账号操作中手动重发。</p>
+    <div className="alert alert-warning">
+      <p role="status" className="text-break">{summary}</p>
+      <p>当前状态不能证明本次操作已成功。若确认丢失凭证，请在账号操作中手动重发。</p>
     </div>
     <FormActions><Button onClick={onClose}>返回</Button></FormActions>
   </Panel>

@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { IconChevronRight, IconHierarchy } from '@tabler/icons-react'
 import { useQuery } from '@tanstack/react-query'
 import { Button } from '@/components/ui'
 import { api, useIdentityKey } from '@/app/session'
@@ -9,8 +10,10 @@ import { target, type Picked } from './model'
 import { firstPage, Pager, Result } from './shared'
 
 type Purpose = 'register' | 'filter' | 'edit' | 'bind' | 'replace' | 'batch'
-export function modelText(value?: ModelSummary) {
-  return value ? [value.code, value.name, value.manufacturer, value.vendorModel, value.hardwareVersion].filter(Boolean).join(' · ') : '未关联'
+export function modelText(value?: ModelSummary, displayedManufacturer?: string) {
+  if (!value) return '未关联'
+  const manufacturer = value.manufacturer === displayedManufacturer ? undefined : value.manufacturer
+  return [value.code, value.name, manufacturer, value.vendorModel, value.hardwareVersion].filter(Boolean).join(' · ')
 }
 export const optionId = (option: CatalogOption) => option.modelSummary?.modelId ?? option.effectiveType!.typeId
 export const optionText = (v: CatalogOption) => [v.effectiveType!.pathNames.join(' / '), v.modelSummary && modelText(v.modelSummary)].filter(Boolean).join(' · ')
@@ -57,44 +60,58 @@ export function Choices({ purpose, model = false, items = [], selected, choose }
   } })
   const tree = useOptions({ purpose, kind, items, params: { ...level, parentId, browseChildren: true }, enabled: browsing })
   const move = (next: CatalogOption[]) => { visit(next); change(firstPage); page(firstPage) }
-  return <div className="space-y-2">
-    <Button type="button" size="sm" variant="outline" aria-expanded={browsing}
+  return <div className="d-flex flex-column gap-2">
+    <Button type="button" size="sm" variant="outline" className="align-self-start" aria-expanded={browsing}
       onClick={() => { if (browsing) move([]); toggle(!browsing) }}>
+      <IconHierarchy className="icon" aria-hidden />
       {browsing ? '收起并清除路径' : model ? '按类型树筛型号' : '从类型树选择'}
     </Button>
-    {browsing && <div className="space-y-2 rounded-lg border p-2">
-      <nav className="flex flex-wrap" aria-label={name + '选择路径'}>
-        <Button type="button" variant="link" onClick={() => move([])}>全部类型</Button>
-        {trail.map((v, i) => <Button key={optionId(v)} type="button" variant="link"
-          onClick={() => move(trail.slice(0, i + 1))}> / {v.effectiveType!.name}</Button>)}
+    {browsing && <div className="card card-body gap-2">
+      <nav aria-label={name + '选择路径'}>
+        <ol className="breadcrumb align-items-center">
+          <li className="breadcrumb-item"><Button className="p-0" variant="link" onClick={() => move([])}>全部类型</Button></li>
+          {trail.map((v, i) => <li className="breadcrumb-item" key={optionId(v)}>
+            <Button className="p-0" variant="link" onClick={() => move(trail.slice(0, i + 1))}>{v.effectiveType!.name}</Button>
+          </li>)}
+        </ol>
       </nav>
       <Result query={tree}>{data => <>
-        {!data.items.length && <p className="hint">没有可选下级</p>}
-        {data.items.map(v => <div className="flex flex-wrap" key={optionId(v) + optionText(v)}>
-          <Button type="button" variant="ghost" aria-label={'进入类型 ' + v.effectiveType!.name}
-            className="h-auto max-w-full whitespace-normal break-all" onClick={() => move([...trail, v])}>
-            {v.effectiveType!.name} ›
-          </Button>
-          {!model && <Button type="button" variant="link" aria-label={'选择类型 ' + v.effectiveType!.name} onClick={() => choose(v)}>选此类型</Button>}
-        </div>)}
+        {!data.items.length && <p className="text-secondary">没有可选下级</p>}
+        <ul className="list-group list-group-flush list-group-sm">
+          {data.items.map(v => <li className="list-group-item d-flex flex-wrap align-items-center justify-content-between" key={optionId(v) + optionText(v)}>
+            <Button variant="ghost" aria-label={'进入类型 ' + v.effectiveType!.name} onClick={() => move([...trail, v])}>
+              {v.effectiveType!.name}<IconChevronRight className="icon ms-1 me-0" aria-hidden />
+            </Button>
+            {!model && <Button variant="link" aria-label={'选择类型 ' + v.effectiveType!.name} onClick={() => choose(v)}>选此类型</Button>}
+          </li>)}
+        </ul>
         {(data.total > level.pageSize || level.page > 1) && <Pager {...level} total={data.total} change={v => change({ ...level, ...v })} />}
       </>}</Result>
-      {model && parent && <p className="hint">下方仅显示当前类型及下级的型号</p>}
+      {model && parent && <p className="text-secondary">包含下级类型</p>}
     </div>}
-    {model && <label>按类型路径筛选型号<input type="search" autoComplete="off" value={path}
-      placeholder="例如 传感器 / 应变传感器" onChange={e => { setPath(e.target.value); page(firstPage) }} /></label>}
-    <label>搜索{name}<input type="search" autoComplete="off" value={keyword}
-      placeholder={model ? '编码、名称、厂商或厂商型号' : '类型名称或完整路径'}
-      onChange={e => { set(e.target.value); page(firstPage) }} /></label>
+    {model && <label className="d-block">
+      <span className="form-label">按类型路径筛选型号</span>
+      <input className="form-control" type="search" autoComplete="off" value={path}
+        placeholder="例如 传感器 / 应变传感器" onChange={e => { setPath(e.target.value); page(firstPage) }} />
+    </label>}
+    <label className="d-block">
+      <span className="form-label">搜索{name}</span>
+      <input className="form-control" type="search" autoComplete="off" value={keyword}
+        placeholder={model ? '编码、名称、厂商或厂商型号' : '类型名称或完整路径'}
+        onChange={e => { set(e.target.value); page(firstPage) }} />
+    </label>
     <Result query={query}>{data => <>
-      <label>{name}<select aria-label={name} value={selected?.id ?? ''} onChange={e => choose(data.items.find(v => optionId(v) === e.target.value))}>
-        <option value="">{purpose === 'filter' ? '添加筛选条件' : '请选择'}</option>
-        {selected && !data.items.some(v => optionId(v) === selected.id) && <option value={selected.id}>{selected.label}</option>}
-        {data.items.map(v => <option key={optionId(v) + optionText(v)} value={optionId(v)}>{optionText(v)}</option>)}
-      </select></label>
-      {!data.items.length && <p className="hint">没有匹配的可选项</p>}
+      <label className="d-block">
+        <span className="form-label">{name}</span>
+        <select className="form-select" aria-label={name} value={selected?.id ?? ''} onChange={e => choose(data.items.find(v => optionId(v) === e.target.value))}>
+          <option value="">{purpose === 'filter' ? '添加筛选条件' : '请选择'}</option>
+          {selected && !data.items.some(v => optionId(v) === selected.id) && <option value={selected.id}>{selected.label}</option>}
+          {data.items.map(v => <option key={optionId(v) + optionText(v)} value={optionId(v)}>{optionText(v)}</option>)}
+        </select>
+      </label>
+      {!data.items.length && <p className="text-secondary">没有匹配的可选项</p>}
       {(data.total > paging.pageSize || paging.page > 1) && <Pager {...paging} total={data.total} change={v => page({ ...paging, ...v })} />}
     </>}</Result>
-    {selected && <p className="hint">{selected.label}</p>}
+    {selected && <p className="text-secondary">{selected.label}</p>}
   </div>
 }

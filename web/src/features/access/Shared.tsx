@@ -63,6 +63,16 @@ export function Result<T>({ query, children }: { query: UseQueryResult<T>; child
   </ListState>
 }
 
+export function AccessTabs({ tabs, active, choose }: { tabs: string[]; active: string; choose(name: string): void }) {
+  if (!tabs.length) return null
+  return <ul className="nav nav-tabs">
+    {tabs.map(name => <li key={name} className="nav-item">
+      <button type="button" className={name === active ? 'nav-link active' : 'nav-link'}
+        aria-pressed={name === active} onClick={() => choose(name)}>{name}</button>
+    </li>)}
+  </ul>
+}
+
 export const firstPage = { page: 1, pageSize: 20 }
 export type Page = typeof firstPage
 export function useFilters<T extends Page>(key: string, initial: T) {
@@ -84,7 +94,7 @@ export function hasDraft<T extends Page>(applied: T, draft: T) {
 export function DraftGuard({ dirty }: { dirty: boolean }) {
   const blocker = useBlocker({ shouldBlockFn: () => dirty, withResolver: true, enableBeforeUnload: dirty })
   if (blocker.status !== 'blocked') return null
-  return <Panel title="放弃未保存的修改？" description="离开页面后将丢失当前草稿。" onClose={blocker.reset}>
+  return <Panel title="放弃未保存的修改？" onClose={blocker.reset}>
     <FormActions>
       <Button variant="outline" onClick={blocker.reset}>继续编辑</Button>
       <Button variant="destructive" onClick={blocker.proceed}>放弃修改</Button>
@@ -118,7 +128,7 @@ export function Issue({ error }: { error: unknown }) {
     {apiError?.issue?.code === 409 && <p>草稿保留。请重读最新记录，核对差异后重新确认。</p>}
     {apiError?.uncertain && <>
       <p>请保存编号，核对操作者、对象、内容和版本。没有唯一匹配记录时结果仍待核对。</p>
-      {audit && <Link className="subtle-link" to="/system/audits" target="_blank" rel="noopener noreferrer" search={{ clientRequestId: apiError.operationId }}>按操作编号查询审计</Link>}
+      {audit && <Link className="link-primary" to="/system/audits" target="_blank" rel="noopener noreferrer" search={{ clientRequestId: apiError.operationId }}>按操作编号查询审计</Link>}
     </>}
   </Problem>
 }

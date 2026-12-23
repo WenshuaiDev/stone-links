@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { randomText, record } from '../isolated'
 import {
   adminPassword, assignRole, button, createUser, db, device, field, grantField, heading, invalidated,
-  login, monitor, nav, noSession, operation, read, review, row, screenshot, search, setPassword, state,
+  login, monitor, nav, navigate, noSession, operation, read, review, row, screenshot, search, setPassword, state,
 } from './ui'
 
 test.afterAll(() => db.end())
@@ -38,12 +38,12 @@ test('F03 · 从首位账号到普通用户全生命周期', async ({ browser, c
     await expect(a.getByRole('row')).toHaveCount(2)
     await expect(row(a, 'admin')).toBeVisible()
     await expect(row(a, 'admin')).toContainText('超级管理员')
-    await expect(nav(a, '设备管理')).toBeVisible()
+    await expect(button(a, '设备管理')).toBeVisible()
     const sid = (await a.context().cookies()).find(c => c.name === '__Host-admin_sid')
     expect(!!sid && sid.secure && sid.httpOnly && sid.sameSite === 'Lax' && sid.path === '/').toBe(true)
     expect(await a.evaluate(() => !document.cookie.includes('admin_sid'))).toBe(true)
     await screenshot(a, engine + '-users')
-    await nav(a, '角色管理').click()
+    await navigate(a, '角色管理')
     await a.getByRole('link', { name: '超级管理员', exact: true }).click()
     await expect(a.getByText(/新增模块后自动同步/)).toBeVisible()
     await expect(heading(a, '功能权限 · 已选 70 项')).toBeVisible()
@@ -51,7 +51,7 @@ test('F03 · 从首位账号到普通用户全生命周期', async ({ browser, c
     await expect(a.getByRole('checkbox', { name: 'identity.user.read' })).toBeChecked()
     await expect(a.getByRole('checkbox', { name: 'identity.user.read' })).toBeDisabled()
     await expect(button(a, '预览影响')).toHaveCount(0)
-    await nav(a, '用户管理').click()
+    await navigate(a, '用户管理')
     await expect(heading(a, '用户管理')).toBeVisible()
   })
 
@@ -81,13 +81,13 @@ test('F03 · 从首位账号到普通用户全生命周期', async ({ browser, c
     await login(u, username, first)
     await verifyPrivateStorage(u, [first, token])
     await expect(nav(u, '用户管理')).toHaveCount(0)
-    await expect(nav(u, '设备管理')).toHaveCount(0)
+    await expect(button(u, '设备管理')).toHaveCount(0)
     const originalSize = u.viewportSize()!
     await u.setViewportSize({ width: 390, height: 844 })
     await button(u, '打开导航菜单').click()
     await expect(nav(u, '个人账号')).toBeVisible()
     await expect(u.getByText('业务模块', { exact: true })).toHaveCount(0)
-    await expect(nav(u, '设备管理')).toHaveCount(0)
+    await expect(button(u, '设备管理')).toHaveCount(0)
     await u.keyboard.press('Escape')
     await u.setViewportSize(originalSize)
     await expect(heading(u, '工作台')).toBeVisible()
@@ -136,8 +136,8 @@ test('F03 · 从首位账号到普通用户全生命周期', async ({ browser, c
     const refreshed = u.waitForResponse(response => response.url().endsWith('/auth/me'))
     await button(u, '刷新资料').click()
     expect((await refreshed).status()).toBe(200)
-    await expect(nav(u, '权限审计')).toBeVisible()
-    await nav(u, '权限审计').click()
+    await expect(button(u, '权限管理')).toBeVisible()
+    await navigate(u, '权限审计')
     await expect(u).toHaveURL(/[/]system[/]audits$/)
     await expect(u.getByRole('combobox', { name: '事件类别' }).locator('option')).toHaveCount(1)
     await expect(u.getByRole('row').nth(1)).toContainText('CreateGrant')

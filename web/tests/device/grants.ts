@@ -1,11 +1,11 @@
 import { expect, type Page } from '@playwright/test'
-import { adminPassword, button, field, heading, login, nav, review } from '../e2e/ui'
+import { adminPassword, button, field, heading, login, review } from '../e2e/ui'
 
 export const section = (page: Page, name: string) => page.getByRole('group', { name, exact: true })
 export async function identity(page: Page, user: string, path: string) {
   await page.goto(path)
   await login(page, user, adminPassword)
-  await expect(nav(page, '设备管理')).toHaveCount(user === 'admin' ? 1 : 0)
+  await expect(button(page, '设备管理')).toHaveCount(user === 'admin' ? 1 : 0)
 }
 export async function begin(page: Page, username: string, role: string) {
   await page.goto('/system/grants/new')

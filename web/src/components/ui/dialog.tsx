@@ -1,11 +1,9 @@
 import { useRef, type ReactNode } from 'react'
 import * as Dialog from '@radix-ui/react-dialog'
-import { X } from 'lucide-react'
-import { Button } from './button'
 
 interface Props {
   title: string
-  description: ReactNode
+  description?: ReactNode
   children: ReactNode
   drawer?: boolean
   busy?: boolean
@@ -42,31 +40,39 @@ function trackKeyboard(panel: HTMLDivElement | null) {
 
 export function Panel({ title, description, drawer, children, onClose, onRestore, busy }: Props) {
   const trigger = useRef<HTMLElement | null>(null)
+  const content = <Dialog.Content ref={trackKeyboard}
+    className={drawer ? 'ui-panel offcanvas offcanvas-end show' : 'ui-panel modal-content'}
+    {...(!description && { 'aria-describedby': undefined })}
+    onOpenAutoFocus={event => {
+      trigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
+      if (!drawer || !(event.target instanceof HTMLElement)) return
+      const first = event.target.querySelector<HTMLInputElement>('input:not([readonly]):not([disabled])')
+      if (first) {
+        event.preventDefault()
+        first.focus()
+      }
+    }}
+    onCloseAutoFocus={event => {
+      event.preventDefault()
+      if (onRestore) onRestore()
+      else if (document.activeElement === document.body && trigger.current?.isConnected) trigger.current.focus()
+    }}>
+    <header className={drawer ? 'offcanvas-header' : 'modal-header'}>
+      <Dialog.Title className={drawer ? 'offcanvas-title' : 'modal-title'}>{title}</Dialog.Title>
+      <Dialog.Close className="btn-close" disabled={busy} aria-label="关闭" />
+    </header>
+    <div className={drawer ? 'offcanvas-body' : 'modal-body'}>
+      {description && <Dialog.Description asChild><div className="mb-3">{description}</div></Dialog.Description>}
+      {children}
+    </div>
+  </Dialog.Content>
+
   return <Dialog.Root open onOpenChange={open => { if (!open && !busy) onClose() }}>
     <Dialog.Portal>
-      <Dialog.Overlay className="fixed inset-0 z-40 bg-black/40" />
-      <Dialog.Content ref={trackKeyboard} className="ui-panel" data-drawer={drawer}
-        onOpenAutoFocus={event => {
-          trigger.current = document.activeElement instanceof HTMLElement ? document.activeElement : null
-          if (!drawer || !(event.target instanceof HTMLElement)) return
-          const first = event.target.querySelector<HTMLInputElement>('input:not([readonly]):not([disabled])')
-          if (first) {
-            event.preventDefault()
-            first.focus()
-          }
-        }}
-        onCloseAutoFocus={event => {
-          event.preventDefault()
-          if (onRestore) onRestore()
-          else if (document.activeElement === document.body && trigger.current?.isConnected) trigger.current.focus()
-        }}>
-        <header className="panel-heading">
-          <Dialog.Title className="text-base font-medium">{title}</Dialog.Title>
-          <Dialog.Close asChild><Button disabled={busy} variant="ghost" size="icon" className="text-muted-foreground" aria-label="关闭"><X /></Button></Dialog.Close>
-        </header>
-        <Dialog.Description asChild><div className="hint mb-4 border-b pb-4">{description}</div></Dialog.Description>
-        {children}
-      </Dialog.Content>
+      <Dialog.Overlay className={drawer ? 'offcanvas-backdrop show' : 'modal-backdrop show'} />
+      {drawer ? content : <div className="modal show d-block pe-none">
+        <div className="modal-dialog modal-dialog-centered">{content}</div>
+      </div>}
     </Dialog.Portal>
   </Dialog.Root>
 }

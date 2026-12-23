@@ -15,10 +15,16 @@ type Decision = { confirmDifference: boolean; confirmDuplicate: boolean }
 const empty = { confirmDifference: false, confirmDuplicate: false }
 function DecisionFields({ row, value, change }: { row: { duplicate: boolean; differenceRequired: boolean }; value: Decision; change(value: Decision): void }) {
   return <>
-    {row.differenceRequired && <label className="choice"><input type="checkbox" checked={value.confirmDifference}
-      onChange={e => change({ ...value, confirmDifference: e.target.checked })} />已核对类型和厂商差异</label>}
-    {row.duplicate && <label className="choice"><input type="checkbox" checked={value.confirmDuplicate}
-      onChange={e => change({ ...value, confirmDuplicate: e.target.checked })} />已核实疑似重复，仍要关联</label>}
+    {row.differenceRequired && <label className="form-check mb-0">
+      <input className="form-check-input" type="checkbox" checked={value.confirmDifference}
+        onChange={e => change({ ...value, confirmDifference: e.target.checked })} />
+      <span className="form-check-label">已核对类型和厂商差异</span>
+    </label>}
+    {row.duplicate && <label className="form-check mb-0">
+      <input className="form-check-input" type="checkbox" checked={value.confirmDuplicate}
+        onChange={e => change({ ...value, confirmDuplicate: e.target.checked })} />
+      <span className="form-check-label">已核实疑似重复，仍要关联</span>
+    </label>}
   </>
 }
 
@@ -82,29 +88,33 @@ export function Links({ mode, items, oldModelId }: Extract<Dialog, { kind: 'link
       <h2>核对变更</h2>
       <p>{preview?.summary ?? plan?.summary}</p>
       {option && <p>{optionText(option)}</p>}
-      {(preview?.warnings ?? plan?.warnings ?? []).map(s => <p key={s} className="note">{s}</p>)}
+      {(preview?.warnings ?? plan?.warnings ?? []).map(s => <p key={s} className="alert alert-warning">{s}</p>)}
       {preview && <>
-        {mode === 'unbind' && <p className="note">保留类型　{preview.effectiveType?.pathNames.join(' / ')}<br />保留厂商　{preview.manufacturer || '未填写'}</p>}
+        {mode === 'unbind' && <p className="alert alert-warning">保留类型　{preview.effectiveType?.pathNames.join(' / ')}<br />保留厂商　{preview.manufacturer || '未填写'}</p>}
         <Changes items={preview.changes} />
         {preview.matches.map(row => <p key={row.deviceId}>匹配档案　{row.deviceCode} · {row.name}</p>)}
         <DecisionFields row={preview} value={decision} change={decide} />
       </>}
       {plan && <>
-        <p className="note">可办理 {plan.counts?.ready}，待确认 {plan.counts?.duplicate}，跳过 {plan.counts?.skipped}，失败 {plan.counts?.failed}。未确认的差异或疑似重复项将跳过。</p>
+        <p className="alert alert-warning">可办理 {plan.counts?.ready}，待确认 {plan.counts?.duplicate}，跳过 {plan.counts?.skipped}，失败 {plan.counts?.failed}。未确认的差异或疑似重复项将跳过。</p>
         <Items rows={plan.items} control={row => row.result === 'DUPLICATE' &&
           <DecisionFields row={row} value={decisions[row.itemId] ?? empty} change={v => set({ ...decisions, [row.itemId]: v })} />} />
       </>}
-      <p className="hint">{expired ? '预览已过期，请重新核对' : '请于北京时间 ' + time(expires) + ' 前确认'}</p>
+      <p className={expired ? 'alert alert-warning' : 'text-secondary'}>{expired ? '预览已过期，请重新核对' : '请于北京时间 ' + time(expires) + ' 前确认'}</p>
       <FormActions>
         <Button variant="outline" disabled={busy} onClick={() => { show(undefined); display(undefined) }}>返回修改</Button>
         <Button disabled={expired || busy || blocked || !!task.error || !!progress.error} onClick={submit}>确认{titles[mode]}</Button>
       </FormActions>
     </> : <>
-      {mode === 'unbind' ? <p className="note">解除后保留当前类型与厂商，设备将不再跟随型号变化，也不再通过此关联提供资料。</p> :
+      {mode === 'unbind' ? <p className="alert alert-warning">解除后保留当前类型与厂商，设备将不再跟随型号变化，也不再通过此关联提供资料。</p> :
         <Choices purpose={mode} model items={items} choose={choose}
           selected={option && { id: optionId(option), label: optionText(option) }} />}
-      {needsReason && <label>办理事由（必填）<input value={reason} maxLength={256} onChange={e => describe(e.target.value)} /></label>}
-      {reason && problem && <p role="alert">{problem}</p>}
+      {needsReason && <label className="d-block">
+        <span className="form-label">办理事由（必填）</span>
+        <input className={reason && problem ? 'form-control is-invalid' : 'form-control'} aria-required="true" aria-invalid={!!reason && !!problem}
+          value={reason} maxLength={256} onChange={e => describe(e.target.value)} />
+      </label>}
+      {reason && problem && <p role="alert" className="alert alert-danger">{problem}</p>}
       <FormActions><Button disabled={busy || !!problem || (mode !== 'unbind' && !model)} onClick={check}>预检关联</Button></FormActions>
     </>}
   </Sheet>

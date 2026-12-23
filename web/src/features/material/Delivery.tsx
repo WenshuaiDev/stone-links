@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { api } from '@/app/session'
+import { FormActions } from '@/components/layout'
 import { Button, Panel } from '@/components/ui'
 import { Problem } from '@/components/Feedback'
 import { deviceRoutes as routes } from '@/features/device/api'
@@ -117,32 +118,32 @@ export function Delivery({ source, row, preview, close }: Props) {
   }
   return <Panel title={title} description={row.metadata!.title + ' · 修订 ' + row.revisionNo + (row.current ? '（当前）' : '（历史）')}
     onClose={close}>
-    <div className="device-sheet space-y-3">
-      {row.external ? <p className="note">将离开平台前往外部网站。请确认来源可信后取址。</p>
-        : <p className="hint">{row.mediaType} · {bytes(row.size)} · {time(row.updatedAt)}（北京）</p>}
+    <div className="device-sheet d-flex flex-column gap-3">
+      {row.external ? <p className="alert alert-warning">将离开平台前往外部网站。请确认来源可信后取址。</p>
+        : <p className="text-secondary">{row.mediaType} · {bytes(row.size)} · {time(row.updatedAt)}（北京）</p>}
       <Problem error={error} />
-      <p role="status">{state}</p>
+      {state && <p role="status">{state}</p>}
       {!!url && !expired && (row.external
-        ? <a href={url} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className="subtle-link">在新窗口打开外站</a>
-        : <div className="material-page" tabIndex={0} aria-label="资料预览，可滚动">
+        ? <a href={url} target="_blank" rel="noopener noreferrer" referrerPolicy="no-referrer" className="link-primary">在新窗口打开外站</a>
+        : <div className="material-page bg-muted-lt rounded border overflow-auto" tabIndex={0} aria-label="资料预览，可滚动">
           <div style={{ width: zoom * 100 + '%', aspectRatio: sideways ? 1 / ratio : ratio }}>
             <img src={url} alt={row.metadata!.title + ' 第 ' + page + ' 页'}
               onLoad={e => resize(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight)}
               style={{ transform: 'translate(-50%, -50%) rotate(' + angle + 'deg)', width: (sideways ? ratio * 100 : 100) + '%' }} />
           </div>
         </div>)}
-      {ticket && preview && !expired && <div className="device-tools">
+      {ticket && preview && !expired && <div className="btn-list align-items-center">
         <Button variant="outline" disabled={running || page <= 1} onClick={() => read(page - 1)}>上一页</Button>
         <Button variant="outline" disabled={running || page >= ticket.pages} onClick={() => read(page + 1)}>下一页</Button>
         <Button variant="ghost" disabled={!url || zoom >= 3} onClick={() => scale(zoom + .5)}>放大</Button>
         <Button variant="ghost" disabled={!url || zoom <= .5} onClick={() => scale(zoom - .5)}>缩小</Button>
         <Button variant="ghost" disabled={!url} onClick={() => rotate((angle + 90) % 360)}>旋转</Button>
       </div>}
-      <div className="actions">
+      <FormActions>
         {(running || ticket && !row.external) && <Button variant="outline" onClick={cancel}>取消{preview ? '预览' : '下载'}</Button>}
         {!state && <Button onClick={() => read(1)}>{preview ? '查看预览' : row.external ? '确认取址' : '确认下载'}</Button>}
         <Button variant="ghost" onClick={close}>返回</Button>
-      </div>
+      </FormActions>
     </div>
   </Panel>
 }

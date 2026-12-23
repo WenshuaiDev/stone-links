@@ -1,5 +1,5 @@
 import { test, expect, type Page } from '@playwright/test'
-import { button, device, field, heading, review } from '../e2e/ui'
+import { button, device, field, heading, review, navigate } from '../e2e/ui'
 import { isolated } from '../isolated'
 import { dialog, enter, prefix, preview, result, row, rows, search } from './controls'
 import { begin, finish, identity, scope, section } from './grants'
@@ -133,7 +133,7 @@ test('W06 · 重新打开授权时按原编号查回改名或失效的候选', a
   await identity(page, 'admin', '/system/grants/new')
   const maintainer = await device(browser)
   await enter(maintainer)
-  await button(maintainer, '设备分组').click()
+  await navigate(maintainer, '设备分组')
   await button(maintainer, '新建分组').click()
   await dialog(maintainer).getByLabel('分组名称', { exact: true }).fill('测试候选')
   await button(maintainer, '保存分组').click()
@@ -142,7 +142,7 @@ test('W06 · 重新打开授权时按原编号查回改名或失效的候选', a
   await scope(page, 'read', 'by_group', ['测试候选'])
   const grant = await finish(page)
   await maintainer.reload()
-  await button(maintainer, '设备分组').click()
+  await navigate(maintainer, '设备分组')
   await row(maintainer, '测试候选').getByRole('button', { name: '编辑' }).click()
   await dialog(maintainer).getByLabel('分组名称', { exact: true }).fill('改名后候选')
   await button(maintainer, '保存分组').click()

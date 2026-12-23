@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto'
 import { test, expect, type Page } from '@playwright/test'
-import { button, field, heading } from '../e2e/ui'
+import { button, field, heading, navigate } from '../e2e/ui'
 import { dialog, enter, prefix, result, row } from './controls'
 
 async function done(page: Page) {
@@ -18,7 +18,7 @@ test('T01 · 同名子类型按路径定位，清空搜索恢复展开和选择'
   const child = '温度' + id
   await enter(page)
   const response = page.waitForResponse(r => r.url().endsWith(prefix + 'types/list'))
-  await button(page, '设备类型').click()
+  await navigate(page, '设备类型')
   if ((await (await response).json()).total === '0') {
     await test.step('空树显示建根提示', async () => {
       await expect(page.getByText('暂无类型，请新建根类型。')).toBeVisible()
@@ -60,7 +60,7 @@ test('F01～F18 · 类型建档、型号编辑与纠错、启用、细分和历�
   })
   await enter(page)
   await test.step('创建独立根，键盘定位后返回', async () => {
-    await button(page, '设备类型').click()
+    await navigate(page, '设备类型')
     await button(page, '新建根类型').click()
     await field(page, '类型名称').fill(root)
     await button(page, '确认创建').click()
@@ -77,7 +77,7 @@ test('F01～F18 · 类型建档、型号编辑与纠错、启用、细分和历�
     await expect(node).toHaveAttribute('aria-selected', 'true')
   })
   await test.step('选择末级，返回保留草稿，创建待启用型号', async () => {
-    await button(page, '设备型号').click()
+    await navigate(page, '设备型号')
     await button(page, '新建型号').click()
     await dialog(page).getByLabel('搜索类型路径').fill(root)
     await dialog(page).getByRole('radio', { name: root, exact: true }).check()
@@ -150,7 +150,7 @@ test('F01～F18 · 类型建档、型号编辑与纠错、启用、细分和历�
     await fits(page)
   })
   await test.step('T08 细分先批量分配两款，再单独改派其中一款', async () => {
-    await button(page, '设备类型').click()
+    await navigate(page, '设备类型')
     await button(page, '细分类型').click()
     await field(page, '子类型名称').fill('铂电阻')
     await button(page, '添加子节点').click()
@@ -175,7 +175,7 @@ test('F01～F18 · 类型建档、型号编辑与纠错、启用、细分和历�
     await fits(page)
   })
   await test.step('回到原列表并核对分类与身份历史', async () => {
-    await button(page, '设备型号').click()
+    await navigate(page, '设备型号')
     await expect(field(page, '型号关键词')).toHaveValue(code)
     await row(page, code).getByRole('button', { name: '详情' }).click()
     await expect(dialog(page)).toContainText(root + ' / 铂电阻')

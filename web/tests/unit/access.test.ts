@@ -12,7 +12,7 @@ import { validReason } from '@/features/access/Review'
 import { choice, decimal, instant, localTime, standardKey, subjectKey, supported, validParameters } from '@/features/access/values'
 import { collect } from '@/features/access/Shared'
 import { customEditor, extensions, register, type Extension } from '@/app/extensions'
-import { permitted } from '@/lib/navigation'
+import { landingPath, permitted, protectedPath } from '@/lib/navigation'
 import { makeClient, routes } from '@/lib/client'
 
 const zero = instant('2026-01-01T08:00:00')!
@@ -146,7 +146,19 @@ it('CT07 N06 · 空清单不打开模块，冻结后只接受匹配的命名空�
     expect(() => register([{ ...module, anyPermissions }])).toThrow()
   }
   expect(() => register([{ ...module, editors: { 'another.x': { type: T.STRING, Component: Page } } }])).toThrow()
-  register([module])
+  const list = { id: 'list', label: '列表', anyPermissions: ['example.read'] }
+  const edit = { id: 'edit', label: '编辑', anyPermissions: ['example.create', 'example.read'] }
+  for (const sections of [[], [list], [edit, edit], [{ ...edit, id: '../list' }], [{ ...edit, anyPermissions: ['other.read'] }]]) {
+    expect(() => register([{ ...module, sections }])).toThrow()
+  }
+  register([{ ...module, sections: [list, edit] }])
+  const root = '/extensions/example'
+  expect(permitted(root + '/list', ['example.read'])).toBe(true)
+  expect(permitted(root + '/list', ['example.create'])).toBe(false)
+  expect(landingPath(root + '/list', ['example.create'])).toBe(root)
+  expect(landingPath(root + '/edit', ['example.create'])).toBe(root + '/edit')
+  expect(Object.isFrozen(extensions()[0]?.sections?.[0]?.anyPermissions)).toBe(true)
+  for (const path of ['/list/extra', '/missing', '/list/', '/%2e%2e']) expect(protectedPath(root + path)).toBe(false)
   for (const code of module.anyPermissions) expect(permitted('/extensions/example', [code])).toBe(true)
   expect(permitted('/extensions/example', [])).toBe(false)
   expect(customEditor(definition)).toBe(Page)

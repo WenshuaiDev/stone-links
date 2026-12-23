@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { Button, Panel } from '@/components/ui'
+import { AccordionItem, Button, Panel } from '@/components/ui'
 import { FormActions } from '@/components/layout'
 import { DraftGuard } from '@/features/access/Shared'
 import { deviceRoutes as routes } from '@/features/device/api'
@@ -31,10 +31,9 @@ export function CatalogSheet({ title, close, children, dirty = false, busy }: {
   title: string; close(): void; children: ReactNode; dirty?: boolean; busy?: boolean
 }) {
   const [ask, setAsk] = useState(false)
-  return <Panel title={title} drawer description="时间均为北京时间。仅显示你有权查看的数据。"
-    busy={busy} onClose={() => dirty ? setAsk(true) : close()}>
+  return <Panel title={title} drawer busy={busy} onClose={() => dirty ? setAsk(true) : close()}>
     <DraftGuard dirty={dirty} />
-    <div className="device-sheet catalog-sheet space-y-4" onInputCapture={event => {
+    <div className="device-sheet catalog-sheet d-flex flex-column gap-3" onInputCapture={event => {
       const el = event.target
       if ((el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) && el.dataset.limit) {
         // Native maxlength counts UTF-16 units. The directory counts trimmed code points.
@@ -45,10 +44,11 @@ export function CatalogSheet({ title, close, children, dirty = false, busy }: {
             : [...value].length > Number(el.dataset.limit) ? '最多填写 ' + el.dataset.limit + ' 个字符'
               : el.dataset.code && value && !/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(value) ? '请按提示填写型号编码' : ''
         el.setCustomValidity(error)
+        el.classList.toggle('is-invalid', !!error)
         el.setAttribute('aria-invalid', String(!!error))
       }
     }}>{children}</div>
-    {ask && <Panel title="放弃未保存的修改？" description="关闭后不会保留当前草稿。" onClose={() => setAsk(false)}>
+    {ask && <Panel title="放弃未保存的修改？" onClose={() => setAsk(false)}>
       <FormActions><Button variant="outline" onClick={() => setAsk(false)}>继续编辑</Button>
         <Button variant="destructive" onClick={close}>放弃修改</Button></FormActions>
     </Panel>}
@@ -62,10 +62,11 @@ function text(key: string, value: string) {
 }
 
 export function Changes({ items }: { items: Difference[] }) {
-  return <ul className="catalog-changes space-y-2">{items.map((item, i) =>
-    <li key={i} className="rounded-lg bg-muted/60 p-3">
+  if (!items.length) return null
+  return <ul className="list-group catalog-changes">{items.map((item, i) =>
+    <li key={i} className="list-group-item">
       <strong>{names[item.field] ?? item.field}</strong>
-      <p>{text(item.field, item.before)} → {text(item.field, item.after)}</p>
+      <p className="mb-0">{text(item.field, item.before)} → {text(item.field, item.after)}</p>
     </li>)}</ul>
 }
 
@@ -75,12 +76,15 @@ function AssignedModels({ rows }: { rows: CatalogPreview['assignments'] }) {
   const filtered = destination ? rows.filter(x => x.childKey === destination) : rows
   const offset = (paging.page - 1) * paging.pageSize
   return <>
-    <label>按新路径查看型号<select value={destination} onChange={e => { select(e.target.value); page(firstPage) }}>
-      <option value="">全部路径</option>
-      {[...new Map(rows.map(x => [x.childKey, x.after]))].map(([key, name]) => <option key={key} value={key}>{name}</option>)}
-    </select></label>
-    <ul className="device-rows catalog-scroll">{filtered.slice(offset, offset + paging.pageSize).map(row =>
-      <li key={row.modelId}><strong>{row.code} · {row.name} · {statuses[row.status]}</strong>
+    <label className="d-block">
+      <span className="form-label">按新路径查看型号</span>
+      <select className="form-select" value={destination} onChange={e => { select(e.target.value); page(firstPage) }}>
+        <option value="">全部路径</option>
+        {[...new Map(rows.map(x => [x.childKey, x.after]))].map(([key, name]) => <option key={key} value={key}>{name}</option>)}
+      </select>
+    </label>
+    <ul className="list-group list-group-flush device-rows catalog-scroll">{filtered.slice(offset, offset + paging.pageSize).map(row =>
+      <li className="list-group-item" key={row.modelId}><strong>{row.code} · {row.name} · {statuses[row.status]}</strong>
         <p>{row.before} → {row.after}</p>
         {row.affectedDevices !== undefined && <span>影响 {String(row.affectedDevices)} 台可见设备</span>}
       </li>)}</ul>
@@ -104,26 +108,35 @@ export function Review({ value: p, submit, back, blocked, destructive, existing 
   if (p.unassigned !== undefined) stats.push(['未分配型号', String(p.unassigned)])
   return <>
     <h3>{p.summary}</h3>
-    {p.warnings.map(w => <p key={w} className="note">{w}</p>)}
+    {p.warnings.map(w => <p key={w} className="alert alert-warning">{w}</p>)}
     <Changes items={p.changes} />
     {!!stats.length && <Details rows={stats} />}
     {!!p.assignments.length && <AssignedModels rows={p.assignments} />}
     {p.duplicateModel && <>
       <h3>型号疑似重复</h3>
-      <ul className="device-rows catalog-scroll">{p.matchingModels.map(x => <li key={x.modelId}>
+      <ul className="list-group list-group-flush device-rows catalog-scroll">{p.matchingModels.map(x => <li className="list-group-item" key={x.modelId}>
         <strong>{x.code} · {x.name} · {statuses[x.status]}</strong><p>{x.manufacturer} · {x.vendorModel} · {x.hardwareVersion || '未填版本'}</p>
         <p>{path(x.effectiveType!.pathNames)}</p>
         {existing && <Button variant="link" onClick={() => existing(x.modelId)}>查看已有型号</Button>}
       </li>)}</ul>
-      <label className="choice"><input type="checkbox" checked={model} onChange={e => setModel(e.target.checked)} />已核对同厂同款，仍需继续</label>
+      <label className="form-check mb-0">
+        <input className="form-check-input" type="checkbox" checked={model} onChange={e => setModel(e.target.checked)} />
+        <span className="form-check-label">已核对同厂同款，仍需继续</span>
+      </label>
     </>}
     {p.duplicateDevice && <>
       <h3>设备疑似重复</h3>
-      <ul>{p.matchingDevices.map(row => <li key={row.deviceId}>{row.deviceCode} · {row.name}</li>)}</ul>
-      <label className="choice"><input type="checkbox" checked={device} onChange={e => setDevice(e.target.checked)} />已核对实物重复风险</label>
+      <ul className="list-group list-group-flush">{p.matchingDevices.map(row => <li className="list-group-item" key={row.deviceId}>{row.deviceCode} · {row.name}</li>)}</ul>
+      <label className="form-check mb-0">
+        <input className="form-check-input" type="checkbox" checked={device} onChange={e => setDevice(e.target.checked)} />
+        <span className="form-check-label">已核对实物重复风险</span>
+      </label>
     </>}
-    {p.confirmRestore && <label className="choice"><input type="checkbox" checked={restore} onChange={e => setRestore(e.target.checked)} />确认恢复可用</label>}
-    <p className="hint" role="status">{expired ? '预览已过期，请返回重新预览。' : '确认有效至 ' + time(p.expiresAt)}</p>
+    {p.confirmRestore && <label className="form-check mb-0">
+      <input className="form-check-input" type="checkbox" checked={restore} onChange={e => setRestore(e.target.checked)} />
+      <span className="form-check-label">确认恢复可用</span>
+    </label>}
+    <p className={expired ? 'alert alert-warning' : 'text-secondary'} role="status">{expired ? '预览已过期，请返回重新预览。' : '确认有效至北京时间 ' + time(p.expiresAt)}</p>
     <FormActions>
       <Button disabled={blocked} variant="outline" onClick={back}>返回修改</Button>
       <Button variant={destructive ? 'destructive' : 'default'} disabled={blocked || expired || (p.duplicateModel && !model) ||
@@ -133,18 +146,18 @@ export function Review({ value: p, submit, back, blocked, destructive, existing 
 }
 
 export function Done({ receipt, close, children }: { receipt: Receipt; close(): void; children?: ReactNode }) {
-  return <><p role="status">操作已完成</p><Codes receipt={receipt} />{children}
+  return <><p className="alert alert-success" role="status">操作已完成</p><Codes receipt={receipt} />{children}
     <FormActions><Button onClick={close}>完成</Button></FormActions></>
 }
 
 export function Totals({ title, counts, show }: { title: string; counts: CatalogTotals; show(): void }) {
   const devices = title.includes('设备')
-  return <section className="rounded-lg border px-4 pt-1 pb-4">
-    <div className="toolbar">
-      <h3>{title} · {String(counts.total)}</h3>
+  return <section className="card card-sm">
+    <div className="card-header justify-content-between gap-2 flex-wrap">
+      <h3 className="card-title">{title} · {String(counts.total)}</h3>
       <Button variant="link" size="sm" onClick={show}>查看{title}</Button>
     </div>
-    <p className="device-counts">
+    <p className="card-body d-flex gap-2 flex-wrap align-items-center mb-0">
       <StatusCounts counts={counts} devices={devices} />
       {devices && <span>未关联型号 {String(counts.unlinked)}</span>}
     </p>
@@ -157,16 +170,22 @@ export function TypeSelect({ value, change, leaf = true, exclude, title = '末�
   const [input, set] = useState('')
   const [paging, page] = useState(firstPage)
   const q = useRead(routes.listDeviceTypes, { ...paging, selectableOnly: !all, leafOnly: leaf, pathQuery: input.trim() || undefined })
-  return <fieldset className="space-y-2">
-    <legend>{title}</legend>
-    <label>搜索类型路径<input type="search" value={input} placeholder="使用 / 分隔层级" onChange={e => { set(e.target.value); page(firstPage) }} /></label>
-    {value && <p className="note">已选 {path(value.pathNames)} <Button variant="link" onClick={() => change()}>清除</Button></p>}
+  return <fieldset className="d-flex flex-column gap-2">
+    <legend className="form-label">{title}</legend>
+    <label className="d-block">
+      <span className="form-label">搜索类型路径</span>
+      <input className="form-control" type="search" value={input} placeholder="使用 / 分隔层级" onChange={e => { set(e.target.value); page(firstPage) }} />
+    </label>
+    {value && <div className="d-flex align-items-center gap-2">已选 {path(value.pathNames)} <Button variant="link" onClick={() => change()}>清除</Button></div>}
     <Result query={q}>{data => <>
-      <div className="catalog-choice">{data.items.map(row =>
-        <label className="choice" key={row.typeId}><input type="radio" name="catalog-type" checked={(value?.typeId ?? selectedId) === row.typeId}
-          disabled={!!exclude && (row.pathIds.includes(exclude) || !row.allowedActions.includes('device.type.create') && row.leaf && row.allowedActions.includes('device.type.split'))}
-          onChange={() => change(row)} /><span>{path(row.pathNames)}</span></label>)}</div>
-      {!data.items.length && <p className="hint">没有可选类型，请调整搜索条件或联系分类管理员。</p>}
+      <div className="list-group list-group-sm list-group-selectable catalog-scroll">{data.items.map(row =>
+        <label key={row.typeId} className="list-group-item list-group-item-action d-flex gap-2">
+          <input className="form-check-input list-group-selectable-check flex-shrink-0" type="radio" name="catalog-type" checked={(value?.typeId ?? selectedId) === row.typeId}
+            disabled={!!exclude && (row.pathIds.includes(exclude) || !row.allowedActions.includes('device.type.create') && row.leaf && row.allowedActions.includes('device.type.split'))}
+            onChange={() => change(row)} />
+          <span className="form-check-label">{path(row.pathNames)}</span>
+        </label>)}</div>
+      {!data.items.length && <p className="text-secondary">没有可选类型</p>}
       <Pager {...paging} total={data.total} change={patch => page({ ...paging, ...patch })} />
     </>}</Result>
   </fieldset>
@@ -180,18 +199,18 @@ export function History({ id, model = false }: { id: string; model?: boolean }) 
   const types = useRead(routes.listTypeEvents, { ...fields, typeId: id }, !model)
   const models = useRead(routes.listModelEvents, { ...fields, modelId: id }, model)
   const list = (data: { items: Event[]; total: bigint }) => <>
-    {!data.items.length && <p className="hint">暂无匹配历史。</p>}
-    <ul className="device-rows">{data.items.map(e => <li key={e.eventId}>
+    {!data.items.length && <p className="text-secondary">暂无匹配历史。</p>}
+    <ul className="list-group list-group-flush device-rows">{data.items.map(e => <li className="list-group-item" key={e.eventId}>
       <strong>{actions[e.eventType] || e.eventType} · {time(e.occurredAt)}</strong>
       <p>{e.actor?.displayName || '操作人已隐藏'} · 版本 {String(e.version)}</p>
       {e.reason && <p>事由　{e.reason}</p>}
       <Changes items={e.changes} />
-      <details><summary>核对编号</summary><p>请求编号 {e.requestId}</p><p>操作编号 {e.operationId}</p>
-        {e.batchId && <p>批次 {e.batchId}　项号 {e.itemId}</p>}</details>
+      <AccordionItem title="核对编号"><p>请求编号 {e.requestId}</p><p>操作编号 {e.operationId}</p>
+        {e.batchId && <p>批次 {e.batchId}　项号 {e.itemId}</p>}</AccordionItem>
     </li>)}</ul>
     <Pager {...range} total={data.total} change={patch => set({ ...range, ...patch })} />
   </>
-  return <section className="space-y-3 border-t pt-4">
+  return <section className="d-flex flex-column gap-3 border-top pt-3">
     <h3>变更记录</h3>
     <form className="catalog-pair" onSubmit={e => {
       e.preventDefault()
@@ -199,14 +218,19 @@ export function History({ id, model = false }: { id: string; model?: boolean }) 
       if (from && until && from.seconds >= until.seconds) { flag(true); return }
       flag(false); set({ ...draft, page: 1, pageSize: range.pageSize })
     }}>
-      <label>动作<select value={draft.action} onChange={e => edit({ ...draft, action: e.target.value })}>
-        <option value="">全部动作</option>{Object.entries(actions).filter(([k]) => model ? !['MOVE', 'SPLIT'].includes(k) : !['FIRST_USE', 'CORRECT', 'CLASSIFY'].includes(k))
-          .map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select></label>
-      {(['from', 'until'] as const).map(k => <label key={k}>{k === 'from' ? '开始（含）' : '截止（不含）'}
-        <input type="datetime-local" value={draft[k]} aria-invalid={invalid} onChange={e => edit({ ...draft, [k]: e.target.value })} /></label>)}
+      <label className="d-block">
+        <span className="form-label">动作</span>
+        <select className="form-select" value={draft.action} onChange={e => edit({ ...draft, action: e.target.value })}>
+          <option value="">全部动作</option>{Object.entries(actions).filter(([k]) => model ? !['MOVE', 'SPLIT'].includes(k) : !['FIRST_USE', 'CORRECT', 'CLASSIFY'].includes(k))
+            .map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select>
+      </label>
+      {(['from', 'until'] as const).map(k => <label key={k} className="d-block">
+        <span className="form-label">{k === 'from' ? '开始（含）' : '截止（不含）'} · 北京时间</span>
+        <input className={invalid ? 'form-control is-invalid' : 'form-control'} type="datetime-local" value={draft[k]} aria-invalid={invalid} onChange={e => edit({ ...draft, [k]: e.target.value })} />
+      </label>)}
       <Button type="submit" variant="outline">筛选历史</Button>
     </form>
-    {invalid && <p role="alert">截止时间须晚于开始时间。</p>}
+    {invalid && <p role="alert" className="alert alert-danger">截止时间须晚于开始时间。</p>}
     {model ? <Result query={models}>{list}</Result> : <Result query={types}>{list}</Result>}
   </section>
 }

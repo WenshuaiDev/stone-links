@@ -1,5 +1,6 @@
-import { useRef, useState } from 'react'
-import { Box, ClipboardCheck, FolderOpen, Network, RadioTower } from 'lucide-react'
+import { useRef, useState, type ReactNode } from 'react'
+import { useNavigate } from '@tanstack/react-router'
+import { IconClipboardCheck } from '@tabler/icons-react'
 import type { Extension } from '@/app/extensions'
 import { listMemory, usePrivateSession } from '@/app/session'
 import { PageHeader } from '@/components/layout'
@@ -31,17 +32,21 @@ function Workflow({ dialog }: { dialog: Dialog }) {
   }
 }
 
-function Page() {
+const sections = [
+  { id: 'items', label: '设备台账', anyPermissions: [grants.read] },
+  { id: 'groups', label: '设备分组', anyPermissions: [grants.groups, grants.addGroup] },
+  { id: 'types', label: '设备类型', anyPermissions: [grants.types] },
+  { id: 'models', label: '设备型号', anyPermissions: [grants.models] },
+]
+
+function Page({ section }: { section?: string }) {
   const { permissions, epoch } = usePrivateSession()
-  const ledger = permissions.includes(grants.read)
-  const groups = permissions.includes(grants.groups) || permissions.includes(grants.addGroup)
-  const types = permissions.includes(grants.types)
-  const models = permissions.includes(grants.models)
-  const [tab, setTab] = useState(ledger ? 'items' : groups ? 'groups' : types ? 'types' : 'models')
+  const navigate = useNavigate()
+  const active = sections.find(s => (!section || section === s.id) && s.anyPermissions.some(code => permissions.includes(code)))
   const onDevices = (filter: Parameters<typeof catalogFilter>[0]) => {
-    if (!ledger) return
+    if (!permissions.includes(grants.read)) return
     listMemory.set('device.ledger.' + epoch, catalogFilter(filter))
-    setTab('items')
+    void navigate({ to: '/extensions/$module/$section', params: { module: 'device', section: 'items' } })
   }
   const [dialog, set] = useState<Dialog>()
   const [step, advance] = useState(0)
@@ -58,25 +63,23 @@ function Page() {
     advance(v => v + 1)
     set(next)
   }
+  if (!active) return null
+  const renderHeader = (actions?: ReactNode) => <PageHeader title={active.label}>
+    <Button variant="outline" className="operation-check" aria-label="操作核对" title="操作核对" onClick={() => open({ kind: 'check' })}>
+      <IconClipboardCheck className="icon" /><span className="d-none d-sm-inline">操作核对</span>
+    </Button>
+    {actions}
+  </PageHeader>
   return <Workspace.Provider value={{ open, close: () => set(undefined), restore: () => {
     if (!document.querySelector('.device-sheet')) focus.current()
   }, record, recent }}>
-    <PageHeader title="设备管理" description="设备台账、分组与型号目录 · 时间均为北京时间">
-      <Button variant="outline" onClick={() => open({ kind: 'check' })}><ClipboardCheck />操作核对</Button>
-    </PageHeader>
-    <div className="device-page space-y-4" onClickCapture={e => {
+    <div className="device-page d-flex flex-column gap-3" onClickCapture={e => {
       if (e.target instanceof Element) e.target.closest('button')?.focus({ preventScroll: true })
     }}>
-      {[groups, ledger, types, models].filter(Boolean).length > 1 && <nav className="section-tabs" aria-label="设备页面">
-        {ledger && <Button variant="ghost" aria-pressed={tab === 'items'} onClick={() => setTab('items')}><RadioTower />设备台账</Button>}
-        {groups && <Button variant="ghost" aria-pressed={tab === 'groups'} onClick={() => setTab('groups')}><FolderOpen />设备分组</Button>}
-        {types && <Button variant="ghost" aria-pressed={tab === 'types'} onClick={() => setTab('types')}><Network />设备类型</Button>}
-        {models && <Button variant="ghost" aria-pressed={tab === 'models'} onClick={() => setTab('models')}><Box />设备型号</Button>}
-      </nav>}
-      {ledger && tab === 'items' && <Ledger suspend={dialog?.kind === 'batch' || dialog?.kind === 'link' || dialog?.kind === 'check'} />}
-      {groups && tab === 'groups' && <Groups />}
-      {types && tab === 'types' && <Types onDevices={onDevices} />}
-      {models && tab === 'models' && <Models onDevices={onDevices} />}
+      {active.id === 'items' && <Ledger renderHeader={renderHeader} suspend={dialog?.kind === 'batch' || dialog?.kind === 'link' || dialog?.kind === 'check'} />}
+      {active.id === 'groups' && <Groups renderHeader={renderHeader} />}
+      {active.id === 'types' && <>{renderHeader()}<Types onDevices={onDevices} /></>}
+      {active.id === 'models' && <Models renderHeader={renderHeader} onDevices={onDevices} />}
       {dialog && <Workflow key={step} dialog={dialog} />}
     </div>
   </Workspace.Provider>
@@ -84,5 +87,5 @@ function Page() {
 
 export const deviceModule: Extension = {
   namespace: 'device', label: '设备管理', Page,
-  anyPermissions: [grants.read, grants.groups, grants.addGroup, grants.types, grants.models],
+  sections, anyPermissions: sections.flatMap(s => s.anyPermissions),
 }

@@ -52,15 +52,19 @@ export function ModelBatch({ rows, action, close, saved }: {
     {run.pending ? <Progress task={run} /> : run.batch && !run.error ? <>
       <Results initial={run.batch} />
       <FormActions><Button onClick={saved}>完成</Button></FormActions>
-    </> : run.batch || run.unknown ? <p className="note">请求中断，请先核对办理结果。</p> : preview ? <>
+    </> : run.batch || run.unknown ? <p className="alert alert-warning">请求中断，请先核对办理结果。</p> : preview ? <>
       <h3>{preview.summary}，失败 {preview.counts!.failed}，跳过 {preview.counts!.skipped}</h3>
-      {preview.warnings.map(w => <p className="note" key={w}>{w}</p>)}
+      {preview.warnings.map(w => <p className="alert alert-warning" key={w}>{w}</p>)}
       {reason && <p>事由　{reason}</p>}
-      {!!preview.counts!.failed && <label className="choice"><input type="checkbox" checked={failed}
-        onChange={e => { filter(e.target.checked); page(firstPage) }} />只看失败项</label>}
-      <ul className="device-rows catalog-scroll">{items.slice(offset, offset + paging.pageSize).map(r => {
+      {!!preview.counts!.failed && <label className="form-check mb-0">
+        <input className="form-check-input" type="checkbox" checked={failed}
+          onChange={e => { filter(e.target.checked); page(firstPage) }} />
+        <span className="form-check-label">只看失败项</span>
+      </label>}
+      <ul className="list-group list-group-flush device-rows catalog-scroll">{items.slice(offset, offset + paging.pageSize).map(r => {
         const row = rows.find(x => x.modelId === r.modelId)!
-        return <li key={r.itemId} data-failed={r.result === 'FAILED'}>
+        return <li key={r.itemId} data-failed={r.result === 'FAILED'}
+          className={r.result === 'FAILED' ? 'list-group-item list-group-item-danger' : 'list-group-item'}>
           <strong>第 {r.position} 项 · {outcomes[r.result]} · {statuses[row.status]}</strong>
           <p>{row.code} · {row.name}</p>
           {r.message && <p>{r.message}</p>}
@@ -69,19 +73,25 @@ export function ModelBatch({ rows, action, close, saved }: {
         </li>
       })}</ul>
       <Pager {...paging} total={BigInt(items.length)} change={patch => page({ ...paging, ...patch })} />
-      {restoration && <label className="choice"><input type="checkbox" checked={restore} onChange={e => confirm(e.target.checked)} />确认调类后恢复可用</label>}
-      <p role="status">{expired ? '预览已过期，请返回重新预览。' : '确认有效至 ' + time(preview.expiresAt)}</p>
+      {restoration && <label className="form-check mb-0">
+        <input className="form-check-input" type="checkbox" checked={restore} onChange={e => confirm(e.target.checked)} />
+        <span className="form-check-label">确认调类后恢复可用</span>
+      </label>}
+      <p role="status" className={expired ? 'alert alert-warning' : 'text-secondary'}>{expired ? '预览已过期，请返回重新预览。' : '确认有效至北京时间 ' + time(preview.expiresAt)}</p>
       <FormActions>
         <Button disabled={blocked} variant="outline" onClick={() => show(undefined)}>返回修改</Button>
         <Button disabled={blocked || expired || restoration && !restore || !preview.counts!.ready} onClick={submit}>确认提交</Button>
       </FormActions>
-    </> : <form className="space-y-4" onSubmit={e => { e.preventDefault(); check() }}>
+    </> : <form className="d-flex flex-column gap-3" onSubmit={e => { e.preventDefault(); check() }}>
       <p>已选 {rows.length} 个型号</p>
-      <ul className="device-rows catalog-scroll">{rows.map(x => <li key={x.modelId}>
+      <ul className="list-group list-group-flush device-rows catalog-scroll">{rows.map(x => <li className="list-group-item" key={x.modelId}>
         <strong>{x.code} · {x.name} · {statuses[x.status]}</strong><p>{path(x.effectiveType!.pathNames)}</p>
       </li>)}</ul>
       {action === 'classify' && <TypeSelect title="调整到可用末级类型" value={type} change={select} />}
-      {action !== 'enable' && <label>事由<input required data-limit={256} value={reason} onChange={e => explain(e.target.value)} /></label>}
+      {action !== 'enable' && <label className="d-block">
+        <span className="form-label required">事由</span>
+        <input className="form-control" required data-limit={256} value={reason} onChange={e => explain(e.target.value)} />
+      </label>}
       <FormActions><Button type="submit" disabled={blocked || action === 'classify' && !type}>预览变更</Button></FormActions>
     </form>}
   </CatalogSheet>

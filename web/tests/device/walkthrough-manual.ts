@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
 import { expect, type Browser } from '@playwright/test'
-import { button, device as newPage, heading } from '../e2e/ui'
+import { button, device as newPage, heading, nav } from '../e2e/ui'
 import { record } from '../isolated'
 import { enter, prefix, row, rows } from './controls'
 
@@ -19,7 +19,7 @@ export async function downloadHistory(browser: Browser) {
     expect(Number(catalog.total)).toBe(3)
     await expect(rows(page)).toHaveCount(3)
     for (const code of ['VW-800', 'RS-20', 'MC-3200']) await expect(row(page, code)).toBeVisible()
-    await expect(button(page, '设备台账')).toHaveCount(0)
+    await expect(nav(page, '设备台账')).toHaveCount(0)
     await expect(heading(page, '设备列表')).toHaveCount(0)
     expect(JSON.stringify(catalog)).not.toMatch(/"devices"|"deviceCount"|"deviceId"/)
 

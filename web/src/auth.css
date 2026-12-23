@@ -21,20 +21,9 @@
     opacity: .12;
   }
   .access-page .brand { justify-self: center; max-width: 100%; font-size: 20px; }
-  .access-card { padding: clamp(20px, 5vw, 32px); }
-  .access-card h1 { text-align: center; }
-  .access-card button[type="submit"] { margin-top: 4px; }
-  .access-footer {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 4px;
-    color: var(--color-muted-foreground);
-  }
-  .access-footer a { display: inline-flex; align-items: center; min-height: var(--touch-target); }
+  .access-card { width: 100%; }
+  .access-page > p a { display: inline-flex; align-items: center; min-height: var(--touch-target); }
   @media (height < 560px) {
     .access-page { gap: 12px; padding-block: 12px; }
-    .access-card { --form-gap: 12px; padding-block: 16px; }
   }
 }

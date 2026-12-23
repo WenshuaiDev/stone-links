@@ -1,3 +1,5 @@
+export { ProgressBar } from './progress'
 export { Button } from './button'
 export { Panel } from './dialog'
 export { StateTag } from './state-tag'
+export { AccordionItem } from './accordion'

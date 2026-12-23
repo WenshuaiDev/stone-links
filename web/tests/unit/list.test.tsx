@@ -36,8 +36,8 @@ const fields: ListField<Item>[] = [
 ]
 
 function Sample({ canEdit = true, records = rows }: { canEdit?: boolean; records?: Item[] }) {
-  return <section>
-    <div className="table-title"><h2>记录列表</h2></div>
+  return <section className="card">
+    <div className="card-header"><h2 className="card-title">记录列表</h2></div>
     <DataList label="记录列表" fields={canEdit ? fields : fields.slice(0, 3)}
       records={records} recordKey={r => r.id}
       selection={canEdit ? r => <input aria-label={'选择 ' + r.id} type="checkbox" /> : undefined}

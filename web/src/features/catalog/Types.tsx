@@ -1,8 +1,8 @@
 import { useRef, useState, type KeyboardEvent } from 'react'
-import { ChevronDown, ChevronRight, FolderTree, Plus } from 'lucide-react'
+import { IconChevronDown, IconChevronRight, IconFolder, IconHierarchy, IconPlus, IconSearch } from '@tabler/icons-react'
 import { api, useCan, useListDraft } from '@/app/session'
 import { Button, StateTag } from '@/components/ui'
-import { FormActions, PageHeader } from '@/components/layout'
+import { FormActions } from '@/components/layout'
 import { deviceRoutes as routes } from '@/features/device/api'
 import { Details, firstPage, Pager, refreshRecords, Result, time, useRead, useTask } from '@/features/device/shared'
 import { TypeField, type CatalogPreview, type DeviceType, type GetDeviceTypeResponse } from '@/gen/device/v1/catalog_pb'
@@ -29,18 +29,19 @@ function Branch(props: BranchProps) {
   const query = useRead(routes.listDeviceTypes, { parentId: parent, ...paging })
   const canCreate = useCan('device.type.create')
   return <Result query={query}>{data => <>
-    {!data.total && <p className="hint">{canCreate ? '暂无类型，请新建根类型。' : '暂无类型，请联系分类管理员。'}</p>}
+    {!data.total && <p className="text-secondary">{canCreate ? '暂无类型，请新建根类型。' : '暂无类型，请联系分类管理员。'}</p>}
     {data.items.map(x => {
       const expanded = open.includes(x.typeId)
-      return <div key={x.typeId} role="none">
+      const Icon = x.leaf ? IconFolder : expanded ? IconChevronDown : IconChevronRight
+      return <div key={x.typeId} className="nav-item" role="none">
         <button type="button" role="treeitem" aria-level={depth} aria-expanded={x.leaf ? undefined : expanded}
           aria-selected={x.typeId === selected} data-node={x.typeId} data-parent={x.parentId}
-          style={{ paddingLeft: Math.min(6 + (depth - 1) * 12, 104) }}
+          className={'nav-link text-start w-100 gap-2' + (x.typeId === selected ? ' active' : '')}
           onClick={() => { select(x.typeId); if (!x.leaf) expand(x.typeId) }}>
-          {x.leaf ? <FolderTree /> : expanded ? <ChevronDown /> : <ChevronRight />}
-          <span>{x.name}{!x.available && <small> · {x.enabled ? '上级已停用' : '已停用'}</small>}</span>
+          <Icon className="icon flex-shrink-0" aria-hidden />
+          <span>{x.name}{!x.available && <span className="badge bg-red-lt ms-1">{x.enabled ? '上级已停用' : '已停用'}</span>}</span>
         </button>
-        {expanded && !x.leaf && <div role="group"><Branch {...props} parent={x.typeId} depth={depth + 1} /></div>}
+        {expanded && !x.leaf && <div className="nav" role="group"><Branch {...props} parent={x.typeId} depth={depth + 1} /></div>}
       </div>
     })}
     {(data.total > 20n || paging.page > 1) && <Pager {...paging} total={data.total} change={v => page({ ...paging, ...v })} />}
@@ -52,8 +53,8 @@ function Search({ query, selected, select }: { query: string; selected?: string;
   const [located, locate] = useState<DeviceType>()
   const hits = useRead(routes.listDeviceTypes, { ...paging, pathQuery: query })
   return <Result query={hits}>{data => <>
-    {!data.items.length && <p className="hint">没有匹配的路径，请调整关键词。</p>}
-    {located && <div className="catalog-tree" role="tree" aria-label="已定位的类型路径" onKeyDown={e => {
+    {!data.items.length && <p className="text-secondary">没有匹配的路径</p>}
+    {located && <div className="nav nav-vertical nav-pills catalog-tree" role="tree" aria-label="已定位的类型路径" onKeyDown={e => {
       if (!(e.target instanceof HTMLButtonElement)) return
       const nodes = Array.from(e.currentTarget.querySelectorAll<HTMLButtonElement>('[role="treeitem"]'))
       const i = nodes.indexOf(e.target)
@@ -67,10 +68,12 @@ function Search({ query, selected, select }: { query: string; selected?: string;
       e.preventDefault()
     }}>{located.pathIds.map((id, index) => <button type="button" key={id} role="treeitem" aria-level={index + 1}
       aria-expanded={id === located.typeId ? undefined : true} aria-selected={selected === id}
+      className={'nav-link text-start gap-2' + (id === selected ? ' active' : '')}
       style={{ paddingLeft: Math.min(6 + index * 12, 104) }} onClick={() => select(id)}>
-      {id === located.typeId ? <FolderTree /> : <ChevronDown />}<span>{located.pathNames[index]}</span>
+      {id === located.typeId ? <IconFolder className="icon flex-shrink-0" aria-hidden /> : <IconChevronDown className="icon flex-shrink-0" aria-hidden />}
+      <span>{located.pathNames[index]}</span>
     </button>)}</div>}
-    <ul className="device-rows">{data.items.map(row => <li key={row.typeId}>
+    <ul className="list-group list-group-flush device-rows">{data.items.map(row => <li className="list-group-item" key={row.typeId}>
       <Button variant="link" onClick={() => { locate(row); select(row.typeId) }}>{path(row.pathNames)}</Button>
     </li>)}</ul>
     <Pager {...paging} total={data.total} change={v => page({ ...paging, ...v })} />
@@ -81,7 +84,7 @@ function MatchingModels({ typeId, includeDescendants, manufacturer }: { typeId: 
   const [paging, page] = useState(firstPage)
   const q = useRead(routes.listDeviceModels, { ...paging, typeId, includeDescendants, manufacturer })
   return <Result query={q}>{data => <>
-    <ul className="device-rows">{data.items.map(m => <li key={m.modelId}>
+    <ul className="list-group list-group-flush device-rows">{data.items.map(m => <li className="list-group-item" key={m.modelId}>
       <strong>{m.code} · {m.name} · {statuses[m.status]}</strong>
       <p>{path(m.effectiveType!.pathNames)}</p>
       <span>{[m.manufacturer, m.vendorModel, m.hardwareVersion].filter(Boolean).join(' · ') || '身份资料待补充'}</span>
@@ -99,36 +102,47 @@ function TypeInfo({ info, edit, onDevices, locate, descendants, toggle, maker, f
   const [models, showModels] = useState(false)
   const makers = [...new Set([...(info.devices?.manufacturers ?? []), ...(info.models?.manufacturers ?? []), maker].filter(Boolean))]
   return <>
-    <nav className="device-tools catalog-path" aria-label="当前类型路径">{x.pathIds.map((id, i) =>
-      id === x.typeId ? <strong key={id}>{x.name}</strong> : <span key={id}><Button variant="link" size="sm"
-        onClick={() => locate(id)}>{x.pathNames[i]}</Button> / </span>)}</nav>
-    <div className="device-tools">{(Object.keys(actions) as Action[]).map(key =>
-      x.allowedActions.includes('device.type.' + key) && <Button key={key} size="sm"
-        variant={key === 'delete' ? 'destructive' : 'outline'} onClick={() => edit({ action: key, row: x })}>{actions[key]}</Button>)}</div>
-    <Details rows={[
-      ['设备类型', x.name], ['自身状态', <StateTag tone={x.enabled ? 'green' : 'red'}>{x.enabled ? '已启用' : '已停用'}</StateTag>],
-      ['实际可用', x.available ? '可用' : x.enabled ? '受上级停用影响 · ' + x.pathNames[x.pathIds.indexOf(x.blockedBy!)] : '不可新增使用'],
-      ['所在层级', '第 ' + x.pathIds.length + ' 级' + (x.leaf ? ' · 末级' : '')],
-      ['排序号', String(x.sortOrder)], ['说明', x.description], ['最后更新', time(x.updatedAt)],
-    ]} />
-    {x.allowedActions.includes('device.type.split') && <p className="note">此节点已有型号。请通过细分类型分配全部型号，再创建下级。</p>}
-    {(info.devices || info.models) && <>
-      <div className="device-tools">
-        <label className="choice"><input type="checkbox" checked={descendants} onChange={e => toggle(e.target.checked)} />包含下级</label>
-        {!descendants && <span>仅本级</span>}
-        <label>筛选厂商<select value={maker} onChange={e => filter(e.target.value)}>
-          <option value="">全部厂商</option>{makers.map(m => <option key={m}>{m}</option>)}
-        </select></label>
-      </div>
-      {info.models && <Totals title="当前型号" counts={info.models} show={() => showModels(!models)} />}
-      {models && info.models && <MatchingModels key={maker + descendants} typeId={x.typeId} includeDescendants={descendants} manufacturer={maker || undefined} />}
-      {info.devices && <Totals title="可见设备" counts={info.devices} show={() => onDevices({
-        typeIds: [x.typeId], includeDescendants: descendants, manufacturers: maker ? [maker] : undefined,
-      })} />}
-      <p className="hint">型号按当前类型统计。退役设备按退役时的分类路径统计。</p>
-    </>}
-    <Button variant="outline" aria-expanded={history} onClick={() => showHistory(!history)}>类型历史</Button>
-    {history && <History id={x.typeId} />}
+    <div className="card-header flex-wrap gap-2">
+      <nav aria-label="当前类型路径">
+        <ol className="breadcrumb align-items-center">{x.pathIds.map((id, i) =>
+          id === x.typeId ? <li className="breadcrumb-item active" aria-current="page" key={id}>{x.name}</li> :
+            <li className="breadcrumb-item" key={id}><Button variant="link" className="p-0" onClick={() => locate(id)}>{x.pathNames[i]}</Button></li>)}</ol>
+      </nav>
+      <div className="btn-list ms-auto">{(Object.keys(actions) as Action[]).map(key =>
+        x.allowedActions.includes('device.type.' + key) && <Button key={key} size="sm"
+          variant={key === 'delete' ? 'destructive' : 'outline'} onClick={() => edit({ action: key, row: x })}>{actions[key]}</Button>)}</div>
+    </div>
+    <div className="card-body d-flex flex-column gap-3">
+      <Details rows={[
+        ['设备类型', x.name], ['自身状态', <StateTag tone={x.enabled ? 'green' : 'red'}>{x.enabled ? '已启用' : '已停用'}</StateTag>],
+        ['实际可用', x.available ? '可用' : x.enabled ? '受上级停用影响 · ' + x.pathNames[x.pathIds.indexOf(x.blockedBy!)] : '不可新增使用'],
+        ['所在层级', '第 ' + x.pathIds.length + ' 级' + (x.leaf ? ' · 末级' : '')],
+        ['排序号', String(x.sortOrder)], ['说明', x.description], ['最后更新', time(x.updatedAt)],
+      ]} />
+      {x.allowedActions.includes('device.type.split') && <p className="alert alert-info">已有型号，创建下级前需先细分类型并分配型号。</p>}
+      {(info.devices || info.models) && <>
+        <div className="d-flex flex-wrap align-items-center gap-3">
+          <label className="form-check mb-0">
+            <input className="form-check-input" type="checkbox" checked={descendants} onChange={e => toggle(e.target.checked)} />
+            <span className="form-check-label">包含下级</span>
+          </label>
+          <label className="d-block flex-fill min-w-0">
+            <span className="form-label visually-hidden">筛选厂商</span>
+            <select className="form-select" value={maker} onChange={e => filter(e.target.value)}>
+              <option value="">全部厂商</option>{makers.map(m => <option key={m}>{m}</option>)}
+            </select>
+          </label>
+        </div>
+        {info.models && <Totals title="当前型号" counts={info.models} show={() => showModels(!models)} />}
+        {models && info.models && <MatchingModels key={maker + descendants} typeId={x.typeId} includeDescendants={descendants} manufacturer={maker || undefined} />}
+        {info.devices && <Totals title="可见设备" counts={info.devices} show={() => onDevices({
+          typeIds: [x.typeId], includeDescendants: descendants, manufacturers: maker ? [maker] : undefined,
+        })} />}
+        {info.devices && <p className="text-secondary">退役设备按退役时的分类路径统计。</p>}
+      </>}
+      <Button className="align-self-start" variant="outline" aria-expanded={history} onClick={() => showHistory(!history)}>类型历史</Button>
+      {history && <History id={x.typeId} />}
+    </div>
   </>
 }
 
@@ -182,25 +196,30 @@ export function Types({ onDevices }: Navigate) {
     setKeyword('')
     edit(undefined)
   }
-  return <div className="catalog-wrap space-y-4">
-    <PageHeader title="设备类型" embedded>
-      {create && <Button onClick={() => edit({ action: 'create' })}><Plus />新建根类型</Button>}
-    </PageHeader>
+  return <div className="catalog-wrap">
     <div className="catalog-layout">
-      <section className="surface catalog-card space-y-3">
-        <label>搜索类型或路径<input type="search" value={keyword} placeholder="例如 传感器 / 温度"
-          onChange={e => { setKeyword(e.target.value); setHit(undefined) }} /></label>
-        <div hidden={!!query} className="catalog-tree" ref={tree} role="tree" aria-label="设备类型树" onKeyDown={keyboard}>
-          <Branch open={open} depth={1} selected={selected} select={select} expand={expand} />
+      <section className="card">
+        <div className="card-header flex-wrap gap-2">
+          <label className="input-icon catalog-search">
+            <span className="input-icon-addon"><IconSearch className="icon" aria-hidden /></span>
+            <input className="form-control" type="search" value={keyword} aria-label="搜索类型或路径" placeholder="搜索类型或路径"
+              onChange={e => { setKeyword(e.target.value); setHit(undefined) }} />
+          </label>
+          {create && <Button onClick={() => edit({ action: 'create' })}><IconPlus className="icon" aria-hidden />新建根类型</Button>}
         </div>
-        {query && <><Button variant="link" onClick={() => setKeyword('')}>清空搜索并返回类型树</Button>
-          <Search key={query} query={query} selected={hit} select={setHit} /></>}
+        <div className="card-body d-flex flex-column gap-3">
+          <div hidden={!!query} className="nav nav-vertical nav-pills catalog-tree" ref={tree} role="tree" aria-label="设备类型树" onKeyDown={keyboard}>
+            <Branch open={open} depth={1} selected={selected} select={select} expand={expand} />
+          </div>
+          {query && <><Button variant="link" onClick={() => setKeyword('')}>清空搜索并返回类型树</Button>
+            <Search key={query} query={query} selected={hit} select={setHit} /></>}
+        </div>
       </section>
-      <section className="surface catalog-card space-y-4">
+      <section className="card">
         {current ? <Detail key={current} typeId={current} onDevices={onDevices} edit={edit} locate={locate} /> :
-          <div className="hint flex min-h-48 flex-col items-center justify-center gap-3 text-center">
-            <FolderTree aria-hidden="true" size={32} strokeWidth={1.5} />
-            <p>请选择类型，查看完整路径、启停状态与变更记录。</p>
+          <div className="empty">
+            <div className="empty-icon"><IconHierarchy aria-hidden /></div>
+            <p className="empty-title">请选择设备类型</p>
           </div>}
       </section>
     </div>
@@ -274,19 +293,34 @@ function TypeEditor({ action, row, close, saved }: Edit & { close(): void; saved
     {task.feedback}
     {receipt ? <Done receipt={receipt} close={done} /> : preview ?
       <Review value={preview} blocked={blocked} back={() => show(undefined)} submit={submit} destructive={action === 'delete'} /> :
-      <form className="space-y-3" onChange={() => mark(true)} onSubmit={e => { e.preventDefault(); check() }}>
+      <form className="d-flex flex-column gap-3" onChange={() => mark(true)} onSubmit={e => { e.preventDefault(); check() }}>
         {(creating || editing) && <>
-          <label>类型名称<input required pattern="[^/]+" data-limit={64} value={name} onChange={e => setName(e.target.value)} /></label>
-          <label>类型说明<input data-limit={500} value={description} onChange={e => describe(e.target.value)} /></label>
+          <label className="d-block">
+            <span className="form-label required">类型名称</span>
+            <input className="form-control" required pattern="[^/]+" data-limit={64} value={name} onChange={e => setName(e.target.value)} />
+          </label>
+          <label className="d-block">
+            <span className="form-label">类型说明</span>
+            <input className="form-control" data-limit={500} value={description} onChange={e => describe(e.target.value)} />
+          </label>
         </>}
         {moving && <>
-          {row?.parentId && <label className="choice"><input type="checkbox" checked={root} onChange={e => setRoot(e.target.checked)} />移到根</label>}
+          {row?.parentId && <label className="form-check mb-0">
+            <input className="form-check-input" type="checkbox" checked={root} onChange={e => setRoot(e.target.checked)} />
+            <span className="form-check-label">移到根</span>
+          </label>}
           {!root && <TypeSelect title="目标父类型" leaf={false} value={parent} change={setParent} exclude={row?.typeId} />}
         </>}
-        {(creating || editing || moving) && <label>排序号<input required type="number" min={1} max={999999} value={order} onChange={e => sort(e.target.value)} /></label>}
-        {['delete', 'disable'].includes(action) && <label>事由<input required data-limit={256} value={reason} onChange={e => explain(e.target.value)} /></label>}
-        {byRoot && <Result query={roots}>{() => <p className="hint">新位置　根目录</p>}</Result>}
-        {warning && <p role="alert">{warning}</p>}
+        {(creating || editing || moving) && <label className="d-block">
+          <span className="form-label required">排序号</span>
+          <input className="form-control" required type="number" min={1} max={999999} value={order} onChange={e => sort(e.target.value)} />
+        </label>}
+        {['delete', 'disable'].includes(action) && <label className="d-block">
+          <span className="form-label required">事由</span>
+          <input className="form-control" required data-limit={256} value={reason} onChange={e => explain(e.target.value)} />
+        </label>}
+        {byRoot && <Result query={roots}>{() => moving && <p className="text-secondary">新位置　根目录</p>}</Result>}
+        {warning && <p role="alert" className="alert alert-danger">{warning}</p>}
         <FormActions><Button variant="outline" disabled={task.pending} onClick={close}>取消</Button>
           <Button type="submit" disabled={blocked || byRoot && !roots.data}>{creating ? '确认创建' : '预览变更'}</Button></FormActions>
       </form>}

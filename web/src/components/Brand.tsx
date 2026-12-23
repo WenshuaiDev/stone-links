@@ -13,7 +13,9 @@ export function configureBrand() {
   document.title = import.meta.env.VITE_SITE_TITLE?.trim() || siteName
   const color = import.meta.env.VITE_SITE_PRIMARY
   if (color && /^#[0-9a-f]{6}$/i.test(color)) {
-    document.documentElement.style.setProperty('--color-primary', color)
+    document.documentElement.style.setProperty('--tblr-primary', color)
+    const rgb = [1, 3, 5].map(i => parseInt(color.slice(i, i + 2), 16))
+    document.documentElement.style.setProperty('--tblr-primary-rgb', rgb.join(', '))
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color)
   }
 }
@@ -25,8 +27,8 @@ export function LoginBackground() {
 
 export function Brand() {
   const [src, set] = useState(mark)
-  return <div className="brand" title={siteName}>
-    <img width="32" height="32" src={src ?? '/mark.svg'} alt="" onError={() => set(undefined)} />
+  return <div className="brand d-flex align-items-center gap-2" title={siteName}>
+    <img className="navbar-brand-image" width="32" height="32" src={src ?? '/mark.svg'} alt="" onError={() => set(undefined)} />
     <div className="truncate">{siteName}</div>
   </div>
 }

@@ -10,7 +10,8 @@ export function owningRecord(el: Element | null) {
 export function captureFocus() {
   const trigger = document.activeElement instanceof HTMLElement ? document.activeElement : null
   const list = trigger?.closest<HTMLElement>('[data-list-mode]')
-  const title = list?.parentElement?.querySelector<HTMLElement>('.table-title h2')
+  const title = list?.closest('.card')?.querySelector<HTMLElement>('.card-header .card-title')
+    ?? list?.closest('main')?.querySelector<HTMLElement>('h1')
   const key = owningRecord(trigger)
   const action = trigger?.closest<HTMLElement>('[data-action]')?.dataset.action
   const label = trigger?.getAttribute('aria-label') || trigger?.textContent

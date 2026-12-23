@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import { timestampDate } from '@bufbuild/protobuf/wkt'
-import { GitBranch } from 'lucide-react'
+import { IconGitBranch } from '@tabler/icons-react'
 import { api, useCan, useIdentityKey } from '@/app/session'
 import { Problem } from '@/components/Feedback'
 import { Decision, type AccessAction, type AccessSource } from '@/gen/identity/v1/authorization_pb'
@@ -33,14 +33,14 @@ export function useOtherSources(grant?: Grant) {
 
 function Source({ source, action }: { source: AccessSource; action: AccessAction }) {
   const groups = action.groups.filter(g => g.grantId === (source.grantId ?? '') && source.groupIds.includes(g.id))
-  return <li className="space-y-1 rounded-lg bg-muted/70 p-4 text-sm leading-6">
-    <p>{source.role?.name || '角色来源'} · {source.validFrom ? dateTime(source.validFrom) : '起始时间未记录'} 至 {source.validUntil ? dateTime(source.validUntil) : '长期'}（上海时间）</p>
-    {source.grantId && <Link className="subtle-link" to="/system/grants/$id" params={{ id: source.grantId }}>授权 {source.grantId}</Link>}
-    {!groups.length && <p>{!source.groupIds.length && action.decision === Decision.ALLOW_ALL ? '范围不限，仍须满足操作限制' : '范围详情暂时无法核实'}</p>}
+  return <li className="list-group-item">
+    <div>{source.role?.name || '角色来源'} · {source.validFrom ? dateTime(source.validFrom) : '起始时间未记录'} 至 {source.validUntil ? dateTime(source.validUntil) : '长期'}（上海时间）</div>
+    {source.grantId && <Link className="link-primary" to="/system/grants/$id" params={{ id: source.grantId }}>授权 {source.grantId}</Link>}
+    {!groups.length && <div>{!source.groupIds.length && action.decision === Decision.ALLOW_ALL ? '范围不限，仍须满足操作限制' : '范围详情暂时无法核实'}</div>}
     {groups.map((group, i) => <div key={i}>
-      <p>{group.description}</p>
-      {!!group.conditions.length && <p>{group.conditions.map(describe).join(' 且 ')}</p>}
-      {!!group.dependencies.length && <p>还须满足同一授权的 {group.dependencies.join('、')}</p>}
+      <div>{group.description}</div>
+      {!!group.conditions.length && <div>{group.conditions.map(describe).join(' 且 ')}</div>}
+      {!!group.dependencies.length && <div>还须满足同一授权的 {group.dependencies.join('、')}</div>}
     </div>)}
   </li>
 }
@@ -48,12 +48,12 @@ function Source({ source, action }: { source: AccessSource; action: AccessAction
 function Matches({ code, action, except }: { code: string; action?: AccessAction; except: string }) {
   const other = action?.sources.filter(s => s.grantId !== except) ?? []
   const unknown = action && (action.decision === Decision.UNSPECIFIED || (action.decision !== Decision.DENY && !action.sources.length))
-  return <article aria-label={code} className="space-y-2 border-t pt-4">
-    <h3>{code}</h3>
-    {unknown ? <p className="note">其他有效来源暂时无法核实</p> :
-      !action || action.decision === Decision.DENY || !other.length ? <p className="hint">无其他有效来源</p> : <>
-        <ul className="space-y-2">{other.map((s, i) => <Source key={i} source={s} action={action} />)}</ul>
-        {action.limitations.map((text, i) => <p className="hint" key={i}>{text}</p>)}
+  return <article aria-label={code} className="list-group-item">
+    <h3 className="h4 mb-1">{code}</h3>
+    {unknown ? <p className="alert alert-warning">其他有效来源暂时无法核实</p> :
+      !action || action.decision === Decision.DENY || !other.length ? <div className="text-secondary">无其他有效来源</div> : <>
+        <ul className="list-group list-group-sm">{other.map((s, i) => <Source key={i} source={s} action={action} />)}</ul>
+        {action.limitations.map((text, i) => <div className="text-secondary" key={i}>{text}</div>)}
       </>}
   </article>
 }
@@ -62,19 +62,23 @@ export function OtherSources({ grant, result }: { grant: Grant; result: ReturnTy
   const simulate = useCan('identity.grant.simulate')
   const { codes, allowed, query } = result
   const access = query.data?.access
-  return <section className="box space-y-3 break-all" aria-label="其他有效来源">
-    <h2 className="flex items-center gap-2"><GitBranch size={20} className="text-primary" />其他有效来源</h2>
-    {!codes.length ? <p className="hint">本条授权没有可比较的操作。</p> :
-      !allowed ? <p className="hint">没有查看主体实际权限的资格，其他来源未知。</p> :
-      query.isFetching ? <p role="status">正在核对同一主体的其他授权…</p> :
+  return <section className="card text-break" aria-label="其他有效来源">
+    <div className="card-header">
+      <h2 className="card-title"><IconGitBranch className="icon me-2" />其他有效来源</h2>
+    </div>
+    {!codes.length ? <div className="card-body text-secondary">本条授权没有可比较的操作。</div> :
+      !allowed ? <div className="card-body text-secondary">无权查看主体实际权限，其他来源未知。</div> :
+      query.isFetching ? <div className="card-body" role="status">正在核对其他授权…</div> :
       query.isError || !grant.subject || !access?.subject || subjectKey(grant.subject) !== subjectKey(access.subject) ? <>
-        <p className="note">其他有效来源暂时无法核实</p>
+        <p className="alert alert-warning m-3">其他有效来源暂时无法核实</p>
         <Problem error={query.error} onRetry={() => query.refetch()} />
       </> : <>
-        <p className="hint">核对时刻 {dateTime(access.asOf)}（上海时间）。以下仅列出该主体同一操作的其他来源。</p>
-        <p>不同来源可能覆盖不同对象。请结合每条授权的范围和依赖，核实特定对象能否访问。
-          {simulate && <Link className="subtle-link ml-1" to="/system/grants/inspect">前往权限检查</Link>}</p>
-        {codes.map(code => <Matches key={code} code={code} action={access.actions.find(a => a.code === code)} except={grant.id} />)}
+        <div className="card-body">核对时刻 {dateTime(access.asOf)}（上海时间）。不同来源可能覆盖不同对象。
+          {simulate && <Link className="link-primary ms-1" to="/system/grants/inspect">前往权限检查</Link>}
+        </div>
+        <div className="list-group list-group-flush">
+          {codes.map(code => <Matches key={code} code={code} action={access.actions.find(a => a.code === code)} except={grant.id} />)}
+        </div>
       </>}
   </section>
 }

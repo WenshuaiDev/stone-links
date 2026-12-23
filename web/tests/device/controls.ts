@@ -10,7 +10,7 @@ export const dialog = (page: Page) => page.getByRole('dialog')
 export async function enter(page: Page, username = 'devfull') {
   await page.goto(path)
   await login(page, username, adminPassword)
-  await expect(heading(page, '设备管理')).toBeVisible()
+  await expect(page.locator('main h1')).toHaveText(/^设备(台账|分组|型号|类型)$/)
   await expect(page).toHaveURL(new RegExp(path + '$'))
 }
 

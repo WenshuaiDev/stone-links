@@ -53,13 +53,19 @@ const audit = createRoute({
   validateSearch: (s): AuditFilter => ids(s, ['clientRequestId', 'batchId']),
   component: () => <AuditDetail key={audit.useParams().id} id={audit.useParams().id} filter={audit.useSearch()} />,
 })
+function ModulePage({ module, section }: { module: string; section?: string }) {
+  const Page = extensions().find(m => m.namespace === module)?.Page
+  // Sheets belong to a single section, including when changing sections via browser history.
+  return Page ? <Page key={module + '/' + (section ?? '')} section={section} /> : <ErrorPage title="404 · 未找到页面" />
+}
+
 const extension = createRoute({
   ...parent, path: '/extensions/$module',
-  component: () => {
-    const { module } = extension.useParams()
-    const Page = extensions().find(m => m.namespace === module)?.Page
-    return Page ? <Page key={module} /> : <ErrorPage title="404 · 未找到页面" />
-  },
+  component: () => <ModulePage {...extension.useParams()} />,
+})
+const section = createRoute({
+  ...parent, path: '/extensions/$module/$section',
+  component: () => <ModulePage {...section.useParams()} />,
 })
 
 const routeTree = root.addChildren([
@@ -73,7 +79,7 @@ const routeTree = root.addChildren([
   createRoute({ ...parent, path: '/system/roles/new', component: NewRole }),
   createRoute({ ...parent, path: '/system/grants', component: () => <Grants /> }),
   createRoute({ ...parent, path: '/system/grants/inspect', component: Inspector }),
-  user, role, grant, add, edit, audits, audit, extension,
+  user, role, grant, add, edit, audits, audit, extension, section,
 ])
 
 export const router = createRouter({ routeTree, defaultPreload: false })

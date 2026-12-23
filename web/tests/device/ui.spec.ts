@@ -1,5 +1,5 @@
 import { test, expect, type Download, type Page } from '@playwright/test'
-import { adminPassword, button, device, field, heading, login, nav, screenshot } from '../e2e/ui'
+import { adminPassword, button, device, field, heading, login, nav, screenshot, navigate } from '../e2e/ui'
 import { record } from '../isolated'
 import { dialog, enter, path, prefix, preview, result, row, rows, search } from './controls'
 
@@ -38,7 +38,7 @@ async function checkOrdinaryAccess(page: Page) {
   await expect(page.locator('.entry[href="' + path + '"]')).toHaveCount(0)
   await page.goto(path)
   await expect(heading(page, '403 · 无权访问此页面')).toBeVisible()
-  await expect(nav(page, '设备管理')).toHaveCount(0)
+  await expect(button(page, '设备管理')).toHaveCount(0)
   record('device-entry', { user: 'devnone', requests: calls.join(',') })
   expect(calls).toEqual([])
 }
@@ -55,11 +55,12 @@ for (const user of ['admin', 'devread', 'devgroups', 'devcreate', 'devfull']) {
       try { await checkOrdinaryAccess(ordinary) } finally { await ordinary.close() }
     }
     await enter(page, user)
-    await expect(nav(page, '设备管理')).toBeVisible()
+    await expect(button(page, '设备管理')).toBeVisible()
     const catalog = user === 'devfull' || user === 'admin'
-    for (const label of ['设备类型', '设备型号']) await expect(button(page, label)).toHaveCount(catalog ? 1 : 0)
+    for (const label of ['设备类型', '设备型号']) await expect(nav(page, label)).toHaveCount(catalog ? 1 : 0)
     if (user === 'devcreate') {
-      await expect(heading(page, '分组目录')).toHaveCount(0)
+      await expect(heading(page, '设备分组')).toBeVisible()
+      await expect(page.getByRole('table')).toHaveCount(0)
       await button(page, '新建分组').click()
       await field(page, '分组名称').fill('浏览器建组')
       await button(page, '保存分组').click()
@@ -78,11 +79,15 @@ for (const user of ['admin', 'devread', 'devgroups', 'devcreate', 'devfull']) {
       await expect(row(page, 'CJ-001')).toBeVisible()
       if (catalog) {
         await expect(button(page, '登记设备')).toBeVisible()
-        await button(page, '设备分组').click()
+        await navigate(page, '设备分组')
         await expect(rows(page).filter({ has: page.getByText('实验室', { exact: true }) })).toBeVisible()
       } else {
-        await expect(button(page, '设备分组')).toHaveCount(0)
+        await expect(nav(page, '设备分组')).toHaveCount(0)
         await expect(button(page, '登记设备')).toHaveCount(0)
+        await page.goto(path + '/groups')
+        await expect(heading(page, '403 · 无权访问此页面')).toBeVisible()
+        await page.goto(path + '/unknown')
+        await expect(heading(page, '404 · 未找到页面')).toBeVisible()
       }
     }
     await page.goto('/')

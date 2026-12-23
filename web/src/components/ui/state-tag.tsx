@@ -1,8 +1,15 @@
 import type { ReactNode } from 'react'
 
-export function StateTag({ tone, children }: {
-  tone: 'green' | 'red' | 'blue' | 'amber' | 'gray'
-  children: ReactNode
-}) {
-  return <span className="tag" data-tone={tone}>{children}</span>
+const tones = {
+  green: 'status-green',
+  red: 'status-red',
+  blue: 'status-blue',
+  amber: 'status-orange',
+  gray: 'status-secondary',
+}
+
+export function StateTag({ tone, children }: { tone: keyof typeof tones; children: ReactNode }) {
+  return <span className={'status status-sm ' + tones[tone]}>
+    <span className="status-dot" aria-hidden />{children}
+  </span>
 }

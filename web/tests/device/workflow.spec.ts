@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import { inflateRawSync } from 'node:zlib'
 import { test, expect, type Page } from '@playwright/test'
-import { button, device, field, heading, origin } from '../e2e/ui'
+import { button, device, field, heading, origin, navigate } from '../e2e/ui'
 import { isolated, record } from '../isolated'
 import { dialog, enter, path, prefix, preview, result, row, rows, search } from './controls'
 import { begin, finish, identity, membership, revoke, scope } from './grants'
@@ -253,7 +253,7 @@ test('F11 G09 · 仅目标组在目录和详情提供成员维护', async ({ pag
   await identity(admin, 'admin', '/system/grants/new')
   const grant = await membership(admin, 'devgroups', [['空组', [D4]]])
   await enter(page, 'devgroups')
-  await button(page, '设备分组').click()
+  await navigate(page, '设备分组')
   for (const name of [A, B, '空组']) {
     const allowed = name === '空组'
     const more = button(page, '更多操作 ' + name)
@@ -365,7 +365,7 @@ test('业务场景 5 · 删除与同名重建不恢复旧引用', async ({ page,
   await button(operator, '确认删除空组').click()
   await expect(heading(operator, '分组已删除')).toBeVisible()
   await reset(owner)
-  await button(owner, '设备分组').click()
+  await navigate(owner, '设备分组')
   await button(owner, '新建分组').click()
   await dialog(owner).getByLabel('分组名称', { exact: true }).fill(B)
   await button(owner, '保存分组').click()
@@ -422,7 +422,7 @@ test('F03 · 删除末页唯一设备后仍按原筛选和排序回最后有效�
 test('F03 F11 · 创建和删除分组后目录沿用已提交筛选', async ({ page }) => {
   await enter(page)
   const keyword = '筛选验证'
-  await button(page, '设备分组').click()
+  await navigate(page, '设备分组')
   await field(page, '分组名称').fill(keyword)
   await button(page, '查询').click()
   await expect(page.getByText('没有符合条件的分组')).toBeVisible()

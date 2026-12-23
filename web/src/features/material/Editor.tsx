@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { api } from '@/app/session'
-import { Button, Panel } from '@/components/ui'
+import { FormActions } from '@/components/layout'
+import { AccordionItem, Button, Panel, ProgressBar } from '@/components/ui'
 import { Problem } from '@/components/Feedback'
 import { deviceRoutes as routes, reasons } from '@/features/device/api'
 import { Codes, refreshRecords, time, useExpiry, useTask } from '@/features/device/shared'
@@ -87,26 +88,28 @@ function Attachment({ model, row, picture, ready }: UploadProps) {
   }
   const problem = error instanceof Error && error.message
   const uncertain = error instanceof ApiFailure && error.uncertain && error.operationId
-  return <div className="space-y-3 rounded-lg border bg-background p-4">
-    <p className="hint">JPEG、PNG、WebP 最多 8 MiB。PDF、DOCX、XLSX 最多 20 MiB。Office 文件仅支持下载。</p>
-    {(!task || task.state === 'RECEIVING') && <label>选择文件
-      <input type="file" disabled={running} accept={picture ? '.jpg,.jpeg,.png,.webp' : '.jpg,.jpeg,.png,.webp,.pdf,.docx,.xlsx'}
+  return <div className="card card-body gap-3">
+    <p className="text-secondary">JPEG、PNG、WebP 最多 8 MiB。{!picture && 'PDF、DOCX、XLSX 最多 20 MiB。Office 文件仅支持下载。'}</p>
+    {(!task || task.state === 'RECEIVING') && <label className="d-block">
+      <span className="form-label">选择文件</span>
+      <input className={fileIssue ? 'form-control is-invalid' : 'form-control'} type="file" disabled={running} aria-invalid={!!fileIssue}
+        accept={picture ? '.jpg,.jpeg,.png,.webp' : '.jpg,.jpeg,.png,.webp,.pdf,.docx,.xlsx'}
         onChange={e => choose(e.target.files?.[0])} />
     </label>}
-    {fileIssue && <p role="alert" className="note">{fileIssue}</p>}
+    {fileIssue && <p role="alert" className="invalid-feedback d-block">{fileIssue}</p>}
     {task && <>
       <p role="status">{expired && ['RECEIVING', 'CHECKING', 'READY'].includes(task.state) ? '已过期' : statuses[task.state]} · {task.fileName} · {bytes(task.size)}</p>
-      <progress aria-label="资料上传进度" value={received} max={Number(task.size)} />
+      <ProgressBar label="资料上传进度" value={received} max={Number(task.size)} />
       <p>上传任务号　<code>{task.uploadId}</code></p>
-      <p className="hint">暂存至 {time(task.expiresAt)}（北京）。保留任务号，在本次登录下可核对或继续。</p>
-      {task.reasonCode && <p role="alert" className="note">{reasons[task.reasonCode] ?? '请重新准备文件。'}</p>}
+      <p className="text-secondary">暂存至北京时间 {time(task.expiresAt)}，本次登录可凭任务号继续上传。</p>
+      {task.reasonCode && <p role="alert" className="alert alert-danger">{reasons[task.reasonCode] ?? '请重新准备文件。'}</p>}
     </>}
     {problem === 'FILE_CHANGED' || problem === 'TARGET_CHANGED'
-      ? <p className="note" role="alert">文件、目标修订或上传状态不符，请核对任务后重新选择。</p>
+      ? <p className="alert alert-danger" role="alert">文件、目标修订或上传状态不符，请核对任务后重新选择。</p>
       : <Problem error={error}>{uncertain && !task &&
         <Button variant="link" disabled={running} onClick={() => recover(uncertain)}>核对上传申请结果</Button>}
       </Problem>}
-    <div className="device-tools">
+    <div className="btn-list align-items-center">
       {(!task || task.state === 'RECEIVING') && <Button variant="outline" disabled={!file || !!fileIssue || running || !!taskId && !task}
         onClick={() => file && work(signal => upload(model, row, file, taskId, signal, status, progress))}>
         {task ? '核对并继续上传' : '上传并校验'}
@@ -115,11 +118,13 @@ function Attachment({ model, row, picture, ready }: UploadProps) {
       {!!task && !running && <Button variant="ghost" onClick={inspect}>核对任务</Button>}
       {!!task && !active && <Button variant="outline" onClick={() => { setTask(undefined); setId(''); choose(undefined) }}>选择新文件</Button>}
     </div>
-    {!task && <details>
-      <summary>恢复本次登录的上传</summary>
-      <label>上传任务号<input value={taskId} autoComplete="off" onChange={e => setId(e.target.value)} disabled={running} /></label>
+    {!task && <AccordionItem title="恢复本次登录的上传">
+      <label className="d-block">
+        <span className="form-label">上传任务号</span>
+        <input className="form-control" value={taskId} autoComplete="off" onChange={e => setId(e.target.value)} disabled={running} />
+      </label>
       <Button variant="outline" disabled={running || !idPattern.test(taskId.trim())} onClick={inspect}>核对已上传内容</Button>
-    </details>}
+    </AccordionItem>}
   </div>
 }
 
@@ -169,51 +174,70 @@ export function Editor({ model, row, remove, close }: EditorProps) {
   const disabled = task.pending || !!task.unknown
   const title = remove ? '删除整份资料' : row ? '编辑与替换资料' : '新增技术资料'
   return <Panel title={title} drawer description={row ? row.metadata!.title + ' · 当前修订 ' + row.revisionNo : '同标题的新上传会创建独立条目。'} busy={task.pending} onClose={close}>
-    <div className="device-sheet space-y-3">
+    <div className="device-sheet d-flex flex-column gap-3">
       {task.feedback}
       {receipt ? <>
-        <p role="status">{remove ? '资料已删除。旧版也已停止交付。' : '新修订已发布。'}</p>
+        <p role="status" className="alert alert-success">{remove ? '资料已删除。旧版也已停止交付。' : '新修订已发布。'}</p>
         <Codes receipt={receipt} /><Button onClick={close}>返回资料列表</Button>
       </> : <>
-        <form className="space-y-3" hidden={!!preview} autoComplete="off" onSubmit={e => { e.preventDefault(); inspect() }}>
+        <form className={preview ? 'd-none' : 'd-flex flex-column gap-3'} hidden={!!preview} autoComplete="off" onSubmit={e => { e.preventDefault(); inspect() }}>
           {!remove && <>
-            <label>类别<select value={metadata.category} onChange={e => set({ ...metadata, category: Number(e.target.value) as C })}>
-              {Object.entries(categories).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
-            </select></label>
-            <label>资料标题<input required value={metadata.title} maxLength={150} onChange={e => set({ ...metadata, title: e.target.value })} /></label>
-            <label>版本标签<input value={metadata.versionLabel} maxLength={64} onChange={e => set({ ...metadata, versionLabel: e.target.value })} /></label>
-            <label>说明<input value={metadata.note} maxLength={500} onChange={e => set({ ...metadata, note: e.target.value })} /></label>
-            <label>资料来源<select value={mode} onChange={e => { choose(e.target.value); ready('') }}>
-              {row && <option value="keepContent">保留原内容{row.maskedHost && ' · ' + row.maskedHost}</option>}
-              <option value="uploadId">本地文件</option><option value="externalUrl">外部链接</option>
-            </select></label>
-            {blocked && <p role="alert" className="note">型号图片须上传本地图片，配套软件只可登记外部链接。</p>}
+            <label className="d-block">
+              <span className="form-label">类别</span>
+              <select className="form-select" value={metadata.category} onChange={e => set({ ...metadata, category: Number(e.target.value) as C })}>
+                {Object.entries(categories).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+              </select>
+            </label>
+            <label className="d-block">
+              <span className="form-label required">资料标题</span>
+              <input className="form-control" required value={metadata.title} maxLength={150} onChange={e => set({ ...metadata, title: e.target.value })} />
+            </label>
+            <label className="d-block">
+              <span className="form-label">版本标签</span>
+              <input className="form-control" value={metadata.versionLabel} maxLength={64} onChange={e => set({ ...metadata, versionLabel: e.target.value })} />
+            </label>
+            <label className="d-block">
+              <span className="form-label">说明</span>
+              <input className="form-control" value={metadata.note} maxLength={500} onChange={e => set({ ...metadata, note: e.target.value })} />
+            </label>
+            <label className="d-block">
+              <span className="form-label">资料来源</span>
+              <select className="form-select" value={mode} onChange={e => { choose(e.target.value); ready('') }}>
+                {row && <option value="keepContent">保留原内容{row.maskedHost && ' · ' + row.maskedHost}</option>}
+                <option value="uploadId">本地文件</option><option value="externalUrl">外部链接</option>
+              </select>
+            </label>
+            {blocked && <p role="alert" className="alert alert-danger">型号图片须上传本地图片，配套软件只可登记外部链接。</p>}
             {file && !blocked && <Attachment model={model} row={row} picture={metadata.category === C.IMAGE} ready={ready} />}
-            {mode === 'externalUrl' && !blocked && <label>公开 HTTPS 地址
-              <input type="url" required pattern="https://.+" maxLength={2048} value={external} onChange={e => address(e.target.value)} />
-              <span className="hint">请使用长期公开地址，不可包含账号、临时签名或令牌。</span>
+            {mode === 'externalUrl' && !blocked && <label className="d-block">
+              <span className="form-label required">公开 HTTPS 地址</span>
+              <input className="form-control" type="url" required pattern="https://.+" maxLength={2048} value={external} onChange={e => address(e.target.value)} />
+              <span className="form-hint">使用长期公开地址，不可包含账号、临时签名或令牌。</span>
             </label>}
           </>}
-          {row && <label>{remove ? '删除事由' : '变更说明'}<input required value={description}
-            maxLength={remove ? 256 : 500} onChange={e => explain(e.target.value)} /></label>}
-          <div className="actions"><Button variant="outline" onClick={close}>取消</Button>
+          {row && <label className="d-block">
+            <span className="form-label required">{remove ? '删除事由' : '变更说明'}</span>
+            <input className="form-control" required value={description}
+              maxLength={remove ? 256 : 500} onChange={e => explain(e.target.value)} />
+          </label>}
+          <FormActions><Button variant="outline" onClick={close}>取消</Button>
             <Button type="submit" disabled={disabled || blocked || !remove && file && !uploadId}>{remove ? '核对删除影响' : '预览变更'}</Button>
-          </div>
+          </FormActions>
         </form>
         {preview && <>
           <h3>确认变更</h3>
-          <ul className="device-rows">{preview.changes.map(change => <li key={change.field}>
+          <ul className="list-group list-group-flush device-rows">{preview.changes.map(change => <li className="list-group-item" key={change.field}>
             <strong>{changeLabels[change.field] ?? change.field}</strong>
             {change.before && difference(change.field, change.before) + ' → '}{difference(change.field, change.after) || '清空'}
           </li>)}</ul>
-          {preview.warnings.map(w => <p key={w} className="note">{w}</p>)}
-          {expired && <p role="alert">预览已过期，请返回重新核对。</p>}
-          <div className="actions">
+          {preview.warnings.map(w => <p key={w} className="alert alert-warning">{w}</p>)}
+          {expired && <p role="alert" className="alert alert-danger">预览已过期，请返回重新核对。</p>}
+          <FormActions>
             <Button variant="outline" disabled={disabled} onClick={() => show(undefined)}>返回修改</Button>
             <Button variant={remove ? 'destructive' : 'default'} disabled={disabled || expired} onClick={commit}>
               {remove ? '确认删除整份资料' : '确认发布'}
             </Button>
-          </div>
+          </FormActions>
         </>}
       </>}
     </div>

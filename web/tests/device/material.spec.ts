@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import { expect, test, type Locator, type Page } from '@playwright/test'
-import { button, field, heading } from '../e2e/ui'
+import { button, field, heading, navigate } from '../e2e/ui'
 import { isolated, record } from '../isolated'
 import { enter, prefix, row } from './controls'
 
@@ -15,7 +15,7 @@ const action = (root: Locator, name: string) => root.getByRole('button', { name,
 const panel = (page: Page) => page.getByRole('dialog').last()
 
 async function library(page: Page) {
-  await button(page, '设备型号').click()
+  await navigate(page, '设备型号')
   await field(page, '型号关键词').fill('MC-3200')
   await button(page, '查询').click()
   await action(row(page, 'MC-3200'), '详情').click()

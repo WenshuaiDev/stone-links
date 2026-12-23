@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query'
 import type { ExportJob } from '@/gen/device/v1/shared_pb'
 import type { PreviewExportResponse } from '@/gen/device/v1/device_pb'
 import { api, useIdentityKey } from '@/app/session'
-import { Button } from '@/components/ui'
+import { Button, ProgressBar } from '@/components/ui'
 import { FormActions } from '@/components/layout'
 import { Problem } from '@/components/Feedback'
 import { ApiFailure } from '@/lib/client'
@@ -62,10 +62,10 @@ export function Job({ initial }: { initial: ExportJob }) {
   const state = cancelled ? 'CANCELLED' : expired ? 'EXPIRED' : job.status
   return <>
     <h2 aria-live="polite">导出任务 · {states[state] || '状态待核对'}</h2>
-    <progress value={job.progress} max={100} aria-label="生成进度" />
+    <ProgressBar value={job.progress} max={100} label="生成进度" />
     <Details rows={[['设备数', String(job.rowCount)], ['生成进度', job.progress + '%'], ['文件分段', String(job.parts)],
       ['有效至（北京）', time(job.expiresAt)], ['任务编号', exportId], ['业务操作编号', job.operationId]]} />
-    {job.reasonCode && <p className="note">{reasons[job.reasonCode] || '无法继续交付，请核对权限和设备资料后重新发起。'}</p>}
+    {job.reasonCode && <p className="alert alert-warning">{reasons[job.reasonCode] || '无法继续交付，请核对权限和设备资料后重新发起。'}</p>}
     {task.feedback}
     {complete && <p role="status">全部分段校验通过，文件已交给浏览器保存。</p>}
     {task.pending && parts > 0 && <p role="status">正在接收第 {parts} / {job.parts} 段</p>}
@@ -108,19 +108,20 @@ export function Export({ items, filter }: { items?: Picked[]; filter?: Filter })
     hint="最多 10,000 台，文件不超过 16 MiB。导出结果仅本次登录可用，可下载后保留 15 分钟。">
     {task.feedback}
     {task.error instanceof ApiFailure && task.error.issue?.violations.some(v => v.field === 'filter.rowLimit') &&
-      <p className="note" role="alert">可导出的设备超过 10,000 台，请缩小筛选范围后重新预检。</p>}
+      <p className="alert alert-danger" role="alert">可导出的设备超过 10,000 台，请缩小筛选范围后重新预检。</p>}
     {job ? <Job initial={job} /> : <>
       <p>{ids ? '当前勾选 ' + ids.length + ' 台，请核对逐台导出资格。' :
         '将按已提交的筛选和排序导出全部可读且可导出的设备，不受当前页限制。'}</p>
       {data && preview && <>
         <h2>{preview.summary}</h2>
-        <p className="hint">导出字段　{data.fields.join('、')}</p>
-        {preview.warnings.map(w => <p className="note" key={w}>{w}</p>)}
-        {!!items && <ul className="device-rows">{preview.items.map((item, i) => <li key={item.itemId} data-failed={item.result !== 'READY'}>
+        <p className="text-secondary">导出字段　{data.fields.join('、')}</p>
+        {preview.warnings.map(w => <p className="alert alert-warning" key={w}>{w}</p>)}
+        {!!items && <ul className="list-group list-group-flush device-rows">{preview.items.map((item, i) => <li key={item.itemId} data-failed={item.result !== 'READY'}
+          className={item.result !== 'READY' ? 'list-group-item list-group-item-danger' : 'list-group-item'}>
           第 {item.position} 项　{items[i]!.deviceCode} · {items[i]!.name}
           <p>{item.result === 'READY' ? '可导出' : item.message || '不可导出'}</p>
         </li>)}</ul>}
-        <p className="hint">{expired ? '预览已失效，请重新预检。' : '请于北京时间 ' + time(preview.expiresAt) + ' 前确认。'}</p>
+        <p className={expired ? 'alert alert-warning' : 'text-secondary'}>{expired ? '预览已失效，请重新预检。' : '请于北京时间 ' + time(preview.expiresAt) + ' 前确认。'}</p>
       </>}
       {!task.unknown && <FormActions>
         <Button variant="outline" disabled={task.pending} onClick={close}>返回修改</Button>

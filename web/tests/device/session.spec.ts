@@ -12,7 +12,7 @@ async function changeAccount(page: Page) {
 }
 async function groupsOnly(page: Page) {
   await page.bringToFront()
-  await expect(heading(page, '分组目录')).toBeVisible()
+  await expect(heading(page, '设备分组')).toBeVisible()
   await expect(page.getByText('CJ-001', { exact: true })).toHaveCount(0)
   await expect(button(page, '登记设备')).toHaveCount(0)
   await expect(dialog(page)).toHaveCount(0)

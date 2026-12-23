@@ -1,5 +1,5 @@
 import { expect, test, type Browser, type Page } from '@playwright/test'
-import { button, device as newPage, field, heading } from '../e2e/ui'
+import { button, device as newPage, field, heading, nav, navigate } from '../e2e/ui'
 import { record } from '../isolated'
 import { dialog, enter, prefix, row, rows } from './controls'
 
@@ -14,7 +14,7 @@ type Device = { deviceId: string; deviceCode: string; effectiveType: { pathNames
 
 async function split(page: Page, engine: string) {
   await enter(page, 'fieldclass')
-  await expect(button(page, '设备台账')).toHaveCount(0)
+  await expect(nav(page, '设备台账')).toHaveCount(0)
   await page.getByRole('treeitem', { name: '传感器', exact: true }).click()
   await page.getByRole('treeitem', { name: '应变传感器', exact: true }).click()
   await expect(heading(page, '当前型号 · 2')).toBeVisible()
@@ -71,7 +71,7 @@ async function verifyTotals(page: Page, engine: string, types: Map<string, strin
     [parent, true, [1, 2, 3, 4, 5, 7]], [parent, false, [4, 5]],
     [vibrating, true, [1, 2, 3]], [resistance, true, [7]],
   ] as const) {
-    await button(page, '设备类型').click()
+    await navigate(page, '设备类型')
     await field(page, '搜索类型或路径').fill(path)
     await button(page, path).click()
     if (!descendants) await field(page, '包含下级').uncheck()

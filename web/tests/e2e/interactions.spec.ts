@@ -46,6 +46,8 @@ test('W03 W04 W05 W06 W10 W11 W12 · 创建、冲突、重发和非敏感界面�
       }
       throw new Error('无法用键盘到达控件')
     }
+    await tabUntil(button(page, '用户与角色'))
+    await keys.press('Enter')
     await tabUntil(nav(page, '用户管理'))
     await keys.press('Enter')
     await expect(row(page, 'admin')).toBeVisible()
@@ -366,7 +368,7 @@ test('W07 W08 U16 · 标签页换号、后退、会话撤销和并发 401', asyn
   expect(await b.evaluate(() => !sessionStorage.getItem('admin.users'))).toBe(true)
   await button(a, '退出登录').click()
   await login(a, 'admin', adminPassword)
-  await nav(a, '用户管理').click()
+  await navigate(a, '用户管理')
   await row(a, 'admin').getByRole('link', { name: '详情' }).click()
   await operation(a, '强退全部设备', 'admin')
   await expect(heading(a, '登录工作台')).toBeVisible()

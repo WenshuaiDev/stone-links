@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from '@tanstack/react-router'
-import { ArrowLeft, PencilLine, Plus, UserCog } from 'lucide-react'
+import { IconArrowLeft, IconPencil, IconPlus, IconUserCog } from '@tabler/icons-react'
 import { saveFilters, useListDraft, usePrivateSession } from '@/app/session'
 import { Button } from '@/components/ui'
 import { PageHeader, Refresh } from '@/components/layout'
@@ -26,12 +26,12 @@ function roleSummary(user: User) {
 function fieldsFor(owner: User, canReadRoles: boolean): ListField<User>[] {
   const fields: ListField<User>[] = [
     { key: 'username', label: '用户名', group: '账号', kind: 'subtitle', width: 166, render: user =>
-      <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+      <div className="d-flex flex-wrap align-items-center gap-2">
         <Avatar user={user} />
-        <Link to="/system/users/$id" params={{ id: user.id }} className="font-medium break-all text-primary hover:underline">
+        <Link to="/system/users/$id" params={{ id: user.id }} className="link-primary text-break">
           {user.username}
         </Link>
-        {user.id === owner.id && <span className="tag bg-primary/8 text-primary">本人</span>}
+        {user.id === owner.id && <span className="badge bg-primary-lt">本人</span>}
       </div> },
     { key: 'name', label: '姓名', group: '账号', kind: 'identity', width: 106, render: user => user.displayName },
   ]
@@ -86,23 +86,23 @@ export function Users() {
     clear: () => change({ role: '' }),
   })
   return <>
-    <PageHeader title="用户管理" description="查看账号资料、设密状态和最近登录时间。">
+    <PageHeader title="用户管理">
       <Refresh query={query} />
-      {permissions.includes('identity.user.create') && <Button onClick={() => show({ type: 'edit' })}><Plus />新增用户</Button>}
+      {permissions.includes('identity.user.create') && <Button onClick={() => show({ type: 'edit' })}><IconPlus className="icon" />新增用户</Button>}
     </PageHeader>
-    <section className="surface" aria-label="用户列表">
-      <div className="table-title"><h2>用户列表</h2></div>
+    <section className="card" aria-label="用户列表">
       <FilterBar active={active} pending={keyword !== filters.keyword} error={error}
         onApply={apply} onReset={() => { setKeyword(''); setError(''); change(initial) }}
-        search={<label>关键词<input type="search" autoComplete="off" placeholder="搜索用户名或姓名"
-          value={keyword} onChange={e => { setKeyword(e.target.value); setError('') }} aria-invalid={!!error} /></label>}>
-        <label>账号状态
-          <select aria-label="账号状态" value={status} onChange={e => change({ status: e.target.value as Filters['status'] })}>
+        search={<label><span className="form-label">关键词</span>
+          <input className={error ? 'form-control is-invalid' : 'form-control'} type="search" autoComplete="off" placeholder="搜索用户名或姓名"
+            value={keyword} onChange={e => { setKeyword(e.target.value); setError('') }} aria-invalid={!!error} /></label>}>
+        <label><span className="form-label">账号状态</span>
+          <select className="form-select" aria-label="账号状态" value={status} onChange={e => change({ status: e.target.value as Filters['status'] })}>
             <option value="">全部状态</option><option value="enabled">已启用</option><option value="disabled">已禁用</option>
           </select>
         </label>
-        {canReadRoles && <label>角色
-          <select aria-label="角色" value={role} onChange={e => change({ role: e.target.value })}>
+        {canReadRoles && <label><span className="form-label">角色</span>
+          <select className="form-select" aria-label="角色" value={role} onChange={e => change({ role: e.target.value })}>
             <option value="">全部角色</option>
             {roles.data?.map(r => <option key={r.id} value={r.id}>{r.name}（有效角色）</option>)}
           </select>
@@ -115,7 +115,7 @@ export function Users() {
           <DataList label="用户列表" records={data.users} recordKey={user => user.id} fields={fieldsFor(owner, canReadRoles)}
             empty={<Empty total={data.total} filtered={!!active.length} noun="用户" />}
             actions={user => <RecordActions label={user.username}
-              detail={<Link className="subtle-link" aria-label={'详情 ' + user.username} to="/system/users/$id" params={{ id: user.id }}>详情</Link>}
+              detail={<Link className="link-primary" aria-label={'详情 ' + user.username} to="/system/users/$id" params={{ id: user.id }}>详情</Link>}
               primary={allowed(user, 'update') && <Button size="sm" variant="link" aria-label={'编辑 ' + user.username}
                 onClick={() => show({ type: 'edit', user })}>编辑</Button>}
               onMore={hasOperations(user) ? () => show({ type: 'menu', user }) : undefined} />}
@@ -137,12 +137,12 @@ export function UserDetail({ id }: { id: string }) {
   const { user: owner, permissions } = usePrivateSession()
   const canReadRoles = permissions.includes('identity.role.read')
   return <>
-    <Link className="subtle-link inline-flex min-h-11 items-center gap-2" to="/system/users"><ArrowLeft size={18} />返回用户列表</Link>
+    <Link className="link-primary d-inline-flex align-items-center gap-2" to="/system/users"><IconArrowLeft className="icon" />返回用户列表</Link>
     <PageHeader title="用户详情">
       {user && <>
         <Refresh query={details} />
-        {allowed(user, 'update') && <Button variant="outline" onClick={() => show({ type: 'edit', user })}><PencilLine />编辑资料</Button>}
-        {hasOperations(user) && <Button onClick={() => show({ type: 'menu', user })}><UserCog />账号操作</Button>}
+        {allowed(user, 'update') && <Button variant="outline" onClick={() => show({ type: 'edit', user })}><IconPencil className="icon" />编辑资料</Button>}
+        {hasOperations(user) && <Button onClick={() => show({ type: 'menu', user })}><IconUserCog className="icon" />账号操作</Button>}
       </>}
     </PageHeader>
     {details.isPending && <Pending>正在读取用户资料…</Pending>}

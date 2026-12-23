@@ -1,6 +1,6 @@
 import { useId, useRef, useState } from 'react'
 import { create } from '@bufbuild/protobuf'
-import { Search as SearchIcon, X } from 'lucide-react'
+import { IconSearch } from '@tabler/icons-react'
 import { customEditor, issuers, type ScopeEditorProps } from '@/app/extensions'
 import { useUser } from '@/app/session'
 import { Button } from '@/components/ui'
@@ -25,17 +25,20 @@ export function Search({ label, query }: { label: string; query(value: string): 
     set('')
     query(parsed.data)
   }}>
-    <div className="flex items-center gap-2"><input type="search" aria-label={label} placeholder={label}
-      ref={input} aria-invalid={!!problem} aria-describedby={problem ? id : undefined}
-      autoComplete="off" value={value} onChange={e => { set(''); enter(e.target.value) }} />
-      <Button type="submit" variant="outline"><SearchIcon />搜索</Button></div>
-    {problem && <p className="note" role="alert" id={id}>{problem}</p>}
+    <div className="input-group">
+      <input className={problem ? 'form-control is-invalid' : 'form-control'} type="search" aria-label={label} placeholder={label}
+        ref={input} aria-invalid={!!problem} aria-describedby={problem ? id : undefined}
+        autoComplete="off" value={value} onChange={e => { set(''); enter(e.target.value) }} />
+      <Button type="submit" variant="outline"><IconSearch className="icon" />搜索</Button>
+    </div>
+    {problem && <div className="invalid-feedback d-block" role="alert" id={id}>{problem}</div>}
   </form>
 }
 
 function Removable({ text, remove }: { text: string; remove(): void }) {
-  return <span className="tag bg-primary/7 text-primary">{text}
-    <button type="button" className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-md hover:bg-primary/10" aria-label={'移除 ' + text} onClick={remove}><X size={16} /></button>
+  return <span className="tag h-auto mw-100 py-1 text-break">
+    <span className="min-w-0">{text}</span>
+    <button type="button" className="btn-close flex-shrink-0" aria-label={'移除 ' + text} onClick={remove} />
   </span>
 }
 
@@ -56,17 +59,17 @@ export function SubjectPicker({ selected, change, intent = Intent.CREATE }: {
   const selectedKeys = new Set(selected.map(subjectKey))
   const remove = (item: SubjectSummary) => change(selected.filter(s => subjectKey(s) !== subjectKey(item)))
   const reset = () => { change([]); setPage(firstPage); search('') }
-  const chosen = <div className="flex max-h-52 flex-wrap gap-2 overflow-y-auto p-1">{selected.map(s =>
+  const chosen = <div className="tag-list max-h-52 overflow-y-auto p-1">{selected.map(s =>
     <Removable key={subjectKey(s)} text={[s.label, s.issuer, s.id].filter(Boolean).join(' · ')} remove={() => remove(s)} />)}</div>
   return <div className="space-y-4">
     {providers.length > 0 && <FormGrid>
-      <label>主体种类<select value={kind} onChange={e => {
+      <label><span className="form-label">主体种类</span><select className="form-select" value={kind} onChange={e => {
         const application = e.target.value === String(SubjectKind.APPLICATION)
         chooseKind(application ? SubjectKind.APPLICATION : SubjectKind.USER)
         chooseIssuer(application ? providers[0]! : 'identity')
         reset()
       }}><option value={SubjectKind.USER}>用户</option><option value={SubjectKind.APPLICATION}>应用</option></select></label>
-      {kind === SubjectKind.APPLICATION && <label>提供方<select value={issuer} onChange={e => { chooseIssuer(e.target.value); reset() }}>
+      {kind === SubjectKind.APPLICATION && <label><span className="form-label">提供方</span><select className="form-select" value={issuer} onChange={e => { chooseIssuer(e.target.value); reset() }}>
         {providers.map(p => <option key={p}>{p}</option>)}
       </select></label>}
     </FormGrid>}
@@ -75,20 +78,20 @@ export function SubjectPicker({ selected, change, intent = Intent.CREATE }: {
       ? !!selected.length && chosen
       : <SelectionBar count={selected.length} limit={50} onClear={() => change([])} selected={chosen}
         pageCount={query.data?.subjects.filter(s => selectedKeys.has(subjectKey(s))).length ?? 0} />}
-    {!inspect && <p className="hint">最多选择 50 个主体，翻页和搜索保留已选项。</p>}
     <Result query={query}>{data => <>
       {!data.subjects.length && <Empty total={data.total} filtered={!!keyword} noun="主体" />}
       <FormGrid className="max-h-96 overflow-y-auto p-1 empty:hidden">{data.subjects.map(s => {
         const picked = selectedKeys.has(subjectKey(s))
         const self = s.kind === SubjectKind.USER && s.id === actor.id
         const unavailable = !inspect && (!s.available || self)
-        return <label key={subjectKey(s)} className="check">
-          <input type={inspect ? 'radio' : 'checkbox'} checked={picked} aria-label={s.label || s.id}
+        return <label key={subjectKey(s)} className="form-check mb-0 text-break">
+          <input className="form-check-input" type={inspect ? 'radio' : 'checkbox'} checked={picked} aria-label={s.label || s.id}
             disabled={!picked && (unavailable || (!inspect && selected.length >= 50))}
             onChange={() => inspect ? change([s]) : picked ? remove(s) : change([...selected, s])} />
-          <span className="min-w-0">{s.label || s.id}
-            <small className="mt-1 block text-xs leading-5 font-normal text-muted-foreground">{s.issuer} · {s.id}</small>
-            {unavailable && <span className="mt-1 block text-xs text-amber-800">{self ? '不能给自己授权' : '未设密、已停用或不可用'}</span>}
+          <span className="form-check-label min-w-0">
+            {s.label || s.id}
+            {s.kind !== SubjectKind.USER && <span className="form-check-description">{s.issuer} · {s.id}</span>}
+            {unavailable && <span className="form-check-description">{self ? '不能给自己授权' : '未设密、已停用或不可用'}</span>}
           </span>
         </label>
       })}</FormGrid>
@@ -114,10 +117,10 @@ function RestoredOption({ item, purpose, permissionCode, definition, remove }: {
     ...firstPage, keyword: item,
   })
   const match = query.data?.options.find(option => option.value === item)
-  return <span className="space-y-1">
+  return <span className="mw-100 text-break">
     <Removable text={match?.label || item} remove={remove} />
-    {query.isPending && <small role="status">正在核对…</small>}
-    {query.isSuccess && !match && <small role="alert" className="block text-destructive">候选已失效，请移除并重新选择。</small>}
+    {query.isPending && <span role="status" className="text-secondary">正在核对…</span>}
+    {query.isSuccess && !match && <span role="alert" className="invalid-feedback d-block">候选已失效，请移除并重新选择。</span>}
     {query.isError && <Button variant="link" onClick={() => query.refetch()}>标签未核实，重试</Button>}
   </span>
 }
@@ -136,26 +139,26 @@ function Options({ definition, value, change, permissionCode, purpose, unavailab
   usePageCorrection(paging.page, paging.pageSize, !query.isFetching && query.isSuccess ? query.data.total : undefined, changePage)
   const remove = (item: string) => change(choice(type, selected.filter(v => v !== item)))
   const list = (items: ScopeOption[]) => <FormGrid className="max-h-60 gap-2 overflow-y-auto p-1">
-    {items.map(item => <label className="choice rounded-lg px-2 py-1.5 break-all hover:bg-white has-checked:bg-primary/5" key={item.value}>
-      <input type={single ? 'radio' : 'checkbox'} checked={selected.includes(item.value)}
+    {items.map(item => <label className="form-check mb-0 text-break" key={item.value}>
+      <input className="form-check-input" type={single ? 'radio' : 'checkbox'} checked={selected.includes(item.value)}
         disabled={unavailable?.has(item.value) || (!single && selected.length >= limit && !selected.includes(item.value))} onChange={e => {
           if (e.target.checked) {
             setLabels({ ...labels, [item.value]: item.label })
             change(choice(type, single ? [item.value] : [...selected, item.value]))
           } else remove(item.value)
         }} />
-      {item.label || item.value}{unavailable?.has(item.value) && '（受权人本人，不可选）'}
+      <span className="form-check-label">{item.label || item.value}{unavailable?.has(item.value) && '（受权人本人，不可选）'}</span>
     </label>)}
   </FormGrid>
   return <div className="space-y-3">
-    <p className="hint">已选 {selected.length} / {limit} 项{single ? '' : ' · 任一值匹配即可'}</p>
-    <div className="flex flex-wrap gap-2">
+    <div>已选 {selected.length} / {limit} 项{single ? '' : ' · 任一值匹配即可'}</div>
+    <div className="tag-list empty:hidden">
       {selected.filter(Boolean).map(item =>
         remote && !labels[item] && idPattern.test(item)
           ? <RestoredOption key={item} item={item} definition={definition} purpose={purpose} permissionCode={permissionCode} remove={() => remove(item)} />
           : <Removable key={item} text={labels[item] || options.find(o => o.value === item)?.label || item} remove={() => remove(item)} />)}
     </div>
-    {selected.some(id => unavailable?.has(id)) && <p className="note" role="alert">已选范围包含受权人本人，请先移除对应账号。</p>}
+    {selected.some(id => unavailable?.has(id)) && <p className="alert alert-warning" role="alert">已选范围包含受权人本人，请先移除对应账号。</p>}
     {remote ? <>
       <Search label="搜索候选" query={q => { search(q); changePage({ page: 1 }) }} />
       <Result query={query}>{data => <>
@@ -171,9 +174,9 @@ function FreeList({ definition, value, change }: EditorProps) {
   const items = selection(value)
   const update = (values: string[]) => change(choice(definition.parameterType, values))
   return <div className="space-y-2">
-    <div className="flex gap-2"><input aria-label="选项值" value={entry} onChange={e => set(e.target.value)} />
+    <div className="input-group"><input className="form-control" aria-label="选项值" value={entry} onChange={e => set(e.target.value)} />
       <Button disabled={!entry.trim() || items.length >= 100 || items.includes(entry)} onClick={() => { update([...items, entry]); set('') }}>添加值</Button></div>
-    <div className="flex flex-wrap gap-2">{items.map(item => <Removable key={item} text={item}
+    <div className="tag-list">{items.map(item => <Removable key={item} text={item}
       remove={() => update(items.filter(v => v !== item))} />)}</div>
   </div>
 }
@@ -183,10 +186,10 @@ export function ParameterEditor(props: EditorProps) {
   const type = definition.parameterType
   const p = value?.value
   const Component = customEditor(definition)
-  if (!supported(definition)) return <p role="alert" className="note">此编辑器未安装或版本不兼容，请联系维护人员恢复后重新配置。</p>
+  if (!supported(definition)) return <p role="alert" className="alert alert-warning">此编辑器未安装或版本不兼容，请联系维护人员恢复后重新配置。</p>
   if (Component) return <Component definition={definition} value={value} change={change} />
-  if (type === T.NONE) return <span className="tag">无需参数</span>
-  if (type === T.BOOLEAN) return <label>布尔值<select value={p?.case === 'boolean' ? String(p.value) : ''}
+  if (type === T.NONE) return <span className="badge">无需参数</span>
+  if (type === T.BOOLEAN) return <label className="d-block"><span className="form-label">布尔值</span><select className="form-select" value={p?.case === 'boolean' ? String(p.value) : ''}
     onChange={e => change(create(ParametersSchema, { value: { case: 'boolean', value: e.target.value === 'true' } }))}>
     <option value="" disabled>请选择</option><option value="true">是</option><option value="false">否</option>
   </select></label>
@@ -194,8 +197,8 @@ export function ParameterEditor(props: EditorProps) {
     const bounds = p?.case === 'timeRange' ? p.value : undefined
     return <FormGrid>
       {(['from', 'until'] as const).map(field => <label key={field}>
-        {field === 'from' ? '数据开始（含）' : '数据截止（不含）'} · 上海时间
-        <input type="datetime-local" step="1" value={localTime(bounds?.[field])}
+        <span className="form-label">{field === 'from' ? '数据开始（含）' : '数据截止（不含）'} · 上海时间</span>
+        <input className="form-control" type="datetime-local" step="1" value={localTime(bounds?.[field])}
           onChange={e => change(create(ParametersSchema, { value: { case: 'timeRange', value: {
             from: bounds?.from, until: bounds?.until, [field]: instant(e.target.value),
           } } }))} />
@@ -205,8 +208,9 @@ export function ParameterEditor(props: EditorProps) {
   if (type === T.NUMBER_RANGE) {
     const bounds = p?.case === 'numberRange' ? p.value : undefined
     return <FormGrid>
-      {(['from', 'until'] as const).map(field => <label key={field}>{field === 'from' ? '最小值（含）' : '上限（不含）'}
-        <input inputMode="decimal" value={bounds?.[field] ?? ''} onChange={e =>
+      {(['from', 'until'] as const).map(field => <label key={field}>
+        <span className="form-label">{field === 'from' ? '最小值（含）' : '上限（不含）'}</span>
+        <input className="form-control" inputMode="decimal" value={bounds?.[field] ?? ''} onChange={e =>
           change(create(ParametersSchema, { value: { case: 'numberRange', value: {
             from: bounds?.from, until: bounds?.until, [field]: e.target.value,
           } } }))} />
@@ -218,9 +222,12 @@ export function ParameterEditor(props: EditorProps) {
   }
   if (type === T.STRING || type === T.NUMBER || (context && (type === T.IDENTIFIER || type === T.ENUM))) {
     const field = type === T.STRING ? 'stringValue' : type === T.IDENTIFIER ? 'identifier' : type === T.ENUM ? 'enumValue' : 'number'
-    return <label>{definition.name}<input inputMode={type === T.NUMBER ? 'decimal' : 'text'}
-      value={p?.case === field ? p.value : ''} aria-invalid={!!value && !validParameters(type, value, definition)}
-      onChange={e => change(create(ParametersSchema, { value: { case: field, value: e.target.value } }))} /></label>
+    const invalid = !!value && !validParameters(type, value, definition)
+    return <label className="d-block"><span className="form-label">{definition.name}</span>
+      <input className={invalid ? 'form-control is-invalid' : 'form-control'} inputMode={type === T.NUMBER ? 'decimal' : 'text'}
+        value={p?.case === field ? p.value : ''} aria-invalid={invalid}
+        onChange={e => change(create(ParametersSchema, { value: { case: field, value: e.target.value } }))} />
+    </label>
   }
   return <Options {...props} />
 }

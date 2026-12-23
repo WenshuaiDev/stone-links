@@ -6,7 +6,7 @@ import { expect, it } from 'vitest'
 const root = resolve('src')
 const libraries = new Set([
   '@bufbuild/protobuf', '@hookform/resolvers', '@radix-ui/react-dialog', '@radix-ui/react-slot',
-  '@tanstack/react-query', '@tanstack/react-router', 'class-variance-authority', 'clsx', 'lucide-react',
+  '@tanstack/react-query', '@tanstack/react-router', 'class-variance-authority', 'clsx', '@tabler/icons-react', '@tabler/core',
   'react', 'react-dom', 'react-hook-form', 'tailwind-merge', 'zod',
 ])
 
@@ -102,4 +102,32 @@ it('公共控件、布局和列表不依赖业务、会话或协议', () => {
       [join(root, 'lib/other.ts'), 'import type { A } from "' + path + '"'],
     ]))).toContain(path)
   }
+})
+
+it('Tabler · 业务页面和公共组件的原生控件沿用组件库样式', () => {
+  const classes = new Map([
+    ['input', /\bform-(control|check-input|range)\b/],
+    ['textarea', /\bform-control\b/],
+    ['select', /\bform-select\b/],
+    ['button', /\b(btn|input-group-link|nav-link|navbar-toggler|page-link|dropdown-item|list-group-item-action)\b/],
+    ['table', /\btable\b/],
+    ['summary', /\baccordion-button\b/],
+  ])
+  const violations: string[] = []
+  for (const file of readdirSync(root, { recursive: true, encoding: 'utf8' }).filter(f => f.endsWith('.tsx'))) {
+    const source = ts.createSourceFile(file, readFileSync(join(root, file), 'utf8'), ts.ScriptTarget.Latest, true)
+    function inspect(node: ts.Node) {
+      if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
+        const tag = node.tagName.getText()
+        const rule = classes.get(tag)
+        const attr = (name: string) => node.attributes.properties.find(p => ts.isJsxAttribute(p) && p.name.getText() === name)
+        if (rule && attr('type')?.getText() !== 'type="hidden"' && !rule.test(attr('className')?.getText() ?? '')) {
+          violations.push(file + ':' + (source.getLineAndCharacterOfPosition(node.getStart()).line + 1) + ' ' + tag)
+        }
+      }
+      ts.forEachChild(node, inspect)
+    }
+    inspect(source)
+  }
+  expect(violations).toEqual([])
 })

@@ -1,34 +1,14 @@
-.materials { min-width: 0; overflow-wrap: anywhere; }
 .material-filters {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
   align-items: end;
-  gap: 12px;
-  padding: 16px;
-  background: var(--color-background);
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
+  gap: .75rem;
 }
-.material-filters > * { min-width: 0; margin-bottom: 0; }
+.material-filters > * { min-width: 0; }
 .material-filters [role=alert] { grid-column: 1 / -1; }
-.materials > details { border: 1px solid var(--color-border); border-radius: 8px; }
-.materials > details > summary {
-  padding: 12px 16px;
-  cursor: pointer;
-  font-size: var(--text-sm);
-  font-weight: 500;
-  color: var(--color-foreground);
-}
-.materials > details > summary:hover { color: var(--color-primary); }
-.materials > details > summary::marker { color: var(--color-muted-foreground); }
-.materials .data-list .device-tools { margin-top: 8px; }
-.material-page {
-  overflow: auto;
-  max-height: 55dvh;
-  background: var(--color-muted);
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
-}
+.materials .data-list .btn-list { margin-top: .5rem; }
+
+.material-page { max-height: 55dvh; }
 .material-page > div {
   position: relative;
   margin-inline: auto;

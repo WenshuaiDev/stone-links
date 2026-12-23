@@ -12,7 +12,8 @@ export type Extension = Readonly<{
   namespace: string
   label: string
   anyPermissions: readonly string[]
-  Page: ComponentType
+  sections?: readonly { id: string; label: string; anyPermissions: readonly string[] }[]
+  Page: ComponentType<{ section?: string }>
   issuers?: readonly string[]
   editors?: Readonly<Record<string, { type: ParameterType; Component: ComponentType<ScopeEditorProps> }>>
 }>
@@ -32,6 +33,19 @@ export function register(modules: readonly Extension[]) {
       || module.anyPermissions.some(code => !keyPattern.test(code) || code.length > 128 ||
         !code.startsWith(module.namespace + '.'))) throw new Error('模块或操作无效 ' + module.namespace)
     seen.add(module.namespace)
+    if (module.sections) {
+      const ids = new Set<string>()
+      for (const section of module.sections) {
+        if (ids.has(section.id) || !/^[a-z][a-z0-9_-]*$/.test(section.id) || !section.label.trim()
+          || !section.anyPermissions.length || section.anyPermissions.some(code => !module.anyPermissions.includes(code))) {
+          throw new Error('模块菜单无效 ' + module.namespace)
+        }
+        ids.add(section.id)
+      }
+      if (module.anyPermissions.some(code => !module.sections?.some(s => s.anyPermissions.includes(code)))) {
+        throw new Error('模块菜单缺少入口 ' + module.namespace)
+      }
+    }
     for (const [key, editor] of Object.entries(module.editors ?? {})) {
       if (!key.startsWith(module.namespace + '.') || key.length > 128 || !keyPattern.test(key)
         || editor.type === ParameterType.UNSPECIFIED || !Object.values(ParameterType).some(v => v === editor.type) || !editor.Component) {
@@ -41,6 +55,7 @@ export function register(modules: readonly Extension[]) {
   }
   installed = Object.freeze(modules.map(m => Object.freeze({
     ...m, anyPermissions: Object.freeze([...m.anyPermissions]), issuers: Object.freeze([...(m.issuers ?? [])]),
+    sections: m.sections && Object.freeze(m.sections.map(s => Object.freeze({ ...s, anyPermissions: Object.freeze([...s.anyPermissions]) }))),
     editors: Object.freeze(Object.fromEntries(Object.entries(m.editors ?? {}).map(([key, editor]) => [key, Object.freeze({ ...editor })]))),
   })))
   started = true

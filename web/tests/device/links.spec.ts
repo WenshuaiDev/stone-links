@@ -1,6 +1,6 @@
 import { test, expect, type Page } from '@playwright/test'
 import { join } from 'node:path'
-import { button, field, heading } from '../e2e/ui'
+import { button, field, heading, nav, navigate } from '../e2e/ui'
 import { dialog, enter, prefix, row, rows, search } from './controls'
 
 // These panels contain only generated sample labels and a synthetic manual.
@@ -31,7 +31,7 @@ test('V05 V06 七台设备 · 张三仅经授权设备预览、补关联、取�
   page.on('request', r => { if (r.url().includes(prefix)) requests.push(new URL(r.url()).pathname.slice(prefix.length)) })
   await enter(page, 'fieldzhang')
   await expect(rows(page)).toHaveCount(5)
-  for (const tab of ['设备类型', '设备型号', '设备分组']) await expect(button(page, tab)).toHaveCount(0)
+  for (const tab of ['设备类型', '设备型号', '设备分组']) await expect(nav(page, tab)).toHaveCount(0)
   await search(page, 'VW-800')
   await expect(rows(page)).toHaveCount(4)
   await expect(page.getByText(/当前筛选.*待启用 1.*已启用 1.*已停用 1.*已退役 1/)).toBeVisible()
@@ -121,7 +121,7 @@ test('V05 U02 U04 U08 · 按型号登记、只读自动字段及解除后独立�
 test('T12 U11 · 含中英文逗号的厂商在类型汇总与台账逐项一致', async ({ page }) => {
   await enter(page)
   const manufacturer = 'Alpha, Inc.，仪器厂'
-  await button(page, '设备类型').click()
+  await navigate(page, '设备类型')
   await page.getByRole('treeitem', { name: '计', exact: true }).click()
   const details = page.waitForResponse(r => r.url().includes(prefix + 'types/detail?') && r.url().includes('manufacturer='))
   await page.getByRole('combobox', { name: '筛选厂商' }).selectOption({ label: manufacturer })
