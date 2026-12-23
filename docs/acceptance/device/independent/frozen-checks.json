@@ -1,0 +1,53 @@
+[
+  {
+    "type": "base",
+    "catalog": "frozen.json",
+    "paths": 271,
+    "matching": 271,
+    "sha256": "d165bcfd0f91f0083b555af3da9263de06a45130d0f727268d6f249bcce45356",
+    "physicalChecked": true
+  },
+  {
+    "type": "device",
+    "catalog": "frozen.json",
+    "paths": 353,
+    "matching": 353,
+    "sha256": "5b7f9dbb4379fde9080139c194b0240edda4b417ee8a052b11137c7b0adfffd2",
+    "physicalChecked": true
+  },
+  {
+    "type": "device",
+    "catalog": "fixture-inputs.json",
+    "paths": 41,
+    "matching": 41,
+    "sha256": "727631ae3778b8588b2e7181b99f4264ab6445df0fc0665d4cf3dee6399cb0d5"
+  },
+  {
+    "type": "extensions",
+    "catalog": "frozen.json",
+    "paths": 271,
+    "matching": 271,
+    "sha256": "d165bcfd0f91f0083b555af3da9263de06a45130d0f727268d6f249bcce45356"
+  },
+  {
+    "type": "extensions",
+    "catalog": "fixture-inputs.json",
+    "paths": 41,
+    "matching": 41,
+    "sha256": "727631ae3778b8588b2e7181b99f4264ab6445df0fc0665d4cf3dee6399cb0d5"
+  },
+  {
+    "type": "release",
+    "catalog": "frozen.json",
+    "paths": 271,
+    "matching": 271,
+    "sha256": "d165bcfd0f91f0083b555af3da9263de06a45130d0f727268d6f249bcce45356"
+  },
+  {
+    "type": "third-role",
+    "catalog": "frozen.json",
+    "paths": 271,
+    "matching": 271,
+    "sha256": "d165bcfd0f91f0083b555af3da9263de06a45130d0f727268d6f249bcce45356"
+  }
+]

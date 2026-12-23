@@ -8,7 +8,7 @@ import { FormGrid } from '@/components/layout'
 import { Empty, Pagination, SelectionBar, usePageCorrection } from '@/components/list'
 import { ParameterType as T, SubjectKind, type SubjectSummary } from '@/gen/identity/v1/permission_pb'
 import { Intent, ParametersSchema, type ScopeOption } from '@/gen/identity/v1/scope_pb'
-import { routes } from '@/lib/client'
+import { idPattern, routes } from '@/lib/client'
 import { keywordSchema } from '@/lib/validation'
 import { firstPage, Result, useRead } from './Shared'
 import { choice, instant, localTime, selection, subjectKey, supported, validParameters } from './values'
@@ -106,6 +106,22 @@ type EditorProps = ScopeEditorProps & {
   unavailable?: ReadonlySet<string>
 }
 
+function RestoredOption({ item, purpose, permissionCode, definition, remove }: {
+  item: string; remove(): void
+} & Pick<EditorProps, 'purpose' | 'permissionCode' | 'definition'>) {
+  const query = useRead(routes.listScopeOptions, {
+    code: definition.code, scopeVersion: definition.version, permissionCode, ...purpose,
+    ...firstPage, keyword: item,
+  })
+  const match = query.data?.options.find(option => option.value === item)
+  return <span className="space-y-1">
+    <Removable text={match?.label || item} remove={remove} />
+    {query.isPending && <small role="status">正在核对…</small>}
+    {query.isSuccess && !match && <small role="alert" className="block text-destructive">候选已失效，请移除并重新选择。</small>}
+    {query.isError && <Button variant="link" onClick={() => query.refetch()}>标签未核实，重试</Button>}
+  </span>
+}
+
 function Options({ definition, value, change, permissionCode, purpose, unavailable }: EditorProps) {
   const { code, version, constraints, options, parameterType: type } = definition
   const [paging, setPage] = useState(firstPage)
@@ -134,8 +150,10 @@ function Options({ definition, value, change, permissionCode, purpose, unavailab
   return <div className="space-y-3">
     <p className="hint">已选 {selected.length} / {limit} 项{single ? '' : ' · 任一值匹配即可'}</p>
     <div className="flex flex-wrap gap-2">
-      {selected.filter(Boolean).map(item => <Removable key={item}
-        text={labels[item] || options.find(o => o.value === item)?.label || item} remove={() => remove(item)} />)}
+      {selected.filter(Boolean).map(item =>
+        remote && !labels[item] && idPattern.test(item)
+          ? <RestoredOption key={item} item={item} definition={definition} purpose={purpose} permissionCode={permissionCode} remove={() => remove(item)} />
+          : <Removable key={item} text={labels[item] || options.find(o => o.value === item)?.label || item} remove={() => remove(item)} />)}
     </div>
     {selected.some(id => unavailable?.has(id)) && <p className="note" role="alert">已选范围包含受权人本人，请先移除对应账号。</p>}
     {remote ? <>

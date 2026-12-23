@@ -36,6 +36,9 @@ func timestamp(value string) (time.Time, bool) {
 	return t, err == nil && t.Year() > 0
 }
 func budget(r *http.Request) int64 {
+	if limit := middleware.ModuleLimit(r); limit > 0 {
+		return limit
+	}
 	action := middleware.Action(r.Context())
 	for _, policy := range registry {
 		if policy.Action == action {
@@ -251,8 +254,8 @@ func value(d *json.Decoder, f protoreflect.FieldDescriptor, path string) error {
 	}
 	return nil
 }
-func decodeBody(r *http.Request, v any) error {
-	limit := budget(r)
+func decodeBody(r *http.Request, v any) error { return decodeBodyLimit(r, v, budget(r)) }
+func decodeBodyLimit(r *http.Request, v any, limit int64) error {
 	data, err := io.ReadAll(io.LimitReader(r.Body, limit+1))
 	if int64(len(data)) > limit {
 		return fail("PAYLOAD_TOO_LARGE")
@@ -318,7 +321,7 @@ func queryValue(f protoreflect.FieldDescriptor, s string) (protoreflect.Value, b
 			if utf8.RuneCountInString(s) > 64 {
 				return protoreflect.Value{}, false
 			}
-		case "role_id", "batch_id", "client_request_id":
+		case "role_id", "batch_id", "client_request_id", "operation_id", "item_id":
 			if !validID(s) {
 				return protoreflect.Value{}, false
 			}
@@ -365,13 +368,57 @@ func decodeQuery(r *http.Request, v any) error {
 	return nil
 }
 
-// DecodeModuleRequest applies the base transport rules to a separately
-// compiled descriptor without importing any extension's types.
-func DecodeModuleRequest(r *http.Request, input proto.Message) error {
-	if r.Method == "GET" {
-		return decodeQuery(r, input)
+// DecodeModuleRequestLimit applies the registered wire budget and identifier
+// convention. Modules that use opaque application identifiers opt out.
+func DecodeModuleRequestLimit(r *http.Request, input proto.Message, limit int64, requireUUID bool) error {
+	if limit <= 0 {
+		return fail("INTERNAL")
 	}
-	return decodeBody(r, input)
+	var err error
+	if r.Method == "GET" {
+		err = decodeQuery(r, input)
+	} else {
+		err = decodeBodyLimit(r, input, limit)
+	}
+	if err != nil || !requireUUID {
+		return err
+	}
+	return moduleIdentifiers(input.ProtoReflect(), "")
+}
+
+func moduleIdentifiers(msg protoreflect.Message, path string) error {
+	fields := msg.Descriptor().Fields()
+	for i := 0; i < fields.Len(); i++ {
+		f := fields.Get(i)
+		if f.IsMap() || f.HasPresence() && !msg.Has(f) {
+			continue
+		}
+		name := string(f.Name())
+		if f.Kind() != protoreflect.MessageKind && !(f.Kind() == protoreflect.StringKind && (strings.HasSuffix(name, "_id") || strings.HasSuffix(name, "_ids"))) {
+			continue
+		}
+		check := func(v protoreflect.Value, key string) error {
+			if f.Kind() == protoreflect.MessageKind {
+				return moduleIdentifiers(v.Message(), key+".")
+			}
+			if !validID(v.String()) {
+				return invalid(key)
+			}
+			return nil
+		}
+		key := path + f.JSONName()
+		if f.IsList() {
+			items := msg.Get(f).List()
+			for j := 0; j < items.Len(); j++ {
+				if e := check(items.Get(j), fmt.Sprintf("%s[%d]", key, j)); e != nil {
+					return e
+				}
+			}
+		} else if e := check(msg.Get(f), key); e != nil {
+			return e
+		}
+	}
+	return nil
 }
 func WriteModuleResponse(w http.ResponseWriter, r *http.Request, reply proto.Message, err error) {
 	if err != nil {

@@ -197,8 +197,11 @@ function Builder({ seed, latest, edit, prefill, initial, reload }: {
       return
     }
     if (!role) return
+    // A grant may need repair solely because a selected resource disappeared.
+    // Keep this generation's IDs for R27 to resolve and mark as unavailable.
+    // buildBindings rejects associations replaced by a later role generation.
     const initialBindings = role.id === source?.role?.id ? source.bindings.filter(b =>
-      !source.missingPermissions.includes(b.permissionCode)) : []
+      source.causes.includes('INVALID_SCOPE') || !source.missingPermissions.includes(b.permissionCode)) : []
     const prior = config?.role.id === role.id ? config.bindings : initialBindings
     set({ role, permissions, bindings: buildBindings(permissions, prior), validityOnly: false })
     setStep(3)

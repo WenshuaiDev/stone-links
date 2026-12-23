@@ -24,6 +24,8 @@ func (t transaction) Audits(q out.AuditQuery) ([]d.AuditEvent, int64, error) {
 	add("request_id", q.RequestID)
 	add("client_request_id", q.ClientRequestID)
 	add("batch_id", q.BatchID)
+	add("operation_id", q.OperationID)
+	add("item_id", q.ItemID)
 	add("actor_kind", strings.TrimPrefix(q.Actor.Kind, "SUBJECT_KIND_"))
 	add("actor_issuer", q.Actor.Issuer)
 	add("actor_id", q.Actor.ID)
@@ -48,7 +50,7 @@ func (t transaction) Audits(q out.AuditQuery) ([]d.AuditEvent, int64, error) {
 	}
 	rows, e := t.db.Raw(`SELECT id,occurred_at,request_id,coalesce(client_request_id::text,''),coalesce(actor_id::text,''),coalesce(actor_kind,'USER'),coalesce(actor_issuer,'identity'),
  coalesce(subject_id,''),coalesce(subject_kind,''),coalesce(subject_issuer,''),target_type,coalesce(target_id::text,''),action,'AUDIT_RESULT_'||result,reason,source,change_summary::text,
- version_before,version_after,coalesce(batch_id::text,''),'AUDIT_CATEGORY_'||category`+sql+" ORDER BY occurred_at DESC,id DESC LIMIT ? OFFSET ?", append(args, q.Limit, q.Offset)...).Rows()
+ version_before,version_after,coalesce(batch_id::text,''),coalesce(operation_id::text,''),coalesce(item_id::text,''),'AUDIT_CATEGORY_'||category`+sql+" ORDER BY occurred_at DESC,id DESC LIMIT ? OFFSET ?", append(args, q.Limit, q.Offset)...).Rows()
 	if e != nil {
 		return nil, 0, dbError(e)
 	}
@@ -57,7 +59,7 @@ func (t transaction) Audits(q out.AuditQuery) ([]d.AuditEvent, int64, error) {
 	for rows.Next() {
 		var v d.AuditEvent
 		var actor, subject d.Subject
-		if e = rows.Scan(&v.ID, &v.OccurredAt, &v.RequestID, &v.ClientRequestID, &actor.ID, &actor.Kind, &actor.Issuer, &subject.ID, &subject.Kind, &subject.Issuer, &v.TargetType, &v.TargetID, &v.Action, &v.Result, &v.Reason, &v.Source, &v.ChangeSummary, &v.VersionBefore, &v.VersionAfter, &v.BatchID, &v.Category); e != nil {
+		if e = rows.Scan(&v.ID, &v.OccurredAt, &v.RequestID, &v.ClientRequestID, &actor.ID, &actor.Kind, &actor.Issuer, &subject.ID, &subject.Kind, &subject.Issuer, &v.TargetType, &v.TargetID, &v.Action, &v.Result, &v.Reason, &v.Source, &v.ChangeSummary, &v.VersionBefore, &v.VersionAfter, &v.BatchID, &v.OperationID, &v.ItemID, &v.Category); e != nil {
 			return nil, 0, dbError(e)
 		}
 		if actor.ID != "" {

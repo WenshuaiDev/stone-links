@@ -1,0 +1,61 @@
+[2026-12-23T05:28:57Z] START verify-device
+[2026-12-23T05:28:57Z] START verify-base
+protected 271 d165bcfd0f91f0083b555af3da9263de06a45130d0f727268d6f249bcce45356
+PASS check-generated exit=0 duration=8s
+PASS lint exit=0 duration=6s
+PASS typecheck exit=0 duration=8s
+PASS test exit=0 duration=12s
+PASS test-integration exit=0 duration=77s
+PASS test-contract exit=0 duration=49s
+PASS build exit=0 duration=42s
+PASS test-e2e exit=0 duration=584s
+PASS test-performance exit=0 duration=178s
+PASS base-suite 9/9 duration=964s
+protected 271 d165bcfd0f91f0083b555af3da9263de06a45130d0f727268d6f249bcce45356
+PASS verify-base
+verified base exit=0 duration=969s
+[2026-12-23T05:45:06Z] START verify-extensions
+protected 271 d165bcfd0f91f0083b555af3da9263de06a45130d0f727268d6f249bcce45356
+protected 271 d165bcfd0f91f0083b555af3da9263de06a45130d0f727268d6f249bcce45356
+protected 271 d165bcfd0f91f0083b555af3da9263de06a45130d0f727268d6f249bcce45356
+protected 271 d165bcfd0f91f0083b555af3da9263de06a45130d0f727268d6f249bcce45356
+protected 271 d165bcfd0f91f0083b555af3da9263de06a45130d0f727268d6f249bcce45356
+protected 271 d165bcfd0f91f0083b555af3da9263de06a45130d0f727268d6f249bcce45356
+protected 271 d165bcfd0f91f0083b555af3da9263de06a45130d0f727268d6f249bcce45356
+protected 271 d165bcfd0f91f0083b555af3da9263de06a45130d0f727268d6f249bcce45356
+protected 271 d165bcfd0f91f0083b555af3da9263de06a45130d0f727268d6f249bcce45356
+PASS verify-extensions
+verified extensions exit=0 duration=213s
+[2026-12-23T05:48:39Z] START verify-release
+protected 271 d165bcfd0f91f0083b555af3da9263de06a45130d0f727268d6f249bcce45356
+protected 271 d165bcfd0f91f0083b555af3da9263de06a45130d0f727268d6f249bcce45356
+PASS verify-release
+verified release exit=0 duration=63s
+protected 271 d165bcfd0f91f0083b555af3da9263de06a45130d0f727268d6f249bcce45356
+input changes ['server/internal/access/roles.go']
+PASS role list, detail, wizard, user filter, same SID, denials, remaining source, last revocation
+input changes []
+retired old assignment unavailable
+input changes ['server/internal/access/roles.go']
+reinstalled old assignment unavailable
+input changes []
+protected 271 d165bcfd0f91f0083b555af3da9263de06a45130d0f727268d6f249bcce45356
+PASS third role identity.audit_reader
+protected 353 5b7f9dbb4379fde9080139c194b0240edda4b417ee8a052b11137c7b0adfffd2
+PASS device-check-generated exit=0 duration=8s
+PASS device-generate exit=0 duration=2s
+PASS device-lint exit=0 duration=6s
+PASS device-typecheck exit=0 duration=9s
+PASS device-test exit=0 duration=28s
+PASS device-integration exit=0 duration=39s
+PASS device-dev exit=0 duration=18s
+PASS device-api exit=0 duration=47s
+PASS device-chromium exit=0 duration=123s
+PASS device-webkit exit=0 duration=195s
+PASS device-performance exit=0 duration=999s
+PASS device-coexistence exit=0 duration=32s
+PASS device 40 RPCs, mixed assembly, PostgreSQL, Redis, TLS, Chromium, WebKit and 3 load rounds
+protected 353 5b7f9dbb4379fde9080139c194b0240edda4b417ee8a052b11137c7b0adfffd2
+PASS verify-device
+verified device exit=0 duration=1512s
+PASS verify 4/4 and third-role

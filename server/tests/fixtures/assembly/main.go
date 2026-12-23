@@ -14,6 +14,7 @@ import (
 	"syscall"
 
 	"stone-links/server/internal/app"
+	build "stone-links/server/internal/assembly"
 	in "stone-links/server/internal/modules/identity/port/inbound"
 	"stone-links/server/tests/fixtures/support"
 )
@@ -21,7 +22,7 @@ import (
 var selected []support.Module
 
 func assemble() (app.Assembly, error) {
-	var assembly app.Assembly
+	assembly := build.Selected()
 	for _, unit := range selected {
 		handlers := map[string]app.Handler{}
 		for rpc, h := range unit.Methods {

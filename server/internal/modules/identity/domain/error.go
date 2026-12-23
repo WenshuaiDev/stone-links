@@ -4,6 +4,7 @@ package domain
 type Error struct {
 	Reason     string // e.g. VERSION_CONFLICT, no ERROR_REASON_ prefix
 	Field      string
+	DetailCode string
 	RetryAfter int // positive seconds for RATE_LIMITED
 }
 

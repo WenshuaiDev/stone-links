@@ -13,6 +13,7 @@ export function Problem({ error, children, onRetry }: { error: unknown; children
       {children}
       {error instanceof ApiFailure && <div className="mt-1 text-xs leading-5 select-text">
         {error.operationId && <p>操作编号 <code>{error.operationId}</code></p>}
+        {error.clientRequestId && <p>客户端请求编号 <code>{error.clientRequestId}</code></p>}
         {error.requestId && <p>请求编号 <code>{error.requestId}</code></p>}
       </div>}
       {onRetry && <Button className="mt-2" size="sm" variant="outline" onClick={onRetry}>重新查询</Button>}

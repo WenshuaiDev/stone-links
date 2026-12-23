@@ -58,7 +58,7 @@ const extension = createRoute({
   component: () => {
     const { module } = extension.useParams()
     const Page = extensions().find(m => m.namespace === module)?.Page
-    return Page ? <Page /> : <ErrorPage title="404 · 未找到页面" />
+    return Page ? <Page key={module} /> : <ErrorPage title="404 · 未找到页面" />
   },
 })
 

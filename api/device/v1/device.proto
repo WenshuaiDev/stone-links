@@ -1,0 +1,839 @@
+syntax = "proto3";
+
+package device.v1;
+
+import "google/api/annotations.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "stone-links/server/gen/device/v1;devicev1";
+
+enum DeviceStatus {
+  DEVICE_STATUS_UNSPECIFIED = 0;
+  DEVICE_STATUS_PENDING = 1;
+  DEVICE_STATUS_ENABLED = 2;
+  DEVICE_STATUS_DISABLED = 3;
+  DEVICE_STATUS_RETIRED = 4;
+}
+
+message DeviceInput {
+  optional string device_code = 1;
+  string name = 2;
+  string type_name = 3;
+  optional string manufacturer = 4;
+  optional string model = 5;
+  optional string serial_number = 6;
+  optional string remark = 7;
+}
+
+message DeviceFilter {
+  optional string keyword = 1;
+  repeated DeviceStatus statuses = 2;
+  repeated string type_names = 3;
+  repeated string manufacturers = 4;
+  repeated string models = 5;
+  repeated string group_ids = 6;
+  optional bool ungrouped = 7;
+  optional google.protobuf.Timestamp created_from = 8;
+  optional google.protobuf.Timestamp created_until = 9;
+  optional string sort_by = 10;
+  optional bool descending = 11;
+}
+message GroupLabel {
+  string group_id = 1;
+  string name = 2;
+}
+message Actor {
+  string id = 1;
+  string display_name = 2;
+}
+message DeviceRow {
+  string device_id = 1;
+  string device_code = 2;
+  string name = 3;
+  string type_name = 4;
+  string manufacturer = 5;
+  string model = 6;
+  string serial_number = 7;
+  DeviceStatus status = 8;
+  repeated GroupLabel groups = 9;
+  int64 version = 10;
+  int64 membership_version = 11;
+  google.protobuf.Timestamp created_at = 12;
+  google.protobuf.Timestamp updated_at = 13;
+  repeated string allowed_actions = 14;
+}
+message DeviceDetail {
+  DeviceRow device = 1;
+  string remark = 2;
+  Actor created_by = 3;
+  Actor updated_by = 4;
+  optional google.protobuf.Timestamp first_enabled_at = 5;
+  optional google.protobuf.Timestamp retired_at = 6;
+  optional Actor retired_by = 7;
+  optional string retire_reason = 8;
+  repeated GroupLabel retired_groups = 9;
+}
+message GroupRow {
+  string group_id = 1;
+  string name = 2;
+  string description = 3;
+  int64 version = 4;
+  int64 member_revision = 5;
+  optional int64 visible_count = 6;
+  google.protobuf.Timestamp created_at = 7;
+  google.protobuf.Timestamp updated_at = 8;
+  repeated string allowed_actions = 9;
+}
+message Target {
+  string device_id = 1;
+  int64 expected_version = 2;
+  int64 expected_membership_version = 3;
+}
+message Difference {
+  string field = 1;
+  string before = 2;
+  string after = 3;
+}
+message Event {
+  string event_id = 1;
+  string event_type = 2;
+  google.protobuf.Timestamp occurred_at = 3;
+  Actor actor = 4;
+  string source = 5;
+  string reason = 6;
+  repeated Difference changes = 7;
+  optional GroupLabel group = 8;
+  string request_id = 9;
+  optional string batch_id = 10;
+  string operation_id = 11;
+  int64 version = 12;
+  optional string item_id = 13;
+}
+message Receipt {
+  string operation_id = 1;
+  string outcome = 2;
+  string request_id = 3;
+  optional string target_id = 4;
+  optional int64 version = 5;
+  optional string batch_id = 6;
+  optional string reason_code = 7;
+  optional string client_request_id = 8;
+}
+message Counts {
+  int32 total = 1;
+  int32 ready = 2;
+  int32 duplicate = 3;
+  int32 success = 4;
+  int32 failed = 5;
+  int32 skipped = 6;
+  int32 unknown = 7;
+  int32 pending = 8;
+  int32 processing = 9;
+}
+message ItemResult {
+  string item_id = 1;
+  int32 position = 2;
+  optional int32 row_number = 3;
+  optional string device_id = 4;
+  optional string device_code = 5;
+  string result = 6;
+  optional string reason_code = 7;
+  optional string field = 8;
+  optional string message = 9;
+  optional string request_id = 10;
+  optional int64 version = 11;
+  optional int64 membership_version = 12;
+  optional DeviceStatus status = 13;
+  optional DeviceInput input = 14;
+  repeated int32 matching_rows = 15;
+  repeated DeviceLabel matches = 16;
+  repeated string affected_actions = 17;
+  optional string name = 18;
+  // The fields above describe the original result. Only a currently
+  // readable device can be selected for a subsequent operation.
+  optional DeviceLabel current = 19;
+}
+message DeviceLabel {
+  string device_id = 1;
+  string device_code = 2;
+  string name = 3;
+  int64 version = 4;
+  int64 membership_version = 5;
+}
+message Preview {
+  string preview_token = 1;
+  google.protobuf.Timestamp expires_at = 2;
+  string summary = 3;
+  repeated ItemResult items = 4;
+  repeated string warnings = 5;
+  optional DeviceInput input = 6;
+  repeated Difference changes = 7;
+  bool duplicate = 8;
+  repeated DeviceLabel matches = 9;
+  repeated string affected_actions = 10;
+}
+message BatchPreview {
+  string batch_id = 1;
+  string preview_token = 2;
+  google.protobuf.Timestamp expires_at = 3;
+  Counts counts = 4;
+  repeated ItemResult items = 5;
+  string summary = 6;
+  repeated string warnings = 7;
+  optional GroupLabel group = 8;
+  optional bool joining = 9;
+}
+message BatchResult {
+  string batch_id = 1;
+  string operation_id = 2;
+  string status = 3;
+  Counts counts = 4;
+  repeated ItemResult items = 5;
+  optional string continuation = 6;
+  int32 page = 7;
+  int32 page_size = 8;
+  optional string message = 9;
+  string action = 10;
+}
+message Workbook {
+  string file_name = 1;
+  string media_type = 2;
+  string content_base64 = 3;
+}
+message Selection {
+  repeated string device_ids = 1;
+}
+message ExportJob {
+  string export_id = 1;
+  string operation_id = 2;
+  string status = 3;
+  int32 progress = 4;
+  int32 row_count = 5;
+  int32 parts = 6;
+  google.protobuf.Timestamp expires_at = 7;
+  optional string reason_code = 8;
+}
+
+service DeviceService {
+  // D01 P01
+  rpc ListDevices(ListDevicesRequest) returns (ListDevicesResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/items/list"
+      body: "*"
+    };
+  }
+  // D02 P01
+  rpc GetDevice(GetDeviceRequest) returns (GetDeviceResponse) {
+    option (google.api.http) = {get: "/api/device/v1/items/detail"};
+  }
+  // D03 P08
+  rpc ListDeviceHistory(ListDeviceHistoryRequest) returns (ListDeviceHistoryResponse) {
+    option (google.api.http) = {get: "/api/device/v1/items/history"};
+  }
+  // D04 P02
+  rpc PreviewRegistration(PreviewRegistrationRequest) returns (PreviewRegistrationResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/items/register-preview"
+      body: "*"
+    };
+  }
+  // D05 P02
+  rpc RegisterDevice(RegisterDeviceRequest) returns (RegisterDeviceResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/items/register"
+      body: "*"
+    };
+  }
+  // D06 P03
+  rpc PreviewDeviceUpdate(PreviewDeviceUpdateRequest) returns (PreviewDeviceUpdateResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/items/update-preview"
+      body: "*"
+    };
+  }
+  // D07 P03
+  rpc UpdateDevice(UpdateDeviceRequest) returns (UpdateDeviceResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/items/update"
+      body: "*"
+    };
+  }
+  // D08 P04
+  rpc PreviewEnable(PreviewEnableRequest) returns (PreviewEnableResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/items/enable-preview"
+      body: "*"
+    };
+  }
+  // D09 P04
+  rpc EnableDevices(EnableDevicesRequest) returns (EnableDevicesResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/items/enable"
+      body: "*"
+    };
+  }
+  // D10 P05
+  rpc PreviewDisable(PreviewDisableRequest) returns (PreviewDisableResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/items/disable-preview"
+      body: "*"
+    };
+  }
+  // D11 P05
+  rpc DisableDevices(DisableDevicesRequest) returns (DisableDevicesResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/items/disable"
+      body: "*"
+    };
+  }
+  // D12 P06
+  rpc PreviewRetire(PreviewRetireRequest) returns (PreviewRetireResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/items/retire-preview"
+      body: "*"
+    };
+  }
+  // D13 P06
+  rpc RetireDevices(RetireDevicesRequest) returns (RetireDevicesResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/items/retire"
+      body: "*"
+    };
+  }
+  // D14 P07
+  rpc PreviewDelete(PreviewDeleteRequest) returns (PreviewDeleteResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/items/delete-preview"
+      body: "*"
+    };
+  }
+  // D15 P07
+  rpc DeleteDevices(DeleteDevicesRequest) returns (DeleteDevicesResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/items/delete"
+      body: "*"
+    };
+  }
+  // D16 P11
+  rpc ListDeviceGroups(ListDeviceGroupsRequest) returns (ListDeviceGroupsResponse) {
+    option (google.api.http) = {get: "/api/device/v1/groups/list"};
+  }
+  // D17 P11
+  rpc GetDeviceGroup(GetDeviceGroupRequest) returns (GetDeviceGroupResponse) {
+    option (google.api.http) = {get: "/api/device/v1/groups/detail"};
+  }
+  // D18 P12
+  rpc CreateDeviceGroup(CreateDeviceGroupRequest) returns (CreateDeviceGroupResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/groups/create"
+      body: "*"
+    };
+  }
+  // D19 P13
+  rpc UpdateDeviceGroup(UpdateDeviceGroupRequest) returns (UpdateDeviceGroupResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/groups/update"
+      body: "*"
+    };
+  }
+  // D20 P14
+  rpc PreviewGroupDeletion(PreviewGroupDeletionRequest) returns (PreviewGroupDeletionResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/groups/delete-preview"
+      body: "*"
+    };
+  }
+  // D21 P14
+  rpc DeleteDeviceGroup(DeleteDeviceGroupRequest) returns (DeleteDeviceGroupResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/groups/delete"
+      body: "*"
+    };
+  }
+  // D22 P15
+  rpc ListMembershipOptions(ListMembershipOptionsRequest) returns (ListMembershipOptionsResponse) {
+    option (google.api.http) = {get: "/api/device/v1/members/options"};
+  }
+  // D23 P15
+  rpc PreviewMembership(PreviewMembershipRequest) returns (PreviewMembershipResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/members/preview"
+      body: "*"
+    };
+  }
+  // D24 P15
+  rpc ChangeMembership(ChangeMembershipRequest) returns (ChangeMembershipResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/members/apply"
+      body: "*"
+    };
+  }
+  // D25 P01
+  rpc ListVisibleDeviceGroups(ListVisibleDeviceGroupsRequest) returns (ListVisibleDeviceGroupsResponse) {
+    option (google.api.http) = {get: "/api/device/v1/items/group-filters"};
+  }
+  // D26 P09
+  rpc GetImportTemplate(GetImportTemplateRequest) returns (GetImportTemplateResponse) {
+    option (google.api.http) = {get: "/api/device/v1/import/template"};
+  }
+  // D27 P09
+  rpc PreviewImport(PreviewImportRequest) returns (PreviewImportResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/import/preview"
+      body: "*"
+    };
+  }
+  // D28 P09
+  rpc ListImportRows(ListImportRowsRequest) returns (ListImportRowsResponse) {
+    option (google.api.http) = {get: "/api/device/v1/import/rows"};
+  }
+  // D29 P09
+  rpc ImportDevices(ImportDevicesRequest) returns (ImportDevicesResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/import/confirm"
+      body: "*"
+    };
+  }
+  // D30 P09
+  rpc GetImportResult(GetImportResultRequest) returns (GetImportResultResponse) {
+    option (google.api.http) = {get: "/api/device/v1/import/result"};
+  }
+  // D31 P09
+  rpc GetImportFailures(GetImportFailuresRequest) returns (GetImportFailuresResponse) {
+    option (google.api.http) = {get: "/api/device/v1/import/failures"};
+  }
+  // D32 P10
+  rpc PreviewExport(PreviewExportRequest) returns (PreviewExportResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/export/preview"
+      body: "*"
+    };
+  }
+  // D33 P10
+  rpc StartExport(StartExportRequest) returns (StartExportResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/export/start"
+      body: "*"
+    };
+  }
+  // D34 P10
+  rpc GetExportStatus(GetExportStatusRequest) returns (GetExportStatusResponse) {
+    option (google.api.http) = {get: "/api/device/v1/export/status"};
+  }
+  // D35 P10
+  rpc DownloadExportPart(DownloadExportPartRequest) returns (DownloadExportPartResponse) {
+    option (google.api.http) = {get: "/api/device/v1/export/part"};
+  }
+  // D36 P10
+  rpc CancelExport(CancelExportRequest) returns (CancelExportResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/export/cancel"
+      body: "*"
+    };
+  }
+  // D37 P15
+  rpc GetMembershipResult(GetMembershipResultRequest) returns (GetMembershipResultResponse) {
+    option (google.api.http) = {get: "/api/device/v1/members/result"};
+  }
+  // D38 P01
+  rpc GetDeviceOperation(GetDeviceOperationRequest) returns (GetDeviceOperationResponse) {
+    option (google.api.http) = {get: "/api/device/v1/items/operation"};
+  }
+  // D39 P11
+  rpc GetGroupOperation(GetGroupOperationRequest) returns (GetGroupOperationResponse) {
+    option (google.api.http) = {get: "/api/device/v1/groups/operation"};
+  }
+  // D40 P12
+  rpc GetGroupCreation(GetGroupCreationRequest) returns (GetGroupCreationResponse) {
+    option (google.api.http) = {get: "/api/device/v1/groups/creation"};
+  }
+}
+
+message ListDevicesRequest {
+  optional DeviceFilter filter = 1;
+  optional int32 page = 2;
+  optional int32 page_size = 3;
+}
+message ListDevicesResponse {
+  repeated DeviceRow items = 1;
+  int64 total = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+}
+
+message GetDeviceRequest {
+  string device_id = 1;
+}
+message GetDeviceResponse {
+  DeviceDetail detail = 1;
+}
+
+message ListDeviceHistoryRequest {
+  string device_id = 1;
+  optional string event_type = 2;
+  optional google.protobuf.Timestamp from = 3;
+  optional google.protobuf.Timestamp until = 4;
+  optional int32 page = 5;
+  optional int32 page_size = 6;
+}
+message ListDeviceHistoryResponse {
+  repeated Event items = 1;
+  int64 total = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+}
+
+message PreviewRegistrationRequest {
+  DeviceInput input = 1;
+}
+message PreviewRegistrationResponse {
+  Preview preview = 1;
+}
+
+message RegisterDeviceRequest {
+  string operation_id = 1;
+  string preview_token = 2;
+  optional bool confirm_duplicate = 3;
+}
+message RegisterDeviceResponse {
+  Receipt receipt = 1;
+  optional DeviceRow device = 2;
+}
+
+message PreviewDeviceUpdateRequest {
+  Target target = 1;
+  DeviceInput input = 2;
+}
+message PreviewDeviceUpdateResponse {
+  Preview preview = 1;
+}
+
+message UpdateDeviceRequest {
+  string operation_id = 1;
+  string preview_token = 2;
+  optional bool confirm_duplicate = 3;
+}
+message UpdateDeviceResponse {
+  Receipt receipt = 1;
+  optional DeviceRow device = 2;
+}
+
+message PreviewEnableRequest {
+  repeated Target items = 1;
+}
+message PreviewEnableResponse {
+  BatchPreview preview = 1;
+}
+
+message EnableDevicesRequest {
+  string operation_id = 1;
+  string batch_id = 2;
+  optional string preview_token = 3;
+  optional string continuation = 4;
+}
+message EnableDevicesResponse {
+  BatchResult batch = 1;
+}
+
+message PreviewDisableRequest {
+  repeated Target items = 1;
+  optional string reason = 2;
+}
+message PreviewDisableResponse {
+  BatchPreview preview = 1;
+}
+
+message DisableDevicesRequest {
+  string operation_id = 1;
+  string batch_id = 2;
+  optional string preview_token = 3;
+  optional string continuation = 4;
+}
+message DisableDevicesResponse {
+  BatchResult batch = 1;
+}
+
+message PreviewRetireRequest {
+  repeated Target items = 1;
+  string reason = 2;
+}
+message PreviewRetireResponse {
+  BatchPreview preview = 1;
+}
+
+message RetireDevicesRequest {
+  string operation_id = 1;
+  string batch_id = 2;
+  optional string preview_token = 3;
+  optional string continuation = 4;
+}
+message RetireDevicesResponse {
+  BatchResult batch = 1;
+}
+
+message PreviewDeleteRequest {
+  repeated Target items = 1;
+}
+message PreviewDeleteResponse {
+  BatchPreview preview = 1;
+}
+
+message DeleteDevicesRequest {
+  string operation_id = 1;
+  string batch_id = 2;
+  optional string preview_token = 3;
+  optional string continuation = 4;
+}
+message DeleteDevicesResponse {
+  BatchResult batch = 1;
+}
+
+message ListDeviceGroupsRequest {
+  optional string keyword = 1;
+  optional string sort_by = 2;
+  optional bool descending = 3;
+  optional int32 page = 4;
+  optional int32 page_size = 5;
+}
+message ListDeviceGroupsResponse {
+  repeated GroupRow items = 1;
+  int64 total = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+}
+
+message GetDeviceGroupRequest {
+  string group_id = 1;
+  optional DeviceStatus status = 2;
+  optional int32 page = 3;
+  optional int32 page_size = 4;
+}
+message GetDeviceGroupResponse {
+  GroupRow group = 1;
+  repeated DeviceRow items = 2;
+  int64 total = 3;
+  int32 page = 4;
+  int32 page_size = 5;
+}
+
+message CreateDeviceGroupRequest {
+  string operation_id = 1;
+  string name = 2;
+  optional string description = 3;
+}
+message CreateDeviceGroupResponse {
+  Receipt receipt = 1;
+}
+
+message UpdateDeviceGroupRequest {
+  string operation_id = 1;
+  string group_id = 2;
+  int64 expected_version = 3;
+  string name = 4;
+  optional string description = 5;
+}
+message UpdateDeviceGroupResponse {
+  Receipt receipt = 1;
+  optional GroupRow group = 2;
+}
+
+message PreviewGroupDeletionRequest {
+  string group_id = 1;
+  int64 expected_version = 2;
+  int64 expected_member_revision = 3;
+}
+message PreviewGroupDeletionResponse {
+  Preview preview = 1;
+}
+
+message DeleteDeviceGroupRequest {
+  string operation_id = 1;
+  string preview_token = 2;
+}
+message DeleteDeviceGroupResponse {
+  Receipt receipt = 1;
+}
+
+message ListMembershipOptionsRequest {
+  optional string keyword = 1;
+  optional string group_id = 2;
+  bool joining = 3;
+  optional int32 page = 4;
+  optional int32 page_size = 5;
+}
+message ListMembershipOptionsResponse {
+  repeated GroupLabel groups = 1;
+  repeated DeviceLabel devices = 2;
+  int64 total = 3;
+  int32 page = 4;
+  int32 page_size = 5;
+}
+
+message PreviewMembershipRequest {
+  string group_id = 1;
+  bool joining = 2;
+  repeated Target items = 3;
+}
+message PreviewMembershipResponse {
+  BatchPreview preview = 1;
+}
+
+message ChangeMembershipRequest {
+  string operation_id = 1;
+  string batch_id = 2;
+  optional string preview_token = 3;
+  optional string continuation = 4;
+}
+message ChangeMembershipResponse {
+  BatchResult batch = 1;
+}
+
+message ListVisibleDeviceGroupsRequest {
+  optional string keyword = 1;
+  optional int32 page = 2;
+  optional int32 page_size = 3;
+}
+message ListVisibleDeviceGroupsResponse {
+  repeated GroupLabel items = 1;
+  int64 total = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+}
+
+message GetImportTemplateRequest {}
+message GetImportTemplateResponse {
+  Workbook workbook = 1;
+}
+
+message PreviewImportRequest {
+  string file_name = 1;
+  string content_base64 = 2;
+}
+message PreviewImportResponse {
+  BatchPreview preview = 1;
+}
+
+message ListImportRowsRequest {
+  string batch_id = 1;
+  optional string problem = 2;
+  optional int32 page = 3;
+  optional int32 page_size = 4;
+}
+message ListImportRowsResponse {
+  repeated ItemResult items = 1;
+  int64 total = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+}
+
+message ImportDevicesRequest {
+  string operation_id = 1;
+  string batch_id = 2;
+  optional string preview_token = 3;
+  optional string continuation = 4;
+  repeated int32 confirmed_row_numbers = 5;
+}
+message ImportDevicesResponse {
+  BatchResult batch = 1;
+}
+
+message GetImportResultRequest {
+  string batch_id = 1;
+  optional string result = 2;
+  optional int32 page = 3;
+  optional int32 page_size = 4;
+}
+message GetImportResultResponse {
+  BatchResult batch = 1;
+}
+
+message GetImportFailuresRequest {
+  string batch_id = 1;
+}
+message GetImportFailuresResponse {
+  Workbook workbook = 1;
+}
+
+message PreviewExportRequest {
+  oneof source {
+    Selection selection = 1;
+    DeviceFilter filter = 2;
+  }
+}
+message PreviewExportResponse {
+  Preview preview = 1;
+  int32 eligible_count = 2;
+  repeated string fields = 3;
+}
+
+message StartExportRequest {
+  string operation_id = 1;
+  string preview_token = 2;
+  repeated string confirmed_device_ids = 3;
+}
+message StartExportResponse {
+  ExportJob job = 1;
+}
+
+message GetExportStatusRequest {
+  optional string export_id = 1;
+  optional string operation_id = 2;
+}
+message GetExportStatusResponse {
+  ExportJob job = 1;
+}
+
+message DownloadExportPartRequest {
+  string export_id = 1;
+  int32 part = 2;
+}
+message DownloadExportPartResponse {
+  string export_id = 1;
+  int32 part = 2;
+  int32 parts = 3;
+  int64 total_bytes = 4;
+  Workbook workbook = 5;
+}
+
+message CancelExportRequest {
+  string export_id = 1;
+  string operation_id = 2;
+}
+message CancelExportResponse {
+  Receipt receipt = 1;
+}
+
+message GetMembershipResultRequest {
+  string batch_id = 1;
+  optional string result = 2;
+  optional int32 page = 3;
+  optional int32 page_size = 4;
+}
+message GetMembershipResultResponse {
+  BatchResult batch = 1;
+}
+
+message GetDeviceOperationRequest {
+  string operation_id = 1;
+  optional int32 page = 2;
+  optional int32 page_size = 3;
+  optional string result = 4;
+}
+message GetDeviceOperationResponse {
+  optional Receipt receipt = 1;
+  optional BatchResult batch = 2;
+}
+
+message GetGroupOperationRequest {
+  string operation_id = 1;
+}
+message GetGroupOperationResponse {
+  Receipt receipt = 1;
+}
+
+message GetGroupCreationRequest {
+  string operation_id = 1;
+}
+message GetGroupCreationResponse {
+  Receipt receipt = 1;
+}

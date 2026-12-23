@@ -1,0 +1,5 @@
+{"name":"B07 B11","file":"illegal","previewFields":[[2,"deviceCode","不支持公式，请改用文本","FAILED"],[3,null,null,"READY"],[4,"name","字段格式或内容不符合要求，请修正后重传","FAILED"]],"result":[[2,"deviceCode","字段格式或内容不符合要求，请修正后重传","FAILED"],[3,null,null,"SUCCESS"],[4,"name","字段格式或内容不符合要求，请修正后重传","FAILED"]],"reupload":[[2,"deviceCode","FAILED"],[3,"name","FAILED"]]}
+{"name":"B07 B11","file":"number","previewFields":[[2,"deviceCode","请使用文本单元格","FAILED"],[3,null,null,"READY"]],"result":[[2,"deviceCode","字段格式或内容不符合要求，请修正后重传","FAILED"],[3,null,null,"SUCCESS"]],"reupload":[[2,"name","FAILED"]]}
+{"name":"G11","created":1,"attempt":"SELF_OPERATION_FORBIDDEN","actualRows":[{"count":"0"}]}
+{"name":"E08","rawRows":10000,"maxLengthFields":true,"aboveLimit":["filter.rowLimit"],"eligible":10000}
+{"name":"E08","job":"45a99c95-71cd-48d5-8211-7386f5218bf1","status":"FAILED","reason":"FILE_TOO_LARGE","rows":10000,"parts":0,"download":409,"downloadReason":"TASK_EXPIRED"}

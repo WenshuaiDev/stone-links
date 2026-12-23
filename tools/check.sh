@@ -1,6 +1,11 @@
 #!/bin/sh
 set -eu
 # Explicit inputs. Compose never imports the developer's .env in verification.
+case "$1" in
+ build) export STONE_ENTRY=${STONE_ENTRY:-main} ;;
+ *) unset STONE_ENTRY ;;
+esac
+unset RETIRE_MODULES RETIRE_ROLES
 unset COMPOSE_FILE COMPOSE_PROFILES COMPOSE_PROJECT_NAME WEB_PORT LOCAL_HTTP LOG_LEVEL TRUSTED_PROXY
 unset VITE_SITE_NAME VITE_SITE_TITLE VITE_SITE_ICON VITE_SITE_BACKGROUND VITE_SITE_PRIMARY
 unset DEPLOY_FILE DEPLOY_PROJECT SITE_ID COOKIE_NAME
@@ -21,7 +26,8 @@ export EVIDENCE_DIR
 case "$1" in
   verify)
     echo "Verification evidence  $EVIDENCE_DIR"
-    for mode in base extensions release; do
+    verify_mode(){
+      mode=$1
       started=$(date +%s)
       echo "[$(date -u +%FT%TZ)] START verify-$mode"
       sh tools/verify-inputs.sh "$mode" > "$EVIDENCE_DIR/$mode.log" 2>&1 || {
@@ -30,11 +36,36 @@ case "$1" in
       grep -E '^(PASS |protected |OP01 |P0|F[0-5] |D0|ok[[:space:]])' "$EVIDENCE_DIR/$mode.log" || :
       grep -q "^PASS verify-$mode" "$EVIDENCE_DIR/$mode.log" || exit 1
       echo "verified $mode exit=0 duration=$(($(date +%s)-started))s"
-      if [ "$mode" != base ];then cmp "$EVIDENCE_DIR/base/frozen.json" "$EVIDENCE_DIR/$mode/frozen.json";fi
-    done
-    echo 'PASS verify 3/3'
+      if [ "$mode" != base ] && [ "$mode" != device ];then cmp "$EVIDENCE_DIR/base/frozen.json" "$EVIDENCE_DIR/$mode/frozen.json";fi
+    }
+    baseline(){
+      for mode in base extensions release;do verify_mode "$mode";done
+      if [ -d api/device ];then
+        EVIDENCE_DIR="$EVIDENCE_DIR/third-role" sh tools/acceptance.sh identity.audit_reader
+      fi
+    }
+    if [ -d api/device ] && [ "${VERIFY_DEVICE_PARALLEL:-0}" = 1 ];then
+      # Both paths use separate freezes, tags, databases and evidence roots.
+      # Wait for both so an early error cannot orphan the other test stack.
+      verify_mode device &
+      optional=$!
+      baseline &
+      standard=$!
+      result=0
+      wait "$standard" || result=1
+      wait "$optional" || result=1
+      test "$result" = 0
+    else
+      baseline
+      if [ -d api/device ];then verify_mode device;fi
+    fi
+    if [ -d api/device ];then
+      echo 'PASS verify 4/4 and third-role'
+    else
+      echo 'PASS verify 3/3'
+    fi
     exit 0 ;;
-  verify-base|verify-extensions|verify-release)
+  verify-base|verify-extensions|verify-release|verify-device)
     echo "Verification evidence  $EVIDENCE_DIR"
     exec sh tools/verify-inputs.sh "${1#verify-}" ;;
 esac
@@ -111,11 +142,11 @@ frontend(){
     -v "$PWD/web/playwright.config.ts:/workspace/web/playwright.config.ts:ro" "stone-links-tools:$STONE_TAG" pnpm run "$1"
 }
 build_server(){
-  docker build -q "$@" --build-arg "STONE_VERSION=$STONE_TAG" -t "stone-links-server:$STONE_TAG" -f deploy/server.Dockerfile .
+  docker build -q "$@" --build-arg "STONE_ENTRY=${STONE_ENTRY:-main}" --build-arg "STONE_VERSION=$STONE_TAG" -t "stone-links-server:$STONE_TAG" -f deploy/server.Dockerfile .
 }
 production(){
   build_server "$@"
-  docker build -q "$@" -t "stone-links-web:$STONE_TAG" -f deploy/web.Dockerfile .
+  docker build -q "$@" --build-arg "STONE_ENTRY=${STONE_ENTRY:-main}" -t "stone-links-web:$STONE_TAG" -f deploy/web.Dockerfile .
 }
 browser_image(){
   docker build -q -t "stone-links-browser:$STONE_TAG" -f deploy/browser.Dockerfile .
@@ -130,7 +161,7 @@ case "$1" in
   lint)
     docker build -q -t "stone-gen:$STONE_TAG" -f deploy/generator.Dockerfile .
     docker run --rm -v "$PWD:/workspace:ro" -v stoneauth-buf:/root/.cache/buf "stone-gen:$STONE_TAG" buf lint
-    go_checks sh -ec 'test -z "$(gofmt -l cmd internal migrations tests)" && go vet -mod=readonly ./... && go vet -mod=readonly -tags integration ./...'
+    go_checks sh -ec 'out=$(gofmt -l cmd internal migrations tests); if [ -n "$out" ];then echo "$out";exit 1;fi; go vet -mod=readonly ./... && go vet -mod=readonly -tags integration ./...'
     frontend lint ;;
   typecheck) frontend typecheck ;;
   test)

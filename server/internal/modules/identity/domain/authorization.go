@@ -156,8 +156,12 @@ type Branch struct {
 	From, Until *time.Time
 	Required    []Binding
 }
+type Reference func(scopeCode, id string) (blocked bool, actions []string, revision string, err error)
+
 type Plan struct {
-	// Related contains only sibling actions in the same module and domain.
+	Reference       Reference `json:"-"`
+	SessionRevision string    `json:"-"`
+	// Related contains same-domain siblings and declared read projections.
 	// The plans share this snapshot, with no recursive Related links.
 	Related        map[string]Plan
 	Subject        Subject
@@ -184,11 +188,15 @@ type ScopeProvider interface {
 	Revision(context.Context, View, Subject) (string, error)
 }
 type Extension struct {
-	Definition access.Module
-	Provider   ScopeProvider
+	UUIDIdentifiers bool
+	SessionRevision bool
+	Definition      access.Module
+	Provider        ScopeProvider
 }
 
 type AuditEvent struct {
+	OperationID     string    `json:"operationId,omitempty"`
+	ItemID          string    `json:"itemId,omitempty"`
 	ID              string    `json:"id"`
 	OccurredAt      time.Time `json:"occurredAt"`
 	RequestID       string    `json:"requestId"`

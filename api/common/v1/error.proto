@@ -40,6 +40,7 @@ enum ErrorReason {
   ERROR_REASON_INVALID_GRANT_STATE = 32;
   ERROR_REASON_DUPLICATE_GRANT = 33;
   ERROR_REASON_SCOPE_STALE = 34;
+  ERROR_REASON_STATE_CONFLICT = 35;
 }
 
 message FieldViolation {
@@ -53,4 +54,5 @@ message ApiError {
   string message = 3;
   string request_id = 4;
   repeated FieldViolation violations = 5;
+  optional string detail_code = 6;
 }

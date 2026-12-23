@@ -228,6 +228,9 @@ type ScopeDefinition struct {
 	Capabilities  []string               `protobuf:"bytes,10,rep,name=capabilities,proto3" json:"capabilities,omitempty"`
 	Constraints   *ScopeConstraints      `protobuf:"bytes,11,opt,name=constraints,proto3" json:"constraints,omitempty"`
 	Options       []*ScopeOption         `protobuf:"bytes,12,rep,name=options,proto3" json:"options,omitempty"`
+	GroupSlot     string                 `protobuf:"bytes,13,opt,name=group_slot,json=groupSlot,proto3" json:"group_slot,omitempty"`
+	Standalone    bool                   `protobuf:"varint,14,opt,name=standalone,proto3" json:"standalone,omitempty"`
+	MaxGroups     int32                  `protobuf:"varint,15,opt,name=max_groups,json=maxGroups,proto3" json:"max_groups,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -344,6 +347,27 @@ func (x *ScopeDefinition) GetOptions() []*ScopeOption {
 		return x.Options
 	}
 	return nil
+}
+
+func (x *ScopeDefinition) GetGroupSlot() string {
+	if x != nil {
+		return x.GroupSlot
+	}
+	return ""
+}
+
+func (x *ScopeDefinition) GetStandalone() bool {
+	if x != nil {
+		return x.Standalone
+	}
+	return false
+}
+
+func (x *ScopeDefinition) GetMaxGroups() int32 {
+	if x != nil {
+		return x.MaxGroups
+	}
+	return 0
 }
 
 type NoParameters struct {
@@ -1804,7 +1828,7 @@ const file_identity_v1_scope_proto_rawDesc = "" +
 	"\amaximum\x18\x05 \x01(\tR\amaximum\x12\x1e\n" +
 	"\n" +
 	"searchable\x18\x06 \x01(\bR\n" +
-	"searchable\"\xba\x03\n" +
+	"searchable\"\x98\x04\n" +
 	"\x0fScopeDefinition\x12\x12\n" +
 	"\x04code\x18\x01 \x01(\tR\x04code\x12\x16\n" +
 	"\x06module\x18\x02 \x01(\tR\x06module\x12\x16\n" +
@@ -1819,7 +1843,14 @@ const file_identity_v1_scope_proto_rawDesc = "" +
 	"\fcapabilities\x18\n" +
 	" \x03(\tR\fcapabilities\x12?\n" +
 	"\vconstraints\x18\v \x01(\v2\x1d.identity.v1.ScopeConstraintsR\vconstraints\x122\n" +
-	"\aoptions\x18\f \x03(\v2\x18.identity.v1.ScopeOptionR\aoptions\"\x0e\n" +
+	"\aoptions\x18\f \x03(\v2\x18.identity.v1.ScopeOptionR\aoptions\x12\x1d\n" +
+	"\n" +
+	"group_slot\x18\r \x01(\tR\tgroupSlot\x12\x1e\n" +
+	"\n" +
+	"standalone\x18\x0e \x01(\bR\n" +
+	"standalone\x12\x1d\n" +
+	"\n" +
+	"max_groups\x18\x0f \x01(\x05R\tmaxGroups\"\x0e\n" +
 	"\fNoParameters\" \n" +
 	"\x06Values\x12\x16\n" +
 	"\x06values\x18\x01 \x03(\tR\x06values\"7\n" +

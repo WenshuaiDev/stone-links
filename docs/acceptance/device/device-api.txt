@@ -1,0 +1,18 @@
+A01 §1 4 devices, 3 groups, independent registrar, maintainer, role operator, grantor and reader
+A14 U06 U08 G01 G02 12 decisions, allowed actions, visible IDs and counts match
+E01 E02 E03 E05 E06 E07 E08 no expansion or lost-target reuse, owner, bounds, cancel and empty
+E04 unrelated revoked source does not block delivery
+E04 same target and grant sets, original source lost per device
+G06 G07 G08 U10 post-transfer old confirmation refused; one source retained, then none
+G01 G04 G05 group version, stable ID, occupied and deleted groups
+U02–U05 U09–U15 C07 validation, identity, version conflicts, lock, transitions and history
+B06 B07 B08 B09 B11 template, file checks, duplicate confirmations, failure-only workbook
+V04 V05 V07 40 successful and 40 denied methods, direct and TLS negative checks, event correlation
+E04 E05 old source lost despite equivalent grant; passive logout cancellation
+V04 successful typed RPCs 40
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+B06 B11 E01 E02 E07 inspected workbook cells, source rows and text types
+E05 expired session cancelled, active second session cannot collect

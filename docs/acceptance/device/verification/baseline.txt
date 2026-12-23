@@ -1,0 +1,24 @@
+PASS check-generated exit=0 duration=6s
+PASS lint exit=0 duration=6s
+PASS typecheck exit=0 duration=4s
+PASS test exit=0 duration=7s
+PASS test-integration exit=0 duration=60s
+PASS test-contract exit=0 duration=33s
+PASS build exit=0 duration=38s
+[chromium] RBAC UI02–06 UI11 UI12 · 独立边界样本、并发版本、键盘和 50 人批次
+  failed rbac.spec.ts:460 3494 ms
+  tests/e2e/rbac.spec.ts:460:91
+FAIL test-e2e
+F0 verified 2 requests and scoped sets
+F0 base live probes, schema, descriptor and immutable inputs checked
+F1 verified 57 requests and scoped sets
+F1 a live probes, schema, descriptor and immutable inputs checked
+F2 verified 16 requests and scoped sets
+F2 b live probes, schema, descriptor and immutable inputs checked
+F3 verified 41 requests and scoped sets
+F3 both live probes, schema, descriptor and immutable inputs checked
+F4 verified 4 requests and scoped sets
+F4 b live probes, schema, descriptor and immutable inputs checked
+F5 verified 2 requests and scoped sets
+F5 base live probes, schema, descriptor and immutable inputs checked
+PASS verify-extensions

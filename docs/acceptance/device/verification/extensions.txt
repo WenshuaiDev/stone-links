@@ -1,0 +1,27 @@
+D03 D04 EX11 private tables, Proto edges, protected files and additions refused
+protected 271 d165bcfd0f91f0083b555af3da9263de06a45130d0f727268d6f249bcce45356
+F0 verified 2 requests and scoped sets
+protected 271 d165bcfd0f91f0083b555af3da9263de06a45130d0f727268d6f249bcce45356
+F0 base live probes, schema, descriptor and immutable inputs checked
+F1 verified 57 requests and scoped sets
+Browser suite passed
+protected 271 d165bcfd0f91f0083b555af3da9263de06a45130d0f727268d6f249bcce45356
+F1 a live probes, schema, descriptor and immutable inputs checked
+F2 verified 16 requests and scoped sets
+Browser suite passed
+protected 271 d165bcfd0f91f0083b555af3da9263de06a45130d0f727268d6f249bcce45356
+F2 b live probes, schema, descriptor and immutable inputs checked
+F3 verified 41 requests and scoped sets
+Browser suite passed
+protected 271 d165bcfd0f91f0083b555af3da9263de06a45130d0f727268d6f249bcce45356
+F3 both live probes, schema, descriptor and immutable inputs checked
+F4 verified 4 requests and scoped sets
+Browser suite passed
+protected 271 d165bcfd0f91f0083b555af3da9263de06a45130d0f727268d6f249bcce45356
+F4 b live probes, schema, descriptor and immutable inputs checked
+protected 271 d165bcfd0f91f0083b555af3da9263de06a45130d0f727268d6f249bcce45356
+F5 verified 2 requests and scoped sets
+protected 271 d165bcfd0f91f0083b555af3da9263de06a45130d0f727268d6f249bcce45356
+F5 base live probes, schema, descriptor and immutable inputs checked
+protected 271 d165bcfd0f91f0083b555af3da9263de06a45130d0f727268d6f249bcce45356
+PASS verify-extensions

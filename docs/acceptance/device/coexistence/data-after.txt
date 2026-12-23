@@ -1,0 +1,12 @@
+devices|PENDING|4|4|8
+deleted|0
+groups|3|3|7
+members|4
+events|8
+operations|6
+batches|3
+items|SUCCESS|8
+audit|AUTHORIZATION|SUCCESS|4
+audit|SECURITY|FAILURE|2
+audit|SECURITY|SUCCESS|9
+scope|12

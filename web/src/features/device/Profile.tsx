@@ -1,0 +1,248 @@
+import { useId, useRef, useState } from 'react'
+import { api, usePrivateSession } from '@/app/session'
+import { Button } from '@/components/ui'
+import { FormActions } from '@/components/layout'
+import { DraftGuard } from '@/features/access/Shared'
+import { ErrorReason } from '@/gen/common/v1/error_pb'
+import { DeviceStatus as S, type Actor, type DeviceDetail, type DeviceRow, type Preview, type Receipt } from '@/gen/device/v1/device_pb'
+import { ApiFailure } from '@/lib/client'
+import { issueText } from '@/lib/issues'
+import { deviceRoutes as routes } from './api'
+import { fields, labels, limits, grants, target, useWorkspace, validateInput, type Field } from './model'
+import { RowActions } from './Ledger'
+import { Changes, Codes, Details, fallback, firstPage, instant, Pager, refreshRecords, Result, Sheet, Status, time, useExpiry, useRead, useTask } from './shared'
+
+const actorName = (actor?: Pick<Actor, 'displayName' | 'id'>) => actor?.displayName || actor?.id || '未记录'
+const events: Record<string, string> = {
+  REGISTER: '手动登记', IMPORT: '导入登记', UPDATE: '编辑资料', FIRST_ENABLE: '首次启用', DISABLE: '停用',
+  RE_ENABLE: '重新启用', RETIRE: '退役', JOIN: '加入分组', LEAVE: '移出分组',
+}
+
+function History({ id }: { id: string }) {
+  const [params, set] = useState({ ...firstPage, eventType: '', from: '', until: '' })
+  const [draft, change] = useState(params)
+  const [error, show] = useState(false)
+  const query = useRead(routes.listDeviceHistory, {
+    deviceId: id, page: params.page, pageSize: params.pageSize, eventType: params.eventType || undefined,
+    from: instant(params.from), until: instant(params.until),
+  })
+  return <div className="space-y-3 border-t pt-4">
+    <form onSubmit={e => {
+      e.preventDefault()
+      const from = instant(draft.from), until = instant(draft.until)
+      if ((draft.from && !from) || (draft.until && !until) || (from && until && from.seconds >= until.seconds)) { show(true); return }
+      show(false); set({ ...draft, page: 1, pageSize: params.pageSize })
+    }}>
+      <label>事件类型<select value={draft.eventType} onChange={e => change({ ...draft, eventType: e.target.value })}>
+        <option value="">全部</option>{Object.entries(events).map(([value, name]) => <option value={value} key={value}>{name}</option>)}
+      </select></label>
+      {(['from', 'until'] as const).map(key => <label key={key}>{key === 'from' ? '开始（含）' : '截止（不含）'} · 北京时间
+        <input type="datetime-local" step="1" value={draft[key]} aria-invalid={error} onChange={e => change({ ...draft, [key]: e.target.value })} /></label>)}
+      {error && <p role="alert" className="note">请检查时间，截止必须晚于开始。</p>}
+      <Button type="submit" variant="outline">筛选历史</Button>
+    </form>
+    <Result query={query}>{data => <>
+      {!data.items.length && <p className="hint">没有符合条件的历史事件</p>}
+      <ul className="device-rows">{data.items.map(e => <li key={e.eventId}>
+        <strong>{events[e.eventType] ?? e.eventType} · {time(e.occurredAt)}</strong>
+        <p>{actorName(e.actor)} · {e.source} · 版本 {String(e.version)}</p>
+        {['JOIN', 'LEAVE'].includes(e.eventType) && <p>{e.group?.name || '受限分组'}</p>}
+        {e.reason && <p>原因　{e.reason}</p>}
+        <Changes items={e.changes} />
+        <details><summary>核对编号</summary>
+          <p>请求编号　{e.requestId}</p><p>业务操作编号　{e.operationId}</p>
+          {e.batchId && <p>批次编号　{e.batchId}</p>}{e.itemId && <p>批次项编号　{e.itemId}</p>}
+        </details>
+      </li>)}</ul>
+      <Pager {...params} total={data.total} change={v => set({ ...params, ...v })} />
+    </>}</Result>
+  </div>
+}
+
+function Facts({ info }: { info: DeviceDetail }) {
+  const d = info.device!
+  const [history, toggle] = useState(false)
+  return <>
+    <div className="toolbar"><h2>{d.name}</h2><Status value={d.status} /></div>
+    <code>{d.deviceCode}</code>
+    <RowActions row={d} detail />
+    {d.status === S.ENABLED && <p className="note">已启用设备需先停用再退役。</p>}
+    {d.status === S.RETIRED && <p className="note">退役不可恢复。只能查阅资料或由分组侧移出，不能再次入组。</p>}
+    <h3>基本资料</h3>
+    <Details rows={[
+      ['设备 ID', d.deviceId], ['设备类型', d.typeName], ['设备厂商', d.manufacturer], ['设备型号', d.model],
+      ['出厂序列号', d.serialNumber], ['备注', info.remark], ['登记人', actorName(info.createdBy)], ['登记时间', time(d.createdAt)],
+      ['最后修改人', actorName(info.updatedBy)], ['修改时间', time(d.updatedAt)], ['资料版本', String(d.version)],
+      ['首次启用', info.firstEnabledAt ? time(info.firstEnabledAt) : '尚未启用'],
+    ]} />
+    <h3>所属组</h3>
+    <p>{d.groups.map(g => g.name).join('、') || '暂无可见分组'}</p>
+    {info.retiredAt && <Details rows={[['退役时间', time(info.retiredAt)], ['退役人', actorName(info.retiredBy)],
+      ['退役原因', info.retireReason], ['退役时可见组', info.retiredGroups.map(g => g.name).join('、') || '暂无可见分组']]} />}
+    {d.allowedActions.includes(grants.history) && <>
+      <Button variant="outline" aria-expanded={history} onClick={() => toggle(!history)}>操作历史</Button>
+      {history && <History id={d.deviceId} />}
+    </>}
+  </>
+}
+
+export function Profile({ id }: { id: string }) {
+  const query = useRead(routes.getDevice, { deviceId: id })
+  return <Sheet title="设备详情" hint="仅显示当前可见资料，时间均为北京时间。">
+    <Result query={query}>{data => <Facts info={data.detail!} />}</Result>
+  </Sheet>
+}
+
+export function Editor({ id }: { id?: string }) {
+  const query = useRead(routes.getDevice, { deviceId: id }, !!id)
+  if (!id) return <EditForm />
+  if (query.isSuccess && query.data.detail!.device!.allowedActions.includes(grants.edit)) {
+    return <EditForm original={query.data.detail!} />
+  }
+  return <Sheet title="编辑设备" hint="读取最新资料和编辑资格">
+    <Result query={query}>{() => <p>当前设备已不可编辑。请关闭面板并核对操作资格和设备状态。</p>}</Result>
+  </Sheet>
+}
+
+function read(detail?: DeviceDetail) {
+  const row = detail?.device
+  return {
+    name: row?.name ?? '', typeName: row?.typeName ?? '', deviceCode: row?.deviceCode ?? '',
+    manufacturer: row?.manufacturer ?? '', model: row?.model ?? '', serialNumber: row?.serialNumber ?? '', remark: detail?.remark ?? '',
+  }
+}
+function cleaned(input: Record<Field, string>) {
+  const next = { ...input }
+  for (const field of fields) next[field] = next[field].trim()
+  next.deviceCode = next.deviceCode.replace(/[a-z]/g, c => c.toUpperCase())
+  return next
+}
+
+function EditForm({ original }: { original?: DeviceDetail }) {
+  const { open, close } = useWorkspace()
+  const { user } = usePrivateSession()
+  const task = useTask()
+  const [base, update] = useState(original)
+  const [draft, set] = useState(read(base))
+  const [latest, compare] = useState<DeviceDetail>()
+  const [preview, show] = useState<Preview>()
+  const [receipt, finish] = useState<{ receipt: Receipt; device?: DeviceRow }>()
+  const [confirmed, confirm] = useState(false)
+  const [errors, report] = useState<Partial<Record<Field, string>>>({})
+  const form = useRef<HTMLFormElement>(null)
+  const prefix = useId()
+  const expired = useExpiry(preview?.expiresAt)
+  const codeEditable = !base || (base.device?.status === S.PENDING && !base.firstEnabledAt)
+  const normalized = cleaned(draft)
+  const previous = read(base)
+  const dirty = fields.some(field => previous[field] !== normalized[field])
+  const startOver = () => {
+    finish(undefined); show(undefined); set(read()); confirm(false); report({})
+  }
+  const check = () => {
+    const issues = validateInput(draft, codeEditable, !base)
+    report(issues)
+    const first = fields.find(f => issues[f])
+    if (first) { form.current?.querySelector<HTMLInputElement>('[name="' + first + '"]')?.focus(); return }
+    const input = { ...normalized, deviceCode: codeEditable ? normalized.deviceCode || undefined : undefined }
+    void task.run(async signal => {
+      try {
+        const result = base
+          ? await api(routes.previewDeviceUpdate, { target: target(base.device!), input }, signal)
+          : await api(routes.previewRegistration, { input }, signal)
+        show(result.preview)
+        confirm(false)
+      } catch (e) {
+        if (e instanceof ApiFailure) {
+          const field = fields.find(f => e.issue?.violations.some(v => v.field.split('.').at(-1) === f))
+          if (field || e.issue?.detailCode === 'CODE_TAKEN') report({ [field || 'deviceCode']: issueText(e) })
+        }
+        throw e
+      }
+    })
+  }
+  const submit = () => {
+    if (!preview || expired || (preview.duplicate && !confirmed)) return
+    const operationId = crypto.randomUUID()
+    const data = { operationId, previewToken: preview.previewToken, confirmDuplicate: preview.duplicate && confirmed }
+    void task.run(async signal => {
+      try {
+        const result = base ? await api(routes.updateDevice, data, signal) : await api(routes.registerDevice, data, signal)
+        finish({ receipt: result.receipt!, device: result.device })
+        show(undefined)
+        refreshRecords()
+      } catch (err) {
+        if (!(err instanceof ApiFailure && err.uncertain)) show(undefined)
+        if (err instanceof ApiFailure && err.issue?.detailCode === 'CODE_TAKEN') report({ deviceCode: issueText(err) })
+        throw err
+      }
+    }, { type: 'item', id: operationId })
+  }
+  const title = base ? '编辑设备' : '登记设备'
+  if (receipt) return <Sheet title={base ? '资料已更新' : '登记成功'} hint={'登记人 · ' + actorName(base?.createdBy ?? user)}>
+    {receipt.device && <div className="space-y-2"><h2>{receipt.device.name}</h2><code>{receipt.device.deviceCode}</code> <Status value={receipt.device.status} /></div>}
+    <Codes receipt={receipt.receipt} />
+    <FormActions>
+      <Button variant="outline" onClick={close}>返回台账</Button>
+      {receipt.device && <Button variant="outline" onClick={() => open({ kind: 'view', id: receipt.device!.deviceId })}>查看详情</Button>}
+      {!base && <Button onClick={startOver}>继续登记</Button>}
+    </FormActions>
+  </Sheet>
+  if (task.error instanceof ApiFailure && [403, 404].includes(task.error.issue?.code ?? 0)) {
+    return <Sheet title={title} hint="请关闭面板，重新检查当前资格。">{task.feedback}</Sheet>
+  }
+  const conflict = task.error instanceof ApiFailure && task.error.reason === ErrorReason.VERSION_CONFLICT
+  return <Sheet title={title} hint={base ? '资料版本 ' + base.device?.version + ' · 清空选填项将移除原值。' : '登记后为待启用，默认不加入分组。名称和类型必填。'}
+    busy={task.pending} dirty={dirty && !task.unknown}>
+    <DraftGuard dirty={dirty && !task.unknown} />
+    {task.feedback}
+    {task.unknown ? <p className="note">请核对操作编号及请求编号，未确认结果前请勿重新保存。</p> :
+      preview ? <>
+        <h2>核对资料</h2>
+        <p>{preview.summary}</p>
+        {base ? <Changes items={preview.changes} /> : <Details rows={fields.map(field =>
+          [labels[field], preview.input?.[field] || (field === 'deviceCode' ? '保存时自动分配' : '未填写')])} />}
+        {preview.duplicate && <div className="note">
+          {preview.warnings.map(s => <p key={s}>{s}</p>)}
+          {preview.matches.map(item => <p key={item.deviceId}>{item.deviceCode} · {item.name}</p>)}
+          <label className="choice"><input type="checkbox" checked={confirmed} onChange={e => confirm(e.target.checked)} />已核实，仍要保存</label>
+        </div>}
+        <p className="hint">{expired ? '预览已过期，请返回重新核对' : '请于北京时间 ' + time(preview.expiresAt) + ' 前确认'}</p>
+        <FormActions>
+          <Button variant="outline" disabled={task.pending} onClick={() => show(undefined)}>返回修改</Button>
+          <Button disabled={task.pending || expired || (preview.duplicate && !confirmed)} onClick={submit}>{task.pending ? '提交中…' : '确认保存'}</Button>
+        </FormActions>
+      </> : <form ref={form} noValidate autoComplete="off" onSubmit={e => { e.preventDefault(); if (dirty) check() }}>
+        <fieldset disabled={task.pending} className="space-y-3">
+          {fields.map(key => {
+            const code = key === 'deviceCode'
+            const locked = code && !codeEditable
+            const required = key === 'name' || key === 'typeName' || (code && !!base && !locked)
+            return <div key={key}>
+              <label>{labels[key]}{required && '（必填）'}
+                <input name={key} aria-label={labels[key]} value={draft[key]} required={required} readOnly={locked}
+                  placeholder={code && !base ? '留空自动分配' : '最多 ' + limits[key] + ' 个字符'}
+                  onChange={e => { set({ ...draft, [key]: e.target.value }); report({ ...errors, [key]: undefined }) }}
+                  aria-invalid={!!errors[key]} aria-describedby={errors[key] ? prefix + key : undefined} />
+              </label>
+              {code && <p className="hint">{locked ? '首次启用后永久锁定编码' :
+                '英文字母统一转大写' + (normalized.deviceCode ? ' · ' + normalized.deviceCode : '')}</p>}
+              {errors[key] && <p role="alert" className="text-destructive" id={prefix + key}>{errors[key]}</p>}
+            </div>
+          })}
+        </fieldset>
+        {base && !dirty && <p className="hint mt-4">资料无变化</p>}
+        {base && conflict && <Button variant="outline" onClick={() => task.run(async signal => {
+          const { detail } = await api(routes.getDevice, { deviceId: base.device!.deviceId }, signal)
+          if (!detail?.device?.allowedActions.includes(grants.edit)) return close()
+          compare(detail)
+        })}>对照最新版本</Button>}
+        {latest && <div className="space-y-2"><p className="note">最新资料版本 {String(latest.device!.version)}。下列字段与当前草稿不同，请逐项核对。</p>
+          <Details rows={fields.filter(key => read(latest)[key] !== normalized[key]).map(key => [labels[key], fallback(read(latest)[key])])} />
+          <Button onClick={() => { update(latest); compare(undefined); if (latest.firstEnabledAt) set({ ...draft, deviceCode: latest.device!.deviceCode }) }}>
+            保留草稿并使用最新版本
+          </Button></div>}
+        <FormActions><Button type="submit" disabled={!dirty || task.pending || !!latest || conflict}>{task.pending ? '核对中…' : '预检资料'}</Button></FormActions>
+      </form>}
+  </Sheet>
+}

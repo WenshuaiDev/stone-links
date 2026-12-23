@@ -1,0 +1,2 @@
+{"name":"F12","one":[{"pid":147,"wait_event":"advisory","blockers":[169]}],"two":[{"pid":147,"wait_event":"advisory","blockers":[169]},{"pid":177,"wait_event":"advisory","blockers":[169,147]}],"actual":["436d2076-1ffa-4a67-bf0e-5946d50702bf","GROUP_NAME_TAKEN"],"db":[{"id":"436d2076-1ffa-4a67-bf0e-5946d50702bf","normalized_name":"并发同名","ok":"1"}]}
+{"name":"U05 F05","warning":true,"matches":1,"version":["1","1","2"],"failed":"DUPLICATE_CONFIRM_REQUIRED","confirmed":true}

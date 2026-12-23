@@ -1,0 +1,13 @@
+{"name":"§1 A01 G07","ids":["875f526a-00da-46fe-9850-987718f13901","3ee02d85-df06-4e62-a9bc-0739a208e033","b2bc3f1b-bee6-4ab9-9fbe-bae4589149c3","389ecb43-4176-4973-b9f3-3e86da28dd5c"],"groups":["dfffd008-d7ba-4921-95a6-17021798b90a","ad582440-37a3-4c1f-9dfb-2846abd57999","7b4011e2-cc19-4331-8b5d-902e35c69cbf"],"roles":["9df3bb72-4751-4884-8591-96728b1306c6"],"grant":"553ef8dd-2dc8-4c08-b384-3139f9f99f36","actor":"10f3ea01-07d2-413a-8fb2-deaf78f2929a"}
+{"name":"A14","device":"875f526a-00da-46fe-9850-987718f13901","key":"read","allowed":true,"decision":"INSPECTION_DECISION_ALLOW"}
+{"name":"A14","device":"875f526a-00da-46fe-9850-987718f13901","key":"update","allowed":true,"decision":"INSPECTION_DECISION_ALLOW"}
+{"name":"A14","device":"875f526a-00da-46fe-9850-987718f13901","key":"export","allowed":false,"decision":"INSPECTION_DECISION_DENY"}
+{"name":"A14","device":"3ee02d85-df06-4e62-a9bc-0739a208e033","key":"read","allowed":true,"decision":"INSPECTION_DECISION_ALLOW"}
+{"name":"A14","device":"3ee02d85-df06-4e62-a9bc-0739a208e033","key":"update","allowed":true,"decision":"INSPECTION_DECISION_ALLOW"}
+{"name":"A14","device":"3ee02d85-df06-4e62-a9bc-0739a208e033","key":"export","allowed":true,"decision":"INSPECTION_DECISION_ALLOW"}
+{"name":"A14","device":"b2bc3f1b-bee6-4ab9-9fbe-bae4589149c3","key":"read","allowed":true,"decision":"INSPECTION_DECISION_ALLOW"}
+{"name":"A14","device":"b2bc3f1b-bee6-4ab9-9fbe-bae4589149c3","key":"update","allowed":false,"decision":"INSPECTION_DECISION_DENY"}
+{"name":"A14","device":"b2bc3f1b-bee6-4ab9-9fbe-bae4589149c3","key":"export","allowed":true,"decision":"INSPECTION_DECISION_ALLOW"}
+{"name":"A14","device":"389ecb43-4176-4973-b9f3-3e86da28dd5c","key":"read","allowed":false,"decision":"INSPECTION_DECISION_DENY"}
+{"name":"A14","device":"389ecb43-4176-4973-b9f3-3e86da28dd5c","key":"update","allowed":false,"decision":"INSPECTION_DECISION_DENY"}
+{"name":"A14","device":"389ecb43-4176-4973-b9f3-3e86da28dd5c","key":"export","allowed":false,"decision":"INSPECTION_DECISION_DENY"}

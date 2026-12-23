@@ -1,0 +1,26 @@
+R1 base X11
+[chromium] X11 · 明确提交后断开浏览器连接，不盲目重试
+  failed ui.ts:157 10210 ms
+  tests/e2e/ui.ts:157:59
+  tests/e2e/outcome.spec.ts:89:5
+R1 independent Chromium
+  failed grants.ts:26 9417 ms
+  Timeout
+  tests/device/grants.ts:26:16
+  failed grants.ts:26 39779 ms
+  Timeout
+  tests/device/grants.ts:26:16
+  tests/device/workflow.spec.ts:284:9
+  failed workflow.spec.ts:38 7439 ms
+  Timeout
+  tests/device/workflow.spec.ts:38:28
+  tests/device/workflow.spec.ts:295:3
+R2 base and protected inputs
+PASS test-e2e exit=0 duration=635s
+PASS base-suite 9/9 duration=1017s
+ValueError: changed protected paths ['deploy/nginx.conf', 'deploy/api-proxy.inc']
+R2 device
+PASS device-chromium exit=0 duration=108s
+PASS device-webkit exit=0 duration=187s
+V09 performance target
+FAIL device-performance

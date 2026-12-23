@@ -1,0 +1,7 @@
+deleted|0
+groups|0|0|0
+members|0
+events|0
+operations|0
+batches|0
+scope|1

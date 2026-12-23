@@ -50,8 +50,19 @@ func run(ctx context.Context, command string, assembly Assembly, create *cli.Cre
 		return errors.New("database configuration invalid")
 	}
 	defer pool.Close()
+	ready := func(c context.Context) bool {
+		if !database.Ready(c, pool) {
+			return false
+		}
+		for _, m := range assembly.Modules {
+			if m.Ready != nil && !m.Ready(c, pool) {
+				return false
+			}
+		}
+		return true
+	}
 	if command == "sync-catalog" {
-		if !database.Ready(ctx, pool) {
+		if !ready(ctx) {
 			return errors.New("required base migrations missing")
 		}
 		var retire, roles []string
@@ -66,6 +77,13 @@ func run(ctx context.Context, command string, assembly Assembly, create *cli.Cre
 	if command == "migrate" {
 		if database.Migrate(ctx, pool) != nil {
 			return errors.New("migration failed: check database permissions and schema, use a fresh development database for incompatible changes")
+		}
+		for _, m := range assembly.Modules {
+			if m.Migrate != nil {
+				if err := m.Migrate(ctx, pool); err != nil {
+					return fmt.Errorf("module %s migration failed: %w", m.Manifest.Definition.Module, err)
+				}
+			}
 		}
 		return nil
 	}
@@ -82,11 +100,40 @@ func run(ctx context.Context, command string, assembly Assembly, create *cli.Cre
 	if create != nil {
 		return create.Run(ctx, s, cfg.Env)
 	}
+	cleanup := func(c context.Context) error {
+		for _, m := range assembly.Modules {
+			if m.Cleanup != nil {
+				if err := m.Cleanup(c, pool); err != nil {
+					return err
+				}
+			}
+		}
+		return nil
+	}
+	if command == "cleanup" {
+		if err := cleanup(ctx); err != nil {
+			return errors.New("module cleanup failed")
+		}
+	}
 	if command != "serve" {
 		return cli.Run(ctx, s, command)
 	}
+	limits := map[string]int64{}
+	for _, route := range routes {
+		limits[route.path] = route.policy.Limit
+	}
+	for _, m := range assembly.Modules {
+		if m.Start != nil {
+			if err := m.Start(ctx, pool, client); err != nil {
+				return fmt.Errorf("could not initialize %s", m.Manifest.Definition.Module)
+			}
+		}
+		if m.Close != nil {
+			defer m.Close()
+		}
+	}
 	metrics := &middleware.Metrics{}
-	srv := web.Server(s, middleware.Guard{Cookie: cfg.Cookie, Origin: cfg.Origin, Proxy: cfg.Proxy, Budget: cfg.Request, Log: log, Metrics: metrics}, cfg.Local)
+	srv := web.Server(s, middleware.Guard{ModuleLimits: limits, Cookie: cfg.Cookie, Origin: cfg.Origin, Proxy: cfg.Proxy, Budget: cfg.Request, Log: log, Metrics: metrics}, cfg.Local)
 	for _, route := range routes {
 		route.mount(srv, s, cfg.Origin, metrics)
 	}
@@ -105,7 +152,7 @@ func run(ctx context.Context, command string, assembly Assembly, create *cli.Cre
 			return
 		}
 		w.Header().Set("Cache-Control", "no-store")
-		dbOK := database.Ready(r.Context(), pool)
+		dbOK := ready(r.Context())
 		catalogOK := dbOK && s.CatalogReady(r.Context())
 		if dbOK && !catalogOK {
 			mismatch.Add(1)
@@ -134,10 +181,16 @@ func run(ctx context.Context, command string, assembly Assembly, create *cli.Cre
 	go func() {
 		ticker := time.NewTicker(24 * time.Hour)
 		defer ticker.Stop()
+		maintenance := time.NewTicker(5 * time.Minute)
+		defer maintenance.Stop()
 		for {
 			select {
 			case <-serviceCtx.Done():
 				return
+			case <-maintenance.C:
+				if err := cleanup(serviceCtx); err != nil {
+					log.Error("module cleanup failed")
+				}
 			case <-ticker.C:
 				if _, err := s.Cleanup(serviceCtx); err != nil {
 					log.Error("token cleanup failed")

@@ -11,13 +11,15 @@ type Props = {
   active?: readonly ActiveFilter[]
   pending?: boolean
   extra?: ReactNode
+  deferExtra?: boolean
   children?: ReactNode
   error?: string
   hint?: ReactNode
 }
 
-export function FilterBar({ search, onApply, onReset, children, extra, active = [], pending, error, hint }: Props) {
+export function FilterBar({ search, onApply, onReset, children, extra, deferExtra, active = [], pending, error, hint }: Props) {
   const [open, setOpen] = useState(false)
+  const [used, setUsed] = useState(false)
   const [all, setAll] = useState(false)
   const form = useRef<HTMLFormElement>(null)
   const id = useId()
@@ -46,12 +48,12 @@ export function FilterBar({ search, onApply, onReset, children, extra, active = 
       {children && <div className="filter-common">{children}</div>}
       <div className="filter-submit">
         <Button type="submit" aria-label="查询"><Search aria-hidden="true" /><span>查询</span></Button>
-        {(children || extra) && <Button variant="outline" aria-expanded={open} onClick={() => setOpen(!open)}>
+        {(children || extra) && <Button variant="outline" aria-expanded={open} onClick={() => { setOpen(!open); setUsed(true) }}>
           <SlidersHorizontal aria-hidden="true" /><span>筛选{count ? ' · ' + count : ''}</span><span>更多条件</span>
         </Button>}
         <Button className="filter-reset" onClick={onReset} variant="outline"><RotateCcw aria-hidden="true" />重置</Button>
       </div>
-      {extra && <div className="filter-extra">{extra}</div>}
+      {extra && (!deferExtra || used || open) && <div className="filter-extra">{extra}</div>}
       {hint && <div className="filter-hint hint">{hint}</div>}
       {error && <p className="note" id={id} role="alert">{error}</p>}
       {(pending || !!active.length) && <div className="filter-summary">

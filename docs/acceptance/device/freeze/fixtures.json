@@ -1,0 +1,166 @@
+{
+ "server/tests/fixtures/Dockerfile": [
+  420,
+  "e06014e66b5c0d4bcd051ee2d3d10a3c1c3abe26945131017769bf96bced4ccb"
+ ],
+ "server/tests/fixtures/a/api/sample_a/v1/records.proto": [
+  420,
+  "116ed30007334739fbf76bbaf821438419d5b2b637a175e9c40afcf2cabd8c1b"
+ ],
+ "server/tests/fixtures/a/buf.gen.yaml": [
+  420,
+  "124185bb022218dd0eaff6579ba03fd1ce20b40c12cac1367662fc01f4431ad8"
+ ],
+ "server/tests/fixtures/a/buf.lock": [
+  420,
+  "7f8719fbc22f576459837a66eb6a40126e51959674289051e1bfc75f9eccf819"
+ ],
+ "server/tests/fixtures/a/buf.yaml": [
+  420,
+  "746aba756a5ea1fcba77cb57783f904eea9fd8e0f1a969260b789d35bf651fec"
+ ],
+ "server/tests/fixtures/a/gen/sample_a/v1/records.pb.go": [
+  420,
+  "f338c6e7d13453f9c0d5ad23e2ffea0db1ced3efb611027a5be07d0244b7cb37"
+ ],
+ "server/tests/fixtures/a/migration.sql": [
+  420,
+  "52c891498488698cc2f35d7a5e25f781313fef56e3fc97c5a759cabe36df9cb8"
+ ],
+ "server/tests/fixtures/a/module.go": [
+  420,
+  "ccbc3f09a25675c9fe4ce9e542fe820effdc04da832f34a50344d28d3d828bc1"
+ ],
+ "server/tests/fixtures/a/schema/google/api/annotations_pb.ts": [
+  420,
+  "bf0bb6427bce8baa3acff713bb47882727cbfcac6de594bb36e7525608a4d81e"
+ ],
+ "server/tests/fixtures/a/schema/google/api/http_pb.ts": [
+  420,
+  "2e3d79ee735571c237739a130d0d9a542807cbf6e594ed7b869f9c429469ae08"
+ ],
+ "server/tests/fixtures/a/schema/sample_a/v1/records_pb.ts": [
+  420,
+  "07cb6f474aa0ab8277bc51b8a2bd2cf1f601b9acced4ab18da1f76dacb5d41de"
+ ],
+ "server/tests/fixtures/assembly/include_a.go": [
+  420,
+  "1136d47e8d4e2886fd63c50516ac344826977a78c01db040f45addf12dd294da"
+ ],
+ "server/tests/fixtures/assembly/include_b.go": [
+  420,
+  "3ba6401dce5c556442e7a95be58e3477de708e72c77f9931d61d2d257ff0346c"
+ ],
+ "server/tests/fixtures/assembly/main.go": [
+  420,
+  "7d7327c6359ef93ba8e7205e4da24c2fc0dd903ecfe2a520172bcbd222830656"
+ ],
+ "server/tests/fixtures/assembly/migration.sql": [
+  420,
+  "35fd02786cdbf995a2fc392e4581ab4cd10d234f874da20797bb776b12bd787f"
+ ],
+ "server/tests/fixtures/assembly/tasks.go": [
+  420,
+  "75cb3b180579a5013e4a4e663d24d610b1a346cd2925e55601ed28ac19dce761"
+ ],
+ "server/tests/fixtures/b/api/sample_b/v1/entries.proto": [
+  420,
+  "01848cb019ec30adcae0df76908fb8d5cb395350a4c0d2c1fe03efb52a69493f"
+ ],
+ "server/tests/fixtures/b/buf.gen.yaml": [
+  420,
+  "124185bb022218dd0eaff6579ba03fd1ce20b40c12cac1367662fc01f4431ad8"
+ ],
+ "server/tests/fixtures/b/buf.lock": [
+  420,
+  "7f8719fbc22f576459837a66eb6a40126e51959674289051e1bfc75f9eccf819"
+ ],
+ "server/tests/fixtures/b/buf.yaml": [
+  420,
+  "746aba756a5ea1fcba77cb57783f904eea9fd8e0f1a969260b789d35bf651fec"
+ ],
+ "server/tests/fixtures/b/gen/sample_b/v1/entries.pb.go": [
+  420,
+  "4d74205869d58e1682feb422bf84d90d5f76b45cb131f7cf6edf1da0c46bb109"
+ ],
+ "server/tests/fixtures/b/migration.sql": [
+  420,
+  "4326c198fbbcd57e3312954d73dc06699cee59b00896cdc9313809f8ca288442"
+ ],
+ "server/tests/fixtures/b/module.go": [
+  420,
+  "e7a958af59ef3165d84f6effc2ff98a90c58680dd93b88b737156523ed7d761e"
+ ],
+ "server/tests/fixtures/b/schema/google/api/annotations_pb.ts": [
+  420,
+  "bf0bb6427bce8baa3acff713bb47882727cbfcac6de594bb36e7525608a4d81e"
+ ],
+ "server/tests/fixtures/b/schema/google/api/http_pb.ts": [
+  420,
+  "2e3d79ee735571c237739a130d0d9a542807cbf6e594ed7b869f9c429469ae08"
+ ],
+ "server/tests/fixtures/b/schema/sample_b/v1/entries_pb.ts": [
+  420,
+  "ba86eec51fc0c80aad64af3e7338466f97282380c80d02ae30100629bd74f43f"
+ ],
+ "server/tests/fixtures/extensions.mjs": [
+  420,
+  "7ab97cd97b92850b8b74611dec09443b87003c74c8675ef6c8a82567d2f84f0a"
+ ],
+ "server/tests/fixtures/matrix.sh": [
+  420,
+  "1178c552408383a39c515c60e0c8b0b6fbba1c5d24c3eae996091823804a57b3"
+ ],
+ "server/tests/fixtures/scale.mjs": [
+  420,
+  "3dfc76048092497fefa03963efdb0a14263449b1fecec5b219956e7e551f5a93"
+ ],
+ "server/tests/fixtures/stage.py": [
+  420,
+  "54c125b540a1f203b1c3c2e47ce4e09bc1dd04fdc3e1d270981f404985b1c0cc"
+ ],
+ "server/tests/fixtures/support/sql.go": [
+  420,
+  "d02d149dd74fbbfba74f8a463936bbb29d45ea083d8f262f67c4ae3a6266597f"
+ ],
+ "server/tests/fixtures/tasks.mjs": [
+  420,
+  "2635e96068d68ae2fa542885b73b70666c0e42c752d5f4b29f18e869272fc754"
+ ],
+ "server/tests/fixtures/web.Dockerfile": [
+  420,
+  "cbdb3f34e9cd7ca95e1a0020e2efb840f3c08d9b4fe97dfeca7cfd11c40eb345"
+ ],
+ "web/tests/fixtures/a/entry.tsx": [
+  420,
+  "d1fc2260b8437e244ba083c6a23e348766833af29c3728405c1e4909b0718214"
+ ],
+ "web/tests/fixtures/a/module.tsx": [
+  420,
+  "e50292beabfc135bc5f2f66cec0deb96a87915c9b59b098550f2b3fb6000a5f5"
+ ],
+ "web/tests/fixtures/b/entry.tsx": [
+  420,
+  "391844f6e4246ea463890e6905bae9721b5bfe08a7b532edf02031659da9356c"
+ ],
+ "web/tests/fixtures/b/module.tsx": [
+  420,
+  "bd2caedea9df2f83f8b7fc40173225b5e40d0f5bdd73a909cc6aef6f228f18c1"
+ ],
+ "web/tests/fixtures/both.tsx": [
+  420,
+  "3c452abb03d57709c820f0aacf8bf154e40b2bbead9cfcbf974d75897f118e66"
+ ],
+ "web/tests/fixtures/build.mjs": [
+  420,
+  "6a11585f4e012d804242581d4b5bffc0d54324c622cb146174cf4d7a9d893a37"
+ ],
+ "web/tests/fixtures/extensions.spec.ts": [
+  420,
+  "bcdb8507c6de05e07a81cfcc2001d913355dd2c7efcdf924a95a81822ef26c6e"
+ ],
+ "web/tests/fixtures/playwright.fixtures.config.ts": [
+  420,
+  "f926370b741aa08fe04acab22507cf381f9b2bf5b8ad8aad206c5bf0792bcf1f"
+ ]
+}

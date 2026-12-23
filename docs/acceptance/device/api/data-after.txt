@@ -1,0 +1,17 @@
+devices|PENDING|15|15|29
+devices|RETIRED|2|9|2
+deleted|1
+groups|4|4|18
+members|4
+events|40
+operations|55
+batches|32
+items|FAILED|10
+items|SKIPPED|3
+items|SUCCESS|32
+exports|CANCELLED|6|13
+exports|EXPIRED|1|1
+audit|AUTHORIZATION|SUCCESS|15
+audit|SECURITY|FAILURE|141
+audit|SECURITY|SUCCESS|63
+scope|40

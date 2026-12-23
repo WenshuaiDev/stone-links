@@ -1,0 +1,7 @@
+{"name":"§1 A01 G07","ids":["9c93c8a5-9407-43a4-af8f-729ff648bdac","cc54282b-29c9-438e-a34a-e70759cbea95","da8f70ed-7beb-4830-86f0-604b9123d45e","ccc710e0-dce9-4f20-bff9-747ed6c9074a"],"groups":["4f10561b-7a1d-4b3c-9a35-14c724c93b4c","9dff746e-7c5f-464c-bf47-734415a5e57e","10388025-5fb0-4cc7-a184-413decb13584"],"roles":["af72cdea-9979-4f18-a6a7-6e86e71a3af4"],"grant":"6c719280-9a92-4b06-98dc-b4a4cbabf9d0","actor":"d1472efc-90e9-4cab-accc-dbb796c47244"}
+{"name":"V03","phase":"installed","mod":"a","ids":["B1"],"request":"4a677051-92bc-4fd1-97b4-d54180b97481"}
+{"name":"V03","phase":"installed","mod":"b","ids":["B5","B6"],"request":"809942bf-95e4-4cd4-92ff-6d9d9a026f3e"}
+{"name":"V03","phase":"removed","mod":"a","ids":["B1"],"request":"a72ae132-08f9-484e-9809-f54c50612cef"}
+{"name":"V03","phase":"removed","mod":"b","ids":["B5","B6"],"request":"40e55ba7-c8db-4045-9fda-27ac5d440bcd"}
+{"name":"V03","phase":"reinstalled","mod":"a","ids":["B1"],"request":"b11bc204-172e-4dae-b114-a0f02f1c0120"}
+{"name":"V03","phase":"reinstalled","mod":"b","ids":["B5","B6"],"request":"2e4dc194-a92a-4575-8503-3bac726a1baa"}

@@ -27,7 +27,7 @@ export default class SafeReporter implements Reporter {
       const category = classes.find(item => result.error?.message?.includes(item))
       if (category) console.error(' ', category)
       for (const line of result.error?.stack?.split('\n') ?? []) {
-        const frame = line.match(/tests\/(?:e2e|fixtures)\/[\w.-]+\.ts:\d+:\d+/)
+        const frame = line.match(/tests\/(?:e2e|fixtures|device)\/[\w.-]+\.ts:\d+:\d+/)
         if (frame) console.error(' ', frame[0])
       }
     }

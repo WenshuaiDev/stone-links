@@ -1,0 +1,69 @@
+import { useState } from 'react'
+import { api, usePrivateSession } from '@/app/session'
+import { Button } from '@/components/ui'
+import { idPattern } from '@/lib/client'
+import type { BatchResult, ExportJob, Receipt } from '@/gen/device/v1/device_pb'
+import { deviceRoutes as routes } from './api'
+import { grants, operationTypes, useWorkspace, type Check } from './model'
+import { Job } from './Export'
+import { Results } from './Results'
+import { Codes, Sheet, useTask } from './shared'
+
+type Reply = { receipt?: Receipt; batch?: BatchResult; job?: ExportJob }
+const codes = {
+  item: grants.read, creation: grants.addGroup, group: grants.groups,
+  member: grants.member, import: grants.import, export: grants.export,
+}
+const byBatch = (type: Check['type']) => type === 'member' || type === 'import'
+function lookup(type: Check['type'], id: string, signal: AbortSignal): Promise<Reply> {
+  switch (type) {
+    case 'item': return api(routes.getDeviceOperation, { operationId: id }, signal)
+    case 'creation': return api(routes.getGroupCreation, { operationId: id }, signal)
+    case 'group': return api(routes.getGroupOperation, { operationId: id }, signal)
+    case 'member': return api(routes.getMembershipResult, { batchId: id }, signal)
+    case 'import': return api(routes.getImportResult, { batchId: id }, signal)
+    case 'export': return api(routes.getExportStatus, { operationId: id }, signal, true)
+  }
+}
+
+export function Lookup({ initial }: { initial?: Check }) {
+  const { permissions } = usePrivateSession()
+  const { recent } = useWorkspace()
+  const kinds = (Object.keys(operationTypes) as Check['type'][]).filter(k => permissions.includes(codes[k]))
+  const task = useTask()
+  const [type, choose] = useState(initial?.type ?? kinds[0]!)
+  const [id, set] = useState(initial ? byBatch(initial.type) ? initial.batchId ?? '' : initial.id : '')
+  const [result, update] = useState<Reply>()
+  const check = (kind: Check['type'], value: string) => {
+    if (!idPattern.test(value.trim()) || !kinds.includes(kind)) return
+    choose(kind); set(value); update(undefined)
+    void task.run(async signal => update(await lookup(kind, value.trim(), signal)))
+  }
+  return <Sheet title="操作核对" hint="仅核对本人操作。不重新提交原请求，未找到回执时仍需核对。">
+    <form autoComplete="off" onSubmit={e => { e.preventDefault(); check(type, id) }}>
+      <label>操作类型<select value={type} disabled={task.pending} onChange={e => {
+        choose(e.target.value as Check['type']); set(''); update(undefined)
+      }}>
+        {kinds.map(k => <option key={k} value={k}>{operationTypes[k]}</option>)}
+      </select></label>
+      <label>{byBatch(type) ? '批次编号' : '业务操作编号'}
+        <input value={id} onChange={e => { set(e.target.value); update(undefined) }} disabled={task.pending}
+          placeholder="请输入完整编号" aria-invalid={!!id && !idPattern.test(id.trim())} /></label>
+      <Button type="submit" disabled={task.pending || !idPattern.test(id.trim())}>查询办理结果</Button>
+    </form>
+    {task.feedback}
+    {!!task.error && <p className="note">结果待核对。请保留编号，必要时联系有权人员通过审计核对。</p>}
+    {result?.receipt && <Codes receipt={result.receipt} />}
+    {result?.batch && <Results initial={result.batch} />}
+    {result?.job && <Job initial={result.job} />}
+    {!result && !!recent.length && <section>
+      <h3>本次登录最近操作</h3>
+      <ul>{recent.filter(r => kinds.includes(r.type)).map(r => {
+        const value = byBatch(r.type) ? r.batchId! : r.id
+        return <li key={r.id}>
+          <Button variant="link" disabled={task.pending} onClick={() => check(r.type, value)}>{operationTypes[r.type]} · {value}</Button>
+        </li>
+      })}</ul>
+    </section>}
+  </Sheet>
+}

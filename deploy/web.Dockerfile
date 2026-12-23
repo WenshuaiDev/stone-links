@@ -4,6 +4,7 @@ RUN npm install -g pnpm@10.24.0
 COPY web/package.json web/pnpm-lock.yaml ./
 RUN --mount=type=cache,target=/pnpm/store pnpm install --frozen-lockfile --store-dir=/pnpm/store
 FROM tools AS build
+ARG STONE_ENTRY=main
 ARG VITE_SITE_NAME
 ARG VITE_SITE_TITLE
 ARG VITE_SITE_ICON

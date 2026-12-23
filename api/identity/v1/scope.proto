@@ -43,6 +43,9 @@ message ScopeDefinition {
   repeated string capabilities = 10;
   ScopeConstraints constraints = 11;
   repeated ScopeOption options = 12;
+  string group_slot = 13;
+  bool standalone = 14;
+  int32 max_groups = 15;
 }
 
 message NoParameters {}

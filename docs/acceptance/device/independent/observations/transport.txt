@@ -1,0 +1,8 @@
+idle established=0 timeWait=0
+original established=8 timeWait=0
+serverAddressChanged=true
+sameWeb=true serverRecreated=true
+recreated established=8 timeWait=0
+HTTP 400 1
+HTTP 403 2
+HTTP 200 1100

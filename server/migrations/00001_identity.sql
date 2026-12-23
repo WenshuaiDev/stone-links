@@ -181,6 +181,8 @@ CREATE TABLE audit_logs (
     role_id uuid,
     grant_id uuid,
     batch_id uuid,
+    operation_id uuid,
+    item_id uuid,
     action text NOT NULL,
     result text NOT NULL CHECK (result IN ('SUCCESS','FAILURE','UNKNOWN')),
     reason text NOT NULL,
@@ -201,7 +203,28 @@ CREATE INDEX audit_logs_actor ON audit_logs(actor_kind,actor_issuer,(coalesce(ac
 CREATE INDEX audit_logs_reference ON audit_logs(target_type,target_reference) WHERE target_reference IS NOT NULL;
 CREATE INDEX audit_logs_subject ON audit_logs(subject_kind,subject_issuer,subject_id,occurred_at DESC);
 CREATE INDEX audit_logs_batch ON audit_logs(batch_id);
+CREATE INDEX audit_logs_operation ON audit_logs(operation_id) WHERE operation_id IS NOT NULL;
+CREATE INDEX audit_logs_item ON audit_logs(item_id) WHERE item_id IS NOT NULL;
 CREATE INDEX audit_logs_category ON audit_logs(category,occurred_at DESC,id DESC);
+
+-- The SQL body is bound to this schema at definition time. Deferred
+-- constraints can verify only the caller's pending change, without any
+-- permission to select raw audit records or reference older successes.
+-- +goose StatementBegin
+CREATE FUNCTION module_change_audited(actor uuid, action_code text, target uuid,
+                                      old_version bigint, new_version bigint)
+RETURNS boolean LANGUAGE SQL SECURITY DEFINER SET search_path = pg_catalog
+RETURN EXISTS(
+    SELECT 1 FROM audit_logs a
+    WHERE a.target_id=target AND a.action=action_code AND a.source='MODULE'
+      AND a.result='SUCCESS' AND a.actor_id IS NOT NULL AND a.operation_id IS NOT NULL
+      AND (actor IS NULL OR actor=a.actor_id)
+      AND coalesce(a.version_before,0)=old_version AND a.version_after=new_version
+      AND a.xmin=pg_current_xact_id_if_assigned()::xid
+);
+-- +goose StatementEnd
+REVOKE ALL ON FUNCTION module_change_audited(uuid,text,uuid,bigint,bigint) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION module_change_audited(uuid,text,uuid,bigint,bigint) TO stone_app;
 
 -- Human IDs are UUIDs. Application actors and module targets use opaque references.
 CREATE VIEW authorization_audits WITH (security_barrier=true) AS
@@ -209,7 +232,7 @@ CREATE VIEW authorization_audits WITH (security_barrier=true) AS
     coalesce(actor_reference, actor_id::text) AS actor_id, actor_kind, actor_issuer,
     subject_kind, subject_issuer, subject_id,
     coalesce(target_type,'') AS target_type, coalesce(target_reference, target_id::text) AS target_id,
-    action, result, reason, source, category, version_before, version_after, batch_id,
+    action, result, reason, source, category, version_before, version_after, batch_id, operation_id, item_id,
     CASE WHEN jsonb_typeof(change_summary)<>'object' THEN '{}'::jsonb ELSE
        coalesce((SELECT jsonb_object_agg(key,value) FROM jsonb_each(change_summary)
         WHERE key IN ('added','removed','requiresRebind','affectedSubjects','affectedGrants','revisionBefore','revisionAfter',
@@ -366,6 +389,7 @@ GRANT INSERT (request_id, action, result, reason, source, category, change_summa
     revision_before, revision_after) ON audit_logs TO stone_catalog;
 
 -- +goose Down
+DROP FUNCTION module_change_audited(uuid,text,uuid,bigint,bigint);
 DROP VIEW authorization_audits, maintenance_facts, maintenance_required;
 DROP TABLE grant_scope_conditions, grant_scope_groups, grants, role_permissions, permission_dependencies,
     permissions, scope_versions, roles, authorization_state, audit_logs, password_tokens, users, identity_guard;

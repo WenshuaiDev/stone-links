@@ -1,0 +1,88 @@
+[chromium] F03 · 从首位账号到普通用户全生命周期
+  A04 A09 W01 W12 · 受保护地址登录返回，刷新后只有首位账号
+  U01 U03 U05 W03 · 创建普通用户，核对一次性凭证和未设密状态
+  U09 W06 · 禁用，启用后旧会话仍失效
+  U11 W02 A09 · 绑定独立审计角色，原会话立即增加、撤销菜单和服务端权限
+  U15 · 强退两台设备后原密码仍可使用
+  U13 A11 · 重置、设密、改密，重放旧凭证、密码和会话
+  S08 S12 F03 · 跨设备核对最终资料、成功与失败事件、操作编号
+[chromium] W01 · 外站、协议相对和多重编码返回地址
+[chromium] W09 · 登录和已认证页面的协议错误、超时、离线、网关及恢复
+[chromium] W03 W04 W05 W06 W10 W11 W12 · 创建、冲突、重发和非敏感界面检查
+[chromium] Q06 Q07 W10 · 列表上下文、刷新失败、乱序响应和末页回退
+  S09 · 包含引号、HTML 和通配符的姓名按纯文本显示和匹配
+[chromium] W07 W08 U16 · 标签页换号、后退、会话撤销和并发 401
+[chromium] W08 · 离开站点再后退，同账号新会话和换号均清除上次筛选
+[chromium] X11 · 明确提交后断开浏览器连接，不盲目重试
+Browser suite passed
+F03 after restart audits:users:roles:grants:revision=178:20:4:23:43
+S08 chromium service and proxy log checks passed
+[webkit] F03 · 从首位账号到普通用户全生命周期
+  A04 A09 W01 W12 · 受保护地址登录返回，刷新后只有首位账号
+  U01 U03 U05 W03 · 创建普通用户，核对一次性凭证和未设密状态
+  U09 W06 · 禁用，启用后旧会话仍失效
+  U11 W02 A09 · 绑定独立审计角色，原会话立即增加、撤销菜单和服务端权限
+  U15 · 强退两台设备后原密码仍可使用
+  U13 A11 · 重置、设密、改密，重放旧凭证、密码和会话
+  S08 S12 F03 · 跨设备核对最终资料、成功与失败事件、操作编号
+[webkit] W01 · 外站、协议相对和多重编码返回地址
+[webkit] W09 · 登录和已认证页面的协议错误、超时、离线、网关及恢复
+[webkit] W03 W04 W05 W06 W10 W11 W12 · 创建、冲突、重发和非敏感界面检查
+[webkit] Q06 Q07 W10 · 列表上下文、刷新失败、乱序响应和末页回退
+  S09 · 包含引号、HTML 和通配符的姓名按纯文本显示和匹配
+[webkit] W07 W08 U16 · 标签页换号、后退、会话撤销和并发 401
+[webkit] W08 · 离开站点再后退，同账号新会话和换号均清除上次筛选
+[webkit] X11 · 明确提交后断开浏览器连接，不盲目重试
+Browser suite passed
+F03 after restart audits:users:roles:grants:revision=175:20:4:23:43
+S08 webkit service and proxy log checks passed
+[chromium] RBAC 11.1 · 双会话、独立来源、撤权、到期、身份失效与审计
+[chromium] RBAC UI02–06 UI11 UI12 · 独立边界样本、并发版本、键盘和 50 人批次
+[chromium] RBAC A09 A10 · 单独授予创建、检查、模拟和审计权限，限定候选与直达入口
+Browser suite passed
+F03 after restart audits:users:roles:grants:revision=409:61:17:127:68
+S08 rbac-chromium service and proxy log checks passed
+[webkit] RBAC 11.1 · 双会话、独立来源、撤权、到期、身份失效与审计
+[webkit] RBAC UI02–06 UI11 UI12 · 独立边界样本、并发版本、键盘和 50 人批次
+[webkit] RBAC A09 A10 · 单独授予创建、检查、模拟和审计权限，限定候选与直达入口
+Browser suite passed
+F03 after restart audits:users:roles:grants:revision=410:61:17:127:68
+S08 rbac-webkit service and proxy log checks passed
+[chromium] 布局 · 四页首屏、导航和容器边界，纯重排不重新查询
+[chromium] 布局 · 窄屏导航、筛选、键盘编辑、横竖切换和敏感操作取消
+[chromium] 布局 · 第 2 页的长姓名、草稿和焦点在旋转及双倍像素密度下保持
+Browser suite passed
+F03 after restart audits:users:roles:grants:revision=12:14:2:15:4
+S08 layout-chromium service and proxy log checks passed
+[webkit] 布局 · 四页首屏、导航和容器边界，纯重排不重新查询
+[webkit] 布局 · 窄屏导航、筛选、键盘编辑、横竖切换和敏感操作取消
+[webkit] 布局 · 第 2 页的长姓名、草稿和焦点在旋转及双倍像素密度下保持
+Browser suite passed
+F03 after restart audits:users:roles:grants:revision=12:14:2:15:4
+S08 layout-webkit service and proxy log checks passed
+G02 refused DIGEST_KEY_FILE
+G02 refused DENY_LIST
+G02 refused FAILURE_LIMIT
+G02 refused SESSION_IDLE
+G02 refused SESSION_IDLE
+G02 refused SESSION_ABSOLUTE
+G02 refused LOCAL_HTTP
+G02 refused SITE_ORIGIN
+G02 refused SITE_ID
+G02 refused COOKIE_NAME
+A01 stopped, legacy command and unready schema blocked
+A03 packaged deny list enforced by CLI
+A01 one CLI winner, two repeats rejected
+A02 rejected member, disabled, pending account, unknown, deployment blocked with no permanent maintainer
+A02 maintenance event, G06 migrations, F02 no unintended published ports
+F08 server drained in 0s
+A02 previously valid password and session rejected, recovery sign-in e205d868-82e4-4205-a21a-9ee5317bc24b
+F02 TLS deep link, cache, API 404, ops private; fixture request 86a923c6-a4cd-478f-8251-f14836832566
+G02 F05 postgres 503 request f765eabe-225c-40ff-96c8-46a823ecef5c liveness 200
+G02 F05 redis 503 request f6dbe5a9-a323-4e49-8d83-2f1356cf72c0 liveness 200
+F08 waiting backend 39 then unready, commit version 3, audit=1, request ff86d280-d5f4-48f1-b692-32f03fa0f013
+F06 restored version=1, old session=401, pre-restore grant=400; request 54a7246e-2ce3-48eb-a76a-a92e34b74ef0
+F06 restored audit_count=31
+S08 operations service and proxy log checks passed
+A01 stone targets independent development projects
+G01 G08 isolated loopback ports 29584 29585, volume marker and Chromium readiness transitions passed

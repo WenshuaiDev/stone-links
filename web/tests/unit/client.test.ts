@@ -10,7 +10,7 @@ function response(raw: string, status = 200, type = 'application/protojson') {
 }
 const base = { epoch: () => 0, expired: () => {}, csrf: () => undefined }
 it('C10 · 回放每类业务错误，只展示可信描述和请求编号', async () => {
-  const mapping = [0, 400, 400, 400, 401, 401, 403, 403, 403, 403, 404, 404, 405, 406, 413, 415, 409, 409, 409, 409, 409, 409, 429, 500, 503, 503, 404, 403, 409, 409, 409, 409, 409, 409, 409]
+  const mapping = [0, 400, 400, 400, 401, 401, 403, 403, 403, 403, 404, 404, 405, 406, 413, 415, 409, 409, 409, 409, 409, 409, 429, 500, 503, 503, 404, 403, 409, 409, 409, 409, 409, 409, 409, 409]
   expect(ErrorReasonSchema.values.length).toBe(mapping.length)
   for (const item of ErrorReasonSchema.values.slice(1)) {
     const code = mapping[item.number]!

@@ -29,6 +29,6 @@ function Page() {
 }
 
 export const moduleA: Extension = {
-  namespace: 'sample_a', label: '示例 A', permission: 'sample_a.record.read', Page,
+  namespace: 'sample_a', label: '示例 A', anyPermissions: ['sample_a.record.read'], Page,
   issuers: ['partner_one', 'partner_two'],
 }

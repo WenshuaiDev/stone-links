@@ -32,22 +32,34 @@ type ContextField struct {
 	Domain        string `json:"domain,omitempty"`
 }
 
+// ScopeRule refines a scope for one action. A slot requires exactly one
+// condition from its alternatives in every conjunction.
+type ScopeRule struct {
+	Code       string
+	GroupSlot  string
+	Standalone bool
+}
+
 type Permission struct {
-	Code           string         `json:"code"`
-	Module         string         `json:"module"`
-	Name           string         `json:"name"`
-	Description    string         `json:"description"`
-	ScopeDomain    string         `json:"scopeDomain"`
-	ScopeRequired  bool           `json:"scopeRequired"`
-	Dependencies   []string       `json:"dependencies"`
-	ProtectTarget  bool           `json:"-"`
-	RiskLevel      string         `json:"riskLevel"`
-	SubjectKinds   []string       `json:"subjectKinds"`
-	Status         string         `json:"status"`
-	Version        int32          `json:"version"`
-	SortOrder      int32          `json:"sortOrder"`
-	InspectionMode string         `json:"inspectionMode"`
-	ContextFields  []ContextField `json:"contextFields"`
+	ScopeRules      []ScopeRule    `json:"-"`
+	MaxGroups       int32          `json:"-"`
+	Projections     []string       `json:"-"`
+	ReferenceScopes []string       `json:"-"`
+	Code            string         `json:"code"`
+	Module          string         `json:"module"`
+	Name            string         `json:"name"`
+	Description     string         `json:"description"`
+	ScopeDomain     string         `json:"scopeDomain"`
+	ScopeRequired   bool           `json:"scopeRequired"`
+	Dependencies    []string       `json:"dependencies"`
+	ProtectTarget   bool           `json:"-"`
+	RiskLevel       string         `json:"riskLevel"`
+	SubjectKinds    []string       `json:"subjectKinds"`
+	Status          string         `json:"status"`
+	Version         int32          `json:"version"`
+	SortOrder       int32          `json:"sortOrder"`
+	InspectionMode  string         `json:"inspectionMode"`
+	ContextFields   []ContextField `json:"contextFields"`
 }
 
 type Option struct {
@@ -65,6 +77,9 @@ type Constraints struct {
 }
 
 type ScopeDefinition struct {
+	GroupSlot     string      `json:"groupSlot,omitempty"`
+	Standalone    bool        `json:"standalone,omitempty"`
+	MaxGroups     int32       `json:"maxGroups,omitempty"`
 	Code          string      `json:"code"`
 	Module        string      `json:"module"`
 	Domain        string      `json:"domain"`

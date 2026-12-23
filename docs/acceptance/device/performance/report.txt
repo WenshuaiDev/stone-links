@@ -1,0 +1,21 @@
+CPU=14 memory=8318910464
+V09 prepared 100000 devices, 1000 groups, 300000 memberships, 10 users
+V09 {"round":1,"users":10,"elapsed":300035,"calls":[18,18],"errors":0,"list":{"requests":221619,"p50":7,"p95":39,"p99":49},"detail":{"requests":130215,"p50":6,"p95":11,"p99":16},"scopes":{"all":{"requests":28103,"p50":15,"p95":22,"p99":29},"id":{"requests":42546,"p50":7,"p95":13,"p99":19},"mine":{"requests":47863,"p50":7,"p95":12,"p99":17},"overlap":{"requests":11709,"p50":44,"p95":57,"p99":66},"none":{"requests":91398,"p50":6,"p95":12,"p99":17}}}
+V09 {"round":2,"users":10,"elapsed":300042,"calls":[18,18],"errors":0,"list":{"requests":238948,"p50":7,"p95":38,"p99":47},"detail":{"requests":139897,"p50":6,"p95":10,"p99":13},"scopes":{"all":{"requests":29726,"p50":15,"p95":20,"p99":25},"id":{"requests":45823,"p50":7,"p95":12,"p99":16},"mine":{"requests":52274,"p50":6,"p95":10,"p99":14},"overlap":{"requests":12079,"p50":43,"p95":54,"p99":63},"none":{"requests":99046,"p50":6,"p95":10,"p99":14}}}
+V09 {"round":3,"users":10,"elapsed":300015,"calls":[18,18],"errors":0,"list":{"requests":235241,"p50":7,"p95":38,"p99":47},"detail":{"requests":138026,"p50":6,"p95":10,"p99":13},"scopes":{"all":{"requests":29471,"p50":15,"p95":20,"p99":26},"id":{"requests":45071,"p50":7,"p95":12,"p99":16},"mine":{"requests":51455,"p50":6,"p95":10,"p99":14},"overlap":{"requests":12036,"p50":43,"p95":54,"p99":63},"none":{"requests":97208,"p50":6,"p95":10,"p99":14}}}
+Browser suite passed
+Browser suite passed
+V10 successful concurrent list requests 255
+{"load":"idle","name":"enable","elapsed":1956,"success":200,"limitMs":30000}
+{"load":"idle","name":"import","elapsed":7971,"success":1000,"limitMs":120000}
+{"load":"idle","name":"export","elapsed":3927,"success":10000,"limitMs":60000}
+{"load":"busy","name":"enable","elapsed":1954,"success":200,"limitMs":30000}
+{"load":"busy","name":"import","elapsed":5940,"success":1000,"limitMs":120000}
+{"load":"busy","name":"export","elapsed":3907,"success":10000,"limitMs":60000}
+E05 E08 V10 confirmed rows, size limit, expired delivery
+E02 E08 10000 unique rows in exact order; every cell is text
+E03 E04 blocked READ
+E03 E04 blocked COMPLETE
+E04 blocked DOWNLOAD and equivalent replacement
+E04 blocked SEND and equivalent replacement
+E06 storage failure, explicit cancellation and server restart

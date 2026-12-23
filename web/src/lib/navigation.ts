@@ -12,7 +12,7 @@ export function requirement(path: string): string[] | undefined {
   if (!path.startsWith('/') || rest.length || (id !== undefined && !idPattern.test(id))) return
   if (section === 'extensions' && id === undefined && module) {
     const entry = extensions().find(e => e.namespace === module)
-    if (entry) return [entry.permission]
+    if (entry) return [...entry.anyPermissions]
   }
   if (section !== 'system') return
   if (module === 'grants' && action === 'edit') return ['identity.grant.read', 'identity.grant.update']

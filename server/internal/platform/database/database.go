@@ -89,6 +89,7 @@ func Ready(ctx context.Context, db *sql.DB) bool {
  AND EXISTS(SELECT 1 FROM pg_attribute WHERE attrelid='role_permissions'::regclass AND attname='introduced_version' AND NOT attisdropped)
  AND EXISTS(SELECT 1 FROM pg_attribute WHERE attrelid='grants'::regclass AND attname='accepted_role_version' AND NOT attisdropped)
  AND EXISTS(SELECT 1 FROM pg_attribute WHERE attrelid='authorization_state'::regclass AND attname='browser_min_revision' AND NOT attisdropped)
+ AND (SELECT count(*)=2 FROM pg_attribute WHERE attrelid='audit_logs'::regclass AND attname IN ('operation_id','item_id') AND NOT attisdropped)
  AND to_regclass('maintenance_facts') IS NOT NULL
  AND to_regclass('permissions_active') IS NOT NULL
  AND to_regclass('scope_versions') IS NOT NULL

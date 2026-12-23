@@ -1,0 +1,12 @@
+2026/12/23 05:27:32 connect upstream failed (99: Address not available)
+HTTP 403 1
+HTTP 502 82006
+HTTP 200 47167
+connect errno 99 82006
+32768	60999
+01 26
+02 1
+04 1
+06 28137
+0A 2
+st 1

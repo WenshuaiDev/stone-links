@@ -86,6 +86,8 @@ const entries = [
 
 type Entry = typeof entries[number]
 const Shortcuts = createContext<readonly Entry[]>([])
+const businessEntries = (permissions: readonly string[]) => extensions()
+  .filter(m => permitted('/extensions/' + m.namespace, permissions))
 
 function PrivateShell({ path, children }: { path: string; children: ReactNode }) {
   const { user, permissions } = usePrivateSession()
@@ -102,7 +104,7 @@ function PrivateShell({ path, children }: { path: string; children: ReactNode })
     { label: '系统管理', items: links(system) },
     {
       label: '业务模块', railIcon: Blocks,
-      items: extensions().filter(m => permissions.includes(m.permission)).map(({ namespace, label }) => ({
+      items: businessEntries(permissions).map(({ namespace, label }) => ({
         id: '/extensions/' + namespace, label, icon: Blocks,
         link: props => <Link {...props} to="/extensions/$module" params={{ module: namespace }} />,
       })),
@@ -190,6 +192,7 @@ const calendar = new Intl.DateTimeFormat('zh-CN', {
 export function Workbench() {
   const { user, permissions } = usePrivateSession()
   const shortcuts = useContext(Shortcuts)
+  const modules = businessEntries(permissions)
   return <>
     <PageHeader title="工作台">
       <p className="hint flex items-center gap-2"><CalendarDays size={17} />{calendar.format(new Date())}</p>
@@ -227,9 +230,14 @@ export function Workbench() {
         <p className="hint">查看可用操作和授权来源</p>
       </Link>}
     </div>
-    {!!shortcuts.length && <section className="pt-2">
+    {(shortcuts.length > 0 || modules.length > 0) && <section className="pt-2">
       <h2 className="mb-4">快捷入口</h2>
       <div className="shortcut-grid">
+        {modules.map(({ namespace, label }) =>
+          <Link className="entry surface" key={namespace} to="/extensions/$module" params={{ module: namespace }}>
+            <span className="entry-icon"><Blocks /></span>
+            <h3>{label}</h3><ChevronRight className="entry-arrow" />
+          </Link>)}
         {shortcuts.map(({ to, icon: Icon, label }) =>
           <Link className="entry surface" key={to} to={to}>
             <span className="entry-icon"><Icon /></span>

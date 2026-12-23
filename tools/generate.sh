@@ -46,6 +46,13 @@ case "$1" in
     sed -i 's|/api/v1/auth/login|/api/v1/auth/changed|' api/identity/v1/auth.proto
     buf generate -o trial
     must_differ auth_http.pb.go
-    echo 'G04 all five negative controls rejected' ;;
+    echo 'G04 all five negative controls rejected'
+    if [ -f api/device/v1/device.proto ];then
+      echo '// drift' >>trial/server/gen/device/v1/device.pb.go
+      must_differ device.pb.go
+      rm -rf trial/web/src/gen/device
+      must_differ device
+      echo 'V06 device Go edit and missing TS directory rejected'
+    fi ;;
   *) exit 2 ;;
 esac

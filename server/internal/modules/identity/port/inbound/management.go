@@ -15,6 +15,8 @@ type GrantVersion struct {
 // Request is the transport-independent input following operation selection.
 // The adapter admits only the fields declared on the selected method.
 type Request struct {
+	OperationID     string           `json:"operationId,omitempty"`
+	ItemID          string           `json:"itemId,omitempty"`
 	Validity        *domain.Validity `json:"validity,omitempty"`
 	GrantID         string           `json:"grantId"`
 	Operation       string           `json:"operation"`
@@ -122,6 +124,7 @@ type Response struct {
 	Event        *domain.AuditEvent       `json:"event,omitempty"`
 }
 type Preview struct {
+	UncertainActions     []string  `json:"uncertainActions"`
 	EffectiveAdded       []string  `json:"effectiveAdded"`
 	EffectiveRemoved     []string  `json:"effectiveRemoved"`
 	PreviewToken         string    `json:"previewToken"`

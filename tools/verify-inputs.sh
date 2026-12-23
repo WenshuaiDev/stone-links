@@ -36,9 +36,10 @@ case "$mode" in
      EVIDENCE_DIR="$tree" sh tools/isolated.sh release
    )
    ;;
- extensions) EVIDENCE_DIR="$tree" sh server/tests/fixtures/matrix.sh ;;
+ extensions) (cd "$tree/source" && EVIDENCE_DIR="$tree" sh server/tests/fixtures/matrix.sh) ;;
+ device) (cd "$tree/source" && EVIDENCE_DIR="$tree" sh tools/device/verify.sh) ;;
  *) exit 2 ;;
 esac
-freeze check
+if [ "$mode" = device ];then freeze check-device; else freeze check;fi
 if [ -d "$tree/source" ];then rm -rf "$tree/source";fi
 echo "PASS verify-$mode"

@@ -1,0 +1,12 @@
+{"name":"11.2 readiness","label":"installed","want":200,"status":200,"result":"ready"}
+{"name":"11.2 readiness","label":"missing groups table","want":503,"status":503,"result":"unavailable"}
+{"name":"11.2 readiness","label":"missing groups table restored","want":200,"status":200,"result":"ready"}
+{"name":"11.2 readiness","label":"missing export jobs table","want":503,"status":503,"result":"unavailable"}
+{"name":"11.2 readiness","label":"missing export jobs table restored","want":200,"status":200,"result":"ready"}
+{"name":"11.2 readiness","label":"catalog mismatch","want":503,"status":503,"result":"unavailable"}
+{"name":"11.2 readiness","label":"catalog mismatch restored","want":200,"status":200,"result":"ready"}
+{"name":"11.2 readiness","label":"declaration mismatch","want":503,"status":503,"result":"unavailable"}
+{"name":"11.2 readiness","label":"declaration mismatch restored","want":200,"status":200,"result":"ready"}
+{"name":"V05 V09 unchanged TLS session","label":"original","requests":800,"ok":800,"non200":0,"elapsed":1274}
+{"name":"V05 V09 unchanged TLS session","label":"recreated","requests":200,"ok":200,"non200":0,"elapsed":751}
+{"name":"V05 post-recreation","unknown":"ERROR_REASON_INVALID_ARGUMENT","missingCSRF":"ERROR_REASON_CSRF_REJECTED"}

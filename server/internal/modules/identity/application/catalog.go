@@ -115,7 +115,7 @@ func (c *change) directory(r *in.Response) error {
 			if restricted && def.Code == access.AllAccounts {
 				continue
 			}
-			if def.Domain == perm.ScopeDomain && keyword(def.Code+" "+def.Name+" "+def.Description, q.Keyword) {
+			if def, allowed := perm.ScopeFor(def); allowed && keyword(def.Code+" "+def.Name+" "+def.Description, q.Keyword) {
 				defs = append(defs, def)
 			}
 		}
@@ -127,7 +127,7 @@ func (c *change) directory(r *in.Response) error {
 	if !ok || q.ScopeVersion != def.Version {
 		return d.Fail("SCOPE_STALE")
 	}
-	if def.Domain != perm.ScopeDomain {
+	if _, allowed := perm.ScopeFor(def); !allowed {
 		return d.Invalid("permissionCode")
 	}
 	if q.Operation == "ListScopeOptions" {
@@ -224,7 +224,7 @@ func (c *change) audits(r *in.Response) error {
 	if q.Category != "AUDIT_CATEGORY_AUTHORIZATION" && q.Category != "AUDIT_CATEGORY_SECURITY" {
 		return d.Invalid("category")
 	}
-	filter := out.AuditQuery{Page: page(q), Category: q.Category, TargetType: q.TargetType, TargetID: q.TargetID, Action: q.Action, Result: q.Result, RequestID: q.RequestID, ClientRequestID: q.ClientRequestID, BatchID: q.BatchID,
+	filter := out.AuditQuery{OperationID: q.OperationID, ItemID: q.ItemID, Page: page(q), Category: q.Category, TargetType: q.TargetType, TargetID: q.TargetID, Action: q.Action, Result: q.Result, RequestID: q.RequestID, ClientRequestID: q.ClientRequestID, BatchID: q.BatchID,
 		Actor: d.Subject{Kind: q.ActorKind, Issuer: q.ActorIssuer, ID: q.ActorID}, Subject: d.Subject{Kind: q.SubjectKind, Issuer: q.SubjectIssuer, ID: q.SubjectID}, From: q.From, Until: q.Until}
 	for _, sub := range []d.Subject{filter.Actor, filter.Subject} {
 		if sub != (d.Subject{}) && !validSubject(sub) {
@@ -236,7 +236,7 @@ func (c *change) audits(r *in.Response) error {
 			return d.Invalid("targetId")
 		}
 	}
-	for _, id := range []string{q.ClientRequestID, q.BatchID} {
+	for _, id := range []string{q.ClientRequestID, q.BatchID, q.OperationID, q.ItemID} {
 		if id != "" && !d.ValidID(id) {
 			return d.Invalid("id")
 		}

@@ -1,0 +1,9 @@
+D03 D04 EX11 private tables, Proto edges, protected files and additions refused
+protected 271 d165bcfd0f91f0083b555af3da9263de06a45130d0f727268d6f249bcce45356
+F02 cold production build --no-cache
+P01 P02 P07 2 images 15 layers 2291 entries
+V01 no device route, catalog or tables
+P03 P04 P05 P06 live release 29 actions 2 roles 2 initial bindings, 0 fixture endpoints
+S08 release service and proxy log checks passed
+protected 271 d165bcfd0f91f0083b555af3da9263de06a45130d0f727268d6f249bcce45356
+PASS verify-release

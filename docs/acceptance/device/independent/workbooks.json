@@ -1,0 +1,254 @@
+[
+  {
+    "file": "failures.xlsx",
+    "bytes": 3080,
+    "sha256": "f3983cc3ac54327440b5b1bb00154c2f706717c39585ea10d2b70000b310d438",
+    "sheets": [
+      {
+        "sheet": "设备",
+        "dataRows": 2,
+        "columns": 7,
+        "inlineStrCells": 21,
+        "formulas": 0,
+        "hidden": 0,
+        "hyperlinks": 0,
+        "fields": [
+          "设备编码",
+          "设备名称",
+          "设备类型",
+          "设备厂商",
+          "设备型号",
+          "出厂序列号",
+          "备注"
+        ]
+      },
+      {
+        "sheet": "错误说明",
+        "dataRows": 2,
+        "columns": 5,
+        "inlineStrCells": 15,
+        "formulas": 0,
+        "hidden": 0,
+        "hyperlinks": 0,
+        "sourceRows": [
+          4,
+          5
+        ]
+      }
+    ]
+  },
+  {
+    "file": "filter.xlsx",
+    "bytes": 2621,
+    "sha256": "e82f580a4227da998cc83c8fb3a8a7d510dc18917ab70a0214bf2abc457bcaef",
+    "sheets": [
+      {
+        "sheet": "设备",
+        "dataRows": 2,
+        "columns": 11,
+        "inlineStrCells": 33,
+        "formulas": 0,
+        "hidden": 0,
+        "hyperlinks": 0,
+        "fields": [
+          "设备编码",
+          "名称",
+          "类型",
+          "厂商",
+          "型号",
+          "出厂序列号",
+          "管理状态",
+          "本人可见分组",
+          "备注",
+          "创建时间（北京时间）",
+          "最后修改时间（北京时间）"
+        ],
+        "distinctCodes": 2,
+        "first": "YB-002",
+        "last": "YB-001",
+        "maxNameLength": 6,
+        "zeroPrefixedSerials": 1,
+        "formulaLikeText": 1
+      }
+    ]
+  },
+  {
+    "file": "selection.xlsx",
+    "bytes": 2618,
+    "sha256": "0ebed10710fbaa5a11593715433db94915fa3dcc734a5638c8b629924cc778e7",
+    "sheets": [
+      {
+        "sheet": "设备",
+        "dataRows": 2,
+        "columns": 11,
+        "inlineStrCells": 33,
+        "formulas": 0,
+        "hidden": 0,
+        "hyperlinks": 0,
+        "fields": [
+          "设备编码",
+          "名称",
+          "类型",
+          "厂商",
+          "型号",
+          "出厂序列号",
+          "管理状态",
+          "本人可见分组",
+          "备注",
+          "创建时间（北京时间）",
+          "最后修改时间（北京时间）"
+        ],
+        "distinctCodes": 2,
+        "first": "YB-001",
+        "last": "YB-002",
+        "maxNameLength": 6,
+        "zeroPrefixedSerials": 1,
+        "formulaLikeText": 1
+      }
+    ]
+  },
+  {
+    "file": "template.xlsx",
+    "bytes": 3194,
+    "sha256": "5e811e8ec36c7cbf2eac7e4ecf70b4a3e1907aa03f56356f50af8218e5097b56",
+    "sheets": [
+      {
+        "sheet": "设备",
+        "dataRows": 0,
+        "columns": 7,
+        "inlineStrCells": 7,
+        "formulas": 0,
+        "hidden": 0,
+        "hyperlinks": 0,
+        "fields": [
+          "设备编码",
+          "设备名称",
+          "设备类型",
+          "设备厂商",
+          "设备型号",
+          "出厂序列号",
+          "备注"
+        ]
+      },
+      {
+        "sheet": "说明",
+        "dataRows": 4,
+        "columns": 1,
+        "inlineStrCells": 17,
+        "formulas": 0,
+        "hidden": 0,
+        "hyperlinks": 0
+      }
+    ]
+  },
+  {
+    "file": "cross-page.xlsx",
+    "bytes": 4008,
+    "sha256": "c402153822cbd0be9c77730179a984b4e295bb291954d60091d752d821dd4979",
+    "sheets": [
+      {
+        "sheet": "设备",
+        "dataRows": 24,
+        "columns": 11,
+        "inlineStrCells": 275,
+        "formulas": 0,
+        "hidden": 0,
+        "hyperlinks": 0,
+        "fields": [
+          "设备编码",
+          "名称",
+          "类型",
+          "厂商",
+          "型号",
+          "出厂序列号",
+          "管理状态",
+          "本人可见分组",
+          "备注",
+          "创建时间（北京时间）",
+          "最后修改时间（北京时间）"
+        ],
+        "distinctCodes": 24,
+        "first": "QA-001",
+        "last": "QA-024",
+        "maxNameLength": 100,
+        "zeroPrefixedSerials": 24,
+        "formulaLikeText": 24
+      }
+    ]
+  },
+  {
+    "file": "failures-illegal.xlsx",
+    "bytes": 3100,
+    "sha256": "e142a22af9eb11430d8b5dcf91618f7dc4b040ac45092b32dfe6223afef57f88",
+    "sheets": [
+      {
+        "sheet": "设备",
+        "dataRows": 2,
+        "columns": 7,
+        "inlineStrCells": 21,
+        "formulas": 0,
+        "hidden": 0,
+        "hyperlinks": 0,
+        "fields": [
+          "设备编码",
+          "设备名称",
+          "设备类型",
+          "设备厂商",
+          "设备型号",
+          "出厂序列号",
+          "备注"
+        ]
+      },
+      {
+        "sheet": "错误说明",
+        "dataRows": 2,
+        "columns": 5,
+        "inlineStrCells": 15,
+        "formulas": 0,
+        "hidden": 0,
+        "hyperlinks": 0,
+        "sourceRows": [
+          2,
+          4
+        ]
+      }
+    ]
+  },
+  {
+    "file": "failures-number.xlsx",
+    "bytes": 2967,
+    "sha256": "69493df57992b98ef2b11c980a8410ca6dff140c0f887dfb92bde86df6009444",
+    "sheets": [
+      {
+        "sheet": "设备",
+        "dataRows": 1,
+        "columns": 7,
+        "inlineStrCells": 14,
+        "formulas": 0,
+        "hidden": 0,
+        "hyperlinks": 0,
+        "fields": [
+          "设备编码",
+          "设备名称",
+          "设备类型",
+          "设备厂商",
+          "设备型号",
+          "出厂序列号",
+          "备注"
+        ]
+      },
+      {
+        "sheet": "错误说明",
+        "dataRows": 1,
+        "columns": 5,
+        "inlineStrCells": 10,
+        "formulas": 0,
+        "hidden": 0,
+        "hyperlinks": 0,
+        "sourceRows": [
+          2
+        ]
+      }
+    ]
+  }
+]

@@ -21,6 +21,7 @@ var reasons = map[string]struct {
 	code    int
 	message string
 }{
+	"STATE_CONFLICT":           {409, "当前业务状态不允许此操作"},
 	"TARGET_NOT_FOUND":         {404, "目标不存在或不可见"},
 	"PROTECTED_OPERATION":      {403, "受保护的操作"},
 	"PREVIEW_STALE":            {409, "预览已失效，请重新预览"},
@@ -82,7 +83,7 @@ func encodeError(w http.ResponseWriter, r *http.Request, err error) {
 	middleware.SetReason(r.Context(), business)
 	reason := business.Reason
 	info, ok := reasons[reason]
-	if !ok {
+	if !ok || (reason == "STATE_CONFLICT") != (business.DetailCode != "") {
 		reason = "INTERNAL"
 		info = reasons[reason]
 	}
@@ -90,6 +91,9 @@ func encodeError(w http.ResponseWriter, r *http.Request, err error) {
 		w.Header().Set("Retry-After", strconv.Itoa(max(1, business.RetryAfter)))
 	}
 	reply := &common.ApiError{Code: int32(info.code), Reason: common.ErrorReason(common.ErrorReason_value["ERROR_REASON_"+reason]), Message: info.message, RequestId: w.Header().Get("X-Request-Id")}
+	if reason == "STATE_CONFLICT" {
+		reply.DetailCode = &business.DetailCode
+	}
 	if business.Field != "" {
 		reply.Violations = []*common.FieldViolation{{Field: business.Field, Message: info.message}}
 	}

@@ -39,6 +39,8 @@ message AuditEvent {
   optional int64 version_after = 15;
   optional string batch_id = 16;
   AuditCategory category = 17;
+  optional string operation_id = 18;
+  optional string item_id = 19;
 }
 
 service AuditService {
@@ -70,6 +72,8 @@ message ListAuthorizationAuditsRequest {
   optional string request_id = 17;
   optional string client_request_id = 18;
   optional string batch_id = 19;
+  optional string operation_id = 20;
+  optional string item_id = 21;
 }
 
 message ListAuthorizationAuditsResponse {

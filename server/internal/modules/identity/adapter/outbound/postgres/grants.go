@@ -293,3 +293,45 @@ func (t transaction) SaveGrant(g domain.GrantRecord, actor string, rebind bool) 
 	}
 	return nil
 }
+
+// References is deliberately independent of the currently active branches.
+// Suspended, scheduled and temporarily disabled roles can be reactivated.
+// Only the caller's own reference flag, categories and a change digest escape.
+func (t transaction) References(subject domain.Subject, scopeCode, id string, exclude []string) (bool, []string, string, error) {
+	if subject.Kind != domain.UserKind || !domain.ValidID(subject.ID) || !domain.ValidID(id) {
+		return false, nil, "", domain.Fail("FORBIDDEN")
+	}
+	rows, e := t.db.Raw(`SELECT p.code, g.user_id=?::uuid, g.id, g.version, rp.id, c.id
+ FROM grant_scope_conditions c
+ JOIN grant_scope_groups sg ON sg.id=c.group_id
+ JOIN grants g ON g.id=sg.grant_id
+ JOIN role_permissions rp ON rp.id=sg.role_permission_id AND rp.retired_at IS NULL AND rp.introduced_version<=g.accepted_role_version
+ JOIN permissions p ON p.id=rp.permission_id AND p.status='ACTIVE'
+ WHERE c.scope_code=? AND c.parameters->'identifierList'->'values' @> jsonb_build_array(?::text)
+ AND g.status<>'REVOKED' AND (g.valid_until IS NULL OR g.valid_until>?)
+ AND g.id<>ALL(?::uuid[]) ORDER BY p.code, g.id, c.id`, subject.ID, scopeCode, id, t.asOf(), "{"+strings.Join(exclude, ",")+"}").Rows()
+	if e != nil {
+		return false, nil, "", dbError(e)
+	}
+	defer rows.Close()
+	var blocked bool
+	var actions []string
+	var facts []any
+	for rows.Next() {
+		var code, grant, association, condition string
+		var self bool
+		var version int64
+		if e = rows.Scan(&code, &self, &grant, &version, &association, &condition); e != nil {
+			return false, nil, "", dbError(e)
+		}
+		blocked = blocked || self
+		facts = append(facts, []any{grant, version, association, condition})
+		if len(actions) == 0 || actions[len(actions)-1] != code {
+			actions = append(actions, code)
+		}
+	}
+	if rows.Err() != nil {
+		return false, nil, "", dbError(rows.Err())
+	}
+	return blocked, actions, domain.Digest(facts), nil
+}

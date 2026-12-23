@@ -34,6 +34,16 @@ function blank() {
   return create(ConditionGroupSchema, { conditions: [{}] })
 }
 
+function slots(defs: ScopeDefinition[]) {
+  const names = [...new Set(defs.map(d => d.groupSlot).filter(Boolean))]
+  // A fixed condition leads each row, followed by the selectable ranges.
+  const choices = (name: string) => defs.filter(d => d.groupSlot === name).length
+  return names.sort((a, b) => choices(a) - choices(b))
+}
+function limit(defs: ScopeDefinition[]) {
+  return Math.min(10, ...defs.map(d => d.maxGroups || 10))
+}
+
 export function buildBindings(permissions: BindingCandidate[], initial: Binding[] = []) {
   return permissions.map(permission => {
     const old = initial.find(b => b.rolePermissionId === permission.rolePermissionId && b.permissionCode === permission.code)
@@ -68,12 +78,16 @@ export function validBindings(permissions: BindingCandidate[], bindings: Binding
     const permission = permissions[i]
     if (!permission || !b.rolePermissionId || permission.rolePermissionId !== b.rolePermissionId || permission.code !== b.permissionCode) return false
     if (!permission.scopeRequired) return b.mode === BindingMode.GLOBAL && b.groups.length === 0
-    const defs = definitions.get(permission.code)
-    return b.mode === BindingMode.SCOPED && b.groups.length > 0 && b.groups.length <= 10 && b.groups.every(group =>
+    const defs = definitions.get(permission.code) ?? []
+    const required = slots(defs)
+    return b.mode === BindingMode.SCOPED && b.groups.length > 0 && b.groups.length <= limit(defs) && b.groups.every(group =>
       group.conditions.length > 0 && group.conditions.length <= 8 &&
+      (!required.length || (required.length === group.conditions.length && required.every(slot =>
+        group.conditions.some(c => defs.some(d => d.code === c.scopeCode && d.groupSlot === slot))))) &&
       new Set(group.conditions.map(c => c.scopeCode)).size === group.conditions.length &&
       group.conditions.every(c => {
-        const d = defs?.find(d => d.code === c.scopeCode && d.version === c.scopeVersion)
+        const d = defs.find(d => d.code === c.scopeCode && d.version === c.scopeVersion)
+        if (d?.standalone && group.conditions.length !== 1) return false
         const unavailable = restricted?.(c.scopeCode)
         if (unavailable && selection(c.parameters).some(id => unavailable.has(id))) return false
         return !!d && supported(d) && validParameters(d.parameterType, c.parameters, d)
@@ -116,16 +130,16 @@ export function BindingSummary({ bindings }: { bindings: Binding[] }) {
   </div>
 }
 
-function ConditionEditor({ leaf, index, definitions, taken, code, purpose, unavailable, change, remove }: {
+function ConditionEditor({ leaf, index, slot, definitions, taken, code, purpose, unavailable, change, remove }: {
   leaf: Condition; index: number; definitions: ScopeDefinition[]; taken: string[]
-  code: string; purpose: BindingIntent; unavailable?: ReadonlySet<string>; change(v: Condition): void; remove(): void
+  code: string; slot?: string; purpose: BindingIntent; unavailable?: ReadonlySet<string>; change(v: Condition): void; remove?(): void
 }) {
   const errorId = useId()
   const definition = definitions.find(d => d.code === leaf.scopeCode && d.version === leaf.scopeVersion)
   const invalid = !!(leaf.scopeCode && !definition)
-  return <div className="grant-condition space-y-3 rounded-xl bg-muted/60 p-3">
+  return <div className="grant-condition space-y-3 rounded-xl bg-muted/60 p-3" data-slot-name={slot}>
     <div className="flex flex-wrap items-end gap-2">
-      <label className="mb-0 min-w-0 flex-[1_1_13rem]">{index ? '且 · ' : ''}条件 {index + 1}
+      <label className="mb-0 min-w-0 flex-[1_1_13rem]">{index ? '且 · ' : ''}{slot || '条件 ' + (index + 1)}
         <select aria-invalid={invalid} aria-describedby={invalid ? errorId : undefined} value={definition?.code ?? ''} onChange={e => {
           const d = definitions.find(v => v.code === e.target.value)!
           change(create(ConditionSchema, { scopeCode: d.code, scopeVersion: d.version,
@@ -133,12 +147,12 @@ function ConditionEditor({ leaf, index, definitions, taken, code, purpose, unava
           }))
         }}>
           <option value="" disabled>选择范围</option>
-          {definitions.map(d => <option value={d.code} key={d.code} disabled={taken.includes(d.code)}>
+          {definitions.map(d => <option value={d.code} key={d.code} disabled={taken.includes(d.code) || (!!taken.length && d.standalone)}>
             {d.name}{d.dynamic ? ' · 动态' : ''}{supported(d) ? '' : ' · 缺少编辑器'}
           </option>)}
         </select>
       </label>
-      <Button size="sm" variant="link" className="text-destructive" onClick={remove}>移除条件</Button>
+      {remove && <Button size="sm" variant="link" className="text-destructive" onClick={remove}>移除条件</Button>}
     </div>
     {invalid && <p id={errorId} role="alert" className="note">原范围已失效，必须重新选择。</p>}
     {definition && <>
@@ -164,13 +178,17 @@ export function BindingEditor({ permissions, bindings, purpose, definitions, res
     {bindings.map((binding, i) => {
       const p = permissions[i]!
       const defs = definitions.byCode.get(p.code) ?? []
+      const required = slots(defs)
       const updateGroup = (index: number, conditions: Condition[]) =>
         update(i, { ...binding, groups: binding.groups.map((g, j) => index === j ? { ...g, conditions } : g) })
-      const sources = permissions.filter(op => op.code !== p.code && p.scopeDomain && op.scopeDomain === p.scopeDomain)
+      const sources = permissions.filter(op => op.code !== p.code && p.scopeDomain && op.scopeDomain === p.scopeDomain &&
+        definitions.byCode.get(op.code)?.every(d => defs.some(x => x.code === d.code && x.groupSlot === d.groupSlot)))
       return <fieldset key={p.code} aria-label={p.code} className="grant-binding space-y-4 rounded-2xl border p-3">
         <legend className="px-2 font-semibold">{p.name}</legend>
         <p className="hint">{p.code} · {p.scopeDomain || '全局操作，随角色一并授予'}</p>
         {p.scopeRequired && <>
+          {!!required.length && <p className="note">每组必须同时指定{required.join('和')}，不同组之间不交叉匹配。</p>}
+          {limit(defs) === 1 && defs.length === 1 && <p className="hint">{defs[0]?.description}</p>}
           {!!sources.length && <div className="flex flex-wrap items-center gap-2">
             <select className="w-auto max-w-full" aria-label="复用范围来源" value={reuse[p.code] ?? ''}
               onChange={e => setReuse({ ...reuse, [p.code]: e.target.value })}>
@@ -185,15 +203,23 @@ export function BindingEditor({ permissions, bindings, purpose, definitions, res
           {binding.groups.map((g, j) => <div className="space-y-2" key={j}>
             <div className="toolbar"><h3>{j ? '或 · ' : ''}第 {j + 1} 组</h3>
               <Button size="sm" variant="link" className="text-destructive" onClick={() => update(i, { ...binding, groups: binding.groups.filter((_, n) => n !== j) })}>删除组</Button></div>
-            {g.conditions.map((leaf, k) => <ConditionEditor leaf={leaf} index={k} definitions={defs} code={p.code} purpose={purpose} key={k}
+            {required.length ? required.map((slot, k) => {
+              const options = defs.filter(d => d.groupSlot === slot)
+              const leaf = g.conditions.find(c => options.some(d => d.code === c.scopeCode))
+              return <ConditionEditor key={slot} slot={slot} index={k} leaf={leaf ?? create(ConditionSchema)} definitions={options}
+                code={p.code} purpose={purpose} taken={[]} change={v => updateGroup(j, [
+                  ...g.conditions.filter(c => c.scopeCode && c !== leaf), v,
+                ])} />
+            }) : g.conditions.map((leaf, k) => <ConditionEditor leaf={leaf} index={k} definitions={defs} code={p.code} purpose={purpose} key={k}
               unavailable={restricted?.(leaf.scopeCode)}
               taken={g.conditions.filter((_, n) => n !== k).map(c => c.scopeCode)}
               change={v => updateGroup(j, g.conditions.map((c, n) => n === k ? v : c))}
               remove={() => updateGroup(j, g.conditions.filter((_, n) => n !== k))} />)}
-            <Button size="sm" variant="outline" disabled={g.conditions.length >= Math.min(8, defs.length)}
-              onClick={() => updateGroup(j, [...g.conditions, create(ConditionSchema)])}><Plus />添加条件（且）</Button>
+            {!required.length && <Button size="sm" variant="outline" disabled={g.conditions.length >= Math.min(8, defs.length) ||
+              g.conditions.some(c => defs.some(d => d.code === c.scopeCode && d.standalone))}
+              onClick={() => updateGroup(j, [...g.conditions, create(ConditionSchema)])}><Plus />添加条件（且）</Button>}
           </div>)}
-          <Button size="sm" variant="outline" disabled={binding.groups.length >= 10}
+          <Button size="sm" variant="outline" disabled={binding.groups.length >= limit(defs)}
             onClick={() => update(i, { ...binding, groups: [...binding.groups, blank()] })}><Plus />添加条件组（或）</Button>
         </>}
       </fieldset>

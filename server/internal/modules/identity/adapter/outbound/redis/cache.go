@@ -140,7 +140,10 @@ func (c *Cache) Delete(ctx context.Context, sid string) error {
 func (c *Cache) StorePreview(ctx context.Context, token, proof string, expires time.Time) error {
 	ctx, cancel := context.WithTimeout(ctx, c.timeout)
 	defer cancel()
-	err := c.client.SetArgs(ctx, c.prefix+"preview:"+c.digest(token), proof, redis.SetArgs{Mode: "NX", ExpireAt: expires}).Err()
+	// SET EXAT discards subseconds. Keep the proof through its last
+	// millisecond. The transaction still checks the exact database deadline.
+	deadline := expires.Add(time.Millisecond - time.Nanosecond).UnixMilli()
+	err := c.client.Do(ctx, "SET", c.prefix+"preview:"+c.digest(token), proof, "NX", "PXAT", deadline).Err()
 	if err != nil {
 		return domain.Fail("DEPENDENCY_UNAVAILABLE")
 	}

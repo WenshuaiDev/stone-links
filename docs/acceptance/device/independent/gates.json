@@ -1,0 +1,749 @@
+{
+  "priorVersionV09": 254891,
+  "mainDeviceBrowsers": {
+    "chromium": {
+      "count": 30,
+      "cache": {
+        "engine": "chromium",
+        "persisted": false,
+        "restored": true,
+        "reasons": "masked"
+      },
+      "idle": {
+        "elapsed": 8450,
+        "rounds": 9,
+        "expired": true
+      },
+      "refreshMs": 25926
+    },
+    "webkit": {
+      "count": 30,
+      "cache": {
+        "engine": "webkit",
+        "persisted": false,
+        "restored": true
+      },
+      "idle": {
+        "elapsed": 8628,
+        "rounds": 9,
+        "expired": true
+      },
+      "refreshMs": 23943
+    }
+  },
+  "host": {
+    "cpus": 14,
+    "bytes": 8318910464,
+    "GiB": 7.748
+  },
+  "plans": [
+    {
+      "scope": "all",
+      "root": "Aggregate",
+      "output": 1,
+      "ms": 13.514
+    },
+    {
+      "scope": "all",
+      "root": "Limit",
+      "output": 20,
+      "ms": 0.037
+    },
+    {
+      "scope": "mine",
+      "root": "Aggregate",
+      "output": 1,
+      "ms": 2.737
+    },
+    {
+      "scope": "mine",
+      "root": "Limit",
+      "output": 20,
+      "ms": 0.025
+    },
+    {
+      "scope": "id",
+      "root": "Aggregate",
+      "output": 1,
+      "ms": 0.17
+    },
+    {
+      "scope": "id",
+      "root": "Limit",
+      "output": 20,
+      "ms": 0.121
+    },
+    {
+      "scope": "overlap",
+      "root": "Aggregate",
+      "output": 1,
+      "ms": 29.45
+    },
+    {
+      "scope": "overlap",
+      "root": "Limit",
+      "output": 20,
+      "ms": 12.689
+    },
+    {
+      "scope": "none",
+      "root": "Aggregate",
+      "output": 1,
+      "ms": 0.031
+    },
+    {
+      "scope": "none",
+      "root": "Limit",
+      "output": 0,
+      "ms": 0.026
+    }
+  ],
+  "expectedVolumes": {
+    "all": 100000,
+    "mine": 10000,
+    "id": 100,
+    "overlap": 60000,
+    "none": 0
+  },
+  "overlapAfterSingleAddition": 60001,
+  "rounds": [
+    {
+      "round": 1,
+      "users": 10,
+      "elapsed": 300035,
+      "errors": 0,
+      "calls": [
+        18,
+        18
+      ],
+      "list": {
+        "requests": 221619,
+        "p50": 7,
+        "p95": 39,
+        "p99": 49
+      },
+      "detail": {
+        "requests": 130215,
+        "p50": 6,
+        "p95": 11,
+        "p99": 16
+      }
+    },
+    {
+      "round": 2,
+      "users": 10,
+      "elapsed": 300042,
+      "errors": 0,
+      "calls": [
+        18,
+        18
+      ],
+      "list": {
+        "requests": 238948,
+        "p50": 7,
+        "p95": 38,
+        "p99": 47
+      },
+      "detail": {
+        "requests": 139897,
+        "p50": 6,
+        "p95": 10,
+        "p99": 13
+      }
+    },
+    {
+      "round": 3,
+      "users": 10,
+      "elapsed": 300015,
+      "errors": 0,
+      "calls": [
+        18,
+        18
+      ],
+      "list": {
+        "requests": 235241,
+        "p50": 7,
+        "p95": 38,
+        "p99": 47
+      },
+      "detail": {
+        "requests": 138026,
+        "p50": 6,
+        "p95": 10,
+        "p99": 13
+      }
+    }
+  ],
+  "proxySamples": {
+    "intervalSeconds": 10,
+    "samples": 15,
+    "http200": 192804,
+    "maxEstablished": 46,
+    "maxTimeWait": 73,
+    "http502": 0,
+    "details": [
+      {
+        "time": "2026-12-23T05:37:30+00:00",
+        "intervalSeconds": 10,
+        "http200": 10438,
+        "http502": 0,
+        "httpNon200": 0,
+        "established": 18,
+        "timeWait": 9
+      },
+      {
+        "time": "2026-12-23T05:38:30+00:00",
+        "intervalSeconds": 10,
+        "http200": 12915,
+        "http502": 0,
+        "httpNon200": 0,
+        "established": 36,
+        "timeWait": 62
+      },
+      {
+        "time": "2026-12-23T05:39:30+00:00",
+        "intervalSeconds": 10,
+        "http200": 11174,
+        "http502": 0,
+        "httpNon200": 0,
+        "established": 35,
+        "timeWait": 56
+      },
+      {
+        "time": "2026-12-23T05:40:31+00:00",
+        "intervalSeconds": 10,
+        "http200": 15294,
+        "http502": 0,
+        "httpNon200": 0,
+        "established": 41,
+        "timeWait": 71
+      },
+      {
+        "time": "2026-12-23T05:41:31+00:00",
+        "intervalSeconds": 10,
+        "http200": 13127,
+        "http502": 0,
+        "httpNon200": 0,
+        "established": 42,
+        "timeWait": 63
+      },
+      {
+        "time": "2026-12-23T05:42:31+00:00",
+        "intervalSeconds": 10,
+        "http200": 14754,
+        "http502": 0,
+        "httpNon200": 0,
+        "established": 39,
+        "timeWait": 59
+      },
+      {
+        "time": "2026-12-23T05:43:31+00:00",
+        "intervalSeconds": 10,
+        "http200": 12775,
+        "http502": 0,
+        "httpNon200": 0,
+        "established": 45,
+        "timeWait": 70
+      },
+      {
+        "time": "2026-12-23T05:44:31+00:00",
+        "intervalSeconds": 10,
+        "http200": 15178,
+        "http502": 0,
+        "httpNon200": 0,
+        "established": 35,
+        "timeWait": 68
+      },
+      {
+        "time": "2026-12-23T05:45:32+00:00",
+        "intervalSeconds": 10,
+        "http200": 12664,
+        "http502": 0,
+        "httpNon200": 0,
+        "established": 39,
+        "timeWait": 73
+      },
+      {
+        "time": "2026-12-23T05:46:32+00:00",
+        "intervalSeconds": 10,
+        "http200": 11196,
+        "http502": 0,
+        "httpNon200": 0,
+        "established": 33,
+        "timeWait": 64
+      },
+      {
+        "time": "2026-12-23T05:47:32+00:00",
+        "intervalSeconds": 10,
+        "http200": 12868,
+        "http502": 0,
+        "httpNon200": 0,
+        "established": 46,
+        "timeWait": 62
+      },
+      {
+        "time": "2026-12-23T05:48:32+00:00",
+        "intervalSeconds": 10,
+        "http200": 11674,
+        "http502": 0,
+        "httpNon200": 0,
+        "established": 36,
+        "timeWait": 59
+      },
+      {
+        "time": "2026-12-23T05:49:32+00:00",
+        "intervalSeconds": 10,
+        "http200": 13325,
+        "http502": 0,
+        "httpNon200": 0,
+        "established": 38,
+        "timeWait": 63
+      },
+      {
+        "time": "2026-12-23T05:50:33+00:00",
+        "intervalSeconds": 10,
+        "http200": 10842,
+        "http502": 0,
+        "httpNon200": 0,
+        "established": 33,
+        "timeWait": 59
+      },
+      {
+        "time": "2026-12-23T05:51:33+00:00",
+        "intervalSeconds": 10,
+        "http200": 14580,
+        "http502": 0,
+        "httpNon200": 0,
+        "established": 40,
+        "timeWait": 68
+      }
+    ]
+  },
+  "v09": [
+    {
+      "type": "list",
+      "total": 695808,
+      "maxP95": 39,
+      "slowest": 1
+    },
+    {
+      "type": "detail",
+      "total": 408138,
+      "maxP95": 11,
+      "slowest": 1
+    }
+  ],
+  "v10": {
+    "idle": {
+      "ms": [
+        1956,
+        7971,
+        3927
+      ],
+      "calls": {
+        "items/list": 58,
+        "items/enable-preview": 1,
+        "items/enable": 10,
+        "import/preview": 1,
+        "import/confirm": 50,
+        "export/preview": 1,
+        "export/start": 1,
+        "export/status": 6
+      },
+      "segments": {
+        "items/enable": {
+          "requests": 10,
+          "totalMs": 836,
+          "maxMs": 93,
+          "minMs": 79
+        },
+        "import/confirm": {
+          "requests": 50,
+          "totalMs": 6676,
+          "maxMs": 265,
+          "minMs": 79
+        },
+        "export/start": {
+          "requests": 1,
+          "totalMs": 822,
+          "maxMs": 822,
+          "minMs": 822
+        },
+        "export/status": {
+          "requests": 6,
+          "totalMs": 394,
+          "maxMs": 369,
+          "minMs": 4
+        }
+      }
+    },
+    "busy": {
+      "ms": [
+        1954,
+        5940,
+        3907
+      ],
+      "calls": {
+        "items/list": 58,
+        "items/enable-preview": 1,
+        "items/enable": 10,
+        "import/preview": 1,
+        "import/confirm": 50,
+        "export/preview": 1,
+        "export/start": 1,
+        "export/status": 5
+      },
+      "segments": {
+        "items/enable": {
+          "requests": 10,
+          "totalMs": 848,
+          "maxMs": 91,
+          "minMs": 79
+        },
+        "import/confirm": {
+          "requests": 50,
+          "totalMs": 4397,
+          "maxMs": 101,
+          "minMs": 77
+        },
+        "export/start": {
+          "requests": 1,
+          "totalMs": 827,
+          "maxMs": 827,
+          "minMs": 827
+        },
+        "export/status": {
+          "requests": 5,
+          "totalMs": 193,
+          "maxMs": 174,
+          "minMs": 4
+        }
+      }
+    }
+  },
+  "concurrentQueries": 255,
+  "memory": {
+    "samples": 19,
+    "peakMiB": 155.4
+  },
+  "limit": {
+    "dataRows": 10000,
+    "columns": 11,
+    "inlineStrCells": 110011,
+    "sha256": "297e813c8af08a96ab6841cf75ce2b6d85508381589fc833156e873ea8d78e07",
+    "bytes": 559082,
+    "distinctCodes": 10000
+  },
+  "proxyRecordedStatuses": {
+    "200": 1104999,
+    "403": 5,
+    "401": 2,
+    "304": 4,
+    "400": 1,
+    "409": 6
+  },
+  "proxyLogHTTP200AtLeastV09Volume": true,
+  "batchEvents": {
+    "IMPORT": 2004,
+    "JOIN": 4,
+    "FIRST_ENABLE": 400
+  },
+  "extensions": {
+    "F0": {
+      "selection": "base",
+      "browsers": [],
+      "snapshots": {
+        "descriptor.txt": "a03a6260ee6ceda9dcb861a656d90d30a1068b64603ca23a1924d5a58235ee18",
+        "schema.sql": "72b29b2027c8721ba6212c672f9a89e2a51ab5c170e9f9d520da0e1d447a9872"
+      },
+      "checks": 2,
+      "statuses": {
+        "404": 2
+      },
+      "sets": []
+    },
+    "F1": {
+      "selection": "a",
+      "browsers": [
+        "chromium",
+        "webkit"
+      ],
+      "snapshots": {
+        "descriptor.txt": "a03a6260ee6ceda9dcb861a656d90d30a1068b64603ca23a1924d5a58235ee18",
+        "schema.sql": "72b29b2027c8721ba6212c672f9a89e2a51ab5c170e9f9d520da0e1d447a9872"
+      },
+      "checks": 57,
+      "statuses": {
+        "403": 4,
+        "404": 17,
+        "200": 21
+      },
+      "sets": [
+        [
+          "A1",
+          "A3",
+          "A4",
+          "A5",
+          "A7"
+        ],
+        [
+          "A2",
+          "A3",
+          "A6",
+          "A7"
+        ],
+        [
+          "A2",
+          "A3",
+          "A6",
+          "A7"
+        ],
+        [
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6",
+          "A7",
+          "A8"
+        ],
+        [
+          "A4",
+          "A6",
+          "A7"
+        ],
+        [
+          "A5",
+          "A7"
+        ],
+        [
+          "A7"
+        ]
+      ]
+    },
+    "F2": {
+      "selection": "b",
+      "browsers": [
+        "chromium",
+        "webkit"
+      ],
+      "snapshots": {
+        "descriptor.txt": "a03a6260ee6ceda9dcb861a656d90d30a1068b64603ca23a1924d5a58235ee18",
+        "schema.sql": "72b29b2027c8721ba6212c672f9a89e2a51ab5c170e9f9d520da0e1d447a9872"
+      },
+      "checks": 16,
+      "statuses": {
+        "404": 6,
+        "403": 1,
+        "200": 2
+      },
+      "sets": [
+        [
+          "B2",
+          "B3",
+          "B6"
+        ]
+      ]
+    },
+    "F3": {
+      "selection": "both",
+      "browsers": [
+        "chromium",
+        "webkit"
+      ],
+      "snapshots": {
+        "descriptor.txt": "a03a6260ee6ceda9dcb861a656d90d30a1068b64603ca23a1924d5a58235ee18",
+        "schema.sql": "72b29b2027c8721ba6212c672f9a89e2a51ab5c170e9f9d520da0e1d447a9872"
+      },
+      "checks": 41,
+      "statuses": {
+        "403": 6,
+        "404": 7,
+        "200": 9,
+        "401": 3
+      },
+      "sets": [
+        [
+          "A2",
+          "A3",
+          "A6",
+          "A7"
+        ],
+        [
+          "A6"
+        ],
+        [
+          "A2",
+          "A3",
+          "A6",
+          "A7"
+        ],
+        [
+          "A2"
+        ],
+        [
+          "A6"
+        ],
+        [
+          "B5",
+          "B6"
+        ],
+        [
+          "A6"
+        ],
+        [
+          "B2",
+          "B3",
+          "B6"
+        ]
+      ]
+    },
+    "F4": {
+      "selection": "b",
+      "browsers": [
+        "chromium",
+        "webkit"
+      ],
+      "snapshots": {
+        "descriptor.txt": "a03a6260ee6ceda9dcb861a656d90d30a1068b64603ca23a1924d5a58235ee18",
+        "schema.sql": "72b29b2027c8721ba6212c672f9a89e2a51ab5c170e9f9d520da0e1d447a9872"
+      },
+      "checks": 4,
+      "statuses": {
+        "404": 1,
+        "403": 1,
+        "200": 1
+      },
+      "sets": [
+        [
+          "B2",
+          "B3",
+          "B6"
+        ]
+      ]
+    },
+    "reinstall": {
+      "selection": "both",
+      "browsers": [],
+      "snapshots": {
+        "descriptor.txt": "a03a6260ee6ceda9dcb861a656d90d30a1068b64603ca23a1924d5a58235ee18",
+        "schema.sql": "72b29b2027c8721ba6212c672f9a89e2a51ab5c170e9f9d520da0e1d447a9872"
+      },
+      "checks": 5,
+      "statuses": {
+        "403": 3,
+        "200": 1
+      },
+      "sets": [
+        [
+          "B2",
+          "B3",
+          "B6"
+        ]
+      ]
+    },
+    "F5": {
+      "selection": "base",
+      "browsers": [],
+      "snapshots": {
+        "descriptor.txt": "a03a6260ee6ceda9dcb861a656d90d30a1068b64603ca23a1924d5a58235ee18",
+        "schema.sql": "72b29b2027c8721ba6212c672f9a89e2a51ab5c170e9f9d520da0e1d447a9872"
+      },
+      "checks": 2,
+      "statuses": {
+        "404": 2
+      },
+      "sets": []
+    }
+  },
+  "baseRuntimePackages": 449,
+  "baseBrowsers": {
+    "chromium": 8,
+    "webkit": 8,
+    "rbac-chromium": 3,
+    "rbac-webkit": 3,
+    "layout-chromium": 3,
+    "layout-webkit": 3
+  },
+  "mixed": 3,
+  "thirdRole": {
+    "before": [
+      5,
+      6,
+      3,
+      30
+    ],
+    "after": [
+      6,
+      7,
+      4,
+      31
+    ],
+    "newPermissionAssociation": "85ab3cf2-3cd9-42de-9cbb-4b9e81f268c9",
+    "retiredPermissionAssociation": "dc4dded0-a8f5-4aff-81fd-e49a501c91eb"
+  },
+  "mixedModuleStatus": {
+    "installed": 200,
+    "removed": 404,
+    "reinstalled": 403
+  },
+  "mainWorkbooks": {
+    "template/设备": {
+      "sha256": "5e811e8ec36c7cbf2eac7e4ecf70b4a3e1907aa03f56356f50af8218e5097b56",
+      "textCells": 7,
+      "rowsWithHeader": 1,
+      "columns": 7
+    },
+    "template/说明": {
+      "sha256": "5e811e8ec36c7cbf2eac7e4ecf70b4a3e1907aa03f56356f50af8218e5097b56",
+      "textCells": 17,
+      "rowsWithHeader": 5,
+      "columns": 7
+    },
+    "failures/设备": {
+      "sha256": "f3983cc3ac54327440b5b1bb00154c2f706717c39585ea10d2b70000b310d438",
+      "textCells": 21,
+      "rowsWithHeader": 3,
+      "columns": 7
+    },
+    "failures/错误说明": {
+      "sha256": "f3983cc3ac54327440b5b1bb00154c2f706717c39585ea10d2b70000b310d438",
+      "textCells": 15,
+      "rowsWithHeader": 3,
+      "columns": 5
+    },
+    "filter/设备": {
+      "sha256": "52741c3008f25596d779650df0d3b50a85c5114b2750ea82d0c7928f25ff271c",
+      "textCells": 33,
+      "rowsWithHeader": 3,
+      "columns": 11
+    },
+    "selection/设备": {
+      "sha256": "1f8a2a9c8a5bffa1929b9ce25a7be9b4b282695667e21395d3470ee916769145",
+      "textCells": 33,
+      "rowsWithHeader": 3,
+      "columns": 11
+    },
+    "limit/设备": {
+      "sha256": "297e813c8af08a96ab6841cf75ce2b6d85508381589fc833156e873ea8d78e07",
+      "textCells": 110011,
+      "rowsWithHeader": 10001,
+      "columns": 11
+    }
+  },
+  "complete": true,
+  "cases": {
+    "V09": "十万设备、千组、三十万关系，10 人三轮各至少 300 秒。列表 695808 次，最慢 P95 为 39 ms。详情 408138 次，最慢 P95 为 11 ms。错误 0。每页 20 和 100 的运行账号 SQL 调用均为 18。五类范围十个计划已核，重叠去重 60,000，新增一项后 60,001。",
+    "V10": "按启用 200 台、导入 1,000 行、导出 10,000 行的顺序，空载用时 1956、7971、3927 ms，持续查询期间为 1954、5940、3907 ms。并行普通查询 255 次成功。255 个设备请求均 200，服务端内存采样峰值 155.4 MiB。",
+    "E03": "发起后新设备入组不扩原文件，原 D3 移出后拒绝取得文件。独立核对 PG 在下一批及完成前阻塞的两次撤权，旧任务均取消。",
+    "E04": "核 READ、COMPLETE、DOWNLOAD、SEND 四处撤权。分段首段已取后仍不能继续，等价重授、来源互换不能恢复，实际无关来源撤销则保持 READY。",
+    "E05": "异主、同人另一次登录、原登录退出和空闲过期各拒绝交付。任务过期状态 EXPIRED，取段 409。另一个会话未获接管能力，无公开地址。",
+    "E06": "存储异常、任务取消、生成时终止进程并重启均不交付文件。重启后 EXPIRED，检查活动记录为零。主动取消不会误报权限变化。",
+    "E08": "预览零行不可发起，超过 10,000 行报 filter.rowLimit。独立读取合法上限文件，10,000 个编码逐个按倒序一致，110,011 个文本单元格含表头。另以满长度记录触发 FILE_TOO_LARGE、分段 0、下载 409。独立核查下载审计仅记 SECURITY，摘要只含阶段和行数。取消后再下载记录 DENIED。",
+    "V01": "纯后台 271 个物理输入无设备及 A/B 实现。独立生成、构建、登录、用户范围、角色和授予全套通过，发布成品无设备表、迁移表及权限，路径 404。",
+    "V03": "F0～F5 及重装各期公共 schema 和描述符一致。设备与 A、B 的安装、单独移除、重装三个浏览器实测均通过。其他模块清单不变，A 仍只命中 B1，B 仍只命中 B5、B6。设备由 200 到 404 再到 403，四台档案保留。",
+    "V08": "核第三角色新增、重复迁移、重启、未确认退役、显式退役和再次安装。原有用户数据不变，重装产生新代次。原后台受保护委派、最后维护、授权重配、会话失效、账号管理和响应式场景均通过，共 28 个浏览器用例。"
+  },
+  "summary": "第 12.9 节前 3 项所需的生成、静态检查、测试、构建、端到端、性能及全量验证均已核对。根级 make verify 收齐纯后台、示例扩展、发布、设备四套及第三角色实验，通过。Docker 实际 14 vCPU、8,318,910,464 字节内存，约 7.75 GiB，低于建议的 8 GiB。设备与其他验证并行执行，第一轮含独立导出审计复验。记录资源竞争，未放宽时延和数量门槛。"
+}

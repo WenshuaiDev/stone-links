@@ -1,0 +1,7 @@
+{"name":"probe C07","label":"启用后停用，再核对启用回执","initialStatus":"DEVICE_STATUS_ENABLED","receiptStatus":"DEVICE_STATUS_DISABLED","initialVersion":"2","receiptVersion":"3","revision":"17","ev":"15","ok":"20","dev":"5","rel":"4"}
+{"name":"probe E04","label":"仅导出D1，撤销只命中D2和D3的另一来源","status":"CANCELLED","reason":"EXPORT_SCOPE_CHANGED","revision":"17","ev":"15","ok":"22","dev":"5","rel":"4"}
+{"name":"probe E06","label":"明确取消后的状态及原因","status":"CANCELLED","reason":"EXPORT_SCOPE_CHANGED","revision":"17","ev":"15","ok":"25","dev":"5","rel":"4"}
+{"name":"probe F11","group":"野外观测站","expected":false,"visible":[true,true],"http":404}
+{"name":"probe F11","group":"空组","expected":true,"visible":[true,true],"http":200}
+{"name":"F03","before":1,"keyword":"末页验证"}
+{"name":"F03","observed":["每台独立核对权限、版本和状态，失败项不影响其他设备。","共 1 项 · 成功 1 · 失败 0 · 跳过 0","成功（1）","失败（0）","第 1 项 · 成功"],"after":20,"keyword":"末页验证","page":["第 1 / 3 页"]}

@@ -104,10 +104,17 @@ export const signedOut = (notice: string) => replaceIdentity({ notice })
 export const api = makeClient({
   epoch: () => generation,
   passive: () => automatic,
-  async beforeChange() {
+  async beforeChange(requireCurrent) {
     const epoch = current.epoch
-    if (!await recheck({ passive: true, submitting: true })) throw new ApiFailure({})
+    if (!await recheck({ passive: true, submitting: !requireCurrent })) throw new ApiFailure({})
     if (epoch !== current.epoch) throw new DOMException('已取消', 'AbortError')
+  },
+  async afterChange() {
+    // A segmented operation needs the new snapshot before its next segment.
+    // Do not start a competing timer-based refresh in the meantime.
+    clearTimeout(pending)
+    const epoch = current.epoch
+    if (!await recheck({ passive: true }) || epoch !== current.epoch) throw new DOMException('已取消', 'AbortError')
   },
   observe({ revision, forbidden, changed }) {
     if (!current.identity || loggingOut) return

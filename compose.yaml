@@ -59,6 +59,7 @@ services:
       context: .
       dockerfile: deploy/server.Dockerfile
       args:
+        STONE_ENTRY: ${STONE_ENTRY:-main}
         STONE_VERSION: ${STONE_TAG:-local}
     environment: *runtime
     read_only: true
@@ -90,6 +91,7 @@ services:
       context: .
       dockerfile: deploy/web.Dockerfile
       args:
+        STONE_ENTRY: ${STONE_ENTRY:-main}
         VITE_SITE_NAME: ${VITE_SITE_NAME:-}
         VITE_SITE_TITLE: ${VITE_SITE_TITLE:-}
         VITE_SITE_ICON: ${VITE_SITE_ICON:-}

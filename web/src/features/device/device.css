@@ -1,0 +1,37 @@
+.device-sheet, .device-page { min-width: 0; overflow-wrap: anywhere; }
+.device-sheet { font-size: var(--text-sm); line-height: 1.65; }
+.device-sheet button, .device-page .selection-bar button {
+  max-width: 100%; min-height: 44px; height: auto; padding-block: 7px; white-space: normal;
+}
+.device-sheet .actions:last-child {
+  position: var(--panel-bar); bottom: 0; background: white; z-index: 1;
+  padding-block: 12px max(12px, env(safe-area-inset-bottom));
+}
+.device-page .selection-bar { padding: 10px 16px; }
+.device-page .table-title { padding-block: 10px; min-height: 64px; }
+.device-pills, .device-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
+.device-pills { padding: 4px; border-radius: 14px; width: fit-content; background: var(--color-border); gap: 4px; }
+.device-pills [aria-pressed] { color: var(--color-muted-foreground); }
+.device-pills [aria-pressed=true] { color: var(--color-primary); background: white; box-shadow: 0 2px 5px #16293412; }
+.device-status { white-space: nowrap; }
+.device-status[data-state="1"] { background: #fff3dc; color: #855219; }
+.device-status[data-state="2"] { background: #eaf7e7; color: #27743c; }
+.device-status[data-state="3"] { background: #fce9ed; color: #a02f43; }
+.device-status[data-state="4"] { background: #e7ebef; color: #445065; }
+.device-facts > div {
+  display: grid; grid-template-columns: minmax(0, 30%) minmax(0, 1fr); gap: 12px;
+  padding: 8px 0; border-bottom: 1px solid var(--color-border); font-size: var(--text-sm);
+}
+.device-facts dt { color: var(--color-muted-foreground); }
+.device-facts dd { min-width: 0; font-variant-numeric: tabular-nums; }
+.device-rows li { display: grid; gap: 4px; padding-block: 12px; border-bottom: 1px solid var(--color-border); }
+.device-rows details > summary { padding-block: 10px; }
+.device-rows [data-failed=true] { border-left: 3px solid var(--color-destructive); padding-left: 12px; }
+.device-scroll { max-height: min(35dvh, 300px); overflow-y: auto; overscroll-behavior: contain; padding: 4px; }
+.device-sheet input[type=file] { padding-block: 8px; overflow: hidden; text-overflow: ellipsis; }
+.device-sheet input::file-selector-button { margin-inline-end: 10px; color: var(--color-primary); cursor: pointer; font-weight: 500; }
+.device-sheet progress { width: 100%; height: 10px; accent-color: var(--color-primary); }
+.device-sheet .list-pagination { padding-inline: 0; }
+@media (height < 480px), (max-width: 370px) {
+  .device-sheet .actions:last-child { position: static; }
+}

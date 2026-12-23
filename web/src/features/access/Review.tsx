@@ -25,13 +25,15 @@ export function Reason({ value, change }: { value: string; change(value: string)
 }
 
 function Impact({ preview }: { preview: Preview }) {
+  const none = preview.uncertainActions.length ? '影响待核对' : '无'
   return <div className="my-5 space-y-2 rounded-xl bg-muted/70 p-4 text-sm leading-6 wrap-anywhere">
     <p className="font-semibold">涉及 {String(preview.affectedSubjects)} 个主体，{String(preview.affectedGrants)} 条授权</p>
     <p>影响对象数　{preview.affectedObjects === undefined ? '无法精确估算' : String(preview.affectedObjects)}</p>
     <p>本次记录新增的操作　{preview.added.join('、') || '无'}</p>
     <p>本次记录移除的操作　{preview.removed.join('、') || '无'}</p>
-    <p>当前新增的有效操作　{preview.effectiveAdded.join('、') || '无'}</p>
-    <p>当前失去的有效操作　{preview.effectiveRemoved.join('、') || '无'}</p>
+    <p>当前新增的有效操作　{preview.effectiveAdded.join('、') || none}</p>
+    <p>当前失去的有效操作　{preview.effectiveRemoved.join('、') || none}</p>
+    {!!preview.uncertainActions.length && <p className="note">影响待核对　{preview.uncertainActions.join('、')}。请使用权限检查核对目标。</p>}
     {!!preview.requiresRebind.length && <p>待补配　{preview.requiresRebind.join('、')}</p>}
     {!!preview.warnings.length && <section className="space-y-2 break-all" aria-label="实际影响与其他来源">
       <h3>影响说明</h3>

@@ -22,6 +22,7 @@ const messages: Record<R, string> = {
   [R.INVALID_GRANT_STATE]: '授权状态已改变，请重新核对',
   [R.DUPLICATE_GRANT]: '已有相同范围且有效期重叠的授权',
   [R.SCOPE_STALE]: '范围或候选已失效，请重新选择',
+  [R.STATE_CONFLICT]: '当前状态无法执行该操作，请重新核对',
   [R.USER_NOT_FOUND]: '未找到该用户',
   [R.ROUTE_NOT_FOUND]: '未找到该接口',
   [R.METHOD_NOT_ALLOWED]: '不支持此请求方式',
@@ -43,6 +44,7 @@ const messages: Record<R, string> = {
 export function issueText(error: unknown) {
   if (error instanceof ApiFailure) {
     if (error.uncertain) return messages[R.OUTCOME_UNKNOWN]
+    if (error.detail) return error.detail
     if (error.reason === R.RATE_LIMITED && error.retryAfter) return `操作过于频繁，请 ${error.retryAfter} 秒后再试`
     if (error.reason) return messages[error.reason]
   }

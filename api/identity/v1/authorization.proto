@@ -106,6 +106,7 @@ message Preview {
   repeated string requires_rebind = 10;
   repeated string effective_added = 11;
   repeated string effective_removed = 12;
+  repeated string uncertain_actions = 13;
 }
 
 message PreviewEnableUserChange {

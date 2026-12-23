@@ -1,0 +1,21 @@
+{"label":"R03","count":500,"concurrency":10,"errors":{},"p50":8.007,"p95":16.932,"p99":42.836,"max":53.322,"limit":500}
+{"label":"R06_all","count":500,"concurrency":10,"errors":{},"p50":10.32,"p95":20.628,"p99":24.315,"max":33.658,"limit":500}
+{"label":"R06_filtered","count":500,"concurrency":10,"errors":{},"p50":20.698,"p95":32.469,"p99":38.633,"max":49.189,"limit":500}
+{"label":"R07","count":500,"concurrency":10,"errors":{},"p50":10.247,"p95":15.871,"p99":21.575,"max":34.602,"limit":500}
+{"label":"R09","count":100,"concurrency":5,"errors":{},"p50":17.056,"p95":23.64,"p99":25.346,"max":30.943,"limit":1000}
+{"label":"R01","count":20,"concurrency":2,"errors":{},"p50":29.549,"p95":32.984,"p99":34.071,"max":34.071,"limit":2000}
+F04 resources and TTL verified
+S08 performance service and proxy log checks passed
+{"label":"R03_authorized","count":500,"concurrency":10,"errors":{},"p50":12.676,"p95":22.709,"p99":40.093,"max":54.116,"limit":500}
+{"label":"R06_scope","count":500,"concurrency":10,"errors":{},"p50":20.622,"p95":36.687,"p99":43.642,"max":49.058,"limit":500}
+{"label":"R06_scope_filtered","count":500,"concurrency":10,"errors":{},"p50":20.701,"p95":33.338,"p99":40.413,"max":49.051,"limit":500}
+{"label":"R15","count":500,"concurrency":10,"errors":{},"p50":109.507,"p95":143.472,"p99":158.791,"max":174.274,"limit":500}
+{"label":"R15_filtered","count":500,"concurrency":10,"errors":{},"p50":109.761,"p95":143.123,"p99":158.716,"max":175.134,"limit":500}
+{"label":"R30","count":500,"concurrency":10,"errors":{},"p50":22.385,"p95":34.183,"p99":37.994,"max":44.423,"limit":500}
+{"label":"R30_filtered","count":500,"concurrency":10,"errors":{},"p50":11.921,"p95":16.836,"p99":21.372,"max":39.618,"limit":500}
+{"label":"R41","count":500,"concurrency":10,"errors":{},"p50":16.307,"p95":23.54,"p99":28.133,"max":40.897,"limit":500}
+{"label":"preview","count":100,"p50":10.965250000001106,"p95":13.216125000002648,"max":16.524334000001545,"errors":0}
+{"label":"create","count":100,"p50":14.277084000001196,"p95":17.067791999998008,"max":19.827375000000757,"errors":0}
+{"label":"batch","count":20,"p50":112.97599999999875,"p95":122.89529200000106,"max":130.5645000000004,"errors":0}
+F04 resources and TTL verified
+S08 authorization service and proxy log checks passed

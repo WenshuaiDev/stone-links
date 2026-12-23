@@ -725,6 +725,7 @@ type Preview struct {
 	RequiresRebind       []string               `protobuf:"bytes,10,rep,name=requires_rebind,json=requiresRebind,proto3" json:"requires_rebind,omitempty"`
 	EffectiveAdded       []string               `protobuf:"bytes,11,rep,name=effective_added,json=effectiveAdded,proto3" json:"effective_added,omitempty"`
 	EffectiveRemoved     []string               `protobuf:"bytes,12,rep,name=effective_removed,json=effectiveRemoved,proto3" json:"effective_removed,omitempty"`
+	UncertainActions     []string               `protobuf:"bytes,13,rep,name=uncertain_actions,json=uncertainActions,proto3" json:"uncertain_actions,omitempty"`
 	unknownFields        protoimpl.UnknownFields
 	sizeCache            protoimpl.SizeCache
 }
@@ -839,6 +840,13 @@ func (x *Preview) GetEffectiveAdded() []string {
 func (x *Preview) GetEffectiveRemoved() []string {
 	if x != nil {
 		return x.EffectiveRemoved
+	}
+	return nil
+}
+
+func (x *Preview) GetUncertainActions() []string {
+	if x != nil {
+		return x.UncertainActions
 	}
 	return nil
 }
@@ -2639,7 +2647,7 @@ const file_identity_v1_authorization_proto_rawDesc = "" +
 	"\freason_codes\x18\x03 \x03(\tR\vreasonCodes\x12B\n" +
 	"\x0fmatched_sources\x18\x04 \x03(\v2\x19.identity.v1.AccessSourceR\x0ematchedSources\x12+\n" +
 	"\x11failed_conditions\x18\x05 \x03(\tR\x10failedConditions\x12'\n" +
-	"\x0faccess_revision\x18\x06 \x01(\tR\x0eaccessRevision\"\x84\x04\n" +
+	"\x0faccess_revision\x18\x06 \x01(\tR\x0eaccessRevision\"\xb1\x04\n" +
 	"\aPreview\x12#\n" +
 	"\rpreview_token\x18\x01 \x01(\tR\fpreviewToken\x129\n" +
 	"\n" +
@@ -2654,7 +2662,8 @@ const file_identity_v1_authorization_proto_rawDesc = "" +
 	"\x0frequires_rebind\x18\n" +
 	" \x03(\tR\x0erequiresRebind\x12'\n" +
 	"\x0feffective_added\x18\v \x03(\tR\x0eeffectiveAdded\x12+\n" +
-	"\x11effective_removed\x18\f \x03(\tR\x10effectiveRemovedB\x13\n" +
+	"\x11effective_removed\x18\f \x03(\tR\x10effectiveRemoved\x12+\n" +
+	"\x11uncertain_actions\x18\r \x03(\tR\x10uncertainActionsB\x13\n" +
 	"\x11_affected_objects\"D\n" +
 	"\x17PreviewEnableUserChange\x12)\n" +
 	"\x10expected_version\x18\x01 \x01(\x03R\x0fexpectedVersion\"a\n" +

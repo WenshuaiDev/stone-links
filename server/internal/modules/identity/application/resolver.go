@@ -152,7 +152,7 @@ func (v *view) checkCondition(actor, subject d.Subject, c d.Condition, strict bo
 	}
 	adapter := v.policy.Catalog.Providers[def.Module]
 	if adapter == nil {
-		return c, false, d.Fail("SCOPE_STALE")
+		return c, false, d.Fail("DEPENDENCY_UNAVAILABLE")
 	}
 	next, err := adapter.Validate(v.ctx, v.tx, actor, subject, c)
 	if err != nil {
@@ -197,7 +197,7 @@ func (v *view) evaluate(g *d.GrantRecord) (map[string]d.Branch, error) {
 			valid[code] = b
 			continue
 		}
-		if b.Mode != d.Scoped || !perm.ScopeRequired || len(b.Groups) == 0 || len(b.Groups) > 10 {
+		if b.Mode != d.Scoped || !perm.ScopeRequired || len(b.Groups) == 0 || len(b.Groups) > 10 || perm.MaxGroups > 0 && len(b.Groups) > int(perm.MaxGroups) {
 			stale = true
 			continue
 		}
@@ -208,7 +208,7 @@ func (v *view) evaluate(g *d.GrantRecord) (map[string]d.Branch, error) {
 			good := len(group.Conditions) > 0 && len(group.Conditions) <= 8
 			group.Conditions = slices.Clone(group.Conditions)
 			for j, c := range group.Conditions {
-				if seen[c.ScopeCode] || v.policy.Catalog.Scopes[c.ScopeCode].Domain != perm.ScopeDomain {
+				if _, allowed := perm.ScopeFor(v.policy.Catalog.Scopes[c.ScopeCode]); seen[c.ScopeCode] || !allowed {
 					good = false
 					break
 				}
@@ -226,7 +226,7 @@ func (v *view) evaluate(g *d.GrantRecord) (map[string]d.Branch, error) {
 				}
 				group.Conditions[j] = normalized
 			}
-			if good {
+			if good && perm.ValidGroup(seen) {
 				b.Groups = append(b.Groups, group)
 			} else {
 				stale = true
@@ -236,6 +236,10 @@ func (v *view) evaluate(g *d.GrantRecord) (map[string]d.Branch, error) {
 			valid[code] = b
 		}
 	}
+	for code := range v.bindingIssues(g.Subject.Subject, "runtime", g.Current, valid) {
+		delete(valid, code)
+		stale = true
+	}
 	return v.policy.Catalog.Evaluate(g, v.state.At, valid, stale), nil
 }
 
@@ -244,6 +248,7 @@ type resolved struct {
 	plans    map[string]d.Plan
 	roles    []d.RoleRef
 	revision string
+	facts    map[string]string
 	next     *time.Time
 }
 
@@ -297,8 +302,8 @@ func (v *view) resolveSelected(sub d.SubjectSummary, module string, requireSessi
 		}
 		// Registration disallows cross-module dependencies. Drop unrelated
 		// bindings before resolving dynamic facts in a mixed role.
+		v.checked = make(map[string]checkedCondition)
 		if module != "" {
-			v.checked = make(map[string]checkedCondition)
 			for i := range grants {
 				grants[i].Bindings = slices.DeleteFunc(grants[i].Bindings, func(b d.Binding) bool {
 					if requireSession && (b.PermissionCode == access.SelfRead || b.PermissionCode == access.SelfLogout) {
@@ -350,6 +355,7 @@ func (v *view) resolveSelected(sub d.SubjectSummary, module string, requireSessi
 	if e != nil {
 		return r, e
 	}
+	r.facts = facts
 	r.revision = d.Digest([]any{sub.Subject, sub.AuthVersion, v.state.Revision, v.state.CatalogDigest, active, r.next, facts, r.plans})
 	for code, p := range r.plans {
 		p.AccessRevision = r.revision

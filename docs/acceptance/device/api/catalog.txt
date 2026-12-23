@@ -1,0 +1,15 @@
+device.group.create|1||HIGH
+device.group.delete|1|device.group|HIGH
+device.group.read|1|device.group|NORMAL
+device.group.update|1|device.group|HIGH
+device.item.create|1|device.item|HIGH
+device.item.delete|1|device.item|HIGH
+device.item.disable|1|device.item|HIGH
+device.item.enable|1|device.item|HIGH
+device.item.export|1|device.item|HIGH
+device.item.history|1|device.item|NORMAL
+device.item.import|1|device.item|HIGH
+device.item.read|1|device.item|NORMAL
+device.item.retire|1|device.item|HIGH
+device.item.update|1|device.item|HIGH
+device.membership.manage|1|device.item|PROTECTED

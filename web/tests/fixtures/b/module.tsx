@@ -81,7 +81,7 @@ function Page() {
 }
 
 export const moduleB: Extension = {
-  namespace: 'sample_b', label: '示例 B', permission: 'sample_b.entry.read', Page,
+  namespace: 'sample_b', label: '示例 B', anyPermissions: ['sample_b.entry.read'], Page,
   issuers: ['partner_one', 'partner_two'],
   editors: { 'sample_b.attribute': { type: ParameterType.STRING, Component: Attribute } },
 }

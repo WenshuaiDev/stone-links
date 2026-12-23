@@ -18,7 +18,7 @@ export function useRead<I extends DescMessage, O extends DescMessage>(
   const key = useIdentityKey()
   const params = toJson(route.rpc.input, create(route.rpc.input, input), { alwaysEmitImplicit: true })
   return useQuery({
-    queryKey: [route.rpc.name, ...key, params], enabled,
+    queryKey: [route.rpc.parent.typeName, route.rpc.name, ...key, params], enabled,
     queryFn: ({ signal }) => api(route, input, signal),
   })
 }

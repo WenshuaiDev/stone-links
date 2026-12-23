@@ -22,7 +22,7 @@ function setup() {
   const fetch = vi.fn(async () => new Response(JSON.stringify({ preview: {
     previewToken: crypto.randomUUID(), expiresAt: new Date(Date.now() + 10000).toISOString(),
     authorizationVersion: '9007199254740993', added: [], removed: [], effectiveAdded: [], effectiveRemoved: [], affectedSubjects: '1',
-    affectedGrants: '1', affectedObjects: '0', warnings: [], requiresRebind: [],
+    affectedGrants: '1', affectedObjects: '0', warnings: [], requiresRebind: [], uncertainActions: [],
   } }), { status: 200, headers: { 'X-Request-Id': crypto.randomUUID(), 'Content-Type': 'application/protojson' } }))
   vi.stubGlobal('fetch', fetch)
   const build = (reason = '审核', revision = '1') => <PrivateSession.Provider value={{ epoch: 1, permissions: [], user, revision }}>

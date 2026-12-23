@@ -143,6 +143,8 @@ type AuditEvent struct {
 	VersionAfter    *int64                 `protobuf:"varint,15,opt,name=version_after,json=versionAfter,proto3,oneof" json:"version_after,omitempty"`
 	BatchId         *string                `protobuf:"bytes,16,opt,name=batch_id,json=batchId,proto3,oneof" json:"batch_id,omitempty"`
 	Category        AuditCategory          `protobuf:"varint,17,opt,name=category,proto3,enum=identity.v1.AuditCategory" json:"category,omitempty"`
+	OperationId     *string                `protobuf:"bytes,18,opt,name=operation_id,json=operationId,proto3,oneof" json:"operation_id,omitempty"`
+	ItemId          *string                `protobuf:"bytes,19,opt,name=item_id,json=itemId,proto3,oneof" json:"item_id,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -296,6 +298,20 @@ func (x *AuditEvent) GetCategory() AuditCategory {
 	return AuditCategory_AUDIT_CATEGORY_UNSPECIFIED
 }
 
+func (x *AuditEvent) GetOperationId() string {
+	if x != nil && x.OperationId != nil {
+		return *x.OperationId
+	}
+	return ""
+}
+
+func (x *AuditEvent) GetItemId() string {
+	if x != nil && x.ItemId != nil {
+		return *x.ItemId
+	}
+	return ""
+}
+
 type ListAuthorizationAuditsRequest struct {
 	state           protoimpl.MessageState `protogen:"open.v1"`
 	Page            *int32                 `protobuf:"varint,1,opt,name=page,proto3,oneof" json:"page,omitempty"`
@@ -317,6 +333,8 @@ type ListAuthorizationAuditsRequest struct {
 	RequestId       *string                `protobuf:"bytes,17,opt,name=request_id,json=requestId,proto3,oneof" json:"request_id,omitempty"`
 	ClientRequestId *string                `protobuf:"bytes,18,opt,name=client_request_id,json=clientRequestId,proto3,oneof" json:"client_request_id,omitempty"`
 	BatchId         *string                `protobuf:"bytes,19,opt,name=batch_id,json=batchId,proto3,oneof" json:"batch_id,omitempty"`
+	OperationId     *string                `protobuf:"bytes,20,opt,name=operation_id,json=operationId,proto3,oneof" json:"operation_id,omitempty"`
+	ItemId          *string                `protobuf:"bytes,21,opt,name=item_id,json=itemId,proto3,oneof" json:"item_id,omitempty"`
 	unknownFields   protoimpl.UnknownFields
 	sizeCache       protoimpl.SizeCache
 }
@@ -484,6 +502,20 @@ func (x *ListAuthorizationAuditsRequest) GetBatchId() string {
 	return ""
 }
 
+func (x *ListAuthorizationAuditsRequest) GetOperationId() string {
+	if x != nil && x.OperationId != nil {
+		return *x.OperationId
+	}
+	return ""
+}
+
+func (x *ListAuthorizationAuditsRequest) GetItemId() string {
+	if x != nil && x.ItemId != nil {
+		return *x.ItemId
+	}
+	return ""
+}
+
 type ListAuthorizationAuditsResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Events        []*AuditEvent          `protobuf:"bytes,1,rep,name=events,proto3" json:"events,omitempty"`
@@ -644,7 +676,7 @@ var File_identity_v1_audit_proto protoreflect.FileDescriptor
 
 const file_identity_v1_audit_proto_rawDesc = "" +
 	"\n" +
-	"\x17identity/v1/audit.proto\x12\videntity.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1cidentity/v1/permission.proto\"\x93\x06\n" +
+	"\x17identity/v1/audit.proto\x12\videntity.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1cidentity/v1/permission.proto\"\xf6\x06\n" +
 	"\n" +
 	"AuditEvent\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12;\n" +
@@ -667,7 +699,9 @@ const file_identity_v1_audit_proto_rawDesc = "" +
 	"\x0eversion_before\x18\x0e \x01(\x03H\x04R\rversionBefore\x88\x01\x01\x12(\n" +
 	"\rversion_after\x18\x0f \x01(\x03H\x05R\fversionAfter\x88\x01\x01\x12\x1e\n" +
 	"\bbatch_id\x18\x10 \x01(\tH\x06R\abatchId\x88\x01\x01\x126\n" +
-	"\bcategory\x18\x11 \x01(\x0e2\x1a.identity.v1.AuditCategoryR\bcategoryB\x14\n" +
+	"\bcategory\x18\x11 \x01(\x0e2\x1a.identity.v1.AuditCategoryR\bcategory\x12&\n" +
+	"\foperation_id\x18\x12 \x01(\tH\aR\voperationId\x88\x01\x01\x12\x1c\n" +
+	"\aitem_id\x18\x13 \x01(\tH\bR\x06itemId\x88\x01\x01B\x14\n" +
 	"\x12_client_request_idB\b\n" +
 	"\x06_actorB\n" +
 	"\n" +
@@ -676,7 +710,10 @@ const file_identity_v1_audit_proto_rawDesc = "" +
 	"_target_idB\x11\n" +
 	"\x0f_version_beforeB\x10\n" +
 	"\x0e_version_afterB\v\n" +
-	"\t_batch_id\"\xc3\b\n" +
+	"\t_batch_idB\x0f\n" +
+	"\r_operation_idB\n" +
+	"\n" +
+	"\b_item_id\"\xa6\t\n" +
 	"\x1eListAuthorizationAuditsRequest\x12\x17\n" +
 	"\x04page\x18\x01 \x01(\x05H\x00R\x04page\x88\x01\x01\x12 \n" +
 	"\tpage_size\x18\x02 \x01(\x05H\x01R\bpageSize\x88\x01\x01\x12\x1d\n" +
@@ -702,7 +739,9 @@ const file_identity_v1_audit_proto_rawDesc = "" +
 	"\n" +
 	"request_id\x18\x11 \x01(\tH\x0fR\trequestId\x88\x01\x01\x12/\n" +
 	"\x11client_request_id\x18\x12 \x01(\tH\x10R\x0fclientRequestId\x88\x01\x01\x12\x1e\n" +
-	"\bbatch_id\x18\x13 \x01(\tH\x11R\abatchId\x88\x01\x01B\a\n" +
+	"\bbatch_id\x18\x13 \x01(\tH\x11R\abatchId\x88\x01\x01\x12&\n" +
+	"\foperation_id\x18\x14 \x01(\tH\x12R\voperationId\x88\x01\x01\x12\x1c\n" +
+	"\aitem_id\x18\x15 \x01(\tH\x13R\x06itemId\x88\x01\x01B\a\n" +
 	"\x05_pageB\f\n" +
 	"\n" +
 	"_page_sizeB\n" +
@@ -723,7 +762,10 @@ const file_identity_v1_audit_proto_rawDesc = "" +
 	"\x06_untilB\r\n" +
 	"\v_request_idB\x14\n" +
 	"\x12_client_request_idB\v\n" +
-	"\t_batch_id\"\x99\x01\n" +
+	"\t_batch_idB\x0f\n" +
+	"\r_operation_idB\n" +
+	"\n" +
+	"\b_item_id\"\x99\x01\n" +
 	"\x1fListAuthorizationAuditsResponse\x12/\n" +
 	"\x06events\x18\x01 \x03(\v2\x17.identity.v1.AuditEventR\x06events\x12\x14\n" +
 	"\x05total\x18\x02 \x01(\x03R\x05total\x12\x12\n" +

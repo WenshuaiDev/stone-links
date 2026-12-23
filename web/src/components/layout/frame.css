@@ -105,8 +105,14 @@
   [data-navigation=drawer] .topbar { min-height: calc(64px + env(safe-area-inset-top)); background: #f8fafaf5; }
   [data-navigation=drawer] .brand img { width: 34px; height: 34px; }
 
+  /* The viewport changes before matchMedia dispatches. Release the desktop
+     column synchronously so the old rail cannot squeeze the page for a frame. */
+  @media (width < 1024px) {
+    .workspace[data-navigation] { --rail: 0px; --gutter: 20px; }
+    .workspace > .sidebar { display: none; }
+  }
   @media (width < 640px) {
-    .workspace[data-navigation=drawer] { --gutter: 14px; }
+    .workspace[data-navigation] { --gutter: 14px; }
     .breadcrumbs { gap: 6px; }
     .frame-account { gap: 4px; }
     .page { padding-top: 16px; }

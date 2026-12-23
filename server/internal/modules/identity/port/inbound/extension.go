@@ -64,3 +64,34 @@ func BrowserSession(ctx context.Context) (Principal, bool) {
 	p, ok := ctx.Value(browserSessionKey{}).(Principal)
 	return p, ok
 }
+
+type Reference = domain.Reference
+
+// ModuleResult is populated by the trusted handler within Execute. Summary
+// contains only field names or lifecycle labels, never raw input values.
+type ModuleResult struct {
+	TargetType, TargetID, BatchID, OperationID, ItemID, Category, Summary string
+	VersionBefore, VersionAfter, Count                                    int64
+	SkipAudit                                                             bool
+}
+
+type moduleResultKey struct{}
+
+func WithModuleResult(ctx context.Context, r *ModuleResult) context.Context {
+	return context.WithValue(ctx, moduleResultKey{}, r)
+}
+func Result(ctx context.Context) *ModuleResult {
+	r, _ := ctx.Value(moduleResultKey{}).(*ModuleResult)
+	return r
+}
+
+type Coverage = domain.Coverage
+type CoverageProvider = domain.CoverageProvider
+type BindingValidator = domain.BindingValidator
+type BranchInspector = domain.BranchInspector
+
+// TaskRecorder records a failed or canceled job after its authorization has
+// ended. A successful outcome always goes through Execute's transaction.
+type TaskRecorder interface {
+	RecordTask(context.Context, Subject, string, ModuleResult)
+}

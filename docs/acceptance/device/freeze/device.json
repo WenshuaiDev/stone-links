@@ -1,0 +1,1414 @@
+{
+ ".dockerignore": [
+  420,
+  "988a1761c55b41008ba8724e5447e33aac308430dcf0ed17aa4479b1fba369ba"
+ ],
+ ".github/workflows/verify.yml": [
+  420,
+  "0838712f9c1e1384642fd7ca93f2930a2eca4b8f0d797fab7a12f1f8ba1c195e"
+ ],
+ "Makefile": [
+  420,
+  "3bace28c3b1d02bf10c90a9644ee004c0ff4ea34b8d196b975f7a9c5cdff923f"
+ ],
+ "api/common/v1/error.proto": [
+  420,
+  "a4a7224b8e2bad90f64214ab6d04d34baf8a1d414602a98849adf35a9995605d"
+ ],
+ "api/device/v1/device.proto": [
+  420,
+  "523f50f4b40ba6cd10d7678bf4ce902c4f7de6859921810189214a13b2d31220"
+ ],
+ "api/identity/v1/audit.proto": [
+  420,
+  "a7d20fd5d1ccf9f2681b4f4721e13c30a320935245d85ba68b7b4555926cc710"
+ ],
+ "api/identity/v1/auth.proto": [
+  420,
+  "ad4ca6585848c29cb3949f867a4be108702f12e2a4c592762dea37da78bff71e"
+ ],
+ "api/identity/v1/authorization.proto": [
+  420,
+  "80518ebdecb4947e344e7d538c50b56887844428da05ac4960fc0cfba1cb1ceb"
+ ],
+ "api/identity/v1/grant.proto": [
+  420,
+  "fda10631bd114d8dc1f48185ee8d8af76fbdf4ea4eb6a61f12d7f02ce3dd8001"
+ ],
+ "api/identity/v1/permission.proto": [
+  420,
+  "b1d5051228d1321726ffafd6f4cee7838f4e53ff1402c5d922ca3baf35d475ff"
+ ],
+ "api/identity/v1/role.proto": [
+  420,
+  "251864683256c0673591660761aae4fc7671da9502e2836b91ca89dae4eef974"
+ ],
+ "api/identity/v1/scope.proto": [
+  420,
+  "d85097fe60ee03f729bf1fec31a28a07cdeaef38de0ed01265c5351b1ae19db3"
+ ],
+ "api/identity/v1/user.proto": [
+  420,
+  "a2c24ac1d4e2e3541cc2644eba104bf39a59eed6096c9ff9c03d0804adb2a9ae"
+ ],
+ "buf.gen.yaml": [
+  420,
+  "7e97ea06c123bb89f065657605fb90edb643345a8c9e4c9cb73c54a7e6fee93f"
+ ],
+ "buf.lock": [
+  420,
+  "7f8719fbc22f576459837a66eb6a40126e51959674289051e1bfc75f9eccf819"
+ ],
+ "buf.yaml": [
+  420,
+  "1ca1e37b16bd62dbff0759a74fc766e22102045dd65e393603bddb42268f1e61"
+ ],
+ "compose.yaml": [
+  420,
+  "61d2aa92e38d58464bcf5d5bfe00bf93543fdaf919e4f0aa23249d6102e3a1c3"
+ ],
+ "deploy/api-proxy.inc": [
+  420,
+  "9eb0301352ac52f71f63e927a2a2ab8890285384059f1e1c560fec1f1d33c599"
+ ],
+ "deploy/browser.Dockerfile": [
+  420,
+  "448d2eb7f3458810c77c5acd4951f8f36b9eca7f988e8515e3e052f65a0d643e"
+ ],
+ "deploy/check.yaml": [
+  420,
+  "163ace7ad4d074a36712da57669c6ce22d3b897667cd1ab8a114004cd94de550"
+ ],
+ "deploy/dev.yaml": [
+  420,
+  "5469a3ef378053427e9aa61cddd6bd65aca734e0dead0a3e2a6c4c01ca552c49"
+ ],
+ "deploy/generator.Dockerfile": [
+  420,
+  "393c625ba9861bc452f5e4fc25740e8a009142853884e24073fb9e60a5242a51"
+ ],
+ "deploy/init-db.sh": [
+  493,
+  "e04fae4858f7f967bae96d6229891a3f107f6d07bc946fa13c17bb27870107ad"
+ ],
+ "deploy/install-webkit.mjs": [
+  420,
+  "255f391df544f4eaa3aecca1588c2747c4d1de44214d850088a7c5d34473793d"
+ ],
+ "deploy/nginx.conf": [
+  420,
+  "359c026e5e5a1044a1a98d8f4346835ea854580bc2184dca27c044dbec50e189"
+ ],
+ "deploy/password-deny-v1.txt": [
+  420,
+  "0e52661134c8a029ac7fde6c25f79c1f92e25086f7c13cdf611de177ab1aa5b2"
+ ],
+ "deploy/publish.yaml": [
+  420,
+  "ba36f8b8fea91708447bc1e0f2aad525f81f3c1c74dcdcd79b2f5a5cd85b93f4"
+ ],
+ "deploy/server.Dockerfile": [
+  420,
+  "720c78e9691d6407b60d2145b1f09864c153f6a2853fc687b3aa44c6d5f22b1c"
+ ],
+ "deploy/server.Dockerfile.dockerignore": [
+  420,
+  "b455cad09873201044b02c964cae3901a662eef6f4d4301b7da274da9ab81aff"
+ ],
+ "deploy/web.Dockerfile": [
+  420,
+  "a7d49a675c320815e36b3452f2213e16151b56a15b4d8ae7a7fce646a36eebfe"
+ ],
+ "deploy/web.Dockerfile.dockerignore": [
+  420,
+  "ce42d11cd9ee0a66304e10f173bfd60cbe20d73207b0c100a651360abefdd95e"
+ ],
+ "server/cmd/server/main.go": [
+  420,
+  "faee1feace64fdec40c94e4973de33c01fc69891cc11d63f3bd0d66e2c2b8a0e"
+ ],
+ "server/cmd/stone/main.go": [
+  420,
+  "c3c5b5854e14ac8d709df06be5cf5f1bddf93a5a78547aa21615f552903d1939"
+ ],
+ "server/cmd/stone/main_test.go": [
+  420,
+  "4cd53242496b6d60cf5590236bed738d4fc91f4c1b01417bb1b5e5c7d33106be"
+ ],
+ "server/gen/common/v1/error.pb.go": [
+  420,
+  "c584e5cc0c03ddbeeda16635f1e7c5e27c81de72e81e4047d0c121f64d937e79"
+ ],
+ "server/gen/device/v1/device.pb.go": [
+  420,
+  "fb903030a82e67d9bd839207b31bea7bd60b03cbb588ee0f3f3ff0dc95f587fd"
+ ],
+ "server/gen/device/v1/device_http.pb.go": [
+  420,
+  "5a1bd7d116455b365b18706b2a503b0e0ceac8a5dce8b2c0e00efdccf5b89994"
+ ],
+ "server/gen/identity/v1/audit.pb.go": [
+  420,
+  "0fc2dd94165149d5b7b96f47a46e6442419ccd0e7922bcd40179b754a98fbe3b"
+ ],
+ "server/gen/identity/v1/audit_http.pb.go": [
+  420,
+  "9e5adf9afcec39c7c94d57bab74a2e3a7e43bd9797dbdd972ce186544dc9a1e6"
+ ],
+ "server/gen/identity/v1/auth.pb.go": [
+  420,
+  "279ea116291c8a3dc4910c573893e75e157afaa9709f41b941e70ab135f3dfb7"
+ ],
+ "server/gen/identity/v1/auth_http.pb.go": [
+  420,
+  "b5d604a1a1c71eeec81d68950667e84456b320735f249eacf4ba9ed4f21823c6"
+ ],
+ "server/gen/identity/v1/authorization.pb.go": [
+  420,
+  "4b2b75d8040720df57f0a956f206fce824e4a3f02319b875c1b1b478757353fc"
+ ],
+ "server/gen/identity/v1/authorization_http.pb.go": [
+  420,
+  "2273b5bda9761af19160dd2595148f80f375d166c580276af1448221736e7462"
+ ],
+ "server/gen/identity/v1/grant.pb.go": [
+  420,
+  "c8b9cbcec6fac984b1035797183c201b134737739adadd8b9168cd93fcbff8ae"
+ ],
+ "server/gen/identity/v1/grant_http.pb.go": [
+  420,
+  "ee0f334d88189d80a1102f36601f7dbabf18d0b6b74b623a97d4008b9d86af5c"
+ ],
+ "server/gen/identity/v1/permission.pb.go": [
+  420,
+  "e562ec610c5985e3f7ba648955f0a46f4b821aee7ea69c89c13d731febe1e49c"
+ ],
+ "server/gen/identity/v1/role.pb.go": [
+  420,
+  "f97eaf8f2fc986700363441cfaa45e7a4673969b6bd1f3d590750820519321f1"
+ ],
+ "server/gen/identity/v1/role_http.pb.go": [
+  420,
+  "aa1cfa30acdd2e51c55806356036f37a6c7009f91f0e2363132d4b9867c7f5d0"
+ ],
+ "server/gen/identity/v1/scope.pb.go": [
+  420,
+  "000f7999b8ebaa9c3e42844dea4beff68f1b2f5be8ce700fca9f096e7f7ef9da"
+ ],
+ "server/gen/identity/v1/scope_http.pb.go": [
+  420,
+  "ae7805b3d028c66651a1316a71b834bbba0cb25d0129fdada4354bdb74d995d1"
+ ],
+ "server/gen/identity/v1/user.pb.go": [
+  420,
+  "8b8f511190dd7a13a057fcf170412366a9f9a31bc69602cf0485dd7fd1ce5c62"
+ ],
+ "server/gen/identity/v1/user_http.pb.go": [
+  420,
+  "870143ad38214f2ad4e9bf4d0764f4c8d18eeb8ce6edfe02f95e0bff3b10df81"
+ ],
+ "server/go.mod": [
+  420,
+  "3a903d1ff858350c025119e5538180f5e3d0133c1d2e3208fa600a8d13def2ce"
+ ],
+ "server/go.sum": [
+  420,
+  "8fef4a222831e9d0edc477ec1f0e9df826d4985ab9554778cfddc19e52d29465"
+ ],
+ "server/internal/access/action_rules.go": [
+  420,
+  "1e54e8926b916173a60aec0ded628ab933520841ce223a9e95078446e9bb5ddc"
+ ],
+ "server/internal/access/catalog.go": [
+  420,
+  "31b470213060258c97e8e2db7ee49237fd948f0210a3851c18009068cb82bf3b"
+ ],
+ "server/internal/access/catalog_test.go": [
+  420,
+  "86ae54f6c46c68f27295b3633d0bd7c1c4df08ec46e156366aa2bb273258adc2"
+ ],
+ "server/internal/access/permission.go": [
+  420,
+  "e5ac5c612c52cddfface758c750b47914e243d7fd6754df6d9e38f43dd583c97"
+ ],
+ "server/internal/access/permissions_device.go": [
+  420,
+  "c4979560792f1a4fc2148e747fe2cc19904a86790f33b59515a0e8c4f4065847"
+ ],
+ "server/internal/access/permissions_identity.go": [
+  420,
+  "f3374fa285e6d4ba3d216de25588887659be3991f31b188f9c28dc913bcc7017"
+ ],
+ "server/internal/access/role.go": [
+  420,
+  "3672360ef599152f4e6d38b7b22d5144a73b7697b2eacb86c35ca310caebe913"
+ ],
+ "server/internal/access/roles.go": [
+  420,
+  "2ede04ef756931a7f2d9ce9306c7d675b1ed23aa2cdfe0d6bc89c4f4b99686cd"
+ ],
+ "server/internal/access/scope.go": [
+  420,
+  "9359387ca50031fdf97d01e1929db3aaacb0b2ebf98c953ae6991b458b808f08"
+ ],
+ "server/internal/app/app.go": [
+  420,
+  "880d5cb62b35eb9597a9ec31abcac38a14077babaa5588645eaa2d2345d7d64e"
+ ],
+ "server/internal/app/extensions.go": [
+  420,
+  "1e17f62517efc6e80fd9b9b325ed15d0e5e1166538b39c4e275314feeeebe8c9"
+ ],
+ "server/internal/assembly/base.go": [
+  420,
+  "994a066fe85d2a7f89b2d3cfb943c6c637956a0670892e53d6792b1699e6ac6d"
+ ],
+ "server/internal/assembly/device.go": [
+  420,
+  "31b7a0a0b3f8415c6640c3e8417452dd618b9dad8f84a91fcbfefb9d54ea223e"
+ ],
+ "server/internal/middleware/metrics.go": [
+  420,
+  "b51d244f90d2d8bb62d26bdcec5c3d927ac7233a74bd64b7720a012902003d3e"
+ ],
+ "server/internal/middleware/requests.go": [
+  420,
+  "a133f1d97e14c7a34a70f12fc43a87507dec23d77a2a86ec10520218a8e0f4aa"
+ ],
+ "server/internal/modules/device/adapter/postgres/batches.go": [
+  420,
+  "28affcd5c48dd51d2ef4224d55181dd655fc06a9860cecb211a3bb897993d85b"
+ ],
+ "server/internal/modules/device/adapter/postgres/history.go": [
+  420,
+  "2f7e4ecd9fb48575941b96fb99d8157c75be9457e9e5c8b75c3239fc110905ee"
+ ],
+ "server/internal/modules/device/adapter/postgres/operations.go": [
+  420,
+  "337943f3b1648b852a70e777b2443f4ca06eb58e741365dfa23e5c7e370b96b3"
+ ],
+ "server/internal/modules/device/adapter/postgres/store.go": [
+  420,
+  "bb29913be4587697e5c8c946b24642dee214cb2960662575a138424bfc300363"
+ ],
+ "server/internal/modules/device/adapter/postgres/write.go": [
+  420,
+  "1a5ecb17303ef99718eb6c8a00489a4e25aa88bc2cd3593aea9c526f49f1a81b"
+ ],
+ "server/internal/modules/device/application/groups.go": [
+  420,
+  "96a4edbee597787673caa2be339ca365d81d72b7bd1631382dec89fa9734c8c3"
+ ],
+ "server/internal/modules/device/application/import.go": [
+  420,
+  "e6e69a2d823a5002ce87c57a0d9b14d05b2e4c791da97267ba68bbc55703b0ef"
+ ],
+ "server/internal/modules/device/application/preview.go": [
+  420,
+  "25f9bd449b066109bac28ceb14411b922a78a96c8c328e0aa06f9ffe38374dc1"
+ ],
+ "server/internal/modules/device/application/profile.go": [
+  420,
+  "b25d507eaba612f358b87e3a21871127dfca848039ac24e1e9019e8dc566bb32"
+ ],
+ "server/internal/modules/device/application/read.go": [
+  420,
+  "6838685b37bde130effd8cdb891accaec5fc912631c0a4f03656dee34de104e9"
+ ],
+ "server/internal/modules/device/application/receipt.go": [
+  420,
+  "3435fa9fe4145518b44d4db41a2d2dc7afb22fa6ea4e9b12d991b0056aa2ef2e"
+ ],
+ "server/internal/modules/device/application/results.go": [
+  420,
+  "e1eda230820986b62afe73b435012804404dce0bf6c65f70781d10badd684d1e"
+ ],
+ "server/internal/modules/device/application/run.go": [
+  420,
+  "e3e2398673cac010d3237199fe444cd7f4ed08ad9debd5736bc417e2ab33b27d"
+ ],
+ "server/internal/modules/device/application/service.go": [
+  420,
+  "c06815e468c85044141bcfd5df7e797e53545b9d6a8ea38c26502a36931608b5"
+ ],
+ "server/internal/modules/device/domain/device.go": [
+  420,
+  "ffd9f1d7b91cbb662e58f856b0b464470d786cef7c0cdf17e59bb86a52e772c2"
+ ],
+ "server/internal/modules/device/domain/device_test.go": [
+  420,
+  "064a9ee4b4f383830ed229bbc8991800b3f34740578b071cf28d84a61a625504"
+ ],
+ "server/internal/modules/device/export/jobs.go": [
+  420,
+  "d468c8335f6915493b60775b90fc9ecb1400548c86e2e8092cc79715777ce9e4"
+ ],
+ "server/internal/modules/device/export/preview.go": [
+  420,
+  "0eff9f7685b9565c2c38b74c6a1f2345dfc18a962092df1f513a356ee430ac94"
+ ],
+ "server/internal/modules/device/export/start.go": [
+  420,
+  "098dc59806618e8d5ac8e39d921836c039094fee9d8110642b6dc393f796c106"
+ ],
+ "server/internal/modules/device/migrations/00001_device.sql": [
+  420,
+  "dd610c60552c50499a11835adc5972c6dedb95163b55414fc66f282ca803b49c"
+ ],
+ "server/internal/modules/device/migrations/00002_exports.sql": [
+  420,
+  "51393f9d46b65c87208569bea9ee464adba04a7fe8f1e06111d7cb312e2ef025"
+ ],
+ "server/internal/modules/device/migrations/runner.go": [
+  420,
+  "f8bdad94e96de317ca7fd0626c8b4cf275f30f287ed197ae12da2011e77210ef"
+ ],
+ "server/internal/modules/device/module.go": [
+  420,
+  "7853f3d7d1ee18c1cf6ffaf72731d7b096ecb6e3ce6d8cbb22d92a9af8e9c2bc"
+ ],
+ "server/internal/modules/device/module_test.go": [
+  420,
+  "c1a93c02c707286e0eef0df3e007c7caf291390783ecc8a4d0e209b161c886bf"
+ ],
+ "server/internal/modules/device/scope/coverage.go": [
+  420,
+  "7aa32ef58e962dcb2eda41da833dcae9187c28394b6604170c05f73227107f1d"
+ ],
+ "server/internal/modules/device/scope/inspection.go": [
+  420,
+  "1b81ddd2b8822c4de134d16b0a791ee26226a7a53d4b959a1877bdf0a2c95157"
+ ],
+ "server/internal/modules/device/scope/predicates.go": [
+  420,
+  "6f5906856a95683b2d73e56258ab756a9bb04ef959898097bd549456050cd21b"
+ ],
+ "server/internal/modules/device/scope/provider.go": [
+  420,
+  "86f06c67b9bb6cee56607aaa283280cd60dca833889c21d88780fca4b93b936a"
+ ],
+ "server/internal/modules/device/scope/scope_test.go": [
+  420,
+  "da904a64683b1f9715e4d3aa71f239dd2a5e354ff3e492fc85b1ea89ab176440"
+ ],
+ "server/internal/modules/device/workbook/read.go": [
+  420,
+  "9f066e0d8843d20e5f6876005e9f6cb43f03c11e3e2fbbf25afb865d5e6057c6"
+ ],
+ "server/internal/modules/device/workbook/workbook_test.go": [
+  420,
+  "654c2f243cddc9281ee286874f093719af1c300d0ea13ef7230fec580c27cd38"
+ ],
+ "server/internal/modules/device/workbook/write.go": [
+  420,
+  "1c39286449ba11ce9c8d6a4d59f97491c27cf807521e5fa43897d17f40a29e38"
+ ],
+ "server/internal/modules/identity/adapter/inbound/cli/commands.go": [
+  420,
+  "976f85f940fba28c575cd6eef8a62d95fe3a94ac7790c9dfb808d02da510e0c5"
+ ],
+ "server/internal/modules/identity/adapter/inbound/cli/create_admin.go": [
+  420,
+  "f63c418ee68d6d96b910c55469eb587fb3966a3af083bafd592410e2d4995134"
+ ],
+ "server/internal/modules/identity/adapter/inbound/cli/create_admin_test.go": [
+  420,
+  "3827ffd7a2bb20449a9bf62ac16282600f83982e5bebe38e471e47a7e1a7b125"
+ ],
+ "server/internal/modules/identity/adapter/inbound/http/bind.go": [
+  420,
+  "93861b1821e211e9f488c141b3a8c68d57e618eaa36a8c75426a99ee9afe05f2"
+ ],
+ "server/internal/modules/identity/adapter/inbound/http/bind_test.go": [
+  420,
+  "38ebdf2d3cb421db1574390b9e098010a2439ea0cce54a7a88e91ff5a3640e3b"
+ ],
+ "server/internal/modules/identity/adapter/inbound/http/errors.go": [
+  420,
+  "10e3f81a77ab47db1fa7e10dfdc36b6820fc051bc7f31b5abfdfc586d28665a4"
+ ],
+ "server/internal/modules/identity/adapter/inbound/http/management.go": [
+  420,
+  "25933a9105c724061c5fb9ae98572b21b0af4bcfc56b37b3d65ff1595599c8e4"
+ ],
+ "server/internal/modules/identity/adapter/inbound/http/module_transport_test.go": [
+  420,
+  "620776b5930bf093e2cb7bfee9c61407ef08e498c16f7c2f25d46ed5f4ff4848"
+ ],
+ "server/internal/modules/identity/adapter/inbound/http/routes.go": [
+  420,
+  "476dfdf43070026ea53f2d077648508e49289b694ceaadc5b16da028872b4931"
+ ],
+ "server/internal/modules/identity/adapter/inbound/http/service.go": [
+  420,
+  "fba875cce312d002d18f6ef85e4e730f72e83a8bae621c837c423a7139b90b44"
+ ],
+ "server/internal/modules/identity/adapter/outbound/password/argon.go": [
+  420,
+  "4ee09c0b73fd217370ff1c684748d6f235ac6e71d5b488a52d72a3cc7f43180b"
+ ],
+ "server/internal/modules/identity/adapter/outbound/password/argon_test.go": [
+  420,
+  "fb5ec86b5a74c4391a2ed584a32c07c4c819bcf2dec263d389c919894a16f522"
+ ],
+ "server/internal/modules/identity/adapter/outbound/postgres/audits.go": [
+  420,
+  "91c7f75709c148288310734d68170bc17807a1b738eb3d328c9073485ed7685e"
+ ],
+ "server/internal/modules/identity/adapter/outbound/postgres/catalog.go": [
+  420,
+  "35dd59b95f0b96cced5d4b3559a4d8a9da7d3caee1173b29938565a62d515a5d"
+ ],
+ "server/internal/modules/identity/adapter/outbound/postgres/continuity.go": [
+  420,
+  "e438712d46edae807ae02adb83dce5305d03b9842b8a8d87bad08f067f67880a"
+ ],
+ "server/internal/modules/identity/adapter/outbound/postgres/grants.go": [
+  420,
+  "9a2c1625f9bfda97dce1d7598b40b2b2f67b341e1858c4dbbd4985b3ae6a04be"
+ ],
+ "server/internal/modules/identity/adapter/outbound/postgres/roles.go": [
+  420,
+  "e49036f4ddd66101a5566e9c66481f93e99cd011d59ea69222f639600746d7b0"
+ ],
+ "server/internal/modules/identity/adapter/outbound/postgres/store.go": [
+  420,
+  "f09c014e0be82ce8d47b3f9c926769daf30fb049106a75f19e1b443b910b6029"
+ ],
+ "server/internal/modules/identity/adapter/outbound/postgres/sync_catalog.go": [
+  420,
+  "f3e0918641fb66efaeef04178a946aafe958bc2e8d74a502eab5ab6e3858e6b0"
+ ],
+ "server/internal/modules/identity/adapter/outbound/postgres/tokens.go": [
+  420,
+  "2bac8ae4f4116107e7adf4b46cb285d13b42935079d014cc4cdadeef7b99631b"
+ ],
+ "server/internal/modules/identity/adapter/outbound/postgres/user_scope.go": [
+  420,
+  "8e9f977e4f4dd3a4ac0af7d6bc3bc5d0b6cc2b0286a9a6f14a0a5efc1191bc3b"
+ ],
+ "server/internal/modules/identity/adapter/outbound/postgres/users.go": [
+  420,
+  "5ac4931cc6fdf1e3511954ecce87a253e1b08185743b7be5aa58f6eabdb48b46"
+ ],
+ "server/internal/modules/identity/adapter/outbound/redis/cache.go": [
+  420,
+  "67b9424eaefe8ebe0c09630d2678c2f9f99715a8c89b97ccf76d3ba0e370937c"
+ ],
+ "server/internal/modules/identity/adapter/outbound/redis/limiter.go": [
+  420,
+  "b81f52b1be2dce8087101b5b0968c7909bb4887b7cc2b8efd4afa80d0c91e148"
+ ],
+ "server/internal/modules/identity/application/audit.go": [
+  420,
+  "ce96148cff7f64d1218631e67f97fd62bab91e3a6079859dbf5c1672e8f4a97b"
+ ],
+ "server/internal/modules/identity/application/authenticate.go": [
+  420,
+  "3a2abb4496a124ed47e4070317015e26938aac1c2c772b91e4aa6d5ba45d7782"
+ ],
+ "server/internal/modules/identity/application/catalog.go": [
+  420,
+  "e3a32860543f4b838de22efba110a0d7e2924cab0b1e06c6184dd0b277d68d0e"
+ ],
+ "server/internal/modules/identity/application/execution.go": [
+  420,
+  "831417e248f7f0e33786087ba4affba73e032926859e6f4857c2b33e3cf5f84c"
+ ],
+ "server/internal/modules/identity/application/grant_impact.go": [
+  420,
+  "f8a2bd8e903f3cb68266c15466228c7747650716d2442f2debf4ead54782ab2c"
+ ],
+ "server/internal/modules/identity/application/grants.go": [
+  420,
+  "74916d22f006e0a6b5410367050a02cd27fcbe47e86baa64dd8edef84a464b61"
+ ],
+ "server/internal/modules/identity/application/inspection.go": [
+  420,
+  "676df750165dc2c68d9729acbb83dbd1af3794fb67d97a9c83ad3c31b5930daa"
+ ],
+ "server/internal/modules/identity/application/login.go": [
+  420,
+  "79126ea26dc987b1f77e2d249e599926ca10cb9787204467cd19715bc64fac85"
+ ],
+ "server/internal/modules/identity/application/management.go": [
+  420,
+  "9d78757374ac58ee398d79caef385719bf967606cfba2860a0b20babedd34a2c"
+ ],
+ "server/internal/modules/identity/application/module_impact.go": [
+  420,
+  "0ca84095cd2e90603819e7e7f121add707d7bb9aa40cd3e431584d62e905153e"
+ ],
+ "server/internal/modules/identity/application/module_policy.go": [
+  420,
+  "cc2daa947dbdcdb0227f7af5ac6d0aa9a0a8a7d5022e8570674132f846832313"
+ ],
+ "server/internal/modules/identity/application/module_policy_test.go": [
+  420,
+  "d7b98fc12f296a5a7f33d1890bc5253b952d6f49b3219f82c39373a48f0fe01d"
+ ],
+ "server/internal/modules/identity/application/passwords.go": [
+  420,
+  "a5c163a54e41dac13062f92242d7352df34786ea127d786ede2ee6f63c7b1311"
+ ],
+ "server/internal/modules/identity/application/resolver.go": [
+  420,
+  "dd0c2f0302036929b33dd8a26d5c4b053950eb597ca2c353b2aedba97c6d4503"
+ ],
+ "server/internal/modules/identity/application/roles.go": [
+  420,
+  "fa9c4ce8b2193e14ddfacbdad46d86b7767bb930788a4bc53022483a57b36a95"
+ ],
+ "server/internal/modules/identity/application/service.go": [
+  420,
+  "1bf1401086137d097f9a5b055a6c5a4c9e57745e1ae8efb61806a2434512399f"
+ ],
+ "server/internal/modules/identity/application/service_test.go": [
+  420,
+  "c8904c37daf6ea51ac8008f18d321d209c05aafb6008209c3950e54eb61f736e"
+ ],
+ "server/internal/modules/identity/application/user_access.go": [
+  420,
+  "39405c82286abb1ca8857b845821c5da66f12e6dc8d6a60e49a672fd1225b2f8"
+ ],
+ "server/internal/modules/identity/application/users.go": [
+  420,
+  "6407a089862f0fa3826db46a68f55a9b655fec4710f933160735a5eda2719d05"
+ ],
+ "server/internal/modules/identity/domain/authorization.go": [
+  420,
+  "a5b703e1919aff1ddc26e9dd2ce62755d917f0856a79b672d257c2ad747424a4"
+ ],
+ "server/internal/modules/identity/domain/authorization_test.go": [
+  420,
+  "cdfd1824e25257f83b3b4c04a90179326cefc405c44ea355f7009f974eff95ce"
+ ],
+ "server/internal/modules/identity/domain/catalog.go": [
+  420,
+  "d65897e56ee72897112a15ee0c5581d95cfccf0f986a341a50ff9e5f18ade2d4"
+ ],
+ "server/internal/modules/identity/domain/conditions.go": [
+  420,
+  "5921ac0990d54865d7a86d4d54c8894ca33c903108348e02c1a8c9cf7e655cbb"
+ ],
+ "server/internal/modules/identity/domain/error.go": [
+  420,
+  "ef0b818d49a00324c633a8dabdb73296f486353a090bb1010135a1edf9b223fc"
+ ],
+ "server/internal/modules/identity/domain/evaluation.go": [
+  420,
+  "962efbc8ab8512f0d57f3ed0cd49c2d5305f4869971d74a938a9a6bee748e4eb"
+ ],
+ "server/internal/modules/identity/domain/extensions.go": [
+  420,
+  "d25d48dbccd01a582a18e429a2e4549b741d0897a95b6290985b0704ab825cf8"
+ ],
+ "server/internal/modules/identity/domain/fields.go": [
+  420,
+  "fbec2d41f3455573bccfda2a2b3603a5a4e394c2c30ececcd8f013cbc02eef0f"
+ ],
+ "server/internal/modules/identity/domain/user.go": [
+  420,
+  "966723e703388e9be3c8cbd1ad6fc81b528bdb26560102910cfffc5198e39cd8"
+ ],
+ "server/internal/modules/identity/domain/user_test.go": [
+  420,
+  "6ddd0deaaa0cad644568a39479edbdde021d540a07a5d0e3d4ebc01da9329a11"
+ ],
+ "server/internal/modules/identity/module.go": [
+  420,
+  "3d37f021aa6c5b43b5c6dca60d3e177295311a982159bb41aa6c06ef6f5f9386"
+ ],
+ "server/internal/modules/identity/port/inbound/delivery/delivery.go": [
+  420,
+  "c70bc3c203a45547dfca859f03e51b010e42c261feff8a442380bcbe6933da70"
+ ],
+ "server/internal/modules/identity/port/inbound/delivery/delivery_test.go": [
+  420,
+  "ac9242e62e2121a483ea0a86087352f9713c8c93255ed0ba38c8e907b9be6ab9"
+ ],
+ "server/internal/modules/identity/port/inbound/extension.go": [
+  420,
+  "cdb2c8d7d1aa2ad3c4c2eec3049ec2531f4ccbbea8493b6c0e547fe42bd95a1d"
+ ],
+ "server/internal/modules/identity/port/inbound/management.go": [
+  420,
+  "8bf0004fe4f1c25e92bc54e355e44d6f492bd9b0565f2f8b0ab128e8734a662b"
+ ],
+ "server/internal/modules/identity/port/inbound/module_runner.go": [
+  420,
+  "39b21fed4c2be89c27536e5a6e6ee1199f4eb921936462467664fea671daa213"
+ ],
+ "server/internal/modules/identity/port/inbound/service.go": [
+  420,
+  "1812419085cb61a41f894b9ae2a18f0ed1c3a9970f8533407783e760d8d0b415"
+ ],
+ "server/internal/modules/identity/port/outbound/auth.go": [
+  420,
+  "e670d4d23a96944853f3c73b84b7fc1feab3dbc7b0e6e5a130b8f405eb025783"
+ ],
+ "server/internal/modules/identity/port/outbound/authorization.go": [
+  420,
+  "86b29353d3a8d6db99491c8636f5f0f6018a49c20caef3abc516528c5d614fde"
+ ],
+ "server/internal/modules/identity/port/outbound/store.go": [
+  420,
+  "d12b12a73a27eac584882f3d8aaad3b92a4f50d9dea21aed631fb3d76a2f6a96"
+ ],
+ "server/internal/platform/cache/cache.go": [
+  420,
+  "a1e8caa5bf42f99e1c0c8ccceaa482dda15b45c77108f4f098d65cb0569b9dd2"
+ ],
+ "server/internal/platform/config/config.go": [
+  420,
+  "b1143d54ebb432d24fc458b1c4b04d77560be45ffc3a174ba7a38264dc9c6f49"
+ ],
+ "server/internal/platform/config/config_test.go": [
+  420,
+  "54c93de741633a53952816e3ab30b6592d08c61b7f7fb5c14b102add42b0c41d"
+ ],
+ "server/internal/platform/database/database.go": [
+  420,
+  "6619776d9130a358d6a2ba333574d71582cc9ff1132871e79181ad95d18d7b0b"
+ ],
+ "server/internal/platform/logging/logging.go": [
+  420,
+  "7da16482b1f57782e7d4f504821a4d81092dce284d78f101eecee48be99810c8"
+ ],
+ "server/migrations/00001_identity.sql": [
+  420,
+  "8fa42a58df593b364f8090f3a10f6d8d24a1a838bd8d8082295c7b35dcebe630"
+ ],
+ "server/migrations/embed.go": [
+  420,
+  "bc917c43d4d76543f59907e48ae46412388fa03872802a57fb5b06cd84b67bc7"
+ ],
+ "server/tests/api/transport_test.go": [
+  420,
+  "8eeaff4ab3d6cc7c2d3f2b2cd03ad378549f8fb72401ac7fecb939157435638e"
+ ],
+ "server/tests/architecture/catalog_test.go": [
+  420,
+  "f40986912fc8d840c30a79a9e96e4ca4e0d5777d99b051ddde75d03a44eb9cec"
+ ],
+ "server/tests/architecture/dependencies_test.go": [
+  420,
+  "0602b8d5d3434d8d53460b2df07d0032dc031b356dccc8cf8a5eeca66e4eb0bf"
+ ],
+ "server/tests/integration/auth_test.go": [
+  420,
+  "e9c4e39a8a6270e7efea7d7e92d41ebc5c84e8783b40162abce735c48f6886cc"
+ ],
+ "server/tests/integration/authorization_collections_test.go": [
+  420,
+  "79caaeafeadc9d39ec454572952cc3801cd9a51a2674cbb67d7e7607f0d2e2f0"
+ ],
+ "server/tests/integration/authorization_impact_test.go": [
+  420,
+  "8452fe1cf47e20ed626a33707b31f3029fbf2c7b063a6317368906c55c115cce"
+ ],
+ "server/tests/integration/authorization_limits_test.go": [
+  420,
+  "12680f930538aea5fb64afb65e27b153b2cfbe46ba3cf6c8ab85eda7caebd056"
+ ],
+ "server/tests/integration/authorization_races_test.go": [
+  420,
+  "8a3fcabf1850ffa7ec5e8baaf1fc21493c7f10c2702f46af307819b2d6a62cce"
+ ],
+ "server/tests/integration/authorization_storage_test.go": [
+  420,
+  "47415a85dd8727aef325c669a3f3e95a21dfefa886eb084c7bf59cd145b722c3"
+ ],
+ "server/tests/integration/authorization_test.go": [
+  420,
+  "1c1bf1a2daffeba9c85d5b33203c6d0325ab114f7555e7c5be291a125f714e70"
+ ],
+ "server/tests/integration/base_test.go": [
+  420,
+  "fc6f0c86d566eb56945bfa4f61ee0a6f894c49767f134b535d05264c39fa19dd"
+ ],
+ "server/tests/integration/bootstrap_admin_test.go": [
+  420,
+  "498295f66dda997982c7cf43b0afc4466caf83de5ce39fcd80b6d1cef9a70764"
+ ],
+ "server/tests/integration/catalog_sync_test.go": [
+  420,
+  "a02d3e7832eb2bc96b8eb0e2ed7b8a78463b58bd77ee485f60942c3dd56835e9"
+ ],
+ "server/tests/integration/concurrency_test.go": [
+  420,
+  "a31ba69d03756da9bbdd4fb32a5163ba59d8d5dbdb98c2e3b319dc684d271149"
+ ],
+ "server/tests/integration/device_core_test.go": [
+  420,
+  "18dc8f5e03bae4afaa85649fb3ab7371a92343532bd0de006d91cf9c4b9438a1"
+ ],
+ "server/tests/integration/device_policy_test.go": [
+  420,
+  "b27d440c28e6efc252486bd404de7e38e7f3a7b2d7a8f60237fe79b17414d2b8"
+ ],
+ "server/tests/integration/faults_test.go": [
+  420,
+  "d31677402028160812f64bb889fb602e40b85fa7f28c81b013d3264aacec405e"
+ ],
+ "server/tests/integration/fixture_test.go": [
+  420,
+  "e3bd45effb6be4a52a664858bd2b324e4f06e8ee09fb66d31a5a7e63f10f5034"
+ ],
+ "server/tests/integration/unified_test.go": [
+  420,
+  "5dda9af491dc75012be20f5fee096438ac3cbdd82ef49890ef75d618292e921c"
+ ],
+ "server/tests/integration/users_test.go": [
+  420,
+  "043ab68d375329e66055101e5ad277564695dff68ecd2d8350a435b77487eaf3"
+ ],
+ "stone": [
+  493,
+  "41609b6ef4f88f163707671819b1cca8b50da54c9e849346b8aad80676ca5681"
+ ],
+ "tools/acceptance.mjs": [
+  420,
+  "a7b12999f546786cacd46a75eeafaa9457af1d50b00387eb9820cb63bc3d9224"
+ ],
+ "tools/acceptance.sh": [
+  493,
+  "b62a819e7db0cb6f6db643ff5c763d4d3324324c3594cb7cbd537e1fa29551c1"
+ ],
+ "tools/access.mjs": [
+  420,
+  "3a50650e311906da25e1d2bcb80e912a649c6bcae01d271116b2938cb1dd7330"
+ ],
+ "tools/authorization-checks.mjs": [
+  420,
+  "7c142f65194396b96af64e5b9714aabae9425bb9a03acd18363fb0ce068bba53"
+ ],
+ "tools/boundaries.mjs": [
+  420,
+  "e5bcb60652f5927c6c8147b63910ff1dd530b62c51d2d110b0653dec4a5639eb"
+ ],
+ "tools/check-evidence.py": [
+  420,
+  "cc0ec5ccdcb13bb0d69a2ed4f3aef08247fb03b16f2d03d4b1123644d68e95b2"
+ ],
+ "tools/check.sh": [
+  420,
+  "ff3df7064340ddf2ccf00d0fe99e1c7bc8ff9efaca5c81a5cbdf8e346a2106ad"
+ ],
+ "tools/dev-isolation.sh": [
+  420,
+  "437ce6e0f5a06b3f8d3eca98f3ab6ff4297eb46ca2b874b3675f4b7403a49efb"
+ ],
+ "tools/dev.sh": [
+  420,
+  "d1e581e50fbc4dc5ac0ca49bc5a6d7d79e11cbe27cd3b6706b856632ce4fc172"
+ ],
+ "tools/device/api.sh": [
+  420,
+  "f8e788d8773f7595bece948cc99799a01558684088eebfa7495a562b455c7fe1"
+ ],
+ "tools/device/browser.sh": [
+  420,
+  "db02567b23f8097df3d6d1843919e92fcc725d83a0303e9af524da59b44caef0"
+ ],
+ "tools/device/cases.mjs": [
+  420,
+  "85832afa646bf2ea8be2e0c3223ead5bc26ce070df558215fd6ee21d83ab8bba"
+ ],
+ "tools/device/client.mjs": [
+  420,
+  "5d2cff8d2aa9c91375d30d3a8aba0b0fb90e72532ad0f82917b150d81b88ea68"
+ ],
+ "tools/device/coexist.spec.ts": [
+  420,
+  "f20d7302668d4b752ac8f8948fafdce8c71eea7d44259efe285d05e2832573df"
+ ],
+ "tools/device/coexist.tsx": [
+  420,
+  "7536970214e341fa4ae3e0987548e9fd51bffaad1c6a98674595ea2405650818"
+ ],
+ "tools/device/contract.mjs": [
+  420,
+  "fa851481bbdb5c70a98931ca9227539e8c3c72940eddd26e9f73a4fcc1277316"
+ ],
+ "tools/device/development.sh": [
+  420,
+  "ea4acf044d4aeb562d23e88904291802c859e8d527870c14e6be2499a52b470b"
+ ],
+ "tools/device/evidence.py": [
+  420,
+  "b120a513a8ad5f3f5d4e60a2049dbbb4e512094a3b5861dc2ce0cb2d39694243"
+ ],
+ "tools/device/exports.mjs": [
+  420,
+  "ab9d0d3758cb6c8bc55541d5aed0ba63ddeb2b98c7dac1eb7adb0fbecf698121"
+ ],
+ "tools/device/integration.sh": [
+  420,
+  "16a20ea749d217f4f2b482139d70d22ee9b5035d327f74bb70ae0143ac3b1402"
+ ],
+ "tools/device/load.mjs": [
+  420,
+  "03001e5e2d42cca92326bd18a9c9802924a9d2d86e290e02117cad5613f103c2"
+ ],
+ "tools/device/mixed.mjs": [
+  420,
+  "e9c14d90cbb80310e0843e989d2cc999d26d99019c89b77c7147dfc44cdc067d"
+ ],
+ "tools/device/mixed.sh": [
+  420,
+  "6492b18d67803668817b37c42b3d73a2a06ef3fc54b45d201bd2b675a48911ff"
+ ],
+ "tools/device/performance.sh": [
+  420,
+  "eb364aab4b0e334a784381cb60096bc623b93a4eb4389af80cde526916723063"
+ ],
+ "tools/device/setup.sh": [
+  420,
+  "3afd630b86a9f6aaee8b6b44438ea5ca56aa13348b07818a6f10ab4baaea8461"
+ ],
+ "tools/device/typed.test.mjs": [
+  420,
+  "0707705ca50e2a6e0841b810eda7ab01f1664d2de2cf34311b9aaa3ee03dc88b"
+ ],
+ "tools/device/verify.sh": [
+  420,
+  "7ab0257bd824b10544f9d9bae14b20471de9601c87568d91a5420630693151a0"
+ ],
+ "tools/device/xlsx.py": [
+  420,
+  "ff12e08168d405cc58494feb202fed0a7a230498f469202f40abfe111c34db20"
+ ],
+ "tools/generate.sh": [
+  420,
+  "56c891ad0de328e83b74a8f5e9fc1d70399be9f997bec4471500121b19752e7f"
+ ],
+ "tools/http.mjs": [
+  420,
+  "0ca376b056b4312fe2eaaf3b17b3e5faa9883f4c9d22468ee9ef1e44ceb035cb"
+ ],
+ "tools/isolated.sh": [
+  420,
+  "770cda0bbf58431a77e0dd17af0c4b042d76c1e638b314cc0d203066bc89ecdb"
+ ],
+ "tools/layers.py": [
+  420,
+  "df18ea75162383e65fcf520c4a62d59685ed087ac168ce1b4e9e979df278906a"
+ ],
+ "tools/maintenance.sh": [
+  420,
+  "e4f51767f39fa6362cba75fa99bca568dc8be6dfcad66b0a6ff8276d5304a323"
+ ],
+ "tools/operations.mjs": [
+  420,
+  "dd6a2eeae5d96c4c23ae8b255329bf117b7171ff1c481ce26050a81bf2d7abae"
+ ],
+ "tools/operations.sh": [
+  420,
+  "3eac8c7a4b1e480ccea225359d3c81df0d93457a1ea05d50dd6a1fd9a2a19e84"
+ ],
+ "tools/performance.mjs": [
+  420,
+  "5a4c6d7ccf5e39942e9aee11a9e17c28a33784399e9f6c81a8b727b0152f625f"
+ ],
+ "tools/provision.sh": [
+  493,
+  "54bdc81a8f25c5bd2f55e931d3e7d21aebc485e6b9ae79ccefab49f443414eb6"
+ ],
+ "tools/rbac.mjs": [
+  420,
+  "0275b9dcc02f0eef9da0fc4ee46aeacee5046ecbfa91b1ed2213ea901cc998f3"
+ ],
+ "tools/release.mjs": [
+  420,
+  "5c524af8859ad23e63f503d532ab5fcdb1829fa345adbd6a7c49a19da8e9766d"
+ ],
+ "tools/runner.sh": [
+  493,
+  "b73848553ade8143cea390249c9cd11bf5b5056f1e257f30ffe00770f7fbf3c6"
+ ],
+ "tools/scale.mjs": [
+  420,
+  "f499186bfaf38dde5e9d1dc1257ab871e1940cec362e16ace7af2bb7b217d286"
+ ],
+ "tools/security.mjs": [
+  420,
+  "8f5c776020b85bc8aa476b493a60adc45720763ffe6619a094a1aea11c1c7d62"
+ ],
+ "tools/stack.sh": [
+  420,
+  "7796364fdfebd4f58827d807c1f270f018d50bfb624347c50577c9b8cb8f6a86"
+ ],
+ "tools/tree.py": [
+  420,
+  "3b3e8b18a885ca7c99c8380942003ecccb0969a703120e2adbaf3aa6b0787b4e"
+ ],
+ "tools/verify-inputs.sh": [
+  420,
+  "57bdd4262c27a92f0450233e96bd829cdbe4217fd3cd937de49eb4f0d917e548"
+ ],
+ "web/components.json": [
+  420,
+  "3143ca8af0eba84e1826c4cd485d24f40504189397c0f75056e5968e65f0c9a2"
+ ],
+ "web/index.html": [
+  420,
+  "f6755cd0a490c18a64494a1f902494ca15d225309e5070d9298d1b581ca9bd25"
+ ],
+ "web/package.json": [
+  420,
+  "f70765edb80fa731a078ad36a9519473796727eb510fd84f70418ca6e54e23c9"
+ ],
+ "web/playwright.config.ts": [
+  420,
+  "22fc887acb2b74b57b4681ecdda49b169f3b9c84b183f5161631567c521c4a32"
+ ],
+ "web/pnpm-lock.yaml": [
+  420,
+  "770b52c8d5209714971c7d27f46ebbcefa1f65f8de39b619a3c441770bede999"
+ ],
+ "web/public/mark.svg": [
+  420,
+  "535f732628a44a09742d38b45f80a33805c78582999f77b9f238854b888be787"
+ ],
+ "web/src/app/Shell.tsx": [
+  420,
+  "cbd3e31696611349a2c3fd2cc51d12c1e6587ca909b2fd4b02f42d4723557955"
+ ],
+ "web/src/app/extensions.ts": [
+  420,
+  "65610a1cae3b735e067e9b88b21b6900c10f4630cd405f969988c30bd6fc0138"
+ ],
+ "web/src/app/session.ts": [
+  420,
+  "01240cc0d3c99647f0faf8ba79e637499125769c5e4ab27223c1ef084512c16e"
+ ],
+ "web/src/app/start.tsx": [
+  420,
+  "e177f07e36082a3f372b7b3b9910815221ebe8bb13f9eff3baf9f64658774cab"
+ ],
+ "web/src/auth.css": [
+  420,
+  "ac5d828b939782cd3f29a506b8d5651a7085f2b01fbd4f35673669be0db07067"
+ ],
+ "web/src/components/Brand.tsx": [
+  420,
+  "59d1a02ee6bb764ea169a6b088e2bc9acb36027fef73ed8eb372c4337b4ab4b1"
+ ],
+ "web/src/components/Feedback.tsx": [
+  420,
+  "480ee201962a7c2231029eb79774c829e3edd648433af8e1e00629e868e5562f"
+ ],
+ "web/src/components/Field.tsx": [
+  420,
+  "a3d248c162edf6e5508d421c958c91929bfe95207c7ecce756a20e06c880c6e3"
+ ],
+ "web/src/components/Profile.tsx": [
+  420,
+  "a781c3d9af0aabb041112bde7991f4b7be882d438521b86caca534746b347621"
+ ],
+ "web/src/components/layout/AppLayout.tsx": [
+  420,
+  "11c787cbe9590aa03c2df27e8a792ff3965bf0b480b08ba26088dcf49f35f77b"
+ ],
+ "web/src/components/layout/Sections.tsx": [
+  420,
+  "b843a4f26094e3b159e2d8109183b6911ec0425023be87e2f956288b3751ec9d"
+ ],
+ "web/src/components/layout/frame.css": [
+  420,
+  "d89bc764b1396c2c0b26f14105c32d8b2f1e7b528ecdce03f0f4bfce1f24a283"
+ ],
+ "web/src/components/layout/index.ts": [
+  420,
+  "55e4f2e16587131c3df9c4e664116f0c157be15248be48020cb97d2783d81db2"
+ ],
+ "web/src/components/layout/sections.css": [
+  420,
+  "f01c4a2b40d89c1bc19495c0797d6ec2c026a9d076e6c5b29c73282d959bd05b"
+ ],
+ "web/src/components/list/ComparisonTable.tsx": [
+  420,
+  "1b4ef5dc4ab7c8b289accbb0e813dcd545b090c01cb07ba0fdbdeb41a0cca3e2"
+ ],
+ "web/src/components/list/DataList.tsx": [
+  420,
+  "4bc396369454c97c67910bc5699e8fcb918d9ee9cd9fab1d79059c69eca28ae9"
+ ],
+ "web/src/components/list/FilterBar.tsx": [
+  420,
+  "dad88c0d552c1f478405f798389d89ce38f9a8ead43b5428f5b63f00481ea1c7"
+ ],
+ "web/src/components/list/RecordActions.tsx": [
+  420,
+  "867084ef0416f4f10feaadfefc72bc33eb253977d1606124a15ad95f30e9952d"
+ ],
+ "web/src/components/list/controls.tsx": [
+  420,
+  "8c88c641e7a020758795774f64dfa50bf98ccf90e277f6274abb48883a49fa9b"
+ ],
+ "web/src/components/list/focus.ts": [
+  420,
+  "d349553fbec359feda45529dba209caa697edd00b65d7b3e3054d802e9389ad7"
+ ],
+ "web/src/components/list/index.ts": [
+  420,
+  "3ab47268aec1ebe4e729ed5bb4b87bd945cfdb1cd13d1af30d951644bffe3df6"
+ ],
+ "web/src/components/list/list.css": [
+  420,
+  "952ca8824015463bf3b0c2bfb0823ce5e0d185c777833bdb1e01b5564c4e026e"
+ ],
+ "web/src/components/ui/button.tsx": [
+  420,
+  "652bfe8c9d5901d931208ea2b6aa0e8d7ca36910b58d73e4cb79dd6ca7d38ee4"
+ ],
+ "web/src/components/ui/dialog.tsx": [
+  420,
+  "8c1aabd04711033ecf6302559c990018f502690bb19259c99e0a646ba160bc33"
+ ],
+ "web/src/components/ui/index.ts": [
+  420,
+  "4b32cfa80f33bbf608123ee415b6d7676863d2ec7b8860d410497e2ed78597e0"
+ ],
+ "web/src/components/ui/panel.css": [
+  420,
+  "7b3cb5a3cbd24b1e0ea23af9fc67e5bceb32bcda2ce213874ef51019601370a3"
+ ],
+ "web/src/device.tsx": [
+  420,
+  "4634ce9814494ab1a73ab4c27f4162e99a1e077859d1b72037ea248d29ef0d30"
+ ],
+ "web/src/features/access/Audits.tsx": [
+  420,
+  "33962e38136ee553b7d5d59948e5269369420dafc91123c1c01cff29ed1b9e33"
+ ],
+ "web/src/features/access/Bindings.tsx": [
+  420,
+  "97ef615d8c86677f7a430d4932bbbf19aa6137742cc5cecc9883abd8c9076274"
+ ],
+ "web/src/features/access/Editors.tsx": [
+  420,
+  "5e9418758ea9be4a7afaa65bf196448761bf4020f164e48e19a9a82574f6bc9f"
+ ],
+ "web/src/features/access/Grants.tsx": [
+  420,
+  "8279a6ea59854f383727567c3293c3acecf25988b4a2f539a61da29d5bcc5ca7"
+ ],
+ "web/src/features/access/Inspection.tsx": [
+  420,
+  "6fc318ce0f88f641f70c0d49aed7c822cb60182d696d4de1d40f3a5e98abcf77"
+ ],
+ "web/src/features/access/OtherSources.tsx": [
+  420,
+  "27bb4d273ef753247b2418ab824fe25fb167922c7c4e46ad073a861c2cca7a3b"
+ ],
+ "web/src/features/access/Review.tsx": [
+  420,
+  "c19e096c6107488e64ebec051aabbd6f91e27954bd2ed59aade7213860f5c779"
+ ],
+ "web/src/features/access/Roles.tsx": [
+  420,
+  "26d12064f6d157f05bbf78ef6c1719701f269ed163bc083ea086b1069f81bce6"
+ ],
+ "web/src/features/access/Shared.tsx": [
+  420,
+  "22dde5cdf5dfc86afc909c69822a0139a06131ad261d179ad8bda59d20dcaa42"
+ ],
+ "web/src/features/access/Wizard.tsx": [
+  420,
+  "753e467525b6dcfefbcdad46e1cfb3eb3d319f8370352be1eabc7ef18998c533"
+ ],
+ "web/src/features/access/access.css": [
+  420,
+  "0aac7eee20dc8f890879847c54d04f8e7de857e03a3d2a8a10d5860797a9b409"
+ ],
+ "web/src/features/access/values.ts": [
+  420,
+  "861f9ad70f511c9c2ce766c1d5371d8825e190527e6f2281ce41248e4c38c62e"
+ ],
+ "web/src/features/auth/Forms.tsx": [
+  420,
+  "01b1e7be1615725a6d4089bd1269613b78b3906a16f87f79c9acbcbbacbeb63b"
+ ],
+ "web/src/features/device/Batch.tsx": [
+  420,
+  "d23c74d2d5c592c3e9b54c68cffc4fa24becc8c1bffd80ab029e99243cbffbdd"
+ ],
+ "web/src/features/device/Export.tsx": [
+  420,
+  "adc04a3053eadf4fb99424028312ce98df0d3fd7e9f0cb14a30f267e870952bc"
+ ],
+ "web/src/features/device/Groups.tsx": [
+  420,
+  "7b40f9976b70a1f8478a607463f6aab6b170fa78aaae310ffd105b0bb9c8210e"
+ ],
+ "web/src/features/device/Ledger.tsx": [
+  420,
+  "e667d7a0c2b79bd0cab166f7020b597386c31aa39e8c5493f03398044e7c49b5"
+ ],
+ "web/src/features/device/Lookup.tsx": [
+  420,
+  "798cf86138911ec0c8c61c724ca820d26aaba7c71c537ceedf9c17444002b500"
+ ],
+ "web/src/features/device/Profile.tsx": [
+  420,
+  "2f3df12b20441c8672b5cb81c859e81a8a8d0418893f15d938aab82c0bba3403"
+ ],
+ "web/src/features/device/Results.tsx": [
+  420,
+  "40c438799c3804e3af6f4fa9b9d6270843dc7304320d888aaf07f14cc2f1c398"
+ ],
+ "web/src/features/device/api.ts": [
+  420,
+  "6ca7f3c153d5f79594e3388f98c04243b294a16bd8d12ab2d8caf13740ea6e7e"
+ ],
+ "web/src/features/device/device.css": [
+  420,
+  "99bfa31eb589b758d536b4fffbe21e9fb3a530b6d20b006d1d36d87084b1d273"
+ ],
+ "web/src/features/device/model.ts": [
+  420,
+  "80ab9ce09d589a9ef0aab4ca67545bc5f01cabf9f6a70395cd9030424b0cb780"
+ ],
+ "web/src/features/device/module.tsx": [
+  420,
+  "352830c766a7df1ae3a26a1ed1513bcb3ff637ff85df8bcb2263a538e2c219ee"
+ ],
+ "web/src/features/device/shared.tsx": [
+  420,
+  "3a34a5de0f4e088904063b509d014b9f79acc2b111f0afb813a79643e6a0877e"
+ ],
+ "web/src/features/device/workbook.ts": [
+  420,
+  "a3b14a0ed0efb22e10b0387867781684f2037b3cf6a95744ee3387a7eed57503"
+ ],
+ "web/src/features/users/Pages.tsx": [
+  420,
+  "18539f2d86ffa131999e45a221cbd59a2fdfda59cfbdc3a273b576f74610d3c8"
+ ],
+ "web/src/features/users/Panels.tsx": [
+  420,
+  "4767b50209ceaafa0dc21e1c8ed653449e9a8abe4324950bd1ae984e101bbfb3"
+ ],
+ "web/src/features/users/actions.ts": [
+  420,
+  "405463faa40e9fefbf88fac92749f06b0ce5ad6612d55cb49162eb8964d8169a"
+ ],
+ "web/src/features/users/queries.ts": [
+  420,
+  "86c2d918d75bbedcdc85f7533194be62d067c4c56d70f99f5457dbb9e84debf9"
+ ],
+ "web/src/gen/common/v1/error_pb.ts": [
+  420,
+  "76bf43cd7f38387a834fee17a94212097a30e3417b5497fc5006e14670e4757c"
+ ],
+ "web/src/gen/device/v1/device_pb.ts": [
+  420,
+  "517ad6e0faf6f670205842b7a37e2599967ac3814651a2ccfe7c1eb83e1fb8e2"
+ ],
+ "web/src/gen/google/api/annotations_pb.ts": [
+  420,
+  "bf0bb6427bce8baa3acff713bb47882727cbfcac6de594bb36e7525608a4d81e"
+ ],
+ "web/src/gen/google/api/http_pb.ts": [
+  420,
+  "2e3d79ee735571c237739a130d0d9a542807cbf6e594ed7b869f9c429469ae08"
+ ],
+ "web/src/gen/identity/v1/audit_pb.ts": [
+  420,
+  "a3ed41c37f6eeee2c17fe17bb13fb54d295316d65af183e6fae969d847abfb67"
+ ],
+ "web/src/gen/identity/v1/auth_pb.ts": [
+  420,
+  "3b1cb2e54dc4a6eff2f8a59c6aaba7f5aec8855ac2afeb92a3f294cb30981c46"
+ ],
+ "web/src/gen/identity/v1/authorization_pb.ts": [
+  420,
+  "4fa9ee60b08193bdda72ec331913da9ab45806f72f3d60382391c39fb0fe94e1"
+ ],
+ "web/src/gen/identity/v1/grant_pb.ts": [
+  420,
+  "666a03a0cea92f5952e1d4f41dfe26b7ff5865042da8151cf57bb827db5175d6"
+ ],
+ "web/src/gen/identity/v1/permission_pb.ts": [
+  420,
+  "eaec0d6a9646036b7bb465ed86c7948314618c8694478ab31c6027f92d71f569"
+ ],
+ "web/src/gen/identity/v1/role_pb.ts": [
+  420,
+  "77b365b02d6a726fe3aa8017e87b44e0664d4e14fab383276c0dfba4e93cb824"
+ ],
+ "web/src/gen/identity/v1/scope_pb.ts": [
+  420,
+  "1cde323e41d49e485e98ec0be017a75c4e327e35723aafae2b21cf71c62dbaff"
+ ],
+ "web/src/gen/identity/v1/user_pb.ts": [
+  420,
+  "02a0389b4ecd10fafee2055951519b35b16888b3ac8ecbac8c767d52fd533c4a"
+ ],
+ "web/src/layout.css": [
+  420,
+  "8c2ca3036bed71a3a31cded50a89ee8c8a7465a4e1b60bfb6fb0a1b5292a79ab"
+ ],
+ "web/src/lib/client.ts": [
+  420,
+  "a926f2c79c4e3f0876b0653321f5697ab3084d3c873da0b74ee1724fbe9a86e4"
+ ],
+ "web/src/lib/cn.ts": [
+  420,
+  "e46429536f43f5910f5b2b0c50bb2769b510a4558bb4b5d20a3b0a9091dbf7c3"
+ ],
+ "web/src/lib/issues.ts": [
+  420,
+  "d48042a6e1501e40db0bd547a93924e2d011f82028080bf4c26ca4ad1bbd6511"
+ ],
+ "web/src/lib/navigation.ts": [
+  420,
+  "5f60020a2bb849753089131e19041d17eb6fdb2a6d25eb871dbe80b0d36beb76"
+ ],
+ "web/src/lib/utils.ts": [
+  420,
+  "6bd142d5c119bf23966023ff86c1e8e08650ae9d96b7c6fcdd2d9bb06f3f41b6"
+ ],
+ "web/src/lib/validation.ts": [
+  420,
+  "30c08b451eb761d2ad4a53bd1f9dcc6daccd2232e10bc722a831b4784496d173"
+ ],
+ "web/src/main.tsx": [
+  420,
+  "787f7608cd65761b0ecac5385a6795b20b49811e1f2e4bdeacfe28e083d2b9b6"
+ ],
+ "web/src/routes/router.tsx": [
+  420,
+  "f8ffd04a456e1c8538df0ab136615f82acf017105f34c59e90a0ce7647d8acc9"
+ ],
+ "web/src/styles.css": [
+  420,
+  "9f0bb38e66c9d874bd14ca6d0d8aa127aff9a3609d034cc27b89e668cc4da600"
+ ],
+ "web/tests/contract/rpc.test.ts": [
+  420,
+  "983b47272daafbfdd2f8c951574389f294b16d3d9b76c05ddab49294dbe2287e"
+ ],
+ "web/tests/device/client.test.ts": [
+  420,
+  "e88c98dc080e067a9017d85fea79da2fe23f51cc802c21f424f16f4ff08debf4"
+ ],
+ "web/tests/device/controls.ts": [
+  420,
+  "f12e3b10b47df392bd93464f091dec34088c3afd4faa7ce69620e29c3e7272e0"
+ ],
+ "web/tests/device/grants.ts": [
+  420,
+  "58042363db6903cf2ab4438fa2bfaadd65a1ae941d8ed7bc56545f139832998d"
+ ],
+ "web/tests/device/performance.spec.ts": [
+  420,
+  "7ba0d75ac20711d5899cec73755f1d2963fc984d7a2489aa005e47371b7e037d"
+ ],
+ "web/tests/device/playwright.config.ts": [
+  420,
+  "4ebe25a4ea7556bba0f5b114d2eea73a26ef882e848b27482c607a240fbb1d68"
+ ],
+ "web/tests/device/session.spec.ts": [
+  420,
+  "bd860c5bb4da2c9d0662bbb499cd4575a74ab8244eae02306f63a14b9e946120"
+ ],
+ "web/tests/device/ui.spec.ts": [
+  420,
+  "0a733e09d935b832161df3260a73f9277b9b27b16594838cc04ba1ebda5e7311"
+ ],
+ "web/tests/device/wizard.spec.ts": [
+  420,
+  "2a7ac0697b79ddd65de6574edc521450b68b81f32ca0ecc45d5b0b19f40e25aa"
+ ],
+ "web/tests/device/workflow.spec.ts": [
+  420,
+  "8bd7b8e68cc239487209ed66a3dd3b4ab651506cd0251fbe88d16c57cdb30b2d"
+ ],
+ "web/tests/e2e/acceptance.spec.ts": [
+  420,
+  "237b8b4ea183d671bd24d7b75da2425c2fbb542a647d554d6252dc86b340932c"
+ ],
+ "web/tests/e2e/errors.spec.ts": [
+  420,
+  "0a647ef22bc7a7aefc12286b1c311d9f99eb9a6366a305d0d67bd63d79140e22"
+ ],
+ "web/tests/e2e/interactions.spec.ts": [
+  420,
+  "8576bf5a22d768eba7c52d82a5cd177c4cac07b042826aa9b8ad365e853f3161"
+ ],
+ "web/tests/e2e/outcome.spec.ts": [
+  420,
+  "1b2180a71aa21f3ed1dd9abb3c9d222099b439ed644972f184702065073f2685"
+ ],
+ "web/tests/e2e/rbac.spec.ts": [
+  420,
+  "fa405af777674d1cec3412cfe838296bd6a27896ebd532c918f9fceafe5fb35d"
+ ],
+ "web/tests/e2e/reporter.ts": [
+  420,
+  "124f4f8f12a2185832c2705fe76192734df8128a1c4cabeea0399de45e2a1037"
+ ],
+ "web/tests/e2e/responsive.spec.ts": [
+  420,
+  "c00f3f70c675d27b0e5169eb51f5ff51f1fc40ace1bf7abe15e94520c6497978"
+ ],
+ "web/tests/e2e/ui.ts": [
+  420,
+  "60c6eb5c9c4e39bc4c44a18a7c9c42d9233fab73d5a14fe96c8743b21eb01203"
+ ],
+ "web/tests/isolated.ts": [
+  420,
+  "57f58da97f09499db886f3676ed89b9c70dc8cb4a7b4661931d28afd6df5014b"
+ ],
+ "web/tests/unit/access.test.ts": [
+  420,
+  "75b55da7f37fafb24a7782a1079cf2e86024d0b06a9eab8a416312b1b3999aed"
+ ],
+ "web/tests/unit/architecture.test.ts": [
+  420,
+  "01d29fdc7f8131008ef3daabbb552ddcca268b32be9a348fc5a665728098b90e"
+ ],
+ "web/tests/unit/brand.test.tsx": [
+  420,
+  "5802a7b9496d8f2f19b79d54ca541a02f66e521f47764014630b8f9bd9cef8ab"
+ ],
+ "web/tests/unit/client.test.ts": [
+  420,
+  "748507625c5d18baad259df0711b998eab437b1d28b94084fc9d71c700efcf2c"
+ ],
+ "web/tests/unit/component.test.tsx": [
+  420,
+  "9ffd85b584009b9caa23bc6a0829af0a223a71f6f91a2e6b45f36f8d9519faf1"
+ ],
+ "web/tests/unit/list.test.tsx": [
+  420,
+  "e4b9721b1057c4c614af6cd9ce3ec09ea2cc93b484e51ec9c5ad5e7058cb119b"
+ ],
+ "web/tests/unit/recipients.test.tsx": [
+  420,
+  "a59b47cc34ee48ccfdbe28e46c309d2a3669cf73e3129f19a0418d70b902527b"
+ ],
+ "web/tests/unit/review.test.tsx": [
+  420,
+  "f2807e5379ee96e5f62f3b5c6d97e431ac619d86f7b03d1fb85c499e03c83acf"
+ ],
+ "web/tests/unit/session.test.ts": [
+  420,
+  "4049f93b9510d1f15d730a9470e89773537ae132ddc56e9fd0ab75e48e7986c7"
+ ],
+ "web/tests/unit/validation.test.ts": [
+  420,
+  "d2b8a57d97d4f0838699eac7780771854708aa3369a780c2649743d273245392"
+ ],
+ "web/tsconfig.json": [
+  420,
+  "66f629c4c96c8b9c7ac0e58a3ecd1444e7aba25b2c864c1fbf44d2d2f49b31f0"
+ ],
+ "web/vite.config.ts": [
+  420,
+  "61cf7a9d6c2e7edb689315e2e008321097bfc82ff2e72a90cdb0852bbc85d7d4"
+ ]
+}

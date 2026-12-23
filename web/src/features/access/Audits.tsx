@@ -21,12 +21,13 @@ const party = (issuer: string) => issuer === 'identity' ? SubjectKind.USER : Sub
 const categoryLabel = (category: Category) => category === Category.SECURITY ? '安全事件' : '授权变更'
 const initial = { ...firstPage, keyword: '', category: Category.AUTHORIZATION as Category, action: '', result: '' as '' | keyof typeof AuditResult,
   actorId: '', actorIssuer: 'identity', subjectId: '', subjectIssuer: 'identity', targetType: '', targetId: '',
-  requestId: '', clientRequestId: '', batchId: '', from: '', until: '' }
+  requestId: '', clientRequestId: '', batchId: '', operationId: '', itemId: '', from: '', until: '' }
 export type AuditFilter = { clientRequestId?: string; batchId?: string; targetId?: string; targetType?: 'ROLE' | 'GRANT'; subjectId?: string }
 
 const identifiers = [
   ['actorId', '操作者 ID'], ['subjectId', '接收方 ID'], ['targetType', '目标类型'], ['targetId', '目标 ID'],
   ['requestId', '请求编号'], ['clientRequestId', '操作编号'], ['batchId', '批次编号'],
+  ['operationId', '业务操作编号'], ['itemId', '批次项编号'],
 ] as const
 
 export function AuditTrail(filter: AuditFilter) {
@@ -60,6 +61,7 @@ export function Audits({ filter = {}, embedded = false }: { filter?: AuditFilter
     subjectId: v.subjectId || undefined, subjectKind: v.subjectId ? party(v.subjectIssuer) : undefined, subjectIssuer: v.subjectId ? v.subjectIssuer : undefined,
     targetType: v.targetType || undefined, targetId: v.targetId || undefined, result: result ? AuditResult[result] : undefined,
     requestId: v.requestId || undefined, clientRequestId: v.clientRequestId || undefined, batchId: v.batchId || undefined,
+    operationId: v.operationId || undefined, itemId: v.itemId || undefined,
     from: instant(v.from), until: instant(v.until),
   })
   usePageCorrection(page, pageSize, !query.isFetching && query.isSuccess ? query.data.total : undefined, change)
@@ -148,6 +150,8 @@ export function Audits({ filter = {}, embedded = false }: { filter?: AuditFilter
                 <summary aria-label={'编号与差异 ' + e.id}
                   onClick={event => { event.preventDefault(); toggleSummary(e.id) }}>编号与差异</summary>
                 {e.clientRequestId && <p>操作编号　{e.clientRequestId}</p>}
+                {e.operationId && <p>业务操作编号　{e.operationId}</p>}
+                {e.itemId && <p>批次项编号　{e.itemId}</p>}
                 {e.batchId && <p>批次编号　{e.batchId}</p>}
                 <p className="whitespace-pre-wrap">{e.changeSummary || '无变更摘要'}</p>
               </details>
@@ -166,6 +170,7 @@ function EventDetails({ event }: { event: AuditEvent }) {
     ['结果', labels[event.result]], ['原因', event.reason], ['来源', event.source],
     ['变更前版本', event.versionBefore?.toString()], ['变更后版本', event.versionAfter?.toString()], ['批次编号', event.batchId],
     ['请求编号', event.requestId], ['操作编号', event.clientRequestId], ['事件 ID', event.id],
+    ['业务操作编号', event.operationId], ['批次项编号', event.itemId],
   ] as const
   let summary = event.changeSummary
   try { summary = JSON.stringify(JSON.parse(summary), null, 2) } catch { /* Older events can use plain text. */ }

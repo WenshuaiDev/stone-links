@@ -1,0 +1,15 @@
+{"name":"probe G09","label":"仅C可维护，按钮应与候选一致","expected":["空组"],"actual":["空组"],"options":["空组"],"revision":"12","ev":"8","ok":"13","dev":"4","rel":"4"}
+{"name":"野外观测站","label":"维护按钮和成员选取","actions":[],"denied":404,"revision":"12","ev":"8","ok":"13","dev":"4","rel":"4"}
+{"name":"空组","label":"维护按钮和成员选取","actions":["device.membership.manage"],"deviceCodes":["YB-003"],"revision":"12","ev":"8","ok":"13","dev":"4","rel":"4"}
+{"name":"probe E02","label":"两组去重过滤","expected":2,"actual":2,"revision":"12","ev":"8","ok":"13","dev":"4","rel":"4"}
+{"name":"probe U06","label":"实际读取及每行可用动作","expectedCodes":["CJ-001","YB-001","YB-002"],"actual":[["CJ-001",["device.item.update"]],["YB-001",["device.item.export","device.item.update"]],["YB-002",["device.item.export"]]],"total":"3","revision":"12","ev":"8","ok":"13","dev":"4","rel":"4"}
+{"name":"probe G08","label":"旧页失编辑权，查看和导出仍可用","denied":403,"unchanged":true,"actions":["device.item.export"],"revision":"13","ev":"9","ok":"14","dev":"4","rel":"3"}
+{"name":"probe G08","label":"成员结果与原批次对应","counts":{"total":1,"ready":0,"duplicate":0,"success":1,"failed":0,"skipped":0,"unknown":0,"pending":0,"processing":0},"items":[[1,"SUCCESS","1","59cd0c91-c487-4940-9181-c7d9ef5d9504"]],"revision":"13","ev":"9","ok":"14","dev":"4","rel":"3"}
+{"name":"probe B12","label":"两次同版本入组","outcomes":[[[1,"SUCCESS",null]],[[1,"FAILED","VERSION_CONFLICT"]]],"revision":"15","ev":"11","ok":"16","dev":"4","rel":"5"}
+{"name":"probe C07","label":"启用后停用，再核对启用回执","initialStatus":"DEVICE_STATUS_ENABLED","receiptStatus":"DEVICE_STATUS_ENABLED","initialVersion":"2","receiptVersion":"2","revision":"17","ev":"15","ok":"20","dev":"5","rel":"4"}
+{"name":"probe E04","label":"仅导出D1，撤销只命中D2和D3的另一来源","status":"READY","revision":"17","ev":"15","ok":"22","dev":"5","rel":"4"}
+{"name":"probe E06","label":"明确取消后的状态及原因","status":"CANCELLED","revision":"17","ev":"15","ok":"25","dev":"5","rel":"4"}
+{"name":"probe B08","label":"4行导入结果与数量核对","counts":{"total":4,"ready":0,"duplicate":0,"success":2,"failed":2,"skipped":0,"unknown":0,"pending":0,"processing":0},"items":[[2,"SUCCESS",null,"OK-01","DEVICE_STATUS_PENDING"],[3,"SUCCESS",null,"OK-02","DEVICE_STATUS_PENDING"],[4,"FAILED","FILE_CODE_DUPLICATE",null,null],[5,"FAILED","FILE_CODE_DUPLICATE",null,null]],"revision":"19","ev":"17","ok":"29","dev":"7","rel":"4"}
+{"name":"probe V07","label":"历史与审计逐项按请求号、操作号、项号、设备联查","matched":17,"missing":0,"wrongCategory":0,"revision":"19","ev":"17","ok":"29","dev":"7","rel":"4"}
+{"name":"probe F11","group":"野外观测站","expected":false,"visible":[false,false],"http":null}
+{"name":"probe F11","group":"空组","expected":true,"visible":[true,true],"http":200}

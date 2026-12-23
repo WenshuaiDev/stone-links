@@ -1,0 +1,12 @@
+{"device":"D1","action":"read","actual":"INSPECTION_DECISION_ALLOW"}
+{"device":"D1","action":"update","actual":"INSPECTION_DECISION_ALLOW"}
+{"device":"D1","action":"export","actual":"INSPECTION_DECISION_DENY"}
+{"device":"D2","action":"read","actual":"INSPECTION_DECISION_ALLOW"}
+{"device":"D2","action":"update","actual":"INSPECTION_DECISION_ALLOW"}
+{"device":"D2","action":"export","actual":"INSPECTION_DECISION_ALLOW"}
+{"device":"D3","action":"read","actual":"INSPECTION_DECISION_ALLOW"}
+{"device":"D3","action":"update","actual":"INSPECTION_DECISION_DENY"}
+{"device":"D3","action":"export","actual":"INSPECTION_DECISION_ALLOW"}
+{"device":"D4","action":"read","actual":"INSPECTION_DECISION_DENY"}
+{"device":"D4","action":"update","actual":"INSPECTION_DECISION_DENY"}
+{"device":"D4","action":"export","actual":"INSPECTION_DECISION_DENY"}

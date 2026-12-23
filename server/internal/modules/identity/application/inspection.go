@@ -70,7 +70,13 @@ func (c *change) inspect(r *in.Response) error {
 						if len(g.Conditions) == 1 && slices.Contains(def.Capabilities, "ALL") && condition.ScopeCode != access.AllUsers {
 							unrestricted = true
 						}
-						labels = append(labels, def.Name)
+						label := def.Name
+						// Scope labels here are visible to the principal. Do not
+						// ask a grant editor to rehydrate private target names.
+						if def.Dynamic && def.Description != "" {
+							label += " · " + def.Description
+						}
+						labels = append(labels, label)
 					}
 					group.Description = binding.PermissionCode + " · " + strings.Join(labels, " 且 ")
 					if q.Operation != "GetMyPermissions" {
@@ -125,6 +131,12 @@ func (c *change) match(a resolved, r *in.Response) error {
 			return d.Invalid("context")
 		}
 	}
+	inspector, custom := c.policy.Catalog.Providers[p.Module].(d.BranchInspector)
+	if custom {
+		if e := inspector.ValidateTarget(p.Code, target, q.Context); e != nil {
+			return e
+		}
+	}
 	inspect := in.Inspection{AsOf: c.state.At, Decision: "INSPECTION_DECISION_DENY", AccessRevision: a.revision}
 	r.Inspection = &inspect
 	plan, ok := a.plans[p.Code]
@@ -150,7 +162,14 @@ func (c *change) match(a resolved, r *in.Response) error {
 		if p.ScopeRequired && len(b.Required) > 0 {
 			one := plan
 			one.Branches = []d.Branch{b}
-			if p.ScopeDomain == access.UserDomain {
+			if custom {
+				one.Reference = c.reference(a.subject.Subject, p, nil)
+				var err error
+				matched, err = inspector.InspectBranch(c.ctx, c.tx, one, target, q.Context)
+				if err != nil {
+					return d.Fail("DEPENDENCY_UNAVAILABLE")
+				}
+			} else if p.ScopeDomain == access.UserDomain {
 				matched = one.MatchesUser(user)
 			} else {
 				provider := c.policy.Catalog.Providers[p.Module]
@@ -179,7 +198,7 @@ func (c *change) match(a resolved, r *in.Response) error {
 		}
 		if matched {
 			inspect.MatchedSources = append(inspect.MatchedSources, source(b))
-		} else {
+		} else if !custom {
 			inspect.FailedConditions = append(inspect.FailedConditions, b.Role.Name+" 的条件或依赖不匹配")
 		}
 	}
@@ -188,6 +207,11 @@ func (c *change) match(a resolved, r *in.Response) error {
 		inspect.ReasonCodes = []string{"MATCHED"}
 	} else {
 		inspect.ReasonCodes = []string{"TARGET_UNAVAILABLE"}
+		if custom {
+			// Simulation alone does not grant access to unrelated sources,
+			// nor may a missing target be distinguished from a hidden one.
+			inspect.FailedConditions = []string{"目标不可用或不满足操作条件"}
+		}
 	}
 	return nil
 }

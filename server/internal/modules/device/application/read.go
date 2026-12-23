@@ -1,0 +1,296 @@
+package application
+
+import (
+	"context"
+	"slices"
+	"strings"
+
+	"google.golang.org/protobuf/proto"
+	"google.golang.org/protobuf/types/known/timestamppb"
+
+	pb "stone-links/server/gen/device/v1"
+	a "stone-links/server/internal/access"
+	pg "stone-links/server/internal/modules/device/adapter/postgres"
+	d "stone-links/server/internal/modules/device/domain"
+	"stone-links/server/internal/modules/device/scope"
+	in "stone-links/server/internal/modules/identity/port/inbound"
+)
+
+func visibleGroup(p in.Plan, id string) bool {
+	return slices.Contains(scope.IDs(plan(p, a.DeviceRead), a.DevicesByGroup), id) ||
+		scope.Matches(plan(p, a.GroupRead), id, "", nil)
+}
+func groupFilter(p in.Plan) (pg.Query, error) {
+	q := pg.Query{}
+	read := plan(p, a.DeviceRead)
+	err := q.VisibleGroups(scope.IDs(read, a.DevicesByGroup), plan(p, a.GroupRead), read)
+	return q, err
+}
+func queryDevices(db pg.Store, p in.Plan, f *pb.DeviceFilter, ids []string) (pg.Query, error) {
+	q := pg.Query{}
+	if err := q.Scope(p, "d"); err != nil {
+		return q, err
+	}
+	if len(ids) > 0 {
+		q.And("d.id=ANY(" + q.Arg(ids) + "::uuid[])")
+	}
+	if f == nil {
+		return q, nil
+	}
+	keyword, ok := d.Text(f.GetKeyword(), false, 64)
+	if !ok {
+		return q, invalid("filter.keyword")
+	}
+	if keyword != "" {
+		pattern := q.Arg(keyword)
+		var parts []string
+		for _, field := range []string{"device_code", "name", "type_name", "manufacturer", "model", "serial_number"} {
+			parts = append(parts, "strpos(lower(d."+field+"),lower("+pattern+"))>0")
+		}
+		q.And(strings.Join(parts, " OR "))
+	}
+	if len(f.Statuses) > 0 {
+		var names []string
+		for _, s := range f.Statuses {
+			if s < 1 || s > 4 || slices.Contains(names, statusName(s)) {
+				return q, invalid("filter.statuses")
+			}
+			names = append(names, statusName(s))
+		}
+		q.And("d.status=ANY(" + q.Arg(names) + "::text[])")
+	}
+	for _, values := range []struct {
+		key, field string
+		items      []string
+		max        int
+	}{
+		{"typeNames", "type_name", f.TypeNames, 64}, {"manufacturers", "manufacturer", f.Manufacturers, 128}, {"models", "model", f.Models, 100},
+	} {
+		if len(values.items) == 0 {
+			continue
+		}
+		if err := uniqueStrings(values.items, "filter."+values.key, values.max, false); err != nil {
+			return q, err
+		}
+		q.And("d." + values.field + "=ANY(" + q.Arg(values.items) + "::text[])")
+	}
+	if len(f.GroupIds) > 0 {
+		if f.GetUngrouped() {
+			return q, invalid("filter.ungrouped")
+		}
+		if err := uniqueStrings(f.GroupIds, "filter.groupIds", 36, true); err != nil {
+			return q, err
+		}
+		groups, err := groupFilter(p)
+		if err != nil {
+			return q, err
+		}
+		groups.And("g.id=ANY(" + groups.Arg(f.GroupIds) + "::uuid[])")
+		total, err := db.GroupCount(groups)
+		if err != nil {
+			return q, err
+		}
+		if total != int64(len(f.GroupIds)) {
+			return q, invalid("filter.groupIds")
+		}
+		q.And("EXISTS(SELECT 1 FROM device_group_members m WHERE m.device_id=d.id AND m.group_id=ANY(" + q.Arg(f.GroupIds) + "::uuid[]))")
+	}
+	if f.GetUngrouped() {
+		q.And("NOT EXISTS(SELECT 1 FROM device_group_members m WHERE m.device_id=d.id)")
+	}
+	if err := dates(&q, "d.created_at", f.CreatedFrom, f.CreatedUntil); err != nil {
+		return q, err
+	}
+	field := f.GetSortBy()
+	if f.SortBy == nil {
+		field = "createdAt"
+	}
+	if !q.Sort(field, f.GetDescending() || f.Descending == nil && field == "createdAt") {
+		return q, invalid("filter.sortBy")
+	}
+	return q, nil
+}
+
+func allowed(p in.Plan, x pg.Device) bool {
+	return scope.Matches(p, x.ID, x.Creator, x.GroupIDs())
+}
+func available(p in.Plan, x pg.Device) []string {
+	var actions []string
+	for _, item := range []struct{ code, transition string }{
+		{a.DeviceHistory, ""}, {a.DeviceExport, ""}, {a.DeviceUpdate, ""},
+		{a.DeviceEnable, d.Enable}, {a.DeviceDisable, d.Disable}, {a.DeviceRetire, d.Retire}, {a.DeviceDelete, d.Delete},
+	} {
+		if !allowed(plan(p, item.code), x) {
+			continue
+		}
+		if item.code == a.DeviceUpdate && x.Status == d.Retired {
+			continue
+		}
+		if item.transition != "" {
+			_, _, reason := d.Transition(x.Status, item.transition, x.Referenced || len(x.Groups) > 0, false)
+			if reason != "" {
+				continue
+			}
+		}
+		actions = append(actions, item.code)
+	}
+	return actions
+}
+
+func row(p in.Plan, x pg.Device) *pb.DeviceRow {
+	r := &pb.DeviceRow{
+		DeviceId: x.ID, DeviceCode: x.Code, Name: x.Name, TypeName: x.TypeName, Manufacturer: x.Manufacturer, Model: x.Model,
+		SerialNumber: x.SerialNumber, Status: status(x.Status), Version: x.Version, MembershipVersion: x.MembershipVersion,
+		CreatedAt: timestamppb.New(x.CreatedAt), UpdatedAt: timestamppb.New(x.UpdatedAt), AllowedActions: available(p, x),
+	}
+	for _, g := range x.Groups {
+		if visibleGroup(p, g.ID) {
+			r.Groups = append(r.Groups, groupLabel(g))
+		}
+	}
+	return r
+}
+func detail(p in.Plan, x pg.Device) *pb.DeviceDetail {
+	r := &pb.DeviceDetail{Device: row(p, x), Remark: x.Remark, CreatedBy: &pb.Actor{Id: x.Creator, DisplayName: x.CreatorName}, UpdatedBy: &pb.Actor{Id: x.Updater, DisplayName: x.UpdaterName}}
+	if x.FirstEnabledAt != nil {
+		r.FirstEnabledAt = timestamppb.New(*x.FirstEnabledAt)
+	}
+	if x.RetiredAt != nil {
+		r.RetiredAt = timestamppb.New(*x.RetiredAt)
+		r.RetiredBy = &pb.Actor{Id: x.RetiredBy, DisplayName: x.RetiredByName}
+		r.RetireReason = &x.RetireReason
+		for _, g := range x.RetiredGroups {
+			if visibleGroup(p, g.ID) {
+				r.RetiredGroups = append(r.RetiredGroups, groupLabel(g))
+			}
+		}
+	}
+	return r
+}
+func readOne(db pg.Store, p in.Plan, id string, lock bool) (pg.Device, error) {
+	if !valid(id) {
+		return pg.Device{}, invalid("deviceId")
+	}
+	if lock {
+		if err := db.LockDevice(id); err != nil {
+			return pg.Device{}, err
+		}
+	}
+	q, err := queryDevices(db, plan(p, a.DeviceRead), nil, []string{id})
+	if err != nil {
+		return pg.Device{}, err
+	}
+	devices, err := db.Devices(q, 1, 0)
+	if err != nil {
+		return pg.Device{}, err
+	}
+	if len(devices) == 0 {
+		return pg.Device{}, missing()
+	}
+	return devices[0], nil
+}
+
+func (s *Service) ListDevices(ctx context.Context, v in.View, p in.Plan, msg proto.Message) (proto.Message, error) {
+	r := msg.(*pb.ListDevicesRequest)
+	page, err := pagination(r)
+	if err != nil {
+		return nil, err
+	}
+	db := pg.From(ctx, v)
+	q, err := queryDevices(db, p, r.Filter, nil)
+	if err != nil {
+		return nil, err
+	}
+	total, err := db.DeviceCount(q)
+	if err != nil {
+		return nil, err
+	}
+	devices, err := db.Devices(q, int(page.size), page.offset())
+	if err != nil {
+		return nil, err
+	}
+	out := &pb.ListDevicesResponse{Total: total, Page: page.number, PageSize: page.size}
+	for _, x := range devices {
+		out.Items = append(out.Items, row(p, x))
+	}
+	return out, nil
+}
+func (s *Service) GetDevice(ctx context.Context, v in.View, p in.Plan, msg proto.Message) (proto.Message, error) {
+	x, err := readOne(pg.From(ctx, v), p, msg.(*pb.GetDeviceRequest).DeviceId, false)
+	if err != nil {
+		return nil, err
+	}
+	return &pb.GetDeviceResponse{Detail: detail(p, x)}, nil
+}
+func (s *Service) ListDeviceHistory(ctx context.Context, v in.View, p in.Plan, msg proto.Message) (proto.Message, error) {
+	r := msg.(*pb.ListDeviceHistoryRequest)
+	page, err := pagination(r)
+	if err != nil {
+		return nil, err
+	}
+	db := pg.From(ctx, v)
+	x, err := readOne(db, p, r.DeviceId, false)
+	if err != nil {
+		return nil, err
+	}
+	if !allowed(p, x) {
+		return nil, fail("FORBIDDEN")
+	}
+	q := pg.Query{}
+	q.And("device_id=" + q.Arg(x.ID))
+	if r.EventType != nil {
+		if !slices.Contains([]string{"REGISTER", "UPDATE", "IMPORT", "FIRST_ENABLE", "RE_ENABLE", d.Disable, d.Retire, d.Delete, d.Join, d.Leave}, *r.EventType) {
+			return nil, invalid("eventType")
+		}
+		q.And("event_type=" + q.Arg(*r.EventType))
+	}
+	if err = dates(&q, "occurred_at", r.From, r.Until); err != nil {
+		return nil, err
+	}
+	events, total, err := db.History(q, int(page.size), page.offset())
+	if err != nil {
+		return nil, err
+	}
+	out := &pb.ListDeviceHistoryResponse{Page: page.number, PageSize: page.size, Total: total}
+	for _, e := range events {
+		event := &pb.Event{EventId: e.ID, EventType: e.Type, Actor: &pb.Actor{Id: e.ActorID, DisplayName: e.ActorName},
+			OccurredAt: timestamppb.New(e.At), Reason: e.Reason, Source: e.Source, Changes: changes(e.Changes), RequestId: e.RequestID,
+			OperationId: e.OperationID, BatchId: nonempty(e.BatchID), ItemId: nonempty(e.ItemID), Version: e.Version}
+		if e.Group.ID != "" && visibleGroup(p, e.Group.ID) {
+			event.Group = groupLabel(e.Group)
+		}
+		out.Items = append(out.Items, event)
+	}
+	return out, nil
+}
+
+// ExportRows applies the complete export predicate before pagination. The
+// second result is internal evidence for the delivery guard, never output.
+func ExportRows(ctx context.Context, v in.View, p in.Plan, f *pb.DeviceFilter, ids []string) ([]*pb.DeviceDetail, map[string][]string, error) {
+	if p.PermissionCode != a.DeviceExport {
+		return nil, nil, fail("FORBIDDEN")
+	}
+	db := pg.From(ctx, v)
+	q, err := queryDevices(db, p, f, ids)
+	if err != nil {
+		return nil, nil, err
+	}
+	devices, err := db.Devices(q, 10001, 0)
+	if err != nil {
+		return nil, nil, err
+	}
+	out := make([]*pb.DeviceDetail, 0, len(devices))
+	facts := make(map[string][]string, len(devices))
+	for _, x := range devices {
+		out = append(out, detail(p, x))
+		facts[x.ID] = x.GroupIDs()
+	}
+	if len(ids) > 0 {
+		order := map[string]int{}
+		for i, id := range ids {
+			order[id] = i
+		}
+		slices.SortFunc(out, func(x, y *pb.DeviceDetail) int { return order[x.Device.DeviceId] - order[y.Device.DeviceId] })
+	}
+	return out, facts, nil
+}

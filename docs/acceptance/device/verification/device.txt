@@ -1,0 +1,77 @@
+D03 D04 EX11 private tables, Proto edges, protected files and additions refused
+V06 device inputs and reverse boundaries checked
+protected 353 5b7f9dbb4379fde9080139c194b0240edda4b417ee8a052b11137c7b0adfffd2
+[2026-12-23T05:29:01Z] START device-check-generated
+G03 two reproducible generations, Go and TS trees match
+G04 all five negative controls rejected
+V06 device Go edit and missing TS directory rejected
+PASS device-check-generated exit=0 duration=8s
+[2026-12-23T05:29:09Z] START device-generate
+PASS device-generate exit=0 duration=2s
+[2026-12-23T05:29:11Z] START device-lint
+PASS device-lint exit=0 duration=6s
+[2026-12-23T05:29:17Z] START device-typecheck
+PASS device-typecheck exit=0 duration=9s
+[2026-12-23T05:29:26Z] START device-test
+ok  	stone-links/server/cmd/stone	1.024s
+ok  	stone-links/server/internal/access	1.120s
+ok  	stone-links/server/internal/modules/device	1.104s
+ok  	stone-links/server/internal/modules/device/domain	1.057s
+ok  	stone-links/server/internal/modules/device/scope	1.081s
+ok  	stone-links/server/internal/modules/device/workbook	21.678s
+ok  	stone-links/server/internal/modules/identity/adapter/inbound/cli	1.025s
+ok  	stone-links/server/internal/modules/identity/adapter/inbound/http	1.067s
+ok  	stone-links/server/internal/modules/identity/adapter/outbound/password	2.929s
+ok  	stone-links/server/internal/modules/identity/application	1.031s
+ok  	stone-links/server/internal/modules/identity/domain	1.033s
+ok  	stone-links/server/internal/modules/identity/port/inbound/delivery	1.010s
+ok  	stone-links/server/internal/platform/config	1.021s
+ok  	stone-links/server/tests/api	1.104s
+ok  	stone-links/server/tests/architecture	5.338s
+PASS device-test exit=0 duration=28s
+[2026-12-23T05:29:54Z] START device-integration
+PASS device-integration exit=0 duration=39s
+[2026-12-23T05:30:33Z] START device-dev
+V02 device development migration, Vite, status and cleanup
+PASS device-dev exit=0 duration=18s
+[2026-12-23T05:30:51Z] START device-api
+E04 same target and grant sets, original source lost per device
+E05 expired session cancelled, active second session cannot collect
+PASS device-api exit=0 duration=47s
+V04 40 matching TLS success and denial pairs from the generated client
+[2026-12-23T05:31:39Z] START device-chromium
+A01 §1 4 devices, 3 groups, independent registrar, maintainer, role operator, grantor and reader
+Browser suite passed
+Browser suite passed
+PASS device-chromium exit=0 duration=123s
+[2026-12-23T05:33:42Z] START device-webkit
+A01 §1 4 devices, 3 groups, independent registrar, maintainer, role operator, grantor and reader
+Browser suite passed
+Browser suite passed
+PASS device-webkit exit=0 duration=195s
+[2026-12-23T05:36:57Z] START device-performance
+Browser suite passed
+Browser suite passed
+V10 successful concurrent list requests 255
+E05 E08 V10 confirmed rows, size limit, expired delivery
+E02 E08 10000 unique rows in exact order; every cell is text
+E03 E04 blocked READ
+E03 E04 blocked COMPLETE
+E04 blocked DOWNLOAD and equivalent replacement
+E04 blocked SEND and equivalent replacement
+E06 storage failure, explicit cancellation and server restart
+PASS device-performance exit=0 duration=999s
+[2026-12-23T05:53:36Z] START device-coexistence
+A01 §1 4 devices, 3 groups, independent registrar, maintainer, role operator, grantor and reader
+V03 installed isolated local IDs and stored device data preserved
+Browser suite passed
+V03 removed isolated local IDs and stored device data preserved
+Browser suite passed
+V03 reinstalled isolated local IDs and stored device data preserved
+Browser suite passed
+PASS device-coexistence exit=0 duration=32s
+V04 40 matching TLS success and denial pairs from the generated client
+V09 V10 three rounds and six measured browser jobs verified
+PASS device 40 RPCs, mixed assembly, PostgreSQL, Redis, TLS, Chromium, WebKit and 3 load rounds
+protected 353 5b7f9dbb4379fde9080139c194b0240edda4b417ee8a052b11137c7b0adfffd2
+PASS verify-device

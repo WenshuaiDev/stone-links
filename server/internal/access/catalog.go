@@ -142,6 +142,12 @@ func (c Catalog) register(m Module) error {
 	}
 	for _, p := range m.Permissions {
 		p.defaults()
+		p.ScopeRules = slices.Clone(p.ScopeRules)
+		p.Projections = slices.Clone(p.Projections)
+		p.ReferenceScopes = slices.Clone(p.ReferenceScopes)
+		if !c.validRules(p) {
+			return invalid(p.Code)
+		}
 		if !p.valid(m.Module, categories) || c.Permissions[p.Code].Code != "" {
 			return invalid(p.Code)
 		}
@@ -171,6 +177,12 @@ func (c Catalog) checkDependencies() error {
 		}
 		if mark[code] == 2 {
 			return true
+		}
+		for _, projection := range p.Projections {
+			sibling := c.Permissions[projection]
+			if sibling.Module != p.Module || !sibling.ScopeRequired || sibling.InspectionMode != "INSPECTION_MODE_TARGET" || projection == code {
+				return false
+			}
 		}
 		mark[code] = 1
 		seen := map[string]bool{}
@@ -218,7 +230,11 @@ func (c Catalog) semanticDigest(p Permission, scopes map[string]string) (string,
 	for _, code := range p.Dependencies {
 		versions[code] = c.Permissions[code].Version
 	}
-	return digest([]any{p, p.ProtectTarget, scopes, versions})
+	parts := []any{p, p.ProtectTarget, scopes, versions}
+	if len(p.ScopeRules) > 0 || p.MaxGroups > 0 || len(p.ReferenceScopes) > 0 || len(p.Projections) > 0 {
+		parts = append(parts, p.ScopeRules, p.MaxGroups, p.ReferenceScopes, p.Projections)
+	}
+	return digest(parts)
 }
 
 func digest(v any) (string, error) {

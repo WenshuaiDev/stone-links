@@ -13,6 +13,15 @@ FIXTURES = {"web/tests/fixtures", "server/tests/fixtures"}
 SKIP = {"node_modules", ".git", ".idea", "dist", "coverage", "test-results", "playwright-report"}
 INPUTS = ["api", "server", "web", "deploy", "tools", "Makefile", "stone", "compose.yaml",
           ".dockerignore", "buf.gen.yaml", "buf.yaml", "buf.lock", ".github"]
+# A clean base can be checked even after physically deleting this whole set.
+DEVICE = ("api/device", "server/gen/device", "server/internal/access/permissions_device.go",
+          "server/internal/modules/device", "server/internal/assembly/device.go",
+          "server/tests/integration/device_policy_test.go", "server/tests/integration/device_core_test.go",
+          "web/src/gen/device", "web/src/device.tsx", "web/src/features/device", "web/tests/device", "tools/device")
+
+def optional(key):
+    return any(Path(key).is_relative_to(folder) for folder in DEVICE)
+
 def inputs(root):
     files = {}
     for entry in INPUTS:
@@ -96,7 +105,7 @@ def check(files):
     for sample in ("const alias = user.platformAdmin", "const hidden = user.isRoot", "role.type === RoleType.BUILTIN", "role_id='00000000-0000-4000-8000-000000000002'"):
         fail_if_accepted(role_shortcuts,sample)
     role_shortcuts("roles.filter(role => role.id === roleId).map(role => role.name)")
-    graph=imports(ROOT/"api")
+    graph={k:v for k,v in imports(ROOT/"api").items() if not k.startswith("device/")}
     descriptors(graph)
     for path in files:
         if path.startswith("server/internal/") and path.endswith(".go") and not path.endswith("_test.go"):
@@ -118,15 +127,62 @@ def check(files):
     fail_if_accepted(compare,files,{**files,"server/new.go":[420,"new"]})
     print("D03 D04 EX11 private tables, Proto edges, protected files and additions refused")
 
+def isolation(key, text):
+    if not optional(key) and key.startswith(("server/internal/", "server/cmd/", "web/src/")) and re.search(
+        r'/(modules|features|gen)/device(?:/|["\'])|access[.]Device\(|device[.]item[.]',text):
+        raise ValueError("base depends on device " + key)
+    if optional(key) and key.startswith("server/internal/") and not key.endswith("_test.go"):
+        sql_boundaries(text,True)
+        role_shortcuts(text)
+        if re.search(r'/identity/(?!port/inbound)',text):
+            raise ValueError("device uses private identity API " + key)
+
+def check_device(files):
+    expected = {"device/v1/device.proto"}
+    extra = {key for key in imports(ROOT/"api") if key.startswith("device/")}
+    if extra != expected:
+        raise ValueError("missing device descriptor")
+    for entry in DEVICE:
+        if not any(Path(f).is_relative_to(entry) for f in files):
+            raise ValueError("missing device input "+entry)
+    for key in files:
+        if key.endswith((".go",".sql",".ts",".tsx")):
+            isolation(key,(ROOT/key).read_text())
+    for sample in ('SELECT * FROM "public"."grants"', 'UPDATE authorization_state SET revision=2',
+                   'if role.Name == "x" {}', 'import "stone-links/server/internal/modules/identity/domain"'):
+        fail_if_accepted(isolation,"server/internal/modules/device/bad.go",sample)
+    fail_if_accepted(isolation,"server/internal/app/bad.go",'import "stone-links/server/internal/modules/device"')
+    print("V06 device inputs and reverse boundaries checked")
+
 mode=sys.argv[1]
 manifest=OUT/"frozen.json"
-files=inputs(ROOT)
-if mode=="check":
+all_files=inputs(ROOT)
+files={k:v for k,v in all_files.items() if not optional(k)}
+if mode in {"base","extensions","release"} and len(files)!=len(all_files) and not (ROOT/"api/device/v1/device.proto").is_file():
+    raise ValueError("unmounted device inputs without a descriptor")
+
+if mode in {"device","check-device"}:
+    files=all_files
+# Include the temporary sample assemblies in their own integrity record.
+fixture_manifest=OUT/"fixture-inputs.json"
+if mode in {"extensions","device"} or mode.startswith("check") and fixture_manifest.exists():
+    fixture_files={}
+    for d in sorted(FIXTURES):
+        for path in sorted((ROOT/d).rglob("*")):
+            if path.is_file() and not set(path.relative_to(ROOT).parts)&SKIP:
+                fixture_files[str(path.relative_to(ROOT))]=[stat.S_IMODE(path.stat().st_mode),hashlib.sha256(path.read_bytes()).hexdigest()]
+    if mode.startswith("check"):
+        compare(json.loads(fixture_manifest.read_text()),fixture_files)
+    else:
+        fixture_manifest.write_text(frozen(fixture_files))
+if mode in {"check","check-device"}:
     compare(json.loads(manifest.read_text()),files)
-elif mode in {"base","release","extensions"}:
+elif mode in {"base","release","extensions","device"}:
     check(files)
+    if mode=="device":
+        check_device(files)
     manifest.write_text(frozen(files))
-    if mode!="extensions":
+    if mode in {"base","release","extensions","device"}:
         dest=OUT/"source"
         dest.mkdir()
         for key in files:
@@ -135,7 +191,10 @@ elif mode in {"base","release","extensions"}:
             f=dest/key
             f.parent.mkdir(exist_ok=True,parents=True)
             shutil.copy2(ROOT/key,f)
-        if mode=="base":
+        if mode in {"extensions","device"}:
+            for directory in FIXTURES:
+                shutil.copytree(ROOT/directory,dest/directory)
+        if mode in {"base","extensions","device"}:
             compare(files,inputs(dest))
 else:
     raise ValueError("unknown mode")

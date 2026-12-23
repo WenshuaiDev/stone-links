@@ -247,7 +247,13 @@ func (s *Service) Manage(ctx context.Context, m in.Meta, action string, req in.R
 		case "ListGrants", "GetGrant":
 			return c.readGrants(&result)
 		case "CreateGrant", "BatchCreateGrants", "ReplaceGrant", "SuspendGrant", "ResumeGrant", "RevokeGrant", "BatchRevokeGrants":
-			return c.grants(&result)
+			err := c.grants(&result)
+			// A previously confirmed input whose referenced targets have
+			// disappeared must be previewed again before resubmission.
+			if !preview && err != nil && failureReason(err) == "SCOPE_STALE" {
+				return d.Fail("PREVIEW_STALE")
+			}
+			return err
 		case "GetMyPermissions", "GetEffectivePermissions", "InspectAccess":
 			return c.inspect(&result)
 		case "ListAuthorizationAudits", "GetAuthorizationAudit":

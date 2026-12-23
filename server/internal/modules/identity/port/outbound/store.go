@@ -9,6 +9,7 @@ import (
 )
 
 type Audit struct {
+	OperationID, ItemID                                        string
 	Actor                                                      domain.Subject
 	TargetReference                                            string
 	Subject                                                    domain.Subject

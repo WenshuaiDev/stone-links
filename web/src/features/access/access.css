@@ -144,14 +144,14 @@
   }
 }
 
-/* Keep condition selectors usable inside nested steps and long disclosures. */
+/* Query the fieldset only. Nested size containers can leave a later select
+   with a zero-sized box when the preceding candidate list changes height. */
 .grant-binding { container: binding / inline-size; }
 .grant-binding legend { max-width: 100%; overflow-wrap: anywhere; }
-.grant-condition { container: condition / inline-size; }
 @container binding (width >= 520px) {
   .grant-binding .grant-condition { padding: 1rem; }
 }
-@container condition (width < 300px) {
+@container binding (width < calc(300px + 1.5rem)) {
   .grant-condition input:is([type="date"], [type="datetime-local"]) {
     padding-inline: 4px;
   }

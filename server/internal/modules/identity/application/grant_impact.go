@@ -318,13 +318,8 @@ func (c *change) remainingSources(checks []sourceCheck) error {
 	}
 	// Collect all dynamic set differences before querying the directory.
 	// A batch and a role-wide change must not look up each grantee in turn.
-	type difference struct {
-		index         int
-		code          string
-		before, after d.Branch
-		lost, gained  bool
-	}
-	var differences []*difference
+	var differences []*coverageDelta
+	modules := map[impactKey][]*coverageDelta{}
 	var pending []out.CoverageComparison
 	var results []*bool
 	compare := func(subject d.Subject, code string, from, to d.Branch, dest *bool) {
@@ -351,12 +346,34 @@ func (c *change) remainingSources(checks []sourceCheck) error {
 		if check.addition {
 			previous, next = nil, previous
 		}
+		// A role edit retires only the removed generations. Keep plans for
+		// unchanged permissions that can be restricted by reference changes.
+		if c.req.Operation == "SetRolePermissions" {
+			if survivors[subject] == nil {
+				survivors[subject] = map[string][]d.Branch{}
+			}
+			for code, branch := range previous {
+				if len(c.policy.Catalog.Permissions[code].ReferenceScopes) > 0 && !slices.Contains(check.codes, code) {
+					survivors[subject][code] = append(survivors[subject][code], branch)
+				}
+			}
+		}
 		for _, code := range check.codes {
-			delta := &difference{index: index, code: code, before: previous[code], after: next[code]}
+			delta := &coverageDelta{index: index, code: code, before: previous[code], after: next[code]}
+			differences = append(differences, delta)
+			p := c.policy.Catalog.Permissions[code]
+			if p.Module != "identity" && p.ScopeRequired {
+				key := impactKey{subject, code}
+				modules[key] = append(modules[key], delta)
+				continue
+			}
 			compare(subject, code, delta.before, delta.after, &delta.lost)
 			compare(subject, code, delta.after, delta.before, &delta.gained)
-			differences = append(differences, delta)
 		}
+	}
+	differences = append(differences, c.referenceImpact(modules, checks, survivors)...)
+	if err := c.moduleImpact(modules, checks, survivors, &warnings); err != nil {
+		return err
 	}
 	if len(pending) > 0 {
 		values, err := c.tx.Uncovered(pending)

@@ -1,0 +1,30 @@
+{"project":"webkit","title":"W04 · 迟到的详情响应不能回填另一身份","status":"passed","duration":6125}
+{"project":"webkit","title":"W04 · 原生后退、页面缓存恢复与强退","status":"passed","duration":10080}
+{"project":"webkit","title":"W08 · 离线时确认，恢复后不能重用旧预检","status":"passed","duration":1930}
+{"project":"webkit","title":"W08 · 写入后断网，仅用操作号找回回执，无重发","status":"passed","duration":3152}
+{"project":"webkit","title":"W01 导航、回跳、直达及实际请求 · admin","status":"passed","duration":1337}
+{"project":"webkit","title":"W01 导航、回跳、直达及实际请求 · devread","status":"passed","duration":1166}
+{"project":"webkit","title":"W01 导航、回跳、直达及实际请求 · devgroups","status":"passed","duration":1362}
+{"project":"webkit","title":"W01 导航、回跳、直达及实际请求 · devcreate","status":"passed","duration":1826}
+{"project":"webkit","title":"W01 导航、回跳、直达及实际请求 · devfull","status":"passed","duration":1381}
+{"project":"webkit","title":"W02 W03 · 台账断点、录入、修改、首次启用与历史","status":"passed","duration":17600}
+{"project":"webkit","title":"W05 · 手机键盘确认导入、下载失败报告、焦点恢复与成功项入组","status":"passed","duration":2865}
+{"project":"webkit","title":"W07 · 张三显式缩小导出集合、被动轮询及文件交付","status":"passed","duration":1855}
+{"project":"webkit","title":"W03 · 21 台跨页勾选、分段办理暂停、重新核对和筛选清理","status":"passed","duration":4929}
+{"project":"webkit","title":"W06 · 候选列表撑开前一项后，后续范围选择仍可操作","status":"passed","duration":3125}
+{"project":"webkit","title":"W06 · 角色维护、普通创建候选、跨页选择及逐动作授权","status":"passed","duration":6780}
+{"project":"webkit","title":"W06 · 检查意图独立于设备操作资格 devinspect","status":"passed","duration":1226}
+{"project":"webkit","title":"W06 · 检查意图独立于设备操作资格 devsimulate","status":"passed","duration":1457}
+{"project":"webkit","title":"W06 · 重新打开授权时按原编号查回改名或失效的候选","status":"passed","duration":6755}
+{"project":"webkit","title":"业务场景 1、2 · 跨组去重，直接越权被拒，两个导出入口均仅交付两行","status":"passed","duration":2628}
+{"project":"webkit","title":"业务场景 6 · 导出途中增权未加行，失权停止交付","status":"passed","duration":7615}
+{"project":"webkit","title":"业务场景 7 · 确认疑似、重复行、成功项加入分组、首次启用与停用后锁码","status":"passed","duration":8487}
+{"project":"webkit","title":"B12 · 仅导入的登记员无后续入组入口","status":"passed","duration":2106}
+{"project":"webkit","title":"业务场景 8 · 删除后复用编码，退役后不可恢复且永久占用","status":"passed","duration":4238}
+{"project":"webkit","title":"F11 G09 · 仅目标组在目录和详情提供成员维护","status":"passed","duration":4487}
+{"project":"webkit","title":"业务场景 4 W06 · P15 两行独立条件，阻止单台及批量自行扩权","status":"passed","duration":6490}
+{"project":"webkit","title":"业务场景 3 W04 W07 · 两个标签页、旧编辑与单来源撤销","status":"passed","duration":34703}
+{"project":"webkit","title":"业务场景 5 · 删除与同名重建不恢复旧引用","status":"passed","duration":9345}
+{"project":"webkit","title":"F03 · 删除末页唯一设备后仍按原筛选和排序回最后有效页","status":"passed","duration":3763}
+{"project":"webkit","title":"F03 F11 · 创建和删除分组后目录沿用已提交筛选","status":"passed","duration":1825}
+{"project":"webkit","title":"W07过期 · 8 秒空闲会话持续被动查询，不得续期","status":"passed","duration":13964}

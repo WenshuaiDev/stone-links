@@ -24,8 +24,9 @@ export function usePageCorrection(page: number, pageSize: number, total: bigint 
 }
 
 type Page = { page: number; pageSize: number }
-export function Pagination({ page, pageSize, total, change }: Page & {
+export function Pagination({ page, pageSize, total, change, sizes = [10, 20, 50, 100] }: Page & {
   total: bigint
+  sizes?: readonly number[]
   change(patch: Partial<Page>): void
 }) {
   const last = lastPage(total, pageSize)
@@ -33,7 +34,7 @@ export function Pagination({ page, pageSize, total, change }: Page & {
     <div>
       <span>共 {String(total)} 条</span>
       <select aria-label="每页条数" value={pageSize} onChange={e => change({ pageSize: Number(e.target.value), page: 1 })}>
-        {[10, 20, 50, 100].map(n => <option key={n} value={n}>{n} 条 / 页</option>)}
+        {sizes.map(n => <option key={n} value={n}>{n} 条 / 页</option>)}
       </select>
     </div>
     <div>

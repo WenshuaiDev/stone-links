@@ -8,6 +8,7 @@ import (
 	"syscall"
 
 	"stone-links/server/internal/app"
+	"stone-links/server/internal/assembly"
 )
 
 func main() {
@@ -21,7 +22,7 @@ func main() {
 	if len(os.Args) == 2 {
 		cmd = os.Args[1]
 	}
-	if err := app.RunWith(ctx, cmd, app.DefaultAssembly()); err != nil {
+	if err := app.RunWith(ctx, cmd, assembly.Selected()); err != nil {
 		fmt.Fprintln(os.Stderr, "stone-links:", err)
 		os.Exit(1)
 	}

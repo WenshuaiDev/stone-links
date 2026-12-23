@@ -1,6 +1,4 @@
-resolver 127.0.0.11 ipv6=off valid=3s;
-set $backend server:8080;
-proxy_pass http://$backend$request_uri;
+proxy_pass http://stone_server;
 proxy_http_version 1.1;
 proxy_next_upstream off;
 proxy_request_buffering off;

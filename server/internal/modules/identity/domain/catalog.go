@@ -11,13 +11,15 @@ import (
 
 type Catalog struct {
 	access.Catalog
-	Providers map[string]ScopeProvider
+	Providers        map[string]ScopeProvider
+	SessionRevisions map[string]bool
 }
 
 // Freeze connects runtime providers to the definitions of the selected modules.
 func Freeze(exts []Extension) (Catalog, error) {
 	modules := make([]access.Module, 0, len(exts))
 	providers := make(map[string]ScopeProvider, len(exts))
+	revisions := make(map[string]bool, len(exts))
 	for _, ext := range exts {
 		m := ext.Definition
 		if len(m.Scopes) > 0 && ext.Provider == nil {
@@ -25,12 +27,13 @@ func Freeze(exts []Extension) (Catalog, error) {
 		}
 		modules = append(modules, m)
 		providers[m.Module] = ext.Provider
+		revisions[m.Module] = ext.SessionRevision
 	}
 	catalog, err := access.Freeze(modules)
 	if err != nil {
 		return Catalog{}, err
 	}
-	return Catalog{Catalog: catalog, Providers: providers}, nil
+	return Catalog{Catalog: catalog, Providers: providers, SessionRevisions: revisions}, nil
 }
 
 func Digest(v any) string {

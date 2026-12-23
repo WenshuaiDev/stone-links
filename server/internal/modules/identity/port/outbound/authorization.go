@@ -29,6 +29,7 @@ type GrantQuery struct {
 	Current                                      bool
 }
 type AuditQuery struct {
+	OperationID, ItemID string
 	Page
 	ID, Category, TargetType, TargetID, Action, Result, RequestID, ClientRequestID, BatchID string
 	Actor, Subject                                                                          domain.Subject
@@ -53,6 +54,7 @@ type AccessTx interface {
 	ReadUsers(ids ...string) (map[string]domain.User, error)
 	List(Filter) ([]domain.User, int64, error)
 	Uncovered([]CoverageComparison) ([]bool, error)
+	References(subject domain.Subject, scopeCode, id string, exclude []string) (bool, []string, string, error)
 	VisibleUsers(ids []string) (map[string]bool, error)
 	Subjects(Page, string, bool, bool) ([]domain.SubjectSummary, int64, error)
 	UpdateTarget(domain.User, domain.Plan) error

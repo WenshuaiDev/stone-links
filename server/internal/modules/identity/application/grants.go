@@ -157,11 +157,13 @@ func (v *view) draft(role d.Role, actor, sub d.Subject, input d.Draft, protected
 		return nil, d.Fail("PROTECTED_OPERATION")
 	}
 	indices := map[string]int{}
+	paths := map[string]int{}
 	for i, item := range input.Scopes {
 		if _, seen := indices[item.RolePermissionID]; seen || !d.ValidID(item.RolePermissionID) {
 			return nil, d.Invalid(fmt.Sprintf("draft.scopes[%d].rolePermissionId", i))
 		}
 		indices[item.RolePermissionID] = i
+		paths[item.RolePermissionID] = i
 	}
 	codes := slices.Sorted(maps.Keys(role.Associations))
 	if err := v.policy.Catalog.ValidateRole(codes); err != nil {
@@ -201,16 +203,34 @@ func (v *view) draft(role d.Role, actor, sub d.Subject, input d.Draft, protected
 	if len(indices) > 0 || role.Associations[access.UserCreate] != "" && !d.HasCreateRead(read) {
 		return nil, d.Invalid("draft.scopes")
 	}
+	byCode := map[string]d.Binding{}
+	for _, b := range bindings {
+		byCode[b.PermissionCode] = b
+	}
+	issues := v.bindingIssues(sub, "strict", role.Associations, byCode)
+	for _, b := range bindings {
+		if field, ok := issues[b.PermissionCode]; ok {
+			return nil, d.Invalid(fmt.Sprintf("draft.scopes[%d].%s", paths[b.Generation], field))
+		}
+	}
 	if e := v.prepare([]d.GrantRecord{{Bindings: bindings}}); e != nil {
 		return nil, e
 	}
 	for _, b := range bindings {
-		for _, group := range b.Groups {
-			for _, cond := range group.Conditions {
+		for j, group := range b.Groups {
+			for k, cond := range group.Conditions {
 				if cond.ScopeCode == access.AllAccounts && !protected {
 					return nil, d.Fail("PROTECTED_OPERATION")
 				}
 				if _, _, e := v.validate(actor, sub, cond, true); e != nil {
+					var detail *d.Error
+					if errors.As(e, &detail) && (detail.Reason == "INVALID_ARGUMENT" || detail.Reason == "SCOPE_STALE") {
+						path := fmt.Sprintf("draft.scopes[%d].groups[%d].conditions[%d]", paths[b.Generation], j, k)
+						if detail.Field != "" {
+							path += "." + detail.Field
+						}
+						return nil, &d.Error{Reason: detail.Reason, Field: path}
+					}
 					return nil, e
 				}
 			}

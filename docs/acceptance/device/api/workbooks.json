@@ -1,0 +1,175 @@
+{
+  "template": {
+    "sheets": [
+      {
+        "sheet": "设备",
+        "rowsIncludingHeader": 1,
+        "columns": 7,
+        "cells": "text",
+        "header": [
+          "设备编码",
+          "设备名称",
+          "设备类型",
+          "设备厂商",
+          "设备型号",
+          "出厂序列号",
+          "备注"
+        ],
+        "order": [],
+        "last": "设备编码"
+      },
+      {
+        "sheet": "说明",
+        "rowsIncludingHeader": 5,
+        "columns": 7,
+        "cells": "text",
+        "header": [
+          "设备名称、设备类型必填，其余列选填。每台设备一行，全部使用文本格式。"
+        ],
+        "order": [
+          "编码留空将在确认时分配。请保留序列号前导零，勿使用数字、日期或公式。",
+          "一次最多 1,000 行，文件最大 2 MiB。没有编码及完整厂商和序列号的设备重复上传可能重复建档。",
+          "设备编码"
+        ],
+        "last": "CJ-001"
+      }
+    ],
+    "bytes": 3194,
+    "sha256": "5e811e8ec36c7cbf2eac7e4ecf70b4a3e1907aa03f56356f50af8218e5097b56"
+  },
+  "failures": {
+    "sheets": [
+      {
+        "sheet": "设备",
+        "rowsIncludingHeader": 3,
+        "columns": 7,
+        "cells": "text",
+        "header": [
+          "设备编码",
+          "设备名称",
+          "设备类型",
+          "设备厂商",
+          "设备型号",
+          "出厂序列号",
+          "备注"
+        ],
+        "order": [
+          "DUP",
+          "dup"
+        ],
+        "last": "dup"
+      },
+      {
+        "sheet": "错误说明",
+        "rowsIncludingHeader": 3,
+        "columns": 5,
+        "cells": "text",
+        "header": [
+          "新行号",
+          "原行号",
+          "字段",
+          "错误",
+          "处理建议"
+        ],
+        "order": [
+          "2",
+          "3"
+        ],
+        "last": "3"
+      }
+    ],
+    "bytes": 3080,
+    "sha256": "f3983cc3ac54327440b5b1bb00154c2f706717c39585ea10d2b70000b310d438"
+  },
+  "filter": {
+    "sheets": [
+      {
+        "sheet": "设备",
+        "rowsIncludingHeader": 3,
+        "columns": 11,
+        "cells": "text",
+        "header": [
+          "设备编码",
+          "名称",
+          "类型",
+          "厂商",
+          "型号",
+          "出厂序列号",
+          "管理状态",
+          "本人可见分组",
+          "备注",
+          "创建时间（北京时间）",
+          "最后修改时间（北京时间）"
+        ],
+        "order": [
+          "YB-002",
+          "YB-001"
+        ],
+        "last": "YB-001"
+      }
+    ],
+    "bytes": 2621,
+    "sha256": "52741c3008f25596d779650df0d3b50a85c5114b2750ea82d0c7928f25ff271c"
+  },
+  "selection": {
+    "sheets": [
+      {
+        "sheet": "设备",
+        "rowsIncludingHeader": 3,
+        "columns": 11,
+        "cells": "text",
+        "header": [
+          "设备编码",
+          "名称",
+          "类型",
+          "厂商",
+          "型号",
+          "出厂序列号",
+          "管理状态",
+          "本人可见分组",
+          "备注",
+          "创建时间（北京时间）",
+          "最后修改时间（北京时间）"
+        ],
+        "order": [
+          "YB-001",
+          "YB-002"
+        ],
+        "last": "YB-002"
+      }
+    ],
+    "bytes": 2619,
+    "sha256": "1f8a2a9c8a5bffa1929b9ce25a7be9b4b282695667e21395d3470ee916769145"
+  },
+  "limit": {
+    "sheets": [
+      {
+        "sheet": "设备",
+        "rowsIncludingHeader": 10001,
+        "columns": 11,
+        "cells": "text",
+        "header": [
+          "设备编码",
+          "名称",
+          "类型",
+          "厂商",
+          "型号",
+          "出厂序列号",
+          "管理状态",
+          "本人可见分组",
+          "备注",
+          "创建时间（北京时间）",
+          "最后修改时间（北京时间）"
+        ],
+        "order": [
+          "SCALE-010000",
+          "SCALE-009999",
+          "SCALE-009998"
+        ],
+        "last": "SCALE-000001"
+      }
+    ],
+    "bytes": 559082,
+    "sha256": "297e813c8af08a96ab6841cf75ce2b6d85508381589fc833156e873ea8d78e07"
+  }
+}

@@ -207,10 +207,10 @@ func insertEvent(db *gorm.DB, e outbound.Audit) (err error) {
 	}
 	return dbError(db.Exec(`INSERT INTO audit_logs
  (request_id,client_request_id,actor_id,target_id,action,result,reason,change_summary,actor_kind,actor_issuer,actor_reference,target_reference,
- subject_kind,subject_issuer,subject_id,target_type,role_id,grant_id,batch_id,category,source,version_before,version_after,revision_before,revision_after)
- VALUES (?,?,?,?,?,?,?,?::jsonb,?,?,?,?,?,?,?,?,?,?,?,?,?,nullif(?::bigint,0),nullif(?::bigint,0),nullif(?::bigint,0),nullif(?::bigint,0))`,
+ subject_kind,subject_issuer,subject_id,target_type,role_id,grant_id,batch_id,operation_id,item_id,category,source,version_before,version_after,revision_before,revision_after)
+ VALUES (?,?,?,?,?,?,?,?::jsonb,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,nullif(?::bigint,0),nullif(?::bigint,0),nullif(?::bigint,0),nullif(?::bigint,0))`,
 		e.RequestID, nullable(e.ClientRequestID), nullable(e.ActorID), nullable(e.TargetID), e.Action, e.Result, e.Reason, string(changes), nullable(actorKind), nullable(actorIssuer), nullable(actorReference), nullable(e.TargetReference),
-		nullable(strings.TrimPrefix(e.Subject.Kind, "SUBJECT_KIND_")), nullable(e.Subject.Issuer), nullable(e.Subject.ID), nullable(e.TargetType), nullable(e.RoleID), nullable(e.GrantID), nullable(e.BatchID),
+		nullable(strings.TrimPrefix(e.Subject.Kind, "SUBJECT_KIND_")), nullable(e.Subject.Issuer), nullable(e.Subject.ID), nullable(e.TargetType), nullable(e.RoleID), nullable(e.GrantID), nullable(e.BatchID), nullable(e.OperationID), nullable(e.ItemID),
 		e.Category, e.Source, e.VersionBefore, e.VersionAfter, e.RevisionBefore, e.RevisionAfter).Error)
 }
 func (s *Store) Append(ctx context.Context, e outbound.Audit) error {

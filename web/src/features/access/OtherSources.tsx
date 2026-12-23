@@ -18,7 +18,7 @@ export function useOtherSources(grant?: Grant) {
   const enabled = allowed && !!subject && codes.length > 0
   // One snapshot for the entire subject, including dependencies and time boundaries.
   const query = useQuery({
-    queryKey: [routes.getEffectivePermissions.rpc.name, ...useIdentityKey(), input],
+    queryKey: [routes.getEffectivePermissions.rpc.parent.typeName, routes.getEffectivePermissions.rpc.name, ...useIdentityKey(), input],
     enabled,
     queryFn: ({ signal }) => api(routes.getEffectivePermissions, input, signal, true),
     refetchOnWindowFocus: true,

@@ -135,16 +135,20 @@ it('CT06 UI08 · 仅改期限不回传角色配置，大版本不丢失，自动
 
 it('CT07 N06 · 空清单不打开模块，冻结后只接受匹配的命名空间、编辑器和主体', () => {
   const Page = () => null
-  const module: Extension = { namespace: 'example', permission: 'example.read', label: '独立页', Page,
+  const module: Extension = { namespace: 'example', anyPermissions: ['example.read', 'example.create'], label: '独立页', Page,
     editors: { 'example.attr': { type: T.STRING, Component: Page } } }
   const definition = create(ScopeDefinitionSchema, { module: 'example', editorKey: 'example.attr', parameterType: T.STRING })
   expect(extensions()).toHaveLength(0)
-  expect(permitted('/extensions/example', [module.permission])).toBe(false)
+  expect(permitted('/extensions/example', module.anyPermissions)).toBe(false)
   expect(() => register([module, module])).toThrow()
-  expect(() => register([{ ...module, namespace: 'identity', permission: 'identity.self.read' }])).toThrow()
+  expect(() => register([{ ...module, namespace: 'identity', anyPermissions: ['identity.self.read'] }])).toThrow()
+  for (const anyPermissions of [[], ['other.read'], ['example.read', 'example.read']]) {
+    expect(() => register([{ ...module, anyPermissions }])).toThrow()
+  }
   expect(() => register([{ ...module, editors: { 'another.x': { type: T.STRING, Component: Page } } }])).toThrow()
   register([module])
-  expect(permitted('/extensions/example', [module.permission])).toBe(true)
+  for (const code of module.anyPermissions) expect(permitted('/extensions/example', [code])).toBe(true)
+  expect(permitted('/extensions/example', [])).toBe(false)
   expect(customEditor(definition)).toBe(Page)
   expect(customEditor({ ...definition, parameterType: T.ENUM })).toBeUndefined()
   expect(customEditor({ ...definition, module: 'other' })).toBeUndefined()

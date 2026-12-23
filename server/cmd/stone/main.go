@@ -10,6 +10,7 @@ import (
 	"strings"
 
 	"stone-links/server/internal/app"
+	"stone-links/server/internal/assembly"
 )
 
 var version = "dev"
@@ -50,7 +51,7 @@ func run(args []string, out io.Writer) error {
 		if err != nil {
 			return err
 		}
-		return app.CreateAdmin(context.Background(), username, name, app.DefaultAssembly())
+		return app.CreateAdmin(context.Background(), username, name, assembly.Selected())
 	}
 	return errors.New("命令无效，请运行 stone help 查看用法")
 }

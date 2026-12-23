@@ -59,6 +59,7 @@ const (
 	ErrorReason_ERROR_REASON_INVALID_GRANT_STATE      ErrorReason = 32
 	ErrorReason_ERROR_REASON_DUPLICATE_GRANT          ErrorReason = 33
 	ErrorReason_ERROR_REASON_SCOPE_STALE              ErrorReason = 34
+	ErrorReason_ERROR_REASON_STATE_CONFLICT           ErrorReason = 35
 )
 
 // Enum value maps for ErrorReason.
@@ -99,6 +100,7 @@ var (
 		32: "ERROR_REASON_INVALID_GRANT_STATE",
 		33: "ERROR_REASON_DUPLICATE_GRANT",
 		34: "ERROR_REASON_SCOPE_STALE",
+		35: "ERROR_REASON_STATE_CONFLICT",
 	}
 	ErrorReason_value = map[string]int32{
 		"ERROR_REASON_UNSPECIFIED":              0,
@@ -136,6 +138,7 @@ var (
 		"ERROR_REASON_INVALID_GRANT_STATE":      32,
 		"ERROR_REASON_DUPLICATE_GRANT":          33,
 		"ERROR_REASON_SCOPE_STALE":              34,
+		"ERROR_REASON_STATE_CONFLICT":           35,
 	}
 )
 
@@ -225,6 +228,7 @@ type ApiError struct {
 	Message       string                 `protobuf:"bytes,3,opt,name=message,proto3" json:"message,omitempty"`
 	RequestId     string                 `protobuf:"bytes,4,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
 	Violations    []*FieldViolation      `protobuf:"bytes,5,rep,name=violations,proto3" json:"violations,omitempty"`
+	DetailCode    *string                `protobuf:"bytes,6,opt,name=detail_code,json=detailCode,proto3,oneof" json:"detail_code,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -294,6 +298,13 @@ func (x *ApiError) GetViolations() []*FieldViolation {
 	return nil
 }
 
+func (x *ApiError) GetDetailCode() string {
+	if x != nil && x.DetailCode != nil {
+		return *x.DetailCode
+	}
+	return ""
+}
+
 var File_common_v1_error_proto protoreflect.FileDescriptor
 
 const file_common_v1_error_proto_rawDesc = "" +
@@ -301,7 +312,7 @@ const file_common_v1_error_proto_rawDesc = "" +
 	"\x15common/v1/error.proto\x12\tcommon.v1\"@\n" +
 	"\x0eFieldViolation\x12\x14\n" +
 	"\x05field\x18\x01 \x01(\tR\x05field\x12\x18\n" +
-	"\amessage\x18\x02 \x01(\tR\amessage\"\xc2\x01\n" +
+	"\amessage\x18\x02 \x01(\tR\amessage\"\xf8\x01\n" +
 	"\bApiError\x12\x12\n" +
 	"\x04code\x18\x01 \x01(\x05R\x04code\x12.\n" +
 	"\x06reason\x18\x02 \x01(\x0e2\x16.common.v1.ErrorReasonR\x06reason\x12\x18\n" +
@@ -310,7 +321,10 @@ const file_common_v1_error_proto_rawDesc = "" +
 	"request_id\x18\x04 \x01(\tR\trequestId\x129\n" +
 	"\n" +
 	"violations\x18\x05 \x03(\v2\x19.common.v1.FieldViolationR\n" +
-	"violations*\xd5\t\n" +
+	"violations\x12$\n" +
+	"\vdetail_code\x18\x06 \x01(\tH\x00R\n" +
+	"detailCode\x88\x01\x01B\x0e\n" +
+	"\f_detail_code*\xf6\t\n" +
 	"\vErrorReason\x12\x1c\n" +
 	"\x18ERROR_REASON_UNSPECIFIED\x10\x00\x12!\n" +
 	"\x1dERROR_REASON_INVALID_ARGUMENT\x10\x01\x12 \n" +
@@ -347,7 +361,8 @@ const file_common_v1_error_proto_rawDesc = "" +
 	"\x1fERROR_REASON_INVALID_ROLE_STATE\x10\x1f\x12$\n" +
 	" ERROR_REASON_INVALID_GRANT_STATE\x10 \x12 \n" +
 	"\x1cERROR_REASON_DUPLICATE_GRANT\x10!\x12\x1c\n" +
-	"\x18ERROR_REASON_SCOPE_STALE\x10\"B+Z)stone-links/server/gen/common/v1;commonv1b\x06proto3"
+	"\x18ERROR_REASON_SCOPE_STALE\x10\"\x12\x1f\n" +
+	"\x1bERROR_REASON_STATE_CONFLICT\x10#B+Z)stone-links/server/gen/common/v1;commonv1b\x06proto3"
 
 var (
 	file_common_v1_error_proto_rawDescOnce sync.Once
@@ -383,6 +398,7 @@ func file_common_v1_error_proto_init() {
 	if File_common_v1_error_proto != nil {
 		return
 	}
+	file_common_v1_error_proto_msgTypes[1].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{

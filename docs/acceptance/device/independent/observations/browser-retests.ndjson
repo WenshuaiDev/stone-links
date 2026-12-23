@@ -1,0 +1,15 @@
+{"run":"r1","suite":"device","project":"chromium","title":"W06 · 角色维护、普通创建候选、跨页选择及逐动作授权","status":"failed","duration":9417,"location":"grants.ts:26"}
+{"run":"r1","suite":"device","project":"chromium","title":"业务场景 3 W04 W07 · 两个标签页、旧编辑与单来源撤销","status":"failed","duration":39779,"location":"grants.ts:26"}
+{"run":"r1","suite":"device","project":"chromium","title":"业务场景 5 · 删除与同名重建不恢复旧引用","status":"failed","duration":7439,"location":"workflow.spec.ts:38"}
+{"run":"r1-retest","suite":"device","project":"chromium","title":"W06 · 角色维护、普通创建候选、跨页选择及逐动作授权","status":"passed","duration":2657}
+{"run":"r1-retest","suite":"device","project":"chromium","title":"业务场景 3 W04 W07 · 两个标签页、旧编辑与单来源撤销","status":"passed","duration":32175}
+{"run":"r1-retest","suite":"device","project":"chromium","title":"业务场景 5 · 删除与同名重建不恢复旧引用","status":"passed","duration":4979}
+{"run":"r2","suite":"device","project":"chromium","title":"W06 · 角色维护、普通创建候选、跨页选择及逐动作授权","status":"passed","duration":2899}
+{"run":"r2","suite":"device","project":"chromium","title":"业务场景 3 W04 W07 · 两个标签页、旧编辑与单来源撤销","status":"passed","duration":31924}
+{"run":"r2","suite":"device","project":"chromium","title":"业务场景 5 · 删除与同名重建不恢复旧引用","status":"passed","duration":4538}
+{"run":"r3","suite":"device","project":"chromium","title":"W06 · 角色维护、普通创建候选、跨页选择及逐动作授权","status":"passed","duration":2602}
+{"run":"r3","suite":"device","project":"chromium","title":"业务场景 3 W04 W07 · 两个标签页、旧编辑与单来源撤销","status":"passed","duration":32993}
+{"run":"r3","suite":"device","project":"chromium","title":"业务场景 5 · 删除与同名重建不恢复旧引用","status":"passed","duration":5428}
+{"run":"r1","suite":"base","project":"chromium","title":"X11 · 明确提交后断开浏览器连接，不盲目重试","status":"failed","duration":10210,"location":"ui.ts:157"}
+{"run":"r2","suite":"base","project":"chromium","title":"X11 · 明确提交后断开浏览器连接，不盲目重试","status":"passed","duration":6380}
+{"run":"r3","suite":"base","project":"chromium","title":"X11 · 明确提交后断开浏览器连接，不盲目重试","status":"passed","duration":7316}

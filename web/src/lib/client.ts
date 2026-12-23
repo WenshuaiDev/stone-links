@@ -13,7 +13,15 @@ import { GrantService } from '@/gen/identity/v1/grant_pb'
 import { AuthorizationService } from '@/gen/identity/v1/authorization_pb'
 import { AuditService } from '@/gen/identity/v1/audit_pb'
 
-export function route<I extends DescMessage, O extends DescMessage>(rpc: DescMethodUnary<I, O>) {
+type WireObject = Record<string, JsonValue>
+export type RequestPolicy = {
+  read: boolean
+  maxBytes: number
+  details: Readonly<Record<string, string>>
+  verify(input: WireObject, reply: WireObject): void
+}
+
+export function route<I extends DescMessage, O extends DescMessage>(rpc: DescMethodUnary<I, O>, policy?: RequestPolicy) {
   const { pattern, body } = getOption(rpc, http)
   const method = pattern.case?.toUpperCase()
   const path = pattern.value
@@ -22,9 +30,10 @@ export function route<I extends DescMessage, O extends DescMessage>(rpc: DescMet
       !['', '*', 'change'].includes(body) || (method === 'GET') !== !body) {
     throw new Error('不支持的接口绑定 ' + rpc.parent.typeName + '.' + rpc.name)
   }
-  const read = !body || Object.is(rpc, CatalogService.method.validateScope) ||
-    Object.is(rpc, AuthorizationService.method.previewChange) || Object.is(rpc, AuthorizationService.method.inspectAccess)
-  return { rpc, method, path, body, read }
+  if (policy && ((!body && !policy.read) || !Number.isSafeInteger(policy.maxBytes) || policy.maxBytes < 1)) throw new Error('请求策略无效')
+  const read = policy?.read ?? (!body || Object.is(rpc, CatalogService.method.validateScope) ||
+    Object.is(rpc, AuthorizationService.method.previewChange) || Object.is(rpc, AuthorizationService.method.inspectAccess))
+  return { rpc, method, path, body, read, policy }
 }
 
 export type Endpoint<I extends DescMessage, O extends DescMessage> = ReturnType<typeof route<I, O>>
@@ -94,7 +103,7 @@ for (const [status, reasons] of [
   [406, [ErrorReason.NOT_ACCEPTABLE]],
   [409, [ErrorReason.USERNAME_TAKEN, ErrorReason.VERSION_CONFLICT, ErrorReason.INVALID_USER_STATE,
     ErrorReason.PREVIEW_STALE, ErrorReason.ROLE_NAME_TAKEN, ErrorReason.ROLE_IN_USE, ErrorReason.INVALID_ROLE_STATE,
-    ErrorReason.INVALID_GRANT_STATE, ErrorReason.DUPLICATE_GRANT, ErrorReason.SCOPE_STALE,
+    ErrorReason.INVALID_GRANT_STATE, ErrorReason.DUPLICATE_GRANT, ErrorReason.SCOPE_STALE, ErrorReason.STATE_CONFLICT,
     ErrorReason.LAST_MAINTAINER, ErrorReason.ALREADY_SIGNED_IN, ErrorReason.VERSION_EXHAUSTED]],
   [413, [ErrorReason.PAYLOAD_TOO_LARGE]],
   [415, [ErrorReason.UNSUPPORTED_MEDIA_TYPE]],
@@ -130,7 +139,8 @@ function verifyShape(schema: DescMessage, value: JsonValue) {
       for (const item of raw) {
         if (f.listKind === 'message') verifyShape(f.message, item)
         else if (f.listKind === 'enum' && !f.enum.values.some(v => v.number && v.name === item)) throw new Error()
-        else if (f.listKind === 'scalar' && typeof item !== 'string') throw new Error()
+        else if (f.listKind === 'scalar' && (f.scalar === ScalarType.INT32
+          ? !Number.isSafeInteger(item) : typeof item !== 'string')) throw new Error()
       }
     }
     if (f.fieldKind === 'enum' && (typeof raw !== 'string' || !f.enum.values.some(v => v.number && v.name === raw))) {
@@ -158,7 +168,9 @@ export class ApiFailure extends Error {
   readonly requestId?: string
   readonly operationId?: string
   readonly retryAfter?: number
-  constructor(details: { issue?: ApiError; requestId?: string; operationId?: string; retryAfter?: number; read?: boolean }) {
+  readonly clientRequestId?: string
+  readonly detail?: string
+  constructor(details: { issue?: ApiError; requestId?: string; operationId?: string; clientRequestId?: string; detail?: string; retryAfter?: number; read?: boolean }) {
     super('请求未完成')
     this.name = 'ApiFailure'
     Object.assign(this, details)
@@ -174,7 +186,8 @@ interface SessionBridge {
   epoch(): number
   csrf(): string | undefined
   expired(): void
-  beforeChange?(): Promise<void>
+  beforeChange?(requireCurrent?: boolean): Promise<void>
+  afterChange?(): Promise<void>
   passive?(): boolean
   observe?(info: { revision?: string; forbidden: boolean; changed: boolean }): boolean | void
   fetch?: typeof fetch
@@ -184,7 +197,7 @@ export function makeClient(bridge: SessionBridge) {
   return async function request<I extends DescMessage, O extends DescMessage>(
     endpoint: Endpoint<I, O>, data: MessageInitShape<I>, signal?: AbortSignal, passive = false,
   ): Promise<MessageShape<O>> {
-    const { rpc, method, path, body, read } = endpoint
+    const { rpc, method, path, body, read, policy } = endpoint
     const fields = toJson(rpc.input, create(rpc.input, data), { alwaysEmitImplicit: true })
     if (!object(fields)) throw new ApiFailure({})
     let url = path
@@ -203,20 +216,27 @@ export function makeClient(bridge: SessionBridge) {
       for (const [name, value] of Object.entries(fields)) if (!path.includes('{' + name + '}')) query.set(name, String(value))
       if (query.size) url += '?' + query
     }
+    const payload = body ? JSON.stringify(body === 'change' ? fields.change : fields) : undefined
+    if (policy && payload && new TextEncoder().encode(payload).length > policy.maxBytes) {
+      throw new ApiFailure({ detail: '提交内容超过本次请求允许的大小，请减少内容。' })
+    }
+    const businessId = policy && !read ? fields.operationId : undefined
+    if (policy && !read && (typeof businessId !== 'string' || !idPattern.test(businessId))) throw new ApiFailure({})
     let started = bridge.epoch()
     const anonymous = Object.is(rpc, AuthService.method.login) || Object.is(rpc, AuthService.method.setPassword)
     if (!read && !anonymous && !Object.is(rpc, AuthService.method.logout) && bridge.beforeChange) {
       const csrf = bridge.csrf()
-      await bridge.beforeChange()
+      await bridge.beforeChange(!!policy)
       if (csrf !== bridge.csrf()) throw new DOMException('已取消', 'AbortError')
       started = bridge.epoch()
     }
     const headers = new Headers({ Accept: mediaType })
-    if (passive || (!body && bridge.passive?.())) headers.set('X-Session-Refresh', 'passive')
-    const operationId = body ? crypto.randomUUID() : undefined
-    if (operationId) {
+    if (passive || (read && bridge.passive?.())) headers.set('X-Session-Refresh', 'passive')
+    const clientRequestId = body ? crypto.randomUUID() : undefined
+    const operationId = typeof businessId === 'string' ? businessId : policy ? undefined : clientRequestId
+    if (clientRequestId) {
       headers.set('Content-Type', mediaType)
-      headers.set('X-Client-Request-Id', operationId)
+      headers.set('X-Client-Request-Id', clientRequestId)
       if (anonymous) headers.set('X-Stone-Client', 'web')
       else headers.set('X-CSRF-Token', bridge.csrf() ?? '')
     }
@@ -233,7 +253,7 @@ export function makeClient(bridge: SessionBridge) {
     let retryAfter: number | undefined
     try {
       const response = await (bridge.fetch ?? fetch)(url, {
-        method, headers, body: body ? JSON.stringify(body === 'change' ? fields.change : fields) : undefined,
+        method, headers, body: payload,
         // WebKit sends Origin: null on same-origin POST when it inherits
         // no-referrer. Send the origin alone, never the route or query string.
         credentials: 'same-origin', mode: 'same-origin', referrerPolicy: 'strict-origin',
@@ -243,9 +263,13 @@ export function makeClient(bridge: SessionBridge) {
       const id = response.headers.get('x-request-id')
       if (id && /^[a-zA-Z0-9_-]{1,128}$/.test(id)) requestId = id
       if (!requestId || response.headers.get('content-type')?.split(';')[0]?.trim() !== mediaType) throw new Error()
-      const raw: JsonValue = await response.json()
+      const raw: JsonValue = policy ? strictJson(await response.text()) : await response.json()
       if (response.status === 200) {
         verifyShape(rpc.output, raw)
+        if (policy) {
+          if (!object(raw) || !idPattern.test(requestId)) throw new Error()
+          policy.verify(fields, raw)
+        }
         if (path.includes('{id}') && object(raw)) {
           const target = raw.user ?? raw.role ?? raw.candidate ?? raw.grant ?? raw.event
           if (Object.is(rpc, RoleService.method.getRolePermissions) &&
@@ -258,6 +282,8 @@ export function makeClient(bridge: SessionBridge) {
         verifyShape(ApiErrorSchema, raw)
         const failure = fromJson(ApiErrorSchema, raw)
         if (failure.requestId !== requestId || failure.code !== response.status || errorStatuses.get(failure.reason) !== response.status) throw new Error()
+        if (failure.detailCode !== undefined && (failure.reason !== ErrorReason.STATE_CONFLICT ||
+          !policy || !Object.hasOwn(policy.details, failure.detailCode))) throw new Error()
         issue = failure
         const seconds = Number(response.headers.get('Retry-After'))
         if (Number.isSafeInteger(seconds) && seconds > 0) retryAfter = seconds
@@ -272,11 +298,39 @@ export function makeClient(bridge: SessionBridge) {
     if (!anonymous && !Object.is(rpc, AuthService.method.getMe) && !Object.is(rpc, AuthService.method.logout)) {
       const fresh = bridge.observe?.({ revision, forbidden: issue?.code === 403, changed: !read && (!issue || issue.reason === ErrorReason.OUTCOME_UNKNOWN) })
       if (read && result && fresh === false) throw new DOMException('已取消', 'AbortError')
+      if (policy && !read && result) await bridge.afterChange?.()
     }
     if (result) return result
     if (issue?.code === 401 && issue.reason === ErrorReason.SESSION_INVALID) bridge.expired()
-    throw new ApiFailure({ issue, operationId, requestId, retryAfter, read })
+    throw new ApiFailure({ issue, operationId, requestId, retryAfter, read,
+      clientRequestId: policy ? clientRequestId : undefined,
+      detail: issue?.detailCode && policy?.details[issue.detailCode] })
   }
 }
 
 export type Client = ReturnType<typeof makeClient>
+
+// JSON.parse would silently accept the last of two identical fields. Check
+// each object's property names before trusting an acknowledgement.
+function strictJson(text: string): JsonValue {
+  const parsed = JSON.parse(text)
+  const objects: Set<string>[] = []
+  // The input is syntactically valid now. Walk quoted values once, without
+  // constructing another copy or backtracking through long file chunks.
+  for (let i = 0; i < text.length; i++) {
+    const token = text[i]
+    if (token === '{') objects.push(new Set())
+    else if (token === '}') objects.pop()
+    else if (token === '"') {
+      const start = i
+      while (++i < text.length && text[i] !== '"') if (text[i] === '\\') i++
+      let next = i + 1
+      while (next < text.length && /\s/.test(text[next]!)) next++
+      if (text[next] !== ':') continue
+      const key = JSON.parse(text.slice(start, i + 1))
+      if (objects.at(-1)?.has(key)) throw new Error()
+      objects.at(-1)?.add(key)
+    }
+  }
+  return parsed
+}

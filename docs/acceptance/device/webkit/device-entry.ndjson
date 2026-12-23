@@ -1,0 +1,5 @@
+{"user":"admin","requests":""}
+{"user":"devread","requests":"items/list"}
+{"user":"devgroups","requests":"groups/list,groups/detail"}
+{"user":"devcreate","requests":"groups/create,groups/creation"}
+{"user":"devfull","requests":"items/list,groups/list"}

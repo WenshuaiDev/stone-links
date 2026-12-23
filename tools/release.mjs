@@ -13,6 +13,10 @@ await run(async()=>{
   }
  }
  const roles=await catalog("roles"),permissions=await catalog("permissions")
+ const absent=await fetch(process.env.BASE_URL+"/api/device/v1/items/detail",{headers:{Accept:"application/protojson",Cookie:a.cookie}})
+ check(absent.status===404&&!permissions.some(p=>p.code.startsWith("device.")),"V01 optional HTTP and catalog isolation")
+ check((await rows("select to_regclass('devices') is null and to_regclass('device_db_version') is null as absent"))[0].absent,"V01 optional schema")
+ console.log("V01 no device route, catalog or tables")
  const stored=await rows(`select r.id,r.version,r.code,array_agg(p.code order by p.code) as actions
  from roles r join role_permissions rp on rp.role_id=r.id and rp.retired_at is null
  join permissions p on p.id=rp.permission_id and p.status='ACTIVE'

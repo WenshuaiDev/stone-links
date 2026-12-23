@@ -9,6 +9,8 @@ services:
     image: stone-links-tools:${STONE_TAG:-local}
     build:
       target: tools
+    environment:
+      STONE_ENTRY: ${STONE_ENTRY:-main}
     command: [pnpm, run, dev]
     ports: ["127.0.0.1:${WEB_PORT:-5173}:5173"]
     volumes: !override

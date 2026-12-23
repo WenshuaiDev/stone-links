@@ -103,7 +103,7 @@ func (c Catalog) NormalizeBinding(b Binding) (Binding, error) {
 		b.Groups = []Group{}
 		return b, nil
 	}
-	if b.Mode != Scoped || len(b.Groups) < 1 || len(b.Groups) > 10 {
+	if b.Mode != Scoped || len(b.Groups) < 1 || len(b.Groups) > 10 || p.MaxGroups > 0 && len(b.Groups) > int(p.MaxGroups) {
 		return Binding{}, Invalid("groups")
 	}
 	b.Groups = slices.Clone(b.Groups)
@@ -120,7 +120,7 @@ func (c Catalog) NormalizeBinding(b Binding) (Binding, error) {
 			if !ok || v.ScopeVersion != def.Version {
 				return Binding{}, &Error{Reason: "SCOPE_STALE", Field: field + ".scopeVersion"}
 			}
-			if codes[v.ScopeCode] || def.Domain != p.ScopeDomain {
+			if _, allowed := p.ScopeFor(def); codes[v.ScopeCode] || !allowed {
 				return Binding{}, Invalid(field + ".scopeCode")
 			}
 			codes[v.ScopeCode] = true
@@ -129,6 +129,9 @@ func (c Catalog) NormalizeBinding(b Binding) (Binding, error) {
 				return Binding{}, Invalid(field + ".parameters")
 			}
 			g.Conditions[j].Parameters = params
+		}
+		if !p.ValidGroup(codes) {
+			return Binding{}, Invalid(fmt.Sprintf("groups[%d].conditions", i))
 		}
 		slices.SortFunc(g.Conditions, func(a, b Condition) int { return strings.Compare(a.ScopeCode, b.ScopeCode) })
 		hash := Digest(g)

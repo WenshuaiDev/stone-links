@@ -18,6 +18,7 @@ import (
 
 type key struct{}
 type trace struct {
+	moduleLimit    int64
 	cookie         string
 	meta           inbound.Meta
 	action, reason string
@@ -42,6 +43,7 @@ type RPCPolicy struct {
 	Limit                int64
 }
 type Guard struct {
+	ModuleLimits   map[string]int64
 	Policies       map[string]RPCPolicy
 	Identity       Authenticator
 	Route          func(*http.Request) (string, string)
@@ -94,7 +96,7 @@ func (g Guard) Filter(validate func(*http.Request) error, encode ResponseError) 
 			ctx, cancel := context.WithTimeout(r.Context(), g.Budget)
 			defer cancel()
 			action, target := g.Route(r)
-			t := &trace{cookie: g.Cookie, request: r, action: action, meta: inbound.Meta{Passive: r.Header.Get("X-Session-Refresh") == "passive", RequestID: uuid.NewString(), IP: g.source(r)}}
+			t := &trace{moduleLimit: g.ModuleLimits[r.URL.Path], cookie: g.Cookie, request: r, action: action, meta: inbound.Meta{Passive: r.Header.Get("X-Session-Refresh") == "passive", RequestID: uuid.NewString(), IP: g.source(r)}}
 			r = r.WithContext(context.WithValue(ctx, key{}, t))
 			w.Header().Set("X-Request-Id", t.meta.RequestID)
 			w.Header().Set("Cache-Control", "no-store")
@@ -205,4 +207,13 @@ func SessionCookie(ctx context.Context) string {
 		return t.cookie
 	}
 	return ""
+}
+
+// ModuleLimit is set only for an explicitly mounted endpoint.
+func ModuleLimit(r *http.Request) int64 {
+	t, _ := r.Context().Value(key{}).(*trace)
+	if t == nil {
+		return 0
+	}
+	return t.moduleLimit
 }

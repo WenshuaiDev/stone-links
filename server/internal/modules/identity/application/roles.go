@@ -185,6 +185,25 @@ func (c *change) role(r *in.Response) error {
 			}
 			c.limit(boundary)
 		}
+		// A suspended or future grant is absent from effective(), but
+		// retiring its conditions may unblock a separate active grant.
+		if role.GrantCount > 0 && c.removesReferences(removed) {
+			rows, _, e := c.tx.Grants(out.GrantQuery{RoleID: role.ID, At: c.state.At})
+			if e != nil {
+				return e
+			}
+			known := map[string]bool{}
+			for _, check := range sourceChecks {
+				known[check.record.ID] = true
+			}
+			for _, g := range rows {
+				if known[g.ID] || g.Status == d.Revoked || (g.ValidUntil != nil && !c.state.At.Before(*g.ValidUntil)) {
+					continue
+				}
+				c.limit(g.ValidUntil)
+				sourceChecks = append(sourceChecks, sourceCheck{record: g})
+			}
+		}
 		if role.GrantCount > 0 && len(added) > 0 {
 			c.impact.RequiresRebind = added
 			c.impact.Warnings = append(c.impact.Warnings, "新增操作须逐条补配，现有授权不会自动扩大")

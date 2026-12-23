@@ -1,0 +1,12 @@
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+S08 contract service and proxy log checks passed
+S01 independent login PTTL=1799995ms, shortened to 30ms, verified PTTL=-2
+S09 S10 S12 no extra fields or writes; maintenance blocked
+X01 20-way barrier: 1 committed, 19 conflicts, one token and one success audit
+U16 actor and second device invalid, member unaffected, login restored
+A07 R05 through TLS, 30 allowed, forged forwarding headers still limited at 31
+S08 security service and proxy log checks passed
+U02 Q01 Q02 Q03 Q04 U04 U08 real TLS probes=63
+S08 boundaries service and proxy log checks passed
+S08 rbac service and proxy log checks passed
