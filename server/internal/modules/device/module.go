@@ -1,4 +1,4 @@
-// Package device is the composition root for the optional device service.
+// Package device wires device operations and lifecycle into Stone Links.
 package device
 
 import (

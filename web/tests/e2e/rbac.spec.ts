@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test'
 import { randomText, record } from '../isolated'
 import {
-  asAdmin, assignRole, initialBindings, button, createUser, db, device, field, grantField, heading, invalidated,
+  asAdmin, assignRole, initialBindings, button, checkGrantDetail, createUser, db, device, field, grantField, heading, invalidated,
   login, monitor, nav, navigate, operation, read, review, row, screenshot, search, setPassword, submitReview, origin,
 } from './ui'
 
@@ -90,16 +90,24 @@ async function finishGrant(page: Page, batch = false) {
   await explanation(page)
   await button(page, '下一步，核对授权').click()
   await review(page)
-  await expect(heading(page, batch ? '批量授权成功' : '授权详情')).toBeVisible()
+  if (batch) await expect(heading(page, '批量授权成功')).toBeVisible()
+  else await checkGrantDetail(page)
   return new URL(page.url()).pathname
 }
 
-async function transition(page: Page, path: string, label: string) {
+async function transition(page: Page, path: string, label: '暂停' | '恢复' | '撤销' | '停用角色' | '启用角色') {
   await page.goto(path)
   await button(page, label).click()
   await page.getByRole('dialog').getByLabel('变更事由').fill('例行复核并' + label)
   await review(page)
   await expect(page.getByRole('dialog')).toHaveCount(0)
+  if (label === '停用角色' || label === '启用角色') {
+    await expect(button(page, label === '停用角色' ? '启用角色' : '停用角色')).toBeVisible()
+    await expect(action(page, 'read')).toBeVisible()
+  } else {
+    const state = { 暂停: '已暂停', 恢复: '生效中', 撤销: '已撤销' } as const
+    await checkGrantDetail(page, state[label])
+  }
 }
 
 async function visible(page: Page, edit: boolean, count: number) {
@@ -279,6 +287,7 @@ test('RBAC 11.1 · 双会话、独立来源、撤权、到期、身份失效与�
     await visible(two, true, 2)
     await review(a)
     await expect(a.getByRole('dialog')).toHaveCount(0)
+    await checkGrantDetail(a, '已撤销')
     await a.goto(extra)
     await expect(reads).toContainText('无其他有效来源')
     await visible(two, false, 1)

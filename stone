@@ -1,48 +1,37 @@
 #!/bin/sh
-# Run the CLI shipped with the selected instance. Never start a service here.
+# Host entry point. The in-image /stone binary handles first-account creation.
 set -eu
-script=$(realpath "$0")
-root=$(dirname "$script")
-if [ "${DEPLOY_FILE+x}${DEPLOY_PROJECT+x}" ]; then
-  env_file=${DEPLOY_FILE:?请同时指定 DEPLOY_FILE 和 DEPLOY_PROJECT}
-  project=${DEPLOY_PROJECT:?请同时指定 DEPLOY_FILE 和 DEPLOY_PROJECT}
-  overlay=publish
-else
-  env_file=/dev/null
-  project=${DEV_PROJECT:-stone-links}
-  overlay=dev
-fi
-compose() {
-  docker compose --env-file "$env_file" -p "$project" \
-    -f "$root/compose.yaml" -f "$root/deploy/$overlay.yaml" "$@"
-}
+root=$(dirname "$(realpath "$0")")
+case "${1:-help}" in
+  help|-h|--help)
+    if [ "$#" -gt 1 ]; then echo '请运行 stone help 查看用法。' >&2; exit 2; fi
+    cat <<'HELP'
+Stone Links 运维工具
 
-running=$(compose ps -q --status running server </dev/null)
-container=${running%%[[:space:]]*}
-if [ -z "$container" ]; then
-  case "${1:-help}" in
-    help|-h|--help|version|--version)
-      # Read metadata from the local image without mounting the site's secrets.
-      image=$(compose config --images server | grep '^stone-links-server:')
-      exec docker run --rm --pull never --network none --read-only --entrypoint /stone "$image" "$@" ;;
-  esac
-  echo "项目 $project 的 server 服务未运行，请先启动并确认就绪。" >&2
-  exit 1
-fi
+  stone create admin    在服务就绪且没有用户时创建首位维护账号
+  stone recover admin   按确认的环境、账号和工单恢复维护账号密码
+  stone migrate         执行数据库迁移并同步权限目录
+  stone sync-catalog    单独同步权限目录和内置角色
+  stone cleanup         清理过期业务暂存数据
+  stone status          显示服务和维护账号状态
+  stone version         显示版本
+  stone help            显示帮助
 
-# Compose finds containers by project name. Compare the rendered server config
-# with the running instance before forwarding any input, including piped secrets.
-if [ "${1:-}" = create ]; then
-  expected=$(compose config --hash server </dev/null)
-  actual=$(docker inspect -f '{{index .Config.Labels "com.docker.compose.config-hash"}}' "$container" </dev/null)
-  if [ -z "$actual" ] || [ "$expected" != "server $actual" ]; then
-    echo "项目 $project 的运行配置与当前 Compose 配置不符，请核对项目名、配置文件及启动时使用的环境变量。" >&2
-    exit 1
-  fi
-fi
+默认使用本地开发项目。部署环境须同时指定 DEPLOY_FILE、DEPLOY_PROJECT。
+自动化创建使用 stone create admin --username 用户名 --name 姓名。
+恢复须指定 CONFIRM_ENV、ADMIN_ID、CONFIRM_ID 和 REASON。
+密码仅通过交互输入或受保护的标准输入传入。
+HELP
+    exit 0 ;;
+esac
 
-# Execute in the exact container checked above, even during a rolling restart.
-if [ -t 0 ]; then
-  exec docker exec -it "$container" /stone "$@"
+# Resolve paths from the caller before switching to the project directory.
+if [ -n "${DEPLOY_FILE+x}${DEPLOY_PROJECT+x}" ]; then
+  : "${DEPLOY_FILE:?请同时指定 DEPLOY_FILE 和 DEPLOY_PROJECT}"
+  : "${DEPLOY_PROJECT:?请同时指定 DEPLOY_FILE 和 DEPLOY_PROJECT}"
+  DEPLOY_FILE=$(realpath "$DEPLOY_FILE")
 fi
-exec docker exec -i "$container" /stone "$@"
+cd "$root"
+. ./tools/lib/common.sh
+. ./tools/lib/compose.sh
+. ./tools/ops/maintenance.sh

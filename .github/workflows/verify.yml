@@ -5,17 +5,20 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - name: Rebuild and verify
         run: make verify
         env:
           EVIDENCE_DIR: ${{ runner.temp }}/stone-verify
+      - name: Check delivery report
+        run: test -s "${{ runner.temp }}/stone-verify/report.json"
       - name: Retain sanitized results
         if: success()
         uses: actions/upload-artifact@v4
         with:
           name: verification
           path: ${{ runner.temp }}/stone-verify
+          if-no-files-found: error
           retention-days: 7

@@ -23,8 +23,8 @@ import (
 	in "stone-links/server/internal/modules/identity/port/inbound"
 )
 
-// Assembly is supplied by the chosen executable. No discovery or file loading
-// occurs here. An empty assembly is the complete general-purpose service.
+// Assembly holds the modules and providers supplied by the composition root.
+// The application never discovers modules from the environment or filesystem.
 type Assembly struct {
 	Modules   []Module
 	Providers []in.PrincipalProvider

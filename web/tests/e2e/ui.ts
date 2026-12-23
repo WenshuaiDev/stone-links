@@ -127,6 +127,15 @@ export async function state(username: string, version: number, authVersion: numb
   record('browser-versions', { actor: username, ...result.rows[0] })
 }
 
+// The heading renders before the grant, its effective sources and its audit.
+// Verify the committed data before navigating away from the administrator view.
+export async function checkGrantDetail(page: Page, state?: '已暂停' | '生效中' | '已撤销') {
+  await expect(heading(page, '授权详情')).toBeVisible()
+  if (state) await expect(page.getByText(state, { exact: true })).toBeVisible()
+  await expect(page.getByRole('region', { name: '其他有效来源' })).toContainText('核对时刻')
+  await expect(page.getByRole('region', { name: '审计事件' }).locator('[data-record-key]').first()).toBeVisible()
+}
+
 // Ordinary signup, role configuration and binding use the published UI. The
 // test explicitly names the requested actions, not a privileged role.
 export async function assignRole(page: Page, username: string, name: string, codes: string[]) {
@@ -139,6 +148,7 @@ export async function assignRole(page: Page, username: string, name: string, cod
   await field(page, '变更事由').fill('核验最小操作集')
   await review(page)
   await expect(page.getByText('功能权限已更新', { exact: true })).toBeVisible()
+  for (const code of codes) await expect(page.getByRole('checkbox', { name: code, exact: true })).toBeChecked()
   await page.goto('/system/grants/new')
   const user = page.getByRole('searchbox', { name: '搜索主体' })
   await user.fill(username)
@@ -160,7 +170,7 @@ export async function assignRole(page: Page, username: string, name: string, cod
   await field(page, '变更事由').fill('核验多角色绑定')
   await button(page, '下一步，核对授权').click()
   await review(page)
-  await expect(heading(page, '授权详情')).toBeVisible()
+  await checkGrantDetail(page)
   return new URL(page.url()).pathname
 }
 
@@ -215,12 +225,18 @@ export function monitor(pages: Page[], browser: Browser) {
   const errors: string[] = []
   const samples: { id: string; operation?: string; status: number; endpoint: string; actor: string }[] = []
   for (const [index, page] of pages.entries()) {
-    page.on('pageerror', () => { errors.push('uncaught') })
+    const observedError = (kind: 'uncaught' | 'render', text: string) => {
+      errors.push(kind)
+      const category = ['access control checks', 'Load failed', 'AbortError', 'ReferenceError', 'Cannot read properties',
+        'undefined is not an object', 'not a function', 'TypeError'].find(label => text.includes(label))
+      record('browser-errors', { tab: index, kind, category: category ?? 'other' })
+    }
+    page.on('pageerror', error => observedError('uncaught', error.message))
     // React catches render exceptions at route boundaries and logs them instead
     // of raising a pageerror. Keep the category only, never the console text.
     page.on('console', message => {
       if (message.type() !== 'error') return
-      if (/TypeError|ReferenceError|Cannot read properties|undefined is not an object/.test(message.text())) errors.push('render')
+      if (/TypeError|ReferenceError|Cannot read properties|undefined is not an object/.test(message.text())) observedError('render', message.text())
       if (/Content Security Policy|Content-Security-Policy/i.test(message.text())) record('browser-csp', { tab: index, inline: /inline/i.test(message.text()), eval: /eval/i.test(message.text()) })
     })
     page.on('response', res => {

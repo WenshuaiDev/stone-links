@@ -17,8 +17,8 @@ export type Extension = Readonly<{
   editors?: Readonly<Record<string, { type: ParameterType; Component: ComponentType<ScopeEditorProps> }>>
 }>
 
-// A deployment may replace the composition root. Nothing in the catalog is
-// interpreted as a component path. Resolve all keys before creating routes.
+// Register the product modules from main.tsx before creating any routes.
+// Nothing in the catalog is interpreted as a component path.
 let installed: readonly Extension[] = []
 let started = false
 export function register(modules: readonly Extension[]) {

@@ -1,0 +1,33 @@
+services:
+  server:
+    environment: &local
+      STONE_ENV: development
+      SITE_ORIGIN: http://127.0.0.1:${WEB_PORT:-5173}
+      LOCAL_HTTP: "true"
+      TRUSTED_PROXY: ""
+  migrate:
+    environment: *local
+  catalog:
+    environment: *local
+  web:
+    image: stone-links-tools:${STONE_TAG:-local}
+    build:
+      target: tools
+    command: [pnpm, run, dev]
+    ports: ["127.0.0.1:${WEB_PORT:-5173}:5173"]
+    volumes: !override
+      - ./web/src:/workspace/web/src:ro
+      - ./web/public:/workspace/web/public:ro
+      - ./web/vite.config.ts:/workspace/web/vite.config.ts:ro
+      - ./web/index.html:/workspace/web/index.html:ro
+      - ./web/tsconfig.json:/workspace/web/tsconfig.json:ro
+
+volumes:
+  pgdata: &project-data
+    labels:
+      io.stone-links.mode: development
+  database-secrets: *project-data
+  app-secrets: *project-data
+  owner-secrets: *project-data
+  catalog-secrets: *project-data
+  tls: *project-data

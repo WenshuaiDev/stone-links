@@ -1,4 +1,4 @@
-//go:build integration && deviceintegration
+//go:build integration
 
 package integration
 

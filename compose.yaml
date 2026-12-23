@@ -1,4 +1,4 @@
-# Production topology. Publish only the TLS listener via deploy/publish.yaml.
+# Production topology. Publish only the TLS listener via deploy/compose/production.yaml.
 x-runtime: &runtime
   STONE_ENV: ${STONE_ENV:-production}
   SITE_ID: ${SITE_ID:-admin}
@@ -36,7 +36,7 @@ services:
     volumes:
       - pgdata:/var/lib/postgresql/data
       - database-secrets:/run/db:ro
-      - ./deploy/init-db.sh:/docker-entrypoint-initdb.d/01-app.sh:ro
+      - ./deploy/postgres/init-db.sh:/docker-entrypoint-initdb.d/01-app.sh:ro
     networks: [data]
     healthcheck:
       test: [CMD-SHELL, 'pg_isready -h 127.0.0.1 -U postgres -d "$$POSTGRES_DB"']
@@ -57,9 +57,8 @@ services:
     image: stone-links-server:${STONE_TAG:-local}
     build:
       context: .
-      dockerfile: deploy/server.Dockerfile
+      dockerfile: deploy/docker/server.Dockerfile
       args:
-        STONE_ENTRY: ${STONE_ENTRY:-main}
         STONE_VERSION: ${STONE_TAG:-local}
     environment: *runtime
     read_only: true
@@ -89,9 +88,8 @@ services:
     image: stone-links-web:${STONE_TAG:-local}
     build:
       context: .
-      dockerfile: deploy/web.Dockerfile
+      dockerfile: deploy/docker/web.Dockerfile
       args:
-        STONE_ENTRY: ${STONE_ENTRY:-main}
         VITE_SITE_NAME: ${VITE_SITE_NAME:-}
         VITE_SITE_TITLE: ${VITE_SITE_TITLE:-}
         VITE_SITE_ICON: ${VITE_SITE_ICON:-}
@@ -106,9 +104,11 @@ networks:
     internal: true
   front:
 volumes:
-  pgdata:
-  database-secrets:
-  app-secrets:
-  owner-secrets:
-  catalog-secrets:
-  tls:
+  pgdata: &project-data
+    labels:
+      io.stone-links.mode: production
+  database-secrets: *project-data
+  app-secrets: *project-data
+  owner-secrets: *project-data
+  catalog-secrets: *project-data
+  tls: *project-data

@@ -41,17 +41,29 @@ func testDelivery(ctx context.Context, assembly app.Assembly) error {
 	defer pool.Close()
 	client := cache.Open(cfg.Redis, cfg.RedisPool, cfg.Cache)
 	defer client.Close()
-	m := assembly.Modules[0]
+	// The worker uses the server's complete catalog. Only the sample modules
+	// participate in this task, regardless of the product registration order.
+	var samples []app.Module
+	var extensions []in.Extension
+	for _, module := range assembly.Modules {
+		extensions = append(extensions, module.Manifest)
+		switch module.Manifest.Definition.Module {
+		case "sample_a", "sample_b":
+			samples = append(samples, module)
+		}
+	}
+	if len(samples) == 0 {
+		return errors.New("missing delivery fixtures")
+	}
 	options := identity.Config{
-		Extensions: []in.Extension{m.Manifest}, Providers: assembly.Providers, Site: cfg.Site, Env: cfg.Env, DigestKey: cfg.Digest, DenyList: cfg.Deny,
+		Extensions: extensions, Providers: assembly.Providers, Site: cfg.Site, Env: cfg.Env, DigestKey: cfg.Digest, DenyList: cfg.Deny,
 		IdleTTL: cfg.Idle, AbsoluteTTL: cfg.Absolute, TokenTTL: cfg.Token, IPWindow: cfg.IPWindow, FailureWindow: cfg.FailureWindow,
 		IPLimit: cfg.IPLimit, FailureLimit: cfg.FailureLimit, HashConcurrency: cfg.HashConcurrency, HashTimeout: cfg.Hash, RedisTimeout: cfg.Cache, LockTimeout: cfg.Lock,
 	}
-	switching := len(assembly.Modules) == 2
+	switching := len(samples) == 2
 	username := "viewer003"
 	if switching {
 		username = "viewer001"
-		options.Extensions = append(options.Extensions, assembly.Modules[1].Manifest)
 	}
 	s, err := identity.New(db, client, options, logging.New(cfg.LogLevel))
 	if err != nil {
@@ -92,15 +104,14 @@ func testDelivery(ctx context.Context, assembly app.Assembly) error {
 	actor := in.UserSubject(principal.User.ID)
 	if switching {
 		next := func() (in.Service, error) {
-			for _, unit := range assembly.Modules {
-				if unit.Manifest.Definition.Module == "sample_b" {
-					options.Extensions = []in.Extension{unit.Manifest}
-				}
-			}
+			options.Extensions = slices.DeleteFunc(slices.Clone(extensions), func(ext in.Extension) bool {
+				return ext.Definition.Module == "sample_a"
+			})
 			return identity.New(db, client, options, logging.New(cfg.LogLevel))
 		}
-		return checkUpgrade(ctx, assembly, s, next, principal, signal, wait)
+		return checkUpgrade(ctx, samples, s, next, principal, signal, wait)
 	}
+	m := samples[0]
 	name := "List"
 	if m.Manifest.Definition.Module == "sample_a" {
 		name = "Export"
@@ -244,11 +255,11 @@ func testDelivery(ctx context.Context, assembly app.Assembly) error {
 // Each resumes through the new authorizer, with its original identity and cap.
 type activeCatalog struct{ in.Authorizer }
 
-func checkUpgrade(ctx context.Context, assembly app.Assembly, prior in.Service, load func() (in.Service, error), principal in.Principal, signal, wait func(string) error) error {
+func checkUpgrade(ctx context.Context, samples []app.Module, prior in.Service, load func() (in.Service, error), principal in.Principal, signal, wait func(string) error) error {
 	auth := &activeCatalog{prior}
 	owner := in.UserSubject(principal.User.ID)
 	tasks := map[string]*delivery.Task{}
-	for _, unit := range assembly.Modules {
+	for _, unit := range samples {
 		method := unit.Service.Methods().ByName("List")
 		input, e := protoregistry.GlobalTypes.FindMessageByName(method.Input().FullName())
 		if e != nil {

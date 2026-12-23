@@ -5,8 +5,6 @@
 !web/**
 !deploy/
 !deploy/**
-!tools/
-!tools/**
 **/node_modules
 **/.env*
 **/*.key

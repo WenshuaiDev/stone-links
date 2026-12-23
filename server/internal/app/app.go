@@ -21,10 +21,6 @@ import (
 	"stone-links/server/internal/platform/logging"
 )
 
-// DefaultAssembly selects the same modules for the service, its maintenance
-// commands and the separate first-account executable.
-func DefaultAssembly() Assembly { return Assembly{} }
-
 func RunWith(ctx context.Context, command string, assembly Assembly) error {
 	return run(ctx, command, assembly, nil)
 }

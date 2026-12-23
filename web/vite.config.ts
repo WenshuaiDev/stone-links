@@ -3,18 +3,9 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'vite'
 
-const entry = process.env.STONE_ENTRY || 'main'
-if (!/^[a-z][a-z0-9_]*$/.test(entry)) throw new Error('入口名称无效')
-
 export default defineConfig({
   resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
-  plugins: [react(), tailwindcss(), {
-    name: 'assembly-entry',
-    transformIndexHtml: {
-      order: 'pre',
-      handler: html => html.replace('/src/main.tsx', '/src/' + entry + '.tsx'),
-    },
-  }],
+  plugins: [react(), tailwindcss()],
   build: {
     rollupOptions: {
       output: {

@@ -20,9 +20,10 @@ import (
 )
 
 var selected []support.Module
+var product = build.Selected
 
 func assemble() (app.Assembly, error) {
-	assembly := build.Selected()
+	assembly := product()
 	for _, unit := range selected {
 		handlers := map[string]app.Handler{}
 		for rpc, h := range unit.Methods {

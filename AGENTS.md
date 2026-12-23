@@ -10,6 +10,9 @@
 
 - 在本机先读 /Users/hijacker/Work/AGENTS.md。所有中间文件放入同一份日期前缀的任务临时目录。
 - 技术栈为 Go、Kratos v3、GORM、Goose、PostgreSQL、Redis、React、TypeScript、Vite 和 pnpm。接口只改 api 下的 Proto，通过 make generate 更新双端。不得手改生成文件。
-- 在根目录用 Docker 执行 make dev、make status 和 make down。改动后先跑相关的 make test、make test-integration 或 make test-contract，发布前运行 make verify。详见 README。
+- Stone Links 有一套正式入口，所有业务模块由 server/internal/assembly/assembly.go 和 web/src/main.tsx 注册。开发、测试和发布使用相同的正式功能，示例与退役演练仅在隔离测试中构建。
+- 在根目录用 Docker 执行 make dev、make status、make logs 和 make down。首次空库用 ./stone create admin，维护操作见 ./stone help。make 或 make help 显示工程命令。开发命令禁止操作正式环境。
+- 工程脚本归 tools，容器配置归 deploy，跨服务用例归 tests，语言专属测试归 server/tests 和 web/tests。复用公共环境与调度，禁止按业务模块复制整套工程流程。
+- 修改后运行 make check 和相关的 make test-integration、make test-contract、make test-e2e 等专项测试。发布前运行 make verify。详见 README 和 docs/testing/README.md。
 - 不提交 .env、密钥、口令、令牌或含敏感值的测试附件。正式部署和恢复由具备部署权限的维护人员执行。后台管理员负责账号交付，项目联系人见工作区系统台账。
 - 分支按 /Users/hijacker/Work/Develop/docs/2026-12-02-Git分支命名规范.md 命名，禁止 codex/ 前缀。跨模块、权限和迁移变更由主智能体按 multi-agent-delivery 技能分工，完成后交未参与实施的验收者独立复核。
