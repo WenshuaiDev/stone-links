@@ -490,7 +490,7 @@ func (v *view) countEffective(roles []d.Role) error {
 	if len(byID) == 0 {
 		return nil
 	}
-	_, e := v.effective(out.GrantQuery{RoleIDs: slices.Sorted(maps.Keys(byID))}, false, func(g d.GrantRecord) {
+	_, e := v.effective(out.GrantQuery{CountRoles: byID}, false, func(g d.GrantRecord) {
 		byID[g.Role.ID].EffectiveGrantCount++
 	})
 	return e

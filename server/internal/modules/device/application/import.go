@@ -31,13 +31,48 @@ func (s *Service) GetImportTemplate(context.Context, in.View, in.Plan, proto.Mes
 	return &pb.GetImportTemplateResponse{Workbook: book("设备导入模板.xlsx", data)}, nil
 }
 func fileProfile(r *workbook.Row) d.Profile {
-	return d.Profile{Code: r.Cells[0], Name: r.Cells[1], TypeName: r.Cells[2], Manufacturer: r.Cells[3], Model: r.Cells[4], SerialNumber: r.Cells[5], Remark: r.Cells[6]}
+	return d.Profile{Code: r.Cells[0], Name: r.Cells[1], Manufacturer: r.Cells[4], SerialNumber: r.Cells[6], Remark: r.Cells[7]}
 }
+func resolveRow(db pg.Store, row *workbook.Row, cache map[[4]string]pg.Option) (pg.Option, error) {
+	path, err := pathQuery(strings.TrimSpace(row.Cells[2]))
+	if err != nil {
+		return pg.Option{}, invalid("typePath")
+	}
+	code, ok := d.Text(row.Cells[3], false, 64)
+	if !ok {
+		return pg.Option{}, invalid("modelCode")
+	}
+	maker, ok := d.Text(row.Cells[4], false, 128)
+	if !ok {
+		return pg.Option{}, invalid("manufacturer")
+	}
+	vendor, ok := d.Text(row.Cells[5], false, 100)
+	if !ok {
+		return pg.Option{}, invalid("vendorModel")
+	}
+	if code == "" && vendor != "" && maker == "" {
+		return pg.Option{}, invalid("manufacturer")
+	}
+	if code == "" && vendor == "" && path == "" {
+		return pg.Option{}, invalid("typePath")
+	}
+	key := [4]string{path, code, maker, vendor}
+	if val, ok := cache[key]; ok {
+		return val, nil
+	}
+	val, err := db.ResolveFile(path, code, maker, vendor)
+	if err == nil && cache != nil {
+		cache[key] = val
+	}
+	return val, err
+}
+
 func preflight(db pg.Store, rows []workbook.Row) (*batch, *pb.Counts, error) {
 	b := &batch{ID: uuid.NewString(), Kind: "IMPORT", Reserved: map[string]bool{}}
 	counts := &pb.Counts{}
 	codes := map[string]int{}
 	pairs := map[string]int{}
+	cache := map[[4]string]pg.Option{}
 	var uniqueCodes []string
 	var profiles []d.Profile
 	for i := range rows {
@@ -58,7 +93,22 @@ func preflight(db pg.Store, rows []workbook.Row) (*batch, *pb.Counts, error) {
 				uniqueCodes = append(uniqueCodes, code)
 			}
 		}
-		if k := it.Profile.DuplicateKey(); k != "" && !strings.ContainsRune(k, 0) {
+		if it.Result == ready {
+			o, err := resolveRow(db, row, cache)
+			if err != nil {
+				var issue *in.Error
+				if !errors.As(err, &issue) {
+					return nil, nil, err
+				}
+				it.Result, it.Field, it.Reason = failed, issue.Field, issue.Reason
+				if issue.DetailCode != "" {
+					it.Reason = issue.DetailCode
+				}
+			} else {
+				mergeCatalog(&it.Profile, o)
+			}
+		}
+		if k := it.Profile.DuplicateKey(); it.Result == ready && k != "" && !strings.ContainsRune(k, 0) {
 			pairs[k]++
 			profiles = append(profiles, it.Profile)
 		}
@@ -116,7 +166,7 @@ func importRows(db pg.Store, p in.Plan, b *batch, problem string, page page) ([]
 			continue
 		}
 		r := present(x)
-		r.Input = input(fileProfile(x.FileRow))
+
 		rows = append(rows, r)
 		if x.Result == duplicate {
 			profiles = append(profiles, x.Profile)

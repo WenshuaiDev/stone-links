@@ -1,0 +1,11 @@
+check	60
+test-integration	153
+build	81
+test-contract	102
+test-e2e	982
+operations	71
+extensions	168
+coexistence	36
+third-role	53
+test-performance	1298
+release	16

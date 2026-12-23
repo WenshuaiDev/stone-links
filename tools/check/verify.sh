@@ -61,6 +61,8 @@ report() {
 }
 if report missing >"$EVIDENCE_DIR/omission.txt" 2>&1; then fail '遗漏接口未被拦截'; fi
 grep -q 'deliberately missing GetMe' "$EVIDENCE_DIR/omission.txt"
+if report missing-device >"$EVIDENCE_DIR/device-omission.txt" 2>&1; then fail '遗漏设备回执未被拦截'; fi
+grep -q 'generated success GetMaterialOperation' "$EVIDENCE_DIR/device-omission.txt"
 report
 cd "$root"
 rm -rf "$EVIDENCE_DIR/source"

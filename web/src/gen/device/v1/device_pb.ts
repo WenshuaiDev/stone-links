@@ -4,6 +4,12 @@
 
 import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import { enumDesc, fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
+import type { BatchPreview, BatchResult, DeviceDetail, DeviceFilter, DeviceInput, DeviceLabel, DevicePatch, DeviceRow, DeviceStatus, EffectiveType, Event, ExportJob, GroupLabel, GroupRow, ItemResult, ModelSummary, ModelTarget, Preview, Receipt, Selection, Target, TypeTarget, Workbook } from "./shared_pb";
+import { file_device_v1_shared } from "./shared_pb";
+import type { BeginTypeSplitRequestSchema, BeginTypeSplitResponseSchema, ClassifyDeviceModelsRequestSchema, ClassifyDeviceModelsResponseSchema, CorrectModelIdentityRequestSchema, CorrectModelIdentityResponseSchema, CreateDeviceModelRequestSchema, CreateDeviceModelResponseSchema, CreateDeviceTypeRequestSchema, CreateDeviceTypeResponseSchema, DeleteDeviceModelRequestSchema, DeleteDeviceModelResponseSchema, DeleteDeviceTypeRequestSchema, DeleteDeviceTypeResponseSchema, DisableDeviceModelsRequestSchema, DisableDeviceModelsResponseSchema, DisableDeviceTypeRequestSchema, DisableDeviceTypeResponseSchema, EnableDeviceModelsRequestSchema, EnableDeviceModelsResponseSchema, EnableDeviceTypeRequestSchema, EnableDeviceTypeResponseSchema, GetDeviceModelRequestSchema, GetDeviceModelResponseSchema, GetDeviceTypeRequestSchema, GetDeviceTypeResponseSchema, GetModelOperationRequestSchema, GetModelOperationResponseSchema, GetTypeOperationRequestSchema, GetTypeOperationResponseSchema, ListDeviceModelsRequestSchema, ListDeviceModelsResponseSchema, ListDeviceTypesRequestSchema, ListDeviceTypesResponseSchema, ListModelEventsRequestSchema, ListModelEventsResponseSchema, ListTypeEventsRequestSchema, ListTypeEventsResponseSchema, MoveDeviceTypeRequestSchema, MoveDeviceTypeResponseSchema, PreviewModelClassificationRequestSchema, PreviewModelClassificationResponseSchema, PreviewModelCorrectionRequestSchema, PreviewModelCorrectionResponseSchema, PreviewModelCreationRequestSchema, PreviewModelCreationResponseSchema, PreviewModelDeletionRequestSchema, PreviewModelDeletionResponseSchema, PreviewModelDisableRequestSchema, PreviewModelDisableResponseSchema, PreviewModelEnableRequestSchema, PreviewModelEnableResponseSchema, PreviewModelUpdateRequestSchema, PreviewModelUpdateResponseSchema, PreviewTypeDeletionRequestSchema, PreviewTypeDeletionResponseSchema, PreviewTypeDisableRequestSchema, PreviewTypeDisableResponseSchema, PreviewTypeEnableRequestSchema, PreviewTypeEnableResponseSchema, PreviewTypeMoveRequestSchema, PreviewTypeMoveResponseSchema, PreviewTypeSplitRequestSchema, PreviewTypeSplitResponseSchema, PreviewTypeUpdateRequestSchema, PreviewTypeUpdateResponseSchema, PutTypeSplitPartRequestSchema, PutTypeSplitPartResponseSchema, SplitDeviceTypeRequestSchema, SplitDeviceTypeResponseSchema, UpdateDeviceModelRequestSchema, UpdateDeviceModelResponseSchema, UpdateDeviceTypeRequestSchema, UpdateDeviceTypeResponseSchema } from "./catalog_pb";
+import { file_device_v1_catalog } from "./catalog_pb";
+import type { BeginMaterialUploadRequestSchema, BeginMaterialUploadResponseSchema, CancelMaterialUploadRequestSchema, CancelMaterialUploadResponseSchema, DeleteModelMaterialRequestSchema, DeleteModelMaterialResponseSchema, GetMaterialOperationRequestSchema, GetMaterialOperationResponseSchema, GetMaterialUploadRequestSchema, GetMaterialUploadResponseSchema, ListDeletableMaterialsRequestSchema, ListDeletableMaterialsResponseSchema, ListDownloadMaterialsRequestSchema, ListDownloadMaterialsResponseSchema, ListManagedMaterialsRequestSchema, ListManagedMaterialsResponseSchema, ListMaterialVersionsRequestSchema, ListMaterialVersionsResponseSchema, ListPreviewMaterialsRequestSchema, ListPreviewMaterialsResponseSchema, ListVersionedMaterialsRequestSchema, ListVersionedMaterialsResponseSchema, PrepareMaterialUploadRequestSchema, PrepareMaterialUploadResponseSchema, PreviewMaterialChangeRequestSchema, PreviewMaterialChangeResponseSchema, PreviewMaterialDeletionRequestSchema, PreviewMaterialDeletionResponseSchema, PutMaterialPartRequestSchema, PutMaterialPartResponseSchema, ReadMaterialPartRequestSchema, ReadMaterialPartResponseSchema, ReadMaterialPreviewRequestSchema, ReadMaterialPreviewResponseSchema, SaveModelMaterialRequestSchema, SaveModelMaterialResponseSchema, SetModelCoverRequestSchema, SetModelCoverResponseSchema, StartMaterialDownloadRequestSchema, StartMaterialDownloadResponseSchema, StartMaterialPreviewRequestSchema, StartMaterialPreviewResponseSchema } from "./material_pb";
+import { file_device_v1_material } from "./material_pb";
 import { file_google_api_annotations } from "../../google/api/annotations_pb";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
 import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
@@ -13,1025 +19,7 @@ import type { Message, UnknownEnum } from "@bufbuild/protobuf";
  * Describes the file device/v1/device.proto.
  */
 export const file_device_v1_device: GenFile = /*@__PURE__*/
-  fileDesc("ChZkZXZpY2UvdjEvZGV2aWNlLnByb3RvEglkZXZpY2UudjEi8AEKC0RldmljZUlucHV0EhgKC2RldmljZV9jb2RlGAEgASgJSACIAQESDAoEbmFtZRgCIAEoCRIRCgl0eXBlX25hbWUYAyABKAkSGQoMbWFudWZhY3R1cmVyGAQgASgJSAGIAQESEgoFbW9kZWwYBSABKAlIAogBARIaCg1zZXJpYWxfbnVtYmVyGAYgASgJSAOIAQESEwoGcmVtYXJrGAcgASgJSASIAQFCDgoMX2RldmljZV9jb2RlQg8KDV9tYW51ZmFjdHVyZXJCCAoGX21vZGVsQhAKDl9zZXJpYWxfbnVtYmVyQgkKB19yZW1hcmsiqwMKDERldmljZUZpbHRlchIUCgdrZXl3b3JkGAEgASgJSACIAQESKQoIc3RhdHVzZXMYAiADKA4yFy5kZXZpY2UudjEuRGV2aWNlU3RhdHVzEhIKCnR5cGVfbmFtZXMYAyADKAkSFQoNbWFudWZhY3R1cmVycxgEIAMoCRIOCgZtb2RlbHMYBSADKAkSEQoJZ3JvdXBfaWRzGAYgAygJEhYKCXVuZ3JvdXBlZBgHIAEoCEgBiAEBEjUKDGNyZWF0ZWRfZnJvbRgIIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBIAogBARI2Cg1jcmVhdGVkX3VudGlsGAkgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEgDiAEBEhQKB3NvcnRfYnkYCiABKAlIBIgBARIXCgpkZXNjZW5kaW5nGAsgASgISAWIAQFCCgoIX2tleXdvcmRCDAoKX3VuZ3JvdXBlZEIPCg1fY3JlYXRlZF9mcm9tQhAKDl9jcmVhdGVkX3VudGlsQgoKCF9zb3J0X2J5Qg0KC19kZXNjZW5kaW5nIiwKCkdyb3VwTGFiZWwSEAoIZ3JvdXBfaWQYASABKAkSDAoEbmFtZRgCIAEoCSIpCgVBY3RvchIKCgJpZBgBIAEoCRIUCgxkaXNwbGF5X25hbWUYAiABKAkihgMKCURldmljZVJvdxIRCglkZXZpY2VfaWQYASABKAkSEwoLZGV2aWNlX2NvZGUYAiABKAkSDAoEbmFtZRgDIAEoCRIRCgl0eXBlX25hbWUYBCABKAkSFAoMbWFudWZhY3R1cmVyGAUgASgJEg0KBW1vZGVsGAYgASgJEhUKDXNlcmlhbF9udW1iZXIYByABKAkSJwoGc3RhdHVzGAggASgOMhcuZGV2aWNlLnYxLkRldmljZVN0YXR1cxIlCgZncm91cHMYCSADKAsyFS5kZXZpY2UudjEuR3JvdXBMYWJlbBIPCgd2ZXJzaW9uGAogASgDEhoKEm1lbWJlcnNoaXBfdmVyc2lvbhgLIAEoAxIuCgpjcmVhdGVkX2F0GAwgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIuCgp1cGRhdGVkX2F0GA0gASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIXCg9hbGxvd2VkX2FjdGlvbnMYDiADKAkiuwMKDERldmljZURldGFpbBIkCgZkZXZpY2UYASABKAsyFC5kZXZpY2UudjEuRGV2aWNlUm93Eg4KBnJlbWFyaxgCIAEoCRIkCgpjcmVhdGVkX2J5GAMgASgLMhAuZGV2aWNlLnYxLkFjdG9yEiQKCnVwZGF0ZWRfYnkYBCABKAsyEC5kZXZpY2UudjEuQWN0b3ISOQoQZmlyc3RfZW5hYmxlZF9hdBgFIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBIAIgBARIzCgpyZXRpcmVkX2F0GAYgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEgBiAEBEikKCnJldGlyZWRfYnkYByABKAsyEC5kZXZpY2UudjEuQWN0b3JIAogBARIaCg1yZXRpcmVfcmVhc29uGAggASgJSAOIAQESLQoOcmV0aXJlZF9ncm91cHMYCSADKAsyFS5kZXZpY2UudjEuR3JvdXBMYWJlbEITChFfZmlyc3RfZW5hYmxlZF9hdEINCgtfcmV0aXJlZF9hdEINCgtfcmV0aXJlZF9ieUIQCg5fcmV0aXJlX3JlYXNvbiKQAgoIR3JvdXBSb3cSEAoIZ3JvdXBfaWQYASABKAkSDAoEbmFtZRgCIAEoCRITCgtkZXNjcmlwdGlvbhgDIAEoCRIPCgd2ZXJzaW9uGAQgASgDEhcKD21lbWJlcl9yZXZpc2lvbhgFIAEoAxIaCg12aXNpYmxlX2NvdW50GAYgASgDSACIAQESLgoKY3JlYXRlZF9hdBgHIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLgoKdXBkYXRlZF9hdBgIIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASFwoPYWxsb3dlZF9hY3Rpb25zGAkgAygJQhAKDl92aXNpYmxlX2NvdW50IloKBlRhcmdldBIRCglkZXZpY2VfaWQYASABKAkSGAoQZXhwZWN0ZWRfdmVyc2lvbhgCIAEoAxIjChtleHBlY3RlZF9tZW1iZXJzaGlwX3ZlcnNpb24YAyABKAMiOgoKRGlmZmVyZW5jZRINCgVmaWVsZBgBIAEoCRIOCgZiZWZvcmUYAiABKAkSDQoFYWZ0ZXIYAyABKAki/QIKBUV2ZW50EhAKCGV2ZW50X2lkGAEgASgJEhIKCmV2ZW50X3R5cGUYAiABKAkSLwoLb2NjdXJyZWRfYXQYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEh8KBWFjdG9yGAQgASgLMhAuZGV2aWNlLnYxLkFjdG9yEg4KBnNvdXJjZRgFIAEoCRIOCgZyZWFzb24YBiABKAkSJgoHY2hhbmdlcxgHIAMoCzIVLmRldmljZS52MS5EaWZmZXJlbmNlEikKBWdyb3VwGAggASgLMhUuZGV2aWNlLnYxLkdyb3VwTGFiZWxIAIgBARISCgpyZXF1ZXN0X2lkGAkgASgJEhUKCGJhdGNoX2lkGAogASgJSAGIAQESFAoMb3BlcmF0aW9uX2lkGAsgASgJEg8KB3ZlcnNpb24YDCABKAMSFAoHaXRlbV9pZBgNIAEoCUgCiAEBQggKBl9ncm91cEILCglfYmF0Y2hfaWRCCgoIX2l0ZW1faWQikAIKB1JlY2VpcHQSFAoMb3BlcmF0aW9uX2lkGAEgASgJEg8KB291dGNvbWUYAiABKAkSEgoKcmVxdWVzdF9pZBgDIAEoCRIWCgl0YXJnZXRfaWQYBCABKAlIAIgBARIUCgd2ZXJzaW9uGAUgASgDSAGIAQESFQoIYmF0Y2hfaWQYBiABKAlIAogBARIYCgtyZWFzb25fY29kZRgHIAEoCUgDiAEBEh4KEWNsaWVudF9yZXF1ZXN0X2lkGAggASgJSASIAQFCDAoKX3RhcmdldF9pZEIKCghfdmVyc2lvbkILCglfYmF0Y2hfaWRCDgoMX3JlYXNvbl9jb2RlQhQKEl9jbGllbnRfcmVxdWVzdF9pZCKhAQoGQ291bnRzEg0KBXRvdGFsGAEgASgFEg0KBXJlYWR5GAIgASgFEhEKCWR1cGxpY2F0ZRgDIAEoBRIPCgdzdWNjZXNzGAQgASgFEg4KBmZhaWxlZBgFIAEoBRIPCgdza2lwcGVkGAYgASgFEg8KB3Vua25vd24YByABKAUSDwoHcGVuZGluZxgIIAEoBRISCgpwcm9jZXNzaW5nGAkgASgFIsIFCgpJdGVtUmVzdWx0Eg8KB2l0ZW1faWQYASABKAkSEAoIcG9zaXRpb24YAiABKAUSFwoKcm93X251bWJlchgDIAEoBUgAiAEBEhYKCWRldmljZV9pZBgEIAEoCUgBiAEBEhgKC2RldmljZV9jb2RlGAUgASgJSAKIAQESDgoGcmVzdWx0GAYgASgJEhgKC3JlYXNvbl9jb2RlGAcgASgJSAOIAQESEgoFZmllbGQYCCABKAlIBIgBARIUCgdtZXNzYWdlGAkgASgJSAWIAQESFwoKcmVxdWVzdF9pZBgKIAEoCUgGiAEBEhQKB3ZlcnNpb24YCyABKANIB4gBARIfChJtZW1iZXJzaGlwX3ZlcnNpb24YDCABKANICIgBARIsCgZzdGF0dXMYDSABKA4yFy5kZXZpY2UudjEuRGV2aWNlU3RhdHVzSAmIAQESKgoFaW5wdXQYDiABKAsyFi5kZXZpY2UudjEuRGV2aWNlSW5wdXRICogBARIVCg1tYXRjaGluZ19yb3dzGA8gAygFEicKB21hdGNoZXMYECADKAsyFi5kZXZpY2UudjEuRGV2aWNlTGFiZWwSGAoQYWZmZWN0ZWRfYWN0aW9ucxgRIAMoCRIRCgRuYW1lGBIgASgJSAuIAQESLAoHY3VycmVudBgTIAEoCzIWLmRldmljZS52MS5EZXZpY2VMYWJlbEgMiAEBQg0KC19yb3dfbnVtYmVyQgwKCl9kZXZpY2VfaWRCDgoMX2RldmljZV9jb2RlQg4KDF9yZWFzb25fY29kZUIICgZfZmllbGRCCgoIX21lc3NhZ2VCDQoLX3JlcXVlc3RfaWRCCgoIX3ZlcnNpb25CFQoTX21lbWJlcnNoaXBfdmVyc2lvbkIJCgdfc3RhdHVzQggKBl9pbnB1dEIHCgVfbmFtZUIKCghfY3VycmVudCJwCgtEZXZpY2VMYWJlbBIRCglkZXZpY2VfaWQYASABKAkSEwoLZGV2aWNlX2NvZGUYAiABKAkSDAoEbmFtZRgDIAEoCRIPCgd2ZXJzaW9uGAQgASgDEhoKEm1lbWJlcnNoaXBfdmVyc2lvbhgFIAEoAyLNAgoHUHJldmlldxIVCg1wcmV2aWV3X3Rva2VuGAEgASgJEi4KCmV4cGlyZXNfYXQYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEg8KB3N1bW1hcnkYAyABKAkSJAoFaXRlbXMYBCADKAsyFS5kZXZpY2UudjEuSXRlbVJlc3VsdBIQCgh3YXJuaW5ncxgFIAMoCRIqCgVpbnB1dBgGIAEoCzIWLmRldmljZS52MS5EZXZpY2VJbnB1dEgAiAEBEiYKB2NoYW5nZXMYByADKAsyFS5kZXZpY2UudjEuRGlmZmVyZW5jZRIRCglkdXBsaWNhdGUYCCABKAgSJwoHbWF0Y2hlcxgJIAMoCzIWLmRldmljZS52MS5EZXZpY2VMYWJlbBIYChBhZmZlY3RlZF9hY3Rpb25zGAogAygJQggKBl9pbnB1dCKqAgoMQmF0Y2hQcmV2aWV3EhAKCGJhdGNoX2lkGAEgASgJEhUKDXByZXZpZXdfdG9rZW4YAiABKAkSLgoKZXhwaXJlc19hdBgDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASIQoGY291bnRzGAQgASgLMhEuZGV2aWNlLnYxLkNvdW50cxIkCgVpdGVtcxgFIAMoCzIVLmRldmljZS52MS5JdGVtUmVzdWx0Eg8KB3N1bW1hcnkYBiABKAkSEAoId2FybmluZ3MYByADKAkSKQoFZ3JvdXAYCCABKAsyFS5kZXZpY2UudjEuR3JvdXBMYWJlbEgAiAEBEhQKB2pvaW5pbmcYCSABKAhIAYgBAUIICgZfZ3JvdXBCCgoIX2pvaW5pbmcijQIKC0JhdGNoUmVzdWx0EhAKCGJhdGNoX2lkGAEgASgJEhQKDG9wZXJhdGlvbl9pZBgCIAEoCRIOCgZzdGF0dXMYAyABKAkSIQoGY291bnRzGAQgASgLMhEuZGV2aWNlLnYxLkNvdW50cxIkCgVpdGVtcxgFIAMoCzIVLmRldmljZS52MS5JdGVtUmVzdWx0EhkKDGNvbnRpbnVhdGlvbhgGIAEoCUgAiAEBEgwKBHBhZ2UYByABKAUSEQoJcGFnZV9zaXplGAggASgFEhQKB21lc3NhZ2UYCSABKAlIAYgBARIOCgZhY3Rpb24YCiABKAlCDwoNX2NvbnRpbnVhdGlvbkIKCghfbWVzc2FnZSJJCghXb3JrYm9vaxIRCglmaWxlX25hbWUYASABKAkSEgoKbWVkaWFfdHlwZRgCIAEoCRIWCg5jb250ZW50X2Jhc2U2NBgDIAEoCSIfCglTZWxlY3Rpb24SEgoKZGV2aWNlX2lkcxgBIAMoCSLSAQoJRXhwb3J0Sm9iEhEKCWV4cG9ydF9pZBgBIAEoCRIUCgxvcGVyYXRpb25faWQYAiABKAkSDgoGc3RhdHVzGAMgASgJEhAKCHByb2dyZXNzGAQgASgFEhEKCXJvd19jb3VudBgFIAEoBRINCgVwYXJ0cxgGIAEoBRIuCgpleHBpcmVzX2F0GAcgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIYCgtyZWFzb25fY29kZRgIIAEoCUgAiAEBQg4KDF9yZWFzb25fY29kZSKPAQoSTGlzdERldmljZXNSZXF1ZXN0EiwKBmZpbHRlchgBIAEoCzIXLmRldmljZS52MS5EZXZpY2VGaWx0ZXJIAIgBARIRCgRwYWdlGAIgASgFSAGIAQESFgoJcGFnZV9zaXplGAMgASgFSAKIAQFCCQoHX2ZpbHRlckIHCgVfcGFnZUIMCgpfcGFnZV9zaXplImoKE0xpc3REZXZpY2VzUmVzcG9uc2USIwoFaXRlbXMYASADKAsyFC5kZXZpY2UudjEuRGV2aWNlUm93Eg0KBXRvdGFsGAIgASgDEgwKBHBhZ2UYAyABKAUSEQoJcGFnZV9zaXplGAQgASgFIiUKEEdldERldmljZVJlcXVlc3QSEQoJZGV2aWNlX2lkGAEgASgJIjwKEUdldERldmljZVJlc3BvbnNlEicKBmRldGFpbBgBIAEoCzIXLmRldmljZS52MS5EZXZpY2VEZXRhaWwiiQIKGExpc3REZXZpY2VIaXN0b3J5UmVxdWVzdBIRCglkZXZpY2VfaWQYASABKAkSFwoKZXZlbnRfdHlwZRgCIAEoCUgAiAEBEi0KBGZyb20YAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wSAGIAQESLgoFdW50aWwYBCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wSAKIAQESEQoEcGFnZRgFIAEoBUgDiAEBEhYKCXBhZ2Vfc2l6ZRgGIAEoBUgEiAEBQg0KC19ldmVudF90eXBlQgcKBV9mcm9tQggKBl91bnRpbEIHCgVfcGFnZUIMCgpfcGFnZV9zaXplImwKGUxpc3REZXZpY2VIaXN0b3J5UmVzcG9uc2USHwoFaXRlbXMYASADKAsyEC5kZXZpY2UudjEuRXZlbnQSDQoFdG90YWwYAiABKAMSDAoEcGFnZRgDIAEoBRIRCglwYWdlX3NpemUYBCABKAUiQwoaUHJldmlld1JlZ2lzdHJhdGlvblJlcXVlc3QSJQoFaW5wdXQYASABKAsyFi5kZXZpY2UudjEuRGV2aWNlSW5wdXQiQgobUHJldmlld1JlZ2lzdHJhdGlvblJlc3BvbnNlEiMKB3ByZXZpZXcYASABKAsyEi5kZXZpY2UudjEuUHJldmlldyJ6ChVSZWdpc3RlckRldmljZVJlcXVlc3QSFAoMb3BlcmF0aW9uX2lkGAEgASgJEhUKDXByZXZpZXdfdG9rZW4YAiABKAkSHgoRY29uZmlybV9kdXBsaWNhdGUYAyABKAhIAIgBAUIUChJfY29uZmlybV9kdXBsaWNhdGUicwoWUmVnaXN0ZXJEZXZpY2VSZXNwb25zZRIjCgdyZWNlaXB0GAEgASgLMhIuZGV2aWNlLnYxLlJlY2VpcHQSKQoGZGV2aWNlGAIgASgLMhQuZGV2aWNlLnYxLkRldmljZVJvd0gAiAEBQgkKB19kZXZpY2UiZgoaUHJldmlld0RldmljZVVwZGF0ZVJlcXVlc3QSIQoGdGFyZ2V0GAEgASgLMhEuZGV2aWNlLnYxLlRhcmdldBIlCgVpbnB1dBgCIAEoCzIWLmRldmljZS52MS5EZXZpY2VJbnB1dCJCChtQcmV2aWV3RGV2aWNlVXBkYXRlUmVzcG9uc2USIwoHcHJldmlldxgBIAEoCzISLmRldmljZS52MS5QcmV2aWV3IngKE1VwZGF0ZURldmljZVJlcXVlc3QSFAoMb3BlcmF0aW9uX2lkGAEgASgJEhUKDXByZXZpZXdfdG9rZW4YAiABKAkSHgoRY29uZmlybV9kdXBsaWNhdGUYAyABKAhIAIgBAUIUChJfY29uZmlybV9kdXBsaWNhdGUicQoUVXBkYXRlRGV2aWNlUmVzcG9uc2USIwoHcmVjZWlwdBgBIAEoCzISLmRldmljZS52MS5SZWNlaXB0EikKBmRldmljZRgCIAEoCzIULmRldmljZS52MS5EZXZpY2VSb3dIAIgBAUIJCgdfZGV2aWNlIjgKFFByZXZpZXdFbmFibGVSZXF1ZXN0EiAKBWl0ZW1zGAEgAygLMhEuZGV2aWNlLnYxLlRhcmdldCJBChVQcmV2aWV3RW5hYmxlUmVzcG9uc2USKAoHcHJldmlldxgBIAEoCzIXLmRldmljZS52MS5CYXRjaFByZXZpZXcimAEKFEVuYWJsZURldmljZXNSZXF1ZXN0EhQKDG9wZXJhdGlvbl9pZBgBIAEoCRIQCghiYXRjaF9pZBgCIAEoCRIaCg1wcmV2aWV3X3Rva2VuGAMgASgJSACIAQESGQoMY29udGludWF0aW9uGAQgASgJSAGIAQFCEAoOX3ByZXZpZXdfdG9rZW5CDwoNX2NvbnRpbnVhdGlvbiI+ChVFbmFibGVEZXZpY2VzUmVzcG9uc2USJQoFYmF0Y2gYASABKAsyFi5kZXZpY2UudjEuQmF0Y2hSZXN1bHQiWQoVUHJldmlld0Rpc2FibGVSZXF1ZXN0EiAKBWl0ZW1zGAEgAygLMhEuZGV2aWNlLnYxLlRhcmdldBITCgZyZWFzb24YAiABKAlIAIgBAUIJCgdfcmVhc29uIkIKFlByZXZpZXdEaXNhYmxlUmVzcG9uc2USKAoHcHJldmlldxgBIAEoCzIXLmRldmljZS52MS5CYXRjaFByZXZpZXcimQEKFURpc2FibGVEZXZpY2VzUmVxdWVzdBIUCgxvcGVyYXRpb25faWQYASABKAkSEAoIYmF0Y2hfaWQYAiABKAkSGgoNcHJldmlld190b2tlbhgDIAEoCUgAiAEBEhkKDGNvbnRpbnVhdGlvbhgEIAEoCUgBiAEBQhAKDl9wcmV2aWV3X3Rva2VuQg8KDV9jb250aW51YXRpb24iPwoWRGlzYWJsZURldmljZXNSZXNwb25zZRIlCgViYXRjaBgBIAEoCzIWLmRldmljZS52MS5CYXRjaFJlc3VsdCJIChRQcmV2aWV3UmV0aXJlUmVxdWVzdBIgCgVpdGVtcxgBIAMoCzIRLmRldmljZS52MS5UYXJnZXQSDgoGcmVhc29uGAIgASgJIkEKFVByZXZpZXdSZXRpcmVSZXNwb25zZRIoCgdwcmV2aWV3GAEgASgLMhcuZGV2aWNlLnYxLkJhdGNoUHJldmlldyKYAQoUUmV0aXJlRGV2aWNlc1JlcXVlc3QSFAoMb3BlcmF0aW9uX2lkGAEgASgJEhAKCGJhdGNoX2lkGAIgASgJEhoKDXByZXZpZXdfdG9rZW4YAyABKAlIAIgBARIZCgxjb250aW51YXRpb24YBCABKAlIAYgBAUIQCg5fcHJldmlld190b2tlbkIPCg1fY29udGludWF0aW9uIj4KFVJldGlyZURldmljZXNSZXNwb25zZRIlCgViYXRjaBgBIAEoCzIWLmRldmljZS52MS5CYXRjaFJlc3VsdCI4ChRQcmV2aWV3RGVsZXRlUmVxdWVzdBIgCgVpdGVtcxgBIAMoCzIRLmRldmljZS52MS5UYXJnZXQiQQoVUHJldmlld0RlbGV0ZVJlc3BvbnNlEigKB3ByZXZpZXcYASABKAsyFy5kZXZpY2UudjEuQmF0Y2hQcmV2aWV3IpgBChREZWxldGVEZXZpY2VzUmVxdWVzdBIUCgxvcGVyYXRpb25faWQYASABKAkSEAoIYmF0Y2hfaWQYAiABKAkSGgoNcHJldmlld190b2tlbhgDIAEoCUgAiAEBEhkKDGNvbnRpbnVhdGlvbhgEIAEoCUgBiAEBQhAKDl9wcmV2aWV3X3Rva2VuQg8KDV9jb250aW51YXRpb24iPgoVRGVsZXRlRGV2aWNlc1Jlc3BvbnNlEiUKBWJhdGNoGAEgASgLMhYuZGV2aWNlLnYxLkJhdGNoUmVzdWx0IscBChdMaXN0RGV2aWNlR3JvdXBzUmVxdWVzdBIUCgdrZXl3b3JkGAEgASgJSACIAQESFAoHc29ydF9ieRgCIAEoCUgBiAEBEhcKCmRlc2NlbmRpbmcYAyABKAhIAogBARIRCgRwYWdlGAQgASgFSAOIAQESFgoJcGFnZV9zaXplGAUgASgFSASIAQFCCgoIX2tleXdvcmRCCgoIX3NvcnRfYnlCDQoLX2Rlc2NlbmRpbmdCBwoFX3BhZ2VCDAoKX3BhZ2Vfc2l6ZSJuChhMaXN0RGV2aWNlR3JvdXBzUmVzcG9uc2USIgoFaXRlbXMYASADKAsyEy5kZXZpY2UudjEuR3JvdXBSb3cSDQoFdG90YWwYAiABKAMSDAoEcGFnZRgDIAEoBRIRCglwYWdlX3NpemUYBCABKAUipAEKFUdldERldmljZUdyb3VwUmVxdWVzdBIQCghncm91cF9pZBgBIAEoCRIsCgZzdGF0dXMYAiABKA4yFy5kZXZpY2UudjEuRGV2aWNlU3RhdHVzSACIAQESEQoEcGFnZRgDIAEoBUgBiAEBEhYKCXBhZ2Vfc2l6ZRgEIAEoBUgCiAEBQgkKB19zdGF0dXNCBwoFX3BhZ2VCDAoKX3BhZ2Vfc2l6ZSKRAQoWR2V0RGV2aWNlR3JvdXBSZXNwb25zZRIiCgVncm91cBgBIAEoCzITLmRldmljZS52MS5Hcm91cFJvdxIjCgVpdGVtcxgCIAMoCzIULmRldmljZS52MS5EZXZpY2VSb3cSDQoFdG90YWwYAyABKAMSDAoEcGFnZRgEIAEoBRIRCglwYWdlX3NpemUYBSABKAUiaAoYQ3JlYXRlRGV2aWNlR3JvdXBSZXF1ZXN0EhQKDG9wZXJhdGlvbl9pZBgBIAEoCRIMCgRuYW1lGAIgASgJEhgKC2Rlc2NyaXB0aW9uGAMgASgJSACIAQFCDgoMX2Rlc2NyaXB0aW9uIkAKGUNyZWF0ZURldmljZUdyb3VwUmVzcG9uc2USIwoHcmVjZWlwdBgBIAEoCzISLmRldmljZS52MS5SZWNlaXB0IpQBChhVcGRhdGVEZXZpY2VHcm91cFJlcXVlc3QSFAoMb3BlcmF0aW9uX2lkGAEgASgJEhAKCGdyb3VwX2lkGAIgASgJEhgKEGV4cGVjdGVkX3ZlcnNpb24YAyABKAMSDAoEbmFtZRgEIAEoCRIYCgtkZXNjcmlwdGlvbhgFIAEoCUgAiAEBQg4KDF9kZXNjcmlwdGlvbiJzChlVcGRhdGVEZXZpY2VHcm91cFJlc3BvbnNlEiMKB3JlY2VpcHQYASABKAsyEi5kZXZpY2UudjEuUmVjZWlwdBInCgVncm91cBgCIAEoCzITLmRldmljZS52MS5Hcm91cFJvd0gAiAEBQggKBl9ncm91cCJrChtQcmV2aWV3R3JvdXBEZWxldGlvblJlcXVlc3QSEAoIZ3JvdXBfaWQYASABKAkSGAoQZXhwZWN0ZWRfdmVyc2lvbhgCIAEoAxIgChhleHBlY3RlZF9tZW1iZXJfcmV2aXNpb24YAyABKAMiQwocUHJldmlld0dyb3VwRGVsZXRpb25SZXNwb25zZRIjCgdwcmV2aWV3GAEgASgLMhIuZGV2aWNlLnYxLlByZXZpZXciRwoYRGVsZXRlRGV2aWNlR3JvdXBSZXF1ZXN0EhQKDG9wZXJhdGlvbl9pZBgBIAEoCRIVCg1wcmV2aWV3X3Rva2VuGAIgASgJIkAKGURlbGV0ZURldmljZUdyb3VwUmVzcG9uc2USIwoHcmVjZWlwdBgBIAEoCzISLmRldmljZS52MS5SZWNlaXB0IrcBChxMaXN0TWVtYmVyc2hpcE9wdGlvbnNSZXF1ZXN0EhQKB2tleXdvcmQYASABKAlIAIgBARIVCghncm91cF9pZBgCIAEoCUgBiAEBEg8KB2pvaW5pbmcYAyABKAgSEQoEcGFnZRgEIAEoBUgCiAEBEhYKCXBhZ2Vfc2l6ZRgFIAEoBUgDiAEBQgoKCF9rZXl3b3JkQgsKCV9ncm91cF9pZEIHCgVfcGFnZUIMCgpfcGFnZV9zaXplIp8BCh1MaXN0TWVtYmVyc2hpcE9wdGlvbnNSZXNwb25zZRIlCgZncm91cHMYASADKAsyFS5kZXZpY2UudjEuR3JvdXBMYWJlbBInCgdkZXZpY2VzGAIgAygLMhYuZGV2aWNlLnYxLkRldmljZUxhYmVsEg0KBXRvdGFsGAMgASgDEgwKBHBhZ2UYBCABKAUSEQoJcGFnZV9zaXplGAUgASgFIl8KGFByZXZpZXdNZW1iZXJzaGlwUmVxdWVzdBIQCghncm91cF9pZBgBIAEoCRIPCgdqb2luaW5nGAIgASgIEiAKBWl0ZW1zGAMgAygLMhEuZGV2aWNlLnYxLlRhcmdldCJFChlQcmV2aWV3TWVtYmVyc2hpcFJlc3BvbnNlEigKB3ByZXZpZXcYASABKAsyFy5kZXZpY2UudjEuQmF0Y2hQcmV2aWV3IpsBChdDaGFuZ2VNZW1iZXJzaGlwUmVxdWVzdBIUCgxvcGVyYXRpb25faWQYASABKAkSEAoIYmF0Y2hfaWQYAiABKAkSGgoNcHJldmlld190b2tlbhgDIAEoCUgAiAEBEhkKDGNvbnRpbnVhdGlvbhgEIAEoCUgBiAEBQhAKDl9wcmV2aWV3X3Rva2VuQg8KDV9jb250aW51YXRpb24iQQoYQ2hhbmdlTWVtYmVyc2hpcFJlc3BvbnNlEiUKBWJhdGNoGAEgASgLMhYuZGV2aWNlLnYxLkJhdGNoUmVzdWx0IoQBCh5MaXN0VmlzaWJsZURldmljZUdyb3Vwc1JlcXVlc3QSFAoHa2V5d29yZBgBIAEoCUgAiAEBEhEKBHBhZ2UYAiABKAVIAYgBARIWCglwYWdlX3NpemUYAyABKAVIAogBAUIKCghfa2V5d29yZEIHCgVfcGFnZUIMCgpfcGFnZV9zaXplIncKH0xpc3RWaXNpYmxlRGV2aWNlR3JvdXBzUmVzcG9uc2USJAoFaXRlbXMYASADKAsyFS5kZXZpY2UudjEuR3JvdXBMYWJlbBINCgV0b3RhbBgCIAEoAxIMCgRwYWdlGAMgASgFEhEKCXBhZ2Vfc2l6ZRgEIAEoBSIaChhHZXRJbXBvcnRUZW1wbGF0ZVJlcXVlc3QiQgoZR2V0SW1wb3J0VGVtcGxhdGVSZXNwb25zZRIlCgh3b3JrYm9vaxgBIAEoCzITLmRldmljZS52MS5Xb3JrYm9vayJBChRQcmV2aWV3SW1wb3J0UmVxdWVzdBIRCglmaWxlX25hbWUYASABKAkSFgoOY29udGVudF9iYXNlNjQYAiABKAkiQQoVUHJldmlld0ltcG9ydFJlc3BvbnNlEigKB3ByZXZpZXcYASABKAsyFy5kZXZpY2UudjEuQmF0Y2hQcmV2aWV3Io0BChVMaXN0SW1wb3J0Um93c1JlcXVlc3QSEAoIYmF0Y2hfaWQYASABKAkSFAoHcHJvYmxlbRgCIAEoCUgAiAEBEhEKBHBhZ2UYAyABKAVIAYgBARIWCglwYWdlX3NpemUYBCABKAVIAogBAUIKCghfcHJvYmxlbUIHCgVfcGFnZUIMCgpfcGFnZV9zaXplIm4KFkxpc3RJbXBvcnRSb3dzUmVzcG9uc2USJAoFaXRlbXMYASADKAsyFS5kZXZpY2UudjEuSXRlbVJlc3VsdBINCgV0b3RhbBgCIAEoAxIMCgRwYWdlGAMgASgFEhEKCXBhZ2Vfc2l6ZRgEIAEoBSK3AQoUSW1wb3J0RGV2aWNlc1JlcXVlc3QSFAoMb3BlcmF0aW9uX2lkGAEgASgJEhAKCGJhdGNoX2lkGAIgASgJEhoKDXByZXZpZXdfdG9rZW4YAyABKAlIAIgBARIZCgxjb250aW51YXRpb24YBCABKAlIAYgBARIdChVjb25maXJtZWRfcm93X251bWJlcnMYBSADKAVCEAoOX3ByZXZpZXdfdG9rZW5CDwoNX2NvbnRpbnVhdGlvbiI+ChVJbXBvcnREZXZpY2VzUmVzcG9uc2USJQoFYmF0Y2gYASABKAsyFi5kZXZpY2UudjEuQmF0Y2hSZXN1bHQijAEKFkdldEltcG9ydFJlc3VsdFJlcXVlc3QSEAoIYmF0Y2hfaWQYASABKAkSEwoGcmVzdWx0GAIgASgJSACIAQESEQoEcGFnZRgDIAEoBUgBiAEBEhYKCXBhZ2Vfc2l6ZRgEIAEoBUgCiAEBQgkKB19yZXN1bHRCBwoFX3BhZ2VCDAoKX3BhZ2Vfc2l6ZSJAChdHZXRJbXBvcnRSZXN1bHRSZXNwb25zZRIlCgViYXRjaBgBIAEoCzIWLmRldmljZS52MS5CYXRjaFJlc3VsdCIsChhHZXRJbXBvcnRGYWlsdXJlc1JlcXVlc3QSEAoIYmF0Y2hfaWQYASABKAkiQgoZR2V0SW1wb3J0RmFpbHVyZXNSZXNwb25zZRIlCgh3b3JrYm9vaxgBIAEoCzITLmRldmljZS52MS5Xb3JrYm9vayJ2ChRQcmV2aWV3RXhwb3J0UmVxdWVzdBIpCglzZWxlY3Rpb24YASABKAsyFC5kZXZpY2UudjEuU2VsZWN0aW9uSAASKQoGZmlsdGVyGAIgASgLMhcuZGV2aWNlLnYxLkRldmljZUZpbHRlckgAQggKBnNvdXJjZSJkChVQcmV2aWV3RXhwb3J0UmVzcG9uc2USIwoHcHJldmlldxgBIAEoCzISLmRldmljZS52MS5QcmV2aWV3EhYKDmVsaWdpYmxlX2NvdW50GAIgASgFEg4KBmZpZWxkcxgDIAMoCSJfChJTdGFydEV4cG9ydFJlcXVlc3QSFAoMb3BlcmF0aW9uX2lkGAEgASgJEhUKDXByZXZpZXdfdG9rZW4YAiABKAkSHAoUY29uZmlybWVkX2RldmljZV9pZHMYAyADKAkiOAoTU3RhcnRFeHBvcnRSZXNwb25zZRIhCgNqb2IYASABKAsyFC5kZXZpY2UudjEuRXhwb3J0Sm9iImoKFkdldEV4cG9ydFN0YXR1c1JlcXVlc3QSFgoJZXhwb3J0X2lkGAEgASgJSACIAQESGQoMb3BlcmF0aW9uX2lkGAIgASgJSAGIAQFCDAoKX2V4cG9ydF9pZEIPCg1fb3BlcmF0aW9uX2lkIjwKF0dldEV4cG9ydFN0YXR1c1Jlc3BvbnNlEiEKA2pvYhgBIAEoCzIULmRldmljZS52MS5FeHBvcnRKb2IiPAoZRG93bmxvYWRFeHBvcnRQYXJ0UmVxdWVzdBIRCglleHBvcnRfaWQYASABKAkSDAoEcGFydBgCIAEoBSKIAQoaRG93bmxvYWRFeHBvcnRQYXJ0UmVzcG9uc2USEQoJZXhwb3J0X2lkGAEgASgJEgwKBHBhcnQYAiABKAUSDQoFcGFydHMYAyABKAUSEwoLdG90YWxfYnl0ZXMYBCABKAMSJQoId29ya2Jvb2sYBSABKAsyEy5kZXZpY2UudjEuV29ya2Jvb2siPgoTQ2FuY2VsRXhwb3J0UmVxdWVzdBIRCglleHBvcnRfaWQYASABKAkSFAoMb3BlcmF0aW9uX2lkGAIgASgJIjsKFENhbmNlbEV4cG9ydFJlc3BvbnNlEiMKB3JlY2VpcHQYASABKAsyEi5kZXZpY2UudjEuUmVjZWlwdCKQAQoaR2V0TWVtYmVyc2hpcFJlc3VsdFJlcXVlc3QSEAoIYmF0Y2hfaWQYASABKAkSEwoGcmVzdWx0GAIgASgJSACIAQESEQoEcGFnZRgDIAEoBUgBiAEBEhYKCXBhZ2Vfc2l6ZRgEIAEoBUgCiAEBQgkKB19yZXN1bHRCBwoFX3BhZ2VCDAoKX3BhZ2Vfc2l6ZSJEChtHZXRNZW1iZXJzaGlwUmVzdWx0UmVzcG9uc2USJQoFYmF0Y2gYASABKAsyFi5kZXZpY2UudjEuQmF0Y2hSZXN1bHQikwEKGUdldERldmljZU9wZXJhdGlvblJlcXVlc3QSFAoMb3BlcmF0aW9uX2lkGAEgASgJEhEKBHBhZ2UYAiABKAVIAIgBARIWCglwYWdlX3NpemUYAyABKAVIAYgBARITCgZyZXN1bHQYBCABKAlIAogBAUIHCgVfcGFnZUIMCgpfcGFnZV9zaXplQgkKB19yZXN1bHQiiAEKGkdldERldmljZU9wZXJhdGlvblJlc3BvbnNlEigKB3JlY2VpcHQYASABKAsyEi5kZXZpY2UudjEuUmVjZWlwdEgAiAEBEioKBWJhdGNoGAIgASgLMhYuZGV2aWNlLnYxLkJhdGNoUmVzdWx0SAGIAQFCCgoIX3JlY2VpcHRCCAoGX2JhdGNoIjAKGEdldEdyb3VwT3BlcmF0aW9uUmVxdWVzdBIUCgxvcGVyYXRpb25faWQYASABKAkiQAoZR2V0R3JvdXBPcGVyYXRpb25SZXNwb25zZRIjCgdyZWNlaXB0GAEgASgLMhIuZGV2aWNlLnYxLlJlY2VpcHQiLwoXR2V0R3JvdXBDcmVhdGlvblJlcXVlc3QSFAoMb3BlcmF0aW9uX2lkGAEgASgJIj8KGEdldEdyb3VwQ3JlYXRpb25SZXNwb25zZRIjCgdyZWNlaXB0GAEgASgLMhIuZGV2aWNlLnYxLlJlY2VpcHQqmgEKDERldmljZVN0YXR1cxIdChlERVZJQ0VfU1RBVFVTX1VOU1BFQ0lGSUVEEAASGQoVREVWSUNFX1NUQVRVU19QRU5ESU5HEAESGQoVREVWSUNFX1NUQVRVU19FTkFCTEVEEAISGgoWREVWSUNFX1NUQVRVU19ESVNBQkxFRBADEhkKFURFVklDRV9TVEFUVVNfUkVUSVJFRBAEMtQpCg1EZXZpY2VTZXJ2aWNlEnIKC0xpc3REZXZpY2VzEh0uZGV2aWNlLnYxLkxpc3REZXZpY2VzUmVxdWVzdBoeLmRldmljZS52MS5MaXN0RGV2aWNlc1Jlc3BvbnNlIiSC0+STAh46ASoiGS9hcGkvZGV2aWNlL3YxL2l0ZW1zL2xpc3QSawoJR2V0RGV2aWNlEhsuZGV2aWNlLnYxLkdldERldmljZVJlcXVlc3QaHC5kZXZpY2UudjEuR2V0RGV2aWNlUmVzcG9uc2UiI4LT5JMCHRIbL2FwaS9kZXZpY2UvdjEvaXRlbXMvZGV0YWlsEoQBChFMaXN0RGV2aWNlSGlzdG9yeRIjLmRldmljZS52MS5MaXN0RGV2aWNlSGlzdG9yeVJlcXVlc3QaJC5kZXZpY2UudjEuTGlzdERldmljZUhpc3RvcnlSZXNwb25zZSIkgtPkkwIeEhwvYXBpL2RldmljZS92MS9pdGVtcy9oaXN0b3J5EpYBChNQcmV2aWV3UmVnaXN0cmF0aW9uEiUuZGV2aWNlLnYxLlByZXZpZXdSZWdpc3RyYXRpb25SZXF1ZXN0GiYuZGV2aWNlLnYxLlByZXZpZXdSZWdpc3RyYXRpb25SZXNwb25zZSIwgtPkkwIqOgEqIiUvYXBpL2RldmljZS92MS9pdGVtcy9yZWdpc3Rlci1wcmV2aWV3En8KDlJlZ2lzdGVyRGV2aWNlEiAuZGV2aWNlLnYxLlJlZ2lzdGVyRGV2aWNlUmVxdWVzdBohLmRldmljZS52MS5SZWdpc3RlckRldmljZVJlc3BvbnNlIiiC0+STAiI6ASoiHS9hcGkvZGV2aWNlL3YxL2l0ZW1zL3JlZ2lzdGVyEpQBChNQcmV2aWV3RGV2aWNlVXBkYXRlEiUuZGV2aWNlLnYxLlByZXZpZXdEZXZpY2VVcGRhdGVSZXF1ZXN0GiYuZGV2aWNlLnYxLlByZXZpZXdEZXZpY2VVcGRhdGVSZXNwb25zZSIugtPkkwIoOgEqIiMvYXBpL2RldmljZS92MS9pdGVtcy91cGRhdGUtcHJldmlldxJ3CgxVcGRhdGVEZXZpY2USHi5kZXZpY2UudjEuVXBkYXRlRGV2aWNlUmVxdWVzdBofLmRldmljZS52MS5VcGRhdGVEZXZpY2VSZXNwb25zZSImgtPkkwIgOgEqIhsvYXBpL2RldmljZS92MS9pdGVtcy91cGRhdGUSggEKDVByZXZpZXdFbmFibGUSHy5kZXZpY2UudjEuUHJldmlld0VuYWJsZVJlcXVlc3QaIC5kZXZpY2UudjEuUHJldmlld0VuYWJsZVJlc3BvbnNlIi6C0+STAig6ASoiIy9hcGkvZGV2aWNlL3YxL2l0ZW1zL2VuYWJsZS1wcmV2aWV3EnoKDUVuYWJsZURldmljZXMSHy5kZXZpY2UudjEuRW5hYmxlRGV2aWNlc1JlcXVlc3QaIC5kZXZpY2UudjEuRW5hYmxlRGV2aWNlc1Jlc3BvbnNlIiaC0+STAiA6ASoiGy9hcGkvZGV2aWNlL3YxL2l0ZW1zL2VuYWJsZRKGAQoOUHJldmlld0Rpc2FibGUSIC5kZXZpY2UudjEuUHJldmlld0Rpc2FibGVSZXF1ZXN0GiEuZGV2aWNlLnYxLlByZXZpZXdEaXNhYmxlUmVzcG9uc2UiL4LT5JMCKToBKiIkL2FwaS9kZXZpY2UvdjEvaXRlbXMvZGlzYWJsZS1wcmV2aWV3En4KDkRpc2FibGVEZXZpY2VzEiAuZGV2aWNlLnYxLkRpc2FibGVEZXZpY2VzUmVxdWVzdBohLmRldmljZS52MS5EaXNhYmxlRGV2aWNlc1Jlc3BvbnNlIieC0+STAiE6ASoiHC9hcGkvZGV2aWNlL3YxL2l0ZW1zL2Rpc2FibGUSggEKDVByZXZpZXdSZXRpcmUSHy5kZXZpY2UudjEuUHJldmlld1JldGlyZVJlcXVlc3QaIC5kZXZpY2UudjEuUHJldmlld1JldGlyZVJlc3BvbnNlIi6C0+STAig6ASoiIy9hcGkvZGV2aWNlL3YxL2l0ZW1zL3JldGlyZS1wcmV2aWV3EnoKDVJldGlyZURldmljZXMSHy5kZXZpY2UudjEuUmV0aXJlRGV2aWNlc1JlcXVlc3QaIC5kZXZpY2UudjEuUmV0aXJlRGV2aWNlc1Jlc3BvbnNlIiaC0+STAiA6ASoiGy9hcGkvZGV2aWNlL3YxL2l0ZW1zL3JldGlyZRKCAQoNUHJldmlld0RlbGV0ZRIfLmRldmljZS52MS5QcmV2aWV3RGVsZXRlUmVxdWVzdBogLmRldmljZS52MS5QcmV2aWV3RGVsZXRlUmVzcG9uc2UiLoLT5JMCKDoBKiIjL2FwaS9kZXZpY2UvdjEvaXRlbXMvZGVsZXRlLXByZXZpZXcSegoNRGVsZXRlRGV2aWNlcxIfLmRldmljZS52MS5EZWxldGVEZXZpY2VzUmVxdWVzdBogLmRldmljZS52MS5EZWxldGVEZXZpY2VzUmVzcG9uc2UiJoLT5JMCIDoBKiIbL2FwaS9kZXZpY2UvdjEvaXRlbXMvZGVsZXRlEn8KEExpc3REZXZpY2VHcm91cHMSIi5kZXZpY2UudjEuTGlzdERldmljZUdyb3Vwc1JlcXVlc3QaIy5kZXZpY2UudjEuTGlzdERldmljZUdyb3Vwc1Jlc3BvbnNlIiKC0+STAhwSGi9hcGkvZGV2aWNlL3YxL2dyb3Vwcy9saXN0EnsKDkdldERldmljZUdyb3VwEiAuZGV2aWNlLnYxLkdldERldmljZUdyb3VwUmVxdWVzdBohLmRldmljZS52MS5HZXREZXZpY2VHcm91cFJlc3BvbnNlIiSC0+STAh4SHC9hcGkvZGV2aWNlL3YxL2dyb3Vwcy9kZXRhaWwShwEKEUNyZWF0ZURldmljZUdyb3VwEiMuZGV2aWNlLnYxLkNyZWF0ZURldmljZUdyb3VwUmVxdWVzdBokLmRldmljZS52MS5DcmVhdGVEZXZpY2VHcm91cFJlc3BvbnNlIieC0+STAiE6ASoiHC9hcGkvZGV2aWNlL3YxL2dyb3Vwcy9jcmVhdGUShwEKEVVwZGF0ZURldmljZUdyb3VwEiMuZGV2aWNlLnYxLlVwZGF0ZURldmljZUdyb3VwUmVxdWVzdBokLmRldmljZS52MS5VcGRhdGVEZXZpY2VHcm91cFJlc3BvbnNlIieC0+STAiE6ASoiHC9hcGkvZGV2aWNlL3YxL2dyb3Vwcy91cGRhdGUSmAEKFFByZXZpZXdHcm91cERlbGV0aW9uEiYuZGV2aWNlLnYxLlByZXZpZXdHcm91cERlbGV0aW9uUmVxdWVzdBonLmRldmljZS52MS5QcmV2aWV3R3JvdXBEZWxldGlvblJlc3BvbnNlIi+C0+STAik6ASoiJC9hcGkvZGV2aWNlL3YxL2dyb3Vwcy9kZWxldGUtcHJldmlldxKHAQoRRGVsZXRlRGV2aWNlR3JvdXASIy5kZXZpY2UudjEuRGVsZXRlRGV2aWNlR3JvdXBSZXF1ZXN0GiQuZGV2aWNlLnYxLkRlbGV0ZURldmljZUdyb3VwUmVzcG9uc2UiJ4LT5JMCIToBKiIcL2FwaS9kZXZpY2UvdjEvZ3JvdXBzL2RlbGV0ZRKSAQoVTGlzdE1lbWJlcnNoaXBPcHRpb25zEicuZGV2aWNlLnYxLkxpc3RNZW1iZXJzaGlwT3B0aW9uc1JlcXVlc3QaKC5kZXZpY2UudjEuTGlzdE1lbWJlcnNoaXBPcHRpb25zUmVzcG9uc2UiJoLT5JMCIBIeL2FwaS9kZXZpY2UvdjEvbWVtYmVycy9vcHRpb25zEokBChFQcmV2aWV3TWVtYmVyc2hpcBIjLmRldmljZS52MS5QcmV2aWV3TWVtYmVyc2hpcFJlcXVlc3QaJC5kZXZpY2UudjEuUHJldmlld01lbWJlcnNoaXBSZXNwb25zZSIpgtPkkwIjOgEqIh4vYXBpL2RldmljZS92MS9tZW1iZXJzL3ByZXZpZXcShAEKEENoYW5nZU1lbWJlcnNoaXASIi5kZXZpY2UudjEuQ2hhbmdlTWVtYmVyc2hpcFJlcXVlc3QaIy5kZXZpY2UudjEuQ2hhbmdlTWVtYmVyc2hpcFJlc3BvbnNlIieC0+STAiE6ASoiHC9hcGkvZGV2aWNlL3YxL21lbWJlcnMvYXBwbHkSnAEKF0xpc3RWaXNpYmxlRGV2aWNlR3JvdXBzEikuZGV2aWNlLnYxLkxpc3RWaXNpYmxlRGV2aWNlR3JvdXBzUmVxdWVzdBoqLmRldmljZS52MS5MaXN0VmlzaWJsZURldmljZUdyb3Vwc1Jlc3BvbnNlIiqC0+STAiQSIi9hcGkvZGV2aWNlL3YxL2l0ZW1zL2dyb3VwLWZpbHRlcnMShgEKEUdldEltcG9ydFRlbXBsYXRlEiMuZGV2aWNlLnYxLkdldEltcG9ydFRlbXBsYXRlUmVxdWVzdBokLmRldmljZS52MS5HZXRJbXBvcnRUZW1wbGF0ZVJlc3BvbnNlIiaC0+STAiASHi9hcGkvZGV2aWNlL3YxL2ltcG9ydC90ZW1wbGF0ZRJ8Cg1QcmV2aWV3SW1wb3J0Eh8uZGV2aWNlLnYxLlByZXZpZXdJbXBvcnRSZXF1ZXN0GiAuZGV2aWNlLnYxLlByZXZpZXdJbXBvcnRSZXNwb25zZSIogtPkkwIiOgEqIh0vYXBpL2RldmljZS92MS9pbXBvcnQvcHJldmlldxJ5Cg5MaXN0SW1wb3J0Um93cxIgLmRldmljZS52MS5MaXN0SW1wb3J0Um93c1JlcXVlc3QaIS5kZXZpY2UudjEuTGlzdEltcG9ydFJvd3NSZXNwb25zZSIigtPkkwIcEhovYXBpL2RldmljZS92MS9pbXBvcnQvcm93cxJ8Cg1JbXBvcnREZXZpY2VzEh8uZGV2aWNlLnYxLkltcG9ydERldmljZXNSZXF1ZXN0GiAuZGV2aWNlLnYxLkltcG9ydERldmljZXNSZXNwb25zZSIogtPkkwIiOgEqIh0vYXBpL2RldmljZS92MS9pbXBvcnQvY29uZmlybRJ+Cg9HZXRJbXBvcnRSZXN1bHQSIS5kZXZpY2UudjEuR2V0SW1wb3J0UmVzdWx0UmVxdWVzdBoiLmRldmljZS52MS5HZXRJbXBvcnRSZXN1bHRSZXNwb25zZSIkgtPkkwIeEhwvYXBpL2RldmljZS92MS9pbXBvcnQvcmVzdWx0EoYBChFHZXRJbXBvcnRGYWlsdXJlcxIjLmRldmljZS52MS5HZXRJbXBvcnRGYWlsdXJlc1JlcXVlc3QaJC5kZXZpY2UudjEuR2V0SW1wb3J0RmFpbHVyZXNSZXNwb25zZSImgtPkkwIgEh4vYXBpL2RldmljZS92MS9pbXBvcnQvZmFpbHVyZXMSfAoNUHJldmlld0V4cG9ydBIfLmRldmljZS52MS5QcmV2aWV3RXhwb3J0UmVxdWVzdBogLmRldmljZS52MS5QcmV2aWV3RXhwb3J0UmVzcG9uc2UiKILT5JMCIjoBKiIdL2FwaS9kZXZpY2UvdjEvZXhwb3J0L3ByZXZpZXcSdAoLU3RhcnRFeHBvcnQSHS5kZXZpY2UudjEuU3RhcnRFeHBvcnRSZXF1ZXN0Gh4uZGV2aWNlLnYxLlN0YXJ0RXhwb3J0UmVzcG9uc2UiJoLT5JMCIDoBKiIbL2FwaS9kZXZpY2UvdjEvZXhwb3J0L3N0YXJ0En4KD0dldEV4cG9ydFN0YXR1cxIhLmRldmljZS52MS5HZXRFeHBvcnRTdGF0dXNSZXF1ZXN0GiIuZGV2aWNlLnYxLkdldEV4cG9ydFN0YXR1c1Jlc3BvbnNlIiSC0+STAh4SHC9hcGkvZGV2aWNlL3YxL2V4cG9ydC9zdGF0dXMShQEKEkRvd25sb2FkRXhwb3J0UGFydBIkLmRldmljZS52MS5Eb3dubG9hZEV4cG9ydFBhcnRSZXF1ZXN0GiUuZGV2aWNlLnYxLkRvd25sb2FkRXhwb3J0UGFydFJlc3BvbnNlIiKC0+STAhwSGi9hcGkvZGV2aWNlL3YxL2V4cG9ydC9wYXJ0EngKDENhbmNlbEV4cG9ydBIeLmRldmljZS52MS5DYW5jZWxFeHBvcnRSZXF1ZXN0Gh8uZGV2aWNlLnYxLkNhbmNlbEV4cG9ydFJlc3BvbnNlIieC0+STAiE6ASoiHC9hcGkvZGV2aWNlL3YxL2V4cG9ydC9jYW5jZWwSiwEKE0dldE1lbWJlcnNoaXBSZXN1bHQSJS5kZXZpY2UudjEuR2V0TWVtYmVyc2hpcFJlc3VsdFJlcXVlc3QaJi5kZXZpY2UudjEuR2V0TWVtYmVyc2hpcFJlc3VsdFJlc3BvbnNlIiWC0+STAh8SHS9hcGkvZGV2aWNlL3YxL21lbWJlcnMvcmVzdWx0EokBChJHZXREZXZpY2VPcGVyYXRpb24SJC5kZXZpY2UudjEuR2V0RGV2aWNlT3BlcmF0aW9uUmVxdWVzdBolLmRldmljZS52MS5HZXREZXZpY2VPcGVyYXRpb25SZXNwb25zZSImgtPkkwIgEh4vYXBpL2RldmljZS92MS9pdGVtcy9vcGVyYXRpb24ShwEKEUdldEdyb3VwT3BlcmF0aW9uEiMuZGV2aWNlLnYxLkdldEdyb3VwT3BlcmF0aW9uUmVxdWVzdBokLmRldmljZS52MS5HZXRHcm91cE9wZXJhdGlvblJlc3BvbnNlIieC0+STAiESHy9hcGkvZGV2aWNlL3YxL2dyb3Vwcy9vcGVyYXRpb24SgwEKEEdldEdyb3VwQ3JlYXRpb24SIi5kZXZpY2UudjEuR2V0R3JvdXBDcmVhdGlvblJlcXVlc3QaIy5kZXZpY2UudjEuR2V0R3JvdXBDcmVhdGlvblJlc3BvbnNlIiaC0+STAiASHi9hcGkvZGV2aWNlL3YxL2dyb3Vwcy9jcmVhdGlvbkIrWilzdG9uZS1saW5rcy9zZXJ2ZXIvZ2VuL2RldmljZS92MTtkZXZpY2V2MWIGcHJvdG8z", [file_google_api_annotations, file_google_protobuf_timestamp]);
-
-/**
- * @generated from message device.v1.DeviceInput
- */
-export type DeviceInput = Message<"device.v1.DeviceInput"> & {
-  /**
-   * @generated from field: optional string device_code = 1;
-   */
-  deviceCode?: string | undefined;
-
-  /**
-   * @generated from field: string name = 2;
-   */
-  name: string;
-
-  /**
-   * @generated from field: string type_name = 3;
-   */
-  typeName: string;
-
-  /**
-   * @generated from field: optional string manufacturer = 4;
-   */
-  manufacturer?: string | undefined;
-
-  /**
-   * @generated from field: optional string model = 5;
-   */
-  model?: string | undefined;
-
-  /**
-   * @generated from field: optional string serial_number = 6;
-   */
-  serialNumber?: string | undefined;
-
-  /**
-   * @generated from field: optional string remark = 7;
-   */
-  remark?: string | undefined;
-};
-
-/**
- * Describes the message device.v1.DeviceInput.
- * Use `create(DeviceInputSchema)` to create a new message.
- */
-export const DeviceInputSchema: GenMessage<DeviceInput> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 0);
-
-/**
- * @generated from message device.v1.DeviceFilter
- */
-export type DeviceFilter = Message<"device.v1.DeviceFilter"> & {
-  /**
-   * @generated from field: optional string keyword = 1;
-   */
-  keyword?: string | undefined;
-
-  /**
-   * @generated from field: repeated device.v1.DeviceStatus statuses = 2;
-   */
-  statuses: DeviceStatus[];
-
-  /**
-   * @generated from field: repeated string type_names = 3;
-   */
-  typeNames: string[];
-
-  /**
-   * @generated from field: repeated string manufacturers = 4;
-   */
-  manufacturers: string[];
-
-  /**
-   * @generated from field: repeated string models = 5;
-   */
-  models: string[];
-
-  /**
-   * @generated from field: repeated string group_ids = 6;
-   */
-  groupIds: string[];
-
-  /**
-   * @generated from field: optional bool ungrouped = 7;
-   */
-  ungrouped?: boolean | undefined;
-
-  /**
-   * @generated from field: optional google.protobuf.Timestamp created_from = 8;
-   */
-  createdFrom?: Timestamp | undefined;
-
-  /**
-   * @generated from field: optional google.protobuf.Timestamp created_until = 9;
-   */
-  createdUntil?: Timestamp | undefined;
-
-  /**
-   * @generated from field: optional string sort_by = 10;
-   */
-  sortBy?: string | undefined;
-
-  /**
-   * @generated from field: optional bool descending = 11;
-   */
-  descending?: boolean | undefined;
-};
-
-/**
- * Describes the message device.v1.DeviceFilter.
- * Use `create(DeviceFilterSchema)` to create a new message.
- */
-export const DeviceFilterSchema: GenMessage<DeviceFilter> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 1);
-
-/**
- * @generated from message device.v1.GroupLabel
- */
-export type GroupLabel = Message<"device.v1.GroupLabel"> & {
-  /**
-   * @generated from field: string group_id = 1;
-   */
-  groupId: string;
-
-  /**
-   * @generated from field: string name = 2;
-   */
-  name: string;
-};
-
-/**
- * Describes the message device.v1.GroupLabel.
- * Use `create(GroupLabelSchema)` to create a new message.
- */
-export const GroupLabelSchema: GenMessage<GroupLabel> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 2);
-
-/**
- * @generated from message device.v1.Actor
- */
-export type Actor = Message<"device.v1.Actor"> & {
-  /**
-   * @generated from field: string id = 1;
-   */
-  id: string;
-
-  /**
-   * @generated from field: string display_name = 2;
-   */
-  displayName: string;
-};
-
-/**
- * Describes the message device.v1.Actor.
- * Use `create(ActorSchema)` to create a new message.
- */
-export const ActorSchema: GenMessage<Actor> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 3);
-
-/**
- * @generated from message device.v1.DeviceRow
- */
-export type DeviceRow = Message<"device.v1.DeviceRow"> & {
-  /**
-   * @generated from field: string device_id = 1;
-   */
-  deviceId: string;
-
-  /**
-   * @generated from field: string device_code = 2;
-   */
-  deviceCode: string;
-
-  /**
-   * @generated from field: string name = 3;
-   */
-  name: string;
-
-  /**
-   * @generated from field: string type_name = 4;
-   */
-  typeName: string;
-
-  /**
-   * @generated from field: string manufacturer = 5;
-   */
-  manufacturer: string;
-
-  /**
-   * @generated from field: string model = 6;
-   */
-  model: string;
-
-  /**
-   * @generated from field: string serial_number = 7;
-   */
-  serialNumber: string;
-
-  /**
-   * @generated from field: device.v1.DeviceStatus status = 8;
-   */
-  status: DeviceStatus;
-
-  /**
-   * @generated from field: repeated device.v1.GroupLabel groups = 9;
-   */
-  groups: GroupLabel[];
-
-  /**
-   * @generated from field: int64 version = 10;
-   */
-  version: bigint;
-
-  /**
-   * @generated from field: int64 membership_version = 11;
-   */
-  membershipVersion: bigint;
-
-  /**
-   * @generated from field: google.protobuf.Timestamp created_at = 12;
-   */
-  createdAt?: Timestamp | undefined;
-
-  /**
-   * @generated from field: google.protobuf.Timestamp updated_at = 13;
-   */
-  updatedAt?: Timestamp | undefined;
-
-  /**
-   * @generated from field: repeated string allowed_actions = 14;
-   */
-  allowedActions: string[];
-};
-
-/**
- * Describes the message device.v1.DeviceRow.
- * Use `create(DeviceRowSchema)` to create a new message.
- */
-export const DeviceRowSchema: GenMessage<DeviceRow> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 4);
-
-/**
- * @generated from message device.v1.DeviceDetail
- */
-export type DeviceDetail = Message<"device.v1.DeviceDetail"> & {
-  /**
-   * @generated from field: device.v1.DeviceRow device = 1;
-   */
-  device?: DeviceRow | undefined;
-
-  /**
-   * @generated from field: string remark = 2;
-   */
-  remark: string;
-
-  /**
-   * @generated from field: device.v1.Actor created_by = 3;
-   */
-  createdBy?: Actor | undefined;
-
-  /**
-   * @generated from field: device.v1.Actor updated_by = 4;
-   */
-  updatedBy?: Actor | undefined;
-
-  /**
-   * @generated from field: optional google.protobuf.Timestamp first_enabled_at = 5;
-   */
-  firstEnabledAt?: Timestamp | undefined;
-
-  /**
-   * @generated from field: optional google.protobuf.Timestamp retired_at = 6;
-   */
-  retiredAt?: Timestamp | undefined;
-
-  /**
-   * @generated from field: optional device.v1.Actor retired_by = 7;
-   */
-  retiredBy?: Actor | undefined;
-
-  /**
-   * @generated from field: optional string retire_reason = 8;
-   */
-  retireReason?: string | undefined;
-
-  /**
-   * @generated from field: repeated device.v1.GroupLabel retired_groups = 9;
-   */
-  retiredGroups: GroupLabel[];
-};
-
-/**
- * Describes the message device.v1.DeviceDetail.
- * Use `create(DeviceDetailSchema)` to create a new message.
- */
-export const DeviceDetailSchema: GenMessage<DeviceDetail> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 5);
-
-/**
- * @generated from message device.v1.GroupRow
- */
-export type GroupRow = Message<"device.v1.GroupRow"> & {
-  /**
-   * @generated from field: string group_id = 1;
-   */
-  groupId: string;
-
-  /**
-   * @generated from field: string name = 2;
-   */
-  name: string;
-
-  /**
-   * @generated from field: string description = 3;
-   */
-  description: string;
-
-  /**
-   * @generated from field: int64 version = 4;
-   */
-  version: bigint;
-
-  /**
-   * @generated from field: int64 member_revision = 5;
-   */
-  memberRevision: bigint;
-
-  /**
-   * @generated from field: optional int64 visible_count = 6;
-   */
-  visibleCount?: bigint | undefined;
-
-  /**
-   * @generated from field: google.protobuf.Timestamp created_at = 7;
-   */
-  createdAt?: Timestamp | undefined;
-
-  /**
-   * @generated from field: google.protobuf.Timestamp updated_at = 8;
-   */
-  updatedAt?: Timestamp | undefined;
-
-  /**
-   * @generated from field: repeated string allowed_actions = 9;
-   */
-  allowedActions: string[];
-};
-
-/**
- * Describes the message device.v1.GroupRow.
- * Use `create(GroupRowSchema)` to create a new message.
- */
-export const GroupRowSchema: GenMessage<GroupRow> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 6);
-
-/**
- * @generated from message device.v1.Target
- */
-export type Target = Message<"device.v1.Target"> & {
-  /**
-   * @generated from field: string device_id = 1;
-   */
-  deviceId: string;
-
-  /**
-   * @generated from field: int64 expected_version = 2;
-   */
-  expectedVersion: bigint;
-
-  /**
-   * @generated from field: int64 expected_membership_version = 3;
-   */
-  expectedMembershipVersion: bigint;
-};
-
-/**
- * Describes the message device.v1.Target.
- * Use `create(TargetSchema)` to create a new message.
- */
-export const TargetSchema: GenMessage<Target> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 7);
-
-/**
- * @generated from message device.v1.Difference
- */
-export type Difference = Message<"device.v1.Difference"> & {
-  /**
-   * @generated from field: string field = 1;
-   */
-  field: string;
-
-  /**
-   * @generated from field: string before = 2;
-   */
-  before: string;
-
-  /**
-   * @generated from field: string after = 3;
-   */
-  after: string;
-};
-
-/**
- * Describes the message device.v1.Difference.
- * Use `create(DifferenceSchema)` to create a new message.
- */
-export const DifferenceSchema: GenMessage<Difference> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 8);
-
-/**
- * @generated from message device.v1.Event
- */
-export type Event = Message<"device.v1.Event"> & {
-  /**
-   * @generated from field: string event_id = 1;
-   */
-  eventId: string;
-
-  /**
-   * @generated from field: string event_type = 2;
-   */
-  eventType: string;
-
-  /**
-   * @generated from field: google.protobuf.Timestamp occurred_at = 3;
-   */
-  occurredAt?: Timestamp | undefined;
-
-  /**
-   * @generated from field: device.v1.Actor actor = 4;
-   */
-  actor?: Actor | undefined;
-
-  /**
-   * @generated from field: string source = 5;
-   */
-  source: string;
-
-  /**
-   * @generated from field: string reason = 6;
-   */
-  reason: string;
-
-  /**
-   * @generated from field: repeated device.v1.Difference changes = 7;
-   */
-  changes: Difference[];
-
-  /**
-   * @generated from field: optional device.v1.GroupLabel group = 8;
-   */
-  group?: GroupLabel | undefined;
-
-  /**
-   * @generated from field: string request_id = 9;
-   */
-  requestId: string;
-
-  /**
-   * @generated from field: optional string batch_id = 10;
-   */
-  batchId?: string | undefined;
-
-  /**
-   * @generated from field: string operation_id = 11;
-   */
-  operationId: string;
-
-  /**
-   * @generated from field: int64 version = 12;
-   */
-  version: bigint;
-
-  /**
-   * @generated from field: optional string item_id = 13;
-   */
-  itemId?: string | undefined;
-};
-
-/**
- * Describes the message device.v1.Event.
- * Use `create(EventSchema)` to create a new message.
- */
-export const EventSchema: GenMessage<Event> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 9);
-
-/**
- * @generated from message device.v1.Receipt
- */
-export type Receipt = Message<"device.v1.Receipt"> & {
-  /**
-   * @generated from field: string operation_id = 1;
-   */
-  operationId: string;
-
-  /**
-   * @generated from field: string outcome = 2;
-   */
-  outcome: string;
-
-  /**
-   * @generated from field: string request_id = 3;
-   */
-  requestId: string;
-
-  /**
-   * @generated from field: optional string target_id = 4;
-   */
-  targetId?: string | undefined;
-
-  /**
-   * @generated from field: optional int64 version = 5;
-   */
-  version?: bigint | undefined;
-
-  /**
-   * @generated from field: optional string batch_id = 6;
-   */
-  batchId?: string | undefined;
-
-  /**
-   * @generated from field: optional string reason_code = 7;
-   */
-  reasonCode?: string | undefined;
-
-  /**
-   * @generated from field: optional string client_request_id = 8;
-   */
-  clientRequestId?: string | undefined;
-};
-
-/**
- * Describes the message device.v1.Receipt.
- * Use `create(ReceiptSchema)` to create a new message.
- */
-export const ReceiptSchema: GenMessage<Receipt> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 10);
-
-/**
- * @generated from message device.v1.Counts
- */
-export type Counts = Message<"device.v1.Counts"> & {
-  /**
-   * @generated from field: int32 total = 1;
-   */
-  total: number;
-
-  /**
-   * @generated from field: int32 ready = 2;
-   */
-  ready: number;
-
-  /**
-   * @generated from field: int32 duplicate = 3;
-   */
-  duplicate: number;
-
-  /**
-   * @generated from field: int32 success = 4;
-   */
-  success: number;
-
-  /**
-   * @generated from field: int32 failed = 5;
-   */
-  failed: number;
-
-  /**
-   * @generated from field: int32 skipped = 6;
-   */
-  skipped: number;
-
-  /**
-   * @generated from field: int32 unknown = 7;
-   */
-  unknown: number;
-
-  /**
-   * @generated from field: int32 pending = 8;
-   */
-  pending: number;
-
-  /**
-   * @generated from field: int32 processing = 9;
-   */
-  processing: number;
-};
-
-/**
- * Describes the message device.v1.Counts.
- * Use `create(CountsSchema)` to create a new message.
- */
-export const CountsSchema: GenMessage<Counts> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 11);
-
-/**
- * @generated from message device.v1.ItemResult
- */
-export type ItemResult = Message<"device.v1.ItemResult"> & {
-  /**
-   * @generated from field: string item_id = 1;
-   */
-  itemId: string;
-
-  /**
-   * @generated from field: int32 position = 2;
-   */
-  position: number;
-
-  /**
-   * @generated from field: optional int32 row_number = 3;
-   */
-  rowNumber?: number | undefined;
-
-  /**
-   * @generated from field: optional string device_id = 4;
-   */
-  deviceId?: string | undefined;
-
-  /**
-   * @generated from field: optional string device_code = 5;
-   */
-  deviceCode?: string | undefined;
-
-  /**
-   * @generated from field: string result = 6;
-   */
-  result: string;
-
-  /**
-   * @generated from field: optional string reason_code = 7;
-   */
-  reasonCode?: string | undefined;
-
-  /**
-   * @generated from field: optional string field = 8;
-   */
-  field?: string | undefined;
-
-  /**
-   * @generated from field: optional string message = 9;
-   */
-  message?: string | undefined;
-
-  /**
-   * @generated from field: optional string request_id = 10;
-   */
-  requestId?: string | undefined;
-
-  /**
-   * @generated from field: optional int64 version = 11;
-   */
-  version?: bigint | undefined;
-
-  /**
-   * @generated from field: optional int64 membership_version = 12;
-   */
-  membershipVersion?: bigint | undefined;
-
-  /**
-   * @generated from field: optional device.v1.DeviceStatus status = 13;
-   */
-  status?: DeviceStatus | undefined;
-
-  /**
-   * @generated from field: optional device.v1.DeviceInput input = 14;
-   */
-  input?: DeviceInput | undefined;
-
-  /**
-   * @generated from field: repeated int32 matching_rows = 15;
-   */
-  matchingRows: number[];
-
-  /**
-   * @generated from field: repeated device.v1.DeviceLabel matches = 16;
-   */
-  matches: DeviceLabel[];
-
-  /**
-   * @generated from field: repeated string affected_actions = 17;
-   */
-  affectedActions: string[];
-
-  /**
-   * @generated from field: optional string name = 18;
-   */
-  name?: string | undefined;
-
-  /**
-   * The fields above describe the original result. Only a currently
-   * readable device can be selected for a subsequent operation.
-   *
-   * @generated from field: optional device.v1.DeviceLabel current = 19;
-   */
-  current?: DeviceLabel | undefined;
-};
-
-/**
- * Describes the message device.v1.ItemResult.
- * Use `create(ItemResultSchema)` to create a new message.
- */
-export const ItemResultSchema: GenMessage<ItemResult> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 12);
-
-/**
- * @generated from message device.v1.DeviceLabel
- */
-export type DeviceLabel = Message<"device.v1.DeviceLabel"> & {
-  /**
-   * @generated from field: string device_id = 1;
-   */
-  deviceId: string;
-
-  /**
-   * @generated from field: string device_code = 2;
-   */
-  deviceCode: string;
-
-  /**
-   * @generated from field: string name = 3;
-   */
-  name: string;
-
-  /**
-   * @generated from field: int64 version = 4;
-   */
-  version: bigint;
-
-  /**
-   * @generated from field: int64 membership_version = 5;
-   */
-  membershipVersion: bigint;
-};
-
-/**
- * Describes the message device.v1.DeviceLabel.
- * Use `create(DeviceLabelSchema)` to create a new message.
- */
-export const DeviceLabelSchema: GenMessage<DeviceLabel> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 13);
-
-/**
- * @generated from message device.v1.Preview
- */
-export type Preview = Message<"device.v1.Preview"> & {
-  /**
-   * @generated from field: string preview_token = 1;
-   */
-  previewToken: string;
-
-  /**
-   * @generated from field: google.protobuf.Timestamp expires_at = 2;
-   */
-  expiresAt?: Timestamp | undefined;
-
-  /**
-   * @generated from field: string summary = 3;
-   */
-  summary: string;
-
-  /**
-   * @generated from field: repeated device.v1.ItemResult items = 4;
-   */
-  items: ItemResult[];
-
-  /**
-   * @generated from field: repeated string warnings = 5;
-   */
-  warnings: string[];
-
-  /**
-   * @generated from field: optional device.v1.DeviceInput input = 6;
-   */
-  input?: DeviceInput | undefined;
-
-  /**
-   * @generated from field: repeated device.v1.Difference changes = 7;
-   */
-  changes: Difference[];
-
-  /**
-   * @generated from field: bool duplicate = 8;
-   */
-  duplicate: boolean;
-
-  /**
-   * @generated from field: repeated device.v1.DeviceLabel matches = 9;
-   */
-  matches: DeviceLabel[];
-
-  /**
-   * @generated from field: repeated string affected_actions = 10;
-   */
-  affectedActions: string[];
-};
-
-/**
- * Describes the message device.v1.Preview.
- * Use `create(PreviewSchema)` to create a new message.
- */
-export const PreviewSchema: GenMessage<Preview> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 14);
-
-/**
- * @generated from message device.v1.BatchPreview
- */
-export type BatchPreview = Message<"device.v1.BatchPreview"> & {
-  /**
-   * @generated from field: string batch_id = 1;
-   */
-  batchId: string;
-
-  /**
-   * @generated from field: string preview_token = 2;
-   */
-  previewToken: string;
-
-  /**
-   * @generated from field: google.protobuf.Timestamp expires_at = 3;
-   */
-  expiresAt?: Timestamp | undefined;
-
-  /**
-   * @generated from field: device.v1.Counts counts = 4;
-   */
-  counts?: Counts | undefined;
-
-  /**
-   * @generated from field: repeated device.v1.ItemResult items = 5;
-   */
-  items: ItemResult[];
-
-  /**
-   * @generated from field: string summary = 6;
-   */
-  summary: string;
-
-  /**
-   * @generated from field: repeated string warnings = 7;
-   */
-  warnings: string[];
-
-  /**
-   * @generated from field: optional device.v1.GroupLabel group = 8;
-   */
-  group?: GroupLabel | undefined;
-
-  /**
-   * @generated from field: optional bool joining = 9;
-   */
-  joining?: boolean | undefined;
-};
-
-/**
- * Describes the message device.v1.BatchPreview.
- * Use `create(BatchPreviewSchema)` to create a new message.
- */
-export const BatchPreviewSchema: GenMessage<BatchPreview> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 15);
-
-/**
- * @generated from message device.v1.BatchResult
- */
-export type BatchResult = Message<"device.v1.BatchResult"> & {
-  /**
-   * @generated from field: string batch_id = 1;
-   */
-  batchId: string;
-
-  /**
-   * @generated from field: string operation_id = 2;
-   */
-  operationId: string;
-
-  /**
-   * @generated from field: string status = 3;
-   */
-  status: string;
-
-  /**
-   * @generated from field: device.v1.Counts counts = 4;
-   */
-  counts?: Counts | undefined;
-
-  /**
-   * @generated from field: repeated device.v1.ItemResult items = 5;
-   */
-  items: ItemResult[];
-
-  /**
-   * @generated from field: optional string continuation = 6;
-   */
-  continuation?: string | undefined;
-
-  /**
-   * @generated from field: int32 page = 7;
-   */
-  page: number;
-
-  /**
-   * @generated from field: int32 page_size = 8;
-   */
-  pageSize: number;
-
-  /**
-   * @generated from field: optional string message = 9;
-   */
-  message?: string | undefined;
-
-  /**
-   * @generated from field: string action = 10;
-   */
-  action: string;
-};
-
-/**
- * Describes the message device.v1.BatchResult.
- * Use `create(BatchResultSchema)` to create a new message.
- */
-export const BatchResultSchema: GenMessage<BatchResult> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 16);
-
-/**
- * @generated from message device.v1.Workbook
- */
-export type Workbook = Message<"device.v1.Workbook"> & {
-  /**
-   * @generated from field: string file_name = 1;
-   */
-  fileName: string;
-
-  /**
-   * @generated from field: string media_type = 2;
-   */
-  mediaType: string;
-
-  /**
-   * @generated from field: string content_base64 = 3;
-   */
-  contentBase64: string;
-};
-
-/**
- * Describes the message device.v1.Workbook.
- * Use `create(WorkbookSchema)` to create a new message.
- */
-export const WorkbookSchema: GenMessage<Workbook> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 17);
-
-/**
- * @generated from message device.v1.Selection
- */
-export type Selection = Message<"device.v1.Selection"> & {
-  /**
-   * @generated from field: repeated string device_ids = 1;
-   */
-  deviceIds: string[];
-};
-
-/**
- * Describes the message device.v1.Selection.
- * Use `create(SelectionSchema)` to create a new message.
- */
-export const SelectionSchema: GenMessage<Selection> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 18);
-
-/**
- * @generated from message device.v1.ExportJob
- */
-export type ExportJob = Message<"device.v1.ExportJob"> & {
-  /**
-   * @generated from field: string export_id = 1;
-   */
-  exportId: string;
-
-  /**
-   * @generated from field: string operation_id = 2;
-   */
-  operationId: string;
-
-  /**
-   * @generated from field: string status = 3;
-   */
-  status: string;
-
-  /**
-   * @generated from field: int32 progress = 4;
-   */
-  progress: number;
-
-  /**
-   * @generated from field: int32 row_count = 5;
-   */
-  rowCount: number;
-
-  /**
-   * @generated from field: int32 parts = 6;
-   */
-  parts: number;
-
-  /**
-   * @generated from field: google.protobuf.Timestamp expires_at = 7;
-   */
-  expiresAt?: Timestamp | undefined;
-
-  /**
-   * @generated from field: optional string reason_code = 8;
-   */
-  reasonCode?: string | undefined;
-};
-
-/**
- * Describes the message device.v1.ExportJob.
- * Use `create(ExportJobSchema)` to create a new message.
- */
-export const ExportJobSchema: GenMessage<ExportJob> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 19);
+  fileDesc("ChZkZXZpY2UvdjEvZGV2aWNlLnByb3RvEglkZXZpY2UudjEijwEKEkxpc3REZXZpY2VzUmVxdWVzdBIsCgZmaWx0ZXIYASABKAsyFy5kZXZpY2UudjEuRGV2aWNlRmlsdGVySACIAQESEQoEcGFnZRgCIAEoBUgBiAEBEhYKCXBhZ2Vfc2l6ZRgDIAEoBUgCiAEBQgkKB19maWx0ZXJCBwoFX3BhZ2VCDAoKX3BhZ2Vfc2l6ZSJZChJEZXZpY2VEaXN0cmlidXRpb24SDwoHcGVuZGluZxgBIAEoAxIPCgdlbmFibGVkGAIgASgDEhAKCGRpc2FibGVkGAMgASgDEg8KB3JldGlyZWQYBCABKAMinwEKE0xpc3REZXZpY2VzUmVzcG9uc2USMwoMZGlzdHJpYnV0aW9uGAUgASgLMh0uZGV2aWNlLnYxLkRldmljZURpc3RyaWJ1dGlvbhIjCgVpdGVtcxgBIAMoCzIULmRldmljZS52MS5EZXZpY2VSb3cSDQoFdG90YWwYAiABKAMSDAoEcGFnZRgDIAEoBRIRCglwYWdlX3NpemUYBCABKAUiJQoQR2V0RGV2aWNlUmVxdWVzdBIRCglkZXZpY2VfaWQYASABKAkiPAoRR2V0RGV2aWNlUmVzcG9uc2USJwoGZGV0YWlsGAEgASgLMhcuZGV2aWNlLnYxLkRldmljZURldGFpbCKJAgoYTGlzdERldmljZUhpc3RvcnlSZXF1ZXN0EhEKCWRldmljZV9pZBgBIAEoCRIXCgpldmVudF90eXBlGAIgASgJSACIAQESLQoEZnJvbRgDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBIAYgBARIuCgV1bnRpbBgEIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBIAogBARIRCgRwYWdlGAUgASgFSAOIAQESFgoJcGFnZV9zaXplGAYgASgFSASIAQFCDQoLX2V2ZW50X3R5cGVCBwoFX2Zyb21CCAoGX3VudGlsQgcKBV9wYWdlQgwKCl9wYWdlX3NpemUibAoZTGlzdERldmljZUhpc3RvcnlSZXNwb25zZRIfCgVpdGVtcxgBIAMoCzIQLmRldmljZS52MS5FdmVudBINCgV0b3RhbBgCIAEoAxIMCgRwYWdlGAMgASgFEhEKCXBhZ2Vfc2l6ZRgEIAEoBSJDChpQcmV2aWV3UmVnaXN0cmF0aW9uUmVxdWVzdBIlCgVpbnB1dBgBIAEoCzIWLmRldmljZS52MS5EZXZpY2VJbnB1dCJCChtQcmV2aWV3UmVnaXN0cmF0aW9uUmVzcG9uc2USIwoHcHJldmlldxgBIAEoCzISLmRldmljZS52MS5QcmV2aWV3InoKFVJlZ2lzdGVyRGV2aWNlUmVxdWVzdBIUCgxvcGVyYXRpb25faWQYASABKAkSFQoNcHJldmlld190b2tlbhgCIAEoCRIeChFjb25maXJtX2R1cGxpY2F0ZRgDIAEoCEgAiAEBQhQKEl9jb25maXJtX2R1cGxpY2F0ZSJzChZSZWdpc3RlckRldmljZVJlc3BvbnNlEiMKB3JlY2VpcHQYASABKAsyEi5kZXZpY2UudjEuUmVjZWlwdBIpCgZkZXZpY2UYAiABKAsyFC5kZXZpY2UudjEuRGV2aWNlUm93SACIAQFCCQoHX2RldmljZSJmChpQcmV2aWV3RGV2aWNlVXBkYXRlUmVxdWVzdBIhCgZ0YXJnZXQYASABKAsyES5kZXZpY2UudjEuVGFyZ2V0EiUKBWlucHV0GAIgASgLMhYuZGV2aWNlLnYxLkRldmljZVBhdGNoIkIKG1ByZXZpZXdEZXZpY2VVcGRhdGVSZXNwb25zZRIjCgdwcmV2aWV3GAEgASgLMhIuZGV2aWNlLnYxLlByZXZpZXcieAoTVXBkYXRlRGV2aWNlUmVxdWVzdBIUCgxvcGVyYXRpb25faWQYASABKAkSFQoNcHJldmlld190b2tlbhgCIAEoCRIeChFjb25maXJtX2R1cGxpY2F0ZRgDIAEoCEgAiAEBQhQKEl9jb25maXJtX2R1cGxpY2F0ZSJxChRVcGRhdGVEZXZpY2VSZXNwb25zZRIjCgdyZWNlaXB0GAEgASgLMhIuZGV2aWNlLnYxLlJlY2VpcHQSKQoGZGV2aWNlGAIgASgLMhQuZGV2aWNlLnYxLkRldmljZVJvd0gAiAEBQgkKB19kZXZpY2UiOAoUUHJldmlld0VuYWJsZVJlcXVlc3QSIAoFaXRlbXMYASADKAsyES5kZXZpY2UudjEuVGFyZ2V0IkEKFVByZXZpZXdFbmFibGVSZXNwb25zZRIoCgdwcmV2aWV3GAEgASgLMhcuZGV2aWNlLnYxLkJhdGNoUHJldmlldyKYAQoURW5hYmxlRGV2aWNlc1JlcXVlc3QSFAoMb3BlcmF0aW9uX2lkGAEgASgJEhAKCGJhdGNoX2lkGAIgASgJEhoKDXByZXZpZXdfdG9rZW4YAyABKAlIAIgBARIZCgxjb250aW51YXRpb24YBCABKAlIAYgBAUIQCg5fcHJldmlld190b2tlbkIPCg1fY29udGludWF0aW9uIj4KFUVuYWJsZURldmljZXNSZXNwb25zZRIlCgViYXRjaBgBIAEoCzIWLmRldmljZS52MS5CYXRjaFJlc3VsdCJZChVQcmV2aWV3RGlzYWJsZVJlcXVlc3QSIAoFaXRlbXMYASADKAsyES5kZXZpY2UudjEuVGFyZ2V0EhMKBnJlYXNvbhgCIAEoCUgAiAEBQgkKB19yZWFzb24iQgoWUHJldmlld0Rpc2FibGVSZXNwb25zZRIoCgdwcmV2aWV3GAEgASgLMhcuZGV2aWNlLnYxLkJhdGNoUHJldmlldyKZAQoVRGlzYWJsZURldmljZXNSZXF1ZXN0EhQKDG9wZXJhdGlvbl9pZBgBIAEoCRIQCghiYXRjaF9pZBgCIAEoCRIaCg1wcmV2aWV3X3Rva2VuGAMgASgJSACIAQESGQoMY29udGludWF0aW9uGAQgASgJSAGIAQFCEAoOX3ByZXZpZXdfdG9rZW5CDwoNX2NvbnRpbnVhdGlvbiI/ChZEaXNhYmxlRGV2aWNlc1Jlc3BvbnNlEiUKBWJhdGNoGAEgASgLMhYuZGV2aWNlLnYxLkJhdGNoUmVzdWx0IkgKFFByZXZpZXdSZXRpcmVSZXF1ZXN0EiAKBWl0ZW1zGAEgAygLMhEuZGV2aWNlLnYxLlRhcmdldBIOCgZyZWFzb24YAiABKAkiQQoVUHJldmlld1JldGlyZVJlc3BvbnNlEigKB3ByZXZpZXcYASABKAsyFy5kZXZpY2UudjEuQmF0Y2hQcmV2aWV3IpgBChRSZXRpcmVEZXZpY2VzUmVxdWVzdBIUCgxvcGVyYXRpb25faWQYASABKAkSEAoIYmF0Y2hfaWQYAiABKAkSGgoNcHJldmlld190b2tlbhgDIAEoCUgAiAEBEhkKDGNvbnRpbnVhdGlvbhgEIAEoCUgBiAEBQhAKDl9wcmV2aWV3X3Rva2VuQg8KDV9jb250aW51YXRpb24iPgoVUmV0aXJlRGV2aWNlc1Jlc3BvbnNlEiUKBWJhdGNoGAEgASgLMhYuZGV2aWNlLnYxLkJhdGNoUmVzdWx0IjgKFFByZXZpZXdEZWxldGVSZXF1ZXN0EiAKBWl0ZW1zGAEgAygLMhEuZGV2aWNlLnYxLlRhcmdldCJBChVQcmV2aWV3RGVsZXRlUmVzcG9uc2USKAoHcHJldmlldxgBIAEoCzIXLmRldmljZS52MS5CYXRjaFByZXZpZXcimAEKFERlbGV0ZURldmljZXNSZXF1ZXN0EhQKDG9wZXJhdGlvbl9pZBgBIAEoCRIQCghiYXRjaF9pZBgCIAEoCRIaCg1wcmV2aWV3X3Rva2VuGAMgASgJSACIAQESGQoMY29udGludWF0aW9uGAQgASgJSAGIAQFCEAoOX3ByZXZpZXdfdG9rZW5CDwoNX2NvbnRpbnVhdGlvbiI+ChVEZWxldGVEZXZpY2VzUmVzcG9uc2USJQoFYmF0Y2gYASABKAsyFi5kZXZpY2UudjEuQmF0Y2hSZXN1bHQixwEKF0xpc3REZXZpY2VHcm91cHNSZXF1ZXN0EhQKB2tleXdvcmQYASABKAlIAIgBARIUCgdzb3J0X2J5GAIgASgJSAGIAQESFwoKZGVzY2VuZGluZxgDIAEoCEgCiAEBEhEKBHBhZ2UYBCABKAVIA4gBARIWCglwYWdlX3NpemUYBSABKAVIBIgBAUIKCghfa2V5d29yZEIKCghfc29ydF9ieUINCgtfZGVzY2VuZGluZ0IHCgVfcGFnZUIMCgpfcGFnZV9zaXplIm4KGExpc3REZXZpY2VHcm91cHNSZXNwb25zZRIiCgVpdGVtcxgBIAMoCzITLmRldmljZS52MS5Hcm91cFJvdxINCgV0b3RhbBgCIAEoAxIMCgRwYWdlGAMgASgFEhEKCXBhZ2Vfc2l6ZRgEIAEoBSKkAQoVR2V0RGV2aWNlR3JvdXBSZXF1ZXN0EhAKCGdyb3VwX2lkGAEgASgJEiwKBnN0YXR1cxgCIAEoDjIXLmRldmljZS52MS5EZXZpY2VTdGF0dXNIAIgBARIRCgRwYWdlGAMgASgFSAGIAQESFgoJcGFnZV9zaXplGAQgASgFSAKIAQFCCQoHX3N0YXR1c0IHCgVfcGFnZUIMCgpfcGFnZV9zaXplIpEBChZHZXREZXZpY2VHcm91cFJlc3BvbnNlEiIKBWdyb3VwGAEgASgLMhMuZGV2aWNlLnYxLkdyb3VwUm93EiMKBWl0ZW1zGAIgAygLMhQuZGV2aWNlLnYxLkRldmljZVJvdxINCgV0b3RhbBgDIAEoAxIMCgRwYWdlGAQgASgFEhEKCXBhZ2Vfc2l6ZRgFIAEoBSJoChhDcmVhdGVEZXZpY2VHcm91cFJlcXVlc3QSFAoMb3BlcmF0aW9uX2lkGAEgASgJEgwKBG5hbWUYAiABKAkSGAoLZGVzY3JpcHRpb24YAyABKAlIAIgBAUIOCgxfZGVzY3JpcHRpb24iQAoZQ3JlYXRlRGV2aWNlR3JvdXBSZXNwb25zZRIjCgdyZWNlaXB0GAEgASgLMhIuZGV2aWNlLnYxLlJlY2VpcHQilAEKGFVwZGF0ZURldmljZUdyb3VwUmVxdWVzdBIUCgxvcGVyYXRpb25faWQYASABKAkSEAoIZ3JvdXBfaWQYAiABKAkSGAoQZXhwZWN0ZWRfdmVyc2lvbhgDIAEoAxIMCgRuYW1lGAQgASgJEhgKC2Rlc2NyaXB0aW9uGAUgASgJSACIAQFCDgoMX2Rlc2NyaXB0aW9uInMKGVVwZGF0ZURldmljZUdyb3VwUmVzcG9uc2USIwoHcmVjZWlwdBgBIAEoCzISLmRldmljZS52MS5SZWNlaXB0EicKBWdyb3VwGAIgASgLMhMuZGV2aWNlLnYxLkdyb3VwUm93SACIAQFCCAoGX2dyb3VwImsKG1ByZXZpZXdHcm91cERlbGV0aW9uUmVxdWVzdBIQCghncm91cF9pZBgBIAEoCRIYChBleHBlY3RlZF92ZXJzaW9uGAIgASgDEiAKGGV4cGVjdGVkX21lbWJlcl9yZXZpc2lvbhgDIAEoAyJDChxQcmV2aWV3R3JvdXBEZWxldGlvblJlc3BvbnNlEiMKB3ByZXZpZXcYASABKAsyEi5kZXZpY2UudjEuUHJldmlldyJHChhEZWxldGVEZXZpY2VHcm91cFJlcXVlc3QSFAoMb3BlcmF0aW9uX2lkGAEgASgJEhUKDXByZXZpZXdfdG9rZW4YAiABKAkiQAoZRGVsZXRlRGV2aWNlR3JvdXBSZXNwb25zZRIjCgdyZWNlaXB0GAEgASgLMhIuZGV2aWNlLnYxLlJlY2VpcHQitwEKHExpc3RNZW1iZXJzaGlwT3B0aW9uc1JlcXVlc3QSFAoHa2V5d29yZBgBIAEoCUgAiAEBEhUKCGdyb3VwX2lkGAIgASgJSAGIAQESDwoHam9pbmluZxgDIAEoCBIRCgRwYWdlGAQgASgFSAKIAQESFgoJcGFnZV9zaXplGAUgASgFSAOIAQFCCgoIX2tleXdvcmRCCwoJX2dyb3VwX2lkQgcKBV9wYWdlQgwKCl9wYWdlX3NpemUinwEKHUxpc3RNZW1iZXJzaGlwT3B0aW9uc1Jlc3BvbnNlEiUKBmdyb3VwcxgBIAMoCzIVLmRldmljZS52MS5Hcm91cExhYmVsEicKB2RldmljZXMYAiADKAsyFi5kZXZpY2UudjEuRGV2aWNlTGFiZWwSDQoFdG90YWwYAyABKAMSDAoEcGFnZRgEIAEoBRIRCglwYWdlX3NpemUYBSABKAUiXwoYUHJldmlld01lbWJlcnNoaXBSZXF1ZXN0EhAKCGdyb3VwX2lkGAEgASgJEg8KB2pvaW5pbmcYAiABKAgSIAoFaXRlbXMYAyADKAsyES5kZXZpY2UudjEuVGFyZ2V0IkUKGVByZXZpZXdNZW1iZXJzaGlwUmVzcG9uc2USKAoHcHJldmlldxgBIAEoCzIXLmRldmljZS52MS5CYXRjaFByZXZpZXcimwEKF0NoYW5nZU1lbWJlcnNoaXBSZXF1ZXN0EhQKDG9wZXJhdGlvbl9pZBgBIAEoCRIQCghiYXRjaF9pZBgCIAEoCRIaCg1wcmV2aWV3X3Rva2VuGAMgASgJSACIAQESGQoMY29udGludWF0aW9uGAQgASgJSAGIAQFCEAoOX3ByZXZpZXdfdG9rZW5CDwoNX2NvbnRpbnVhdGlvbiJBChhDaGFuZ2VNZW1iZXJzaGlwUmVzcG9uc2USJQoFYmF0Y2gYASABKAsyFi5kZXZpY2UudjEuQmF0Y2hSZXN1bHQihAEKHkxpc3RWaXNpYmxlRGV2aWNlR3JvdXBzUmVxdWVzdBIUCgdrZXl3b3JkGAEgASgJSACIAQESEQoEcGFnZRgCIAEoBUgBiAEBEhYKCXBhZ2Vfc2l6ZRgDIAEoBUgCiAEBQgoKCF9rZXl3b3JkQgcKBV9wYWdlQgwKCl9wYWdlX3NpemUidwofTGlzdFZpc2libGVEZXZpY2VHcm91cHNSZXNwb25zZRIkCgVpdGVtcxgBIAMoCzIVLmRldmljZS52MS5Hcm91cExhYmVsEg0KBXRvdGFsGAIgASgDEgwKBHBhZ2UYAyABKAUSEQoJcGFnZV9zaXplGAQgASgFIhoKGEdldEltcG9ydFRlbXBsYXRlUmVxdWVzdCJCChlHZXRJbXBvcnRUZW1wbGF0ZVJlc3BvbnNlEiUKCHdvcmtib29rGAEgASgLMhMuZGV2aWNlLnYxLldvcmtib29rIkEKFFByZXZpZXdJbXBvcnRSZXF1ZXN0EhEKCWZpbGVfbmFtZRgBIAEoCRIWCg5jb250ZW50X2Jhc2U2NBgCIAEoCSJBChVQcmV2aWV3SW1wb3J0UmVzcG9uc2USKAoHcHJldmlldxgBIAEoCzIXLmRldmljZS52MS5CYXRjaFByZXZpZXcijQEKFUxpc3RJbXBvcnRSb3dzUmVxdWVzdBIQCghiYXRjaF9pZBgBIAEoCRIUCgdwcm9ibGVtGAIgASgJSACIAQESEQoEcGFnZRgDIAEoBUgBiAEBEhYKCXBhZ2Vfc2l6ZRgEIAEoBUgCiAEBQgoKCF9wcm9ibGVtQgcKBV9wYWdlQgwKCl9wYWdlX3NpemUibgoWTGlzdEltcG9ydFJvd3NSZXNwb25zZRIkCgVpdGVtcxgBIAMoCzIVLmRldmljZS52MS5JdGVtUmVzdWx0Eg0KBXRvdGFsGAIgASgDEgwKBHBhZ2UYAyABKAUSEQoJcGFnZV9zaXplGAQgASgFIrcBChRJbXBvcnREZXZpY2VzUmVxdWVzdBIUCgxvcGVyYXRpb25faWQYASABKAkSEAoIYmF0Y2hfaWQYAiABKAkSGgoNcHJldmlld190b2tlbhgDIAEoCUgAiAEBEhkKDGNvbnRpbnVhdGlvbhgEIAEoCUgBiAEBEh0KFWNvbmZpcm1lZF9yb3dfbnVtYmVycxgFIAMoBUIQCg5fcHJldmlld190b2tlbkIPCg1fY29udGludWF0aW9uIj4KFUltcG9ydERldmljZXNSZXNwb25zZRIlCgViYXRjaBgBIAEoCzIWLmRldmljZS52MS5CYXRjaFJlc3VsdCKMAQoWR2V0SW1wb3J0UmVzdWx0UmVxdWVzdBIQCghiYXRjaF9pZBgBIAEoCRITCgZyZXN1bHQYAiABKAlIAIgBARIRCgRwYWdlGAMgASgFSAGIAQESFgoJcGFnZV9zaXplGAQgASgFSAKIAQFCCQoHX3Jlc3VsdEIHCgVfcGFnZUIMCgpfcGFnZV9zaXplIkAKF0dldEltcG9ydFJlc3VsdFJlc3BvbnNlEiUKBWJhdGNoGAEgASgLMhYuZGV2aWNlLnYxLkJhdGNoUmVzdWx0IiwKGEdldEltcG9ydEZhaWx1cmVzUmVxdWVzdBIQCghiYXRjaF9pZBgBIAEoCSJCChlHZXRJbXBvcnRGYWlsdXJlc1Jlc3BvbnNlEiUKCHdvcmtib29rGAEgASgLMhMuZGV2aWNlLnYxLldvcmtib29rInYKFFByZXZpZXdFeHBvcnRSZXF1ZXN0EikKCXNlbGVjdGlvbhgBIAEoCzIULmRldmljZS52MS5TZWxlY3Rpb25IABIpCgZmaWx0ZXIYAiABKAsyFy5kZXZpY2UudjEuRGV2aWNlRmlsdGVySABCCAoGc291cmNlImQKFVByZXZpZXdFeHBvcnRSZXNwb25zZRIjCgdwcmV2aWV3GAEgASgLMhIuZGV2aWNlLnYxLlByZXZpZXcSFgoOZWxpZ2libGVfY291bnQYAiABKAUSDgoGZmllbGRzGAMgAygJIl8KElN0YXJ0RXhwb3J0UmVxdWVzdBIUCgxvcGVyYXRpb25faWQYASABKAkSFQoNcHJldmlld190b2tlbhgCIAEoCRIcChRjb25maXJtZWRfZGV2aWNlX2lkcxgDIAMoCSI4ChNTdGFydEV4cG9ydFJlc3BvbnNlEiEKA2pvYhgBIAEoCzIULmRldmljZS52MS5FeHBvcnRKb2IiagoWR2V0RXhwb3J0U3RhdHVzUmVxdWVzdBIWCglleHBvcnRfaWQYASABKAlIAIgBARIZCgxvcGVyYXRpb25faWQYAiABKAlIAYgBAUIMCgpfZXhwb3J0X2lkQg8KDV9vcGVyYXRpb25faWQiPAoXR2V0RXhwb3J0U3RhdHVzUmVzcG9uc2USIQoDam9iGAEgASgLMhQuZGV2aWNlLnYxLkV4cG9ydEpvYiI8ChlEb3dubG9hZEV4cG9ydFBhcnRSZXF1ZXN0EhEKCWV4cG9ydF9pZBgBIAEoCRIMCgRwYXJ0GAIgASgFIogBChpEb3dubG9hZEV4cG9ydFBhcnRSZXNwb25zZRIRCglleHBvcnRfaWQYASABKAkSDAoEcGFydBgCIAEoBRINCgVwYXJ0cxgDIAEoBRITCgt0b3RhbF9ieXRlcxgEIAEoAxIlCgh3b3JrYm9vaxgFIAEoCzITLmRldmljZS52MS5Xb3JrYm9vayI+ChNDYW5jZWxFeHBvcnRSZXF1ZXN0EhEKCWV4cG9ydF9pZBgBIAEoCRIUCgxvcGVyYXRpb25faWQYAiABKAkiOwoUQ2FuY2VsRXhwb3J0UmVzcG9uc2USIwoHcmVjZWlwdBgBIAEoCzISLmRldmljZS52MS5SZWNlaXB0IpABChpHZXRNZW1iZXJzaGlwUmVzdWx0UmVxdWVzdBIQCghiYXRjaF9pZBgBIAEoCRITCgZyZXN1bHQYAiABKAlIAIgBARIRCgRwYWdlGAMgASgFSAGIAQESFgoJcGFnZV9zaXplGAQgASgFSAKIAQFCCQoHX3Jlc3VsdEIHCgVfcGFnZUIMCgpfcGFnZV9zaXplIkQKG0dldE1lbWJlcnNoaXBSZXN1bHRSZXNwb25zZRIlCgViYXRjaBgBIAEoCzIWLmRldmljZS52MS5CYXRjaFJlc3VsdCKTAQoZR2V0RGV2aWNlT3BlcmF0aW9uUmVxdWVzdBIUCgxvcGVyYXRpb25faWQYASABKAkSEQoEcGFnZRgCIAEoBUgAiAEBEhYKCXBhZ2Vfc2l6ZRgDIAEoBUgBiAEBEhMKBnJlc3VsdBgEIAEoCUgCiAEBQgcKBV9wYWdlQgwKCl9wYWdlX3NpemVCCQoHX3Jlc3VsdCKIAQoaR2V0RGV2aWNlT3BlcmF0aW9uUmVzcG9uc2USKAoHcmVjZWlwdBgBIAEoCzISLmRldmljZS52MS5SZWNlaXB0SACIAQESKgoFYmF0Y2gYAiABKAsyFi5kZXZpY2UudjEuQmF0Y2hSZXN1bHRIAYgBAUIKCghfcmVjZWlwdEIICgZfYmF0Y2giMAoYR2V0R3JvdXBPcGVyYXRpb25SZXF1ZXN0EhQKDG9wZXJhdGlvbl9pZBgBIAEoCSJAChlHZXRHcm91cE9wZXJhdGlvblJlc3BvbnNlEiMKB3JlY2VpcHQYASABKAsyEi5kZXZpY2UudjEuUmVjZWlwdCIvChdHZXRHcm91cENyZWF0aW9uUmVxdWVzdBIUCgxvcGVyYXRpb25faWQYASABKAkiPwoYR2V0R3JvdXBDcmVhdGlvblJlc3BvbnNlEiMKB3JlY2VpcHQYASABKAsyEi5kZXZpY2UudjEuUmVjZWlwdCIqChVHZXRMaW5rZWRNb2RlbFJlcXVlc3QSEQoJZGV2aWNlX2lkGAEgASgJIqYBChZHZXRMaW5rZWRNb2RlbFJlc3BvbnNlEi4KDW1vZGVsX3N1bW1hcnkYASABKAsyFy5kZXZpY2UudjEuTW9kZWxTdW1tYXJ5EjAKDmVmZmVjdGl2ZV90eXBlGAIgASgLMhguZGV2aWNlLnYxLkVmZmVjdGl2ZVR5cGUSFwoPYWxsb3dlZF9hY3Rpb25zGAMgAygJEhEKCWRldmljZV9pZBgEIAEoCSKNAgoNQ2F0YWxvZ09wdGlvbhIwCg5lZmZlY3RpdmVfdHlwZRgBIAEoCzIYLmRldmljZS52MS5FZmZlY3RpdmVUeXBlEjMKDW1vZGVsX3N1bW1hcnkYAiABKAsyFy5kZXZpY2UudjEuTW9kZWxTdW1tYXJ5SACIAQESLwoLdHlwZV90YXJnZXQYAyABKAsyFS5kZXZpY2UudjEuVHlwZVRhcmdldEgBiAEBEjEKDG1vZGVsX3RhcmdldBgEIAEoCzIWLmRldmljZS52MS5Nb2RlbFRhcmdldEgCiAEBQhAKDl9tb2RlbF9zdW1tYXJ5Qg4KDF90eXBlX3RhcmdldEIPCg1fbW9kZWxfdGFyZ2V0IqsCCiBMaXN0VmlzaWJsZUNhdGFsb2dGaWx0ZXJzUmVxdWVzdBIUCgdrZXl3b3JkGAEgASgJSACIAQESFwoKcGF0aF9xdWVyeRgCIAEoCUgBiAEBEhEKBHBhZ2UYAyABKAVIAogBARIWCglwYWdlX3NpemUYBCABKAVIA4gBARIWCglwYXJlbnRfaWQYBSABKAlIBIgBARIcCg9icm93c2VfY2hpbGRyZW4YByABKAhIBYgBARIjCgRraW5kGAYgASgOMhUuZGV2aWNlLnYxLkNob2ljZUtpbmRCCgoIX2tleXdvcmRCDQoLX3BhdGhfcXVlcnlCBwoFX3BhZ2VCDAoKX3BhZ2Vfc2l6ZUIMCgpfcGFyZW50X2lkQhIKEF9icm93c2VfY2hpbGRyZW4ifAohTGlzdFZpc2libGVDYXRhbG9nRmlsdGVyc1Jlc3BvbnNlEicKBWl0ZW1zGAEgAygLMhguZGV2aWNlLnYxLkNhdGFsb2dPcHRpb24SDQoFdG90YWwYAiABKAMSDAoEcGFnZRgDIAEoBRIRCglwYWdlX3NpemUYBCABKAUiqQIKHkxpc3RSZWdpc3RyYXRpb25PcHRpb25zUmVxdWVzdBIUCgdrZXl3b3JkGAEgASgJSACIAQESFwoKcGF0aF9xdWVyeRgCIAEoCUgBiAEBEhEKBHBhZ2UYAyABKAVIAogBARIWCglwYWdlX3NpemUYBCABKAVIA4gBARIWCglwYXJlbnRfaWQYBSABKAlIBIgBARIcCg9icm93c2VfY2hpbGRyZW4YByABKAhIBYgBARIjCgRraW5kGAYgASgOMhUuZGV2aWNlLnYxLkNob2ljZUtpbmRCCgoIX2tleXdvcmRCDQoLX3BhdGhfcXVlcnlCBwoFX3BhZ2VCDAoKX3BhZ2Vfc2l6ZUIMCgpfcGFyZW50X2lkQhIKEF9icm93c2VfY2hpbGRyZW4iegofTGlzdFJlZ2lzdHJhdGlvbk9wdGlvbnNSZXNwb25zZRInCgVpdGVtcxgBIAMoCzIYLmRldmljZS52MS5DYXRhbG9nT3B0aW9uEg0KBXRvdGFsGAIgASgDEgwKBHBhZ2UYAyABKAUSEQoJcGFnZV9zaXplGAQgASgFIqUCChxMaXN0RGlyZWN0VHlwZU9wdGlvbnNSZXF1ZXN0EhQKB2tleXdvcmQYASABKAlIAIgBARIXCgpwYXRoX3F1ZXJ5GAIgASgJSAGIAQESEQoEcGFnZRgDIAEoBUgCiAEBEhYKCXBhZ2Vfc2l6ZRgEIAEoBUgDiAEBEhYKCXBhcmVudF9pZBgFIAEoCUgEiAEBEhwKD2Jyb3dzZV9jaGlsZHJlbhgHIAEoCEgFiAEBEiEKBnRhcmdldBgGIAEoCzIRLmRldmljZS52MS5UYXJnZXRCCgoIX2tleXdvcmRCDQoLX3BhdGhfcXVlcnlCBwoFX3BhZ2VCDAoKX3BhZ2Vfc2l6ZUIMCgpfcGFyZW50X2lkQhIKEF9icm93c2VfY2hpbGRyZW4ieAodTGlzdERpcmVjdFR5cGVPcHRpb25zUmVzcG9uc2USJwoFaXRlbXMYASADKAsyGC5kZXZpY2UudjEuQ2F0YWxvZ09wdGlvbhINCgV0b3RhbBgCIAEoAxIMCgRwYWdlGAMgASgFEhEKCXBhZ2Vfc2l6ZRgEIAEoBSKnAgoeTGlzdE1vZGVsQmluZGluZ09wdGlvbnNSZXF1ZXN0EhQKB2tleXdvcmQYASABKAlIAIgBARIXCgpwYXRoX3F1ZXJ5GAIgASgJSAGIAQESEQoEcGFnZRgDIAEoBUgCiAEBEhYKCXBhZ2Vfc2l6ZRgEIAEoBUgDiAEBEhYKCXBhcmVudF9pZBgFIAEoCUgEiAEBEhwKD2Jyb3dzZV9jaGlsZHJlbhgHIAEoCEgFiAEBEiEKBnRhcmdldBgGIAEoCzIRLmRldmljZS52MS5UYXJnZXRCCgoIX2tleXdvcmRCDQoLX3BhdGhfcXVlcnlCBwoFX3BhZ2VCDAoKX3BhZ2Vfc2l6ZUIMCgpfcGFyZW50X2lkQhIKEF9icm93c2VfY2hpbGRyZW4iegofTGlzdE1vZGVsQmluZGluZ09wdGlvbnNSZXNwb25zZRInCgVpdGVtcxgBIAMoCzIYLmRldmljZS52MS5DYXRhbG9nT3B0aW9uEg0KBXRvdGFsGAIgASgDEgwKBHBhZ2UYAyABKAUSEQoJcGFnZV9zaXplGAQgASgFIqsCCiJMaXN0TW9kZWxSZXBsYWNlbWVudE9wdGlvbnNSZXF1ZXN0EhQKB2tleXdvcmQYASABKAlIAIgBARIXCgpwYXRoX3F1ZXJ5GAIgASgJSAGIAQESEQoEcGFnZRgDIAEoBUgCiAEBEhYKCXBhZ2Vfc2l6ZRgEIAEoBUgDiAEBEhYKCXBhcmVudF9pZBgFIAEoCUgEiAEBEhwKD2Jyb3dzZV9jaGlsZHJlbhgHIAEoCEgFiAEBEiEKBnRhcmdldBgGIAEoCzIRLmRldmljZS52MS5UYXJnZXRCCgoIX2tleXdvcmRCDQoLX3BhdGhfcXVlcnlCBwoFX3BhZ2VCDAoKX3BhZ2Vfc2l6ZUIMCgpfcGFyZW50X2lkQhIKEF9icm93c2VfY2hpbGRyZW4ifgojTGlzdE1vZGVsUmVwbGFjZW1lbnRPcHRpb25zUmVzcG9uc2USJwoFaXRlbXMYASADKAsyGC5kZXZpY2UudjEuQ2F0YWxvZ09wdGlvbhINCgV0b3RhbBgCIAEoAxIMCgRwYWdlGAMgASgFEhEKCXBhZ2Vfc2l6ZRgEIAEoBSKmAgoeTGlzdEJhdGNoQmluZGluZ09wdGlvbnNSZXF1ZXN0EhQKB2tleXdvcmQYASABKAlIAIgBARIXCgpwYXRoX3F1ZXJ5GAIgASgJSAGIAQESEQoEcGFnZRgDIAEoBUgCiAEBEhYKCXBhZ2Vfc2l6ZRgEIAEoBUgDiAEBEhYKCXBhcmVudF9pZBgFIAEoCUgEiAEBEhwKD2Jyb3dzZV9jaGlsZHJlbhgHIAEoCEgFiAEBEiAKBWl0ZW1zGAYgAygLMhEuZGV2aWNlLnYxLlRhcmdldEIKCghfa2V5d29yZEINCgtfcGF0aF9xdWVyeUIHCgVfcGFnZUIMCgpfcGFnZV9zaXplQgwKCl9wYXJlbnRfaWRCEgoQX2Jyb3dzZV9jaGlsZHJlbiJ6Ch9MaXN0QmF0Y2hCaW5kaW5nT3B0aW9uc1Jlc3BvbnNlEicKBWl0ZW1zGAEgAygLMhguZGV2aWNlLnYxLkNhdGFsb2dPcHRpb24SDQoFdG90YWwYAiABKAMSDAoEcGFnZRgDIAEoBRIRCglwYWdlX3NpemUYBCABKAUiZgoaUHJldmlld01vZGVsQmluZGluZ1JlcXVlc3QSIQoGdGFyZ2V0GAEgASgLMhEuZGV2aWNlLnYxLlRhcmdldBIlCgVtb2RlbBgCIAEoCzIWLmRldmljZS52MS5Nb2RlbFRhcmdldCJCChtQcmV2aWV3TW9kZWxCaW5kaW5nUmVzcG9uc2USIwoHcHJldmlldxgBIAEoCzISLmRldmljZS52MS5QcmV2aWV3IrMBChZCaW5kRGV2aWNlTW9kZWxSZXF1ZXN0EhQKDG9wZXJhdGlvbl9pZBgBIAEoCRIVCg1wcmV2aWV3X3Rva2VuGAIgASgJEh8KEmNvbmZpcm1fZGlmZmVyZW5jZRgDIAEoCEgAiAEBEh4KEWNvbmZpcm1fZHVwbGljYXRlGAQgASgISAGIAQFCFQoTX2NvbmZpcm1fZGlmZmVyZW5jZUIUChJfY29uZmlybV9kdXBsaWNhdGUidAoXQmluZERldmljZU1vZGVsUmVzcG9uc2USIwoHcmVjZWlwdBgBIAEoCzISLmRldmljZS52MS5SZWNlaXB0EikKBmRldmljZRgCIAEoCzIULmRldmljZS52MS5EZXZpY2VSb3dIAIgBAUIJCgdfZGV2aWNlIpABCh5QcmV2aWV3TW9kZWxSZXBsYWNlbWVudFJlcXVlc3QSIQoGdGFyZ2V0GAEgASgLMhEuZGV2aWNlLnYxLlRhcmdldBIlCgVtb2RlbBgCIAEoCzIWLmRldmljZS52MS5Nb2RlbFRhcmdldBIUCgxvbGRfbW9kZWxfaWQYAyABKAkSDgoGcmVhc29uGAQgASgJIkYKH1ByZXZpZXdNb2RlbFJlcGxhY2VtZW50UmVzcG9uc2USIwoHcHJldmlldxgBIAEoCzISLmRldmljZS52MS5QcmV2aWV3IrYBChlSZXBsYWNlRGV2aWNlTW9kZWxSZXF1ZXN0EhQKDG9wZXJhdGlvbl9pZBgBIAEoCRIVCg1wcmV2aWV3X3Rva2VuGAIgASgJEh8KEmNvbmZpcm1fZGlmZmVyZW5jZRgDIAEoCEgAiAEBEh4KEWNvbmZpcm1fZHVwbGljYXRlGAQgASgISAGIAQFCFQoTX2NvbmZpcm1fZGlmZmVyZW5jZUIUChJfY29uZmlybV9kdXBsaWNhdGUidwoaUmVwbGFjZURldmljZU1vZGVsUmVzcG9uc2USIwoHcmVjZWlwdBgBIAEoCzISLmRldmljZS52MS5SZWNlaXB0EikKBmRldmljZRgCIAEoCzIULmRldmljZS52MS5EZXZpY2VSb3dIAIgBAUIJCgdfZGV2aWNlImgKHVByZXZpZXdNb2RlbERldGFjaG1lbnRSZXF1ZXN0EiEKBnRhcmdldBgBIAEoCzIRLmRldmljZS52MS5UYXJnZXQSFAoMb2xkX21vZGVsX2lkGAMgASgJEg4KBnJlYXNvbhgEIAEoCSJFCh5QcmV2aWV3TW9kZWxEZXRhY2htZW50UmVzcG9uc2USIwoHcHJldmlldxgBIAEoCzISLmRldmljZS52MS5QcmV2aWV3IkcKGFVuYmluZERldmljZU1vZGVsUmVxdWVzdBIUCgxvcGVyYXRpb25faWQYASABKAkSFQoNcHJldmlld190b2tlbhgCIAEoCSJ2ChlVbmJpbmREZXZpY2VNb2RlbFJlc3BvbnNlEiMKB3JlY2VpcHQYASABKAsyEi5kZXZpY2UudjEuUmVjZWlwdBIpCgZkZXZpY2UYAiABKAsyFC5kZXZpY2UudjEuRGV2aWNlUm93SACIAQFCCQoHX2RldmljZSJqCh9QcmV2aWV3QmF0Y2hNb2RlbEJpbmRpbmdSZXF1ZXN0EiAKBWl0ZW1zGAEgAygLMhEuZGV2aWNlLnYxLlRhcmdldBIlCgVtb2RlbBgCIAEoCzIWLmRldmljZS52MS5Nb2RlbFRhcmdldCJMCiBQcmV2aWV3QmF0Y2hNb2RlbEJpbmRpbmdSZXNwb25zZRIoCgdwcmV2aWV3GAEgASgLMhcuZGV2aWNlLnYxLkJhdGNoUHJldmlldyJZCg9CaW5kaW5nRGVjaXNpb24SDwoHaXRlbV9pZBgBIAEoCRIaChJjb25maXJtX2RpZmZlcmVuY2UYAiABKAgSGQoRY29uZmlybV9kdXBsaWNhdGUYAyABKAgi0gEKG0JhdGNoQmluZERldmljZU1vZGVsUmVxdWVzdBIUCgxvcGVyYXRpb25faWQYASABKAkSEAoIYmF0Y2hfaWQYAiABKAkSGgoNcHJldmlld190b2tlbhgDIAEoCUgAiAEBEhkKDGNvbnRpbnVhdGlvbhgEIAEoCUgBiAEBEjEKDWNvbmZpcm1hdGlvbnMYBSADKAsyGi5kZXZpY2UudjEuQmluZGluZ0RlY2lzaW9uQhAKDl9wcmV2aWV3X3Rva2VuQg8KDV9jb250aW51YXRpb24iRQocQmF0Y2hCaW5kRGV2aWNlTW9kZWxSZXNwb25zZRIlCgViYXRjaBgBIAEoCzIWLmRldmljZS52MS5CYXRjaFJlc3VsdCKjAQoXR2V0QmluZGluZ1Jlc3VsdFJlcXVlc3QSFAoMb3BlcmF0aW9uX2lkGAEgASgJEhAKCGJhdGNoX2lkGAIgASgJEhMKBnJlc3VsdBgDIAEoCUgAiAEBEhEKBHBhZ2UYBCABKAVIAYgBARIWCglwYWdlX3NpemUYBSABKAVIAogBAUIJCgdfcmVzdWx0QgcKBV9wYWdlQgwKCl9wYWdlX3NpemUiQQoYR2V0QmluZGluZ1Jlc3VsdFJlc3BvbnNlEiUKBWJhdGNoGAEgASgLMhYuZGV2aWNlLnYxLkJhdGNoUmVzdWx0KlYKCkNob2ljZUtpbmQSGwoXQ0hPSUNFX0tJTkRfVU5TUEVDSUZJRUQQABIUChBDSE9JQ0VfS0lORF9UWVBFEAESFQoRQ0hPSUNFX0tJTkRfTU9ERUwQAjKOfgoNRGV2aWNlU2VydmljZRJyCgtMaXN0RGV2aWNlcxIdLmRldmljZS52MS5MaXN0RGV2aWNlc1JlcXVlc3QaHi5kZXZpY2UudjEuTGlzdERldmljZXNSZXNwb25zZSIkgtPkkwIeOgEqIhkvYXBpL2RldmljZS92MS9pdGVtcy9saXN0EmsKCUdldERldmljZRIbLmRldmljZS52MS5HZXREZXZpY2VSZXF1ZXN0GhwuZGV2aWNlLnYxLkdldERldmljZVJlc3BvbnNlIiOC0+STAh0SGy9hcGkvZGV2aWNlL3YxL2l0ZW1zL2RldGFpbBKEAQoRTGlzdERldmljZUhpc3RvcnkSIy5kZXZpY2UudjEuTGlzdERldmljZUhpc3RvcnlSZXF1ZXN0GiQuZGV2aWNlLnYxLkxpc3REZXZpY2VIaXN0b3J5UmVzcG9uc2UiJILT5JMCHhIcL2FwaS9kZXZpY2UvdjEvaXRlbXMvaGlzdG9yeRKWAQoTUHJldmlld1JlZ2lzdHJhdGlvbhIlLmRldmljZS52MS5QcmV2aWV3UmVnaXN0cmF0aW9uUmVxdWVzdBomLmRldmljZS52MS5QcmV2aWV3UmVnaXN0cmF0aW9uUmVzcG9uc2UiMILT5JMCKjoBKiIlL2FwaS9kZXZpY2UvdjEvaXRlbXMvcmVnaXN0ZXItcHJldmlldxJ/Cg5SZWdpc3RlckRldmljZRIgLmRldmljZS52MS5SZWdpc3RlckRldmljZVJlcXVlc3QaIS5kZXZpY2UudjEuUmVnaXN0ZXJEZXZpY2VSZXNwb25zZSIogtPkkwIiOgEqIh0vYXBpL2RldmljZS92MS9pdGVtcy9yZWdpc3RlchKUAQoTUHJldmlld0RldmljZVVwZGF0ZRIlLmRldmljZS52MS5QcmV2aWV3RGV2aWNlVXBkYXRlUmVxdWVzdBomLmRldmljZS52MS5QcmV2aWV3RGV2aWNlVXBkYXRlUmVzcG9uc2UiLoLT5JMCKDoBKiIjL2FwaS9kZXZpY2UvdjEvaXRlbXMvdXBkYXRlLXByZXZpZXcSdwoMVXBkYXRlRGV2aWNlEh4uZGV2aWNlLnYxLlVwZGF0ZURldmljZVJlcXVlc3QaHy5kZXZpY2UudjEuVXBkYXRlRGV2aWNlUmVzcG9uc2UiJoLT5JMCIDoBKiIbL2FwaS9kZXZpY2UvdjEvaXRlbXMvdXBkYXRlEoIBCg1QcmV2aWV3RW5hYmxlEh8uZGV2aWNlLnYxLlByZXZpZXdFbmFibGVSZXF1ZXN0GiAuZGV2aWNlLnYxLlByZXZpZXdFbmFibGVSZXNwb25zZSIugtPkkwIoOgEqIiMvYXBpL2RldmljZS92MS9pdGVtcy9lbmFibGUtcHJldmlldxJ6Cg1FbmFibGVEZXZpY2VzEh8uZGV2aWNlLnYxLkVuYWJsZURldmljZXNSZXF1ZXN0GiAuZGV2aWNlLnYxLkVuYWJsZURldmljZXNSZXNwb25zZSImgtPkkwIgOgEqIhsvYXBpL2RldmljZS92MS9pdGVtcy9lbmFibGUShgEKDlByZXZpZXdEaXNhYmxlEiAuZGV2aWNlLnYxLlByZXZpZXdEaXNhYmxlUmVxdWVzdBohLmRldmljZS52MS5QcmV2aWV3RGlzYWJsZVJlc3BvbnNlIi+C0+STAik6ASoiJC9hcGkvZGV2aWNlL3YxL2l0ZW1zL2Rpc2FibGUtcHJldmlldxJ+Cg5EaXNhYmxlRGV2aWNlcxIgLmRldmljZS52MS5EaXNhYmxlRGV2aWNlc1JlcXVlc3QaIS5kZXZpY2UudjEuRGlzYWJsZURldmljZXNSZXNwb25zZSIngtPkkwIhOgEqIhwvYXBpL2RldmljZS92MS9pdGVtcy9kaXNhYmxlEoIBCg1QcmV2aWV3UmV0aXJlEh8uZGV2aWNlLnYxLlByZXZpZXdSZXRpcmVSZXF1ZXN0GiAuZGV2aWNlLnYxLlByZXZpZXdSZXRpcmVSZXNwb25zZSIugtPkkwIoOgEqIiMvYXBpL2RldmljZS92MS9pdGVtcy9yZXRpcmUtcHJldmlldxJ6Cg1SZXRpcmVEZXZpY2VzEh8uZGV2aWNlLnYxLlJldGlyZURldmljZXNSZXF1ZXN0GiAuZGV2aWNlLnYxLlJldGlyZURldmljZXNSZXNwb25zZSImgtPkkwIgOgEqIhsvYXBpL2RldmljZS92MS9pdGVtcy9yZXRpcmUSggEKDVByZXZpZXdEZWxldGUSHy5kZXZpY2UudjEuUHJldmlld0RlbGV0ZVJlcXVlc3QaIC5kZXZpY2UudjEuUHJldmlld0RlbGV0ZVJlc3BvbnNlIi6C0+STAig6ASoiIy9hcGkvZGV2aWNlL3YxL2l0ZW1zL2RlbGV0ZS1wcmV2aWV3EnoKDURlbGV0ZURldmljZXMSHy5kZXZpY2UudjEuRGVsZXRlRGV2aWNlc1JlcXVlc3QaIC5kZXZpY2UudjEuRGVsZXRlRGV2aWNlc1Jlc3BvbnNlIiaC0+STAiA6ASoiGy9hcGkvZGV2aWNlL3YxL2l0ZW1zL2RlbGV0ZRJ/ChBMaXN0RGV2aWNlR3JvdXBzEiIuZGV2aWNlLnYxLkxpc3REZXZpY2VHcm91cHNSZXF1ZXN0GiMuZGV2aWNlLnYxLkxpc3REZXZpY2VHcm91cHNSZXNwb25zZSIigtPkkwIcEhovYXBpL2RldmljZS92MS9ncm91cHMvbGlzdBJ7Cg5HZXREZXZpY2VHcm91cBIgLmRldmljZS52MS5HZXREZXZpY2VHcm91cFJlcXVlc3QaIS5kZXZpY2UudjEuR2V0RGV2aWNlR3JvdXBSZXNwb25zZSIkgtPkkwIeEhwvYXBpL2RldmljZS92MS9ncm91cHMvZGV0YWlsEocBChFDcmVhdGVEZXZpY2VHcm91cBIjLmRldmljZS52MS5DcmVhdGVEZXZpY2VHcm91cFJlcXVlc3QaJC5kZXZpY2UudjEuQ3JlYXRlRGV2aWNlR3JvdXBSZXNwb25zZSIngtPkkwIhOgEqIhwvYXBpL2RldmljZS92MS9ncm91cHMvY3JlYXRlEocBChFVcGRhdGVEZXZpY2VHcm91cBIjLmRldmljZS52MS5VcGRhdGVEZXZpY2VHcm91cFJlcXVlc3QaJC5kZXZpY2UudjEuVXBkYXRlRGV2aWNlR3JvdXBSZXNwb25zZSIngtPkkwIhOgEqIhwvYXBpL2RldmljZS92MS9ncm91cHMvdXBkYXRlEpgBChRQcmV2aWV3R3JvdXBEZWxldGlvbhImLmRldmljZS52MS5QcmV2aWV3R3JvdXBEZWxldGlvblJlcXVlc3QaJy5kZXZpY2UudjEuUHJldmlld0dyb3VwRGVsZXRpb25SZXNwb25zZSIvgtPkkwIpOgEqIiQvYXBpL2RldmljZS92MS9ncm91cHMvZGVsZXRlLXByZXZpZXcShwEKEURlbGV0ZURldmljZUdyb3VwEiMuZGV2aWNlLnYxLkRlbGV0ZURldmljZUdyb3VwUmVxdWVzdBokLmRldmljZS52MS5EZWxldGVEZXZpY2VHcm91cFJlc3BvbnNlIieC0+STAiE6ASoiHC9hcGkvZGV2aWNlL3YxL2dyb3Vwcy9kZWxldGUSkgEKFUxpc3RNZW1iZXJzaGlwT3B0aW9ucxInLmRldmljZS52MS5MaXN0TWVtYmVyc2hpcE9wdGlvbnNSZXF1ZXN0GiguZGV2aWNlLnYxLkxpc3RNZW1iZXJzaGlwT3B0aW9uc1Jlc3BvbnNlIiaC0+STAiASHi9hcGkvZGV2aWNlL3YxL21lbWJlcnMvb3B0aW9ucxKJAQoRUHJldmlld01lbWJlcnNoaXASIy5kZXZpY2UudjEuUHJldmlld01lbWJlcnNoaXBSZXF1ZXN0GiQuZGV2aWNlLnYxLlByZXZpZXdNZW1iZXJzaGlwUmVzcG9uc2UiKYLT5JMCIzoBKiIeL2FwaS9kZXZpY2UvdjEvbWVtYmVycy9wcmV2aWV3EoQBChBDaGFuZ2VNZW1iZXJzaGlwEiIuZGV2aWNlLnYxLkNoYW5nZU1lbWJlcnNoaXBSZXF1ZXN0GiMuZGV2aWNlLnYxLkNoYW5nZU1lbWJlcnNoaXBSZXNwb25zZSIngtPkkwIhOgEqIhwvYXBpL2RldmljZS92MS9tZW1iZXJzL2FwcGx5EpwBChdMaXN0VmlzaWJsZURldmljZUdyb3VwcxIpLmRldmljZS52MS5MaXN0VmlzaWJsZURldmljZUdyb3Vwc1JlcXVlc3QaKi5kZXZpY2UudjEuTGlzdFZpc2libGVEZXZpY2VHcm91cHNSZXNwb25zZSIqgtPkkwIkEiIvYXBpL2RldmljZS92MS9pdGVtcy9ncm91cC1maWx0ZXJzEoYBChFHZXRJbXBvcnRUZW1wbGF0ZRIjLmRldmljZS52MS5HZXRJbXBvcnRUZW1wbGF0ZVJlcXVlc3QaJC5kZXZpY2UudjEuR2V0SW1wb3J0VGVtcGxhdGVSZXNwb25zZSImgtPkkwIgEh4vYXBpL2RldmljZS92MS9pbXBvcnQvdGVtcGxhdGUSfAoNUHJldmlld0ltcG9ydBIfLmRldmljZS52MS5QcmV2aWV3SW1wb3J0UmVxdWVzdBogLmRldmljZS52MS5QcmV2aWV3SW1wb3J0UmVzcG9uc2UiKILT5JMCIjoBKiIdL2FwaS9kZXZpY2UvdjEvaW1wb3J0L3ByZXZpZXcSeQoOTGlzdEltcG9ydFJvd3MSIC5kZXZpY2UudjEuTGlzdEltcG9ydFJvd3NSZXF1ZXN0GiEuZGV2aWNlLnYxLkxpc3RJbXBvcnRSb3dzUmVzcG9uc2UiIoLT5JMCHBIaL2FwaS9kZXZpY2UvdjEvaW1wb3J0L3Jvd3MSfAoNSW1wb3J0RGV2aWNlcxIfLmRldmljZS52MS5JbXBvcnREZXZpY2VzUmVxdWVzdBogLmRldmljZS52MS5JbXBvcnREZXZpY2VzUmVzcG9uc2UiKILT5JMCIjoBKiIdL2FwaS9kZXZpY2UvdjEvaW1wb3J0L2NvbmZpcm0SfgoPR2V0SW1wb3J0UmVzdWx0EiEuZGV2aWNlLnYxLkdldEltcG9ydFJlc3VsdFJlcXVlc3QaIi5kZXZpY2UudjEuR2V0SW1wb3J0UmVzdWx0UmVzcG9uc2UiJILT5JMCHhIcL2FwaS9kZXZpY2UvdjEvaW1wb3J0L3Jlc3VsdBKGAQoRR2V0SW1wb3J0RmFpbHVyZXMSIy5kZXZpY2UudjEuR2V0SW1wb3J0RmFpbHVyZXNSZXF1ZXN0GiQuZGV2aWNlLnYxLkdldEltcG9ydEZhaWx1cmVzUmVzcG9uc2UiJoLT5JMCIBIeL2FwaS9kZXZpY2UvdjEvaW1wb3J0L2ZhaWx1cmVzEnwKDVByZXZpZXdFeHBvcnQSHy5kZXZpY2UudjEuUHJldmlld0V4cG9ydFJlcXVlc3QaIC5kZXZpY2UudjEuUHJldmlld0V4cG9ydFJlc3BvbnNlIiiC0+STAiI6ASoiHS9hcGkvZGV2aWNlL3YxL2V4cG9ydC9wcmV2aWV3EnQKC1N0YXJ0RXhwb3J0Eh0uZGV2aWNlLnYxLlN0YXJ0RXhwb3J0UmVxdWVzdBoeLmRldmljZS52MS5TdGFydEV4cG9ydFJlc3BvbnNlIiaC0+STAiA6ASoiGy9hcGkvZGV2aWNlL3YxL2V4cG9ydC9zdGFydBJ+Cg9HZXRFeHBvcnRTdGF0dXMSIS5kZXZpY2UudjEuR2V0RXhwb3J0U3RhdHVzUmVxdWVzdBoiLmRldmljZS52MS5HZXRFeHBvcnRTdGF0dXNSZXNwb25zZSIkgtPkkwIeEhwvYXBpL2RldmljZS92MS9leHBvcnQvc3RhdHVzEoUBChJEb3dubG9hZEV4cG9ydFBhcnQSJC5kZXZpY2UudjEuRG93bmxvYWRFeHBvcnRQYXJ0UmVxdWVzdBolLmRldmljZS52MS5Eb3dubG9hZEV4cG9ydFBhcnRSZXNwb25zZSIigtPkkwIcEhovYXBpL2RldmljZS92MS9leHBvcnQvcGFydBJ4CgxDYW5jZWxFeHBvcnQSHi5kZXZpY2UudjEuQ2FuY2VsRXhwb3J0UmVxdWVzdBofLmRldmljZS52MS5DYW5jZWxFeHBvcnRSZXNwb25zZSIngtPkkwIhOgEqIhwvYXBpL2RldmljZS92MS9leHBvcnQvY2FuY2VsEosBChNHZXRNZW1iZXJzaGlwUmVzdWx0EiUuZGV2aWNlLnYxLkdldE1lbWJlcnNoaXBSZXN1bHRSZXF1ZXN0GiYuZGV2aWNlLnYxLkdldE1lbWJlcnNoaXBSZXN1bHRSZXNwb25zZSIlgtPkkwIfEh0vYXBpL2RldmljZS92MS9tZW1iZXJzL3Jlc3VsdBKJAQoSR2V0RGV2aWNlT3BlcmF0aW9uEiQuZGV2aWNlLnYxLkdldERldmljZU9wZXJhdGlvblJlcXVlc3QaJS5kZXZpY2UudjEuR2V0RGV2aWNlT3BlcmF0aW9uUmVzcG9uc2UiJoLT5JMCIBIeL2FwaS9kZXZpY2UvdjEvaXRlbXMvb3BlcmF0aW9uEocBChFHZXRHcm91cE9wZXJhdGlvbhIjLmRldmljZS52MS5HZXRHcm91cE9wZXJhdGlvblJlcXVlc3QaJC5kZXZpY2UudjEuR2V0R3JvdXBPcGVyYXRpb25SZXNwb25zZSIngtPkkwIhEh8vYXBpL2RldmljZS92MS9ncm91cHMvb3BlcmF0aW9uEoMBChBHZXRHcm91cENyZWF0aW9uEiIuZGV2aWNlLnYxLkdldEdyb3VwQ3JlYXRpb25SZXF1ZXN0GiMuZGV2aWNlLnYxLkdldEdyb3VwQ3JlYXRpb25SZXNwb25zZSImgtPkkwIgEh4vYXBpL2RldmljZS92MS9ncm91cHMvY3JlYXRpb24SfgoPTGlzdERldmljZVR5cGVzEiEuZGV2aWNlLnYxLkxpc3REZXZpY2VUeXBlc1JlcXVlc3QaIi5kZXZpY2UudjEuTGlzdERldmljZVR5cGVzUmVzcG9uc2UiJILT5JMCHjoBKiIZL2FwaS9kZXZpY2UvdjEvdHlwZXMvbGlzdBJ3Cg1HZXREZXZpY2VUeXBlEh8uZGV2aWNlLnYxLkdldERldmljZVR5cGVSZXF1ZXN0GiAuZGV2aWNlLnYxLkdldERldmljZVR5cGVSZXNwb25zZSIjgtPkkwIdEhsvYXBpL2RldmljZS92MS90eXBlcy9kZXRhaWwSewoOTGlzdFR5cGVFdmVudHMSIC5kZXZpY2UudjEuTGlzdFR5cGVFdmVudHNSZXF1ZXN0GiEuZGV2aWNlLnYxLkxpc3RUeXBlRXZlbnRzUmVzcG9uc2UiJILT5JMCHhIcL2FwaS9kZXZpY2UvdjEvdHlwZXMvaGlzdG9yeRKDAQoQQ3JlYXRlRGV2aWNlVHlwZRIiLmRldmljZS52MS5DcmVhdGVEZXZpY2VUeXBlUmVxdWVzdBojLmRldmljZS52MS5DcmVhdGVEZXZpY2VUeXBlUmVzcG9uc2UiJoLT5JMCIDoBKiIbL2FwaS9kZXZpY2UvdjEvdHlwZXMvY3JlYXRlEo4BChFQcmV2aWV3VHlwZVVwZGF0ZRIjLmRldmljZS52MS5QcmV2aWV3VHlwZVVwZGF0ZVJlcXVlc3QaJC5kZXZpY2UudjEuUHJldmlld1R5cGVVcGRhdGVSZXNwb25zZSIugtPkkwIoOgEqIiMvYXBpL2RldmljZS92MS90eXBlcy91cGRhdGUtcHJldmlldxKDAQoQVXBkYXRlRGV2aWNlVHlwZRIiLmRldmljZS52MS5VcGRhdGVEZXZpY2VUeXBlUmVxdWVzdBojLmRldmljZS52MS5VcGRhdGVEZXZpY2VUeXBlUmVzcG9uc2UiJoLT5JMCIDoBKiIbL2FwaS9kZXZpY2UvdjEvdHlwZXMvdXBkYXRlEoYBCg9QcmV2aWV3VHlwZU1vdmUSIS5kZXZpY2UudjEuUHJldmlld1R5cGVNb3ZlUmVxdWVzdBoiLmRldmljZS52MS5QcmV2aWV3VHlwZU1vdmVSZXNwb25zZSIsgtPkkwImOgEqIiEvYXBpL2RldmljZS92MS90eXBlcy9tb3ZlLXByZXZpZXcSewoOTW92ZURldmljZVR5cGUSIC5kZXZpY2UudjEuTW92ZURldmljZVR5cGVSZXF1ZXN0GiEuZGV2aWNlLnYxLk1vdmVEZXZpY2VUeXBlUmVzcG9uc2UiJILT5JMCHjoBKiIZL2FwaS9kZXZpY2UvdjEvdHlwZXMvbW92ZRKOAQoRUHJldmlld1R5cGVFbmFibGUSIy5kZXZpY2UudjEuUHJldmlld1R5cGVFbmFibGVSZXF1ZXN0GiQuZGV2aWNlLnYxLlByZXZpZXdUeXBlRW5hYmxlUmVzcG9uc2UiLoLT5JMCKDoBKiIjL2FwaS9kZXZpY2UvdjEvdHlwZXMvZW5hYmxlLXByZXZpZXcSgwEKEEVuYWJsZURldmljZVR5cGUSIi5kZXZpY2UudjEuRW5hYmxlRGV2aWNlVHlwZVJlcXVlc3QaIy5kZXZpY2UudjEuRW5hYmxlRGV2aWNlVHlwZVJlc3BvbnNlIiaC0+STAiA6ASoiGy9hcGkvZGV2aWNlL3YxL3R5cGVzL2VuYWJsZRKSAQoSUHJldmlld1R5cGVEaXNhYmxlEiQuZGV2aWNlLnYxLlByZXZpZXdUeXBlRGlzYWJsZVJlcXVlc3QaJS5kZXZpY2UudjEuUHJldmlld1R5cGVEaXNhYmxlUmVzcG9uc2UiL4LT5JMCKToBKiIkL2FwaS9kZXZpY2UvdjEvdHlwZXMvZGlzYWJsZS1wcmV2aWV3EocBChFEaXNhYmxlRGV2aWNlVHlwZRIjLmRldmljZS52MS5EaXNhYmxlRGV2aWNlVHlwZVJlcXVlc3QaJC5kZXZpY2UudjEuRGlzYWJsZURldmljZVR5cGVSZXNwb25zZSIngtPkkwIhOgEqIhwvYXBpL2RldmljZS92MS90eXBlcy9kaXNhYmxlEpQBChNQcmV2aWV3VHlwZURlbGV0aW9uEiUuZGV2aWNlLnYxLlByZXZpZXdUeXBlRGVsZXRpb25SZXF1ZXN0GiYuZGV2aWNlLnYxLlByZXZpZXdUeXBlRGVsZXRpb25SZXNwb25zZSIugtPkkwIoOgEqIiMvYXBpL2RldmljZS92MS90eXBlcy9kZWxldGUtcHJldmlldxKDAQoQRGVsZXRlRGV2aWNlVHlwZRIiLmRldmljZS52MS5EZWxldGVEZXZpY2VUeXBlUmVxdWVzdBojLmRldmljZS52MS5EZWxldGVEZXZpY2VUeXBlUmVzcG9uc2UiJoLT5JMCIDoBKiIbL2FwaS9kZXZpY2UvdjEvdHlwZXMvZGVsZXRlEoIBCg5CZWdpblR5cGVTcGxpdBIgLmRldmljZS52MS5CZWdpblR5cGVTcGxpdFJlcXVlc3QaIS5kZXZpY2UudjEuQmVnaW5UeXBlU3BsaXRSZXNwb25zZSIrgtPkkwIlOgEqIiAvYXBpL2RldmljZS92MS90eXBlcy9zcGxpdC1iZWdpbhKHAQoQUHV0VHlwZVNwbGl0UGFydBIiLmRldmljZS52MS5QdXRUeXBlU3BsaXRQYXJ0UmVxdWVzdBojLmRldmljZS52MS5QdXRUeXBlU3BsaXRQYXJ0UmVzcG9uc2UiKoLT5JMCJDoBKiIfL2FwaS9kZXZpY2UvdjEvdHlwZXMvc3BsaXQtcGFydBKKAQoQUHJldmlld1R5cGVTcGxpdBIiLmRldmljZS52MS5QcmV2aWV3VHlwZVNwbGl0UmVxdWVzdBojLmRldmljZS52MS5QcmV2aWV3VHlwZVNwbGl0UmVzcG9uc2UiLYLT5JMCJzoBKiIiL2FwaS9kZXZpY2UvdjEvdHlwZXMvc3BsaXQtcHJldmlldxJ/Cg9TcGxpdERldmljZVR5cGUSIS5kZXZpY2UudjEuU3BsaXREZXZpY2VUeXBlUmVxdWVzdBoiLmRldmljZS52MS5TcGxpdERldmljZVR5cGVSZXNwb25zZSIlgtPkkwIfOgEqIhovYXBpL2RldmljZS92MS90eXBlcy9zcGxpdBKDAQoQR2V0VHlwZU9wZXJhdGlvbhIiLmRldmljZS52MS5HZXRUeXBlT3BlcmF0aW9uUmVxdWVzdBojLmRldmljZS52MS5HZXRUeXBlT3BlcmF0aW9uUmVzcG9uc2UiJoLT5JMCIBIeL2FwaS9kZXZpY2UvdjEvdHlwZXMvb3BlcmF0aW9uEoIBChBMaXN0RGV2aWNlTW9kZWxzEiIuZGV2aWNlLnYxLkxpc3REZXZpY2VNb2RlbHNSZXF1ZXN0GiMuZGV2aWNlLnYxLkxpc3REZXZpY2VNb2RlbHNSZXNwb25zZSIlgtPkkwIfOgEqIhovYXBpL2RldmljZS92MS9tb2RlbHMvbGlzdBJ7Cg5HZXREZXZpY2VNb2RlbBIgLmRldmljZS52MS5HZXREZXZpY2VNb2RlbFJlcXVlc3QaIS5kZXZpY2UudjEuR2V0RGV2aWNlTW9kZWxSZXNwb25zZSIkgtPkkwIeEhwvYXBpL2RldmljZS92MS9tb2RlbHMvZGV0YWlsEpgBChRQcmV2aWV3TW9kZWxDcmVhdGlvbhImLmRldmljZS52MS5QcmV2aWV3TW9kZWxDcmVhdGlvblJlcXVlc3QaJy5kZXZpY2UudjEuUHJldmlld01vZGVsQ3JlYXRpb25SZXNwb25zZSIvgtPkkwIpOgEqIiQvYXBpL2RldmljZS92MS9tb2RlbHMvY3JlYXRlLXByZXZpZXcShwEKEUNyZWF0ZURldmljZU1vZGVsEiMuZGV2aWNlLnYxLkNyZWF0ZURldmljZU1vZGVsUmVxdWVzdBokLmRldmljZS52MS5DcmVhdGVEZXZpY2VNb2RlbFJlc3BvbnNlIieC0+STAiE6ASoiHC9hcGkvZGV2aWNlL3YxL21vZGVscy9jcmVhdGUSkgEKElByZXZpZXdNb2RlbFVwZGF0ZRIkLmRldmljZS52MS5QcmV2aWV3TW9kZWxVcGRhdGVSZXF1ZXN0GiUuZGV2aWNlLnYxLlByZXZpZXdNb2RlbFVwZGF0ZVJlc3BvbnNlIi+C0+STAik6ASoiJC9hcGkvZGV2aWNlL3YxL21vZGVscy91cGRhdGUtcHJldmlldxKHAQoRVXBkYXRlRGV2aWNlTW9kZWwSIy5kZXZpY2UudjEuVXBkYXRlRGV2aWNlTW9kZWxSZXF1ZXN0GiQuZGV2aWNlLnYxLlVwZGF0ZURldmljZU1vZGVsUmVzcG9uc2UiJ4LT5JMCIToBKiIcL2FwaS9kZXZpY2UvdjEvbW9kZWxzL3VwZGF0ZRKfAQoWUHJldmlld01vZGVsQ29ycmVjdGlvbhIoLmRldmljZS52MS5QcmV2aWV3TW9kZWxDb3JyZWN0aW9uUmVxdWVzdBopLmRldmljZS52MS5QcmV2aWV3TW9kZWxDb3JyZWN0aW9uUmVzcG9uc2UiMILT5JMCKjoBKiIlL2FwaS9kZXZpY2UvdjEvbW9kZWxzL2NvcnJlY3QtcHJldmlldxKRAQoUQ29ycmVjdE1vZGVsSWRlbnRpdHkSJi5kZXZpY2UudjEuQ29ycmVjdE1vZGVsSWRlbnRpdHlSZXF1ZXN0GicuZGV2aWNlLnYxLkNvcnJlY3RNb2RlbElkZW50aXR5UmVzcG9uc2UiKILT5JMCIjoBKiIdL2FwaS9kZXZpY2UvdjEvbW9kZWxzL2NvcnJlY3QSkgEKElByZXZpZXdNb2RlbEVuYWJsZRIkLmRldmljZS52MS5QcmV2aWV3TW9kZWxFbmFibGVSZXF1ZXN0GiUuZGV2aWNlLnYxLlByZXZpZXdNb2RlbEVuYWJsZVJlc3BvbnNlIi+C0+STAik6ASoiJC9hcGkvZGV2aWNlL3YxL21vZGVscy9lbmFibGUtcHJldmlldxKKAQoSRW5hYmxlRGV2aWNlTW9kZWxzEiQuZGV2aWNlLnYxLkVuYWJsZURldmljZU1vZGVsc1JlcXVlc3QaJS5kZXZpY2UudjEuRW5hYmxlRGV2aWNlTW9kZWxzUmVzcG9uc2UiJ4LT5JMCIToBKiIcL2FwaS9kZXZpY2UvdjEvbW9kZWxzL2VuYWJsZRKWAQoTUHJldmlld01vZGVsRGlzYWJsZRIlLmRldmljZS52MS5QcmV2aWV3TW9kZWxEaXNhYmxlUmVxdWVzdBomLmRldmljZS52MS5QcmV2aWV3TW9kZWxEaXNhYmxlUmVzcG9uc2UiMILT5JMCKjoBKiIlL2FwaS9kZXZpY2UvdjEvbW9kZWxzL2Rpc2FibGUtcHJldmlldxKOAQoTRGlzYWJsZURldmljZU1vZGVscxIlLmRldmljZS52MS5EaXNhYmxlRGV2aWNlTW9kZWxzUmVxdWVzdBomLmRldmljZS52MS5EaXNhYmxlRGV2aWNlTW9kZWxzUmVzcG9uc2UiKILT5JMCIjoBKiIdL2FwaS9kZXZpY2UvdjEvbW9kZWxzL2Rpc2FibGUSmAEKFFByZXZpZXdNb2RlbERlbGV0aW9uEiYuZGV2aWNlLnYxLlByZXZpZXdNb2RlbERlbGV0aW9uUmVxdWVzdBonLmRldmljZS52MS5QcmV2aWV3TW9kZWxEZWxldGlvblJlc3BvbnNlIi+C0+STAik6ASoiJC9hcGkvZGV2aWNlL3YxL21vZGVscy9kZWxldGUtcHJldmlldxKHAQoRRGVsZXRlRGV2aWNlTW9kZWwSIy5kZXZpY2UudjEuRGVsZXRlRGV2aWNlTW9kZWxSZXF1ZXN0GiQuZGV2aWNlLnYxLkRlbGV0ZURldmljZU1vZGVsUmVzcG9uc2UiJ4LT5JMCIToBKiIcL2FwaS9kZXZpY2UvdjEvbW9kZWxzL2RlbGV0ZRKsAQoaUHJldmlld01vZGVsQ2xhc3NpZmljYXRpb24SLC5kZXZpY2UudjEuUHJldmlld01vZGVsQ2xhc3NpZmljYXRpb25SZXF1ZXN0Gi0uZGV2aWNlLnYxLlByZXZpZXdNb2RlbENsYXNzaWZpY2F0aW9uUmVzcG9uc2UiMYLT5JMCKzoBKiImL2FwaS9kZXZpY2UvdjEvbW9kZWxzL2NsYXNzaWZ5LXByZXZpZXcSkgEKFENsYXNzaWZ5RGV2aWNlTW9kZWxzEiYuZGV2aWNlLnYxLkNsYXNzaWZ5RGV2aWNlTW9kZWxzUmVxdWVzdBonLmRldmljZS52MS5DbGFzc2lmeURldmljZU1vZGVsc1Jlc3BvbnNlIimC0+STAiM6ASoiHi9hcGkvZGV2aWNlL3YxL21vZGVscy9jbGFzc2lmeRJ/Cg9MaXN0TW9kZWxFdmVudHMSIS5kZXZpY2UudjEuTGlzdE1vZGVsRXZlbnRzUmVxdWVzdBoiLmRldmljZS52MS5MaXN0TW9kZWxFdmVudHNSZXNwb25zZSIlgtPkkwIfEh0vYXBpL2RldmljZS92MS9tb2RlbHMvaGlzdG9yeRKHAQoRR2V0TW9kZWxPcGVyYXRpb24SIy5kZXZpY2UudjEuR2V0TW9kZWxPcGVyYXRpb25SZXF1ZXN0GiQuZGV2aWNlLnYxLkdldE1vZGVsT3BlcmF0aW9uUmVzcG9uc2UiJ4LT5JMCIRIfL2FwaS9kZXZpY2UvdjEvbW9kZWxzL29wZXJhdGlvbhKAAQoOR2V0TGlua2VkTW9kZWwSIC5kZXZpY2UudjEuR2V0TGlua2VkTW9kZWxSZXF1ZXN0GiEuZGV2aWNlLnYxLkdldExpbmtlZE1vZGVsUmVzcG9uc2UiKYLT5JMCIxIhL2FwaS9kZXZpY2UvdjEvaXRlbXMvbGlua2VkLW1vZGVsEqcBChlMaXN0VmlzaWJsZUNhdGFsb2dGaWx0ZXJzEisuZGV2aWNlLnYxLkxpc3RWaXNpYmxlQ2F0YWxvZ0ZpbHRlcnNSZXF1ZXN0GiwuZGV2aWNlLnYxLkxpc3RWaXNpYmxlQ2F0YWxvZ0ZpbHRlcnNSZXNwb25zZSIvgtPkkwIpOgEqIiQvYXBpL2RldmljZS92MS9pdGVtcy9jYXRhbG9nLWZpbHRlcnMSmgEKF0xpc3RSZWdpc3RyYXRpb25PcHRpb25zEikuZGV2aWNlLnYxLkxpc3RSZWdpc3RyYXRpb25PcHRpb25zUmVxdWVzdBoqLmRldmljZS52MS5MaXN0UmVnaXN0cmF0aW9uT3B0aW9uc1Jlc3BvbnNlIiiC0+STAiI6ASoiHS9hcGkvZGV2aWNlL3YxL2Nob2ljZXMvY3JlYXRlEpIBChVMaXN0RGlyZWN0VHlwZU9wdGlvbnMSJy5kZXZpY2UudjEuTGlzdERpcmVjdFR5cGVPcHRpb25zUmVxdWVzdBooLmRldmljZS52MS5MaXN0RGlyZWN0VHlwZU9wdGlvbnNSZXNwb25zZSImgtPkkwIgOgEqIhsvYXBpL2RldmljZS92MS9jaG9pY2VzL2VkaXQSmAEKF0xpc3RNb2RlbEJpbmRpbmdPcHRpb25zEikuZGV2aWNlLnYxLkxpc3RNb2RlbEJpbmRpbmdPcHRpb25zUmVxdWVzdBoqLmRldmljZS52MS5MaXN0TW9kZWxCaW5kaW5nT3B0aW9uc1Jlc3BvbnNlIiaC0+STAiA6ASoiGy9hcGkvZGV2aWNlL3YxL2Nob2ljZXMvYmluZBKnAQobTGlzdE1vZGVsUmVwbGFjZW1lbnRPcHRpb25zEi0uZGV2aWNlLnYxLkxpc3RNb2RlbFJlcGxhY2VtZW50T3B0aW9uc1JlcXVlc3QaLi5kZXZpY2UudjEuTGlzdE1vZGVsUmVwbGFjZW1lbnRPcHRpb25zUmVzcG9uc2UiKYLT5JMCIzoBKiIeL2FwaS9kZXZpY2UvdjEvY2hvaWNlcy9yZXBsYWNlEpkBChdMaXN0QmF0Y2hCaW5kaW5nT3B0aW9ucxIpLmRldmljZS52MS5MaXN0QmF0Y2hCaW5kaW5nT3B0aW9uc1JlcXVlc3QaKi5kZXZpY2UudjEuTGlzdEJhdGNoQmluZGluZ09wdGlvbnNSZXNwb25zZSIngtPkkwIhOgEqIhwvYXBpL2RldmljZS92MS9jaG9pY2VzL2JhdGNoEpIBChNQcmV2aWV3TW9kZWxCaW5kaW5nEiUuZGV2aWNlLnYxLlByZXZpZXdNb2RlbEJpbmRpbmdSZXF1ZXN0GiYuZGV2aWNlLnYxLlByZXZpZXdNb2RlbEJpbmRpbmdSZXNwb25zZSIsgtPkkwImOgEqIiEvYXBpL2RldmljZS92MS9saW5rcy9iaW5kLXByZXZpZXcSfgoPQmluZERldmljZU1vZGVsEiEuZGV2aWNlLnYxLkJpbmREZXZpY2VNb2RlbFJlcXVlc3QaIi5kZXZpY2UudjEuQmluZERldmljZU1vZGVsUmVzcG9uc2UiJILT5JMCHjoBKiIZL2FwaS9kZXZpY2UvdjEvbGlua3MvYmluZBKhAQoXUHJldmlld01vZGVsUmVwbGFjZW1lbnQSKS5kZXZpY2UudjEuUHJldmlld01vZGVsUmVwbGFjZW1lbnRSZXF1ZXN0GiouZGV2aWNlLnYxLlByZXZpZXdNb2RlbFJlcGxhY2VtZW50UmVzcG9uc2UiL4LT5JMCKToBKiIkL2FwaS9kZXZpY2UvdjEvbGlua3MvcmVwbGFjZS1wcmV2aWV3EooBChJSZXBsYWNlRGV2aWNlTW9kZWwSJC5kZXZpY2UudjEuUmVwbGFjZURldmljZU1vZGVsUmVxdWVzdBolLmRldmljZS52MS5SZXBsYWNlRGV2aWNlTW9kZWxSZXNwb25zZSIngtPkkwIhOgEqIhwvYXBpL2RldmljZS92MS9saW5rcy9yZXBsYWNlEp0BChZQcmV2aWV3TW9kZWxEZXRhY2htZW50EiguZGV2aWNlLnYxLlByZXZpZXdNb2RlbERldGFjaG1lbnRSZXF1ZXN0GikuZGV2aWNlLnYxLlByZXZpZXdNb2RlbERldGFjaG1lbnRSZXNwb25zZSIugtPkkwIoOgEqIiMvYXBpL2RldmljZS92MS9saW5rcy91bmJpbmQtcHJldmlldxKGAQoRVW5iaW5kRGV2aWNlTW9kZWwSIy5kZXZpY2UudjEuVW5iaW5kRGV2aWNlTW9kZWxSZXF1ZXN0GiQuZGV2aWNlLnYxLlVuYmluZERldmljZU1vZGVsUmVzcG9uc2UiJoLT5JMCIDoBKiIbL2FwaS9kZXZpY2UvdjEvbGlua3MvdW5iaW5kEqIBChhQcmV2aWV3QmF0Y2hNb2RlbEJpbmRpbmcSKi5kZXZpY2UudjEuUHJldmlld0JhdGNoTW9kZWxCaW5kaW5nUmVxdWVzdBorLmRldmljZS52MS5QcmV2aWV3QmF0Y2hNb2RlbEJpbmRpbmdSZXNwb25zZSItgtPkkwInOgEqIiIvYXBpL2RldmljZS92MS9saW5rcy9iYXRjaC1wcmV2aWV3Eo4BChRCYXRjaEJpbmREZXZpY2VNb2RlbBImLmRldmljZS52MS5CYXRjaEJpbmREZXZpY2VNb2RlbFJlcXVlc3QaJy5kZXZpY2UudjEuQmF0Y2hCaW5kRGV2aWNlTW9kZWxSZXNwb25zZSIlgtPkkwIfOgEqIhovYXBpL2RldmljZS92MS9saW5rcy9iYXRjaBKAAQoQR2V0QmluZGluZ1Jlc3VsdBIiLmRldmljZS52MS5HZXRCaW5kaW5nUmVzdWx0UmVxdWVzdBojLmRldmljZS52MS5HZXRCaW5kaW5nUmVzdWx0UmVzcG9uc2UiI4LT5JMCHRIbL2FwaS9kZXZpY2UvdjEvbGlua3MvcmVzdWx0EpkBChRMaXN0UHJldmlld01hdGVyaWFscxImLmRldmljZS52MS5MaXN0UHJldmlld01hdGVyaWFsc1JlcXVlc3QaJy5kZXZpY2UudjEuTGlzdFByZXZpZXdNYXRlcmlhbHNSZXNwb25zZSIwgtPkkwIqOgEqIiUvYXBpL2RldmljZS92MS9tYXRlcmlhbHMvcHJldmlldy1saXN0Ep0BChVMaXN0RG93bmxvYWRNYXRlcmlhbHMSJy5kZXZpY2UudjEuTGlzdERvd25sb2FkTWF0ZXJpYWxzUmVxdWVzdBooLmRldmljZS52MS5MaXN0RG93bmxvYWRNYXRlcmlhbHNSZXNwb25zZSIxgtPkkwIrOgEqIiYvYXBpL2RldmljZS92MS9tYXRlcmlhbHMvZG93bmxvYWQtbGlzdBKfAQoWTGlzdFZlcnNpb25lZE1hdGVyaWFscxIoLmRldmljZS52MS5MaXN0VmVyc2lvbmVkTWF0ZXJpYWxzUmVxdWVzdBopLmRldmljZS52MS5MaXN0VmVyc2lvbmVkTWF0ZXJpYWxzUmVzcG9uc2UiMILT5JMCKjoBKiIlL2FwaS9kZXZpY2UvdjEvbWF0ZXJpYWxzL2hpc3RvcnktbGlzdBKVAQoUTGlzdE1hdGVyaWFsVmVyc2lvbnMSJi5kZXZpY2UudjEuTGlzdE1hdGVyaWFsVmVyc2lvbnNSZXF1ZXN0GicuZGV2aWNlLnYxLkxpc3RNYXRlcmlhbFZlcnNpb25zUmVzcG9uc2UiLILT5JMCJjoBKiIhL2FwaS9kZXZpY2UvdjEvbWF0ZXJpYWxzL3ZlcnNpb25zEpoBChRTdGFydE1hdGVyaWFsUHJldmlldxImLmRldmljZS52MS5TdGFydE1hdGVyaWFsUHJldmlld1JlcXVlc3QaJy5kZXZpY2UudjEuU3RhcnRNYXRlcmlhbFByZXZpZXdSZXNwb25zZSIxgtPkkwIrOgEqIiYvYXBpL2RldmljZS92MS9tYXRlcmlhbHMvcHJldmlldy1zdGFydBKWAQoTUmVhZE1hdGVyaWFsUHJldmlldxIlLmRldmljZS52MS5SZWFkTWF0ZXJpYWxQcmV2aWV3UmVxdWVzdBomLmRldmljZS52MS5SZWFkTWF0ZXJpYWxQcmV2aWV3UmVzcG9uc2UiMILT5JMCKjoBKiIlL2FwaS9kZXZpY2UvdjEvbWF0ZXJpYWxzL3ByZXZpZXctcGFydBKeAQoVU3RhcnRNYXRlcmlhbERvd25sb2FkEicuZGV2aWNlLnYxLlN0YXJ0TWF0ZXJpYWxEb3dubG9hZFJlcXVlc3QaKC5kZXZpY2UudjEuU3RhcnRNYXRlcmlhbERvd25sb2FkUmVzcG9uc2UiMoLT5JMCLDoBKiInL2FwaS9kZXZpY2UvdjEvbWF0ZXJpYWxzL2Rvd25sb2FkLXN0YXJ0Eo4BChBSZWFkTWF0ZXJpYWxQYXJ0EiIuZGV2aWNlLnYxLlJlYWRNYXRlcmlhbFBhcnRSZXF1ZXN0GiMuZGV2aWNlLnYxLlJlYWRNYXRlcmlhbFBhcnRSZXNwb25zZSIxgtPkkwIrOgEqIiYvYXBpL2RldmljZS92MS9tYXRlcmlhbHMvZG93bmxvYWQtcGFydBKYAQoUTGlzdE1hbmFnZWRNYXRlcmlhbHMSJi5kZXZpY2UudjEuTGlzdE1hbmFnZWRNYXRlcmlhbHNSZXF1ZXN0GicuZGV2aWNlLnYxLkxpc3RNYW5hZ2VkTWF0ZXJpYWxzUmVzcG9uc2UiL4LT5JMCKToBKiIkL2FwaS9kZXZpY2UvdjEvbWF0ZXJpYWxzL21hbmFnZS1saXN0EpYBChNCZWdpbk1hdGVyaWFsVXBsb2FkEiUuZGV2aWNlLnYxLkJlZ2luTWF0ZXJpYWxVcGxvYWRSZXF1ZXN0GiYuZGV2aWNlLnYxLkJlZ2luTWF0ZXJpYWxVcGxvYWRSZXNwb25zZSIwgtPkkwIqOgEqIiUvYXBpL2RldmljZS92MS9tYXRlcmlhbHMvdXBsb2FkLWJlZ2luEokBCg9QdXRNYXRlcmlhbFBhcnQSIS5kZXZpY2UudjEuUHV0TWF0ZXJpYWxQYXJ0UmVxdWVzdBoiLmRldmljZS52MS5QdXRNYXRlcmlhbFBhcnRSZXNwb25zZSIvgtPkkwIpOgEqIiQvYXBpL2RldmljZS92MS9tYXRlcmlhbHMvdXBsb2FkLXBhcnQSngEKFVByZXBhcmVNYXRlcmlhbFVwbG9hZBInLmRldmljZS52MS5QcmVwYXJlTWF0ZXJpYWxVcGxvYWRSZXF1ZXN0GiguZGV2aWNlLnYxLlByZXBhcmVNYXRlcmlhbFVwbG9hZFJlc3BvbnNlIjKC0+STAiw6ASoiJy9hcGkvZGV2aWNlL3YxL21hdGVyaWFscy91cGxvYWQtcHJlcGFyZRKOAQoRR2V0TWF0ZXJpYWxVcGxvYWQSIy5kZXZpY2UudjEuR2V0TWF0ZXJpYWxVcGxvYWRSZXF1ZXN0GiQuZGV2aWNlLnYxLkdldE1hdGVyaWFsVXBsb2FkUmVzcG9uc2UiLoLT5JMCKBImL2FwaS9kZXZpY2UvdjEvbWF0ZXJpYWxzL3VwbG9hZC1zdGF0dXMSmgEKFENhbmNlbE1hdGVyaWFsVXBsb2FkEiYuZGV2aWNlLnYxLkNhbmNlbE1hdGVyaWFsVXBsb2FkUmVxdWVzdBonLmRldmljZS52MS5DYW5jZWxNYXRlcmlhbFVwbG9hZFJlc3BvbnNlIjGC0+STAis6ASoiJi9hcGkvZGV2aWNlL3YxL21hdGVyaWFscy91cGxvYWQtY2FuY2VsEpwBChVQcmV2aWV3TWF0ZXJpYWxDaGFuZ2USJy5kZXZpY2UudjEuUHJldmlld01hdGVyaWFsQ2hhbmdlUmVxdWVzdBooLmRldmljZS52MS5QcmV2aWV3TWF0ZXJpYWxDaGFuZ2VSZXNwb25zZSIwgtPkkwIqOgEqIiUvYXBpL2RldmljZS92MS9tYXRlcmlhbHMvc2F2ZS1wcmV2aWV3EogBChFTYXZlTW9kZWxNYXRlcmlhbBIjLmRldmljZS52MS5TYXZlTW9kZWxNYXRlcmlhbFJlcXVlc3QaJC5kZXZpY2UudjEuU2F2ZU1vZGVsTWF0ZXJpYWxSZXNwb25zZSIogtPkkwIiOgEqIh0vYXBpL2RldmljZS92MS9tYXRlcmlhbHMvc2F2ZRJ9Cg1TZXRNb2RlbENvdmVyEh8uZGV2aWNlLnYxLlNldE1vZGVsQ292ZXJSZXF1ZXN0GiAuZGV2aWNlLnYxLlNldE1vZGVsQ292ZXJSZXNwb25zZSIpgtPkkwIjOgEqIh4vYXBpL2RldmljZS92MS9tYXRlcmlhbHMvY292ZXISngEKFkxpc3REZWxldGFibGVNYXRlcmlhbHMSKC5kZXZpY2UudjEuTGlzdERlbGV0YWJsZU1hdGVyaWFsc1JlcXVlc3QaKS5kZXZpY2UudjEuTGlzdERlbGV0YWJsZU1hdGVyaWFsc1Jlc3BvbnNlIi+C0+STAik6ASoiJC9hcGkvZGV2aWNlL3YxL21hdGVyaWFscy9kZWxldGUtbGlzdBKkAQoXUHJldmlld01hdGVyaWFsRGVsZXRpb24SKS5kZXZpY2UudjEuUHJldmlld01hdGVyaWFsRGVsZXRpb25SZXF1ZXN0GiouZGV2aWNlLnYxLlByZXZpZXdNYXRlcmlhbERlbGV0aW9uUmVzcG9uc2UiMoLT5JMCLDoBKiInL2FwaS9kZXZpY2UvdjEvbWF0ZXJpYWxzL2RlbGV0ZS1wcmV2aWV3EpABChNEZWxldGVNb2RlbE1hdGVyaWFsEiUuZGV2aWNlLnYxLkRlbGV0ZU1vZGVsTWF0ZXJpYWxSZXF1ZXN0GiYuZGV2aWNlLnYxLkRlbGV0ZU1vZGVsTWF0ZXJpYWxSZXNwb25zZSIqgtPkkwIkOgEqIh8vYXBpL2RldmljZS92MS9tYXRlcmlhbHMvZGVsZXRlEpMBChRHZXRNYXRlcmlhbE9wZXJhdGlvbhImLmRldmljZS52MS5HZXRNYXRlcmlhbE9wZXJhdGlvblJlcXVlc3QaJy5kZXZpY2UudjEuR2V0TWF0ZXJpYWxPcGVyYXRpb25SZXNwb25zZSIqgtPkkwIkEiIvYXBpL2RldmljZS92MS9tYXRlcmlhbHMvb3BlcmF0aW9uQitaKXN0b25lLWxpbmtzL3NlcnZlci9nZW4vZGV2aWNlL3YxO2RldmljZXYxYgZwcm90bzM", [file_device_v1_shared, file_device_v1_catalog, file_device_v1_material, file_google_api_annotations, file_google_protobuf_timestamp]);
 
 /**
  * @generated from message device.v1.ListDevicesRequest
@@ -1058,12 +46,49 @@ export type ListDevicesRequest = Message<"device.v1.ListDevicesRequest"> & {
  * Use `create(ListDevicesRequestSchema)` to create a new message.
  */
 export const ListDevicesRequestSchema: GenMessage<ListDevicesRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 20);
+  messageDesc(file_device_v1_device, 0);
+
+/**
+ * @generated from message device.v1.DeviceDistribution
+ */
+export type DeviceDistribution = Message<"device.v1.DeviceDistribution"> & {
+  /**
+   * @generated from field: int64 pending = 1;
+   */
+  pending: bigint;
+
+  /**
+   * @generated from field: int64 enabled = 2;
+   */
+  enabled: bigint;
+
+  /**
+   * @generated from field: int64 disabled = 3;
+   */
+  disabled: bigint;
+
+  /**
+   * @generated from field: int64 retired = 4;
+   */
+  retired: bigint;
+};
+
+/**
+ * Describes the message device.v1.DeviceDistribution.
+ * Use `create(DeviceDistributionSchema)` to create a new message.
+ */
+export const DeviceDistributionSchema: GenMessage<DeviceDistribution> = /*@__PURE__*/
+  messageDesc(file_device_v1_device, 1);
 
 /**
  * @generated from message device.v1.ListDevicesResponse
  */
 export type ListDevicesResponse = Message<"device.v1.ListDevicesResponse"> & {
+  /**
+   * @generated from field: device.v1.DeviceDistribution distribution = 5;
+   */
+  distribution?: DeviceDistribution | undefined;
+
   /**
    * @generated from field: repeated device.v1.DeviceRow items = 1;
    */
@@ -1090,7 +115,7 @@ export type ListDevicesResponse = Message<"device.v1.ListDevicesResponse"> & {
  * Use `create(ListDevicesResponseSchema)` to create a new message.
  */
 export const ListDevicesResponseSchema: GenMessage<ListDevicesResponse> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 21);
+  messageDesc(file_device_v1_device, 2);
 
 /**
  * @generated from message device.v1.GetDeviceRequest
@@ -1107,7 +132,7 @@ export type GetDeviceRequest = Message<"device.v1.GetDeviceRequest"> & {
  * Use `create(GetDeviceRequestSchema)` to create a new message.
  */
 export const GetDeviceRequestSchema: GenMessage<GetDeviceRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 22);
+  messageDesc(file_device_v1_device, 3);
 
 /**
  * @generated from message device.v1.GetDeviceResponse
@@ -1124,7 +149,7 @@ export type GetDeviceResponse = Message<"device.v1.GetDeviceResponse"> & {
  * Use `create(GetDeviceResponseSchema)` to create a new message.
  */
 export const GetDeviceResponseSchema: GenMessage<GetDeviceResponse> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 23);
+  messageDesc(file_device_v1_device, 4);
 
 /**
  * @generated from message device.v1.ListDeviceHistoryRequest
@@ -1166,7 +191,7 @@ export type ListDeviceHistoryRequest = Message<"device.v1.ListDeviceHistoryReque
  * Use `create(ListDeviceHistoryRequestSchema)` to create a new message.
  */
 export const ListDeviceHistoryRequestSchema: GenMessage<ListDeviceHistoryRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 24);
+  messageDesc(file_device_v1_device, 5);
 
 /**
  * @generated from message device.v1.ListDeviceHistoryResponse
@@ -1198,7 +223,7 @@ export type ListDeviceHistoryResponse = Message<"device.v1.ListDeviceHistoryResp
  * Use `create(ListDeviceHistoryResponseSchema)` to create a new message.
  */
 export const ListDeviceHistoryResponseSchema: GenMessage<ListDeviceHistoryResponse> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 25);
+  messageDesc(file_device_v1_device, 6);
 
 /**
  * @generated from message device.v1.PreviewRegistrationRequest
@@ -1215,7 +240,7 @@ export type PreviewRegistrationRequest = Message<"device.v1.PreviewRegistrationR
  * Use `create(PreviewRegistrationRequestSchema)` to create a new message.
  */
 export const PreviewRegistrationRequestSchema: GenMessage<PreviewRegistrationRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 26);
+  messageDesc(file_device_v1_device, 7);
 
 /**
  * @generated from message device.v1.PreviewRegistrationResponse
@@ -1232,7 +257,7 @@ export type PreviewRegistrationResponse = Message<"device.v1.PreviewRegistration
  * Use `create(PreviewRegistrationResponseSchema)` to create a new message.
  */
 export const PreviewRegistrationResponseSchema: GenMessage<PreviewRegistrationResponse> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 27);
+  messageDesc(file_device_v1_device, 8);
 
 /**
  * @generated from message device.v1.RegisterDeviceRequest
@@ -1259,7 +284,7 @@ export type RegisterDeviceRequest = Message<"device.v1.RegisterDeviceRequest"> &
  * Use `create(RegisterDeviceRequestSchema)` to create a new message.
  */
 export const RegisterDeviceRequestSchema: GenMessage<RegisterDeviceRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 28);
+  messageDesc(file_device_v1_device, 9);
 
 /**
  * @generated from message device.v1.RegisterDeviceResponse
@@ -1281,7 +306,7 @@ export type RegisterDeviceResponse = Message<"device.v1.RegisterDeviceResponse">
  * Use `create(RegisterDeviceResponseSchema)` to create a new message.
  */
 export const RegisterDeviceResponseSchema: GenMessage<RegisterDeviceResponse> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 29);
+  messageDesc(file_device_v1_device, 10);
 
 /**
  * @generated from message device.v1.PreviewDeviceUpdateRequest
@@ -1293,9 +318,9 @@ export type PreviewDeviceUpdateRequest = Message<"device.v1.PreviewDeviceUpdateR
   target?: Target | undefined;
 
   /**
-   * @generated from field: device.v1.DeviceInput input = 2;
+   * @generated from field: device.v1.DevicePatch input = 2;
    */
-  input?: DeviceInput | undefined;
+  input?: DevicePatch | undefined;
 };
 
 /**
@@ -1303,7 +328,7 @@ export type PreviewDeviceUpdateRequest = Message<"device.v1.PreviewDeviceUpdateR
  * Use `create(PreviewDeviceUpdateRequestSchema)` to create a new message.
  */
 export const PreviewDeviceUpdateRequestSchema: GenMessage<PreviewDeviceUpdateRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 30);
+  messageDesc(file_device_v1_device, 11);
 
 /**
  * @generated from message device.v1.PreviewDeviceUpdateResponse
@@ -1320,7 +345,7 @@ export type PreviewDeviceUpdateResponse = Message<"device.v1.PreviewDeviceUpdate
  * Use `create(PreviewDeviceUpdateResponseSchema)` to create a new message.
  */
 export const PreviewDeviceUpdateResponseSchema: GenMessage<PreviewDeviceUpdateResponse> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 31);
+  messageDesc(file_device_v1_device, 12);
 
 /**
  * @generated from message device.v1.UpdateDeviceRequest
@@ -1347,7 +372,7 @@ export type UpdateDeviceRequest = Message<"device.v1.UpdateDeviceRequest"> & {
  * Use `create(UpdateDeviceRequestSchema)` to create a new message.
  */
 export const UpdateDeviceRequestSchema: GenMessage<UpdateDeviceRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 32);
+  messageDesc(file_device_v1_device, 13);
 
 /**
  * @generated from message device.v1.UpdateDeviceResponse
@@ -1369,7 +394,7 @@ export type UpdateDeviceResponse = Message<"device.v1.UpdateDeviceResponse"> & {
  * Use `create(UpdateDeviceResponseSchema)` to create a new message.
  */
 export const UpdateDeviceResponseSchema: GenMessage<UpdateDeviceResponse> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 33);
+  messageDesc(file_device_v1_device, 14);
 
 /**
  * @generated from message device.v1.PreviewEnableRequest
@@ -1386,7 +411,7 @@ export type PreviewEnableRequest = Message<"device.v1.PreviewEnableRequest"> & {
  * Use `create(PreviewEnableRequestSchema)` to create a new message.
  */
 export const PreviewEnableRequestSchema: GenMessage<PreviewEnableRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 34);
+  messageDesc(file_device_v1_device, 15);
 
 /**
  * @generated from message device.v1.PreviewEnableResponse
@@ -1403,7 +428,7 @@ export type PreviewEnableResponse = Message<"device.v1.PreviewEnableResponse"> &
  * Use `create(PreviewEnableResponseSchema)` to create a new message.
  */
 export const PreviewEnableResponseSchema: GenMessage<PreviewEnableResponse> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 35);
+  messageDesc(file_device_v1_device, 16);
 
 /**
  * @generated from message device.v1.EnableDevicesRequest
@@ -1435,7 +460,7 @@ export type EnableDevicesRequest = Message<"device.v1.EnableDevicesRequest"> & {
  * Use `create(EnableDevicesRequestSchema)` to create a new message.
  */
 export const EnableDevicesRequestSchema: GenMessage<EnableDevicesRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 36);
+  messageDesc(file_device_v1_device, 17);
 
 /**
  * @generated from message device.v1.EnableDevicesResponse
@@ -1452,7 +477,7 @@ export type EnableDevicesResponse = Message<"device.v1.EnableDevicesResponse"> &
  * Use `create(EnableDevicesResponseSchema)` to create a new message.
  */
 export const EnableDevicesResponseSchema: GenMessage<EnableDevicesResponse> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 37);
+  messageDesc(file_device_v1_device, 18);
 
 /**
  * @generated from message device.v1.PreviewDisableRequest
@@ -1474,7 +499,7 @@ export type PreviewDisableRequest = Message<"device.v1.PreviewDisableRequest"> &
  * Use `create(PreviewDisableRequestSchema)` to create a new message.
  */
 export const PreviewDisableRequestSchema: GenMessage<PreviewDisableRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 38);
+  messageDesc(file_device_v1_device, 19);
 
 /**
  * @generated from message device.v1.PreviewDisableResponse
@@ -1491,7 +516,7 @@ export type PreviewDisableResponse = Message<"device.v1.PreviewDisableResponse">
  * Use `create(PreviewDisableResponseSchema)` to create a new message.
  */
 export const PreviewDisableResponseSchema: GenMessage<PreviewDisableResponse> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 39);
+  messageDesc(file_device_v1_device, 20);
 
 /**
  * @generated from message device.v1.DisableDevicesRequest
@@ -1523,7 +548,7 @@ export type DisableDevicesRequest = Message<"device.v1.DisableDevicesRequest"> &
  * Use `create(DisableDevicesRequestSchema)` to create a new message.
  */
 export const DisableDevicesRequestSchema: GenMessage<DisableDevicesRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 40);
+  messageDesc(file_device_v1_device, 21);
 
 /**
  * @generated from message device.v1.DisableDevicesResponse
@@ -1540,7 +565,7 @@ export type DisableDevicesResponse = Message<"device.v1.DisableDevicesResponse">
  * Use `create(DisableDevicesResponseSchema)` to create a new message.
  */
 export const DisableDevicesResponseSchema: GenMessage<DisableDevicesResponse> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 41);
+  messageDesc(file_device_v1_device, 22);
 
 /**
  * @generated from message device.v1.PreviewRetireRequest
@@ -1562,7 +587,7 @@ export type PreviewRetireRequest = Message<"device.v1.PreviewRetireRequest"> & {
  * Use `create(PreviewRetireRequestSchema)` to create a new message.
  */
 export const PreviewRetireRequestSchema: GenMessage<PreviewRetireRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 42);
+  messageDesc(file_device_v1_device, 23);
 
 /**
  * @generated from message device.v1.PreviewRetireResponse
@@ -1579,7 +604,7 @@ export type PreviewRetireResponse = Message<"device.v1.PreviewRetireResponse"> &
  * Use `create(PreviewRetireResponseSchema)` to create a new message.
  */
 export const PreviewRetireResponseSchema: GenMessage<PreviewRetireResponse> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 43);
+  messageDesc(file_device_v1_device, 24);
 
 /**
  * @generated from message device.v1.RetireDevicesRequest
@@ -1611,7 +636,7 @@ export type RetireDevicesRequest = Message<"device.v1.RetireDevicesRequest"> & {
  * Use `create(RetireDevicesRequestSchema)` to create a new message.
  */
 export const RetireDevicesRequestSchema: GenMessage<RetireDevicesRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 44);
+  messageDesc(file_device_v1_device, 25);
 
 /**
  * @generated from message device.v1.RetireDevicesResponse
@@ -1628,7 +653,7 @@ export type RetireDevicesResponse = Message<"device.v1.RetireDevicesResponse"> &
  * Use `create(RetireDevicesResponseSchema)` to create a new message.
  */
 export const RetireDevicesResponseSchema: GenMessage<RetireDevicesResponse> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 45);
+  messageDesc(file_device_v1_device, 26);
 
 /**
  * @generated from message device.v1.PreviewDeleteRequest
@@ -1645,7 +670,7 @@ export type PreviewDeleteRequest = Message<"device.v1.PreviewDeleteRequest"> & {
  * Use `create(PreviewDeleteRequestSchema)` to create a new message.
  */
 export const PreviewDeleteRequestSchema: GenMessage<PreviewDeleteRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 46);
+  messageDesc(file_device_v1_device, 27);
 
 /**
  * @generated from message device.v1.PreviewDeleteResponse
@@ -1662,7 +687,7 @@ export type PreviewDeleteResponse = Message<"device.v1.PreviewDeleteResponse"> &
  * Use `create(PreviewDeleteResponseSchema)` to create a new message.
  */
 export const PreviewDeleteResponseSchema: GenMessage<PreviewDeleteResponse> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 47);
+  messageDesc(file_device_v1_device, 28);
 
 /**
  * @generated from message device.v1.DeleteDevicesRequest
@@ -1694,7 +719,7 @@ export type DeleteDevicesRequest = Message<"device.v1.DeleteDevicesRequest"> & {
  * Use `create(DeleteDevicesRequestSchema)` to create a new message.
  */
 export const DeleteDevicesRequestSchema: GenMessage<DeleteDevicesRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 48);
+  messageDesc(file_device_v1_device, 29);
 
 /**
  * @generated from message device.v1.DeleteDevicesResponse
@@ -1711,7 +736,7 @@ export type DeleteDevicesResponse = Message<"device.v1.DeleteDevicesResponse"> &
  * Use `create(DeleteDevicesResponseSchema)` to create a new message.
  */
 export const DeleteDevicesResponseSchema: GenMessage<DeleteDevicesResponse> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 49);
+  messageDesc(file_device_v1_device, 30);
 
 /**
  * @generated from message device.v1.ListDeviceGroupsRequest
@@ -1748,7 +773,7 @@ export type ListDeviceGroupsRequest = Message<"device.v1.ListDeviceGroupsRequest
  * Use `create(ListDeviceGroupsRequestSchema)` to create a new message.
  */
 export const ListDeviceGroupsRequestSchema: GenMessage<ListDeviceGroupsRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 50);
+  messageDesc(file_device_v1_device, 31);
 
 /**
  * @generated from message device.v1.ListDeviceGroupsResponse
@@ -1780,7 +805,7 @@ export type ListDeviceGroupsResponse = Message<"device.v1.ListDeviceGroupsRespon
  * Use `create(ListDeviceGroupsResponseSchema)` to create a new message.
  */
 export const ListDeviceGroupsResponseSchema: GenMessage<ListDeviceGroupsResponse> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 51);
+  messageDesc(file_device_v1_device, 32);
 
 /**
  * @generated from message device.v1.GetDeviceGroupRequest
@@ -1812,7 +837,7 @@ export type GetDeviceGroupRequest = Message<"device.v1.GetDeviceGroupRequest"> &
  * Use `create(GetDeviceGroupRequestSchema)` to create a new message.
  */
 export const GetDeviceGroupRequestSchema: GenMessage<GetDeviceGroupRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 52);
+  messageDesc(file_device_v1_device, 33);
 
 /**
  * @generated from message device.v1.GetDeviceGroupResponse
@@ -1849,7 +874,7 @@ export type GetDeviceGroupResponse = Message<"device.v1.GetDeviceGroupResponse">
  * Use `create(GetDeviceGroupResponseSchema)` to create a new message.
  */
 export const GetDeviceGroupResponseSchema: GenMessage<GetDeviceGroupResponse> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 53);
+  messageDesc(file_device_v1_device, 34);
 
 /**
  * @generated from message device.v1.CreateDeviceGroupRequest
@@ -1876,7 +901,7 @@ export type CreateDeviceGroupRequest = Message<"device.v1.CreateDeviceGroupReque
  * Use `create(CreateDeviceGroupRequestSchema)` to create a new message.
  */
 export const CreateDeviceGroupRequestSchema: GenMessage<CreateDeviceGroupRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 54);
+  messageDesc(file_device_v1_device, 35);
 
 /**
  * @generated from message device.v1.CreateDeviceGroupResponse
@@ -1893,7 +918,7 @@ export type CreateDeviceGroupResponse = Message<"device.v1.CreateDeviceGroupResp
  * Use `create(CreateDeviceGroupResponseSchema)` to create a new message.
  */
 export const CreateDeviceGroupResponseSchema: GenMessage<CreateDeviceGroupResponse> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 55);
+  messageDesc(file_device_v1_device, 36);
 
 /**
  * @generated from message device.v1.UpdateDeviceGroupRequest
@@ -1930,7 +955,7 @@ export type UpdateDeviceGroupRequest = Message<"device.v1.UpdateDeviceGroupReque
  * Use `create(UpdateDeviceGroupRequestSchema)` to create a new message.
  */
 export const UpdateDeviceGroupRequestSchema: GenMessage<UpdateDeviceGroupRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 56);
+  messageDesc(file_device_v1_device, 37);
 
 /**
  * @generated from message device.v1.UpdateDeviceGroupResponse
@@ -1952,7 +977,7 @@ export type UpdateDeviceGroupResponse = Message<"device.v1.UpdateDeviceGroupResp
  * Use `create(UpdateDeviceGroupResponseSchema)` to create a new message.
  */
 export const UpdateDeviceGroupResponseSchema: GenMessage<UpdateDeviceGroupResponse> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 57);
+  messageDesc(file_device_v1_device, 38);
 
 /**
  * @generated from message device.v1.PreviewGroupDeletionRequest
@@ -1979,7 +1004,7 @@ export type PreviewGroupDeletionRequest = Message<"device.v1.PreviewGroupDeletio
  * Use `create(PreviewGroupDeletionRequestSchema)` to create a new message.
  */
 export const PreviewGroupDeletionRequestSchema: GenMessage<PreviewGroupDeletionRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 58);
+  messageDesc(file_device_v1_device, 39);
 
 /**
  * @generated from message device.v1.PreviewGroupDeletionResponse
@@ -1996,7 +1021,7 @@ export type PreviewGroupDeletionResponse = Message<"device.v1.PreviewGroupDeleti
  * Use `create(PreviewGroupDeletionResponseSchema)` to create a new message.
  */
 export const PreviewGroupDeletionResponseSchema: GenMessage<PreviewGroupDeletionResponse> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 59);
+  messageDesc(file_device_v1_device, 40);
 
 /**
  * @generated from message device.v1.DeleteDeviceGroupRequest
@@ -2018,7 +1043,7 @@ export type DeleteDeviceGroupRequest = Message<"device.v1.DeleteDeviceGroupReque
  * Use `create(DeleteDeviceGroupRequestSchema)` to create a new message.
  */
 export const DeleteDeviceGroupRequestSchema: GenMessage<DeleteDeviceGroupRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 60);
+  messageDesc(file_device_v1_device, 41);
 
 /**
  * @generated from message device.v1.DeleteDeviceGroupResponse
@@ -2035,7 +1060,7 @@ export type DeleteDeviceGroupResponse = Message<"device.v1.DeleteDeviceGroupResp
  * Use `create(DeleteDeviceGroupResponseSchema)` to create a new message.
  */
 export const DeleteDeviceGroupResponseSchema: GenMessage<DeleteDeviceGroupResponse> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 61);
+  messageDesc(file_device_v1_device, 42);
 
 /**
  * @generated from message device.v1.ListMembershipOptionsRequest
@@ -2072,7 +1097,7 @@ export type ListMembershipOptionsRequest = Message<"device.v1.ListMembershipOpti
  * Use `create(ListMembershipOptionsRequestSchema)` to create a new message.
  */
 export const ListMembershipOptionsRequestSchema: GenMessage<ListMembershipOptionsRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 62);
+  messageDesc(file_device_v1_device, 43);
 
 /**
  * @generated from message device.v1.ListMembershipOptionsResponse
@@ -2109,7 +1134,7 @@ export type ListMembershipOptionsResponse = Message<"device.v1.ListMembershipOpt
  * Use `create(ListMembershipOptionsResponseSchema)` to create a new message.
  */
 export const ListMembershipOptionsResponseSchema: GenMessage<ListMembershipOptionsResponse> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 63);
+  messageDesc(file_device_v1_device, 44);
 
 /**
  * @generated from message device.v1.PreviewMembershipRequest
@@ -2136,7 +1161,7 @@ export type PreviewMembershipRequest = Message<"device.v1.PreviewMembershipReque
  * Use `create(PreviewMembershipRequestSchema)` to create a new message.
  */
 export const PreviewMembershipRequestSchema: GenMessage<PreviewMembershipRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 64);
+  messageDesc(file_device_v1_device, 45);
 
 /**
  * @generated from message device.v1.PreviewMembershipResponse
@@ -2153,7 +1178,7 @@ export type PreviewMembershipResponse = Message<"device.v1.PreviewMembershipResp
  * Use `create(PreviewMembershipResponseSchema)` to create a new message.
  */
 export const PreviewMembershipResponseSchema: GenMessage<PreviewMembershipResponse> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 65);
+  messageDesc(file_device_v1_device, 46);
 
 /**
  * @generated from message device.v1.ChangeMembershipRequest
@@ -2185,7 +1210,7 @@ export type ChangeMembershipRequest = Message<"device.v1.ChangeMembershipRequest
  * Use `create(ChangeMembershipRequestSchema)` to create a new message.
  */
 export const ChangeMembershipRequestSchema: GenMessage<ChangeMembershipRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 66);
+  messageDesc(file_device_v1_device, 47);
 
 /**
  * @generated from message device.v1.ChangeMembershipResponse
@@ -2202,7 +1227,7 @@ export type ChangeMembershipResponse = Message<"device.v1.ChangeMembershipRespon
  * Use `create(ChangeMembershipResponseSchema)` to create a new message.
  */
 export const ChangeMembershipResponseSchema: GenMessage<ChangeMembershipResponse> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 67);
+  messageDesc(file_device_v1_device, 48);
 
 /**
  * @generated from message device.v1.ListVisibleDeviceGroupsRequest
@@ -2229,7 +1254,7 @@ export type ListVisibleDeviceGroupsRequest = Message<"device.v1.ListVisibleDevic
  * Use `create(ListVisibleDeviceGroupsRequestSchema)` to create a new message.
  */
 export const ListVisibleDeviceGroupsRequestSchema: GenMessage<ListVisibleDeviceGroupsRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 68);
+  messageDesc(file_device_v1_device, 49);
 
 /**
  * @generated from message device.v1.ListVisibleDeviceGroupsResponse
@@ -2261,7 +1286,7 @@ export type ListVisibleDeviceGroupsResponse = Message<"device.v1.ListVisibleDevi
  * Use `create(ListVisibleDeviceGroupsResponseSchema)` to create a new message.
  */
 export const ListVisibleDeviceGroupsResponseSchema: GenMessage<ListVisibleDeviceGroupsResponse> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 69);
+  messageDesc(file_device_v1_device, 50);
 
 /**
  * @generated from message device.v1.GetImportTemplateRequest
@@ -2274,7 +1299,7 @@ export type GetImportTemplateRequest = Message<"device.v1.GetImportTemplateReque
  * Use `create(GetImportTemplateRequestSchema)` to create a new message.
  */
 export const GetImportTemplateRequestSchema: GenMessage<GetImportTemplateRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 70);
+  messageDesc(file_device_v1_device, 51);
 
 /**
  * @generated from message device.v1.GetImportTemplateResponse
@@ -2291,7 +1316,7 @@ export type GetImportTemplateResponse = Message<"device.v1.GetImportTemplateResp
  * Use `create(GetImportTemplateResponseSchema)` to create a new message.
  */
 export const GetImportTemplateResponseSchema: GenMessage<GetImportTemplateResponse> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 71);
+  messageDesc(file_device_v1_device, 52);
 
 /**
  * @generated from message device.v1.PreviewImportRequest
@@ -2313,7 +1338,7 @@ export type PreviewImportRequest = Message<"device.v1.PreviewImportRequest"> & {
  * Use `create(PreviewImportRequestSchema)` to create a new message.
  */
 export const PreviewImportRequestSchema: GenMessage<PreviewImportRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 72);
+  messageDesc(file_device_v1_device, 53);
 
 /**
  * @generated from message device.v1.PreviewImportResponse
@@ -2330,7 +1355,7 @@ export type PreviewImportResponse = Message<"device.v1.PreviewImportResponse"> &
  * Use `create(PreviewImportResponseSchema)` to create a new message.
  */
 export const PreviewImportResponseSchema: GenMessage<PreviewImportResponse> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 73);
+  messageDesc(file_device_v1_device, 54);
 
 /**
  * @generated from message device.v1.ListImportRowsRequest
@@ -2362,7 +1387,7 @@ export type ListImportRowsRequest = Message<"device.v1.ListImportRowsRequest"> &
  * Use `create(ListImportRowsRequestSchema)` to create a new message.
  */
 export const ListImportRowsRequestSchema: GenMessage<ListImportRowsRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 74);
+  messageDesc(file_device_v1_device, 55);
 
 /**
  * @generated from message device.v1.ListImportRowsResponse
@@ -2394,7 +1419,7 @@ export type ListImportRowsResponse = Message<"device.v1.ListImportRowsResponse">
  * Use `create(ListImportRowsResponseSchema)` to create a new message.
  */
 export const ListImportRowsResponseSchema: GenMessage<ListImportRowsResponse> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 75);
+  messageDesc(file_device_v1_device, 56);
 
 /**
  * @generated from message device.v1.ImportDevicesRequest
@@ -2431,7 +1456,7 @@ export type ImportDevicesRequest = Message<"device.v1.ImportDevicesRequest"> & {
  * Use `create(ImportDevicesRequestSchema)` to create a new message.
  */
 export const ImportDevicesRequestSchema: GenMessage<ImportDevicesRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 76);
+  messageDesc(file_device_v1_device, 57);
 
 /**
  * @generated from message device.v1.ImportDevicesResponse
@@ -2448,7 +1473,7 @@ export type ImportDevicesResponse = Message<"device.v1.ImportDevicesResponse"> &
  * Use `create(ImportDevicesResponseSchema)` to create a new message.
  */
 export const ImportDevicesResponseSchema: GenMessage<ImportDevicesResponse> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 77);
+  messageDesc(file_device_v1_device, 58);
 
 /**
  * @generated from message device.v1.GetImportResultRequest
@@ -2480,7 +1505,7 @@ export type GetImportResultRequest = Message<"device.v1.GetImportResultRequest">
  * Use `create(GetImportResultRequestSchema)` to create a new message.
  */
 export const GetImportResultRequestSchema: GenMessage<GetImportResultRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 78);
+  messageDesc(file_device_v1_device, 59);
 
 /**
  * @generated from message device.v1.GetImportResultResponse
@@ -2497,7 +1522,7 @@ export type GetImportResultResponse = Message<"device.v1.GetImportResultResponse
  * Use `create(GetImportResultResponseSchema)` to create a new message.
  */
 export const GetImportResultResponseSchema: GenMessage<GetImportResultResponse> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 79);
+  messageDesc(file_device_v1_device, 60);
 
 /**
  * @generated from message device.v1.GetImportFailuresRequest
@@ -2514,7 +1539,7 @@ export type GetImportFailuresRequest = Message<"device.v1.GetImportFailuresReque
  * Use `create(GetImportFailuresRequestSchema)` to create a new message.
  */
 export const GetImportFailuresRequestSchema: GenMessage<GetImportFailuresRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 80);
+  messageDesc(file_device_v1_device, 61);
 
 /**
  * @generated from message device.v1.GetImportFailuresResponse
@@ -2531,7 +1556,7 @@ export type GetImportFailuresResponse = Message<"device.v1.GetImportFailuresResp
  * Use `create(GetImportFailuresResponseSchema)` to create a new message.
  */
 export const GetImportFailuresResponseSchema: GenMessage<GetImportFailuresResponse> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 81);
+  messageDesc(file_device_v1_device, 62);
 
 /**
  * @generated from message device.v1.PreviewExportRequest
@@ -2560,7 +1585,7 @@ export type PreviewExportRequest = Message<"device.v1.PreviewExportRequest"> & {
  * Use `create(PreviewExportRequestSchema)` to create a new message.
  */
 export const PreviewExportRequestSchema: GenMessage<PreviewExportRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 82);
+  messageDesc(file_device_v1_device, 63);
 
 /**
  * @generated from message device.v1.PreviewExportResponse
@@ -2587,7 +1612,7 @@ export type PreviewExportResponse = Message<"device.v1.PreviewExportResponse"> &
  * Use `create(PreviewExportResponseSchema)` to create a new message.
  */
 export const PreviewExportResponseSchema: GenMessage<PreviewExportResponse> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 83);
+  messageDesc(file_device_v1_device, 64);
 
 /**
  * @generated from message device.v1.StartExportRequest
@@ -2614,7 +1639,7 @@ export type StartExportRequest = Message<"device.v1.StartExportRequest"> & {
  * Use `create(StartExportRequestSchema)` to create a new message.
  */
 export const StartExportRequestSchema: GenMessage<StartExportRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 84);
+  messageDesc(file_device_v1_device, 65);
 
 /**
  * @generated from message device.v1.StartExportResponse
@@ -2631,7 +1656,7 @@ export type StartExportResponse = Message<"device.v1.StartExportResponse"> & {
  * Use `create(StartExportResponseSchema)` to create a new message.
  */
 export const StartExportResponseSchema: GenMessage<StartExportResponse> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 85);
+  messageDesc(file_device_v1_device, 66);
 
 /**
  * @generated from message device.v1.GetExportStatusRequest
@@ -2653,7 +1678,7 @@ export type GetExportStatusRequest = Message<"device.v1.GetExportStatusRequest">
  * Use `create(GetExportStatusRequestSchema)` to create a new message.
  */
 export const GetExportStatusRequestSchema: GenMessage<GetExportStatusRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 86);
+  messageDesc(file_device_v1_device, 67);
 
 /**
  * @generated from message device.v1.GetExportStatusResponse
@@ -2670,7 +1695,7 @@ export type GetExportStatusResponse = Message<"device.v1.GetExportStatusResponse
  * Use `create(GetExportStatusResponseSchema)` to create a new message.
  */
 export const GetExportStatusResponseSchema: GenMessage<GetExportStatusResponse> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 87);
+  messageDesc(file_device_v1_device, 68);
 
 /**
  * @generated from message device.v1.DownloadExportPartRequest
@@ -2692,7 +1717,7 @@ export type DownloadExportPartRequest = Message<"device.v1.DownloadExportPartReq
  * Use `create(DownloadExportPartRequestSchema)` to create a new message.
  */
 export const DownloadExportPartRequestSchema: GenMessage<DownloadExportPartRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 88);
+  messageDesc(file_device_v1_device, 69);
 
 /**
  * @generated from message device.v1.DownloadExportPartResponse
@@ -2729,7 +1754,7 @@ export type DownloadExportPartResponse = Message<"device.v1.DownloadExportPartRe
  * Use `create(DownloadExportPartResponseSchema)` to create a new message.
  */
 export const DownloadExportPartResponseSchema: GenMessage<DownloadExportPartResponse> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 89);
+  messageDesc(file_device_v1_device, 70);
 
 /**
  * @generated from message device.v1.CancelExportRequest
@@ -2751,7 +1776,7 @@ export type CancelExportRequest = Message<"device.v1.CancelExportRequest"> & {
  * Use `create(CancelExportRequestSchema)` to create a new message.
  */
 export const CancelExportRequestSchema: GenMessage<CancelExportRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 90);
+  messageDesc(file_device_v1_device, 71);
 
 /**
  * @generated from message device.v1.CancelExportResponse
@@ -2768,7 +1793,7 @@ export type CancelExportResponse = Message<"device.v1.CancelExportResponse"> & {
  * Use `create(CancelExportResponseSchema)` to create a new message.
  */
 export const CancelExportResponseSchema: GenMessage<CancelExportResponse> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 91);
+  messageDesc(file_device_v1_device, 72);
 
 /**
  * @generated from message device.v1.GetMembershipResultRequest
@@ -2800,7 +1825,7 @@ export type GetMembershipResultRequest = Message<"device.v1.GetMembershipResultR
  * Use `create(GetMembershipResultRequestSchema)` to create a new message.
  */
 export const GetMembershipResultRequestSchema: GenMessage<GetMembershipResultRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 92);
+  messageDesc(file_device_v1_device, 73);
 
 /**
  * @generated from message device.v1.GetMembershipResultResponse
@@ -2817,7 +1842,7 @@ export type GetMembershipResultResponse = Message<"device.v1.GetMembershipResult
  * Use `create(GetMembershipResultResponseSchema)` to create a new message.
  */
 export const GetMembershipResultResponseSchema: GenMessage<GetMembershipResultResponse> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 93);
+  messageDesc(file_device_v1_device, 74);
 
 /**
  * @generated from message device.v1.GetDeviceOperationRequest
@@ -2849,7 +1874,7 @@ export type GetDeviceOperationRequest = Message<"device.v1.GetDeviceOperationReq
  * Use `create(GetDeviceOperationRequestSchema)` to create a new message.
  */
 export const GetDeviceOperationRequestSchema: GenMessage<GetDeviceOperationRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 94);
+  messageDesc(file_device_v1_device, 75);
 
 /**
  * @generated from message device.v1.GetDeviceOperationResponse
@@ -2871,7 +1896,7 @@ export type GetDeviceOperationResponse = Message<"device.v1.GetDeviceOperationRe
  * Use `create(GetDeviceOperationResponseSchema)` to create a new message.
  */
 export const GetDeviceOperationResponseSchema: GenMessage<GetDeviceOperationResponse> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 95);
+  messageDesc(file_device_v1_device, 76);
 
 /**
  * @generated from message device.v1.GetGroupOperationRequest
@@ -2888,7 +1913,7 @@ export type GetGroupOperationRequest = Message<"device.v1.GetGroupOperationReque
  * Use `create(GetGroupOperationRequestSchema)` to create a new message.
  */
 export const GetGroupOperationRequestSchema: GenMessage<GetGroupOperationRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 96);
+  messageDesc(file_device_v1_device, 77);
 
 /**
  * @generated from message device.v1.GetGroupOperationResponse
@@ -2905,7 +1930,7 @@ export type GetGroupOperationResponse = Message<"device.v1.GetGroupOperationResp
  * Use `create(GetGroupOperationResponseSchema)` to create a new message.
  */
 export const GetGroupOperationResponseSchema: GenMessage<GetGroupOperationResponse> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 97);
+  messageDesc(file_device_v1_device, 78);
 
 /**
  * @generated from message device.v1.GetGroupCreationRequest
@@ -2922,7 +1947,7 @@ export type GetGroupCreationRequest = Message<"device.v1.GetGroupCreationRequest
  * Use `create(GetGroupCreationRequestSchema)` to create a new message.
  */
 export const GetGroupCreationRequestSchema: GenMessage<GetGroupCreationRequest> = /*@__PURE__*/
-  messageDesc(file_device_v1_device, 98);
+  messageDesc(file_device_v1_device, 79);
 
 /**
  * @generated from message device.v1.GetGroupCreationResponse
@@ -2939,47 +1964,1062 @@ export type GetGroupCreationResponse = Message<"device.v1.GetGroupCreationRespon
  * Use `create(GetGroupCreationResponseSchema)` to create a new message.
  */
 export const GetGroupCreationResponseSchema: GenMessage<GetGroupCreationResponse> = /*@__PURE__*/
+  messageDesc(file_device_v1_device, 80);
+
+/**
+ * @generated from message device.v1.GetLinkedModelRequest
+ */
+export type GetLinkedModelRequest = Message<"device.v1.GetLinkedModelRequest"> & {
+  /**
+   * @generated from field: string device_id = 1;
+   */
+  deviceId: string;
+};
+
+/**
+ * Describes the message device.v1.GetLinkedModelRequest.
+ * Use `create(GetLinkedModelRequestSchema)` to create a new message.
+ */
+export const GetLinkedModelRequestSchema: GenMessage<GetLinkedModelRequest> = /*@__PURE__*/
+  messageDesc(file_device_v1_device, 81);
+
+/**
+ * @generated from message device.v1.GetLinkedModelResponse
+ */
+export type GetLinkedModelResponse = Message<"device.v1.GetLinkedModelResponse"> & {
+  /**
+   * @generated from field: device.v1.ModelSummary model_summary = 1;
+   */
+  modelSummary?: ModelSummary | undefined;
+
+  /**
+   * @generated from field: device.v1.EffectiveType effective_type = 2;
+   */
+  effectiveType?: EffectiveType | undefined;
+
+  /**
+   * @generated from field: repeated string allowed_actions = 3;
+   */
+  allowedActions: string[];
+
+  /**
+   * @generated from field: string device_id = 4;
+   */
+  deviceId: string;
+};
+
+/**
+ * Describes the message device.v1.GetLinkedModelResponse.
+ * Use `create(GetLinkedModelResponseSchema)` to create a new message.
+ */
+export const GetLinkedModelResponseSchema: GenMessage<GetLinkedModelResponse> = /*@__PURE__*/
+  messageDesc(file_device_v1_device, 82);
+
+/**
+ * @generated from message device.v1.CatalogOption
+ */
+export type CatalogOption = Message<"device.v1.CatalogOption"> & {
+  /**
+   * @generated from field: device.v1.EffectiveType effective_type = 1;
+   */
+  effectiveType?: EffectiveType | undefined;
+
+  /**
+   * @generated from field: optional device.v1.ModelSummary model_summary = 2;
+   */
+  modelSummary?: ModelSummary | undefined;
+
+  /**
+   * @generated from field: optional device.v1.TypeTarget type_target = 3;
+   */
+  typeTarget?: TypeTarget | undefined;
+
+  /**
+   * @generated from field: optional device.v1.ModelTarget model_target = 4;
+   */
+  modelTarget?: ModelTarget | undefined;
+};
+
+/**
+ * Describes the message device.v1.CatalogOption.
+ * Use `create(CatalogOptionSchema)` to create a new message.
+ */
+export const CatalogOptionSchema: GenMessage<CatalogOption> = /*@__PURE__*/
+  messageDesc(file_device_v1_device, 83);
+
+/**
+ * @generated from message device.v1.ListVisibleCatalogFiltersRequest
+ */
+export type ListVisibleCatalogFiltersRequest = Message<"device.v1.ListVisibleCatalogFiltersRequest"> & {
+  /**
+   * @generated from field: optional string keyword = 1;
+   */
+  keyword?: string | undefined;
+
+  /**
+   * @generated from field: optional string path_query = 2;
+   */
+  pathQuery?: string | undefined;
+
+  /**
+   * @generated from field: optional int32 page = 3;
+   */
+  page?: number | undefined;
+
+  /**
+   * @generated from field: optional int32 page_size = 4;
+   */
+  pageSize?: number | undefined;
+
+  /**
+   * @generated from field: optional string parent_id = 5;
+   */
+  parentId?: string | undefined;
+
+  /**
+   * Only direct children of the parent (roots if absent), from authorized candidate paths.
+   *
+   * @generated from field: optional bool browse_children = 7;
+   */
+  browseChildren?: boolean | undefined;
+
+  /**
+   * @generated from field: device.v1.ChoiceKind kind = 6;
+   */
+  kind: ChoiceKind;
+};
+
+/**
+ * Describes the message device.v1.ListVisibleCatalogFiltersRequest.
+ * Use `create(ListVisibleCatalogFiltersRequestSchema)` to create a new message.
+ */
+export const ListVisibleCatalogFiltersRequestSchema: GenMessage<ListVisibleCatalogFiltersRequest> = /*@__PURE__*/
+  messageDesc(file_device_v1_device, 84);
+
+/**
+ * @generated from message device.v1.ListVisibleCatalogFiltersResponse
+ */
+export type ListVisibleCatalogFiltersResponse = Message<"device.v1.ListVisibleCatalogFiltersResponse"> & {
+  /**
+   * @generated from field: repeated device.v1.CatalogOption items = 1;
+   */
+  items: CatalogOption[];
+
+  /**
+   * @generated from field: int64 total = 2;
+   */
+  total: bigint;
+
+  /**
+   * @generated from field: int32 page = 3;
+   */
+  page: number;
+
+  /**
+   * @generated from field: int32 page_size = 4;
+   */
+  pageSize: number;
+};
+
+/**
+ * Describes the message device.v1.ListVisibleCatalogFiltersResponse.
+ * Use `create(ListVisibleCatalogFiltersResponseSchema)` to create a new message.
+ */
+export const ListVisibleCatalogFiltersResponseSchema: GenMessage<ListVisibleCatalogFiltersResponse> = /*@__PURE__*/
+  messageDesc(file_device_v1_device, 85);
+
+/**
+ * @generated from message device.v1.ListRegistrationOptionsRequest
+ */
+export type ListRegistrationOptionsRequest = Message<"device.v1.ListRegistrationOptionsRequest"> & {
+  /**
+   * @generated from field: optional string keyword = 1;
+   */
+  keyword?: string | undefined;
+
+  /**
+   * @generated from field: optional string path_query = 2;
+   */
+  pathQuery?: string | undefined;
+
+  /**
+   * @generated from field: optional int32 page = 3;
+   */
+  page?: number | undefined;
+
+  /**
+   * @generated from field: optional int32 page_size = 4;
+   */
+  pageSize?: number | undefined;
+
+  /**
+   * @generated from field: optional string parent_id = 5;
+   */
+  parentId?: string | undefined;
+
+  /**
+   * Only direct children of the parent (roots if absent), from authorized candidate paths.
+   *
+   * @generated from field: optional bool browse_children = 7;
+   */
+  browseChildren?: boolean | undefined;
+
+  /**
+   * @generated from field: device.v1.ChoiceKind kind = 6;
+   */
+  kind: ChoiceKind;
+};
+
+/**
+ * Describes the message device.v1.ListRegistrationOptionsRequest.
+ * Use `create(ListRegistrationOptionsRequestSchema)` to create a new message.
+ */
+export const ListRegistrationOptionsRequestSchema: GenMessage<ListRegistrationOptionsRequest> = /*@__PURE__*/
+  messageDesc(file_device_v1_device, 86);
+
+/**
+ * @generated from message device.v1.ListRegistrationOptionsResponse
+ */
+export type ListRegistrationOptionsResponse = Message<"device.v1.ListRegistrationOptionsResponse"> & {
+  /**
+   * @generated from field: repeated device.v1.CatalogOption items = 1;
+   */
+  items: CatalogOption[];
+
+  /**
+   * @generated from field: int64 total = 2;
+   */
+  total: bigint;
+
+  /**
+   * @generated from field: int32 page = 3;
+   */
+  page: number;
+
+  /**
+   * @generated from field: int32 page_size = 4;
+   */
+  pageSize: number;
+};
+
+/**
+ * Describes the message device.v1.ListRegistrationOptionsResponse.
+ * Use `create(ListRegistrationOptionsResponseSchema)` to create a new message.
+ */
+export const ListRegistrationOptionsResponseSchema: GenMessage<ListRegistrationOptionsResponse> = /*@__PURE__*/
+  messageDesc(file_device_v1_device, 87);
+
+/**
+ * @generated from message device.v1.ListDirectTypeOptionsRequest
+ */
+export type ListDirectTypeOptionsRequest = Message<"device.v1.ListDirectTypeOptionsRequest"> & {
+  /**
+   * @generated from field: optional string keyword = 1;
+   */
+  keyword?: string | undefined;
+
+  /**
+   * @generated from field: optional string path_query = 2;
+   */
+  pathQuery?: string | undefined;
+
+  /**
+   * @generated from field: optional int32 page = 3;
+   */
+  page?: number | undefined;
+
+  /**
+   * @generated from field: optional int32 page_size = 4;
+   */
+  pageSize?: number | undefined;
+
+  /**
+   * @generated from field: optional string parent_id = 5;
+   */
+  parentId?: string | undefined;
+
+  /**
+   * Only direct children of the parent (roots if absent), from authorized candidate paths.
+   *
+   * @generated from field: optional bool browse_children = 7;
+   */
+  browseChildren?: boolean | undefined;
+
+  /**
+   * @generated from field: device.v1.Target target = 6;
+   */
+  target?: Target | undefined;
+};
+
+/**
+ * Describes the message device.v1.ListDirectTypeOptionsRequest.
+ * Use `create(ListDirectTypeOptionsRequestSchema)` to create a new message.
+ */
+export const ListDirectTypeOptionsRequestSchema: GenMessage<ListDirectTypeOptionsRequest> = /*@__PURE__*/
+  messageDesc(file_device_v1_device, 88);
+
+/**
+ * @generated from message device.v1.ListDirectTypeOptionsResponse
+ */
+export type ListDirectTypeOptionsResponse = Message<"device.v1.ListDirectTypeOptionsResponse"> & {
+  /**
+   * @generated from field: repeated device.v1.CatalogOption items = 1;
+   */
+  items: CatalogOption[];
+
+  /**
+   * @generated from field: int64 total = 2;
+   */
+  total: bigint;
+
+  /**
+   * @generated from field: int32 page = 3;
+   */
+  page: number;
+
+  /**
+   * @generated from field: int32 page_size = 4;
+   */
+  pageSize: number;
+};
+
+/**
+ * Describes the message device.v1.ListDirectTypeOptionsResponse.
+ * Use `create(ListDirectTypeOptionsResponseSchema)` to create a new message.
+ */
+export const ListDirectTypeOptionsResponseSchema: GenMessage<ListDirectTypeOptionsResponse> = /*@__PURE__*/
+  messageDesc(file_device_v1_device, 89);
+
+/**
+ * @generated from message device.v1.ListModelBindingOptionsRequest
+ */
+export type ListModelBindingOptionsRequest = Message<"device.v1.ListModelBindingOptionsRequest"> & {
+  /**
+   * @generated from field: optional string keyword = 1;
+   */
+  keyword?: string | undefined;
+
+  /**
+   * @generated from field: optional string path_query = 2;
+   */
+  pathQuery?: string | undefined;
+
+  /**
+   * @generated from field: optional int32 page = 3;
+   */
+  page?: number | undefined;
+
+  /**
+   * @generated from field: optional int32 page_size = 4;
+   */
+  pageSize?: number | undefined;
+
+  /**
+   * @generated from field: optional string parent_id = 5;
+   */
+  parentId?: string | undefined;
+
+  /**
+   * Only direct children of the parent (roots if absent), from authorized candidate paths.
+   *
+   * @generated from field: optional bool browse_children = 7;
+   */
+  browseChildren?: boolean | undefined;
+
+  /**
+   * @generated from field: device.v1.Target target = 6;
+   */
+  target?: Target | undefined;
+};
+
+/**
+ * Describes the message device.v1.ListModelBindingOptionsRequest.
+ * Use `create(ListModelBindingOptionsRequestSchema)` to create a new message.
+ */
+export const ListModelBindingOptionsRequestSchema: GenMessage<ListModelBindingOptionsRequest> = /*@__PURE__*/
+  messageDesc(file_device_v1_device, 90);
+
+/**
+ * @generated from message device.v1.ListModelBindingOptionsResponse
+ */
+export type ListModelBindingOptionsResponse = Message<"device.v1.ListModelBindingOptionsResponse"> & {
+  /**
+   * @generated from field: repeated device.v1.CatalogOption items = 1;
+   */
+  items: CatalogOption[];
+
+  /**
+   * @generated from field: int64 total = 2;
+   */
+  total: bigint;
+
+  /**
+   * @generated from field: int32 page = 3;
+   */
+  page: number;
+
+  /**
+   * @generated from field: int32 page_size = 4;
+   */
+  pageSize: number;
+};
+
+/**
+ * Describes the message device.v1.ListModelBindingOptionsResponse.
+ * Use `create(ListModelBindingOptionsResponseSchema)` to create a new message.
+ */
+export const ListModelBindingOptionsResponseSchema: GenMessage<ListModelBindingOptionsResponse> = /*@__PURE__*/
+  messageDesc(file_device_v1_device, 91);
+
+/**
+ * @generated from message device.v1.ListModelReplacementOptionsRequest
+ */
+export type ListModelReplacementOptionsRequest = Message<"device.v1.ListModelReplacementOptionsRequest"> & {
+  /**
+   * @generated from field: optional string keyword = 1;
+   */
+  keyword?: string | undefined;
+
+  /**
+   * @generated from field: optional string path_query = 2;
+   */
+  pathQuery?: string | undefined;
+
+  /**
+   * @generated from field: optional int32 page = 3;
+   */
+  page?: number | undefined;
+
+  /**
+   * @generated from field: optional int32 page_size = 4;
+   */
+  pageSize?: number | undefined;
+
+  /**
+   * @generated from field: optional string parent_id = 5;
+   */
+  parentId?: string | undefined;
+
+  /**
+   * Only direct children of the parent (roots if absent), from authorized candidate paths.
+   *
+   * @generated from field: optional bool browse_children = 7;
+   */
+  browseChildren?: boolean | undefined;
+
+  /**
+   * @generated from field: device.v1.Target target = 6;
+   */
+  target?: Target | undefined;
+};
+
+/**
+ * Describes the message device.v1.ListModelReplacementOptionsRequest.
+ * Use `create(ListModelReplacementOptionsRequestSchema)` to create a new message.
+ */
+export const ListModelReplacementOptionsRequestSchema: GenMessage<ListModelReplacementOptionsRequest> = /*@__PURE__*/
+  messageDesc(file_device_v1_device, 92);
+
+/**
+ * @generated from message device.v1.ListModelReplacementOptionsResponse
+ */
+export type ListModelReplacementOptionsResponse = Message<"device.v1.ListModelReplacementOptionsResponse"> & {
+  /**
+   * @generated from field: repeated device.v1.CatalogOption items = 1;
+   */
+  items: CatalogOption[];
+
+  /**
+   * @generated from field: int64 total = 2;
+   */
+  total: bigint;
+
+  /**
+   * @generated from field: int32 page = 3;
+   */
+  page: number;
+
+  /**
+   * @generated from field: int32 page_size = 4;
+   */
+  pageSize: number;
+};
+
+/**
+ * Describes the message device.v1.ListModelReplacementOptionsResponse.
+ * Use `create(ListModelReplacementOptionsResponseSchema)` to create a new message.
+ */
+export const ListModelReplacementOptionsResponseSchema: GenMessage<ListModelReplacementOptionsResponse> = /*@__PURE__*/
+  messageDesc(file_device_v1_device, 93);
+
+/**
+ * @generated from message device.v1.ListBatchBindingOptionsRequest
+ */
+export type ListBatchBindingOptionsRequest = Message<"device.v1.ListBatchBindingOptionsRequest"> & {
+  /**
+   * @generated from field: optional string keyword = 1;
+   */
+  keyword?: string | undefined;
+
+  /**
+   * @generated from field: optional string path_query = 2;
+   */
+  pathQuery?: string | undefined;
+
+  /**
+   * @generated from field: optional int32 page = 3;
+   */
+  page?: number | undefined;
+
+  /**
+   * @generated from field: optional int32 page_size = 4;
+   */
+  pageSize?: number | undefined;
+
+  /**
+   * @generated from field: optional string parent_id = 5;
+   */
+  parentId?: string | undefined;
+
+  /**
+   * Only direct children of the parent (roots if absent), from authorized candidate paths.
+   *
+   * @generated from field: optional bool browse_children = 7;
+   */
+  browseChildren?: boolean | undefined;
+
+  /**
+   * @generated from field: repeated device.v1.Target items = 6;
+   */
+  items: Target[];
+};
+
+/**
+ * Describes the message device.v1.ListBatchBindingOptionsRequest.
+ * Use `create(ListBatchBindingOptionsRequestSchema)` to create a new message.
+ */
+export const ListBatchBindingOptionsRequestSchema: GenMessage<ListBatchBindingOptionsRequest> = /*@__PURE__*/
+  messageDesc(file_device_v1_device, 94);
+
+/**
+ * @generated from message device.v1.ListBatchBindingOptionsResponse
+ */
+export type ListBatchBindingOptionsResponse = Message<"device.v1.ListBatchBindingOptionsResponse"> & {
+  /**
+   * @generated from field: repeated device.v1.CatalogOption items = 1;
+   */
+  items: CatalogOption[];
+
+  /**
+   * @generated from field: int64 total = 2;
+   */
+  total: bigint;
+
+  /**
+   * @generated from field: int32 page = 3;
+   */
+  page: number;
+
+  /**
+   * @generated from field: int32 page_size = 4;
+   */
+  pageSize: number;
+};
+
+/**
+ * Describes the message device.v1.ListBatchBindingOptionsResponse.
+ * Use `create(ListBatchBindingOptionsResponseSchema)` to create a new message.
+ */
+export const ListBatchBindingOptionsResponseSchema: GenMessage<ListBatchBindingOptionsResponse> = /*@__PURE__*/
+  messageDesc(file_device_v1_device, 95);
+
+/**
+ * @generated from message device.v1.PreviewModelBindingRequest
+ */
+export type PreviewModelBindingRequest = Message<"device.v1.PreviewModelBindingRequest"> & {
+  /**
+   * @generated from field: device.v1.Target target = 1;
+   */
+  target?: Target | undefined;
+
+  /**
+   * @generated from field: device.v1.ModelTarget model = 2;
+   */
+  model?: ModelTarget | undefined;
+};
+
+/**
+ * Describes the message device.v1.PreviewModelBindingRequest.
+ * Use `create(PreviewModelBindingRequestSchema)` to create a new message.
+ */
+export const PreviewModelBindingRequestSchema: GenMessage<PreviewModelBindingRequest> = /*@__PURE__*/
+  messageDesc(file_device_v1_device, 96);
+
+/**
+ * @generated from message device.v1.PreviewModelBindingResponse
+ */
+export type PreviewModelBindingResponse = Message<"device.v1.PreviewModelBindingResponse"> & {
+  /**
+   * @generated from field: device.v1.Preview preview = 1;
+   */
+  preview?: Preview | undefined;
+};
+
+/**
+ * Describes the message device.v1.PreviewModelBindingResponse.
+ * Use `create(PreviewModelBindingResponseSchema)` to create a new message.
+ */
+export const PreviewModelBindingResponseSchema: GenMessage<PreviewModelBindingResponse> = /*@__PURE__*/
+  messageDesc(file_device_v1_device, 97);
+
+/**
+ * @generated from message device.v1.BindDeviceModelRequest
+ */
+export type BindDeviceModelRequest = Message<"device.v1.BindDeviceModelRequest"> & {
+  /**
+   * @generated from field: string operation_id = 1;
+   */
+  operationId: string;
+
+  /**
+   * @generated from field: string preview_token = 2;
+   */
+  previewToken: string;
+
+  /**
+   * @generated from field: optional bool confirm_difference = 3;
+   */
+  confirmDifference?: boolean | undefined;
+
+  /**
+   * @generated from field: optional bool confirm_duplicate = 4;
+   */
+  confirmDuplicate?: boolean | undefined;
+};
+
+/**
+ * Describes the message device.v1.BindDeviceModelRequest.
+ * Use `create(BindDeviceModelRequestSchema)` to create a new message.
+ */
+export const BindDeviceModelRequestSchema: GenMessage<BindDeviceModelRequest> = /*@__PURE__*/
+  messageDesc(file_device_v1_device, 98);
+
+/**
+ * @generated from message device.v1.BindDeviceModelResponse
+ */
+export type BindDeviceModelResponse = Message<"device.v1.BindDeviceModelResponse"> & {
+  /**
+   * @generated from field: device.v1.Receipt receipt = 1;
+   */
+  receipt?: Receipt | undefined;
+
+  /**
+   * @generated from field: optional device.v1.DeviceRow device = 2;
+   */
+  device?: DeviceRow | undefined;
+};
+
+/**
+ * Describes the message device.v1.BindDeviceModelResponse.
+ * Use `create(BindDeviceModelResponseSchema)` to create a new message.
+ */
+export const BindDeviceModelResponseSchema: GenMessage<BindDeviceModelResponse> = /*@__PURE__*/
   messageDesc(file_device_v1_device, 99);
 
 /**
- * @generated from enum device.v1.DeviceStatus
+ * @generated from message device.v1.PreviewModelReplacementRequest
  */
-export const DeviceStatus = {
+export type PreviewModelReplacementRequest = Message<"device.v1.PreviewModelReplacementRequest"> & {
   /**
-   * @generated from enum value: DEVICE_STATUS_UNSPECIFIED = 0;
+   * @generated from field: device.v1.Target target = 1;
+   */
+  target?: Target | undefined;
+
+  /**
+   * @generated from field: device.v1.ModelTarget model = 2;
+   */
+  model?: ModelTarget | undefined;
+
+  /**
+   * @generated from field: string old_model_id = 3;
+   */
+  oldModelId: string;
+
+  /**
+   * @generated from field: string reason = 4;
+   */
+  reason: string;
+};
+
+/**
+ * Describes the message device.v1.PreviewModelReplacementRequest.
+ * Use `create(PreviewModelReplacementRequestSchema)` to create a new message.
+ */
+export const PreviewModelReplacementRequestSchema: GenMessage<PreviewModelReplacementRequest> = /*@__PURE__*/
+  messageDesc(file_device_v1_device, 100);
+
+/**
+ * @generated from message device.v1.PreviewModelReplacementResponse
+ */
+export type PreviewModelReplacementResponse = Message<"device.v1.PreviewModelReplacementResponse"> & {
+  /**
+   * @generated from field: device.v1.Preview preview = 1;
+   */
+  preview?: Preview | undefined;
+};
+
+/**
+ * Describes the message device.v1.PreviewModelReplacementResponse.
+ * Use `create(PreviewModelReplacementResponseSchema)` to create a new message.
+ */
+export const PreviewModelReplacementResponseSchema: GenMessage<PreviewModelReplacementResponse> = /*@__PURE__*/
+  messageDesc(file_device_v1_device, 101);
+
+/**
+ * @generated from message device.v1.ReplaceDeviceModelRequest
+ */
+export type ReplaceDeviceModelRequest = Message<"device.v1.ReplaceDeviceModelRequest"> & {
+  /**
+   * @generated from field: string operation_id = 1;
+   */
+  operationId: string;
+
+  /**
+   * @generated from field: string preview_token = 2;
+   */
+  previewToken: string;
+
+  /**
+   * @generated from field: optional bool confirm_difference = 3;
+   */
+  confirmDifference?: boolean | undefined;
+
+  /**
+   * @generated from field: optional bool confirm_duplicate = 4;
+   */
+  confirmDuplicate?: boolean | undefined;
+};
+
+/**
+ * Describes the message device.v1.ReplaceDeviceModelRequest.
+ * Use `create(ReplaceDeviceModelRequestSchema)` to create a new message.
+ */
+export const ReplaceDeviceModelRequestSchema: GenMessage<ReplaceDeviceModelRequest> = /*@__PURE__*/
+  messageDesc(file_device_v1_device, 102);
+
+/**
+ * @generated from message device.v1.ReplaceDeviceModelResponse
+ */
+export type ReplaceDeviceModelResponse = Message<"device.v1.ReplaceDeviceModelResponse"> & {
+  /**
+   * @generated from field: device.v1.Receipt receipt = 1;
+   */
+  receipt?: Receipt | undefined;
+
+  /**
+   * @generated from field: optional device.v1.DeviceRow device = 2;
+   */
+  device?: DeviceRow | undefined;
+};
+
+/**
+ * Describes the message device.v1.ReplaceDeviceModelResponse.
+ * Use `create(ReplaceDeviceModelResponseSchema)` to create a new message.
+ */
+export const ReplaceDeviceModelResponseSchema: GenMessage<ReplaceDeviceModelResponse> = /*@__PURE__*/
+  messageDesc(file_device_v1_device, 103);
+
+/**
+ * @generated from message device.v1.PreviewModelDetachmentRequest
+ */
+export type PreviewModelDetachmentRequest = Message<"device.v1.PreviewModelDetachmentRequest"> & {
+  /**
+   * @generated from field: device.v1.Target target = 1;
+   */
+  target?: Target | undefined;
+
+  /**
+   * @generated from field: string old_model_id = 3;
+   */
+  oldModelId: string;
+
+  /**
+   * @generated from field: string reason = 4;
+   */
+  reason: string;
+};
+
+/**
+ * Describes the message device.v1.PreviewModelDetachmentRequest.
+ * Use `create(PreviewModelDetachmentRequestSchema)` to create a new message.
+ */
+export const PreviewModelDetachmentRequestSchema: GenMessage<PreviewModelDetachmentRequest> = /*@__PURE__*/
+  messageDesc(file_device_v1_device, 104);
+
+/**
+ * @generated from message device.v1.PreviewModelDetachmentResponse
+ */
+export type PreviewModelDetachmentResponse = Message<"device.v1.PreviewModelDetachmentResponse"> & {
+  /**
+   * @generated from field: device.v1.Preview preview = 1;
+   */
+  preview?: Preview | undefined;
+};
+
+/**
+ * Describes the message device.v1.PreviewModelDetachmentResponse.
+ * Use `create(PreviewModelDetachmentResponseSchema)` to create a new message.
+ */
+export const PreviewModelDetachmentResponseSchema: GenMessage<PreviewModelDetachmentResponse> = /*@__PURE__*/
+  messageDesc(file_device_v1_device, 105);
+
+/**
+ * @generated from message device.v1.UnbindDeviceModelRequest
+ */
+export type UnbindDeviceModelRequest = Message<"device.v1.UnbindDeviceModelRequest"> & {
+  /**
+   * @generated from field: string operation_id = 1;
+   */
+  operationId: string;
+
+  /**
+   * @generated from field: string preview_token = 2;
+   */
+  previewToken: string;
+};
+
+/**
+ * Describes the message device.v1.UnbindDeviceModelRequest.
+ * Use `create(UnbindDeviceModelRequestSchema)` to create a new message.
+ */
+export const UnbindDeviceModelRequestSchema: GenMessage<UnbindDeviceModelRequest> = /*@__PURE__*/
+  messageDesc(file_device_v1_device, 106);
+
+/**
+ * @generated from message device.v1.UnbindDeviceModelResponse
+ */
+export type UnbindDeviceModelResponse = Message<"device.v1.UnbindDeviceModelResponse"> & {
+  /**
+   * @generated from field: device.v1.Receipt receipt = 1;
+   */
+  receipt?: Receipt | undefined;
+
+  /**
+   * @generated from field: optional device.v1.DeviceRow device = 2;
+   */
+  device?: DeviceRow | undefined;
+};
+
+/**
+ * Describes the message device.v1.UnbindDeviceModelResponse.
+ * Use `create(UnbindDeviceModelResponseSchema)` to create a new message.
+ */
+export const UnbindDeviceModelResponseSchema: GenMessage<UnbindDeviceModelResponse> = /*@__PURE__*/
+  messageDesc(file_device_v1_device, 107);
+
+/**
+ * @generated from message device.v1.PreviewBatchModelBindingRequest
+ */
+export type PreviewBatchModelBindingRequest = Message<"device.v1.PreviewBatchModelBindingRequest"> & {
+  /**
+   * @generated from field: repeated device.v1.Target items = 1;
+   */
+  items: Target[];
+
+  /**
+   * @generated from field: device.v1.ModelTarget model = 2;
+   */
+  model?: ModelTarget | undefined;
+};
+
+/**
+ * Describes the message device.v1.PreviewBatchModelBindingRequest.
+ * Use `create(PreviewBatchModelBindingRequestSchema)` to create a new message.
+ */
+export const PreviewBatchModelBindingRequestSchema: GenMessage<PreviewBatchModelBindingRequest> = /*@__PURE__*/
+  messageDesc(file_device_v1_device, 108);
+
+/**
+ * @generated from message device.v1.PreviewBatchModelBindingResponse
+ */
+export type PreviewBatchModelBindingResponse = Message<"device.v1.PreviewBatchModelBindingResponse"> & {
+  /**
+   * @generated from field: device.v1.BatchPreview preview = 1;
+   */
+  preview?: BatchPreview | undefined;
+};
+
+/**
+ * Describes the message device.v1.PreviewBatchModelBindingResponse.
+ * Use `create(PreviewBatchModelBindingResponseSchema)` to create a new message.
+ */
+export const PreviewBatchModelBindingResponseSchema: GenMessage<PreviewBatchModelBindingResponse> = /*@__PURE__*/
+  messageDesc(file_device_v1_device, 109);
+
+/**
+ * @generated from message device.v1.BindingDecision
+ */
+export type BindingDecision = Message<"device.v1.BindingDecision"> & {
+  /**
+   * @generated from field: string item_id = 1;
+   */
+  itemId: string;
+
+  /**
+   * @generated from field: bool confirm_difference = 2;
+   */
+  confirmDifference: boolean;
+
+  /**
+   * @generated from field: bool confirm_duplicate = 3;
+   */
+  confirmDuplicate: boolean;
+};
+
+/**
+ * Describes the message device.v1.BindingDecision.
+ * Use `create(BindingDecisionSchema)` to create a new message.
+ */
+export const BindingDecisionSchema: GenMessage<BindingDecision> = /*@__PURE__*/
+  messageDesc(file_device_v1_device, 110);
+
+/**
+ * @generated from message device.v1.BatchBindDeviceModelRequest
+ */
+export type BatchBindDeviceModelRequest = Message<"device.v1.BatchBindDeviceModelRequest"> & {
+  /**
+   * @generated from field: string operation_id = 1;
+   */
+  operationId: string;
+
+  /**
+   * @generated from field: string batch_id = 2;
+   */
+  batchId: string;
+
+  /**
+   * @generated from field: optional string preview_token = 3;
+   */
+  previewToken?: string | undefined;
+
+  /**
+   * @generated from field: optional string continuation = 4;
+   */
+  continuation?: string | undefined;
+
+  /**
+   * @generated from field: repeated device.v1.BindingDecision confirmations = 5;
+   */
+  confirmations: BindingDecision[];
+};
+
+/**
+ * Describes the message device.v1.BatchBindDeviceModelRequest.
+ * Use `create(BatchBindDeviceModelRequestSchema)` to create a new message.
+ */
+export const BatchBindDeviceModelRequestSchema: GenMessage<BatchBindDeviceModelRequest> = /*@__PURE__*/
+  messageDesc(file_device_v1_device, 111);
+
+/**
+ * @generated from message device.v1.BatchBindDeviceModelResponse
+ */
+export type BatchBindDeviceModelResponse = Message<"device.v1.BatchBindDeviceModelResponse"> & {
+  /**
+   * @generated from field: device.v1.BatchResult batch = 1;
+   */
+  batch?: BatchResult | undefined;
+};
+
+/**
+ * Describes the message device.v1.BatchBindDeviceModelResponse.
+ * Use `create(BatchBindDeviceModelResponseSchema)` to create a new message.
+ */
+export const BatchBindDeviceModelResponseSchema: GenMessage<BatchBindDeviceModelResponse> = /*@__PURE__*/
+  messageDesc(file_device_v1_device, 112);
+
+/**
+ * @generated from message device.v1.GetBindingResultRequest
+ */
+export type GetBindingResultRequest = Message<"device.v1.GetBindingResultRequest"> & {
+  /**
+   * @generated from field: string operation_id = 1;
+   */
+  operationId: string;
+
+  /**
+   * @generated from field: string batch_id = 2;
+   */
+  batchId: string;
+
+  /**
+   * @generated from field: optional string result = 3;
+   */
+  result?: string | undefined;
+
+  /**
+   * @generated from field: optional int32 page = 4;
+   */
+  page?: number | undefined;
+
+  /**
+   * @generated from field: optional int32 page_size = 5;
+   */
+  pageSize?: number | undefined;
+};
+
+/**
+ * Describes the message device.v1.GetBindingResultRequest.
+ * Use `create(GetBindingResultRequestSchema)` to create a new message.
+ */
+export const GetBindingResultRequestSchema: GenMessage<GetBindingResultRequest> = /*@__PURE__*/
+  messageDesc(file_device_v1_device, 113);
+
+/**
+ * @generated from message device.v1.GetBindingResultResponse
+ */
+export type GetBindingResultResponse = Message<"device.v1.GetBindingResultResponse"> & {
+  /**
+   * @generated from field: device.v1.BatchResult batch = 1;
+   */
+  batch?: BatchResult | undefined;
+};
+
+/**
+ * Describes the message device.v1.GetBindingResultResponse.
+ * Use `create(GetBindingResultResponseSchema)` to create a new message.
+ */
+export const GetBindingResultResponseSchema: GenMessage<GetBindingResultResponse> = /*@__PURE__*/
+  messageDesc(file_device_v1_device, 114);
+
+/**
+ * @generated from enum device.v1.ChoiceKind
+ */
+export const ChoiceKind = {
+  /**
+   * @generated from enum value: CHOICE_KIND_UNSPECIFIED = 0;
    */
   UNSPECIFIED: 0,
 
   /**
-   * @generated from enum value: DEVICE_STATUS_PENDING = 1;
+   * @generated from enum value: CHOICE_KIND_TYPE = 1;
    */
-  PENDING: 1,
+  TYPE: 1,
 
   /**
-   * @generated from enum value: DEVICE_STATUS_ENABLED = 2;
+   * @generated from enum value: CHOICE_KIND_MODEL = 2;
    */
-  ENABLED: 2,
-
-  /**
-   * @generated from enum value: DEVICE_STATUS_DISABLED = 3;
-   */
-  DISABLED: 3,
-
-  /**
-   * @generated from enum value: DEVICE_STATUS_RETIRED = 4;
-   */
-  RETIRED: 4,
+  MODEL: 2,
 } as const;
 
 /**
- * @generated from enum device.v1.DeviceStatus
+ * @generated from enum device.v1.ChoiceKind
  */
-export type DeviceStatus = (typeof DeviceStatus)[keyof typeof DeviceStatus] | UnknownEnum;
+export type ChoiceKind = (typeof ChoiceKind)[keyof typeof ChoiceKind] | UnknownEnum;
 
 /**
- * Describes the enum device.v1.DeviceStatus.
+ * Describes the enum device.v1.ChoiceKind.
  */
-export const DeviceStatusSchema: GenEnum<DeviceStatus> = /*@__PURE__*/
+export const ChoiceKindSchema: GenEnum<ChoiceKind> = /*@__PURE__*/
   enumDesc(file_device_v1_device, 0);
 
 /**
@@ -3385,6 +3425,746 @@ export const DeviceService: GenService<{
     methodKind: "unary";
     input: typeof GetGroupCreationRequestSchema;
     output: typeof GetGroupCreationResponseSchema;
+  },
+  /**
+   * N01 P16
+   *
+   * @generated from rpc device.v1.DeviceService.ListDeviceTypes
+   */
+  listDeviceTypes: {
+    methodKind: "unary";
+    input: typeof ListDeviceTypesRequestSchema;
+    output: typeof ListDeviceTypesResponseSchema;
+  },
+  /**
+   * N02 P16
+   *
+   * @generated from rpc device.v1.DeviceService.GetDeviceType
+   */
+  getDeviceType: {
+    methodKind: "unary";
+    input: typeof GetDeviceTypeRequestSchema;
+    output: typeof GetDeviceTypeResponseSchema;
+  },
+  /**
+   * N03 P16
+   *
+   * @generated from rpc device.v1.DeviceService.ListTypeEvents
+   */
+  listTypeEvents: {
+    methodKind: "unary";
+    input: typeof ListTypeEventsRequestSchema;
+    output: typeof ListTypeEventsResponseSchema;
+  },
+  /**
+   * N04 P17
+   *
+   * @generated from rpc device.v1.DeviceService.CreateDeviceType
+   */
+  createDeviceType: {
+    methodKind: "unary";
+    input: typeof CreateDeviceTypeRequestSchema;
+    output: typeof CreateDeviceTypeResponseSchema;
+  },
+  /**
+   * N05 P18
+   *
+   * @generated from rpc device.v1.DeviceService.PreviewTypeUpdate
+   */
+  previewTypeUpdate: {
+    methodKind: "unary";
+    input: typeof PreviewTypeUpdateRequestSchema;
+    output: typeof PreviewTypeUpdateResponseSchema;
+  },
+  /**
+   * N06 P18
+   *
+   * @generated from rpc device.v1.DeviceService.UpdateDeviceType
+   */
+  updateDeviceType: {
+    methodKind: "unary";
+    input: typeof UpdateDeviceTypeRequestSchema;
+    output: typeof UpdateDeviceTypeResponseSchema;
+  },
+  /**
+   * N07 P19
+   *
+   * @generated from rpc device.v1.DeviceService.PreviewTypeMove
+   */
+  previewTypeMove: {
+    methodKind: "unary";
+    input: typeof PreviewTypeMoveRequestSchema;
+    output: typeof PreviewTypeMoveResponseSchema;
+  },
+  /**
+   * N08 P19
+   *
+   * @generated from rpc device.v1.DeviceService.MoveDeviceType
+   */
+  moveDeviceType: {
+    methodKind: "unary";
+    input: typeof MoveDeviceTypeRequestSchema;
+    output: typeof MoveDeviceTypeResponseSchema;
+  },
+  /**
+   * N09 P20
+   *
+   * @generated from rpc device.v1.DeviceService.PreviewTypeEnable
+   */
+  previewTypeEnable: {
+    methodKind: "unary";
+    input: typeof PreviewTypeEnableRequestSchema;
+    output: typeof PreviewTypeEnableResponseSchema;
+  },
+  /**
+   * N10 P20
+   *
+   * @generated from rpc device.v1.DeviceService.EnableDeviceType
+   */
+  enableDeviceType: {
+    methodKind: "unary";
+    input: typeof EnableDeviceTypeRequestSchema;
+    output: typeof EnableDeviceTypeResponseSchema;
+  },
+  /**
+   * N11 P21
+   *
+   * @generated from rpc device.v1.DeviceService.PreviewTypeDisable
+   */
+  previewTypeDisable: {
+    methodKind: "unary";
+    input: typeof PreviewTypeDisableRequestSchema;
+    output: typeof PreviewTypeDisableResponseSchema;
+  },
+  /**
+   * N12 P21
+   *
+   * @generated from rpc device.v1.DeviceService.DisableDeviceType
+   */
+  disableDeviceType: {
+    methodKind: "unary";
+    input: typeof DisableDeviceTypeRequestSchema;
+    output: typeof DisableDeviceTypeResponseSchema;
+  },
+  /**
+   * N13 P22
+   *
+   * @generated from rpc device.v1.DeviceService.PreviewTypeDeletion
+   */
+  previewTypeDeletion: {
+    methodKind: "unary";
+    input: typeof PreviewTypeDeletionRequestSchema;
+    output: typeof PreviewTypeDeletionResponseSchema;
+  },
+  /**
+   * N14 P22
+   *
+   * @generated from rpc device.v1.DeviceService.DeleteDeviceType
+   */
+  deleteDeviceType: {
+    methodKind: "unary";
+    input: typeof DeleteDeviceTypeRequestSchema;
+    output: typeof DeleteDeviceTypeResponseSchema;
+  },
+  /**
+   * N15 P23
+   *
+   * @generated from rpc device.v1.DeviceService.BeginTypeSplit
+   */
+  beginTypeSplit: {
+    methodKind: "unary";
+    input: typeof BeginTypeSplitRequestSchema;
+    output: typeof BeginTypeSplitResponseSchema;
+  },
+  /**
+   * N16 P23
+   *
+   * @generated from rpc device.v1.DeviceService.PutTypeSplitPart
+   */
+  putTypeSplitPart: {
+    methodKind: "unary";
+    input: typeof PutTypeSplitPartRequestSchema;
+    output: typeof PutTypeSplitPartResponseSchema;
+  },
+  /**
+   * N17 P23
+   *
+   * @generated from rpc device.v1.DeviceService.PreviewTypeSplit
+   */
+  previewTypeSplit: {
+    methodKind: "unary";
+    input: typeof PreviewTypeSplitRequestSchema;
+    output: typeof PreviewTypeSplitResponseSchema;
+  },
+  /**
+   * N18 P23
+   *
+   * @generated from rpc device.v1.DeviceService.SplitDeviceType
+   */
+  splitDeviceType: {
+    methodKind: "unary";
+    input: typeof SplitDeviceTypeRequestSchema;
+    output: typeof SplitDeviceTypeResponseSchema;
+  },
+  /**
+   * N19 P16
+   *
+   * @generated from rpc device.v1.DeviceService.GetTypeOperation
+   */
+  getTypeOperation: {
+    methodKind: "unary";
+    input: typeof GetTypeOperationRequestSchema;
+    output: typeof GetTypeOperationResponseSchema;
+  },
+  /**
+   * N20 P24
+   *
+   * @generated from rpc device.v1.DeviceService.ListDeviceModels
+   */
+  listDeviceModels: {
+    methodKind: "unary";
+    input: typeof ListDeviceModelsRequestSchema;
+    output: typeof ListDeviceModelsResponseSchema;
+  },
+  /**
+   * N21 P24
+   *
+   * @generated from rpc device.v1.DeviceService.GetDeviceModel
+   */
+  getDeviceModel: {
+    methodKind: "unary";
+    input: typeof GetDeviceModelRequestSchema;
+    output: typeof GetDeviceModelResponseSchema;
+  },
+  /**
+   * N22 P25
+   *
+   * @generated from rpc device.v1.DeviceService.PreviewModelCreation
+   */
+  previewModelCreation: {
+    methodKind: "unary";
+    input: typeof PreviewModelCreationRequestSchema;
+    output: typeof PreviewModelCreationResponseSchema;
+  },
+  /**
+   * N23 P25
+   *
+   * @generated from rpc device.v1.DeviceService.CreateDeviceModel
+   */
+  createDeviceModel: {
+    methodKind: "unary";
+    input: typeof CreateDeviceModelRequestSchema;
+    output: typeof CreateDeviceModelResponseSchema;
+  },
+  /**
+   * N24 P26
+   *
+   * @generated from rpc device.v1.DeviceService.PreviewModelUpdate
+   */
+  previewModelUpdate: {
+    methodKind: "unary";
+    input: typeof PreviewModelUpdateRequestSchema;
+    output: typeof PreviewModelUpdateResponseSchema;
+  },
+  /**
+   * N25 P26
+   *
+   * @generated from rpc device.v1.DeviceService.UpdateDeviceModel
+   */
+  updateDeviceModel: {
+    methodKind: "unary";
+    input: typeof UpdateDeviceModelRequestSchema;
+    output: typeof UpdateDeviceModelResponseSchema;
+  },
+  /**
+   * N26 P27
+   *
+   * @generated from rpc device.v1.DeviceService.PreviewModelCorrection
+   */
+  previewModelCorrection: {
+    methodKind: "unary";
+    input: typeof PreviewModelCorrectionRequestSchema;
+    output: typeof PreviewModelCorrectionResponseSchema;
+  },
+  /**
+   * N27 P27
+   *
+   * @generated from rpc device.v1.DeviceService.CorrectModelIdentity
+   */
+  correctModelIdentity: {
+    methodKind: "unary";
+    input: typeof CorrectModelIdentityRequestSchema;
+    output: typeof CorrectModelIdentityResponseSchema;
+  },
+  /**
+   * N28 P28
+   *
+   * @generated from rpc device.v1.DeviceService.PreviewModelEnable
+   */
+  previewModelEnable: {
+    methodKind: "unary";
+    input: typeof PreviewModelEnableRequestSchema;
+    output: typeof PreviewModelEnableResponseSchema;
+  },
+  /**
+   * N29 P28
+   *
+   * @generated from rpc device.v1.DeviceService.EnableDeviceModels
+   */
+  enableDeviceModels: {
+    methodKind: "unary";
+    input: typeof EnableDeviceModelsRequestSchema;
+    output: typeof EnableDeviceModelsResponseSchema;
+  },
+  /**
+   * N30 P29
+   *
+   * @generated from rpc device.v1.DeviceService.PreviewModelDisable
+   */
+  previewModelDisable: {
+    methodKind: "unary";
+    input: typeof PreviewModelDisableRequestSchema;
+    output: typeof PreviewModelDisableResponseSchema;
+  },
+  /**
+   * N31 P29
+   *
+   * @generated from rpc device.v1.DeviceService.DisableDeviceModels
+   */
+  disableDeviceModels: {
+    methodKind: "unary";
+    input: typeof DisableDeviceModelsRequestSchema;
+    output: typeof DisableDeviceModelsResponseSchema;
+  },
+  /**
+   * N32 P30
+   *
+   * @generated from rpc device.v1.DeviceService.PreviewModelDeletion
+   */
+  previewModelDeletion: {
+    methodKind: "unary";
+    input: typeof PreviewModelDeletionRequestSchema;
+    output: typeof PreviewModelDeletionResponseSchema;
+  },
+  /**
+   * N33 P30
+   *
+   * @generated from rpc device.v1.DeviceService.DeleteDeviceModel
+   */
+  deleteDeviceModel: {
+    methodKind: "unary";
+    input: typeof DeleteDeviceModelRequestSchema;
+    output: typeof DeleteDeviceModelResponseSchema;
+  },
+  /**
+   * N34 P31
+   *
+   * @generated from rpc device.v1.DeviceService.PreviewModelClassification
+   */
+  previewModelClassification: {
+    methodKind: "unary";
+    input: typeof PreviewModelClassificationRequestSchema;
+    output: typeof PreviewModelClassificationResponseSchema;
+  },
+  /**
+   * N35 P31
+   *
+   * @generated from rpc device.v1.DeviceService.ClassifyDeviceModels
+   */
+  classifyDeviceModels: {
+    methodKind: "unary";
+    input: typeof ClassifyDeviceModelsRequestSchema;
+    output: typeof ClassifyDeviceModelsResponseSchema;
+  },
+  /**
+   * N36 P32
+   *
+   * @generated from rpc device.v1.DeviceService.ListModelEvents
+   */
+  listModelEvents: {
+    methodKind: "unary";
+    input: typeof ListModelEventsRequestSchema;
+    output: typeof ListModelEventsResponseSchema;
+  },
+  /**
+   * N37 P24
+   *
+   * @generated from rpc device.v1.DeviceService.GetModelOperation
+   */
+  getModelOperation: {
+    methodKind: "unary";
+    input: typeof GetModelOperationRequestSchema;
+    output: typeof GetModelOperationResponseSchema;
+  },
+  /**
+   * N38 P01
+   *
+   * @generated from rpc device.v1.DeviceService.GetLinkedModel
+   */
+  getLinkedModel: {
+    methodKind: "unary";
+    input: typeof GetLinkedModelRequestSchema;
+    output: typeof GetLinkedModelResponseSchema;
+  },
+  /**
+   * N39 P01
+   *
+   * @generated from rpc device.v1.DeviceService.ListVisibleCatalogFilters
+   */
+  listVisibleCatalogFilters: {
+    methodKind: "unary";
+    input: typeof ListVisibleCatalogFiltersRequestSchema;
+    output: typeof ListVisibleCatalogFiltersResponseSchema;
+  },
+  /**
+   * N40 P02
+   *
+   * @generated from rpc device.v1.DeviceService.ListRegistrationOptions
+   */
+  listRegistrationOptions: {
+    methodKind: "unary";
+    input: typeof ListRegistrationOptionsRequestSchema;
+    output: typeof ListRegistrationOptionsResponseSchema;
+  },
+  /**
+   * N41 P03
+   *
+   * @generated from rpc device.v1.DeviceService.ListDirectTypeOptions
+   */
+  listDirectTypeOptions: {
+    methodKind: "unary";
+    input: typeof ListDirectTypeOptionsRequestSchema;
+    output: typeof ListDirectTypeOptionsResponseSchema;
+  },
+  /**
+   * N42 P33
+   *
+   * @generated from rpc device.v1.DeviceService.ListModelBindingOptions
+   */
+  listModelBindingOptions: {
+    methodKind: "unary";
+    input: typeof ListModelBindingOptionsRequestSchema;
+    output: typeof ListModelBindingOptionsResponseSchema;
+  },
+  /**
+   * N43 P34
+   *
+   * @generated from rpc device.v1.DeviceService.ListModelReplacementOptions
+   */
+  listModelReplacementOptions: {
+    methodKind: "unary";
+    input: typeof ListModelReplacementOptionsRequestSchema;
+    output: typeof ListModelReplacementOptionsResponseSchema;
+  },
+  /**
+   * N44 P36
+   *
+   * @generated from rpc device.v1.DeviceService.ListBatchBindingOptions
+   */
+  listBatchBindingOptions: {
+    methodKind: "unary";
+    input: typeof ListBatchBindingOptionsRequestSchema;
+    output: typeof ListBatchBindingOptionsResponseSchema;
+  },
+  /**
+   * N45 P33
+   *
+   * @generated from rpc device.v1.DeviceService.PreviewModelBinding
+   */
+  previewModelBinding: {
+    methodKind: "unary";
+    input: typeof PreviewModelBindingRequestSchema;
+    output: typeof PreviewModelBindingResponseSchema;
+  },
+  /**
+   * N46 P33
+   *
+   * @generated from rpc device.v1.DeviceService.BindDeviceModel
+   */
+  bindDeviceModel: {
+    methodKind: "unary";
+    input: typeof BindDeviceModelRequestSchema;
+    output: typeof BindDeviceModelResponseSchema;
+  },
+  /**
+   * N47 P34
+   *
+   * @generated from rpc device.v1.DeviceService.PreviewModelReplacement
+   */
+  previewModelReplacement: {
+    methodKind: "unary";
+    input: typeof PreviewModelReplacementRequestSchema;
+    output: typeof PreviewModelReplacementResponseSchema;
+  },
+  /**
+   * N48 P34
+   *
+   * @generated from rpc device.v1.DeviceService.ReplaceDeviceModel
+   */
+  replaceDeviceModel: {
+    methodKind: "unary";
+    input: typeof ReplaceDeviceModelRequestSchema;
+    output: typeof ReplaceDeviceModelResponseSchema;
+  },
+  /**
+   * N49 P35
+   *
+   * @generated from rpc device.v1.DeviceService.PreviewModelDetachment
+   */
+  previewModelDetachment: {
+    methodKind: "unary";
+    input: typeof PreviewModelDetachmentRequestSchema;
+    output: typeof PreviewModelDetachmentResponseSchema;
+  },
+  /**
+   * N50 P35
+   *
+   * @generated from rpc device.v1.DeviceService.UnbindDeviceModel
+   */
+  unbindDeviceModel: {
+    methodKind: "unary";
+    input: typeof UnbindDeviceModelRequestSchema;
+    output: typeof UnbindDeviceModelResponseSchema;
+  },
+  /**
+   * N51 P36
+   *
+   * @generated from rpc device.v1.DeviceService.PreviewBatchModelBinding
+   */
+  previewBatchModelBinding: {
+    methodKind: "unary";
+    input: typeof PreviewBatchModelBindingRequestSchema;
+    output: typeof PreviewBatchModelBindingResponseSchema;
+  },
+  /**
+   * N52 P36
+   *
+   * @generated from rpc device.v1.DeviceService.BatchBindDeviceModel
+   */
+  batchBindDeviceModel: {
+    methodKind: "unary";
+    input: typeof BatchBindDeviceModelRequestSchema;
+    output: typeof BatchBindDeviceModelResponseSchema;
+  },
+  /**
+   * N53 P01
+   *
+   * @generated from rpc device.v1.DeviceService.GetBindingResult
+   */
+  getBindingResult: {
+    methodKind: "unary";
+    input: typeof GetBindingResultRequestSchema;
+    output: typeof GetBindingResultResponseSchema;
+  },
+  /**
+   * N54 P37
+   *
+   * @generated from rpc device.v1.DeviceService.ListPreviewMaterials
+   */
+  listPreviewMaterials: {
+    methodKind: "unary";
+    input: typeof ListPreviewMaterialsRequestSchema;
+    output: typeof ListPreviewMaterialsResponseSchema;
+  },
+  /**
+   * N55 P38
+   *
+   * @generated from rpc device.v1.DeviceService.ListDownloadMaterials
+   */
+  listDownloadMaterials: {
+    methodKind: "unary";
+    input: typeof ListDownloadMaterialsRequestSchema;
+    output: typeof ListDownloadMaterialsResponseSchema;
+  },
+  /**
+   * N56 P39
+   *
+   * @generated from rpc device.v1.DeviceService.ListVersionedMaterials
+   */
+  listVersionedMaterials: {
+    methodKind: "unary";
+    input: typeof ListVersionedMaterialsRequestSchema;
+    output: typeof ListVersionedMaterialsResponseSchema;
+  },
+  /**
+   * N57 P39
+   *
+   * @generated from rpc device.v1.DeviceService.ListMaterialVersions
+   */
+  listMaterialVersions: {
+    methodKind: "unary";
+    input: typeof ListMaterialVersionsRequestSchema;
+    output: typeof ListMaterialVersionsResponseSchema;
+  },
+  /**
+   * N58 P37
+   *
+   * @generated from rpc device.v1.DeviceService.StartMaterialPreview
+   */
+  startMaterialPreview: {
+    methodKind: "unary";
+    input: typeof StartMaterialPreviewRequestSchema;
+    output: typeof StartMaterialPreviewResponseSchema;
+  },
+  /**
+   * N59 P37
+   *
+   * @generated from rpc device.v1.DeviceService.ReadMaterialPreview
+   */
+  readMaterialPreview: {
+    methodKind: "unary";
+    input: typeof ReadMaterialPreviewRequestSchema;
+    output: typeof ReadMaterialPreviewResponseSchema;
+  },
+  /**
+   * N60 P38
+   *
+   * @generated from rpc device.v1.DeviceService.StartMaterialDownload
+   */
+  startMaterialDownload: {
+    methodKind: "unary";
+    input: typeof StartMaterialDownloadRequestSchema;
+    output: typeof StartMaterialDownloadResponseSchema;
+  },
+  /**
+   * N61 P38
+   *
+   * @generated from rpc device.v1.DeviceService.ReadMaterialPart
+   */
+  readMaterialPart: {
+    methodKind: "unary";
+    input: typeof ReadMaterialPartRequestSchema;
+    output: typeof ReadMaterialPartResponseSchema;
+  },
+  /**
+   * N62 P40
+   *
+   * @generated from rpc device.v1.DeviceService.ListManagedMaterials
+   */
+  listManagedMaterials: {
+    methodKind: "unary";
+    input: typeof ListManagedMaterialsRequestSchema;
+    output: typeof ListManagedMaterialsResponseSchema;
+  },
+  /**
+   * N63 P40
+   *
+   * @generated from rpc device.v1.DeviceService.BeginMaterialUpload
+   */
+  beginMaterialUpload: {
+    methodKind: "unary";
+    input: typeof BeginMaterialUploadRequestSchema;
+    output: typeof BeginMaterialUploadResponseSchema;
+  },
+  /**
+   * N64 P40
+   *
+   * @generated from rpc device.v1.DeviceService.PutMaterialPart
+   */
+  putMaterialPart: {
+    methodKind: "unary";
+    input: typeof PutMaterialPartRequestSchema;
+    output: typeof PutMaterialPartResponseSchema;
+  },
+  /**
+   * N65 P40
+   *
+   * @generated from rpc device.v1.DeviceService.PrepareMaterialUpload
+   */
+  prepareMaterialUpload: {
+    methodKind: "unary";
+    input: typeof PrepareMaterialUploadRequestSchema;
+    output: typeof PrepareMaterialUploadResponseSchema;
+  },
+  /**
+   * N66 P40
+   *
+   * @generated from rpc device.v1.DeviceService.GetMaterialUpload
+   */
+  getMaterialUpload: {
+    methodKind: "unary";
+    input: typeof GetMaterialUploadRequestSchema;
+    output: typeof GetMaterialUploadResponseSchema;
+  },
+  /**
+   * N67 P40
+   *
+   * @generated from rpc device.v1.DeviceService.CancelMaterialUpload
+   */
+  cancelMaterialUpload: {
+    methodKind: "unary";
+    input: typeof CancelMaterialUploadRequestSchema;
+    output: typeof CancelMaterialUploadResponseSchema;
+  },
+  /**
+   * N68 P40
+   *
+   * @generated from rpc device.v1.DeviceService.PreviewMaterialChange
+   */
+  previewMaterialChange: {
+    methodKind: "unary";
+    input: typeof PreviewMaterialChangeRequestSchema;
+    output: typeof PreviewMaterialChangeResponseSchema;
+  },
+  /**
+   * N69 P40
+   *
+   * @generated from rpc device.v1.DeviceService.SaveModelMaterial
+   */
+  saveModelMaterial: {
+    methodKind: "unary";
+    input: typeof SaveModelMaterialRequestSchema;
+    output: typeof SaveModelMaterialResponseSchema;
+  },
+  /**
+   * N70 P40
+   *
+   * @generated from rpc device.v1.DeviceService.SetModelCover
+   */
+  setModelCover: {
+    methodKind: "unary";
+    input: typeof SetModelCoverRequestSchema;
+    output: typeof SetModelCoverResponseSchema;
+  },
+  /**
+   * N71 P41
+   *
+   * @generated from rpc device.v1.DeviceService.ListDeletableMaterials
+   */
+  listDeletableMaterials: {
+    methodKind: "unary";
+    input: typeof ListDeletableMaterialsRequestSchema;
+    output: typeof ListDeletableMaterialsResponseSchema;
+  },
+  /**
+   * N72 P41
+   *
+   * @generated from rpc device.v1.DeviceService.PreviewMaterialDeletion
+   */
+  previewMaterialDeletion: {
+    methodKind: "unary";
+    input: typeof PreviewMaterialDeletionRequestSchema;
+    output: typeof PreviewMaterialDeletionResponseSchema;
+  },
+  /**
+   * N73 P41
+   *
+   * @generated from rpc device.v1.DeviceService.DeleteModelMaterial
+   */
+  deleteModelMaterial: {
+    methodKind: "unary";
+    input: typeof DeleteModelMaterialRequestSchema;
+    output: typeof DeleteModelMaterialResponseSchema;
+  },
+  /**
+   * N74 P24
+   *
+   * @generated from rpc device.v1.DeviceService.GetMaterialOperation
+   */
+  getMaterialOperation: {
+    methodKind: "unary";
+    input: typeof GetMaterialOperationRequestSchema;
+    output: typeof GetMaterialOperationResponseSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_device_v1_device, 0);

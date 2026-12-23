@@ -77,7 +77,7 @@ func (c *change) bind() error {
 		return d.Fail("VERSION_EXHAUSTED")
 	}
 	c.facts = map[string]string{}
-	fp := d.Digest([]any{c.actor.revision, c.req, c.m.Principal.User.ID, c.m.Principal.AuthVersion, c.state.Revision, c.state.CatalogDigest})
+	fp := d.Digest([]any{c.actor.revision, c.req, c.m.SID, c.m.Principal.User.ID, c.m.Principal.AuthVersion, c.state.Revision, c.state.CatalogDigest})
 	if c.preview {
 		c.proof.Input = fp
 		c.proof.Until = c.state.At.Add(5 * time.Minute)

@@ -24,11 +24,12 @@ device_up(){
  business_snapshot >"$EVIDENCE_DIR/data-before.txt"
  for i in 1 2;do migrate_and_sync;inventory >"$EVIDENCE_DIR/repeated-$i.txt";cmp "$EVIDENCE_DIR/initial.txt" "$EVIDENCE_DIR/repeated-$i.txt";done
  sql -c "select code,definition_version,scope_domain,risk_level from permissions where module='device' and status='ACTIVE' order by code" >"$EVIDENCE_DIR/catalog.txt"
- test "$(wc -l < "$EVIDENCE_DIR/catalog.txt")" -eq 15
+ test "$(wc -l < "$EVIDENCE_DIR/catalog.txt")" -eq 41
  compose up -d --no-build server web
  ready
  bootstrap_fixture
  docker run --rm --network none -v "${PROJECT}_fixtures:/fixture" -v "$PWD/tests/fixtures/device:/tools:ro" python:3.13-alpine python -B /tools/xlsx.py create
+ docker run --rm --network none -v "${PROJECT}_fixtures:/fixture" -v "$PWD/tests/fixtures/device:/tools:ro" python:3.13-alpine python -B /tools/material.py create
 }
 device_browser(){
  engine=$1

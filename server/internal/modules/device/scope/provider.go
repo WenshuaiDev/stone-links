@@ -86,7 +86,7 @@ func (provider) Options(ctx context.Context, v in.View, _ in.Subject, _ string, 
 
 func (provider) Validate(ctx context.Context, v in.View, _, _ in.Subject, c in.Condition) (in.Condition, error) {
 	switch c.ScopeCode {
-	case a.AllDevices, a.AllGroups, a.CreatedDevices:
+	case a.AllDevices, a.AllGroups, a.CreatedDevices, a.ModelLibrary, a.ModelViaDevice:
 		if c.Parameters.None == nil {
 			return c, invalid("parameters")
 		}
@@ -188,5 +188,36 @@ func (provider) ValidateBindings(_ in.Subject, _ string, associations map[string
 			bad[code] = "groups"
 		}
 	}
+	for _, code := range []string{a.MaterialPreview, a.MaterialDownload, a.MaterialHistory} {
+		b, ok := bindings[code]
+		if !ok {
+			continue
+		}
+		if b.Generation == "" || b.Generation != associations[code] || !validSourceBinding(b, associations, bindings) {
+			bad[code] = "groups"
+		}
+	}
 	return bad
+}
+
+func (provider) Notices(actions, scopes map[string]bool) []string {
+	var notices []string
+	if actions[a.BindModel] && actions[a.UnbindModel] {
+		notices = append(notices, "同时具备解除和补关联时，可在重叠的设备范围内先解除、再关联其他型号。")
+	}
+	if (scopes[a.ModelViaDevice] || len(scopes) == 0 && (actions[a.MaterialPreview] || actions[a.MaterialDownload] || actions[a.MaterialHistory])) &&
+		(actions[a.DeviceCreate] || actions[a.DeviceImport] || actions[a.BindModel] || actions[a.ReplaceModel]) {
+		notices = append(notices, "登记、补关联或更正型号后，若符合经设备访问的授权，可能获得新型号的公共资料访问权。")
+	}
+	if actions[a.MaterialHistory] {
+		if !actions[a.MaterialPreview] && !actions[a.MaterialDownload] {
+			notices = append(notices, "可看版本记录，不能读取旧版文件。")
+		} else {
+			notices = append(notices, "读取旧版文件要求历史权与预览或下载权在同一条授权内且来源一致。")
+		}
+	}
+	if actions[a.TypeMove] || actions[a.TypeSplit] || actions[a.TypeDisable] || actions[a.ModelCorrect] || actions[a.ModelClassify] || actions[a.ModelUpdate] || actions[a.ModelDisable] {
+		notices = append(notices, "目录或身份资料变更影响所有关联设备，数量仅显示你有权查看的部分。")
+	}
+	return notices
 }

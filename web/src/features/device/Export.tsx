@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useQuery } from '@tanstack/react-query'
-import type { ExportJob, PreviewExportResponse } from '@/gen/device/v1/device_pb'
+import type { ExportJob } from '@/gen/device/v1/shared_pb'
+import type { PreviewExportResponse } from '@/gen/device/v1/device_pb'
 import { api, useIdentityKey } from '@/app/session'
 import { Button } from '@/components/ui'
 import { FormActions } from '@/components/layout'

@@ -59,6 +59,7 @@ type Role struct {
 	CreatedAt           time.Time         `json:"createdAt"`
 	UpdatedAt           time.Time         `json:"updatedAt"`
 	Associations        map[string]string `json:"-"` // action -> active generation
+	GlobalPermissions   []string          `json:"-"`
 	Retired             []string          `json:"-"`
 }
 type Values struct {
@@ -151,10 +152,12 @@ type ContextValue struct {
 // Branches are alternatives. Within one grant all required permissions
 // must match, each in at least one complete conjunction of its own.
 type Branch struct {
-	Role        RoleRef
-	GrantID     string
-	From, Until *time.Time
-	Required    []Binding
+	Role         RoleRef
+	GrantID      string
+	GrantVersion int64
+	RoleVersion  int64
+	From, Until  *time.Time
+	Required     []Binding
 }
 type Reference func(scopeCode, id string) (blocked bool, actions []string, revision string, err error)
 
@@ -164,6 +167,7 @@ type Plan struct {
 	// Related contains same-domain siblings and declared read projections.
 	// The plans share this snapshot, with no recursive Related links.
 	Related        map[string]Plan
+	AllowedActions []string `json:"-"`
 	Subject        Subject
 	PermissionCode string
 	AccessRevision string

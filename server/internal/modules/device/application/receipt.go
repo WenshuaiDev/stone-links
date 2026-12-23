@@ -49,7 +49,7 @@ func conclude(ctx context.Context, db pg.Store, op pg.Operation, id string, vers
 		return nil, err
 	}
 	cat := "SECURITY"
-	if op.Action == a.GroupDelete {
+	if op.Action == a.GroupDelete || op.Action == a.BindModel || op.Action == a.ReplaceModel || op.Action == a.UnbindModel {
 		cat = "AUTHORIZATION"
 	}
 	*in.Result(ctx) = in.ModuleResult{OperationID: op.ID, TargetID: id, TargetType: kind, Summary: summary, Category: cat,
@@ -111,7 +111,7 @@ func (s *Service) GetDeviceOperation(ctx context.Context, v in.View, p in.Plan, 
 		return nil, err
 	}
 	db := pg.From(ctx, v)
-	op, err := find(db, p, r.OperationId, a.DeviceCreate, a.DeviceUpdate, a.DeviceEnable, a.DeviceDisable, a.DeviceRetire, a.DeviceDelete)
+	op, err := find(db, p, r.OperationId, a.DeviceCreate, a.DeviceUpdate, a.DeviceEnable, a.DeviceDisable, a.DeviceRetire, a.DeviceDelete, a.BindModel, a.ReplaceModel, a.UnbindModel)
 	if err != nil {
 		return nil, err
 	}

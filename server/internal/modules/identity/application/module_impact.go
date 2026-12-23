@@ -23,6 +23,20 @@ type coverageDelta struct {
 // side of each edit. Use the same compound predicate as the business list.
 func (c *change) moduleImpact(changes map[impactKey][]*coverageDelta, checks []sourceCheck, survivors map[d.Subject]map[string][]d.Branch, warnings *[]string) error {
 	unknown := map[string]bool{}
+	sides := func(key impactKey) (d.Plan, d.Plan) {
+		before := d.Plan{Subject: key.subject, PermissionCode: key.code, Branches: slices.Clone(survivors[key.subject][key.code])}
+		after := before
+		after.Branches = slices.Clone(before.Branches)
+		for _, item := range changes[key] {
+			if len(item.before.Required) > 0 {
+				before.Branches = append(before.Branches, item.before)
+			}
+			if len(item.after.Required) > 0 {
+				after.Branches = append(after.Branches, item.after)
+			}
+		}
+		return before, after
+	}
 	for key, items := range changes {
 		permission := c.policy.Catalog.Permissions[key.code]
 		provider, ok := c.policy.Catalog.Providers[permission.Module].(d.CoverageProvider)
@@ -30,15 +44,11 @@ func (c *change) moduleImpact(changes map[impactKey][]*coverageDelta, checks []s
 			unknown[key.code] = true
 			continue
 		}
-		before := d.Plan{Subject: key.subject, PermissionCode: key.code, Branches: slices.Clone(survivors[key.subject][key.code])}
-		after := before
-		after.Branches = slices.Clone(before.Branches)
-		for _, item := range items {
-			if len(item.before.Required) > 0 {
-				before.Branches = append(before.Branches, item.before)
-			}
-			if len(item.after.Required) > 0 {
-				after.Branches = append(after.Branches, item.after)
+		before, after := sides(key)
+		before.Related, after.Related = map[string]d.Plan{}, map[string]d.Plan{}
+		for _, dep := range permission.ConditionalDependencies {
+			if dep.Purpose != "" {
+				before.Related[dep.PermissionCode], after.Related[dep.PermissionCode] = sides(impactKey{key.subject, dep.PermissionCode})
 			}
 		}
 		if reference := c.reference(key.subject, permission, nil); reference != nil {
@@ -64,6 +74,12 @@ func (c *change) moduleImpact(changes map[impactKey][]*coverageDelta, checks []s
 			unknown[key.code] = true
 			continue
 		}
+		if result.SourcesReduced {
+			*warnings = append(*warnings, key.code+" · 访问来源减少，仍可从其余有效来源重新申请")
+		}
+		if result.SourcesAdded {
+			*warnings = append(*warnings, key.code+" · 可从新增的来源访问原有目标")
+		}
 		if result.Removed && result.Retained {
 			*warnings = append(*warnings, key.code+" · 部分目标失去权限，其他目标仍有效")
 		} else if !result.Removed && !result.Added && len(before.Branches) > len(after.Branches) {
@@ -72,6 +88,8 @@ func (c *change) moduleImpact(changes map[impactKey][]*coverageDelta, checks []s
 			} else {
 				*warnings = append(*warnings, key.code+" · 当前范围没有目标，今后不再从已移除的来源获得权限")
 			}
+		} else if !result.Added && !result.Retained && !result.Removed && len(before.Branches) < len(after.Branches) {
+			*warnings = append(*warnings, key.code+" · 当前范围没有目标，今后符合条件时可从新增来源获得权限")
 		}
 		for _, item := range items {
 			item.lost = result.Removed && (item.reference || len(item.before.Required) > 0)
@@ -195,4 +213,65 @@ func (c *change) removesReferences(removed []string) bool {
 		}
 	}
 	return false
+}
+
+// Include the other surviving roles when explaining combinations. This
+// warning is advisory and never substitutes for the single-branch decision.
+func (c *change) combinationWarnings(checks []sourceCheck, survivors map[d.Subject]map[string][]d.Branch) {
+	bindings := map[d.Subject][]d.Binding{}
+	for _, check := range checks {
+		subject := check.record.Subject.Subject
+		if _, ok := bindings[subject]; !ok {
+			bindings[subject] = nil
+			for _, branches := range survivors[subject] {
+				for _, b := range branches {
+					bindings[subject] = append(bindings[subject], b.Required...)
+				}
+			}
+		}
+		var next *d.GrantRecord
+		if check.addition {
+			next = &check.record
+		} else {
+			next = check.next
+		}
+		if next != nil && next.RoleStatus == d.RoleEnabled {
+			for _, b := range activeBindings(*next) {
+				bindings[subject] = append(bindings[subject], b)
+			}
+		}
+	}
+	for _, combinations := range bindings {
+		c.advise(combinations)
+	}
+}
+
+func (c *change) advise(bindings []d.Binding) {
+	for module, provider := range c.policy.Catalog.Providers {
+		advisor, ok := provider.(d.CombinationAdvisor)
+		if !ok {
+			continue
+		}
+		codes, scopes := map[string]bool{}, map[string]bool{}
+		for _, b := range bindings {
+			if c.policy.Catalog.Permissions[b.PermissionCode].Module != module {
+				continue
+			}
+			codes[b.PermissionCode] = true
+			for _, group := range b.Groups {
+				for _, condition := range group.Conditions {
+					scopes[condition.ScopeCode] = true
+				}
+			}
+		}
+		if len(codes) == 0 {
+			continue
+		}
+		for _, warning := range advisor.Notices(codes, scopes) {
+			if !slices.Contains(c.impact.Warnings, warning) {
+				c.impact.Warnings = append(c.impact.Warnings, warning)
+			}
+		}
+	}
+	slices.Sort(c.impact.Warnings)
 }

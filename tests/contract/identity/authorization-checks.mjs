@@ -162,7 +162,7 @@ export async function extraChecks(admin,operator,member,protectedRoles,targets){
    const {value:assoc}=await get(member,permissions+"?intent=INTENT_CREATE",canCreate?200:403)
    const {value:sim}=await get(member,"/permissions?intent=INTENT_SIMULATE",canSimulate?200:403)
    if(canSimulate){
-    check(!sim.permissions.length&&sim.candidates.length&&sim.candidates.every(x=>Object.keys(x).every(k=>["code","name","scopeDomain","inspectionMode","contextFields","scopeRequired"].includes(k))),"simulation projection")
+    check(!sim.permissions.length&&sim.candidates.length&&sim.candidates.every(x=>Object.keys(x).every(k=>["code","name","scopeDomain","inspectionMode","contextFields","scopeRequired","targetDomain"].includes(k))),"simulation projection")
    }
    await get(member,inspect,canInspect?200:403)
    await send("POST",api,{...simulation,subject:target},member,{},canSimulate?200:403)

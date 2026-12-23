@@ -85,6 +85,7 @@ type BindingCandidate struct {
 	Version          int32  `json:"version"`
 }
 type SimulationCandidate struct {
+	TargetDomain   string                `json:"targetDomain,omitempty"`
 	Code           string                `json:"code"`
 	Name           string                `json:"name"`
 	ScopeDomain    string                `json:"scopeDomain"`

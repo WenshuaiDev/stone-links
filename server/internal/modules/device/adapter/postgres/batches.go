@@ -18,11 +18,12 @@ type Batch struct {
 // ItemSnapshot holds only the immutable result of a successful operation.
 // It is projected from the matching event, independently of current access.
 type ItemSnapshot struct {
-	Code, Name, Status, Group, Event string
-	MembershipVersion                int64
+	Code, Name, Status, Group, Event, CatalogStamp string
+	MembershipVersion                              int64
 }
 
 type Item struct {
+	SameDuplicateKey                               bool
 	Snapshot                                       ItemSnapshot `json:"-"`
 	ID                                             string
 	Position, Row                                  int32
@@ -42,9 +43,9 @@ func (s Store) CreateBatch(x Batch, items []Item) error {
 	if err != nil {
 		return err
 	}
-	r, err := s.tx.ExecContext(s.ctx, `INSERT INTO device_batch_items(batch_id,item_id,position,row_number,payload,result,reason_code,field,device_id)
- SELECT $1,"ID","Position",nullif("Row",0),decode("Payload",'base64'),"Result",nullif("Reason",''),nullif("Field",''),nullif("Device",'')::uuid
- FROM jsonb_to_recordset($2::jsonb) AS i("ID" uuid,"Position" int,"Row" int,"Payload" text,"Result" text,"Reason" text,"Field" text,"Device" text)`, x.ID, data)
+	r, err := s.tx.ExecContext(s.ctx, `INSERT INTO device_batch_items(batch_id,item_id,position,row_number,payload,result,reason_code,field,device_id,same_duplicate_key)
+ SELECT $1,"ID","Position",nullif("Row",0),decode("Payload",'base64'),"Result",nullif("Reason",''),nullif("Field",''),nullif("Device",'')::uuid,"SameDuplicateKey"
+ FROM jsonb_to_recordset($2::jsonb) AS i("ID" uuid,"Position" int,"Row" int,"Payload" text,"Result" text,"Reason" text,"Field" text,"Device" text,"SameDuplicateKey" boolean)`, x.ID, data)
 	if err != nil {
 		return err
 	}
@@ -137,7 +138,7 @@ func (s Store) Items(id, result string, limit, offset int, payload bool) ([]Item
  coalesce(i.device_id::text,''),coalesce(i.request_id::text,''),coalesce(i.version,0),
  CASE WHEN $5 AND b.confirmed_at+interval '24 hours'>clock_timestamp() THEN i.payload END,
  coalesce(e.result_code,''),coalesce(e.result_name,''),coalesce(e.result_status,''),
- coalesce(e.membership_version,0),coalesce(e.group_id::text,''),coalesce(e.event_type,'')
+ coalesce(e.membership_version,0),coalesce(e.group_id::text,''),coalesce(e.event_type,''),coalesce(e.catalog_stamp,'')
  FROM device_batch_items i JOIN device_batches b USING(batch_id)
  LEFT JOIN device_events e ON i.result='SUCCESS' AND e.batch_id=i.batch_id AND e.item_id=i.item_id
    AND e.device_id=i.device_id AND e.version=i.version AND e.operation_id=b.operation_id AND e.actor_id=b.actor_id
@@ -150,7 +151,7 @@ func (s Store) Items(id, result string, limit, offset int, payload bool) ([]Item
 	for rows.Next() {
 		var x Item
 		if err = rows.Scan(&x.ID, &x.Position, &x.Row, &x.Result, &x.Reason, &x.Field, &x.Device, &x.Request, &x.Version, &x.Payload,
-			&x.Snapshot.Code, &x.Snapshot.Name, &x.Snapshot.Status, &x.Snapshot.MembershipVersion, &x.Snapshot.Group, &x.Snapshot.Event); err != nil {
+			&x.Snapshot.Code, &x.Snapshot.Name, &x.Snapshot.Status, &x.Snapshot.MembershipVersion, &x.Snapshot.Group, &x.Snapshot.Event, &x.Snapshot.CatalogStamp); err != nil {
 			return nil, err
 		}
 		out = append(out, x)
@@ -161,7 +162,7 @@ func (s Store) Items(id, result string, limit, offset int, payload bool) ([]Item
 // Only temporary input expires. Operation identifiers and event references
 // remain usable for deduplication and troubleshooting.
 func Cleanup(ctx context.Context, db *sql.DB) error {
-	_, err := db.ExecContext(ctx, `WITH expired AS (
+	_, err := db.ExecContext(ctx, `WITH expired_drafts AS (DELETE FROM device_split_drafts WHERE expires_at<=clock_timestamp()), expired AS (
   UPDATE device_batches SET metadata=NULL,cursor_id=NULL,previous_ids=ARRAY[]::uuid[],busy_until=NULL
    WHERE metadata IS NOT NULL AND confirmed_at+interval '24 hours'<=clock_timestamp() RETURNING batch_id
  )

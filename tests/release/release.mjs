@@ -15,9 +15,9 @@ await run(async()=>{
  const roles=await catalog("roles"),permissions=await catalog("permissions")
  const groups=await fetch(process.env.BASE_URL+"/api/device/v1/groups/list",{headers:{Accept:"application/protojson",Cookie:a.cookie}})
  check(groups.status===403&&(await groups.json()).reason==="ERROR_REASON_FORBIDDEN","registered device route without implicit grant")
- check(permissions.filter(p=>p.module==="device").length===15,"device permissions")
+ check(permissions.filter(p=>p.module==="device").length===41,"device permissions")
  const migrations=await rows("select version_id::int as version from device_db_version where version_id>0 and is_applied order by version_id")
- check(migrations.map(m=>m.version).join(",")==="1,2","device migrations")
+ check(migrations.map(m=>m.version).join(",")==="1,2,3","device migrations")
  check((await rows("select count(*)::int as n from devices"))[0].n===0,"empty device ledger")
  console.log("V01 production device routes, schema, permissions and explicit authorization")
  const stored=await rows(`select r.id,r.version,r.code,array_agg(p.code order by p.code) as actions

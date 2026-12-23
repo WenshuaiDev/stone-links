@@ -23,2021 +23,53 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type DeviceStatus int32
+type ChoiceKind int32
 
 const (
-	DeviceStatus_DEVICE_STATUS_UNSPECIFIED DeviceStatus = 0
-	DeviceStatus_DEVICE_STATUS_PENDING     DeviceStatus = 1
-	DeviceStatus_DEVICE_STATUS_ENABLED     DeviceStatus = 2
-	DeviceStatus_DEVICE_STATUS_DISABLED    DeviceStatus = 3
-	DeviceStatus_DEVICE_STATUS_RETIRED     DeviceStatus = 4
+	ChoiceKind_CHOICE_KIND_UNSPECIFIED ChoiceKind = 0
+	ChoiceKind_CHOICE_KIND_TYPE        ChoiceKind = 1
+	ChoiceKind_CHOICE_KIND_MODEL       ChoiceKind = 2
 )
 
-// Enum value maps for DeviceStatus.
+// Enum value maps for ChoiceKind.
 var (
-	DeviceStatus_name = map[int32]string{
-		0: "DEVICE_STATUS_UNSPECIFIED",
-		1: "DEVICE_STATUS_PENDING",
-		2: "DEVICE_STATUS_ENABLED",
-		3: "DEVICE_STATUS_DISABLED",
-		4: "DEVICE_STATUS_RETIRED",
+	ChoiceKind_name = map[int32]string{
+		0: "CHOICE_KIND_UNSPECIFIED",
+		1: "CHOICE_KIND_TYPE",
+		2: "CHOICE_KIND_MODEL",
 	}
-	DeviceStatus_value = map[string]int32{
-		"DEVICE_STATUS_UNSPECIFIED": 0,
-		"DEVICE_STATUS_PENDING":     1,
-		"DEVICE_STATUS_ENABLED":     2,
-		"DEVICE_STATUS_DISABLED":    3,
-		"DEVICE_STATUS_RETIRED":     4,
+	ChoiceKind_value = map[string]int32{
+		"CHOICE_KIND_UNSPECIFIED": 0,
+		"CHOICE_KIND_TYPE":        1,
+		"CHOICE_KIND_MODEL":       2,
 	}
 )
 
-func (x DeviceStatus) Enum() *DeviceStatus {
-	p := new(DeviceStatus)
+func (x ChoiceKind) Enum() *ChoiceKind {
+	p := new(ChoiceKind)
 	*p = x
 	return p
 }
 
-func (x DeviceStatus) String() string {
+func (x ChoiceKind) String() string {
 	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
 }
 
-func (DeviceStatus) Descriptor() protoreflect.EnumDescriptor {
+func (ChoiceKind) Descriptor() protoreflect.EnumDescriptor {
 	return file_device_v1_device_proto_enumTypes[0].Descriptor()
 }
 
-func (DeviceStatus) Type() protoreflect.EnumType {
+func (ChoiceKind) Type() protoreflect.EnumType {
 	return &file_device_v1_device_proto_enumTypes[0]
 }
 
-func (x DeviceStatus) Number() protoreflect.EnumNumber {
+func (x ChoiceKind) Number() protoreflect.EnumNumber {
 	return protoreflect.EnumNumber(x)
 }
 
-// Deprecated: Use DeviceStatus.Descriptor instead.
-func (DeviceStatus) EnumDescriptor() ([]byte, []int) {
+// Deprecated: Use ChoiceKind.Descriptor instead.
+func (ChoiceKind) EnumDescriptor() ([]byte, []int) {
 	return file_device_v1_device_proto_rawDescGZIP(), []int{0}
-}
-
-type DeviceInput struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	DeviceCode    *string                `protobuf:"bytes,1,opt,name=device_code,json=deviceCode,proto3,oneof" json:"device_code,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	TypeName      string                 `protobuf:"bytes,3,opt,name=type_name,json=typeName,proto3" json:"type_name,omitempty"`
-	Manufacturer  *string                `protobuf:"bytes,4,opt,name=manufacturer,proto3,oneof" json:"manufacturer,omitempty"`
-	Model         *string                `protobuf:"bytes,5,opt,name=model,proto3,oneof" json:"model,omitempty"`
-	SerialNumber  *string                `protobuf:"bytes,6,opt,name=serial_number,json=serialNumber,proto3,oneof" json:"serial_number,omitempty"`
-	Remark        *string                `protobuf:"bytes,7,opt,name=remark,proto3,oneof" json:"remark,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *DeviceInput) Reset() {
-	*x = DeviceInput{}
-	mi := &file_device_v1_device_proto_msgTypes[0]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *DeviceInput) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*DeviceInput) ProtoMessage() {}
-
-func (x *DeviceInput) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[0]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use DeviceInput.ProtoReflect.Descriptor instead.
-func (*DeviceInput) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{0}
-}
-
-func (x *DeviceInput) GetDeviceCode() string {
-	if x != nil && x.DeviceCode != nil {
-		return *x.DeviceCode
-	}
-	return ""
-}
-
-func (x *DeviceInput) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
-
-func (x *DeviceInput) GetTypeName() string {
-	if x != nil {
-		return x.TypeName
-	}
-	return ""
-}
-
-func (x *DeviceInput) GetManufacturer() string {
-	if x != nil && x.Manufacturer != nil {
-		return *x.Manufacturer
-	}
-	return ""
-}
-
-func (x *DeviceInput) GetModel() string {
-	if x != nil && x.Model != nil {
-		return *x.Model
-	}
-	return ""
-}
-
-func (x *DeviceInput) GetSerialNumber() string {
-	if x != nil && x.SerialNumber != nil {
-		return *x.SerialNumber
-	}
-	return ""
-}
-
-func (x *DeviceInput) GetRemark() string {
-	if x != nil && x.Remark != nil {
-		return *x.Remark
-	}
-	return ""
-}
-
-type DeviceFilter struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Keyword       *string                `protobuf:"bytes,1,opt,name=keyword,proto3,oneof" json:"keyword,omitempty"`
-	Statuses      []DeviceStatus         `protobuf:"varint,2,rep,packed,name=statuses,proto3,enum=device.v1.DeviceStatus" json:"statuses,omitempty"`
-	TypeNames     []string               `protobuf:"bytes,3,rep,name=type_names,json=typeNames,proto3" json:"type_names,omitempty"`
-	Manufacturers []string               `protobuf:"bytes,4,rep,name=manufacturers,proto3" json:"manufacturers,omitempty"`
-	Models        []string               `protobuf:"bytes,5,rep,name=models,proto3" json:"models,omitempty"`
-	GroupIds      []string               `protobuf:"bytes,6,rep,name=group_ids,json=groupIds,proto3" json:"group_ids,omitempty"`
-	Ungrouped     *bool                  `protobuf:"varint,7,opt,name=ungrouped,proto3,oneof" json:"ungrouped,omitempty"`
-	CreatedFrom   *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=created_from,json=createdFrom,proto3,oneof" json:"created_from,omitempty"`
-	CreatedUntil  *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=created_until,json=createdUntil,proto3,oneof" json:"created_until,omitempty"`
-	SortBy        *string                `protobuf:"bytes,10,opt,name=sort_by,json=sortBy,proto3,oneof" json:"sort_by,omitempty"`
-	Descending    *bool                  `protobuf:"varint,11,opt,name=descending,proto3,oneof" json:"descending,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *DeviceFilter) Reset() {
-	*x = DeviceFilter{}
-	mi := &file_device_v1_device_proto_msgTypes[1]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *DeviceFilter) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*DeviceFilter) ProtoMessage() {}
-
-func (x *DeviceFilter) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[1]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use DeviceFilter.ProtoReflect.Descriptor instead.
-func (*DeviceFilter) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{1}
-}
-
-func (x *DeviceFilter) GetKeyword() string {
-	if x != nil && x.Keyword != nil {
-		return *x.Keyword
-	}
-	return ""
-}
-
-func (x *DeviceFilter) GetStatuses() []DeviceStatus {
-	if x != nil {
-		return x.Statuses
-	}
-	return nil
-}
-
-func (x *DeviceFilter) GetTypeNames() []string {
-	if x != nil {
-		return x.TypeNames
-	}
-	return nil
-}
-
-func (x *DeviceFilter) GetManufacturers() []string {
-	if x != nil {
-		return x.Manufacturers
-	}
-	return nil
-}
-
-func (x *DeviceFilter) GetModels() []string {
-	if x != nil {
-		return x.Models
-	}
-	return nil
-}
-
-func (x *DeviceFilter) GetGroupIds() []string {
-	if x != nil {
-		return x.GroupIds
-	}
-	return nil
-}
-
-func (x *DeviceFilter) GetUngrouped() bool {
-	if x != nil && x.Ungrouped != nil {
-		return *x.Ungrouped
-	}
-	return false
-}
-
-func (x *DeviceFilter) GetCreatedFrom() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreatedFrom
-	}
-	return nil
-}
-
-func (x *DeviceFilter) GetCreatedUntil() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreatedUntil
-	}
-	return nil
-}
-
-func (x *DeviceFilter) GetSortBy() string {
-	if x != nil && x.SortBy != nil {
-		return *x.SortBy
-	}
-	return ""
-}
-
-func (x *DeviceFilter) GetDescending() bool {
-	if x != nil && x.Descending != nil {
-		return *x.Descending
-	}
-	return false
-}
-
-type GroupLabel struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	GroupId       string                 `protobuf:"bytes,1,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
-	Name          string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *GroupLabel) Reset() {
-	*x = GroupLabel{}
-	mi := &file_device_v1_device_proto_msgTypes[2]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GroupLabel) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GroupLabel) ProtoMessage() {}
-
-func (x *GroupLabel) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[2]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GroupLabel.ProtoReflect.Descriptor instead.
-func (*GroupLabel) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{2}
-}
-
-func (x *GroupLabel) GetGroupId() string {
-	if x != nil {
-		return x.GroupId
-	}
-	return ""
-}
-
-func (x *GroupLabel) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
-
-type Actor struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Id            string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
-	DisplayName   string                 `protobuf:"bytes,2,opt,name=display_name,json=displayName,proto3" json:"display_name,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *Actor) Reset() {
-	*x = Actor{}
-	mi := &file_device_v1_device_proto_msgTypes[3]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *Actor) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*Actor) ProtoMessage() {}
-
-func (x *Actor) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[3]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use Actor.ProtoReflect.Descriptor instead.
-func (*Actor) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{3}
-}
-
-func (x *Actor) GetId() string {
-	if x != nil {
-		return x.Id
-	}
-	return ""
-}
-
-func (x *Actor) GetDisplayName() string {
-	if x != nil {
-		return x.DisplayName
-	}
-	return ""
-}
-
-type DeviceRow struct {
-	state             protoimpl.MessageState `protogen:"open.v1"`
-	DeviceId          string                 `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
-	DeviceCode        string                 `protobuf:"bytes,2,opt,name=device_code,json=deviceCode,proto3" json:"device_code,omitempty"`
-	Name              string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
-	TypeName          string                 `protobuf:"bytes,4,opt,name=type_name,json=typeName,proto3" json:"type_name,omitempty"`
-	Manufacturer      string                 `protobuf:"bytes,5,opt,name=manufacturer,proto3" json:"manufacturer,omitempty"`
-	Model             string                 `protobuf:"bytes,6,opt,name=model,proto3" json:"model,omitempty"`
-	SerialNumber      string                 `protobuf:"bytes,7,opt,name=serial_number,json=serialNumber,proto3" json:"serial_number,omitempty"`
-	Status            DeviceStatus           `protobuf:"varint,8,opt,name=status,proto3,enum=device.v1.DeviceStatus" json:"status,omitempty"`
-	Groups            []*GroupLabel          `protobuf:"bytes,9,rep,name=groups,proto3" json:"groups,omitempty"`
-	Version           int64                  `protobuf:"varint,10,opt,name=version,proto3" json:"version,omitempty"`
-	MembershipVersion int64                  `protobuf:"varint,11,opt,name=membership_version,json=membershipVersion,proto3" json:"membership_version,omitempty"`
-	CreatedAt         *timestamppb.Timestamp `protobuf:"bytes,12,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
-	UpdatedAt         *timestamppb.Timestamp `protobuf:"bytes,13,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
-	AllowedActions    []string               `protobuf:"bytes,14,rep,name=allowed_actions,json=allowedActions,proto3" json:"allowed_actions,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
-}
-
-func (x *DeviceRow) Reset() {
-	*x = DeviceRow{}
-	mi := &file_device_v1_device_proto_msgTypes[4]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *DeviceRow) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*DeviceRow) ProtoMessage() {}
-
-func (x *DeviceRow) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[4]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use DeviceRow.ProtoReflect.Descriptor instead.
-func (*DeviceRow) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{4}
-}
-
-func (x *DeviceRow) GetDeviceId() string {
-	if x != nil {
-		return x.DeviceId
-	}
-	return ""
-}
-
-func (x *DeviceRow) GetDeviceCode() string {
-	if x != nil {
-		return x.DeviceCode
-	}
-	return ""
-}
-
-func (x *DeviceRow) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
-
-func (x *DeviceRow) GetTypeName() string {
-	if x != nil {
-		return x.TypeName
-	}
-	return ""
-}
-
-func (x *DeviceRow) GetManufacturer() string {
-	if x != nil {
-		return x.Manufacturer
-	}
-	return ""
-}
-
-func (x *DeviceRow) GetModel() string {
-	if x != nil {
-		return x.Model
-	}
-	return ""
-}
-
-func (x *DeviceRow) GetSerialNumber() string {
-	if x != nil {
-		return x.SerialNumber
-	}
-	return ""
-}
-
-func (x *DeviceRow) GetStatus() DeviceStatus {
-	if x != nil {
-		return x.Status
-	}
-	return DeviceStatus_DEVICE_STATUS_UNSPECIFIED
-}
-
-func (x *DeviceRow) GetGroups() []*GroupLabel {
-	if x != nil {
-		return x.Groups
-	}
-	return nil
-}
-
-func (x *DeviceRow) GetVersion() int64 {
-	if x != nil {
-		return x.Version
-	}
-	return 0
-}
-
-func (x *DeviceRow) GetMembershipVersion() int64 {
-	if x != nil {
-		return x.MembershipVersion
-	}
-	return 0
-}
-
-func (x *DeviceRow) GetCreatedAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreatedAt
-	}
-	return nil
-}
-
-func (x *DeviceRow) GetUpdatedAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.UpdatedAt
-	}
-	return nil
-}
-
-func (x *DeviceRow) GetAllowedActions() []string {
-	if x != nil {
-		return x.AllowedActions
-	}
-	return nil
-}
-
-type DeviceDetail struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	Device         *DeviceRow             `protobuf:"bytes,1,opt,name=device,proto3" json:"device,omitempty"`
-	Remark         string                 `protobuf:"bytes,2,opt,name=remark,proto3" json:"remark,omitempty"`
-	CreatedBy      *Actor                 `protobuf:"bytes,3,opt,name=created_by,json=createdBy,proto3" json:"created_by,omitempty"`
-	UpdatedBy      *Actor                 `protobuf:"bytes,4,opt,name=updated_by,json=updatedBy,proto3" json:"updated_by,omitempty"`
-	FirstEnabledAt *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=first_enabled_at,json=firstEnabledAt,proto3,oneof" json:"first_enabled_at,omitempty"`
-	RetiredAt      *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=retired_at,json=retiredAt,proto3,oneof" json:"retired_at,omitempty"`
-	RetiredBy      *Actor                 `protobuf:"bytes,7,opt,name=retired_by,json=retiredBy,proto3,oneof" json:"retired_by,omitempty"`
-	RetireReason   *string                `protobuf:"bytes,8,opt,name=retire_reason,json=retireReason,proto3,oneof" json:"retire_reason,omitempty"`
-	RetiredGroups  []*GroupLabel          `protobuf:"bytes,9,rep,name=retired_groups,json=retiredGroups,proto3" json:"retired_groups,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
-}
-
-func (x *DeviceDetail) Reset() {
-	*x = DeviceDetail{}
-	mi := &file_device_v1_device_proto_msgTypes[5]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *DeviceDetail) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*DeviceDetail) ProtoMessage() {}
-
-func (x *DeviceDetail) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[5]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use DeviceDetail.ProtoReflect.Descriptor instead.
-func (*DeviceDetail) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{5}
-}
-
-func (x *DeviceDetail) GetDevice() *DeviceRow {
-	if x != nil {
-		return x.Device
-	}
-	return nil
-}
-
-func (x *DeviceDetail) GetRemark() string {
-	if x != nil {
-		return x.Remark
-	}
-	return ""
-}
-
-func (x *DeviceDetail) GetCreatedBy() *Actor {
-	if x != nil {
-		return x.CreatedBy
-	}
-	return nil
-}
-
-func (x *DeviceDetail) GetUpdatedBy() *Actor {
-	if x != nil {
-		return x.UpdatedBy
-	}
-	return nil
-}
-
-func (x *DeviceDetail) GetFirstEnabledAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.FirstEnabledAt
-	}
-	return nil
-}
-
-func (x *DeviceDetail) GetRetiredAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.RetiredAt
-	}
-	return nil
-}
-
-func (x *DeviceDetail) GetRetiredBy() *Actor {
-	if x != nil {
-		return x.RetiredBy
-	}
-	return nil
-}
-
-func (x *DeviceDetail) GetRetireReason() string {
-	if x != nil && x.RetireReason != nil {
-		return *x.RetireReason
-	}
-	return ""
-}
-
-func (x *DeviceDetail) GetRetiredGroups() []*GroupLabel {
-	if x != nil {
-		return x.RetiredGroups
-	}
-	return nil
-}
-
-type GroupRow struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	GroupId        string                 `protobuf:"bytes,1,opt,name=group_id,json=groupId,proto3" json:"group_id,omitempty"`
-	Name           string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	Description    string                 `protobuf:"bytes,3,opt,name=description,proto3" json:"description,omitempty"`
-	Version        int64                  `protobuf:"varint,4,opt,name=version,proto3" json:"version,omitempty"`
-	MemberRevision int64                  `protobuf:"varint,5,opt,name=member_revision,json=memberRevision,proto3" json:"member_revision,omitempty"`
-	VisibleCount   *int64                 `protobuf:"varint,6,opt,name=visible_count,json=visibleCount,proto3,oneof" json:"visible_count,omitempty"`
-	CreatedAt      *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
-	UpdatedAt      *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
-	AllowedActions []string               `protobuf:"bytes,9,rep,name=allowed_actions,json=allowedActions,proto3" json:"allowed_actions,omitempty"`
-	unknownFields  protoimpl.UnknownFields
-	sizeCache      protoimpl.SizeCache
-}
-
-func (x *GroupRow) Reset() {
-	*x = GroupRow{}
-	mi := &file_device_v1_device_proto_msgTypes[6]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *GroupRow) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*GroupRow) ProtoMessage() {}
-
-func (x *GroupRow) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[6]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use GroupRow.ProtoReflect.Descriptor instead.
-func (*GroupRow) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{6}
-}
-
-func (x *GroupRow) GetGroupId() string {
-	if x != nil {
-		return x.GroupId
-	}
-	return ""
-}
-
-func (x *GroupRow) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
-
-func (x *GroupRow) GetDescription() string {
-	if x != nil {
-		return x.Description
-	}
-	return ""
-}
-
-func (x *GroupRow) GetVersion() int64 {
-	if x != nil {
-		return x.Version
-	}
-	return 0
-}
-
-func (x *GroupRow) GetMemberRevision() int64 {
-	if x != nil {
-		return x.MemberRevision
-	}
-	return 0
-}
-
-func (x *GroupRow) GetVisibleCount() int64 {
-	if x != nil && x.VisibleCount != nil {
-		return *x.VisibleCount
-	}
-	return 0
-}
-
-func (x *GroupRow) GetCreatedAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.CreatedAt
-	}
-	return nil
-}
-
-func (x *GroupRow) GetUpdatedAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.UpdatedAt
-	}
-	return nil
-}
-
-func (x *GroupRow) GetAllowedActions() []string {
-	if x != nil {
-		return x.AllowedActions
-	}
-	return nil
-}
-
-type Target struct {
-	state                     protoimpl.MessageState `protogen:"open.v1"`
-	DeviceId                  string                 `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
-	ExpectedVersion           int64                  `protobuf:"varint,2,opt,name=expected_version,json=expectedVersion,proto3" json:"expected_version,omitempty"`
-	ExpectedMembershipVersion int64                  `protobuf:"varint,3,opt,name=expected_membership_version,json=expectedMembershipVersion,proto3" json:"expected_membership_version,omitempty"`
-	unknownFields             protoimpl.UnknownFields
-	sizeCache                 protoimpl.SizeCache
-}
-
-func (x *Target) Reset() {
-	*x = Target{}
-	mi := &file_device_v1_device_proto_msgTypes[7]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *Target) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*Target) ProtoMessage() {}
-
-func (x *Target) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[7]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use Target.ProtoReflect.Descriptor instead.
-func (*Target) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{7}
-}
-
-func (x *Target) GetDeviceId() string {
-	if x != nil {
-		return x.DeviceId
-	}
-	return ""
-}
-
-func (x *Target) GetExpectedVersion() int64 {
-	if x != nil {
-		return x.ExpectedVersion
-	}
-	return 0
-}
-
-func (x *Target) GetExpectedMembershipVersion() int64 {
-	if x != nil {
-		return x.ExpectedMembershipVersion
-	}
-	return 0
-}
-
-type Difference struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Field         string                 `protobuf:"bytes,1,opt,name=field,proto3" json:"field,omitempty"`
-	Before        string                 `protobuf:"bytes,2,opt,name=before,proto3" json:"before,omitempty"`
-	After         string                 `protobuf:"bytes,3,opt,name=after,proto3" json:"after,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *Difference) Reset() {
-	*x = Difference{}
-	mi := &file_device_v1_device_proto_msgTypes[8]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *Difference) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*Difference) ProtoMessage() {}
-
-func (x *Difference) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[8]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use Difference.ProtoReflect.Descriptor instead.
-func (*Difference) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{8}
-}
-
-func (x *Difference) GetField() string {
-	if x != nil {
-		return x.Field
-	}
-	return ""
-}
-
-func (x *Difference) GetBefore() string {
-	if x != nil {
-		return x.Before
-	}
-	return ""
-}
-
-func (x *Difference) GetAfter() string {
-	if x != nil {
-		return x.After
-	}
-	return ""
-}
-
-type Event struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	EventId       string                 `protobuf:"bytes,1,opt,name=event_id,json=eventId,proto3" json:"event_id,omitempty"`
-	EventType     string                 `protobuf:"bytes,2,opt,name=event_type,json=eventType,proto3" json:"event_type,omitempty"`
-	OccurredAt    *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=occurred_at,json=occurredAt,proto3" json:"occurred_at,omitempty"`
-	Actor         *Actor                 `protobuf:"bytes,4,opt,name=actor,proto3" json:"actor,omitempty"`
-	Source        string                 `protobuf:"bytes,5,opt,name=source,proto3" json:"source,omitempty"`
-	Reason        string                 `protobuf:"bytes,6,opt,name=reason,proto3" json:"reason,omitempty"`
-	Changes       []*Difference          `protobuf:"bytes,7,rep,name=changes,proto3" json:"changes,omitempty"`
-	Group         *GroupLabel            `protobuf:"bytes,8,opt,name=group,proto3,oneof" json:"group,omitempty"`
-	RequestId     string                 `protobuf:"bytes,9,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
-	BatchId       *string                `protobuf:"bytes,10,opt,name=batch_id,json=batchId,proto3,oneof" json:"batch_id,omitempty"`
-	OperationId   string                 `protobuf:"bytes,11,opt,name=operation_id,json=operationId,proto3" json:"operation_id,omitempty"`
-	Version       int64                  `protobuf:"varint,12,opt,name=version,proto3" json:"version,omitempty"`
-	ItemId        *string                `protobuf:"bytes,13,opt,name=item_id,json=itemId,proto3,oneof" json:"item_id,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *Event) Reset() {
-	*x = Event{}
-	mi := &file_device_v1_device_proto_msgTypes[9]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *Event) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*Event) ProtoMessage() {}
-
-func (x *Event) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[9]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use Event.ProtoReflect.Descriptor instead.
-func (*Event) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{9}
-}
-
-func (x *Event) GetEventId() string {
-	if x != nil {
-		return x.EventId
-	}
-	return ""
-}
-
-func (x *Event) GetEventType() string {
-	if x != nil {
-		return x.EventType
-	}
-	return ""
-}
-
-func (x *Event) GetOccurredAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.OccurredAt
-	}
-	return nil
-}
-
-func (x *Event) GetActor() *Actor {
-	if x != nil {
-		return x.Actor
-	}
-	return nil
-}
-
-func (x *Event) GetSource() string {
-	if x != nil {
-		return x.Source
-	}
-	return ""
-}
-
-func (x *Event) GetReason() string {
-	if x != nil {
-		return x.Reason
-	}
-	return ""
-}
-
-func (x *Event) GetChanges() []*Difference {
-	if x != nil {
-		return x.Changes
-	}
-	return nil
-}
-
-func (x *Event) GetGroup() *GroupLabel {
-	if x != nil {
-		return x.Group
-	}
-	return nil
-}
-
-func (x *Event) GetRequestId() string {
-	if x != nil {
-		return x.RequestId
-	}
-	return ""
-}
-
-func (x *Event) GetBatchId() string {
-	if x != nil && x.BatchId != nil {
-		return *x.BatchId
-	}
-	return ""
-}
-
-func (x *Event) GetOperationId() string {
-	if x != nil {
-		return x.OperationId
-	}
-	return ""
-}
-
-func (x *Event) GetVersion() int64 {
-	if x != nil {
-		return x.Version
-	}
-	return 0
-}
-
-func (x *Event) GetItemId() string {
-	if x != nil && x.ItemId != nil {
-		return *x.ItemId
-	}
-	return ""
-}
-
-type Receipt struct {
-	state           protoimpl.MessageState `protogen:"open.v1"`
-	OperationId     string                 `protobuf:"bytes,1,opt,name=operation_id,json=operationId,proto3" json:"operation_id,omitempty"`
-	Outcome         string                 `protobuf:"bytes,2,opt,name=outcome,proto3" json:"outcome,omitempty"`
-	RequestId       string                 `protobuf:"bytes,3,opt,name=request_id,json=requestId,proto3" json:"request_id,omitempty"`
-	TargetId        *string                `protobuf:"bytes,4,opt,name=target_id,json=targetId,proto3,oneof" json:"target_id,omitempty"`
-	Version         *int64                 `protobuf:"varint,5,opt,name=version,proto3,oneof" json:"version,omitempty"`
-	BatchId         *string                `protobuf:"bytes,6,opt,name=batch_id,json=batchId,proto3,oneof" json:"batch_id,omitempty"`
-	ReasonCode      *string                `protobuf:"bytes,7,opt,name=reason_code,json=reasonCode,proto3,oneof" json:"reason_code,omitempty"`
-	ClientRequestId *string                `protobuf:"bytes,8,opt,name=client_request_id,json=clientRequestId,proto3,oneof" json:"client_request_id,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
-}
-
-func (x *Receipt) Reset() {
-	*x = Receipt{}
-	mi := &file_device_v1_device_proto_msgTypes[10]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *Receipt) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*Receipt) ProtoMessage() {}
-
-func (x *Receipt) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[10]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use Receipt.ProtoReflect.Descriptor instead.
-func (*Receipt) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{10}
-}
-
-func (x *Receipt) GetOperationId() string {
-	if x != nil {
-		return x.OperationId
-	}
-	return ""
-}
-
-func (x *Receipt) GetOutcome() string {
-	if x != nil {
-		return x.Outcome
-	}
-	return ""
-}
-
-func (x *Receipt) GetRequestId() string {
-	if x != nil {
-		return x.RequestId
-	}
-	return ""
-}
-
-func (x *Receipt) GetTargetId() string {
-	if x != nil && x.TargetId != nil {
-		return *x.TargetId
-	}
-	return ""
-}
-
-func (x *Receipt) GetVersion() int64 {
-	if x != nil && x.Version != nil {
-		return *x.Version
-	}
-	return 0
-}
-
-func (x *Receipt) GetBatchId() string {
-	if x != nil && x.BatchId != nil {
-		return *x.BatchId
-	}
-	return ""
-}
-
-func (x *Receipt) GetReasonCode() string {
-	if x != nil && x.ReasonCode != nil {
-		return *x.ReasonCode
-	}
-	return ""
-}
-
-func (x *Receipt) GetClientRequestId() string {
-	if x != nil && x.ClientRequestId != nil {
-		return *x.ClientRequestId
-	}
-	return ""
-}
-
-type Counts struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Total         int32                  `protobuf:"varint,1,opt,name=total,proto3" json:"total,omitempty"`
-	Ready         int32                  `protobuf:"varint,2,opt,name=ready,proto3" json:"ready,omitempty"`
-	Duplicate     int32                  `protobuf:"varint,3,opt,name=duplicate,proto3" json:"duplicate,omitempty"`
-	Success       int32                  `protobuf:"varint,4,opt,name=success,proto3" json:"success,omitempty"`
-	Failed        int32                  `protobuf:"varint,5,opt,name=failed,proto3" json:"failed,omitempty"`
-	Skipped       int32                  `protobuf:"varint,6,opt,name=skipped,proto3" json:"skipped,omitempty"`
-	Unknown       int32                  `protobuf:"varint,7,opt,name=unknown,proto3" json:"unknown,omitempty"`
-	Pending       int32                  `protobuf:"varint,8,opt,name=pending,proto3" json:"pending,omitempty"`
-	Processing    int32                  `protobuf:"varint,9,opt,name=processing,proto3" json:"processing,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *Counts) Reset() {
-	*x = Counts{}
-	mi := &file_device_v1_device_proto_msgTypes[11]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *Counts) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*Counts) ProtoMessage() {}
-
-func (x *Counts) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[11]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use Counts.ProtoReflect.Descriptor instead.
-func (*Counts) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{11}
-}
-
-func (x *Counts) GetTotal() int32 {
-	if x != nil {
-		return x.Total
-	}
-	return 0
-}
-
-func (x *Counts) GetReady() int32 {
-	if x != nil {
-		return x.Ready
-	}
-	return 0
-}
-
-func (x *Counts) GetDuplicate() int32 {
-	if x != nil {
-		return x.Duplicate
-	}
-	return 0
-}
-
-func (x *Counts) GetSuccess() int32 {
-	if x != nil {
-		return x.Success
-	}
-	return 0
-}
-
-func (x *Counts) GetFailed() int32 {
-	if x != nil {
-		return x.Failed
-	}
-	return 0
-}
-
-func (x *Counts) GetSkipped() int32 {
-	if x != nil {
-		return x.Skipped
-	}
-	return 0
-}
-
-func (x *Counts) GetUnknown() int32 {
-	if x != nil {
-		return x.Unknown
-	}
-	return 0
-}
-
-func (x *Counts) GetPending() int32 {
-	if x != nil {
-		return x.Pending
-	}
-	return 0
-}
-
-func (x *Counts) GetProcessing() int32 {
-	if x != nil {
-		return x.Processing
-	}
-	return 0
-}
-
-type ItemResult struct {
-	state             protoimpl.MessageState `protogen:"open.v1"`
-	ItemId            string                 `protobuf:"bytes,1,opt,name=item_id,json=itemId,proto3" json:"item_id,omitempty"`
-	Position          int32                  `protobuf:"varint,2,opt,name=position,proto3" json:"position,omitempty"`
-	RowNumber         *int32                 `protobuf:"varint,3,opt,name=row_number,json=rowNumber,proto3,oneof" json:"row_number,omitempty"`
-	DeviceId          *string                `protobuf:"bytes,4,opt,name=device_id,json=deviceId,proto3,oneof" json:"device_id,omitempty"`
-	DeviceCode        *string                `protobuf:"bytes,5,opt,name=device_code,json=deviceCode,proto3,oneof" json:"device_code,omitempty"`
-	Result            string                 `protobuf:"bytes,6,opt,name=result,proto3" json:"result,omitempty"`
-	ReasonCode        *string                `protobuf:"bytes,7,opt,name=reason_code,json=reasonCode,proto3,oneof" json:"reason_code,omitempty"`
-	Field             *string                `protobuf:"bytes,8,opt,name=field,proto3,oneof" json:"field,omitempty"`
-	Message           *string                `protobuf:"bytes,9,opt,name=message,proto3,oneof" json:"message,omitempty"`
-	RequestId         *string                `protobuf:"bytes,10,opt,name=request_id,json=requestId,proto3,oneof" json:"request_id,omitempty"`
-	Version           *int64                 `protobuf:"varint,11,opt,name=version,proto3,oneof" json:"version,omitempty"`
-	MembershipVersion *int64                 `protobuf:"varint,12,opt,name=membership_version,json=membershipVersion,proto3,oneof" json:"membership_version,omitempty"`
-	Status            *DeviceStatus          `protobuf:"varint,13,opt,name=status,proto3,enum=device.v1.DeviceStatus,oneof" json:"status,omitempty"`
-	Input             *DeviceInput           `protobuf:"bytes,14,opt,name=input,proto3,oneof" json:"input,omitempty"`
-	MatchingRows      []int32                `protobuf:"varint,15,rep,packed,name=matching_rows,json=matchingRows,proto3" json:"matching_rows,omitempty"`
-	Matches           []*DeviceLabel         `protobuf:"bytes,16,rep,name=matches,proto3" json:"matches,omitempty"`
-	AffectedActions   []string               `protobuf:"bytes,17,rep,name=affected_actions,json=affectedActions,proto3" json:"affected_actions,omitempty"`
-	Name              *string                `protobuf:"bytes,18,opt,name=name,proto3,oneof" json:"name,omitempty"`
-	// The fields above describe the original result. Only a currently
-	// readable device can be selected for a subsequent operation.
-	Current       *DeviceLabel `protobuf:"bytes,19,opt,name=current,proto3,oneof" json:"current,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ItemResult) Reset() {
-	*x = ItemResult{}
-	mi := &file_device_v1_device_proto_msgTypes[12]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ItemResult) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ItemResult) ProtoMessage() {}
-
-func (x *ItemResult) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[12]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ItemResult.ProtoReflect.Descriptor instead.
-func (*ItemResult) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{12}
-}
-
-func (x *ItemResult) GetItemId() string {
-	if x != nil {
-		return x.ItemId
-	}
-	return ""
-}
-
-func (x *ItemResult) GetPosition() int32 {
-	if x != nil {
-		return x.Position
-	}
-	return 0
-}
-
-func (x *ItemResult) GetRowNumber() int32 {
-	if x != nil && x.RowNumber != nil {
-		return *x.RowNumber
-	}
-	return 0
-}
-
-func (x *ItemResult) GetDeviceId() string {
-	if x != nil && x.DeviceId != nil {
-		return *x.DeviceId
-	}
-	return ""
-}
-
-func (x *ItemResult) GetDeviceCode() string {
-	if x != nil && x.DeviceCode != nil {
-		return *x.DeviceCode
-	}
-	return ""
-}
-
-func (x *ItemResult) GetResult() string {
-	if x != nil {
-		return x.Result
-	}
-	return ""
-}
-
-func (x *ItemResult) GetReasonCode() string {
-	if x != nil && x.ReasonCode != nil {
-		return *x.ReasonCode
-	}
-	return ""
-}
-
-func (x *ItemResult) GetField() string {
-	if x != nil && x.Field != nil {
-		return *x.Field
-	}
-	return ""
-}
-
-func (x *ItemResult) GetMessage() string {
-	if x != nil && x.Message != nil {
-		return *x.Message
-	}
-	return ""
-}
-
-func (x *ItemResult) GetRequestId() string {
-	if x != nil && x.RequestId != nil {
-		return *x.RequestId
-	}
-	return ""
-}
-
-func (x *ItemResult) GetVersion() int64 {
-	if x != nil && x.Version != nil {
-		return *x.Version
-	}
-	return 0
-}
-
-func (x *ItemResult) GetMembershipVersion() int64 {
-	if x != nil && x.MembershipVersion != nil {
-		return *x.MembershipVersion
-	}
-	return 0
-}
-
-func (x *ItemResult) GetStatus() DeviceStatus {
-	if x != nil && x.Status != nil {
-		return *x.Status
-	}
-	return DeviceStatus_DEVICE_STATUS_UNSPECIFIED
-}
-
-func (x *ItemResult) GetInput() *DeviceInput {
-	if x != nil {
-		return x.Input
-	}
-	return nil
-}
-
-func (x *ItemResult) GetMatchingRows() []int32 {
-	if x != nil {
-		return x.MatchingRows
-	}
-	return nil
-}
-
-func (x *ItemResult) GetMatches() []*DeviceLabel {
-	if x != nil {
-		return x.Matches
-	}
-	return nil
-}
-
-func (x *ItemResult) GetAffectedActions() []string {
-	if x != nil {
-		return x.AffectedActions
-	}
-	return nil
-}
-
-func (x *ItemResult) GetName() string {
-	if x != nil && x.Name != nil {
-		return *x.Name
-	}
-	return ""
-}
-
-func (x *ItemResult) GetCurrent() *DeviceLabel {
-	if x != nil {
-		return x.Current
-	}
-	return nil
-}
-
-type DeviceLabel struct {
-	state             protoimpl.MessageState `protogen:"open.v1"`
-	DeviceId          string                 `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
-	DeviceCode        string                 `protobuf:"bytes,2,opt,name=device_code,json=deviceCode,proto3" json:"device_code,omitempty"`
-	Name              string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
-	Version           int64                  `protobuf:"varint,4,opt,name=version,proto3" json:"version,omitempty"`
-	MembershipVersion int64                  `protobuf:"varint,5,opt,name=membership_version,json=membershipVersion,proto3" json:"membership_version,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
-}
-
-func (x *DeviceLabel) Reset() {
-	*x = DeviceLabel{}
-	mi := &file_device_v1_device_proto_msgTypes[13]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *DeviceLabel) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*DeviceLabel) ProtoMessage() {}
-
-func (x *DeviceLabel) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[13]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use DeviceLabel.ProtoReflect.Descriptor instead.
-func (*DeviceLabel) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{13}
-}
-
-func (x *DeviceLabel) GetDeviceId() string {
-	if x != nil {
-		return x.DeviceId
-	}
-	return ""
-}
-
-func (x *DeviceLabel) GetDeviceCode() string {
-	if x != nil {
-		return x.DeviceCode
-	}
-	return ""
-}
-
-func (x *DeviceLabel) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
-
-func (x *DeviceLabel) GetVersion() int64 {
-	if x != nil {
-		return x.Version
-	}
-	return 0
-}
-
-func (x *DeviceLabel) GetMembershipVersion() int64 {
-	if x != nil {
-		return x.MembershipVersion
-	}
-	return 0
-}
-
-type Preview struct {
-	state           protoimpl.MessageState `protogen:"open.v1"`
-	PreviewToken    string                 `protobuf:"bytes,1,opt,name=preview_token,json=previewToken,proto3" json:"preview_token,omitempty"`
-	ExpiresAt       *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
-	Summary         string                 `protobuf:"bytes,3,opt,name=summary,proto3" json:"summary,omitempty"`
-	Items           []*ItemResult          `protobuf:"bytes,4,rep,name=items,proto3" json:"items,omitempty"`
-	Warnings        []string               `protobuf:"bytes,5,rep,name=warnings,proto3" json:"warnings,omitempty"`
-	Input           *DeviceInput           `protobuf:"bytes,6,opt,name=input,proto3,oneof" json:"input,omitempty"`
-	Changes         []*Difference          `protobuf:"bytes,7,rep,name=changes,proto3" json:"changes,omitempty"`
-	Duplicate       bool                   `protobuf:"varint,8,opt,name=duplicate,proto3" json:"duplicate,omitempty"`
-	Matches         []*DeviceLabel         `protobuf:"bytes,9,rep,name=matches,proto3" json:"matches,omitempty"`
-	AffectedActions []string               `protobuf:"bytes,10,rep,name=affected_actions,json=affectedActions,proto3" json:"affected_actions,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
-}
-
-func (x *Preview) Reset() {
-	*x = Preview{}
-	mi := &file_device_v1_device_proto_msgTypes[14]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *Preview) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*Preview) ProtoMessage() {}
-
-func (x *Preview) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[14]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use Preview.ProtoReflect.Descriptor instead.
-func (*Preview) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{14}
-}
-
-func (x *Preview) GetPreviewToken() string {
-	if x != nil {
-		return x.PreviewToken
-	}
-	return ""
-}
-
-func (x *Preview) GetExpiresAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.ExpiresAt
-	}
-	return nil
-}
-
-func (x *Preview) GetSummary() string {
-	if x != nil {
-		return x.Summary
-	}
-	return ""
-}
-
-func (x *Preview) GetItems() []*ItemResult {
-	if x != nil {
-		return x.Items
-	}
-	return nil
-}
-
-func (x *Preview) GetWarnings() []string {
-	if x != nil {
-		return x.Warnings
-	}
-	return nil
-}
-
-func (x *Preview) GetInput() *DeviceInput {
-	if x != nil {
-		return x.Input
-	}
-	return nil
-}
-
-func (x *Preview) GetChanges() []*Difference {
-	if x != nil {
-		return x.Changes
-	}
-	return nil
-}
-
-func (x *Preview) GetDuplicate() bool {
-	if x != nil {
-		return x.Duplicate
-	}
-	return false
-}
-
-func (x *Preview) GetMatches() []*DeviceLabel {
-	if x != nil {
-		return x.Matches
-	}
-	return nil
-}
-
-func (x *Preview) GetAffectedActions() []string {
-	if x != nil {
-		return x.AffectedActions
-	}
-	return nil
-}
-
-type BatchPreview struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	BatchId       string                 `protobuf:"bytes,1,opt,name=batch_id,json=batchId,proto3" json:"batch_id,omitempty"`
-	PreviewToken  string                 `protobuf:"bytes,2,opt,name=preview_token,json=previewToken,proto3" json:"preview_token,omitempty"`
-	ExpiresAt     *timestamppb.Timestamp `protobuf:"bytes,3,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
-	Counts        *Counts                `protobuf:"bytes,4,opt,name=counts,proto3" json:"counts,omitempty"`
-	Items         []*ItemResult          `protobuf:"bytes,5,rep,name=items,proto3" json:"items,omitempty"`
-	Summary       string                 `protobuf:"bytes,6,opt,name=summary,proto3" json:"summary,omitempty"`
-	Warnings      []string               `protobuf:"bytes,7,rep,name=warnings,proto3" json:"warnings,omitempty"`
-	Group         *GroupLabel            `protobuf:"bytes,8,opt,name=group,proto3,oneof" json:"group,omitempty"`
-	Joining       *bool                  `protobuf:"varint,9,opt,name=joining,proto3,oneof" json:"joining,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *BatchPreview) Reset() {
-	*x = BatchPreview{}
-	mi := &file_device_v1_device_proto_msgTypes[15]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *BatchPreview) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*BatchPreview) ProtoMessage() {}
-
-func (x *BatchPreview) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[15]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use BatchPreview.ProtoReflect.Descriptor instead.
-func (*BatchPreview) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{15}
-}
-
-func (x *BatchPreview) GetBatchId() string {
-	if x != nil {
-		return x.BatchId
-	}
-	return ""
-}
-
-func (x *BatchPreview) GetPreviewToken() string {
-	if x != nil {
-		return x.PreviewToken
-	}
-	return ""
-}
-
-func (x *BatchPreview) GetExpiresAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.ExpiresAt
-	}
-	return nil
-}
-
-func (x *BatchPreview) GetCounts() *Counts {
-	if x != nil {
-		return x.Counts
-	}
-	return nil
-}
-
-func (x *BatchPreview) GetItems() []*ItemResult {
-	if x != nil {
-		return x.Items
-	}
-	return nil
-}
-
-func (x *BatchPreview) GetSummary() string {
-	if x != nil {
-		return x.Summary
-	}
-	return ""
-}
-
-func (x *BatchPreview) GetWarnings() []string {
-	if x != nil {
-		return x.Warnings
-	}
-	return nil
-}
-
-func (x *BatchPreview) GetGroup() *GroupLabel {
-	if x != nil {
-		return x.Group
-	}
-	return nil
-}
-
-func (x *BatchPreview) GetJoining() bool {
-	if x != nil && x.Joining != nil {
-		return *x.Joining
-	}
-	return false
-}
-
-type BatchResult struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	BatchId       string                 `protobuf:"bytes,1,opt,name=batch_id,json=batchId,proto3" json:"batch_id,omitempty"`
-	OperationId   string                 `protobuf:"bytes,2,opt,name=operation_id,json=operationId,proto3" json:"operation_id,omitempty"`
-	Status        string                 `protobuf:"bytes,3,opt,name=status,proto3" json:"status,omitempty"`
-	Counts        *Counts                `protobuf:"bytes,4,opt,name=counts,proto3" json:"counts,omitempty"`
-	Items         []*ItemResult          `protobuf:"bytes,5,rep,name=items,proto3" json:"items,omitempty"`
-	Continuation  *string                `protobuf:"bytes,6,opt,name=continuation,proto3,oneof" json:"continuation,omitempty"`
-	Page          int32                  `protobuf:"varint,7,opt,name=page,proto3" json:"page,omitempty"`
-	PageSize      int32                  `protobuf:"varint,8,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
-	Message       *string                `protobuf:"bytes,9,opt,name=message,proto3,oneof" json:"message,omitempty"`
-	Action        string                 `protobuf:"bytes,10,opt,name=action,proto3" json:"action,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *BatchResult) Reset() {
-	*x = BatchResult{}
-	mi := &file_device_v1_device_proto_msgTypes[16]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *BatchResult) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*BatchResult) ProtoMessage() {}
-
-func (x *BatchResult) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[16]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use BatchResult.ProtoReflect.Descriptor instead.
-func (*BatchResult) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{16}
-}
-
-func (x *BatchResult) GetBatchId() string {
-	if x != nil {
-		return x.BatchId
-	}
-	return ""
-}
-
-func (x *BatchResult) GetOperationId() string {
-	if x != nil {
-		return x.OperationId
-	}
-	return ""
-}
-
-func (x *BatchResult) GetStatus() string {
-	if x != nil {
-		return x.Status
-	}
-	return ""
-}
-
-func (x *BatchResult) GetCounts() *Counts {
-	if x != nil {
-		return x.Counts
-	}
-	return nil
-}
-
-func (x *BatchResult) GetItems() []*ItemResult {
-	if x != nil {
-		return x.Items
-	}
-	return nil
-}
-
-func (x *BatchResult) GetContinuation() string {
-	if x != nil && x.Continuation != nil {
-		return *x.Continuation
-	}
-	return ""
-}
-
-func (x *BatchResult) GetPage() int32 {
-	if x != nil {
-		return x.Page
-	}
-	return 0
-}
-
-func (x *BatchResult) GetPageSize() int32 {
-	if x != nil {
-		return x.PageSize
-	}
-	return 0
-}
-
-func (x *BatchResult) GetMessage() string {
-	if x != nil && x.Message != nil {
-		return *x.Message
-	}
-	return ""
-}
-
-func (x *BatchResult) GetAction() string {
-	if x != nil {
-		return x.Action
-	}
-	return ""
-}
-
-type Workbook struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	FileName      string                 `protobuf:"bytes,1,opt,name=file_name,json=fileName,proto3" json:"file_name,omitempty"`
-	MediaType     string                 `protobuf:"bytes,2,opt,name=media_type,json=mediaType,proto3" json:"media_type,omitempty"`
-	ContentBase64 string                 `protobuf:"bytes,3,opt,name=content_base64,json=contentBase64,proto3" json:"content_base64,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *Workbook) Reset() {
-	*x = Workbook{}
-	mi := &file_device_v1_device_proto_msgTypes[17]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *Workbook) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*Workbook) ProtoMessage() {}
-
-func (x *Workbook) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[17]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use Workbook.ProtoReflect.Descriptor instead.
-func (*Workbook) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{17}
-}
-
-func (x *Workbook) GetFileName() string {
-	if x != nil {
-		return x.FileName
-	}
-	return ""
-}
-
-func (x *Workbook) GetMediaType() string {
-	if x != nil {
-		return x.MediaType
-	}
-	return ""
-}
-
-func (x *Workbook) GetContentBase64() string {
-	if x != nil {
-		return x.ContentBase64
-	}
-	return ""
-}
-
-type Selection struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	DeviceIds     []string               `protobuf:"bytes,1,rep,name=device_ids,json=deviceIds,proto3" json:"device_ids,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *Selection) Reset() {
-	*x = Selection{}
-	mi := &file_device_v1_device_proto_msgTypes[18]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *Selection) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*Selection) ProtoMessage() {}
-
-func (x *Selection) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[18]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use Selection.ProtoReflect.Descriptor instead.
-func (*Selection) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{18}
-}
-
-func (x *Selection) GetDeviceIds() []string {
-	if x != nil {
-		return x.DeviceIds
-	}
-	return nil
-}
-
-type ExportJob struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	ExportId      string                 `protobuf:"bytes,1,opt,name=export_id,json=exportId,proto3" json:"export_id,omitempty"`
-	OperationId   string                 `protobuf:"bytes,2,opt,name=operation_id,json=operationId,proto3" json:"operation_id,omitempty"`
-	Status        string                 `protobuf:"bytes,3,opt,name=status,proto3" json:"status,omitempty"`
-	Progress      int32                  `protobuf:"varint,4,opt,name=progress,proto3" json:"progress,omitempty"`
-	RowCount      int32                  `protobuf:"varint,5,opt,name=row_count,json=rowCount,proto3" json:"row_count,omitempty"`
-	Parts         int32                  `protobuf:"varint,6,opt,name=parts,proto3" json:"parts,omitempty"`
-	ExpiresAt     *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=expires_at,json=expiresAt,proto3" json:"expires_at,omitempty"`
-	ReasonCode    *string                `protobuf:"bytes,8,opt,name=reason_code,json=reasonCode,proto3,oneof" json:"reason_code,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *ExportJob) Reset() {
-	*x = ExportJob{}
-	mi := &file_device_v1_device_proto_msgTypes[19]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *ExportJob) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*ExportJob) ProtoMessage() {}
-
-func (x *ExportJob) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[19]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use ExportJob.ProtoReflect.Descriptor instead.
-func (*ExportJob) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{19}
-}
-
-func (x *ExportJob) GetExportId() string {
-	if x != nil {
-		return x.ExportId
-	}
-	return ""
-}
-
-func (x *ExportJob) GetOperationId() string {
-	if x != nil {
-		return x.OperationId
-	}
-	return ""
-}
-
-func (x *ExportJob) GetStatus() string {
-	if x != nil {
-		return x.Status
-	}
-	return ""
-}
-
-func (x *ExportJob) GetProgress() int32 {
-	if x != nil {
-		return x.Progress
-	}
-	return 0
-}
-
-func (x *ExportJob) GetRowCount() int32 {
-	if x != nil {
-		return x.RowCount
-	}
-	return 0
-}
-
-func (x *ExportJob) GetParts() int32 {
-	if x != nil {
-		return x.Parts
-	}
-	return 0
-}
-
-func (x *ExportJob) GetExpiresAt() *timestamppb.Timestamp {
-	if x != nil {
-		return x.ExpiresAt
-	}
-	return nil
-}
-
-func (x *ExportJob) GetReasonCode() string {
-	if x != nil && x.ReasonCode != nil {
-		return *x.ReasonCode
-	}
-	return ""
 }
 
 type ListDevicesRequest struct {
@@ -2051,7 +83,7 @@ type ListDevicesRequest struct {
 
 func (x *ListDevicesRequest) Reset() {
 	*x = ListDevicesRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[20]
+	mi := &file_device_v1_device_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2063,7 +95,7 @@ func (x *ListDevicesRequest) String() string {
 func (*ListDevicesRequest) ProtoMessage() {}
 
 func (x *ListDevicesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[20]
+	mi := &file_device_v1_device_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2076,7 +108,7 @@ func (x *ListDevicesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDevicesRequest.ProtoReflect.Descriptor instead.
 func (*ListDevicesRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{20}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{0}
 }
 
 func (x *ListDevicesRequest) GetFilter() *DeviceFilter {
@@ -2100,8 +132,77 @@ func (x *ListDevicesRequest) GetPageSize() int32 {
 	return 0
 }
 
+type DeviceDistribution struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Pending       int64                  `protobuf:"varint,1,opt,name=pending,proto3" json:"pending,omitempty"`
+	Enabled       int64                  `protobuf:"varint,2,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	Disabled      int64                  `protobuf:"varint,3,opt,name=disabled,proto3" json:"disabled,omitempty"`
+	Retired       int64                  `protobuf:"varint,4,opt,name=retired,proto3" json:"retired,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeviceDistribution) Reset() {
+	*x = DeviceDistribution{}
+	mi := &file_device_v1_device_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeviceDistribution) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeviceDistribution) ProtoMessage() {}
+
+func (x *DeviceDistribution) ProtoReflect() protoreflect.Message {
+	mi := &file_device_v1_device_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeviceDistribution.ProtoReflect.Descriptor instead.
+func (*DeviceDistribution) Descriptor() ([]byte, []int) {
+	return file_device_v1_device_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *DeviceDistribution) GetPending() int64 {
+	if x != nil {
+		return x.Pending
+	}
+	return 0
+}
+
+func (x *DeviceDistribution) GetEnabled() int64 {
+	if x != nil {
+		return x.Enabled
+	}
+	return 0
+}
+
+func (x *DeviceDistribution) GetDisabled() int64 {
+	if x != nil {
+		return x.Disabled
+	}
+	return 0
+}
+
+func (x *DeviceDistribution) GetRetired() int64 {
+	if x != nil {
+		return x.Retired
+	}
+	return 0
+}
+
 type ListDevicesResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
+	Distribution  *DeviceDistribution    `protobuf:"bytes,5,opt,name=distribution,proto3" json:"distribution,omitempty"`
 	Items         []*DeviceRow           `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
 	Total         int64                  `protobuf:"varint,2,opt,name=total,proto3" json:"total,omitempty"`
 	Page          int32                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
@@ -2112,7 +213,7 @@ type ListDevicesResponse struct {
 
 func (x *ListDevicesResponse) Reset() {
 	*x = ListDevicesResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[21]
+	mi := &file_device_v1_device_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2124,7 +225,7 @@ func (x *ListDevicesResponse) String() string {
 func (*ListDevicesResponse) ProtoMessage() {}
 
 func (x *ListDevicesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[21]
+	mi := &file_device_v1_device_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2137,7 +238,14 @@ func (x *ListDevicesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDevicesResponse.ProtoReflect.Descriptor instead.
 func (*ListDevicesResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{21}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *ListDevicesResponse) GetDistribution() *DeviceDistribution {
+	if x != nil {
+		return x.Distribution
+	}
+	return nil
 }
 
 func (x *ListDevicesResponse) GetItems() []*DeviceRow {
@@ -2177,7 +285,7 @@ type GetDeviceRequest struct {
 
 func (x *GetDeviceRequest) Reset() {
 	*x = GetDeviceRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[22]
+	mi := &file_device_v1_device_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2189,7 +297,7 @@ func (x *GetDeviceRequest) String() string {
 func (*GetDeviceRequest) ProtoMessage() {}
 
 func (x *GetDeviceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[22]
+	mi := &file_device_v1_device_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2202,7 +310,7 @@ func (x *GetDeviceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDeviceRequest.ProtoReflect.Descriptor instead.
 func (*GetDeviceRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{22}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *GetDeviceRequest) GetDeviceId() string {
@@ -2221,7 +329,7 @@ type GetDeviceResponse struct {
 
 func (x *GetDeviceResponse) Reset() {
 	*x = GetDeviceResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[23]
+	mi := &file_device_v1_device_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2233,7 +341,7 @@ func (x *GetDeviceResponse) String() string {
 func (*GetDeviceResponse) ProtoMessage() {}
 
 func (x *GetDeviceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[23]
+	mi := &file_device_v1_device_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2246,7 +354,7 @@ func (x *GetDeviceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDeviceResponse.ProtoReflect.Descriptor instead.
 func (*GetDeviceResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{23}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *GetDeviceResponse) GetDetail() *DeviceDetail {
@@ -2270,7 +378,7 @@ type ListDeviceHistoryRequest struct {
 
 func (x *ListDeviceHistoryRequest) Reset() {
 	*x = ListDeviceHistoryRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[24]
+	mi := &file_device_v1_device_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2282,7 +390,7 @@ func (x *ListDeviceHistoryRequest) String() string {
 func (*ListDeviceHistoryRequest) ProtoMessage() {}
 
 func (x *ListDeviceHistoryRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[24]
+	mi := &file_device_v1_device_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2295,7 +403,7 @@ func (x *ListDeviceHistoryRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDeviceHistoryRequest.ProtoReflect.Descriptor instead.
 func (*ListDeviceHistoryRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{24}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *ListDeviceHistoryRequest) GetDeviceId() string {
@@ -2352,7 +460,7 @@ type ListDeviceHistoryResponse struct {
 
 func (x *ListDeviceHistoryResponse) Reset() {
 	*x = ListDeviceHistoryResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[25]
+	mi := &file_device_v1_device_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2364,7 +472,7 @@ func (x *ListDeviceHistoryResponse) String() string {
 func (*ListDeviceHistoryResponse) ProtoMessage() {}
 
 func (x *ListDeviceHistoryResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[25]
+	mi := &file_device_v1_device_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2377,7 +485,7 @@ func (x *ListDeviceHistoryResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDeviceHistoryResponse.ProtoReflect.Descriptor instead.
 func (*ListDeviceHistoryResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{25}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *ListDeviceHistoryResponse) GetItems() []*Event {
@@ -2417,7 +525,7 @@ type PreviewRegistrationRequest struct {
 
 func (x *PreviewRegistrationRequest) Reset() {
 	*x = PreviewRegistrationRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[26]
+	mi := &file_device_v1_device_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2429,7 +537,7 @@ func (x *PreviewRegistrationRequest) String() string {
 func (*PreviewRegistrationRequest) ProtoMessage() {}
 
 func (x *PreviewRegistrationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[26]
+	mi := &file_device_v1_device_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2442,7 +550,7 @@ func (x *PreviewRegistrationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewRegistrationRequest.ProtoReflect.Descriptor instead.
 func (*PreviewRegistrationRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{26}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *PreviewRegistrationRequest) GetInput() *DeviceInput {
@@ -2461,7 +569,7 @@ type PreviewRegistrationResponse struct {
 
 func (x *PreviewRegistrationResponse) Reset() {
 	*x = PreviewRegistrationResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[27]
+	mi := &file_device_v1_device_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2473,7 +581,7 @@ func (x *PreviewRegistrationResponse) String() string {
 func (*PreviewRegistrationResponse) ProtoMessage() {}
 
 func (x *PreviewRegistrationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[27]
+	mi := &file_device_v1_device_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2486,7 +594,7 @@ func (x *PreviewRegistrationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewRegistrationResponse.ProtoReflect.Descriptor instead.
 func (*PreviewRegistrationResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{27}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *PreviewRegistrationResponse) GetPreview() *Preview {
@@ -2507,7 +615,7 @@ type RegisterDeviceRequest struct {
 
 func (x *RegisterDeviceRequest) Reset() {
 	*x = RegisterDeviceRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[28]
+	mi := &file_device_v1_device_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2519,7 +627,7 @@ func (x *RegisterDeviceRequest) String() string {
 func (*RegisterDeviceRequest) ProtoMessage() {}
 
 func (x *RegisterDeviceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[28]
+	mi := &file_device_v1_device_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2532,7 +640,7 @@ func (x *RegisterDeviceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegisterDeviceRequest.ProtoReflect.Descriptor instead.
 func (*RegisterDeviceRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{28}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *RegisterDeviceRequest) GetOperationId() string {
@@ -2566,7 +674,7 @@ type RegisterDeviceResponse struct {
 
 func (x *RegisterDeviceResponse) Reset() {
 	*x = RegisterDeviceResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[29]
+	mi := &file_device_v1_device_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2578,7 +686,7 @@ func (x *RegisterDeviceResponse) String() string {
 func (*RegisterDeviceResponse) ProtoMessage() {}
 
 func (x *RegisterDeviceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[29]
+	mi := &file_device_v1_device_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2591,7 +699,7 @@ func (x *RegisterDeviceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RegisterDeviceResponse.ProtoReflect.Descriptor instead.
 func (*RegisterDeviceResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{29}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *RegisterDeviceResponse) GetReceipt() *Receipt {
@@ -2611,14 +719,14 @@ func (x *RegisterDeviceResponse) GetDevice() *DeviceRow {
 type PreviewDeviceUpdateRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Target        *Target                `protobuf:"bytes,1,opt,name=target,proto3" json:"target,omitempty"`
-	Input         *DeviceInput           `protobuf:"bytes,2,opt,name=input,proto3" json:"input,omitempty"`
+	Input         *DevicePatch           `protobuf:"bytes,2,opt,name=input,proto3" json:"input,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
 func (x *PreviewDeviceUpdateRequest) Reset() {
 	*x = PreviewDeviceUpdateRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[30]
+	mi := &file_device_v1_device_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2630,7 +738,7 @@ func (x *PreviewDeviceUpdateRequest) String() string {
 func (*PreviewDeviceUpdateRequest) ProtoMessage() {}
 
 func (x *PreviewDeviceUpdateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[30]
+	mi := &file_device_v1_device_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2643,7 +751,7 @@ func (x *PreviewDeviceUpdateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewDeviceUpdateRequest.ProtoReflect.Descriptor instead.
 func (*PreviewDeviceUpdateRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{30}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *PreviewDeviceUpdateRequest) GetTarget() *Target {
@@ -2653,7 +761,7 @@ func (x *PreviewDeviceUpdateRequest) GetTarget() *Target {
 	return nil
 }
 
-func (x *PreviewDeviceUpdateRequest) GetInput() *DeviceInput {
+func (x *PreviewDeviceUpdateRequest) GetInput() *DevicePatch {
 	if x != nil {
 		return x.Input
 	}
@@ -2669,7 +777,7 @@ type PreviewDeviceUpdateResponse struct {
 
 func (x *PreviewDeviceUpdateResponse) Reset() {
 	*x = PreviewDeviceUpdateResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[31]
+	mi := &file_device_v1_device_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2681,7 +789,7 @@ func (x *PreviewDeviceUpdateResponse) String() string {
 func (*PreviewDeviceUpdateResponse) ProtoMessage() {}
 
 func (x *PreviewDeviceUpdateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[31]
+	mi := &file_device_v1_device_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2694,7 +802,7 @@ func (x *PreviewDeviceUpdateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewDeviceUpdateResponse.ProtoReflect.Descriptor instead.
 func (*PreviewDeviceUpdateResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{31}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *PreviewDeviceUpdateResponse) GetPreview() *Preview {
@@ -2715,7 +823,7 @@ type UpdateDeviceRequest struct {
 
 func (x *UpdateDeviceRequest) Reset() {
 	*x = UpdateDeviceRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[32]
+	mi := &file_device_v1_device_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2727,7 +835,7 @@ func (x *UpdateDeviceRequest) String() string {
 func (*UpdateDeviceRequest) ProtoMessage() {}
 
 func (x *UpdateDeviceRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[32]
+	mi := &file_device_v1_device_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2740,7 +848,7 @@ func (x *UpdateDeviceRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateDeviceRequest.ProtoReflect.Descriptor instead.
 func (*UpdateDeviceRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{32}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *UpdateDeviceRequest) GetOperationId() string {
@@ -2774,7 +882,7 @@ type UpdateDeviceResponse struct {
 
 func (x *UpdateDeviceResponse) Reset() {
 	*x = UpdateDeviceResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[33]
+	mi := &file_device_v1_device_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2786,7 +894,7 @@ func (x *UpdateDeviceResponse) String() string {
 func (*UpdateDeviceResponse) ProtoMessage() {}
 
 func (x *UpdateDeviceResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[33]
+	mi := &file_device_v1_device_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2799,7 +907,7 @@ func (x *UpdateDeviceResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateDeviceResponse.ProtoReflect.Descriptor instead.
 func (*UpdateDeviceResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{33}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *UpdateDeviceResponse) GetReceipt() *Receipt {
@@ -2825,7 +933,7 @@ type PreviewEnableRequest struct {
 
 func (x *PreviewEnableRequest) Reset() {
 	*x = PreviewEnableRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[34]
+	mi := &file_device_v1_device_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2837,7 +945,7 @@ func (x *PreviewEnableRequest) String() string {
 func (*PreviewEnableRequest) ProtoMessage() {}
 
 func (x *PreviewEnableRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[34]
+	mi := &file_device_v1_device_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2850,7 +958,7 @@ func (x *PreviewEnableRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewEnableRequest.ProtoReflect.Descriptor instead.
 func (*PreviewEnableRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{34}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *PreviewEnableRequest) GetItems() []*Target {
@@ -2869,7 +977,7 @@ type PreviewEnableResponse struct {
 
 func (x *PreviewEnableResponse) Reset() {
 	*x = PreviewEnableResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[35]
+	mi := &file_device_v1_device_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2881,7 +989,7 @@ func (x *PreviewEnableResponse) String() string {
 func (*PreviewEnableResponse) ProtoMessage() {}
 
 func (x *PreviewEnableResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[35]
+	mi := &file_device_v1_device_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2894,7 +1002,7 @@ func (x *PreviewEnableResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewEnableResponse.ProtoReflect.Descriptor instead.
 func (*PreviewEnableResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{35}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *PreviewEnableResponse) GetPreview() *BatchPreview {
@@ -2916,7 +1024,7 @@ type EnableDevicesRequest struct {
 
 func (x *EnableDevicesRequest) Reset() {
 	*x = EnableDevicesRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[36]
+	mi := &file_device_v1_device_proto_msgTypes[17]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2928,7 +1036,7 @@ func (x *EnableDevicesRequest) String() string {
 func (*EnableDevicesRequest) ProtoMessage() {}
 
 func (x *EnableDevicesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[36]
+	mi := &file_device_v1_device_proto_msgTypes[17]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -2941,7 +1049,7 @@ func (x *EnableDevicesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnableDevicesRequest.ProtoReflect.Descriptor instead.
 func (*EnableDevicesRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{36}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *EnableDevicesRequest) GetOperationId() string {
@@ -2981,7 +1089,7 @@ type EnableDevicesResponse struct {
 
 func (x *EnableDevicesResponse) Reset() {
 	*x = EnableDevicesResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[37]
+	mi := &file_device_v1_device_proto_msgTypes[18]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -2993,7 +1101,7 @@ func (x *EnableDevicesResponse) String() string {
 func (*EnableDevicesResponse) ProtoMessage() {}
 
 func (x *EnableDevicesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[37]
+	mi := &file_device_v1_device_proto_msgTypes[18]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3006,7 +1114,7 @@ func (x *EnableDevicesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EnableDevicesResponse.ProtoReflect.Descriptor instead.
 func (*EnableDevicesResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{37}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{18}
 }
 
 func (x *EnableDevicesResponse) GetBatch() *BatchResult {
@@ -3026,7 +1134,7 @@ type PreviewDisableRequest struct {
 
 func (x *PreviewDisableRequest) Reset() {
 	*x = PreviewDisableRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[38]
+	mi := &file_device_v1_device_proto_msgTypes[19]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3038,7 +1146,7 @@ func (x *PreviewDisableRequest) String() string {
 func (*PreviewDisableRequest) ProtoMessage() {}
 
 func (x *PreviewDisableRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[38]
+	mi := &file_device_v1_device_proto_msgTypes[19]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3051,7 +1159,7 @@ func (x *PreviewDisableRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewDisableRequest.ProtoReflect.Descriptor instead.
 func (*PreviewDisableRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{38}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{19}
 }
 
 func (x *PreviewDisableRequest) GetItems() []*Target {
@@ -3077,7 +1185,7 @@ type PreviewDisableResponse struct {
 
 func (x *PreviewDisableResponse) Reset() {
 	*x = PreviewDisableResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[39]
+	mi := &file_device_v1_device_proto_msgTypes[20]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3089,7 +1197,7 @@ func (x *PreviewDisableResponse) String() string {
 func (*PreviewDisableResponse) ProtoMessage() {}
 
 func (x *PreviewDisableResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[39]
+	mi := &file_device_v1_device_proto_msgTypes[20]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3102,7 +1210,7 @@ func (x *PreviewDisableResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewDisableResponse.ProtoReflect.Descriptor instead.
 func (*PreviewDisableResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{39}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{20}
 }
 
 func (x *PreviewDisableResponse) GetPreview() *BatchPreview {
@@ -3124,7 +1232,7 @@ type DisableDevicesRequest struct {
 
 func (x *DisableDevicesRequest) Reset() {
 	*x = DisableDevicesRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[40]
+	mi := &file_device_v1_device_proto_msgTypes[21]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3136,7 +1244,7 @@ func (x *DisableDevicesRequest) String() string {
 func (*DisableDevicesRequest) ProtoMessage() {}
 
 func (x *DisableDevicesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[40]
+	mi := &file_device_v1_device_proto_msgTypes[21]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3149,7 +1257,7 @@ func (x *DisableDevicesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DisableDevicesRequest.ProtoReflect.Descriptor instead.
 func (*DisableDevicesRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{40}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{21}
 }
 
 func (x *DisableDevicesRequest) GetOperationId() string {
@@ -3189,7 +1297,7 @@ type DisableDevicesResponse struct {
 
 func (x *DisableDevicesResponse) Reset() {
 	*x = DisableDevicesResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[41]
+	mi := &file_device_v1_device_proto_msgTypes[22]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3201,7 +1309,7 @@ func (x *DisableDevicesResponse) String() string {
 func (*DisableDevicesResponse) ProtoMessage() {}
 
 func (x *DisableDevicesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[41]
+	mi := &file_device_v1_device_proto_msgTypes[22]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3214,7 +1322,7 @@ func (x *DisableDevicesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DisableDevicesResponse.ProtoReflect.Descriptor instead.
 func (*DisableDevicesResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{41}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{22}
 }
 
 func (x *DisableDevicesResponse) GetBatch() *BatchResult {
@@ -3234,7 +1342,7 @@ type PreviewRetireRequest struct {
 
 func (x *PreviewRetireRequest) Reset() {
 	*x = PreviewRetireRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[42]
+	mi := &file_device_v1_device_proto_msgTypes[23]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3246,7 +1354,7 @@ func (x *PreviewRetireRequest) String() string {
 func (*PreviewRetireRequest) ProtoMessage() {}
 
 func (x *PreviewRetireRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[42]
+	mi := &file_device_v1_device_proto_msgTypes[23]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3259,7 +1367,7 @@ func (x *PreviewRetireRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewRetireRequest.ProtoReflect.Descriptor instead.
 func (*PreviewRetireRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{42}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{23}
 }
 
 func (x *PreviewRetireRequest) GetItems() []*Target {
@@ -3285,7 +1393,7 @@ type PreviewRetireResponse struct {
 
 func (x *PreviewRetireResponse) Reset() {
 	*x = PreviewRetireResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[43]
+	mi := &file_device_v1_device_proto_msgTypes[24]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3297,7 +1405,7 @@ func (x *PreviewRetireResponse) String() string {
 func (*PreviewRetireResponse) ProtoMessage() {}
 
 func (x *PreviewRetireResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[43]
+	mi := &file_device_v1_device_proto_msgTypes[24]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3310,7 +1418,7 @@ func (x *PreviewRetireResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewRetireResponse.ProtoReflect.Descriptor instead.
 func (*PreviewRetireResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{43}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{24}
 }
 
 func (x *PreviewRetireResponse) GetPreview() *BatchPreview {
@@ -3332,7 +1440,7 @@ type RetireDevicesRequest struct {
 
 func (x *RetireDevicesRequest) Reset() {
 	*x = RetireDevicesRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[44]
+	mi := &file_device_v1_device_proto_msgTypes[25]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3344,7 +1452,7 @@ func (x *RetireDevicesRequest) String() string {
 func (*RetireDevicesRequest) ProtoMessage() {}
 
 func (x *RetireDevicesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[44]
+	mi := &file_device_v1_device_proto_msgTypes[25]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3357,7 +1465,7 @@ func (x *RetireDevicesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RetireDevicesRequest.ProtoReflect.Descriptor instead.
 func (*RetireDevicesRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{44}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{25}
 }
 
 func (x *RetireDevicesRequest) GetOperationId() string {
@@ -3397,7 +1505,7 @@ type RetireDevicesResponse struct {
 
 func (x *RetireDevicesResponse) Reset() {
 	*x = RetireDevicesResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[45]
+	mi := &file_device_v1_device_proto_msgTypes[26]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3409,7 +1517,7 @@ func (x *RetireDevicesResponse) String() string {
 func (*RetireDevicesResponse) ProtoMessage() {}
 
 func (x *RetireDevicesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[45]
+	mi := &file_device_v1_device_proto_msgTypes[26]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3422,7 +1530,7 @@ func (x *RetireDevicesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RetireDevicesResponse.ProtoReflect.Descriptor instead.
 func (*RetireDevicesResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{45}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{26}
 }
 
 func (x *RetireDevicesResponse) GetBatch() *BatchResult {
@@ -3441,7 +1549,7 @@ type PreviewDeleteRequest struct {
 
 func (x *PreviewDeleteRequest) Reset() {
 	*x = PreviewDeleteRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[46]
+	mi := &file_device_v1_device_proto_msgTypes[27]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3453,7 +1561,7 @@ func (x *PreviewDeleteRequest) String() string {
 func (*PreviewDeleteRequest) ProtoMessage() {}
 
 func (x *PreviewDeleteRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[46]
+	mi := &file_device_v1_device_proto_msgTypes[27]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3466,7 +1574,7 @@ func (x *PreviewDeleteRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewDeleteRequest.ProtoReflect.Descriptor instead.
 func (*PreviewDeleteRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{46}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{27}
 }
 
 func (x *PreviewDeleteRequest) GetItems() []*Target {
@@ -3485,7 +1593,7 @@ type PreviewDeleteResponse struct {
 
 func (x *PreviewDeleteResponse) Reset() {
 	*x = PreviewDeleteResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[47]
+	mi := &file_device_v1_device_proto_msgTypes[28]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3497,7 +1605,7 @@ func (x *PreviewDeleteResponse) String() string {
 func (*PreviewDeleteResponse) ProtoMessage() {}
 
 func (x *PreviewDeleteResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[47]
+	mi := &file_device_v1_device_proto_msgTypes[28]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3510,7 +1618,7 @@ func (x *PreviewDeleteResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewDeleteResponse.ProtoReflect.Descriptor instead.
 func (*PreviewDeleteResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{47}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{28}
 }
 
 func (x *PreviewDeleteResponse) GetPreview() *BatchPreview {
@@ -3532,7 +1640,7 @@ type DeleteDevicesRequest struct {
 
 func (x *DeleteDevicesRequest) Reset() {
 	*x = DeleteDevicesRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[48]
+	mi := &file_device_v1_device_proto_msgTypes[29]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3544,7 +1652,7 @@ func (x *DeleteDevicesRequest) String() string {
 func (*DeleteDevicesRequest) ProtoMessage() {}
 
 func (x *DeleteDevicesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[48]
+	mi := &file_device_v1_device_proto_msgTypes[29]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3557,7 +1665,7 @@ func (x *DeleteDevicesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteDevicesRequest.ProtoReflect.Descriptor instead.
 func (*DeleteDevicesRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{48}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{29}
 }
 
 func (x *DeleteDevicesRequest) GetOperationId() string {
@@ -3597,7 +1705,7 @@ type DeleteDevicesResponse struct {
 
 func (x *DeleteDevicesResponse) Reset() {
 	*x = DeleteDevicesResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[49]
+	mi := &file_device_v1_device_proto_msgTypes[30]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3609,7 +1717,7 @@ func (x *DeleteDevicesResponse) String() string {
 func (*DeleteDevicesResponse) ProtoMessage() {}
 
 func (x *DeleteDevicesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[49]
+	mi := &file_device_v1_device_proto_msgTypes[30]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3622,7 +1730,7 @@ func (x *DeleteDevicesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteDevicesResponse.ProtoReflect.Descriptor instead.
 func (*DeleteDevicesResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{49}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{30}
 }
 
 func (x *DeleteDevicesResponse) GetBatch() *BatchResult {
@@ -3645,7 +1753,7 @@ type ListDeviceGroupsRequest struct {
 
 func (x *ListDeviceGroupsRequest) Reset() {
 	*x = ListDeviceGroupsRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[50]
+	mi := &file_device_v1_device_proto_msgTypes[31]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3657,7 +1765,7 @@ func (x *ListDeviceGroupsRequest) String() string {
 func (*ListDeviceGroupsRequest) ProtoMessage() {}
 
 func (x *ListDeviceGroupsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[50]
+	mi := &file_device_v1_device_proto_msgTypes[31]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3670,7 +1778,7 @@ func (x *ListDeviceGroupsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDeviceGroupsRequest.ProtoReflect.Descriptor instead.
 func (*ListDeviceGroupsRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{50}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{31}
 }
 
 func (x *ListDeviceGroupsRequest) GetKeyword() string {
@@ -3720,7 +1828,7 @@ type ListDeviceGroupsResponse struct {
 
 func (x *ListDeviceGroupsResponse) Reset() {
 	*x = ListDeviceGroupsResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[51]
+	mi := &file_device_v1_device_proto_msgTypes[32]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3732,7 +1840,7 @@ func (x *ListDeviceGroupsResponse) String() string {
 func (*ListDeviceGroupsResponse) ProtoMessage() {}
 
 func (x *ListDeviceGroupsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[51]
+	mi := &file_device_v1_device_proto_msgTypes[32]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3745,7 +1853,7 @@ func (x *ListDeviceGroupsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListDeviceGroupsResponse.ProtoReflect.Descriptor instead.
 func (*ListDeviceGroupsResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{51}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{32}
 }
 
 func (x *ListDeviceGroupsResponse) GetItems() []*GroupRow {
@@ -3788,7 +1896,7 @@ type GetDeviceGroupRequest struct {
 
 func (x *GetDeviceGroupRequest) Reset() {
 	*x = GetDeviceGroupRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[52]
+	mi := &file_device_v1_device_proto_msgTypes[33]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3800,7 +1908,7 @@ func (x *GetDeviceGroupRequest) String() string {
 func (*GetDeviceGroupRequest) ProtoMessage() {}
 
 func (x *GetDeviceGroupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[52]
+	mi := &file_device_v1_device_proto_msgTypes[33]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3813,7 +1921,7 @@ func (x *GetDeviceGroupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDeviceGroupRequest.ProtoReflect.Descriptor instead.
 func (*GetDeviceGroupRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{52}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{33}
 }
 
 func (x *GetDeviceGroupRequest) GetGroupId() string {
@@ -3857,7 +1965,7 @@ type GetDeviceGroupResponse struct {
 
 func (x *GetDeviceGroupResponse) Reset() {
 	*x = GetDeviceGroupResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[53]
+	mi := &file_device_v1_device_proto_msgTypes[34]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3869,7 +1977,7 @@ func (x *GetDeviceGroupResponse) String() string {
 func (*GetDeviceGroupResponse) ProtoMessage() {}
 
 func (x *GetDeviceGroupResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[53]
+	mi := &file_device_v1_device_proto_msgTypes[34]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3882,7 +1990,7 @@ func (x *GetDeviceGroupResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDeviceGroupResponse.ProtoReflect.Descriptor instead.
 func (*GetDeviceGroupResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{53}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{34}
 }
 
 func (x *GetDeviceGroupResponse) GetGroup() *GroupRow {
@@ -3931,7 +2039,7 @@ type CreateDeviceGroupRequest struct {
 
 func (x *CreateDeviceGroupRequest) Reset() {
 	*x = CreateDeviceGroupRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[54]
+	mi := &file_device_v1_device_proto_msgTypes[35]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3943,7 +2051,7 @@ func (x *CreateDeviceGroupRequest) String() string {
 func (*CreateDeviceGroupRequest) ProtoMessage() {}
 
 func (x *CreateDeviceGroupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[54]
+	mi := &file_device_v1_device_proto_msgTypes[35]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3956,7 +2064,7 @@ func (x *CreateDeviceGroupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateDeviceGroupRequest.ProtoReflect.Descriptor instead.
 func (*CreateDeviceGroupRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{54}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{35}
 }
 
 func (x *CreateDeviceGroupRequest) GetOperationId() string {
@@ -3989,7 +2097,7 @@ type CreateDeviceGroupResponse struct {
 
 func (x *CreateDeviceGroupResponse) Reset() {
 	*x = CreateDeviceGroupResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[55]
+	mi := &file_device_v1_device_proto_msgTypes[36]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4001,7 +2109,7 @@ func (x *CreateDeviceGroupResponse) String() string {
 func (*CreateDeviceGroupResponse) ProtoMessage() {}
 
 func (x *CreateDeviceGroupResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[55]
+	mi := &file_device_v1_device_proto_msgTypes[36]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4014,7 +2122,7 @@ func (x *CreateDeviceGroupResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateDeviceGroupResponse.ProtoReflect.Descriptor instead.
 func (*CreateDeviceGroupResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{55}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{36}
 }
 
 func (x *CreateDeviceGroupResponse) GetReceipt() *Receipt {
@@ -4037,7 +2145,7 @@ type UpdateDeviceGroupRequest struct {
 
 func (x *UpdateDeviceGroupRequest) Reset() {
 	*x = UpdateDeviceGroupRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[56]
+	mi := &file_device_v1_device_proto_msgTypes[37]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4049,7 +2157,7 @@ func (x *UpdateDeviceGroupRequest) String() string {
 func (*UpdateDeviceGroupRequest) ProtoMessage() {}
 
 func (x *UpdateDeviceGroupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[56]
+	mi := &file_device_v1_device_proto_msgTypes[37]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4062,7 +2170,7 @@ func (x *UpdateDeviceGroupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateDeviceGroupRequest.ProtoReflect.Descriptor instead.
 func (*UpdateDeviceGroupRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{56}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{37}
 }
 
 func (x *UpdateDeviceGroupRequest) GetOperationId() string {
@@ -4110,7 +2218,7 @@ type UpdateDeviceGroupResponse struct {
 
 func (x *UpdateDeviceGroupResponse) Reset() {
 	*x = UpdateDeviceGroupResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[57]
+	mi := &file_device_v1_device_proto_msgTypes[38]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4122,7 +2230,7 @@ func (x *UpdateDeviceGroupResponse) String() string {
 func (*UpdateDeviceGroupResponse) ProtoMessage() {}
 
 func (x *UpdateDeviceGroupResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[57]
+	mi := &file_device_v1_device_proto_msgTypes[38]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4135,7 +2243,7 @@ func (x *UpdateDeviceGroupResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateDeviceGroupResponse.ProtoReflect.Descriptor instead.
 func (*UpdateDeviceGroupResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{57}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{38}
 }
 
 func (x *UpdateDeviceGroupResponse) GetReceipt() *Receipt {
@@ -4163,7 +2271,7 @@ type PreviewGroupDeletionRequest struct {
 
 func (x *PreviewGroupDeletionRequest) Reset() {
 	*x = PreviewGroupDeletionRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[58]
+	mi := &file_device_v1_device_proto_msgTypes[39]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4175,7 +2283,7 @@ func (x *PreviewGroupDeletionRequest) String() string {
 func (*PreviewGroupDeletionRequest) ProtoMessage() {}
 
 func (x *PreviewGroupDeletionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[58]
+	mi := &file_device_v1_device_proto_msgTypes[39]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4188,7 +2296,7 @@ func (x *PreviewGroupDeletionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewGroupDeletionRequest.ProtoReflect.Descriptor instead.
 func (*PreviewGroupDeletionRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{58}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{39}
 }
 
 func (x *PreviewGroupDeletionRequest) GetGroupId() string {
@@ -4221,7 +2329,7 @@ type PreviewGroupDeletionResponse struct {
 
 func (x *PreviewGroupDeletionResponse) Reset() {
 	*x = PreviewGroupDeletionResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[59]
+	mi := &file_device_v1_device_proto_msgTypes[40]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4233,7 +2341,7 @@ func (x *PreviewGroupDeletionResponse) String() string {
 func (*PreviewGroupDeletionResponse) ProtoMessage() {}
 
 func (x *PreviewGroupDeletionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[59]
+	mi := &file_device_v1_device_proto_msgTypes[40]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4246,7 +2354,7 @@ func (x *PreviewGroupDeletionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewGroupDeletionResponse.ProtoReflect.Descriptor instead.
 func (*PreviewGroupDeletionResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{59}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{40}
 }
 
 func (x *PreviewGroupDeletionResponse) GetPreview() *Preview {
@@ -4266,7 +2374,7 @@ type DeleteDeviceGroupRequest struct {
 
 func (x *DeleteDeviceGroupRequest) Reset() {
 	*x = DeleteDeviceGroupRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[60]
+	mi := &file_device_v1_device_proto_msgTypes[41]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4278,7 +2386,7 @@ func (x *DeleteDeviceGroupRequest) String() string {
 func (*DeleteDeviceGroupRequest) ProtoMessage() {}
 
 func (x *DeleteDeviceGroupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[60]
+	mi := &file_device_v1_device_proto_msgTypes[41]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4291,7 +2399,7 @@ func (x *DeleteDeviceGroupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteDeviceGroupRequest.ProtoReflect.Descriptor instead.
 func (*DeleteDeviceGroupRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{60}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{41}
 }
 
 func (x *DeleteDeviceGroupRequest) GetOperationId() string {
@@ -4317,7 +2425,7 @@ type DeleteDeviceGroupResponse struct {
 
 func (x *DeleteDeviceGroupResponse) Reset() {
 	*x = DeleteDeviceGroupResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[61]
+	mi := &file_device_v1_device_proto_msgTypes[42]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4329,7 +2437,7 @@ func (x *DeleteDeviceGroupResponse) String() string {
 func (*DeleteDeviceGroupResponse) ProtoMessage() {}
 
 func (x *DeleteDeviceGroupResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[61]
+	mi := &file_device_v1_device_proto_msgTypes[42]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4342,7 +2450,7 @@ func (x *DeleteDeviceGroupResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteDeviceGroupResponse.ProtoReflect.Descriptor instead.
 func (*DeleteDeviceGroupResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{61}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{42}
 }
 
 func (x *DeleteDeviceGroupResponse) GetReceipt() *Receipt {
@@ -4365,7 +2473,7 @@ type ListMembershipOptionsRequest struct {
 
 func (x *ListMembershipOptionsRequest) Reset() {
 	*x = ListMembershipOptionsRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[62]
+	mi := &file_device_v1_device_proto_msgTypes[43]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4377,7 +2485,7 @@ func (x *ListMembershipOptionsRequest) String() string {
 func (*ListMembershipOptionsRequest) ProtoMessage() {}
 
 func (x *ListMembershipOptionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[62]
+	mi := &file_device_v1_device_proto_msgTypes[43]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4390,7 +2498,7 @@ func (x *ListMembershipOptionsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMembershipOptionsRequest.ProtoReflect.Descriptor instead.
 func (*ListMembershipOptionsRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{62}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{43}
 }
 
 func (x *ListMembershipOptionsRequest) GetKeyword() string {
@@ -4441,7 +2549,7 @@ type ListMembershipOptionsResponse struct {
 
 func (x *ListMembershipOptionsResponse) Reset() {
 	*x = ListMembershipOptionsResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[63]
+	mi := &file_device_v1_device_proto_msgTypes[44]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4453,7 +2561,7 @@ func (x *ListMembershipOptionsResponse) String() string {
 func (*ListMembershipOptionsResponse) ProtoMessage() {}
 
 func (x *ListMembershipOptionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[63]
+	mi := &file_device_v1_device_proto_msgTypes[44]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4466,7 +2574,7 @@ func (x *ListMembershipOptionsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListMembershipOptionsResponse.ProtoReflect.Descriptor instead.
 func (*ListMembershipOptionsResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{63}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{44}
 }
 
 func (x *ListMembershipOptionsResponse) GetGroups() []*GroupLabel {
@@ -4515,7 +2623,7 @@ type PreviewMembershipRequest struct {
 
 func (x *PreviewMembershipRequest) Reset() {
 	*x = PreviewMembershipRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[64]
+	mi := &file_device_v1_device_proto_msgTypes[45]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4527,7 +2635,7 @@ func (x *PreviewMembershipRequest) String() string {
 func (*PreviewMembershipRequest) ProtoMessage() {}
 
 func (x *PreviewMembershipRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[64]
+	mi := &file_device_v1_device_proto_msgTypes[45]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4540,7 +2648,7 @@ func (x *PreviewMembershipRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewMembershipRequest.ProtoReflect.Descriptor instead.
 func (*PreviewMembershipRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{64}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{45}
 }
 
 func (x *PreviewMembershipRequest) GetGroupId() string {
@@ -4573,7 +2681,7 @@ type PreviewMembershipResponse struct {
 
 func (x *PreviewMembershipResponse) Reset() {
 	*x = PreviewMembershipResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[65]
+	mi := &file_device_v1_device_proto_msgTypes[46]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4585,7 +2693,7 @@ func (x *PreviewMembershipResponse) String() string {
 func (*PreviewMembershipResponse) ProtoMessage() {}
 
 func (x *PreviewMembershipResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[65]
+	mi := &file_device_v1_device_proto_msgTypes[46]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4598,7 +2706,7 @@ func (x *PreviewMembershipResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewMembershipResponse.ProtoReflect.Descriptor instead.
 func (*PreviewMembershipResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{65}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{46}
 }
 
 func (x *PreviewMembershipResponse) GetPreview() *BatchPreview {
@@ -4620,7 +2728,7 @@ type ChangeMembershipRequest struct {
 
 func (x *ChangeMembershipRequest) Reset() {
 	*x = ChangeMembershipRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[66]
+	mi := &file_device_v1_device_proto_msgTypes[47]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4632,7 +2740,7 @@ func (x *ChangeMembershipRequest) String() string {
 func (*ChangeMembershipRequest) ProtoMessage() {}
 
 func (x *ChangeMembershipRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[66]
+	mi := &file_device_v1_device_proto_msgTypes[47]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4645,7 +2753,7 @@ func (x *ChangeMembershipRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChangeMembershipRequest.ProtoReflect.Descriptor instead.
 func (*ChangeMembershipRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{66}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{47}
 }
 
 func (x *ChangeMembershipRequest) GetOperationId() string {
@@ -4685,7 +2793,7 @@ type ChangeMembershipResponse struct {
 
 func (x *ChangeMembershipResponse) Reset() {
 	*x = ChangeMembershipResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[67]
+	mi := &file_device_v1_device_proto_msgTypes[48]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4697,7 +2805,7 @@ func (x *ChangeMembershipResponse) String() string {
 func (*ChangeMembershipResponse) ProtoMessage() {}
 
 func (x *ChangeMembershipResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[67]
+	mi := &file_device_v1_device_proto_msgTypes[48]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4710,7 +2818,7 @@ func (x *ChangeMembershipResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ChangeMembershipResponse.ProtoReflect.Descriptor instead.
 func (*ChangeMembershipResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{67}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{48}
 }
 
 func (x *ChangeMembershipResponse) GetBatch() *BatchResult {
@@ -4731,7 +2839,7 @@ type ListVisibleDeviceGroupsRequest struct {
 
 func (x *ListVisibleDeviceGroupsRequest) Reset() {
 	*x = ListVisibleDeviceGroupsRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[68]
+	mi := &file_device_v1_device_proto_msgTypes[49]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4743,7 +2851,7 @@ func (x *ListVisibleDeviceGroupsRequest) String() string {
 func (*ListVisibleDeviceGroupsRequest) ProtoMessage() {}
 
 func (x *ListVisibleDeviceGroupsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[68]
+	mi := &file_device_v1_device_proto_msgTypes[49]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4756,7 +2864,7 @@ func (x *ListVisibleDeviceGroupsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListVisibleDeviceGroupsRequest.ProtoReflect.Descriptor instead.
 func (*ListVisibleDeviceGroupsRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{68}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{49}
 }
 
 func (x *ListVisibleDeviceGroupsRequest) GetKeyword() string {
@@ -4792,7 +2900,7 @@ type ListVisibleDeviceGroupsResponse struct {
 
 func (x *ListVisibleDeviceGroupsResponse) Reset() {
 	*x = ListVisibleDeviceGroupsResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[69]
+	mi := &file_device_v1_device_proto_msgTypes[50]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4804,7 +2912,7 @@ func (x *ListVisibleDeviceGroupsResponse) String() string {
 func (*ListVisibleDeviceGroupsResponse) ProtoMessage() {}
 
 func (x *ListVisibleDeviceGroupsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[69]
+	mi := &file_device_v1_device_proto_msgTypes[50]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4817,7 +2925,7 @@ func (x *ListVisibleDeviceGroupsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListVisibleDeviceGroupsResponse.ProtoReflect.Descriptor instead.
 func (*ListVisibleDeviceGroupsResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{69}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{50}
 }
 
 func (x *ListVisibleDeviceGroupsResponse) GetItems() []*GroupLabel {
@@ -4856,7 +2964,7 @@ type GetImportTemplateRequest struct {
 
 func (x *GetImportTemplateRequest) Reset() {
 	*x = GetImportTemplateRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[70]
+	mi := &file_device_v1_device_proto_msgTypes[51]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4868,7 +2976,7 @@ func (x *GetImportTemplateRequest) String() string {
 func (*GetImportTemplateRequest) ProtoMessage() {}
 
 func (x *GetImportTemplateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[70]
+	mi := &file_device_v1_device_proto_msgTypes[51]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4881,7 +2989,7 @@ func (x *GetImportTemplateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetImportTemplateRequest.ProtoReflect.Descriptor instead.
 func (*GetImportTemplateRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{70}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{51}
 }
 
 type GetImportTemplateResponse struct {
@@ -4893,7 +3001,7 @@ type GetImportTemplateResponse struct {
 
 func (x *GetImportTemplateResponse) Reset() {
 	*x = GetImportTemplateResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[71]
+	mi := &file_device_v1_device_proto_msgTypes[52]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4905,7 +3013,7 @@ func (x *GetImportTemplateResponse) String() string {
 func (*GetImportTemplateResponse) ProtoMessage() {}
 
 func (x *GetImportTemplateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[71]
+	mi := &file_device_v1_device_proto_msgTypes[52]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4918,7 +3026,7 @@ func (x *GetImportTemplateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetImportTemplateResponse.ProtoReflect.Descriptor instead.
 func (*GetImportTemplateResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{71}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{52}
 }
 
 func (x *GetImportTemplateResponse) GetWorkbook() *Workbook {
@@ -4938,7 +3046,7 @@ type PreviewImportRequest struct {
 
 func (x *PreviewImportRequest) Reset() {
 	*x = PreviewImportRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[72]
+	mi := &file_device_v1_device_proto_msgTypes[53]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4950,7 +3058,7 @@ func (x *PreviewImportRequest) String() string {
 func (*PreviewImportRequest) ProtoMessage() {}
 
 func (x *PreviewImportRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[72]
+	mi := &file_device_v1_device_proto_msgTypes[53]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4963,7 +3071,7 @@ func (x *PreviewImportRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewImportRequest.ProtoReflect.Descriptor instead.
 func (*PreviewImportRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{72}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{53}
 }
 
 func (x *PreviewImportRequest) GetFileName() string {
@@ -4989,7 +3097,7 @@ type PreviewImportResponse struct {
 
 func (x *PreviewImportResponse) Reset() {
 	*x = PreviewImportResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[73]
+	mi := &file_device_v1_device_proto_msgTypes[54]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5001,7 +3109,7 @@ func (x *PreviewImportResponse) String() string {
 func (*PreviewImportResponse) ProtoMessage() {}
 
 func (x *PreviewImportResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[73]
+	mi := &file_device_v1_device_proto_msgTypes[54]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5014,7 +3122,7 @@ func (x *PreviewImportResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewImportResponse.ProtoReflect.Descriptor instead.
 func (*PreviewImportResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{73}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{54}
 }
 
 func (x *PreviewImportResponse) GetPreview() *BatchPreview {
@@ -5036,7 +3144,7 @@ type ListImportRowsRequest struct {
 
 func (x *ListImportRowsRequest) Reset() {
 	*x = ListImportRowsRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[74]
+	mi := &file_device_v1_device_proto_msgTypes[55]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5048,7 +3156,7 @@ func (x *ListImportRowsRequest) String() string {
 func (*ListImportRowsRequest) ProtoMessage() {}
 
 func (x *ListImportRowsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[74]
+	mi := &file_device_v1_device_proto_msgTypes[55]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5061,7 +3169,7 @@ func (x *ListImportRowsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListImportRowsRequest.ProtoReflect.Descriptor instead.
 func (*ListImportRowsRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{74}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{55}
 }
 
 func (x *ListImportRowsRequest) GetBatchId() string {
@@ -5104,7 +3212,7 @@ type ListImportRowsResponse struct {
 
 func (x *ListImportRowsResponse) Reset() {
 	*x = ListImportRowsResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[75]
+	mi := &file_device_v1_device_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5116,7 +3224,7 @@ func (x *ListImportRowsResponse) String() string {
 func (*ListImportRowsResponse) ProtoMessage() {}
 
 func (x *ListImportRowsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[75]
+	mi := &file_device_v1_device_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5129,7 +3237,7 @@ func (x *ListImportRowsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListImportRowsResponse.ProtoReflect.Descriptor instead.
 func (*ListImportRowsResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{75}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *ListImportRowsResponse) GetItems() []*ItemResult {
@@ -5173,7 +3281,7 @@ type ImportDevicesRequest struct {
 
 func (x *ImportDevicesRequest) Reset() {
 	*x = ImportDevicesRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[76]
+	mi := &file_device_v1_device_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5185,7 +3293,7 @@ func (x *ImportDevicesRequest) String() string {
 func (*ImportDevicesRequest) ProtoMessage() {}
 
 func (x *ImportDevicesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[76]
+	mi := &file_device_v1_device_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5198,7 +3306,7 @@ func (x *ImportDevicesRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ImportDevicesRequest.ProtoReflect.Descriptor instead.
 func (*ImportDevicesRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{76}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *ImportDevicesRequest) GetOperationId() string {
@@ -5245,7 +3353,7 @@ type ImportDevicesResponse struct {
 
 func (x *ImportDevicesResponse) Reset() {
 	*x = ImportDevicesResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[77]
+	mi := &file_device_v1_device_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5257,7 +3365,7 @@ func (x *ImportDevicesResponse) String() string {
 func (*ImportDevicesResponse) ProtoMessage() {}
 
 func (x *ImportDevicesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[77]
+	mi := &file_device_v1_device_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5270,7 +3378,7 @@ func (x *ImportDevicesResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ImportDevicesResponse.ProtoReflect.Descriptor instead.
 func (*ImportDevicesResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{77}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *ImportDevicesResponse) GetBatch() *BatchResult {
@@ -5292,7 +3400,7 @@ type GetImportResultRequest struct {
 
 func (x *GetImportResultRequest) Reset() {
 	*x = GetImportResultRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[78]
+	mi := &file_device_v1_device_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5304,7 +3412,7 @@ func (x *GetImportResultRequest) String() string {
 func (*GetImportResultRequest) ProtoMessage() {}
 
 func (x *GetImportResultRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[78]
+	mi := &file_device_v1_device_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5317,7 +3425,7 @@ func (x *GetImportResultRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetImportResultRequest.ProtoReflect.Descriptor instead.
 func (*GetImportResultRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{78}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *GetImportResultRequest) GetBatchId() string {
@@ -5357,7 +3465,7 @@ type GetImportResultResponse struct {
 
 func (x *GetImportResultResponse) Reset() {
 	*x = GetImportResultResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[79]
+	mi := &file_device_v1_device_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5369,7 +3477,7 @@ func (x *GetImportResultResponse) String() string {
 func (*GetImportResultResponse) ProtoMessage() {}
 
 func (x *GetImportResultResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[79]
+	mi := &file_device_v1_device_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5382,7 +3490,7 @@ func (x *GetImportResultResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetImportResultResponse.ProtoReflect.Descriptor instead.
 func (*GetImportResultResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{79}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *GetImportResultResponse) GetBatch() *BatchResult {
@@ -5401,7 +3509,7 @@ type GetImportFailuresRequest struct {
 
 func (x *GetImportFailuresRequest) Reset() {
 	*x = GetImportFailuresRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[80]
+	mi := &file_device_v1_device_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5413,7 +3521,7 @@ func (x *GetImportFailuresRequest) String() string {
 func (*GetImportFailuresRequest) ProtoMessage() {}
 
 func (x *GetImportFailuresRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[80]
+	mi := &file_device_v1_device_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5426,7 +3534,7 @@ func (x *GetImportFailuresRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetImportFailuresRequest.ProtoReflect.Descriptor instead.
 func (*GetImportFailuresRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{80}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *GetImportFailuresRequest) GetBatchId() string {
@@ -5445,7 +3553,7 @@ type GetImportFailuresResponse struct {
 
 func (x *GetImportFailuresResponse) Reset() {
 	*x = GetImportFailuresResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[81]
+	mi := &file_device_v1_device_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5457,7 +3565,7 @@ func (x *GetImportFailuresResponse) String() string {
 func (*GetImportFailuresResponse) ProtoMessage() {}
 
 func (x *GetImportFailuresResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[81]
+	mi := &file_device_v1_device_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5470,7 +3578,7 @@ func (x *GetImportFailuresResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetImportFailuresResponse.ProtoReflect.Descriptor instead.
 func (*GetImportFailuresResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{81}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *GetImportFailuresResponse) GetWorkbook() *Workbook {
@@ -5493,7 +3601,7 @@ type PreviewExportRequest struct {
 
 func (x *PreviewExportRequest) Reset() {
 	*x = PreviewExportRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[82]
+	mi := &file_device_v1_device_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5505,7 +3613,7 @@ func (x *PreviewExportRequest) String() string {
 func (*PreviewExportRequest) ProtoMessage() {}
 
 func (x *PreviewExportRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[82]
+	mi := &file_device_v1_device_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5518,7 +3626,7 @@ func (x *PreviewExportRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewExportRequest.ProtoReflect.Descriptor instead.
 func (*PreviewExportRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{82}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *PreviewExportRequest) GetSource() isPreviewExportRequest_Source {
@@ -5573,7 +3681,7 @@ type PreviewExportResponse struct {
 
 func (x *PreviewExportResponse) Reset() {
 	*x = PreviewExportResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[83]
+	mi := &file_device_v1_device_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5585,7 +3693,7 @@ func (x *PreviewExportResponse) String() string {
 func (*PreviewExportResponse) ProtoMessage() {}
 
 func (x *PreviewExportResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[83]
+	mi := &file_device_v1_device_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5598,7 +3706,7 @@ func (x *PreviewExportResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use PreviewExportResponse.ProtoReflect.Descriptor instead.
 func (*PreviewExportResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{83}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *PreviewExportResponse) GetPreview() *Preview {
@@ -5633,7 +3741,7 @@ type StartExportRequest struct {
 
 func (x *StartExportRequest) Reset() {
 	*x = StartExportRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[84]
+	mi := &file_device_v1_device_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5645,7 +3753,7 @@ func (x *StartExportRequest) String() string {
 func (*StartExportRequest) ProtoMessage() {}
 
 func (x *StartExportRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[84]
+	mi := &file_device_v1_device_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5658,7 +3766,7 @@ func (x *StartExportRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartExportRequest.ProtoReflect.Descriptor instead.
 func (*StartExportRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{84}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *StartExportRequest) GetOperationId() string {
@@ -5691,7 +3799,7 @@ type StartExportResponse struct {
 
 func (x *StartExportResponse) Reset() {
 	*x = StartExportResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[85]
+	mi := &file_device_v1_device_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5703,7 +3811,7 @@ func (x *StartExportResponse) String() string {
 func (*StartExportResponse) ProtoMessage() {}
 
 func (x *StartExportResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[85]
+	mi := &file_device_v1_device_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5716,7 +3824,7 @@ func (x *StartExportResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StartExportResponse.ProtoReflect.Descriptor instead.
 func (*StartExportResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{85}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *StartExportResponse) GetJob() *ExportJob {
@@ -5736,7 +3844,7 @@ type GetExportStatusRequest struct {
 
 func (x *GetExportStatusRequest) Reset() {
 	*x = GetExportStatusRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[86]
+	mi := &file_device_v1_device_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5748,7 +3856,7 @@ func (x *GetExportStatusRequest) String() string {
 func (*GetExportStatusRequest) ProtoMessage() {}
 
 func (x *GetExportStatusRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[86]
+	mi := &file_device_v1_device_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5761,7 +3869,7 @@ func (x *GetExportStatusRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetExportStatusRequest.ProtoReflect.Descriptor instead.
 func (*GetExportStatusRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{86}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *GetExportStatusRequest) GetExportId() string {
@@ -5787,7 +3895,7 @@ type GetExportStatusResponse struct {
 
 func (x *GetExportStatusResponse) Reset() {
 	*x = GetExportStatusResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[87]
+	mi := &file_device_v1_device_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5799,7 +3907,7 @@ func (x *GetExportStatusResponse) String() string {
 func (*GetExportStatusResponse) ProtoMessage() {}
 
 func (x *GetExportStatusResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[87]
+	mi := &file_device_v1_device_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5812,7 +3920,7 @@ func (x *GetExportStatusResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetExportStatusResponse.ProtoReflect.Descriptor instead.
 func (*GetExportStatusResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{87}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *GetExportStatusResponse) GetJob() *ExportJob {
@@ -5832,7 +3940,7 @@ type DownloadExportPartRequest struct {
 
 func (x *DownloadExportPartRequest) Reset() {
 	*x = DownloadExportPartRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[88]
+	mi := &file_device_v1_device_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5844,7 +3952,7 @@ func (x *DownloadExportPartRequest) String() string {
 func (*DownloadExportPartRequest) ProtoMessage() {}
 
 func (x *DownloadExportPartRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[88]
+	mi := &file_device_v1_device_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5857,7 +3965,7 @@ func (x *DownloadExportPartRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DownloadExportPartRequest.ProtoReflect.Descriptor instead.
 func (*DownloadExportPartRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{88}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *DownloadExportPartRequest) GetExportId() string {
@@ -5887,7 +3995,7 @@ type DownloadExportPartResponse struct {
 
 func (x *DownloadExportPartResponse) Reset() {
 	*x = DownloadExportPartResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[89]
+	mi := &file_device_v1_device_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5899,7 +4007,7 @@ func (x *DownloadExportPartResponse) String() string {
 func (*DownloadExportPartResponse) ProtoMessage() {}
 
 func (x *DownloadExportPartResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[89]
+	mi := &file_device_v1_device_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5912,7 +4020,7 @@ func (x *DownloadExportPartResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DownloadExportPartResponse.ProtoReflect.Descriptor instead.
 func (*DownloadExportPartResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{89}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *DownloadExportPartResponse) GetExportId() string {
@@ -5960,7 +4068,7 @@ type CancelExportRequest struct {
 
 func (x *CancelExportRequest) Reset() {
 	*x = CancelExportRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[90]
+	mi := &file_device_v1_device_proto_msgTypes[71]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -5972,7 +4080,7 @@ func (x *CancelExportRequest) String() string {
 func (*CancelExportRequest) ProtoMessage() {}
 
 func (x *CancelExportRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[90]
+	mi := &file_device_v1_device_proto_msgTypes[71]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -5985,7 +4093,7 @@ func (x *CancelExportRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelExportRequest.ProtoReflect.Descriptor instead.
 func (*CancelExportRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{90}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{71}
 }
 
 func (x *CancelExportRequest) GetExportId() string {
@@ -6011,7 +4119,7 @@ type CancelExportResponse struct {
 
 func (x *CancelExportResponse) Reset() {
 	*x = CancelExportResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[91]
+	mi := &file_device_v1_device_proto_msgTypes[72]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6023,7 +4131,7 @@ func (x *CancelExportResponse) String() string {
 func (*CancelExportResponse) ProtoMessage() {}
 
 func (x *CancelExportResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[91]
+	mi := &file_device_v1_device_proto_msgTypes[72]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6036,7 +4144,7 @@ func (x *CancelExportResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CancelExportResponse.ProtoReflect.Descriptor instead.
 func (*CancelExportResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{91}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{72}
 }
 
 func (x *CancelExportResponse) GetReceipt() *Receipt {
@@ -6058,7 +4166,7 @@ type GetMembershipResultRequest struct {
 
 func (x *GetMembershipResultRequest) Reset() {
 	*x = GetMembershipResultRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[92]
+	mi := &file_device_v1_device_proto_msgTypes[73]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6070,7 +4178,7 @@ func (x *GetMembershipResultRequest) String() string {
 func (*GetMembershipResultRequest) ProtoMessage() {}
 
 func (x *GetMembershipResultRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[92]
+	mi := &file_device_v1_device_proto_msgTypes[73]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6083,7 +4191,7 @@ func (x *GetMembershipResultRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMembershipResultRequest.ProtoReflect.Descriptor instead.
 func (*GetMembershipResultRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{92}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{73}
 }
 
 func (x *GetMembershipResultRequest) GetBatchId() string {
@@ -6123,7 +4231,7 @@ type GetMembershipResultResponse struct {
 
 func (x *GetMembershipResultResponse) Reset() {
 	*x = GetMembershipResultResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[93]
+	mi := &file_device_v1_device_proto_msgTypes[74]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6135,7 +4243,7 @@ func (x *GetMembershipResultResponse) String() string {
 func (*GetMembershipResultResponse) ProtoMessage() {}
 
 func (x *GetMembershipResultResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[93]
+	mi := &file_device_v1_device_proto_msgTypes[74]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6148,7 +4256,7 @@ func (x *GetMembershipResultResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetMembershipResultResponse.ProtoReflect.Descriptor instead.
 func (*GetMembershipResultResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{93}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{74}
 }
 
 func (x *GetMembershipResultResponse) GetBatch() *BatchResult {
@@ -6170,7 +4278,7 @@ type GetDeviceOperationRequest struct {
 
 func (x *GetDeviceOperationRequest) Reset() {
 	*x = GetDeviceOperationRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[94]
+	mi := &file_device_v1_device_proto_msgTypes[75]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6182,7 +4290,7 @@ func (x *GetDeviceOperationRequest) String() string {
 func (*GetDeviceOperationRequest) ProtoMessage() {}
 
 func (x *GetDeviceOperationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[94]
+	mi := &file_device_v1_device_proto_msgTypes[75]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6195,7 +4303,7 @@ func (x *GetDeviceOperationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDeviceOperationRequest.ProtoReflect.Descriptor instead.
 func (*GetDeviceOperationRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{94}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{75}
 }
 
 func (x *GetDeviceOperationRequest) GetOperationId() string {
@@ -6236,7 +4344,7 @@ type GetDeviceOperationResponse struct {
 
 func (x *GetDeviceOperationResponse) Reset() {
 	*x = GetDeviceOperationResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[95]
+	mi := &file_device_v1_device_proto_msgTypes[76]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6248,7 +4356,7 @@ func (x *GetDeviceOperationResponse) String() string {
 func (*GetDeviceOperationResponse) ProtoMessage() {}
 
 func (x *GetDeviceOperationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[95]
+	mi := &file_device_v1_device_proto_msgTypes[76]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6261,7 +4369,7 @@ func (x *GetDeviceOperationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetDeviceOperationResponse.ProtoReflect.Descriptor instead.
 func (*GetDeviceOperationResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{95}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{76}
 }
 
 func (x *GetDeviceOperationResponse) GetReceipt() *Receipt {
@@ -6287,7 +4395,7 @@ type GetGroupOperationRequest struct {
 
 func (x *GetGroupOperationRequest) Reset() {
 	*x = GetGroupOperationRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[96]
+	mi := &file_device_v1_device_proto_msgTypes[77]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6299,7 +4407,7 @@ func (x *GetGroupOperationRequest) String() string {
 func (*GetGroupOperationRequest) ProtoMessage() {}
 
 func (x *GetGroupOperationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[96]
+	mi := &file_device_v1_device_proto_msgTypes[77]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6312,7 +4420,7 @@ func (x *GetGroupOperationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetGroupOperationRequest.ProtoReflect.Descriptor instead.
 func (*GetGroupOperationRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{96}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{77}
 }
 
 func (x *GetGroupOperationRequest) GetOperationId() string {
@@ -6331,7 +4439,7 @@ type GetGroupOperationResponse struct {
 
 func (x *GetGroupOperationResponse) Reset() {
 	*x = GetGroupOperationResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[97]
+	mi := &file_device_v1_device_proto_msgTypes[78]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6343,7 +4451,7 @@ func (x *GetGroupOperationResponse) String() string {
 func (*GetGroupOperationResponse) ProtoMessage() {}
 
 func (x *GetGroupOperationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[97]
+	mi := &file_device_v1_device_proto_msgTypes[78]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6356,7 +4464,7 @@ func (x *GetGroupOperationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetGroupOperationResponse.ProtoReflect.Descriptor instead.
 func (*GetGroupOperationResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{97}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{78}
 }
 
 func (x *GetGroupOperationResponse) GetReceipt() *Receipt {
@@ -6375,7 +4483,7 @@ type GetGroupCreationRequest struct {
 
 func (x *GetGroupCreationRequest) Reset() {
 	*x = GetGroupCreationRequest{}
-	mi := &file_device_v1_device_proto_msgTypes[98]
+	mi := &file_device_v1_device_proto_msgTypes[79]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6387,7 +4495,7 @@ func (x *GetGroupCreationRequest) String() string {
 func (*GetGroupCreationRequest) ProtoMessage() {}
 
 func (x *GetGroupCreationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[98]
+	mi := &file_device_v1_device_proto_msgTypes[79]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6400,7 +4508,7 @@ func (x *GetGroupCreationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetGroupCreationRequest.ProtoReflect.Descriptor instead.
 func (*GetGroupCreationRequest) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{98}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{79}
 }
 
 func (x *GetGroupCreationRequest) GetOperationId() string {
@@ -6419,7 +4527,7 @@ type GetGroupCreationResponse struct {
 
 func (x *GetGroupCreationResponse) Reset() {
 	*x = GetGroupCreationResponse{}
-	mi := &file_device_v1_device_proto_msgTypes[99]
+	mi := &file_device_v1_device_proto_msgTypes[80]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -6431,7 +4539,7 @@ func (x *GetGroupCreationResponse) String() string {
 func (*GetGroupCreationResponse) ProtoMessage() {}
 
 func (x *GetGroupCreationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_device_v1_device_proto_msgTypes[99]
+	mi := &file_device_v1_device_proto_msgTypes[80]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -6444,7 +4552,7 @@ func (x *GetGroupCreationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetGroupCreationResponse.ProtoReflect.Descriptor instead.
 func (*GetGroupCreationResponse) Descriptor() ([]byte, []int) {
-	return file_device_v1_device_proto_rawDescGZIP(), []int{99}
+	return file_device_v1_device_proto_rawDescGZIP(), []int{80}
 }
 
 func (x *GetGroupCreationResponse) GetReceipt() *Receipt {
@@ -6454,282 +4562,2209 @@ func (x *GetGroupCreationResponse) GetReceipt() *Receipt {
 	return nil
 }
 
+type GetLinkedModelRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	DeviceId      string                 `protobuf:"bytes,1,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetLinkedModelRequest) Reset() {
+	*x = GetLinkedModelRequest{}
+	mi := &file_device_v1_device_proto_msgTypes[81]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetLinkedModelRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetLinkedModelRequest) ProtoMessage() {}
+
+func (x *GetLinkedModelRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_device_v1_device_proto_msgTypes[81]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetLinkedModelRequest.ProtoReflect.Descriptor instead.
+func (*GetLinkedModelRequest) Descriptor() ([]byte, []int) {
+	return file_device_v1_device_proto_rawDescGZIP(), []int{81}
+}
+
+func (x *GetLinkedModelRequest) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
+type GetLinkedModelResponse struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	ModelSummary   *ModelSummary          `protobuf:"bytes,1,opt,name=model_summary,json=modelSummary,proto3" json:"model_summary,omitempty"`
+	EffectiveType  *EffectiveType         `protobuf:"bytes,2,opt,name=effective_type,json=effectiveType,proto3" json:"effective_type,omitempty"`
+	AllowedActions []string               `protobuf:"bytes,3,rep,name=allowed_actions,json=allowedActions,proto3" json:"allowed_actions,omitempty"`
+	DeviceId       string                 `protobuf:"bytes,4,opt,name=device_id,json=deviceId,proto3" json:"device_id,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *GetLinkedModelResponse) Reset() {
+	*x = GetLinkedModelResponse{}
+	mi := &file_device_v1_device_proto_msgTypes[82]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetLinkedModelResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetLinkedModelResponse) ProtoMessage() {}
+
+func (x *GetLinkedModelResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_device_v1_device_proto_msgTypes[82]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetLinkedModelResponse.ProtoReflect.Descriptor instead.
+func (*GetLinkedModelResponse) Descriptor() ([]byte, []int) {
+	return file_device_v1_device_proto_rawDescGZIP(), []int{82}
+}
+
+func (x *GetLinkedModelResponse) GetModelSummary() *ModelSummary {
+	if x != nil {
+		return x.ModelSummary
+	}
+	return nil
+}
+
+func (x *GetLinkedModelResponse) GetEffectiveType() *EffectiveType {
+	if x != nil {
+		return x.EffectiveType
+	}
+	return nil
+}
+
+func (x *GetLinkedModelResponse) GetAllowedActions() []string {
+	if x != nil {
+		return x.AllowedActions
+	}
+	return nil
+}
+
+func (x *GetLinkedModelResponse) GetDeviceId() string {
+	if x != nil {
+		return x.DeviceId
+	}
+	return ""
+}
+
+type CatalogOption struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	EffectiveType *EffectiveType         `protobuf:"bytes,1,opt,name=effective_type,json=effectiveType,proto3" json:"effective_type,omitempty"`
+	ModelSummary  *ModelSummary          `protobuf:"bytes,2,opt,name=model_summary,json=modelSummary,proto3,oneof" json:"model_summary,omitempty"`
+	TypeTarget    *TypeTarget            `protobuf:"bytes,3,opt,name=type_target,json=typeTarget,proto3,oneof" json:"type_target,omitempty"`
+	ModelTarget   *ModelTarget           `protobuf:"bytes,4,opt,name=model_target,json=modelTarget,proto3,oneof" json:"model_target,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CatalogOption) Reset() {
+	*x = CatalogOption{}
+	mi := &file_device_v1_device_proto_msgTypes[83]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CatalogOption) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CatalogOption) ProtoMessage() {}
+
+func (x *CatalogOption) ProtoReflect() protoreflect.Message {
+	mi := &file_device_v1_device_proto_msgTypes[83]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CatalogOption.ProtoReflect.Descriptor instead.
+func (*CatalogOption) Descriptor() ([]byte, []int) {
+	return file_device_v1_device_proto_rawDescGZIP(), []int{83}
+}
+
+func (x *CatalogOption) GetEffectiveType() *EffectiveType {
+	if x != nil {
+		return x.EffectiveType
+	}
+	return nil
+}
+
+func (x *CatalogOption) GetModelSummary() *ModelSummary {
+	if x != nil {
+		return x.ModelSummary
+	}
+	return nil
+}
+
+func (x *CatalogOption) GetTypeTarget() *TypeTarget {
+	if x != nil {
+		return x.TypeTarget
+	}
+	return nil
+}
+
+func (x *CatalogOption) GetModelTarget() *ModelTarget {
+	if x != nil {
+		return x.ModelTarget
+	}
+	return nil
+}
+
+type ListVisibleCatalogFiltersRequest struct {
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	Keyword   *string                `protobuf:"bytes,1,opt,name=keyword,proto3,oneof" json:"keyword,omitempty"`
+	PathQuery *string                `protobuf:"bytes,2,opt,name=path_query,json=pathQuery,proto3,oneof" json:"path_query,omitempty"`
+	Page      *int32                 `protobuf:"varint,3,opt,name=page,proto3,oneof" json:"page,omitempty"`
+	PageSize  *int32                 `protobuf:"varint,4,opt,name=page_size,json=pageSize,proto3,oneof" json:"page_size,omitempty"`
+	ParentId  *string                `protobuf:"bytes,5,opt,name=parent_id,json=parentId,proto3,oneof" json:"parent_id,omitempty"`
+	// Only direct children of the parent (roots if absent), from authorized candidate paths.
+	BrowseChildren *bool      `protobuf:"varint,7,opt,name=browse_children,json=browseChildren,proto3,oneof" json:"browse_children,omitempty"`
+	Kind           ChoiceKind `protobuf:"varint,6,opt,name=kind,proto3,enum=device.v1.ChoiceKind" json:"kind,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *ListVisibleCatalogFiltersRequest) Reset() {
+	*x = ListVisibleCatalogFiltersRequest{}
+	mi := &file_device_v1_device_proto_msgTypes[84]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListVisibleCatalogFiltersRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListVisibleCatalogFiltersRequest) ProtoMessage() {}
+
+func (x *ListVisibleCatalogFiltersRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_device_v1_device_proto_msgTypes[84]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListVisibleCatalogFiltersRequest.ProtoReflect.Descriptor instead.
+func (*ListVisibleCatalogFiltersRequest) Descriptor() ([]byte, []int) {
+	return file_device_v1_device_proto_rawDescGZIP(), []int{84}
+}
+
+func (x *ListVisibleCatalogFiltersRequest) GetKeyword() string {
+	if x != nil && x.Keyword != nil {
+		return *x.Keyword
+	}
+	return ""
+}
+
+func (x *ListVisibleCatalogFiltersRequest) GetPathQuery() string {
+	if x != nil && x.PathQuery != nil {
+		return *x.PathQuery
+	}
+	return ""
+}
+
+func (x *ListVisibleCatalogFiltersRequest) GetPage() int32 {
+	if x != nil && x.Page != nil {
+		return *x.Page
+	}
+	return 0
+}
+
+func (x *ListVisibleCatalogFiltersRequest) GetPageSize() int32 {
+	if x != nil && x.PageSize != nil {
+		return *x.PageSize
+	}
+	return 0
+}
+
+func (x *ListVisibleCatalogFiltersRequest) GetParentId() string {
+	if x != nil && x.ParentId != nil {
+		return *x.ParentId
+	}
+	return ""
+}
+
+func (x *ListVisibleCatalogFiltersRequest) GetBrowseChildren() bool {
+	if x != nil && x.BrowseChildren != nil {
+		return *x.BrowseChildren
+	}
+	return false
+}
+
+func (x *ListVisibleCatalogFiltersRequest) GetKind() ChoiceKind {
+	if x != nil {
+		return x.Kind
+	}
+	return ChoiceKind_CHOICE_KIND_UNSPECIFIED
+}
+
+type ListVisibleCatalogFiltersResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Items         []*CatalogOption       `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	Total         int64                  `protobuf:"varint,2,opt,name=total,proto3" json:"total,omitempty"`
+	Page          int32                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,4,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListVisibleCatalogFiltersResponse) Reset() {
+	*x = ListVisibleCatalogFiltersResponse{}
+	mi := &file_device_v1_device_proto_msgTypes[85]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListVisibleCatalogFiltersResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListVisibleCatalogFiltersResponse) ProtoMessage() {}
+
+func (x *ListVisibleCatalogFiltersResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_device_v1_device_proto_msgTypes[85]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListVisibleCatalogFiltersResponse.ProtoReflect.Descriptor instead.
+func (*ListVisibleCatalogFiltersResponse) Descriptor() ([]byte, []int) {
+	return file_device_v1_device_proto_rawDescGZIP(), []int{85}
+}
+
+func (x *ListVisibleCatalogFiltersResponse) GetItems() []*CatalogOption {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+func (x *ListVisibleCatalogFiltersResponse) GetTotal() int64 {
+	if x != nil {
+		return x.Total
+	}
+	return 0
+}
+
+func (x *ListVisibleCatalogFiltersResponse) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ListVisibleCatalogFiltersResponse) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+type ListRegistrationOptionsRequest struct {
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	Keyword   *string                `protobuf:"bytes,1,opt,name=keyword,proto3,oneof" json:"keyword,omitempty"`
+	PathQuery *string                `protobuf:"bytes,2,opt,name=path_query,json=pathQuery,proto3,oneof" json:"path_query,omitempty"`
+	Page      *int32                 `protobuf:"varint,3,opt,name=page,proto3,oneof" json:"page,omitempty"`
+	PageSize  *int32                 `protobuf:"varint,4,opt,name=page_size,json=pageSize,proto3,oneof" json:"page_size,omitempty"`
+	ParentId  *string                `protobuf:"bytes,5,opt,name=parent_id,json=parentId,proto3,oneof" json:"parent_id,omitempty"`
+	// Only direct children of the parent (roots if absent), from authorized candidate paths.
+	BrowseChildren *bool      `protobuf:"varint,7,opt,name=browse_children,json=browseChildren,proto3,oneof" json:"browse_children,omitempty"`
+	Kind           ChoiceKind `protobuf:"varint,6,opt,name=kind,proto3,enum=device.v1.ChoiceKind" json:"kind,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *ListRegistrationOptionsRequest) Reset() {
+	*x = ListRegistrationOptionsRequest{}
+	mi := &file_device_v1_device_proto_msgTypes[86]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListRegistrationOptionsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListRegistrationOptionsRequest) ProtoMessage() {}
+
+func (x *ListRegistrationOptionsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_device_v1_device_proto_msgTypes[86]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListRegistrationOptionsRequest.ProtoReflect.Descriptor instead.
+func (*ListRegistrationOptionsRequest) Descriptor() ([]byte, []int) {
+	return file_device_v1_device_proto_rawDescGZIP(), []int{86}
+}
+
+func (x *ListRegistrationOptionsRequest) GetKeyword() string {
+	if x != nil && x.Keyword != nil {
+		return *x.Keyword
+	}
+	return ""
+}
+
+func (x *ListRegistrationOptionsRequest) GetPathQuery() string {
+	if x != nil && x.PathQuery != nil {
+		return *x.PathQuery
+	}
+	return ""
+}
+
+func (x *ListRegistrationOptionsRequest) GetPage() int32 {
+	if x != nil && x.Page != nil {
+		return *x.Page
+	}
+	return 0
+}
+
+func (x *ListRegistrationOptionsRequest) GetPageSize() int32 {
+	if x != nil && x.PageSize != nil {
+		return *x.PageSize
+	}
+	return 0
+}
+
+func (x *ListRegistrationOptionsRequest) GetParentId() string {
+	if x != nil && x.ParentId != nil {
+		return *x.ParentId
+	}
+	return ""
+}
+
+func (x *ListRegistrationOptionsRequest) GetBrowseChildren() bool {
+	if x != nil && x.BrowseChildren != nil {
+		return *x.BrowseChildren
+	}
+	return false
+}
+
+func (x *ListRegistrationOptionsRequest) GetKind() ChoiceKind {
+	if x != nil {
+		return x.Kind
+	}
+	return ChoiceKind_CHOICE_KIND_UNSPECIFIED
+}
+
+type ListRegistrationOptionsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Items         []*CatalogOption       `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	Total         int64                  `protobuf:"varint,2,opt,name=total,proto3" json:"total,omitempty"`
+	Page          int32                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,4,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListRegistrationOptionsResponse) Reset() {
+	*x = ListRegistrationOptionsResponse{}
+	mi := &file_device_v1_device_proto_msgTypes[87]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListRegistrationOptionsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListRegistrationOptionsResponse) ProtoMessage() {}
+
+func (x *ListRegistrationOptionsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_device_v1_device_proto_msgTypes[87]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListRegistrationOptionsResponse.ProtoReflect.Descriptor instead.
+func (*ListRegistrationOptionsResponse) Descriptor() ([]byte, []int) {
+	return file_device_v1_device_proto_rawDescGZIP(), []int{87}
+}
+
+func (x *ListRegistrationOptionsResponse) GetItems() []*CatalogOption {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+func (x *ListRegistrationOptionsResponse) GetTotal() int64 {
+	if x != nil {
+		return x.Total
+	}
+	return 0
+}
+
+func (x *ListRegistrationOptionsResponse) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ListRegistrationOptionsResponse) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+type ListDirectTypeOptionsRequest struct {
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	Keyword   *string                `protobuf:"bytes,1,opt,name=keyword,proto3,oneof" json:"keyword,omitempty"`
+	PathQuery *string                `protobuf:"bytes,2,opt,name=path_query,json=pathQuery,proto3,oneof" json:"path_query,omitempty"`
+	Page      *int32                 `protobuf:"varint,3,opt,name=page,proto3,oneof" json:"page,omitempty"`
+	PageSize  *int32                 `protobuf:"varint,4,opt,name=page_size,json=pageSize,proto3,oneof" json:"page_size,omitempty"`
+	ParentId  *string                `protobuf:"bytes,5,opt,name=parent_id,json=parentId,proto3,oneof" json:"parent_id,omitempty"`
+	// Only direct children of the parent (roots if absent), from authorized candidate paths.
+	BrowseChildren *bool   `protobuf:"varint,7,opt,name=browse_children,json=browseChildren,proto3,oneof" json:"browse_children,omitempty"`
+	Target         *Target `protobuf:"bytes,6,opt,name=target,proto3" json:"target,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *ListDirectTypeOptionsRequest) Reset() {
+	*x = ListDirectTypeOptionsRequest{}
+	mi := &file_device_v1_device_proto_msgTypes[88]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListDirectTypeOptionsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListDirectTypeOptionsRequest) ProtoMessage() {}
+
+func (x *ListDirectTypeOptionsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_device_v1_device_proto_msgTypes[88]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListDirectTypeOptionsRequest.ProtoReflect.Descriptor instead.
+func (*ListDirectTypeOptionsRequest) Descriptor() ([]byte, []int) {
+	return file_device_v1_device_proto_rawDescGZIP(), []int{88}
+}
+
+func (x *ListDirectTypeOptionsRequest) GetKeyword() string {
+	if x != nil && x.Keyword != nil {
+		return *x.Keyword
+	}
+	return ""
+}
+
+func (x *ListDirectTypeOptionsRequest) GetPathQuery() string {
+	if x != nil && x.PathQuery != nil {
+		return *x.PathQuery
+	}
+	return ""
+}
+
+func (x *ListDirectTypeOptionsRequest) GetPage() int32 {
+	if x != nil && x.Page != nil {
+		return *x.Page
+	}
+	return 0
+}
+
+func (x *ListDirectTypeOptionsRequest) GetPageSize() int32 {
+	if x != nil && x.PageSize != nil {
+		return *x.PageSize
+	}
+	return 0
+}
+
+func (x *ListDirectTypeOptionsRequest) GetParentId() string {
+	if x != nil && x.ParentId != nil {
+		return *x.ParentId
+	}
+	return ""
+}
+
+func (x *ListDirectTypeOptionsRequest) GetBrowseChildren() bool {
+	if x != nil && x.BrowseChildren != nil {
+		return *x.BrowseChildren
+	}
+	return false
+}
+
+func (x *ListDirectTypeOptionsRequest) GetTarget() *Target {
+	if x != nil {
+		return x.Target
+	}
+	return nil
+}
+
+type ListDirectTypeOptionsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Items         []*CatalogOption       `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	Total         int64                  `protobuf:"varint,2,opt,name=total,proto3" json:"total,omitempty"`
+	Page          int32                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,4,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListDirectTypeOptionsResponse) Reset() {
+	*x = ListDirectTypeOptionsResponse{}
+	mi := &file_device_v1_device_proto_msgTypes[89]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListDirectTypeOptionsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListDirectTypeOptionsResponse) ProtoMessage() {}
+
+func (x *ListDirectTypeOptionsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_device_v1_device_proto_msgTypes[89]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListDirectTypeOptionsResponse.ProtoReflect.Descriptor instead.
+func (*ListDirectTypeOptionsResponse) Descriptor() ([]byte, []int) {
+	return file_device_v1_device_proto_rawDescGZIP(), []int{89}
+}
+
+func (x *ListDirectTypeOptionsResponse) GetItems() []*CatalogOption {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+func (x *ListDirectTypeOptionsResponse) GetTotal() int64 {
+	if x != nil {
+		return x.Total
+	}
+	return 0
+}
+
+func (x *ListDirectTypeOptionsResponse) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ListDirectTypeOptionsResponse) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+type ListModelBindingOptionsRequest struct {
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	Keyword   *string                `protobuf:"bytes,1,opt,name=keyword,proto3,oneof" json:"keyword,omitempty"`
+	PathQuery *string                `protobuf:"bytes,2,opt,name=path_query,json=pathQuery,proto3,oneof" json:"path_query,omitempty"`
+	Page      *int32                 `protobuf:"varint,3,opt,name=page,proto3,oneof" json:"page,omitempty"`
+	PageSize  *int32                 `protobuf:"varint,4,opt,name=page_size,json=pageSize,proto3,oneof" json:"page_size,omitempty"`
+	ParentId  *string                `protobuf:"bytes,5,opt,name=parent_id,json=parentId,proto3,oneof" json:"parent_id,omitempty"`
+	// Only direct children of the parent (roots if absent), from authorized candidate paths.
+	BrowseChildren *bool   `protobuf:"varint,7,opt,name=browse_children,json=browseChildren,proto3,oneof" json:"browse_children,omitempty"`
+	Target         *Target `protobuf:"bytes,6,opt,name=target,proto3" json:"target,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *ListModelBindingOptionsRequest) Reset() {
+	*x = ListModelBindingOptionsRequest{}
+	mi := &file_device_v1_device_proto_msgTypes[90]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListModelBindingOptionsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListModelBindingOptionsRequest) ProtoMessage() {}
+
+func (x *ListModelBindingOptionsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_device_v1_device_proto_msgTypes[90]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListModelBindingOptionsRequest.ProtoReflect.Descriptor instead.
+func (*ListModelBindingOptionsRequest) Descriptor() ([]byte, []int) {
+	return file_device_v1_device_proto_rawDescGZIP(), []int{90}
+}
+
+func (x *ListModelBindingOptionsRequest) GetKeyword() string {
+	if x != nil && x.Keyword != nil {
+		return *x.Keyword
+	}
+	return ""
+}
+
+func (x *ListModelBindingOptionsRequest) GetPathQuery() string {
+	if x != nil && x.PathQuery != nil {
+		return *x.PathQuery
+	}
+	return ""
+}
+
+func (x *ListModelBindingOptionsRequest) GetPage() int32 {
+	if x != nil && x.Page != nil {
+		return *x.Page
+	}
+	return 0
+}
+
+func (x *ListModelBindingOptionsRequest) GetPageSize() int32 {
+	if x != nil && x.PageSize != nil {
+		return *x.PageSize
+	}
+	return 0
+}
+
+func (x *ListModelBindingOptionsRequest) GetParentId() string {
+	if x != nil && x.ParentId != nil {
+		return *x.ParentId
+	}
+	return ""
+}
+
+func (x *ListModelBindingOptionsRequest) GetBrowseChildren() bool {
+	if x != nil && x.BrowseChildren != nil {
+		return *x.BrowseChildren
+	}
+	return false
+}
+
+func (x *ListModelBindingOptionsRequest) GetTarget() *Target {
+	if x != nil {
+		return x.Target
+	}
+	return nil
+}
+
+type ListModelBindingOptionsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Items         []*CatalogOption       `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	Total         int64                  `protobuf:"varint,2,opt,name=total,proto3" json:"total,omitempty"`
+	Page          int32                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,4,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListModelBindingOptionsResponse) Reset() {
+	*x = ListModelBindingOptionsResponse{}
+	mi := &file_device_v1_device_proto_msgTypes[91]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListModelBindingOptionsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListModelBindingOptionsResponse) ProtoMessage() {}
+
+func (x *ListModelBindingOptionsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_device_v1_device_proto_msgTypes[91]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListModelBindingOptionsResponse.ProtoReflect.Descriptor instead.
+func (*ListModelBindingOptionsResponse) Descriptor() ([]byte, []int) {
+	return file_device_v1_device_proto_rawDescGZIP(), []int{91}
+}
+
+func (x *ListModelBindingOptionsResponse) GetItems() []*CatalogOption {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+func (x *ListModelBindingOptionsResponse) GetTotal() int64 {
+	if x != nil {
+		return x.Total
+	}
+	return 0
+}
+
+func (x *ListModelBindingOptionsResponse) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ListModelBindingOptionsResponse) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+type ListModelReplacementOptionsRequest struct {
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	Keyword   *string                `protobuf:"bytes,1,opt,name=keyword,proto3,oneof" json:"keyword,omitempty"`
+	PathQuery *string                `protobuf:"bytes,2,opt,name=path_query,json=pathQuery,proto3,oneof" json:"path_query,omitempty"`
+	Page      *int32                 `protobuf:"varint,3,opt,name=page,proto3,oneof" json:"page,omitempty"`
+	PageSize  *int32                 `protobuf:"varint,4,opt,name=page_size,json=pageSize,proto3,oneof" json:"page_size,omitempty"`
+	ParentId  *string                `protobuf:"bytes,5,opt,name=parent_id,json=parentId,proto3,oneof" json:"parent_id,omitempty"`
+	// Only direct children of the parent (roots if absent), from authorized candidate paths.
+	BrowseChildren *bool   `protobuf:"varint,7,opt,name=browse_children,json=browseChildren,proto3,oneof" json:"browse_children,omitempty"`
+	Target         *Target `protobuf:"bytes,6,opt,name=target,proto3" json:"target,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *ListModelReplacementOptionsRequest) Reset() {
+	*x = ListModelReplacementOptionsRequest{}
+	mi := &file_device_v1_device_proto_msgTypes[92]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListModelReplacementOptionsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListModelReplacementOptionsRequest) ProtoMessage() {}
+
+func (x *ListModelReplacementOptionsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_device_v1_device_proto_msgTypes[92]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListModelReplacementOptionsRequest.ProtoReflect.Descriptor instead.
+func (*ListModelReplacementOptionsRequest) Descriptor() ([]byte, []int) {
+	return file_device_v1_device_proto_rawDescGZIP(), []int{92}
+}
+
+func (x *ListModelReplacementOptionsRequest) GetKeyword() string {
+	if x != nil && x.Keyword != nil {
+		return *x.Keyword
+	}
+	return ""
+}
+
+func (x *ListModelReplacementOptionsRequest) GetPathQuery() string {
+	if x != nil && x.PathQuery != nil {
+		return *x.PathQuery
+	}
+	return ""
+}
+
+func (x *ListModelReplacementOptionsRequest) GetPage() int32 {
+	if x != nil && x.Page != nil {
+		return *x.Page
+	}
+	return 0
+}
+
+func (x *ListModelReplacementOptionsRequest) GetPageSize() int32 {
+	if x != nil && x.PageSize != nil {
+		return *x.PageSize
+	}
+	return 0
+}
+
+func (x *ListModelReplacementOptionsRequest) GetParentId() string {
+	if x != nil && x.ParentId != nil {
+		return *x.ParentId
+	}
+	return ""
+}
+
+func (x *ListModelReplacementOptionsRequest) GetBrowseChildren() bool {
+	if x != nil && x.BrowseChildren != nil {
+		return *x.BrowseChildren
+	}
+	return false
+}
+
+func (x *ListModelReplacementOptionsRequest) GetTarget() *Target {
+	if x != nil {
+		return x.Target
+	}
+	return nil
+}
+
+type ListModelReplacementOptionsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Items         []*CatalogOption       `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	Total         int64                  `protobuf:"varint,2,opt,name=total,proto3" json:"total,omitempty"`
+	Page          int32                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,4,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListModelReplacementOptionsResponse) Reset() {
+	*x = ListModelReplacementOptionsResponse{}
+	mi := &file_device_v1_device_proto_msgTypes[93]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListModelReplacementOptionsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListModelReplacementOptionsResponse) ProtoMessage() {}
+
+func (x *ListModelReplacementOptionsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_device_v1_device_proto_msgTypes[93]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListModelReplacementOptionsResponse.ProtoReflect.Descriptor instead.
+func (*ListModelReplacementOptionsResponse) Descriptor() ([]byte, []int) {
+	return file_device_v1_device_proto_rawDescGZIP(), []int{93}
+}
+
+func (x *ListModelReplacementOptionsResponse) GetItems() []*CatalogOption {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+func (x *ListModelReplacementOptionsResponse) GetTotal() int64 {
+	if x != nil {
+		return x.Total
+	}
+	return 0
+}
+
+func (x *ListModelReplacementOptionsResponse) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ListModelReplacementOptionsResponse) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+type ListBatchBindingOptionsRequest struct {
+	state     protoimpl.MessageState `protogen:"open.v1"`
+	Keyword   *string                `protobuf:"bytes,1,opt,name=keyword,proto3,oneof" json:"keyword,omitempty"`
+	PathQuery *string                `protobuf:"bytes,2,opt,name=path_query,json=pathQuery,proto3,oneof" json:"path_query,omitempty"`
+	Page      *int32                 `protobuf:"varint,3,opt,name=page,proto3,oneof" json:"page,omitempty"`
+	PageSize  *int32                 `protobuf:"varint,4,opt,name=page_size,json=pageSize,proto3,oneof" json:"page_size,omitempty"`
+	ParentId  *string                `protobuf:"bytes,5,opt,name=parent_id,json=parentId,proto3,oneof" json:"parent_id,omitempty"`
+	// Only direct children of the parent (roots if absent), from authorized candidate paths.
+	BrowseChildren *bool     `protobuf:"varint,7,opt,name=browse_children,json=browseChildren,proto3,oneof" json:"browse_children,omitempty"`
+	Items          []*Target `protobuf:"bytes,6,rep,name=items,proto3" json:"items,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *ListBatchBindingOptionsRequest) Reset() {
+	*x = ListBatchBindingOptionsRequest{}
+	mi := &file_device_v1_device_proto_msgTypes[94]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListBatchBindingOptionsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListBatchBindingOptionsRequest) ProtoMessage() {}
+
+func (x *ListBatchBindingOptionsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_device_v1_device_proto_msgTypes[94]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListBatchBindingOptionsRequest.ProtoReflect.Descriptor instead.
+func (*ListBatchBindingOptionsRequest) Descriptor() ([]byte, []int) {
+	return file_device_v1_device_proto_rawDescGZIP(), []int{94}
+}
+
+func (x *ListBatchBindingOptionsRequest) GetKeyword() string {
+	if x != nil && x.Keyword != nil {
+		return *x.Keyword
+	}
+	return ""
+}
+
+func (x *ListBatchBindingOptionsRequest) GetPathQuery() string {
+	if x != nil && x.PathQuery != nil {
+		return *x.PathQuery
+	}
+	return ""
+}
+
+func (x *ListBatchBindingOptionsRequest) GetPage() int32 {
+	if x != nil && x.Page != nil {
+		return *x.Page
+	}
+	return 0
+}
+
+func (x *ListBatchBindingOptionsRequest) GetPageSize() int32 {
+	if x != nil && x.PageSize != nil {
+		return *x.PageSize
+	}
+	return 0
+}
+
+func (x *ListBatchBindingOptionsRequest) GetParentId() string {
+	if x != nil && x.ParentId != nil {
+		return *x.ParentId
+	}
+	return ""
+}
+
+func (x *ListBatchBindingOptionsRequest) GetBrowseChildren() bool {
+	if x != nil && x.BrowseChildren != nil {
+		return *x.BrowseChildren
+	}
+	return false
+}
+
+func (x *ListBatchBindingOptionsRequest) GetItems() []*Target {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+type ListBatchBindingOptionsResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Items         []*CatalogOption       `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	Total         int64                  `protobuf:"varint,2,opt,name=total,proto3" json:"total,omitempty"`
+	Page          int32                  `protobuf:"varint,3,opt,name=page,proto3" json:"page,omitempty"`
+	PageSize      int32                  `protobuf:"varint,4,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListBatchBindingOptionsResponse) Reset() {
+	*x = ListBatchBindingOptionsResponse{}
+	mi := &file_device_v1_device_proto_msgTypes[95]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListBatchBindingOptionsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListBatchBindingOptionsResponse) ProtoMessage() {}
+
+func (x *ListBatchBindingOptionsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_device_v1_device_proto_msgTypes[95]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListBatchBindingOptionsResponse.ProtoReflect.Descriptor instead.
+func (*ListBatchBindingOptionsResponse) Descriptor() ([]byte, []int) {
+	return file_device_v1_device_proto_rawDescGZIP(), []int{95}
+}
+
+func (x *ListBatchBindingOptionsResponse) GetItems() []*CatalogOption {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+func (x *ListBatchBindingOptionsResponse) GetTotal() int64 {
+	if x != nil {
+		return x.Total
+	}
+	return 0
+}
+
+func (x *ListBatchBindingOptionsResponse) GetPage() int32 {
+	if x != nil {
+		return x.Page
+	}
+	return 0
+}
+
+func (x *ListBatchBindingOptionsResponse) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+type PreviewModelBindingRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Target        *Target                `protobuf:"bytes,1,opt,name=target,proto3" json:"target,omitempty"`
+	Model         *ModelTarget           `protobuf:"bytes,2,opt,name=model,proto3" json:"model,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PreviewModelBindingRequest) Reset() {
+	*x = PreviewModelBindingRequest{}
+	mi := &file_device_v1_device_proto_msgTypes[96]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PreviewModelBindingRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PreviewModelBindingRequest) ProtoMessage() {}
+
+func (x *PreviewModelBindingRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_device_v1_device_proto_msgTypes[96]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PreviewModelBindingRequest.ProtoReflect.Descriptor instead.
+func (*PreviewModelBindingRequest) Descriptor() ([]byte, []int) {
+	return file_device_v1_device_proto_rawDescGZIP(), []int{96}
+}
+
+func (x *PreviewModelBindingRequest) GetTarget() *Target {
+	if x != nil {
+		return x.Target
+	}
+	return nil
+}
+
+func (x *PreviewModelBindingRequest) GetModel() *ModelTarget {
+	if x != nil {
+		return x.Model
+	}
+	return nil
+}
+
+type PreviewModelBindingResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Preview       *Preview               `protobuf:"bytes,1,opt,name=preview,proto3" json:"preview,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PreviewModelBindingResponse) Reset() {
+	*x = PreviewModelBindingResponse{}
+	mi := &file_device_v1_device_proto_msgTypes[97]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PreviewModelBindingResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PreviewModelBindingResponse) ProtoMessage() {}
+
+func (x *PreviewModelBindingResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_device_v1_device_proto_msgTypes[97]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PreviewModelBindingResponse.ProtoReflect.Descriptor instead.
+func (*PreviewModelBindingResponse) Descriptor() ([]byte, []int) {
+	return file_device_v1_device_proto_rawDescGZIP(), []int{97}
+}
+
+func (x *PreviewModelBindingResponse) GetPreview() *Preview {
+	if x != nil {
+		return x.Preview
+	}
+	return nil
+}
+
+type BindDeviceModelRequest struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	OperationId       string                 `protobuf:"bytes,1,opt,name=operation_id,json=operationId,proto3" json:"operation_id,omitempty"`
+	PreviewToken      string                 `protobuf:"bytes,2,opt,name=preview_token,json=previewToken,proto3" json:"preview_token,omitempty"`
+	ConfirmDifference *bool                  `protobuf:"varint,3,opt,name=confirm_difference,json=confirmDifference,proto3,oneof" json:"confirm_difference,omitempty"`
+	ConfirmDuplicate  *bool                  `protobuf:"varint,4,opt,name=confirm_duplicate,json=confirmDuplicate,proto3,oneof" json:"confirm_duplicate,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *BindDeviceModelRequest) Reset() {
+	*x = BindDeviceModelRequest{}
+	mi := &file_device_v1_device_proto_msgTypes[98]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BindDeviceModelRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BindDeviceModelRequest) ProtoMessage() {}
+
+func (x *BindDeviceModelRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_device_v1_device_proto_msgTypes[98]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BindDeviceModelRequest.ProtoReflect.Descriptor instead.
+func (*BindDeviceModelRequest) Descriptor() ([]byte, []int) {
+	return file_device_v1_device_proto_rawDescGZIP(), []int{98}
+}
+
+func (x *BindDeviceModelRequest) GetOperationId() string {
+	if x != nil {
+		return x.OperationId
+	}
+	return ""
+}
+
+func (x *BindDeviceModelRequest) GetPreviewToken() string {
+	if x != nil {
+		return x.PreviewToken
+	}
+	return ""
+}
+
+func (x *BindDeviceModelRequest) GetConfirmDifference() bool {
+	if x != nil && x.ConfirmDifference != nil {
+		return *x.ConfirmDifference
+	}
+	return false
+}
+
+func (x *BindDeviceModelRequest) GetConfirmDuplicate() bool {
+	if x != nil && x.ConfirmDuplicate != nil {
+		return *x.ConfirmDuplicate
+	}
+	return false
+}
+
+type BindDeviceModelResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Receipt       *Receipt               `protobuf:"bytes,1,opt,name=receipt,proto3" json:"receipt,omitempty"`
+	Device        *DeviceRow             `protobuf:"bytes,2,opt,name=device,proto3,oneof" json:"device,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BindDeviceModelResponse) Reset() {
+	*x = BindDeviceModelResponse{}
+	mi := &file_device_v1_device_proto_msgTypes[99]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BindDeviceModelResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BindDeviceModelResponse) ProtoMessage() {}
+
+func (x *BindDeviceModelResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_device_v1_device_proto_msgTypes[99]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BindDeviceModelResponse.ProtoReflect.Descriptor instead.
+func (*BindDeviceModelResponse) Descriptor() ([]byte, []int) {
+	return file_device_v1_device_proto_rawDescGZIP(), []int{99}
+}
+
+func (x *BindDeviceModelResponse) GetReceipt() *Receipt {
+	if x != nil {
+		return x.Receipt
+	}
+	return nil
+}
+
+func (x *BindDeviceModelResponse) GetDevice() *DeviceRow {
+	if x != nil {
+		return x.Device
+	}
+	return nil
+}
+
+type PreviewModelReplacementRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Target        *Target                `protobuf:"bytes,1,opt,name=target,proto3" json:"target,omitempty"`
+	Model         *ModelTarget           `protobuf:"bytes,2,opt,name=model,proto3" json:"model,omitempty"`
+	OldModelId    string                 `protobuf:"bytes,3,opt,name=old_model_id,json=oldModelId,proto3" json:"old_model_id,omitempty"`
+	Reason        string                 `protobuf:"bytes,4,opt,name=reason,proto3" json:"reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PreviewModelReplacementRequest) Reset() {
+	*x = PreviewModelReplacementRequest{}
+	mi := &file_device_v1_device_proto_msgTypes[100]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PreviewModelReplacementRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PreviewModelReplacementRequest) ProtoMessage() {}
+
+func (x *PreviewModelReplacementRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_device_v1_device_proto_msgTypes[100]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PreviewModelReplacementRequest.ProtoReflect.Descriptor instead.
+func (*PreviewModelReplacementRequest) Descriptor() ([]byte, []int) {
+	return file_device_v1_device_proto_rawDescGZIP(), []int{100}
+}
+
+func (x *PreviewModelReplacementRequest) GetTarget() *Target {
+	if x != nil {
+		return x.Target
+	}
+	return nil
+}
+
+func (x *PreviewModelReplacementRequest) GetModel() *ModelTarget {
+	if x != nil {
+		return x.Model
+	}
+	return nil
+}
+
+func (x *PreviewModelReplacementRequest) GetOldModelId() string {
+	if x != nil {
+		return x.OldModelId
+	}
+	return ""
+}
+
+func (x *PreviewModelReplacementRequest) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+type PreviewModelReplacementResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Preview       *Preview               `protobuf:"bytes,1,opt,name=preview,proto3" json:"preview,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PreviewModelReplacementResponse) Reset() {
+	*x = PreviewModelReplacementResponse{}
+	mi := &file_device_v1_device_proto_msgTypes[101]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PreviewModelReplacementResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PreviewModelReplacementResponse) ProtoMessage() {}
+
+func (x *PreviewModelReplacementResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_device_v1_device_proto_msgTypes[101]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PreviewModelReplacementResponse.ProtoReflect.Descriptor instead.
+func (*PreviewModelReplacementResponse) Descriptor() ([]byte, []int) {
+	return file_device_v1_device_proto_rawDescGZIP(), []int{101}
+}
+
+func (x *PreviewModelReplacementResponse) GetPreview() *Preview {
+	if x != nil {
+		return x.Preview
+	}
+	return nil
+}
+
+type ReplaceDeviceModelRequest struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	OperationId       string                 `protobuf:"bytes,1,opt,name=operation_id,json=operationId,proto3" json:"operation_id,omitempty"`
+	PreviewToken      string                 `protobuf:"bytes,2,opt,name=preview_token,json=previewToken,proto3" json:"preview_token,omitempty"`
+	ConfirmDifference *bool                  `protobuf:"varint,3,opt,name=confirm_difference,json=confirmDifference,proto3,oneof" json:"confirm_difference,omitempty"`
+	ConfirmDuplicate  *bool                  `protobuf:"varint,4,opt,name=confirm_duplicate,json=confirmDuplicate,proto3,oneof" json:"confirm_duplicate,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *ReplaceDeviceModelRequest) Reset() {
+	*x = ReplaceDeviceModelRequest{}
+	mi := &file_device_v1_device_proto_msgTypes[102]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReplaceDeviceModelRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReplaceDeviceModelRequest) ProtoMessage() {}
+
+func (x *ReplaceDeviceModelRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_device_v1_device_proto_msgTypes[102]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReplaceDeviceModelRequest.ProtoReflect.Descriptor instead.
+func (*ReplaceDeviceModelRequest) Descriptor() ([]byte, []int) {
+	return file_device_v1_device_proto_rawDescGZIP(), []int{102}
+}
+
+func (x *ReplaceDeviceModelRequest) GetOperationId() string {
+	if x != nil {
+		return x.OperationId
+	}
+	return ""
+}
+
+func (x *ReplaceDeviceModelRequest) GetPreviewToken() string {
+	if x != nil {
+		return x.PreviewToken
+	}
+	return ""
+}
+
+func (x *ReplaceDeviceModelRequest) GetConfirmDifference() bool {
+	if x != nil && x.ConfirmDifference != nil {
+		return *x.ConfirmDifference
+	}
+	return false
+}
+
+func (x *ReplaceDeviceModelRequest) GetConfirmDuplicate() bool {
+	if x != nil && x.ConfirmDuplicate != nil {
+		return *x.ConfirmDuplicate
+	}
+	return false
+}
+
+type ReplaceDeviceModelResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Receipt       *Receipt               `protobuf:"bytes,1,opt,name=receipt,proto3" json:"receipt,omitempty"`
+	Device        *DeviceRow             `protobuf:"bytes,2,opt,name=device,proto3,oneof" json:"device,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ReplaceDeviceModelResponse) Reset() {
+	*x = ReplaceDeviceModelResponse{}
+	mi := &file_device_v1_device_proto_msgTypes[103]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ReplaceDeviceModelResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ReplaceDeviceModelResponse) ProtoMessage() {}
+
+func (x *ReplaceDeviceModelResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_device_v1_device_proto_msgTypes[103]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ReplaceDeviceModelResponse.ProtoReflect.Descriptor instead.
+func (*ReplaceDeviceModelResponse) Descriptor() ([]byte, []int) {
+	return file_device_v1_device_proto_rawDescGZIP(), []int{103}
+}
+
+func (x *ReplaceDeviceModelResponse) GetReceipt() *Receipt {
+	if x != nil {
+		return x.Receipt
+	}
+	return nil
+}
+
+func (x *ReplaceDeviceModelResponse) GetDevice() *DeviceRow {
+	if x != nil {
+		return x.Device
+	}
+	return nil
+}
+
+type PreviewModelDetachmentRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Target        *Target                `protobuf:"bytes,1,opt,name=target,proto3" json:"target,omitempty"`
+	OldModelId    string                 `protobuf:"bytes,3,opt,name=old_model_id,json=oldModelId,proto3" json:"old_model_id,omitempty"`
+	Reason        string                 `protobuf:"bytes,4,opt,name=reason,proto3" json:"reason,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PreviewModelDetachmentRequest) Reset() {
+	*x = PreviewModelDetachmentRequest{}
+	mi := &file_device_v1_device_proto_msgTypes[104]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PreviewModelDetachmentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PreviewModelDetachmentRequest) ProtoMessage() {}
+
+func (x *PreviewModelDetachmentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_device_v1_device_proto_msgTypes[104]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PreviewModelDetachmentRequest.ProtoReflect.Descriptor instead.
+func (*PreviewModelDetachmentRequest) Descriptor() ([]byte, []int) {
+	return file_device_v1_device_proto_rawDescGZIP(), []int{104}
+}
+
+func (x *PreviewModelDetachmentRequest) GetTarget() *Target {
+	if x != nil {
+		return x.Target
+	}
+	return nil
+}
+
+func (x *PreviewModelDetachmentRequest) GetOldModelId() string {
+	if x != nil {
+		return x.OldModelId
+	}
+	return ""
+}
+
+func (x *PreviewModelDetachmentRequest) GetReason() string {
+	if x != nil {
+		return x.Reason
+	}
+	return ""
+}
+
+type PreviewModelDetachmentResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Preview       *Preview               `protobuf:"bytes,1,opt,name=preview,proto3" json:"preview,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PreviewModelDetachmentResponse) Reset() {
+	*x = PreviewModelDetachmentResponse{}
+	mi := &file_device_v1_device_proto_msgTypes[105]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PreviewModelDetachmentResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PreviewModelDetachmentResponse) ProtoMessage() {}
+
+func (x *PreviewModelDetachmentResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_device_v1_device_proto_msgTypes[105]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PreviewModelDetachmentResponse.ProtoReflect.Descriptor instead.
+func (*PreviewModelDetachmentResponse) Descriptor() ([]byte, []int) {
+	return file_device_v1_device_proto_rawDescGZIP(), []int{105}
+}
+
+func (x *PreviewModelDetachmentResponse) GetPreview() *Preview {
+	if x != nil {
+		return x.Preview
+	}
+	return nil
+}
+
+type UnbindDeviceModelRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	OperationId   string                 `protobuf:"bytes,1,opt,name=operation_id,json=operationId,proto3" json:"operation_id,omitempty"`
+	PreviewToken  string                 `protobuf:"bytes,2,opt,name=preview_token,json=previewToken,proto3" json:"preview_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UnbindDeviceModelRequest) Reset() {
+	*x = UnbindDeviceModelRequest{}
+	mi := &file_device_v1_device_proto_msgTypes[106]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UnbindDeviceModelRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UnbindDeviceModelRequest) ProtoMessage() {}
+
+func (x *UnbindDeviceModelRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_device_v1_device_proto_msgTypes[106]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UnbindDeviceModelRequest.ProtoReflect.Descriptor instead.
+func (*UnbindDeviceModelRequest) Descriptor() ([]byte, []int) {
+	return file_device_v1_device_proto_rawDescGZIP(), []int{106}
+}
+
+func (x *UnbindDeviceModelRequest) GetOperationId() string {
+	if x != nil {
+		return x.OperationId
+	}
+	return ""
+}
+
+func (x *UnbindDeviceModelRequest) GetPreviewToken() string {
+	if x != nil {
+		return x.PreviewToken
+	}
+	return ""
+}
+
+type UnbindDeviceModelResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Receipt       *Receipt               `protobuf:"bytes,1,opt,name=receipt,proto3" json:"receipt,omitempty"`
+	Device        *DeviceRow             `protobuf:"bytes,2,opt,name=device,proto3,oneof" json:"device,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UnbindDeviceModelResponse) Reset() {
+	*x = UnbindDeviceModelResponse{}
+	mi := &file_device_v1_device_proto_msgTypes[107]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UnbindDeviceModelResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UnbindDeviceModelResponse) ProtoMessage() {}
+
+func (x *UnbindDeviceModelResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_device_v1_device_proto_msgTypes[107]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UnbindDeviceModelResponse.ProtoReflect.Descriptor instead.
+func (*UnbindDeviceModelResponse) Descriptor() ([]byte, []int) {
+	return file_device_v1_device_proto_rawDescGZIP(), []int{107}
+}
+
+func (x *UnbindDeviceModelResponse) GetReceipt() *Receipt {
+	if x != nil {
+		return x.Receipt
+	}
+	return nil
+}
+
+func (x *UnbindDeviceModelResponse) GetDevice() *DeviceRow {
+	if x != nil {
+		return x.Device
+	}
+	return nil
+}
+
+type PreviewBatchModelBindingRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Items         []*Target              `protobuf:"bytes,1,rep,name=items,proto3" json:"items,omitempty"`
+	Model         *ModelTarget           `protobuf:"bytes,2,opt,name=model,proto3" json:"model,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PreviewBatchModelBindingRequest) Reset() {
+	*x = PreviewBatchModelBindingRequest{}
+	mi := &file_device_v1_device_proto_msgTypes[108]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PreviewBatchModelBindingRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PreviewBatchModelBindingRequest) ProtoMessage() {}
+
+func (x *PreviewBatchModelBindingRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_device_v1_device_proto_msgTypes[108]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PreviewBatchModelBindingRequest.ProtoReflect.Descriptor instead.
+func (*PreviewBatchModelBindingRequest) Descriptor() ([]byte, []int) {
+	return file_device_v1_device_proto_rawDescGZIP(), []int{108}
+}
+
+func (x *PreviewBatchModelBindingRequest) GetItems() []*Target {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
+func (x *PreviewBatchModelBindingRequest) GetModel() *ModelTarget {
+	if x != nil {
+		return x.Model
+	}
+	return nil
+}
+
+type PreviewBatchModelBindingResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Preview       *BatchPreview          `protobuf:"bytes,1,opt,name=preview,proto3" json:"preview,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *PreviewBatchModelBindingResponse) Reset() {
+	*x = PreviewBatchModelBindingResponse{}
+	mi := &file_device_v1_device_proto_msgTypes[109]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PreviewBatchModelBindingResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PreviewBatchModelBindingResponse) ProtoMessage() {}
+
+func (x *PreviewBatchModelBindingResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_device_v1_device_proto_msgTypes[109]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PreviewBatchModelBindingResponse.ProtoReflect.Descriptor instead.
+func (*PreviewBatchModelBindingResponse) Descriptor() ([]byte, []int) {
+	return file_device_v1_device_proto_rawDescGZIP(), []int{109}
+}
+
+func (x *PreviewBatchModelBindingResponse) GetPreview() *BatchPreview {
+	if x != nil {
+		return x.Preview
+	}
+	return nil
+}
+
+type BindingDecision struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	ItemId            string                 `protobuf:"bytes,1,opt,name=item_id,json=itemId,proto3" json:"item_id,omitempty"`
+	ConfirmDifference bool                   `protobuf:"varint,2,opt,name=confirm_difference,json=confirmDifference,proto3" json:"confirm_difference,omitempty"`
+	ConfirmDuplicate  bool                   `protobuf:"varint,3,opt,name=confirm_duplicate,json=confirmDuplicate,proto3" json:"confirm_duplicate,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *BindingDecision) Reset() {
+	*x = BindingDecision{}
+	mi := &file_device_v1_device_proto_msgTypes[110]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BindingDecision) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BindingDecision) ProtoMessage() {}
+
+func (x *BindingDecision) ProtoReflect() protoreflect.Message {
+	mi := &file_device_v1_device_proto_msgTypes[110]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BindingDecision.ProtoReflect.Descriptor instead.
+func (*BindingDecision) Descriptor() ([]byte, []int) {
+	return file_device_v1_device_proto_rawDescGZIP(), []int{110}
+}
+
+func (x *BindingDecision) GetItemId() string {
+	if x != nil {
+		return x.ItemId
+	}
+	return ""
+}
+
+func (x *BindingDecision) GetConfirmDifference() bool {
+	if x != nil {
+		return x.ConfirmDifference
+	}
+	return false
+}
+
+func (x *BindingDecision) GetConfirmDuplicate() bool {
+	if x != nil {
+		return x.ConfirmDuplicate
+	}
+	return false
+}
+
+type BatchBindDeviceModelRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	OperationId   string                 `protobuf:"bytes,1,opt,name=operation_id,json=operationId,proto3" json:"operation_id,omitempty"`
+	BatchId       string                 `protobuf:"bytes,2,opt,name=batch_id,json=batchId,proto3" json:"batch_id,omitempty"`
+	PreviewToken  *string                `protobuf:"bytes,3,opt,name=preview_token,json=previewToken,proto3,oneof" json:"preview_token,omitempty"`
+	Continuation  *string                `protobuf:"bytes,4,opt,name=continuation,proto3,oneof" json:"continuation,omitempty"`
+	Confirmations []*BindingDecision     `protobuf:"bytes,5,rep,name=confirmations,proto3" json:"confirmations,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BatchBindDeviceModelRequest) Reset() {
+	*x = BatchBindDeviceModelRequest{}
+	mi := &file_device_v1_device_proto_msgTypes[111]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BatchBindDeviceModelRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BatchBindDeviceModelRequest) ProtoMessage() {}
+
+func (x *BatchBindDeviceModelRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_device_v1_device_proto_msgTypes[111]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BatchBindDeviceModelRequest.ProtoReflect.Descriptor instead.
+func (*BatchBindDeviceModelRequest) Descriptor() ([]byte, []int) {
+	return file_device_v1_device_proto_rawDescGZIP(), []int{111}
+}
+
+func (x *BatchBindDeviceModelRequest) GetOperationId() string {
+	if x != nil {
+		return x.OperationId
+	}
+	return ""
+}
+
+func (x *BatchBindDeviceModelRequest) GetBatchId() string {
+	if x != nil {
+		return x.BatchId
+	}
+	return ""
+}
+
+func (x *BatchBindDeviceModelRequest) GetPreviewToken() string {
+	if x != nil && x.PreviewToken != nil {
+		return *x.PreviewToken
+	}
+	return ""
+}
+
+func (x *BatchBindDeviceModelRequest) GetContinuation() string {
+	if x != nil && x.Continuation != nil {
+		return *x.Continuation
+	}
+	return ""
+}
+
+func (x *BatchBindDeviceModelRequest) GetConfirmations() []*BindingDecision {
+	if x != nil {
+		return x.Confirmations
+	}
+	return nil
+}
+
+type BatchBindDeviceModelResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Batch         *BatchResult           `protobuf:"bytes,1,opt,name=batch,proto3" json:"batch,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BatchBindDeviceModelResponse) Reset() {
+	*x = BatchBindDeviceModelResponse{}
+	mi := &file_device_v1_device_proto_msgTypes[112]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BatchBindDeviceModelResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BatchBindDeviceModelResponse) ProtoMessage() {}
+
+func (x *BatchBindDeviceModelResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_device_v1_device_proto_msgTypes[112]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BatchBindDeviceModelResponse.ProtoReflect.Descriptor instead.
+func (*BatchBindDeviceModelResponse) Descriptor() ([]byte, []int) {
+	return file_device_v1_device_proto_rawDescGZIP(), []int{112}
+}
+
+func (x *BatchBindDeviceModelResponse) GetBatch() *BatchResult {
+	if x != nil {
+		return x.Batch
+	}
+	return nil
+}
+
+type GetBindingResultRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	OperationId   string                 `protobuf:"bytes,1,opt,name=operation_id,json=operationId,proto3" json:"operation_id,omitempty"`
+	BatchId       string                 `protobuf:"bytes,2,opt,name=batch_id,json=batchId,proto3" json:"batch_id,omitempty"`
+	Result        *string                `protobuf:"bytes,3,opt,name=result,proto3,oneof" json:"result,omitempty"`
+	Page          *int32                 `protobuf:"varint,4,opt,name=page,proto3,oneof" json:"page,omitempty"`
+	PageSize      *int32                 `protobuf:"varint,5,opt,name=page_size,json=pageSize,proto3,oneof" json:"page_size,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetBindingResultRequest) Reset() {
+	*x = GetBindingResultRequest{}
+	mi := &file_device_v1_device_proto_msgTypes[113]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetBindingResultRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetBindingResultRequest) ProtoMessage() {}
+
+func (x *GetBindingResultRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_device_v1_device_proto_msgTypes[113]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetBindingResultRequest.ProtoReflect.Descriptor instead.
+func (*GetBindingResultRequest) Descriptor() ([]byte, []int) {
+	return file_device_v1_device_proto_rawDescGZIP(), []int{113}
+}
+
+func (x *GetBindingResultRequest) GetOperationId() string {
+	if x != nil {
+		return x.OperationId
+	}
+	return ""
+}
+
+func (x *GetBindingResultRequest) GetBatchId() string {
+	if x != nil {
+		return x.BatchId
+	}
+	return ""
+}
+
+func (x *GetBindingResultRequest) GetResult() string {
+	if x != nil && x.Result != nil {
+		return *x.Result
+	}
+	return ""
+}
+
+func (x *GetBindingResultRequest) GetPage() int32 {
+	if x != nil && x.Page != nil {
+		return *x.Page
+	}
+	return 0
+}
+
+func (x *GetBindingResultRequest) GetPageSize() int32 {
+	if x != nil && x.PageSize != nil {
+		return *x.PageSize
+	}
+	return 0
+}
+
+type GetBindingResultResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Batch         *BatchResult           `protobuf:"bytes,1,opt,name=batch,proto3" json:"batch,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetBindingResultResponse) Reset() {
+	*x = GetBindingResultResponse{}
+	mi := &file_device_v1_device_proto_msgTypes[114]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetBindingResultResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetBindingResultResponse) ProtoMessage() {}
+
+func (x *GetBindingResultResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_device_v1_device_proto_msgTypes[114]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetBindingResultResponse.ProtoReflect.Descriptor instead.
+func (*GetBindingResultResponse) Descriptor() ([]byte, []int) {
+	return file_device_v1_device_proto_rawDescGZIP(), []int{114}
+}
+
+func (x *GetBindingResultResponse) GetBatch() *BatchResult {
+	if x != nil {
+		return x.Batch
+	}
+	return nil
+}
+
 var File_device_v1_device_proto protoreflect.FileDescriptor
 
 const file_device_v1_device_proto_rawDesc = "" +
 	"\n" +
-	"\x16device/v1/device.proto\x12\tdevice.v1\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xb7\x02\n" +
-	"\vDeviceInput\x12$\n" +
-	"\vdevice_code\x18\x01 \x01(\tH\x00R\n" +
-	"deviceCode\x88\x01\x01\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x12\x1b\n" +
-	"\ttype_name\x18\x03 \x01(\tR\btypeName\x12'\n" +
-	"\fmanufacturer\x18\x04 \x01(\tH\x01R\fmanufacturer\x88\x01\x01\x12\x19\n" +
-	"\x05model\x18\x05 \x01(\tH\x02R\x05model\x88\x01\x01\x12(\n" +
-	"\rserial_number\x18\x06 \x01(\tH\x03R\fserialNumber\x88\x01\x01\x12\x1b\n" +
-	"\x06remark\x18\a \x01(\tH\x04R\x06remark\x88\x01\x01B\x0e\n" +
-	"\f_device_codeB\x0f\n" +
-	"\r_manufacturerB\b\n" +
-	"\x06_modelB\x10\n" +
-	"\x0e_serial_numberB\t\n" +
-	"\a_remark\"\xa4\x04\n" +
-	"\fDeviceFilter\x12\x1d\n" +
-	"\akeyword\x18\x01 \x01(\tH\x00R\akeyword\x88\x01\x01\x123\n" +
-	"\bstatuses\x18\x02 \x03(\x0e2\x17.device.v1.DeviceStatusR\bstatuses\x12\x1d\n" +
-	"\n" +
-	"type_names\x18\x03 \x03(\tR\ttypeNames\x12$\n" +
-	"\rmanufacturers\x18\x04 \x03(\tR\rmanufacturers\x12\x16\n" +
-	"\x06models\x18\x05 \x03(\tR\x06models\x12\x1b\n" +
-	"\tgroup_ids\x18\x06 \x03(\tR\bgroupIds\x12!\n" +
-	"\tungrouped\x18\a \x01(\bH\x01R\tungrouped\x88\x01\x01\x12B\n" +
-	"\fcreated_from\x18\b \x01(\v2\x1a.google.protobuf.TimestampH\x02R\vcreatedFrom\x88\x01\x01\x12D\n" +
-	"\rcreated_until\x18\t \x01(\v2\x1a.google.protobuf.TimestampH\x03R\fcreatedUntil\x88\x01\x01\x12\x1c\n" +
-	"\asort_by\x18\n" +
-	" \x01(\tH\x04R\x06sortBy\x88\x01\x01\x12#\n" +
-	"\n" +
-	"descending\x18\v \x01(\bH\x05R\n" +
-	"descending\x88\x01\x01B\n" +
-	"\n" +
-	"\b_keywordB\f\n" +
-	"\n" +
-	"_ungroupedB\x0f\n" +
-	"\r_created_fromB\x10\n" +
-	"\x0e_created_untilB\n" +
-	"\n" +
-	"\b_sort_byB\r\n" +
-	"\v_descending\";\n" +
-	"\n" +
-	"GroupLabel\x12\x19\n" +
-	"\bgroup_id\x18\x01 \x01(\tR\agroupId\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\":\n" +
-	"\x05Actor\x12\x0e\n" +
-	"\x02id\x18\x01 \x01(\tR\x02id\x12!\n" +
-	"\fdisplay_name\x18\x02 \x01(\tR\vdisplayName\"\xa1\x04\n" +
-	"\tDeviceRow\x12\x1b\n" +
-	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x1f\n" +
-	"\vdevice_code\x18\x02 \x01(\tR\n" +
-	"deviceCode\x12\x12\n" +
-	"\x04name\x18\x03 \x01(\tR\x04name\x12\x1b\n" +
-	"\ttype_name\x18\x04 \x01(\tR\btypeName\x12\"\n" +
-	"\fmanufacturer\x18\x05 \x01(\tR\fmanufacturer\x12\x14\n" +
-	"\x05model\x18\x06 \x01(\tR\x05model\x12#\n" +
-	"\rserial_number\x18\a \x01(\tR\fserialNumber\x12/\n" +
-	"\x06status\x18\b \x01(\x0e2\x17.device.v1.DeviceStatusR\x06status\x12-\n" +
-	"\x06groups\x18\t \x03(\v2\x15.device.v1.GroupLabelR\x06groups\x12\x18\n" +
-	"\aversion\x18\n" +
-	" \x01(\x03R\aversion\x12-\n" +
-	"\x12membership_version\x18\v \x01(\x03R\x11membershipVersion\x129\n" +
-	"\n" +
-	"created_at\x18\f \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
-	"\n" +
-	"updated_at\x18\r \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12'\n" +
-	"\x0fallowed_actions\x18\x0e \x03(\tR\x0eallowedActions\"\xa4\x04\n" +
-	"\fDeviceDetail\x12,\n" +
-	"\x06device\x18\x01 \x01(\v2\x14.device.v1.DeviceRowR\x06device\x12\x16\n" +
-	"\x06remark\x18\x02 \x01(\tR\x06remark\x12/\n" +
-	"\n" +
-	"created_by\x18\x03 \x01(\v2\x10.device.v1.ActorR\tcreatedBy\x12/\n" +
-	"\n" +
-	"updated_by\x18\x04 \x01(\v2\x10.device.v1.ActorR\tupdatedBy\x12I\n" +
-	"\x10first_enabled_at\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampH\x00R\x0efirstEnabledAt\x88\x01\x01\x12>\n" +
-	"\n" +
-	"retired_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampH\x01R\tretiredAt\x88\x01\x01\x124\n" +
-	"\n" +
-	"retired_by\x18\a \x01(\v2\x10.device.v1.ActorH\x02R\tretiredBy\x88\x01\x01\x12(\n" +
-	"\rretire_reason\x18\b \x01(\tH\x03R\fretireReason\x88\x01\x01\x12<\n" +
-	"\x0eretired_groups\x18\t \x03(\v2\x15.device.v1.GroupLabelR\rretiredGroupsB\x13\n" +
-	"\x11_first_enabled_atB\r\n" +
-	"\v_retired_atB\r\n" +
-	"\v_retired_byB\x10\n" +
-	"\x0e_retire_reason\"\xf9\x02\n" +
-	"\bGroupRow\x12\x19\n" +
-	"\bgroup_id\x18\x01 \x01(\tR\agroupId\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x12 \n" +
-	"\vdescription\x18\x03 \x01(\tR\vdescription\x12\x18\n" +
-	"\aversion\x18\x04 \x01(\x03R\aversion\x12'\n" +
-	"\x0fmember_revision\x18\x05 \x01(\x03R\x0ememberRevision\x12(\n" +
-	"\rvisible_count\x18\x06 \x01(\x03H\x00R\fvisibleCount\x88\x01\x01\x129\n" +
-	"\n" +
-	"created_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
-	"\n" +
-	"updated_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12'\n" +
-	"\x0fallowed_actions\x18\t \x03(\tR\x0eallowedActionsB\x10\n" +
-	"\x0e_visible_count\"\x90\x01\n" +
-	"\x06Target\x12\x1b\n" +
-	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12)\n" +
-	"\x10expected_version\x18\x02 \x01(\x03R\x0fexpectedVersion\x12>\n" +
-	"\x1bexpected_membership_version\x18\x03 \x01(\x03R\x19expectedMembershipVersion\"P\n" +
-	"\n" +
-	"Difference\x12\x14\n" +
-	"\x05field\x18\x01 \x01(\tR\x05field\x12\x16\n" +
-	"\x06before\x18\x02 \x01(\tR\x06before\x12\x14\n" +
-	"\x05after\x18\x03 \x01(\tR\x05after\"\xf6\x03\n" +
-	"\x05Event\x12\x19\n" +
-	"\bevent_id\x18\x01 \x01(\tR\aeventId\x12\x1d\n" +
-	"\n" +
-	"event_type\x18\x02 \x01(\tR\teventType\x12;\n" +
-	"\voccurred_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\n" +
-	"occurredAt\x12&\n" +
-	"\x05actor\x18\x04 \x01(\v2\x10.device.v1.ActorR\x05actor\x12\x16\n" +
-	"\x06source\x18\x05 \x01(\tR\x06source\x12\x16\n" +
-	"\x06reason\x18\x06 \x01(\tR\x06reason\x12/\n" +
-	"\achanges\x18\a \x03(\v2\x15.device.v1.DifferenceR\achanges\x120\n" +
-	"\x05group\x18\b \x01(\v2\x15.device.v1.GroupLabelH\x00R\x05group\x88\x01\x01\x12\x1d\n" +
-	"\n" +
-	"request_id\x18\t \x01(\tR\trequestId\x12\x1e\n" +
-	"\bbatch_id\x18\n" +
-	" \x01(\tH\x01R\abatchId\x88\x01\x01\x12!\n" +
-	"\foperation_id\x18\v \x01(\tR\voperationId\x12\x18\n" +
-	"\aversion\x18\f \x01(\x03R\aversion\x12\x1c\n" +
-	"\aitem_id\x18\r \x01(\tH\x02R\x06itemId\x88\x01\x01B\b\n" +
-	"\x06_groupB\v\n" +
-	"\t_batch_idB\n" +
-	"\n" +
-	"\b_item_id\"\xea\x02\n" +
-	"\aReceipt\x12!\n" +
-	"\foperation_id\x18\x01 \x01(\tR\voperationId\x12\x18\n" +
-	"\aoutcome\x18\x02 \x01(\tR\aoutcome\x12\x1d\n" +
-	"\n" +
-	"request_id\x18\x03 \x01(\tR\trequestId\x12 \n" +
-	"\ttarget_id\x18\x04 \x01(\tH\x00R\btargetId\x88\x01\x01\x12\x1d\n" +
-	"\aversion\x18\x05 \x01(\x03H\x01R\aversion\x88\x01\x01\x12\x1e\n" +
-	"\bbatch_id\x18\x06 \x01(\tH\x02R\abatchId\x88\x01\x01\x12$\n" +
-	"\vreason_code\x18\a \x01(\tH\x03R\n" +
-	"reasonCode\x88\x01\x01\x12/\n" +
-	"\x11client_request_id\x18\b \x01(\tH\x04R\x0fclientRequestId\x88\x01\x01B\f\n" +
-	"\n" +
-	"_target_idB\n" +
-	"\n" +
-	"\b_versionB\v\n" +
-	"\t_batch_idB\x0e\n" +
-	"\f_reason_codeB\x14\n" +
-	"\x12_client_request_id\"\xf2\x01\n" +
-	"\x06Counts\x12\x14\n" +
-	"\x05total\x18\x01 \x01(\x05R\x05total\x12\x14\n" +
-	"\x05ready\x18\x02 \x01(\x05R\x05ready\x12\x1c\n" +
-	"\tduplicate\x18\x03 \x01(\x05R\tduplicate\x12\x18\n" +
-	"\asuccess\x18\x04 \x01(\x05R\asuccess\x12\x16\n" +
-	"\x06failed\x18\x05 \x01(\x05R\x06failed\x12\x18\n" +
-	"\askipped\x18\x06 \x01(\x05R\askipped\x12\x18\n" +
-	"\aunknown\x18\a \x01(\x05R\aunknown\x12\x18\n" +
-	"\apending\x18\b \x01(\x05R\apending\x12\x1e\n" +
-	"\n" +
-	"processing\x18\t \x01(\x05R\n" +
-	"processing\"\x86\a\n" +
-	"\n" +
-	"ItemResult\x12\x17\n" +
-	"\aitem_id\x18\x01 \x01(\tR\x06itemId\x12\x1a\n" +
-	"\bposition\x18\x02 \x01(\x05R\bposition\x12\"\n" +
-	"\n" +
-	"row_number\x18\x03 \x01(\x05H\x00R\trowNumber\x88\x01\x01\x12 \n" +
-	"\tdevice_id\x18\x04 \x01(\tH\x01R\bdeviceId\x88\x01\x01\x12$\n" +
-	"\vdevice_code\x18\x05 \x01(\tH\x02R\n" +
-	"deviceCode\x88\x01\x01\x12\x16\n" +
-	"\x06result\x18\x06 \x01(\tR\x06result\x12$\n" +
-	"\vreason_code\x18\a \x01(\tH\x03R\n" +
-	"reasonCode\x88\x01\x01\x12\x19\n" +
-	"\x05field\x18\b \x01(\tH\x04R\x05field\x88\x01\x01\x12\x1d\n" +
-	"\amessage\x18\t \x01(\tH\x05R\amessage\x88\x01\x01\x12\"\n" +
-	"\n" +
-	"request_id\x18\n" +
-	" \x01(\tH\x06R\trequestId\x88\x01\x01\x12\x1d\n" +
-	"\aversion\x18\v \x01(\x03H\aR\aversion\x88\x01\x01\x122\n" +
-	"\x12membership_version\x18\f \x01(\x03H\bR\x11membershipVersion\x88\x01\x01\x124\n" +
-	"\x06status\x18\r \x01(\x0e2\x17.device.v1.DeviceStatusH\tR\x06status\x88\x01\x01\x121\n" +
-	"\x05input\x18\x0e \x01(\v2\x16.device.v1.DeviceInputH\n" +
-	"R\x05input\x88\x01\x01\x12#\n" +
-	"\rmatching_rows\x18\x0f \x03(\x05R\fmatchingRows\x120\n" +
-	"\amatches\x18\x10 \x03(\v2\x16.device.v1.DeviceLabelR\amatches\x12)\n" +
-	"\x10affected_actions\x18\x11 \x03(\tR\x0faffectedActions\x12\x17\n" +
-	"\x04name\x18\x12 \x01(\tH\vR\x04name\x88\x01\x01\x125\n" +
-	"\acurrent\x18\x13 \x01(\v2\x16.device.v1.DeviceLabelH\fR\acurrent\x88\x01\x01B\r\n" +
-	"\v_row_numberB\f\n" +
-	"\n" +
-	"_device_idB\x0e\n" +
-	"\f_device_codeB\x0e\n" +
-	"\f_reason_codeB\b\n" +
-	"\x06_fieldB\n" +
-	"\n" +
-	"\b_messageB\r\n" +
-	"\v_request_idB\n" +
-	"\n" +
-	"\b_versionB\x15\n" +
-	"\x13_membership_versionB\t\n" +
-	"\a_statusB\b\n" +
-	"\x06_inputB\a\n" +
-	"\x05_nameB\n" +
-	"\n" +
-	"\b_current\"\xa8\x01\n" +
-	"\vDeviceLabel\x12\x1b\n" +
-	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\x12\x1f\n" +
-	"\vdevice_code\x18\x02 \x01(\tR\n" +
-	"deviceCode\x12\x12\n" +
-	"\x04name\x18\x03 \x01(\tR\x04name\x12\x18\n" +
-	"\aversion\x18\x04 \x01(\x03R\aversion\x12-\n" +
-	"\x12membership_version\x18\x05 \x01(\x03R\x11membershipVersion\"\xb5\x03\n" +
-	"\aPreview\x12#\n" +
-	"\rpreview_token\x18\x01 \x01(\tR\fpreviewToken\x129\n" +
-	"\n" +
-	"expires_at\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\x12\x18\n" +
-	"\asummary\x18\x03 \x01(\tR\asummary\x12+\n" +
-	"\x05items\x18\x04 \x03(\v2\x15.device.v1.ItemResultR\x05items\x12\x1a\n" +
-	"\bwarnings\x18\x05 \x03(\tR\bwarnings\x121\n" +
-	"\x05input\x18\x06 \x01(\v2\x16.device.v1.DeviceInputH\x00R\x05input\x88\x01\x01\x12/\n" +
-	"\achanges\x18\a \x03(\v2\x15.device.v1.DifferenceR\achanges\x12\x1c\n" +
-	"\tduplicate\x18\b \x01(\bR\tduplicate\x120\n" +
-	"\amatches\x18\t \x03(\v2\x16.device.v1.DeviceLabelR\amatches\x12)\n" +
-	"\x10affected_actions\x18\n" +
-	" \x03(\tR\x0faffectedActionsB\b\n" +
-	"\x06_input\"\xfe\x02\n" +
-	"\fBatchPreview\x12\x19\n" +
-	"\bbatch_id\x18\x01 \x01(\tR\abatchId\x12#\n" +
-	"\rpreview_token\x18\x02 \x01(\tR\fpreviewToken\x129\n" +
-	"\n" +
-	"expires_at\x18\x03 \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\x12)\n" +
-	"\x06counts\x18\x04 \x01(\v2\x11.device.v1.CountsR\x06counts\x12+\n" +
-	"\x05items\x18\x05 \x03(\v2\x15.device.v1.ItemResultR\x05items\x12\x18\n" +
-	"\asummary\x18\x06 \x01(\tR\asummary\x12\x1a\n" +
-	"\bwarnings\x18\a \x03(\tR\bwarnings\x120\n" +
-	"\x05group\x18\b \x01(\v2\x15.device.v1.GroupLabelH\x00R\x05group\x88\x01\x01\x12\x1d\n" +
-	"\ajoining\x18\t \x01(\bH\x01R\ajoining\x88\x01\x01B\b\n" +
-	"\x06_groupB\n" +
-	"\n" +
-	"\b_joining\"\xe9\x02\n" +
-	"\vBatchResult\x12\x19\n" +
-	"\bbatch_id\x18\x01 \x01(\tR\abatchId\x12!\n" +
-	"\foperation_id\x18\x02 \x01(\tR\voperationId\x12\x16\n" +
-	"\x06status\x18\x03 \x01(\tR\x06status\x12)\n" +
-	"\x06counts\x18\x04 \x01(\v2\x11.device.v1.CountsR\x06counts\x12+\n" +
-	"\x05items\x18\x05 \x03(\v2\x15.device.v1.ItemResultR\x05items\x12'\n" +
-	"\fcontinuation\x18\x06 \x01(\tH\x00R\fcontinuation\x88\x01\x01\x12\x12\n" +
-	"\x04page\x18\a \x01(\x05R\x04page\x12\x1b\n" +
-	"\tpage_size\x18\b \x01(\x05R\bpageSize\x12\x1d\n" +
-	"\amessage\x18\t \x01(\tH\x01R\amessage\x88\x01\x01\x12\x16\n" +
-	"\x06action\x18\n" +
-	" \x01(\tR\x06actionB\x0f\n" +
-	"\r_continuationB\n" +
-	"\n" +
-	"\b_message\"m\n" +
-	"\bWorkbook\x12\x1b\n" +
-	"\tfile_name\x18\x01 \x01(\tR\bfileName\x12\x1d\n" +
-	"\n" +
-	"media_type\x18\x02 \x01(\tR\tmediaType\x12%\n" +
-	"\x0econtent_base64\x18\x03 \x01(\tR\rcontentBase64\"*\n" +
-	"\tSelection\x12\x1d\n" +
-	"\n" +
-	"device_ids\x18\x01 \x03(\tR\tdeviceIds\"\xa3\x02\n" +
-	"\tExportJob\x12\x1b\n" +
-	"\texport_id\x18\x01 \x01(\tR\bexportId\x12!\n" +
-	"\foperation_id\x18\x02 \x01(\tR\voperationId\x12\x16\n" +
-	"\x06status\x18\x03 \x01(\tR\x06status\x12\x1a\n" +
-	"\bprogress\x18\x04 \x01(\x05R\bprogress\x12\x1b\n" +
-	"\trow_count\x18\x05 \x01(\x05R\browCount\x12\x14\n" +
-	"\x05parts\x18\x06 \x01(\x05R\x05parts\x129\n" +
-	"\n" +
-	"expires_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\texpiresAt\x12$\n" +
-	"\vreason_code\x18\b \x01(\tH\x00R\n" +
-	"reasonCode\x88\x01\x01B\x0e\n" +
-	"\f_reason_code\"\xa7\x01\n" +
+	"\x16device/v1/device.proto\x12\tdevice.v1\x1a\x16device/v1/shared.proto\x1a\x17device/v1/catalog.proto\x1a\x18device/v1/material.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xa7\x01\n" +
 	"\x12ListDevicesRequest\x124\n" +
 	"\x06filter\x18\x01 \x01(\v2\x17.device.v1.DeviceFilterH\x00R\x06filter\x88\x01\x01\x12\x17\n" +
 	"\x04page\x18\x02 \x01(\x05H\x01R\x04page\x88\x01\x01\x12 \n" +
@@ -6737,8 +6772,14 @@ const file_device_v1_device_proto_rawDesc = "" +
 	"\a_filterB\a\n" +
 	"\x05_pageB\f\n" +
 	"\n" +
-	"_page_size\"\x88\x01\n" +
-	"\x13ListDevicesResponse\x12*\n" +
+	"_page_size\"~\n" +
+	"\x12DeviceDistribution\x12\x18\n" +
+	"\apending\x18\x01 \x01(\x03R\apending\x12\x18\n" +
+	"\aenabled\x18\x02 \x01(\x03R\aenabled\x12\x1a\n" +
+	"\bdisabled\x18\x03 \x01(\x03R\bdisabled\x12\x18\n" +
+	"\aretired\x18\x04 \x01(\x03R\aretired\"\xcb\x01\n" +
+	"\x13ListDevicesResponse\x12A\n" +
+	"\fdistribution\x18\x05 \x01(\v2\x1d.device.v1.DeviceDistributionR\fdistribution\x12*\n" +
 	"\x05items\x18\x01 \x03(\v2\x14.device.v1.DeviceRowR\x05items\x12\x14\n" +
 	"\x05total\x18\x02 \x01(\x03R\x05total\x12\x12\n" +
 	"\x04page\x18\x03 \x01(\x05R\x04page\x12\x1b\n" +
@@ -6781,7 +6822,7 @@ const file_device_v1_device_proto_rawDesc = "" +
 	"\a_device\"u\n" +
 	"\x1aPreviewDeviceUpdateRequest\x12)\n" +
 	"\x06target\x18\x01 \x01(\v2\x11.device.v1.TargetR\x06target\x12,\n" +
-	"\x05input\x18\x02 \x01(\v2\x16.device.v1.DeviceInputR\x05input\"K\n" +
+	"\x05input\x18\x02 \x01(\v2\x16.device.v1.DevicePatchR\x05input\"K\n" +
 	"\x1bPreviewDeviceUpdateResponse\x12,\n" +
 	"\apreview\x18\x01 \x01(\v2\x12.device.v1.PreviewR\apreview\"\xa5\x01\n" +
 	"\x13UpdateDeviceRequest\x12!\n" +
@@ -7078,13 +7119,246 @@ const file_device_v1_device_proto_rawDesc = "" +
 	"\x17GetGroupCreationRequest\x12!\n" +
 	"\foperation_id\x18\x01 \x01(\tR\voperationId\"H\n" +
 	"\x18GetGroupCreationResponse\x12,\n" +
-	"\areceipt\x18\x01 \x01(\v2\x12.device.v1.ReceiptR\areceipt*\x9a\x01\n" +
-	"\fDeviceStatus\x12\x1d\n" +
-	"\x19DEVICE_STATUS_UNSPECIFIED\x10\x00\x12\x19\n" +
-	"\x15DEVICE_STATUS_PENDING\x10\x01\x12\x19\n" +
-	"\x15DEVICE_STATUS_ENABLED\x10\x02\x12\x1a\n" +
-	"\x16DEVICE_STATUS_DISABLED\x10\x03\x12\x19\n" +
-	"\x15DEVICE_STATUS_RETIRED\x10\x042\xd4)\n" +
+	"\areceipt\x18\x01 \x01(\v2\x12.device.v1.ReceiptR\areceipt\"4\n" +
+	"\x15GetLinkedModelRequest\x12\x1b\n" +
+	"\tdevice_id\x18\x01 \x01(\tR\bdeviceId\"\xdd\x01\n" +
+	"\x16GetLinkedModelResponse\x12<\n" +
+	"\rmodel_summary\x18\x01 \x01(\v2\x17.device.v1.ModelSummaryR\fmodelSummary\x12?\n" +
+	"\x0eeffective_type\x18\x02 \x01(\v2\x18.device.v1.EffectiveTypeR\reffectiveType\x12'\n" +
+	"\x0fallowed_actions\x18\x03 \x03(\tR\x0eallowedActions\x12\x1b\n" +
+	"\tdevice_id\x18\x04 \x01(\tR\bdeviceId\"\xc3\x02\n" +
+	"\rCatalogOption\x12?\n" +
+	"\x0eeffective_type\x18\x01 \x01(\v2\x18.device.v1.EffectiveTypeR\reffectiveType\x12A\n" +
+	"\rmodel_summary\x18\x02 \x01(\v2\x17.device.v1.ModelSummaryH\x00R\fmodelSummary\x88\x01\x01\x12;\n" +
+	"\vtype_target\x18\x03 \x01(\v2\x15.device.v1.TypeTargetH\x01R\n" +
+	"typeTarget\x88\x01\x01\x12>\n" +
+	"\fmodel_target\x18\x04 \x01(\v2\x16.device.v1.ModelTargetH\x02R\vmodelTarget\x88\x01\x01B\x10\n" +
+	"\x0e_model_summaryB\x0e\n" +
+	"\f_type_targetB\x0f\n" +
+	"\r_model_target\"\xef\x02\n" +
+	" ListVisibleCatalogFiltersRequest\x12\x1d\n" +
+	"\akeyword\x18\x01 \x01(\tH\x00R\akeyword\x88\x01\x01\x12\"\n" +
+	"\n" +
+	"path_query\x18\x02 \x01(\tH\x01R\tpathQuery\x88\x01\x01\x12\x17\n" +
+	"\x04page\x18\x03 \x01(\x05H\x02R\x04page\x88\x01\x01\x12 \n" +
+	"\tpage_size\x18\x04 \x01(\x05H\x03R\bpageSize\x88\x01\x01\x12 \n" +
+	"\tparent_id\x18\x05 \x01(\tH\x04R\bparentId\x88\x01\x01\x12,\n" +
+	"\x0fbrowse_children\x18\a \x01(\bH\x05R\x0ebrowseChildren\x88\x01\x01\x12)\n" +
+	"\x04kind\x18\x06 \x01(\x0e2\x15.device.v1.ChoiceKindR\x04kindB\n" +
+	"\n" +
+	"\b_keywordB\r\n" +
+	"\v_path_queryB\a\n" +
+	"\x05_pageB\f\n" +
+	"\n" +
+	"_page_sizeB\f\n" +
+	"\n" +
+	"_parent_idB\x12\n" +
+	"\x10_browse_children\"\x9a\x01\n" +
+	"!ListVisibleCatalogFiltersResponse\x12.\n" +
+	"\x05items\x18\x01 \x03(\v2\x18.device.v1.CatalogOptionR\x05items\x12\x14\n" +
+	"\x05total\x18\x02 \x01(\x03R\x05total\x12\x12\n" +
+	"\x04page\x18\x03 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x04 \x01(\x05R\bpageSize\"\xed\x02\n" +
+	"\x1eListRegistrationOptionsRequest\x12\x1d\n" +
+	"\akeyword\x18\x01 \x01(\tH\x00R\akeyword\x88\x01\x01\x12\"\n" +
+	"\n" +
+	"path_query\x18\x02 \x01(\tH\x01R\tpathQuery\x88\x01\x01\x12\x17\n" +
+	"\x04page\x18\x03 \x01(\x05H\x02R\x04page\x88\x01\x01\x12 \n" +
+	"\tpage_size\x18\x04 \x01(\x05H\x03R\bpageSize\x88\x01\x01\x12 \n" +
+	"\tparent_id\x18\x05 \x01(\tH\x04R\bparentId\x88\x01\x01\x12,\n" +
+	"\x0fbrowse_children\x18\a \x01(\bH\x05R\x0ebrowseChildren\x88\x01\x01\x12)\n" +
+	"\x04kind\x18\x06 \x01(\x0e2\x15.device.v1.ChoiceKindR\x04kindB\n" +
+	"\n" +
+	"\b_keywordB\r\n" +
+	"\v_path_queryB\a\n" +
+	"\x05_pageB\f\n" +
+	"\n" +
+	"_page_sizeB\f\n" +
+	"\n" +
+	"_parent_idB\x12\n" +
+	"\x10_browse_children\"\x98\x01\n" +
+	"\x1fListRegistrationOptionsResponse\x12.\n" +
+	"\x05items\x18\x01 \x03(\v2\x18.device.v1.CatalogOptionR\x05items\x12\x14\n" +
+	"\x05total\x18\x02 \x01(\x03R\x05total\x12\x12\n" +
+	"\x04page\x18\x03 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x04 \x01(\x05R\bpageSize\"\xeb\x02\n" +
+	"\x1cListDirectTypeOptionsRequest\x12\x1d\n" +
+	"\akeyword\x18\x01 \x01(\tH\x00R\akeyword\x88\x01\x01\x12\"\n" +
+	"\n" +
+	"path_query\x18\x02 \x01(\tH\x01R\tpathQuery\x88\x01\x01\x12\x17\n" +
+	"\x04page\x18\x03 \x01(\x05H\x02R\x04page\x88\x01\x01\x12 \n" +
+	"\tpage_size\x18\x04 \x01(\x05H\x03R\bpageSize\x88\x01\x01\x12 \n" +
+	"\tparent_id\x18\x05 \x01(\tH\x04R\bparentId\x88\x01\x01\x12,\n" +
+	"\x0fbrowse_children\x18\a \x01(\bH\x05R\x0ebrowseChildren\x88\x01\x01\x12)\n" +
+	"\x06target\x18\x06 \x01(\v2\x11.device.v1.TargetR\x06targetB\n" +
+	"\n" +
+	"\b_keywordB\r\n" +
+	"\v_path_queryB\a\n" +
+	"\x05_pageB\f\n" +
+	"\n" +
+	"_page_sizeB\f\n" +
+	"\n" +
+	"_parent_idB\x12\n" +
+	"\x10_browse_children\"\x96\x01\n" +
+	"\x1dListDirectTypeOptionsResponse\x12.\n" +
+	"\x05items\x18\x01 \x03(\v2\x18.device.v1.CatalogOptionR\x05items\x12\x14\n" +
+	"\x05total\x18\x02 \x01(\x03R\x05total\x12\x12\n" +
+	"\x04page\x18\x03 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x04 \x01(\x05R\bpageSize\"\xed\x02\n" +
+	"\x1eListModelBindingOptionsRequest\x12\x1d\n" +
+	"\akeyword\x18\x01 \x01(\tH\x00R\akeyword\x88\x01\x01\x12\"\n" +
+	"\n" +
+	"path_query\x18\x02 \x01(\tH\x01R\tpathQuery\x88\x01\x01\x12\x17\n" +
+	"\x04page\x18\x03 \x01(\x05H\x02R\x04page\x88\x01\x01\x12 \n" +
+	"\tpage_size\x18\x04 \x01(\x05H\x03R\bpageSize\x88\x01\x01\x12 \n" +
+	"\tparent_id\x18\x05 \x01(\tH\x04R\bparentId\x88\x01\x01\x12,\n" +
+	"\x0fbrowse_children\x18\a \x01(\bH\x05R\x0ebrowseChildren\x88\x01\x01\x12)\n" +
+	"\x06target\x18\x06 \x01(\v2\x11.device.v1.TargetR\x06targetB\n" +
+	"\n" +
+	"\b_keywordB\r\n" +
+	"\v_path_queryB\a\n" +
+	"\x05_pageB\f\n" +
+	"\n" +
+	"_page_sizeB\f\n" +
+	"\n" +
+	"_parent_idB\x12\n" +
+	"\x10_browse_children\"\x98\x01\n" +
+	"\x1fListModelBindingOptionsResponse\x12.\n" +
+	"\x05items\x18\x01 \x03(\v2\x18.device.v1.CatalogOptionR\x05items\x12\x14\n" +
+	"\x05total\x18\x02 \x01(\x03R\x05total\x12\x12\n" +
+	"\x04page\x18\x03 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x04 \x01(\x05R\bpageSize\"\xf1\x02\n" +
+	"\"ListModelReplacementOptionsRequest\x12\x1d\n" +
+	"\akeyword\x18\x01 \x01(\tH\x00R\akeyword\x88\x01\x01\x12\"\n" +
+	"\n" +
+	"path_query\x18\x02 \x01(\tH\x01R\tpathQuery\x88\x01\x01\x12\x17\n" +
+	"\x04page\x18\x03 \x01(\x05H\x02R\x04page\x88\x01\x01\x12 \n" +
+	"\tpage_size\x18\x04 \x01(\x05H\x03R\bpageSize\x88\x01\x01\x12 \n" +
+	"\tparent_id\x18\x05 \x01(\tH\x04R\bparentId\x88\x01\x01\x12,\n" +
+	"\x0fbrowse_children\x18\a \x01(\bH\x05R\x0ebrowseChildren\x88\x01\x01\x12)\n" +
+	"\x06target\x18\x06 \x01(\v2\x11.device.v1.TargetR\x06targetB\n" +
+	"\n" +
+	"\b_keywordB\r\n" +
+	"\v_path_queryB\a\n" +
+	"\x05_pageB\f\n" +
+	"\n" +
+	"_page_sizeB\f\n" +
+	"\n" +
+	"_parent_idB\x12\n" +
+	"\x10_browse_children\"\x9c\x01\n" +
+	"#ListModelReplacementOptionsResponse\x12.\n" +
+	"\x05items\x18\x01 \x03(\v2\x18.device.v1.CatalogOptionR\x05items\x12\x14\n" +
+	"\x05total\x18\x02 \x01(\x03R\x05total\x12\x12\n" +
+	"\x04page\x18\x03 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x04 \x01(\x05R\bpageSize\"\xeb\x02\n" +
+	"\x1eListBatchBindingOptionsRequest\x12\x1d\n" +
+	"\akeyword\x18\x01 \x01(\tH\x00R\akeyword\x88\x01\x01\x12\"\n" +
+	"\n" +
+	"path_query\x18\x02 \x01(\tH\x01R\tpathQuery\x88\x01\x01\x12\x17\n" +
+	"\x04page\x18\x03 \x01(\x05H\x02R\x04page\x88\x01\x01\x12 \n" +
+	"\tpage_size\x18\x04 \x01(\x05H\x03R\bpageSize\x88\x01\x01\x12 \n" +
+	"\tparent_id\x18\x05 \x01(\tH\x04R\bparentId\x88\x01\x01\x12,\n" +
+	"\x0fbrowse_children\x18\a \x01(\bH\x05R\x0ebrowseChildren\x88\x01\x01\x12'\n" +
+	"\x05items\x18\x06 \x03(\v2\x11.device.v1.TargetR\x05itemsB\n" +
+	"\n" +
+	"\b_keywordB\r\n" +
+	"\v_path_queryB\a\n" +
+	"\x05_pageB\f\n" +
+	"\n" +
+	"_page_sizeB\f\n" +
+	"\n" +
+	"_parent_idB\x12\n" +
+	"\x10_browse_children\"\x98\x01\n" +
+	"\x1fListBatchBindingOptionsResponse\x12.\n" +
+	"\x05items\x18\x01 \x03(\v2\x18.device.v1.CatalogOptionR\x05items\x12\x14\n" +
+	"\x05total\x18\x02 \x01(\x03R\x05total\x12\x12\n" +
+	"\x04page\x18\x03 \x01(\x05R\x04page\x12\x1b\n" +
+	"\tpage_size\x18\x04 \x01(\x05R\bpageSize\"u\n" +
+	"\x1aPreviewModelBindingRequest\x12)\n" +
+	"\x06target\x18\x01 \x01(\v2\x11.device.v1.TargetR\x06target\x12,\n" +
+	"\x05model\x18\x02 \x01(\v2\x16.device.v1.ModelTargetR\x05model\"K\n" +
+	"\x1bPreviewModelBindingResponse\x12,\n" +
+	"\apreview\x18\x01 \x01(\v2\x12.device.v1.PreviewR\apreview\"\xf3\x01\n" +
+	"\x16BindDeviceModelRequest\x12!\n" +
+	"\foperation_id\x18\x01 \x01(\tR\voperationId\x12#\n" +
+	"\rpreview_token\x18\x02 \x01(\tR\fpreviewToken\x122\n" +
+	"\x12confirm_difference\x18\x03 \x01(\bH\x00R\x11confirmDifference\x88\x01\x01\x120\n" +
+	"\x11confirm_duplicate\x18\x04 \x01(\bH\x01R\x10confirmDuplicate\x88\x01\x01B\x15\n" +
+	"\x13_confirm_differenceB\x14\n" +
+	"\x12_confirm_duplicate\"\x85\x01\n" +
+	"\x17BindDeviceModelResponse\x12,\n" +
+	"\areceipt\x18\x01 \x01(\v2\x12.device.v1.ReceiptR\areceipt\x121\n" +
+	"\x06device\x18\x02 \x01(\v2\x14.device.v1.DeviceRowH\x00R\x06device\x88\x01\x01B\t\n" +
+	"\a_device\"\xb3\x01\n" +
+	"\x1ePreviewModelReplacementRequest\x12)\n" +
+	"\x06target\x18\x01 \x01(\v2\x11.device.v1.TargetR\x06target\x12,\n" +
+	"\x05model\x18\x02 \x01(\v2\x16.device.v1.ModelTargetR\x05model\x12 \n" +
+	"\fold_model_id\x18\x03 \x01(\tR\n" +
+	"oldModelId\x12\x16\n" +
+	"\x06reason\x18\x04 \x01(\tR\x06reason\"O\n" +
+	"\x1fPreviewModelReplacementResponse\x12,\n" +
+	"\apreview\x18\x01 \x01(\v2\x12.device.v1.PreviewR\apreview\"\xf6\x01\n" +
+	"\x19ReplaceDeviceModelRequest\x12!\n" +
+	"\foperation_id\x18\x01 \x01(\tR\voperationId\x12#\n" +
+	"\rpreview_token\x18\x02 \x01(\tR\fpreviewToken\x122\n" +
+	"\x12confirm_difference\x18\x03 \x01(\bH\x00R\x11confirmDifference\x88\x01\x01\x120\n" +
+	"\x11confirm_duplicate\x18\x04 \x01(\bH\x01R\x10confirmDuplicate\x88\x01\x01B\x15\n" +
+	"\x13_confirm_differenceB\x14\n" +
+	"\x12_confirm_duplicate\"\x88\x01\n" +
+	"\x1aReplaceDeviceModelResponse\x12,\n" +
+	"\areceipt\x18\x01 \x01(\v2\x12.device.v1.ReceiptR\areceipt\x121\n" +
+	"\x06device\x18\x02 \x01(\v2\x14.device.v1.DeviceRowH\x00R\x06device\x88\x01\x01B\t\n" +
+	"\a_device\"\x84\x01\n" +
+	"\x1dPreviewModelDetachmentRequest\x12)\n" +
+	"\x06target\x18\x01 \x01(\v2\x11.device.v1.TargetR\x06target\x12 \n" +
+	"\fold_model_id\x18\x03 \x01(\tR\n" +
+	"oldModelId\x12\x16\n" +
+	"\x06reason\x18\x04 \x01(\tR\x06reason\"N\n" +
+	"\x1ePreviewModelDetachmentResponse\x12,\n" +
+	"\apreview\x18\x01 \x01(\v2\x12.device.v1.PreviewR\apreview\"b\n" +
+	"\x18UnbindDeviceModelRequest\x12!\n" +
+	"\foperation_id\x18\x01 \x01(\tR\voperationId\x12#\n" +
+	"\rpreview_token\x18\x02 \x01(\tR\fpreviewToken\"\x87\x01\n" +
+	"\x19UnbindDeviceModelResponse\x12,\n" +
+	"\areceipt\x18\x01 \x01(\v2\x12.device.v1.ReceiptR\areceipt\x121\n" +
+	"\x06device\x18\x02 \x01(\v2\x14.device.v1.DeviceRowH\x00R\x06device\x88\x01\x01B\t\n" +
+	"\a_device\"x\n" +
+	"\x1fPreviewBatchModelBindingRequest\x12'\n" +
+	"\x05items\x18\x01 \x03(\v2\x11.device.v1.TargetR\x05items\x12,\n" +
+	"\x05model\x18\x02 \x01(\v2\x16.device.v1.ModelTargetR\x05model\"U\n" +
+	" PreviewBatchModelBindingResponse\x121\n" +
+	"\apreview\x18\x01 \x01(\v2\x17.device.v1.BatchPreviewR\apreview\"\x86\x01\n" +
+	"\x0fBindingDecision\x12\x17\n" +
+	"\aitem_id\x18\x01 \x01(\tR\x06itemId\x12-\n" +
+	"\x12confirm_difference\x18\x02 \x01(\bR\x11confirmDifference\x12+\n" +
+	"\x11confirm_duplicate\x18\x03 \x01(\bR\x10confirmDuplicate\"\x93\x02\n" +
+	"\x1bBatchBindDeviceModelRequest\x12!\n" +
+	"\foperation_id\x18\x01 \x01(\tR\voperationId\x12\x19\n" +
+	"\bbatch_id\x18\x02 \x01(\tR\abatchId\x12(\n" +
+	"\rpreview_token\x18\x03 \x01(\tH\x00R\fpreviewToken\x88\x01\x01\x12'\n" +
+	"\fcontinuation\x18\x04 \x01(\tH\x01R\fcontinuation\x88\x01\x01\x12@\n" +
+	"\rconfirmations\x18\x05 \x03(\v2\x1a.device.v1.BindingDecisionR\rconfirmationsB\x10\n" +
+	"\x0e_preview_tokenB\x0f\n" +
+	"\r_continuation\"L\n" +
+	"\x1cBatchBindDeviceModelResponse\x12,\n" +
+	"\x05batch\x18\x01 \x01(\v2\x16.device.v1.BatchResultR\x05batch\"\xd1\x01\n" +
+	"\x17GetBindingResultRequest\x12!\n" +
+	"\foperation_id\x18\x01 \x01(\tR\voperationId\x12\x19\n" +
+	"\bbatch_id\x18\x02 \x01(\tR\abatchId\x12\x1b\n" +
+	"\x06result\x18\x03 \x01(\tH\x00R\x06result\x88\x01\x01\x12\x17\n" +
+	"\x04page\x18\x04 \x01(\x05H\x01R\x04page\x88\x01\x01\x12 \n" +
+	"\tpage_size\x18\x05 \x01(\x05H\x02R\bpageSize\x88\x01\x01B\t\n" +
+	"\a_resultB\a\n" +
+	"\x05_pageB\f\n" +
+	"\n" +
+	"_page_size\"H\n" +
+	"\x18GetBindingResultResponse\x12,\n" +
+	"\x05batch\x18\x01 \x01(\v2\x16.device.v1.BatchResultR\x05batch*V\n" +
+	"\n" +
+	"ChoiceKind\x12\x1b\n" +
+	"\x17CHOICE_KIND_UNSPECIFIED\x10\x00\x12\x14\n" +
+	"\x10CHOICE_KIND_TYPE\x10\x01\x12\x15\n" +
+	"\x11CHOICE_KIND_MODEL\x10\x022\x8e~\n" +
 	"\rDeviceService\x12r\n" +
 	"\vListDevices\x12\x1d.device.v1.ListDevicesRequest\x1a\x1e.device.v1.ListDevicesResponse\"$\x82\xd3\xe4\x93\x02\x1e:\x01*\"\x19/api/device/v1/items/list\x12k\n" +
 	"\tGetDevice\x12\x1b.device.v1.GetDeviceRequest\x1a\x1c.device.v1.GetDeviceResponse\"#\x82\xd3\xe4\x93\x02\x1d\x12\x1b/api/device/v1/items/detail\x12\x84\x01\n" +
@@ -7125,7 +7399,81 @@ const file_device_v1_device_proto_rawDesc = "" +
 	"\x13GetMembershipResult\x12%.device.v1.GetMembershipResultRequest\x1a&.device.v1.GetMembershipResultResponse\"%\x82\xd3\xe4\x93\x02\x1f\x12\x1d/api/device/v1/members/result\x12\x89\x01\n" +
 	"\x12GetDeviceOperation\x12$.device.v1.GetDeviceOperationRequest\x1a%.device.v1.GetDeviceOperationResponse\"&\x82\xd3\xe4\x93\x02 \x12\x1e/api/device/v1/items/operation\x12\x87\x01\n" +
 	"\x11GetGroupOperation\x12#.device.v1.GetGroupOperationRequest\x1a$.device.v1.GetGroupOperationResponse\"'\x82\xd3\xe4\x93\x02!\x12\x1f/api/device/v1/groups/operation\x12\x83\x01\n" +
-	"\x10GetGroupCreation\x12\".device.v1.GetGroupCreationRequest\x1a#.device.v1.GetGroupCreationResponse\"&\x82\xd3\xe4\x93\x02 \x12\x1e/api/device/v1/groups/creationB+Z)stone-links/server/gen/device/v1;devicev1b\x06proto3"
+	"\x10GetGroupCreation\x12\".device.v1.GetGroupCreationRequest\x1a#.device.v1.GetGroupCreationResponse\"&\x82\xd3\xe4\x93\x02 \x12\x1e/api/device/v1/groups/creation\x12~\n" +
+	"\x0fListDeviceTypes\x12!.device.v1.ListDeviceTypesRequest\x1a\".device.v1.ListDeviceTypesResponse\"$\x82\xd3\xe4\x93\x02\x1e:\x01*\"\x19/api/device/v1/types/list\x12w\n" +
+	"\rGetDeviceType\x12\x1f.device.v1.GetDeviceTypeRequest\x1a .device.v1.GetDeviceTypeResponse\"#\x82\xd3\xe4\x93\x02\x1d\x12\x1b/api/device/v1/types/detail\x12{\n" +
+	"\x0eListTypeEvents\x12 .device.v1.ListTypeEventsRequest\x1a!.device.v1.ListTypeEventsResponse\"$\x82\xd3\xe4\x93\x02\x1e\x12\x1c/api/device/v1/types/history\x12\x83\x01\n" +
+	"\x10CreateDeviceType\x12\".device.v1.CreateDeviceTypeRequest\x1a#.device.v1.CreateDeviceTypeResponse\"&\x82\xd3\xe4\x93\x02 :\x01*\"\x1b/api/device/v1/types/create\x12\x8e\x01\n" +
+	"\x11PreviewTypeUpdate\x12#.device.v1.PreviewTypeUpdateRequest\x1a$.device.v1.PreviewTypeUpdateResponse\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/device/v1/types/update-preview\x12\x83\x01\n" +
+	"\x10UpdateDeviceType\x12\".device.v1.UpdateDeviceTypeRequest\x1a#.device.v1.UpdateDeviceTypeResponse\"&\x82\xd3\xe4\x93\x02 :\x01*\"\x1b/api/device/v1/types/update\x12\x86\x01\n" +
+	"\x0fPreviewTypeMove\x12!.device.v1.PreviewTypeMoveRequest\x1a\".device.v1.PreviewTypeMoveResponse\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/device/v1/types/move-preview\x12{\n" +
+	"\x0eMoveDeviceType\x12 .device.v1.MoveDeviceTypeRequest\x1a!.device.v1.MoveDeviceTypeResponse\"$\x82\xd3\xe4\x93\x02\x1e:\x01*\"\x19/api/device/v1/types/move\x12\x8e\x01\n" +
+	"\x11PreviewTypeEnable\x12#.device.v1.PreviewTypeEnableRequest\x1a$.device.v1.PreviewTypeEnableResponse\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/device/v1/types/enable-preview\x12\x83\x01\n" +
+	"\x10EnableDeviceType\x12\".device.v1.EnableDeviceTypeRequest\x1a#.device.v1.EnableDeviceTypeResponse\"&\x82\xd3\xe4\x93\x02 :\x01*\"\x1b/api/device/v1/types/enable\x12\x92\x01\n" +
+	"\x12PreviewTypeDisable\x12$.device.v1.PreviewTypeDisableRequest\x1a%.device.v1.PreviewTypeDisableResponse\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/device/v1/types/disable-preview\x12\x87\x01\n" +
+	"\x11DisableDeviceType\x12#.device.v1.DisableDeviceTypeRequest\x1a$.device.v1.DisableDeviceTypeResponse\"'\x82\xd3\xe4\x93\x02!:\x01*\"\x1c/api/device/v1/types/disable\x12\x94\x01\n" +
+	"\x13PreviewTypeDeletion\x12%.device.v1.PreviewTypeDeletionRequest\x1a&.device.v1.PreviewTypeDeletionResponse\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/device/v1/types/delete-preview\x12\x83\x01\n" +
+	"\x10DeleteDeviceType\x12\".device.v1.DeleteDeviceTypeRequest\x1a#.device.v1.DeleteDeviceTypeResponse\"&\x82\xd3\xe4\x93\x02 :\x01*\"\x1b/api/device/v1/types/delete\x12\x82\x01\n" +
+	"\x0eBeginTypeSplit\x12 .device.v1.BeginTypeSplitRequest\x1a!.device.v1.BeginTypeSplitResponse\"+\x82\xd3\xe4\x93\x02%:\x01*\" /api/device/v1/types/split-begin\x12\x87\x01\n" +
+	"\x10PutTypeSplitPart\x12\".device.v1.PutTypeSplitPartRequest\x1a#.device.v1.PutTypeSplitPartResponse\"*\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/device/v1/types/split-part\x12\x8a\x01\n" +
+	"\x10PreviewTypeSplit\x12\".device.v1.PreviewTypeSplitRequest\x1a#.device.v1.PreviewTypeSplitResponse\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/device/v1/types/split-preview\x12\x7f\n" +
+	"\x0fSplitDeviceType\x12!.device.v1.SplitDeviceTypeRequest\x1a\".device.v1.SplitDeviceTypeResponse\"%\x82\xd3\xe4\x93\x02\x1f:\x01*\"\x1a/api/device/v1/types/split\x12\x83\x01\n" +
+	"\x10GetTypeOperation\x12\".device.v1.GetTypeOperationRequest\x1a#.device.v1.GetTypeOperationResponse\"&\x82\xd3\xe4\x93\x02 \x12\x1e/api/device/v1/types/operation\x12\x82\x01\n" +
+	"\x10ListDeviceModels\x12\".device.v1.ListDeviceModelsRequest\x1a#.device.v1.ListDeviceModelsResponse\"%\x82\xd3\xe4\x93\x02\x1f:\x01*\"\x1a/api/device/v1/models/list\x12{\n" +
+	"\x0eGetDeviceModel\x12 .device.v1.GetDeviceModelRequest\x1a!.device.v1.GetDeviceModelResponse\"$\x82\xd3\xe4\x93\x02\x1e\x12\x1c/api/device/v1/models/detail\x12\x98\x01\n" +
+	"\x14PreviewModelCreation\x12&.device.v1.PreviewModelCreationRequest\x1a'.device.v1.PreviewModelCreationResponse\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/device/v1/models/create-preview\x12\x87\x01\n" +
+	"\x11CreateDeviceModel\x12#.device.v1.CreateDeviceModelRequest\x1a$.device.v1.CreateDeviceModelResponse\"'\x82\xd3\xe4\x93\x02!:\x01*\"\x1c/api/device/v1/models/create\x12\x92\x01\n" +
+	"\x12PreviewModelUpdate\x12$.device.v1.PreviewModelUpdateRequest\x1a%.device.v1.PreviewModelUpdateResponse\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/device/v1/models/update-preview\x12\x87\x01\n" +
+	"\x11UpdateDeviceModel\x12#.device.v1.UpdateDeviceModelRequest\x1a$.device.v1.UpdateDeviceModelResponse\"'\x82\xd3\xe4\x93\x02!:\x01*\"\x1c/api/device/v1/models/update\x12\x9f\x01\n" +
+	"\x16PreviewModelCorrection\x12(.device.v1.PreviewModelCorrectionRequest\x1a).device.v1.PreviewModelCorrectionResponse\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/device/v1/models/correct-preview\x12\x91\x01\n" +
+	"\x14CorrectModelIdentity\x12&.device.v1.CorrectModelIdentityRequest\x1a'.device.v1.CorrectModelIdentityResponse\"(\x82\xd3\xe4\x93\x02\":\x01*\"\x1d/api/device/v1/models/correct\x12\x92\x01\n" +
+	"\x12PreviewModelEnable\x12$.device.v1.PreviewModelEnableRequest\x1a%.device.v1.PreviewModelEnableResponse\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/device/v1/models/enable-preview\x12\x8a\x01\n" +
+	"\x12EnableDeviceModels\x12$.device.v1.EnableDeviceModelsRequest\x1a%.device.v1.EnableDeviceModelsResponse\"'\x82\xd3\xe4\x93\x02!:\x01*\"\x1c/api/device/v1/models/enable\x12\x96\x01\n" +
+	"\x13PreviewModelDisable\x12%.device.v1.PreviewModelDisableRequest\x1a&.device.v1.PreviewModelDisableResponse\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/device/v1/models/disable-preview\x12\x8e\x01\n" +
+	"\x13DisableDeviceModels\x12%.device.v1.DisableDeviceModelsRequest\x1a&.device.v1.DisableDeviceModelsResponse\"(\x82\xd3\xe4\x93\x02\":\x01*\"\x1d/api/device/v1/models/disable\x12\x98\x01\n" +
+	"\x14PreviewModelDeletion\x12&.device.v1.PreviewModelDeletionRequest\x1a'.device.v1.PreviewModelDeletionResponse\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/device/v1/models/delete-preview\x12\x87\x01\n" +
+	"\x11DeleteDeviceModel\x12#.device.v1.DeleteDeviceModelRequest\x1a$.device.v1.DeleteDeviceModelResponse\"'\x82\xd3\xe4\x93\x02!:\x01*\"\x1c/api/device/v1/models/delete\x12\xac\x01\n" +
+	"\x1aPreviewModelClassification\x12,.device.v1.PreviewModelClassificationRequest\x1a-.device.v1.PreviewModelClassificationResponse\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/device/v1/models/classify-preview\x12\x92\x01\n" +
+	"\x14ClassifyDeviceModels\x12&.device.v1.ClassifyDeviceModelsRequest\x1a'.device.v1.ClassifyDeviceModelsResponse\")\x82\xd3\xe4\x93\x02#:\x01*\"\x1e/api/device/v1/models/classify\x12\x7f\n" +
+	"\x0fListModelEvents\x12!.device.v1.ListModelEventsRequest\x1a\".device.v1.ListModelEventsResponse\"%\x82\xd3\xe4\x93\x02\x1f\x12\x1d/api/device/v1/models/history\x12\x87\x01\n" +
+	"\x11GetModelOperation\x12#.device.v1.GetModelOperationRequest\x1a$.device.v1.GetModelOperationResponse\"'\x82\xd3\xe4\x93\x02!\x12\x1f/api/device/v1/models/operation\x12\x80\x01\n" +
+	"\x0eGetLinkedModel\x12 .device.v1.GetLinkedModelRequest\x1a!.device.v1.GetLinkedModelResponse\")\x82\xd3\xe4\x93\x02#\x12!/api/device/v1/items/linked-model\x12\xa7\x01\n" +
+	"\x19ListVisibleCatalogFilters\x12+.device.v1.ListVisibleCatalogFiltersRequest\x1a,.device.v1.ListVisibleCatalogFiltersResponse\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/device/v1/items/catalog-filters\x12\x9a\x01\n" +
+	"\x17ListRegistrationOptions\x12).device.v1.ListRegistrationOptionsRequest\x1a*.device.v1.ListRegistrationOptionsResponse\"(\x82\xd3\xe4\x93\x02\":\x01*\"\x1d/api/device/v1/choices/create\x12\x92\x01\n" +
+	"\x15ListDirectTypeOptions\x12'.device.v1.ListDirectTypeOptionsRequest\x1a(.device.v1.ListDirectTypeOptionsResponse\"&\x82\xd3\xe4\x93\x02 :\x01*\"\x1b/api/device/v1/choices/edit\x12\x98\x01\n" +
+	"\x17ListModelBindingOptions\x12).device.v1.ListModelBindingOptionsRequest\x1a*.device.v1.ListModelBindingOptionsResponse\"&\x82\xd3\xe4\x93\x02 :\x01*\"\x1b/api/device/v1/choices/bind\x12\xa7\x01\n" +
+	"\x1bListModelReplacementOptions\x12-.device.v1.ListModelReplacementOptionsRequest\x1a..device.v1.ListModelReplacementOptionsResponse\")\x82\xd3\xe4\x93\x02#:\x01*\"\x1e/api/device/v1/choices/replace\x12\x99\x01\n" +
+	"\x17ListBatchBindingOptions\x12).device.v1.ListBatchBindingOptionsRequest\x1a*.device.v1.ListBatchBindingOptionsResponse\"'\x82\xd3\xe4\x93\x02!:\x01*\"\x1c/api/device/v1/choices/batch\x12\x92\x01\n" +
+	"\x13PreviewModelBinding\x12%.device.v1.PreviewModelBindingRequest\x1a&.device.v1.PreviewModelBindingResponse\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/device/v1/links/bind-preview\x12~\n" +
+	"\x0fBindDeviceModel\x12!.device.v1.BindDeviceModelRequest\x1a\".device.v1.BindDeviceModelResponse\"$\x82\xd3\xe4\x93\x02\x1e:\x01*\"\x19/api/device/v1/links/bind\x12\xa1\x01\n" +
+	"\x17PreviewModelReplacement\x12).device.v1.PreviewModelReplacementRequest\x1a*.device.v1.PreviewModelReplacementResponse\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/device/v1/links/replace-preview\x12\x8a\x01\n" +
+	"\x12ReplaceDeviceModel\x12$.device.v1.ReplaceDeviceModelRequest\x1a%.device.v1.ReplaceDeviceModelResponse\"'\x82\xd3\xe4\x93\x02!:\x01*\"\x1c/api/device/v1/links/replace\x12\x9d\x01\n" +
+	"\x16PreviewModelDetachment\x12(.device.v1.PreviewModelDetachmentRequest\x1a).device.v1.PreviewModelDetachmentResponse\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/device/v1/links/unbind-preview\x12\x86\x01\n" +
+	"\x11UnbindDeviceModel\x12#.device.v1.UnbindDeviceModelRequest\x1a$.device.v1.UnbindDeviceModelResponse\"&\x82\xd3\xe4\x93\x02 :\x01*\"\x1b/api/device/v1/links/unbind\x12\xa2\x01\n" +
+	"\x18PreviewBatchModelBinding\x12*.device.v1.PreviewBatchModelBindingRequest\x1a+.device.v1.PreviewBatchModelBindingResponse\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/device/v1/links/batch-preview\x12\x8e\x01\n" +
+	"\x14BatchBindDeviceModel\x12&.device.v1.BatchBindDeviceModelRequest\x1a'.device.v1.BatchBindDeviceModelResponse\"%\x82\xd3\xe4\x93\x02\x1f:\x01*\"\x1a/api/device/v1/links/batch\x12\x80\x01\n" +
+	"\x10GetBindingResult\x12\".device.v1.GetBindingResultRequest\x1a#.device.v1.GetBindingResultResponse\"#\x82\xd3\xe4\x93\x02\x1d\x12\x1b/api/device/v1/links/result\x12\x99\x01\n" +
+	"\x14ListPreviewMaterials\x12&.device.v1.ListPreviewMaterialsRequest\x1a'.device.v1.ListPreviewMaterialsResponse\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/device/v1/materials/preview-list\x12\x9d\x01\n" +
+	"\x15ListDownloadMaterials\x12'.device.v1.ListDownloadMaterialsRequest\x1a(.device.v1.ListDownloadMaterialsResponse\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/device/v1/materials/download-list\x12\x9f\x01\n" +
+	"\x16ListVersionedMaterials\x12(.device.v1.ListVersionedMaterialsRequest\x1a).device.v1.ListVersionedMaterialsResponse\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/device/v1/materials/history-list\x12\x95\x01\n" +
+	"\x14ListMaterialVersions\x12&.device.v1.ListMaterialVersionsRequest\x1a'.device.v1.ListMaterialVersionsResponse\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/device/v1/materials/versions\x12\x9a\x01\n" +
+	"\x14StartMaterialPreview\x12&.device.v1.StartMaterialPreviewRequest\x1a'.device.v1.StartMaterialPreviewResponse\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/device/v1/materials/preview-start\x12\x96\x01\n" +
+	"\x13ReadMaterialPreview\x12%.device.v1.ReadMaterialPreviewRequest\x1a&.device.v1.ReadMaterialPreviewResponse\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/device/v1/materials/preview-part\x12\x9e\x01\n" +
+	"\x15StartMaterialDownload\x12'.device.v1.StartMaterialDownloadRequest\x1a(.device.v1.StartMaterialDownloadResponse\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/device/v1/materials/download-start\x12\x8e\x01\n" +
+	"\x10ReadMaterialPart\x12\".device.v1.ReadMaterialPartRequest\x1a#.device.v1.ReadMaterialPartResponse\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/device/v1/materials/download-part\x12\x98\x01\n" +
+	"\x14ListManagedMaterials\x12&.device.v1.ListManagedMaterialsRequest\x1a'.device.v1.ListManagedMaterialsResponse\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/device/v1/materials/manage-list\x12\x96\x01\n" +
+	"\x13BeginMaterialUpload\x12%.device.v1.BeginMaterialUploadRequest\x1a&.device.v1.BeginMaterialUploadResponse\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/device/v1/materials/upload-begin\x12\x89\x01\n" +
+	"\x0fPutMaterialPart\x12!.device.v1.PutMaterialPartRequest\x1a\".device.v1.PutMaterialPartResponse\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/device/v1/materials/upload-part\x12\x9e\x01\n" +
+	"\x15PrepareMaterialUpload\x12'.device.v1.PrepareMaterialUploadRequest\x1a(.device.v1.PrepareMaterialUploadResponse\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/device/v1/materials/upload-prepare\x12\x8e\x01\n" +
+	"\x11GetMaterialUpload\x12#.device.v1.GetMaterialUploadRequest\x1a$.device.v1.GetMaterialUploadResponse\".\x82\xd3\xe4\x93\x02(\x12&/api/device/v1/materials/upload-status\x12\x9a\x01\n" +
+	"\x14CancelMaterialUpload\x12&.device.v1.CancelMaterialUploadRequest\x1a'.device.v1.CancelMaterialUploadResponse\"1\x82\xd3\xe4\x93\x02+:\x01*\"&/api/device/v1/materials/upload-cancel\x12\x9c\x01\n" +
+	"\x15PreviewMaterialChange\x12'.device.v1.PreviewMaterialChangeRequest\x1a(.device.v1.PreviewMaterialChangeResponse\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/device/v1/materials/save-preview\x12\x88\x01\n" +
+	"\x11SaveModelMaterial\x12#.device.v1.SaveModelMaterialRequest\x1a$.device.v1.SaveModelMaterialResponse\"(\x82\xd3\xe4\x93\x02\":\x01*\"\x1d/api/device/v1/materials/save\x12}\n" +
+	"\rSetModelCover\x12\x1f.device.v1.SetModelCoverRequest\x1a .device.v1.SetModelCoverResponse\")\x82\xd3\xe4\x93\x02#:\x01*\"\x1e/api/device/v1/materials/cover\x12\x9e\x01\n" +
+	"\x16ListDeletableMaterials\x12(.device.v1.ListDeletableMaterialsRequest\x1a).device.v1.ListDeletableMaterialsResponse\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/device/v1/materials/delete-list\x12\xa4\x01\n" +
+	"\x17PreviewMaterialDeletion\x12).device.v1.PreviewMaterialDeletionRequest\x1a*.device.v1.PreviewMaterialDeletionResponse\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/device/v1/materials/delete-preview\x12\x90\x01\n" +
+	"\x13DeleteModelMaterial\x12%.device.v1.DeleteModelMaterialRequest\x1a&.device.v1.DeleteModelMaterialResponse\"*\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/device/v1/materials/delete\x12\x93\x01\n" +
+	"\x14GetMaterialOperation\x12&.device.v1.GetMaterialOperationRequest\x1a'.device.v1.GetMaterialOperationResponse\"*\x82\xd3\xe4\x93\x02$\x12\"/api/device/v1/materials/operationB+Z)stone-links/server/gen/device/v1;devicev1b\x06proto3"
 
 var (
 	file_device_v1_device_proto_rawDescOnce sync.Once
@@ -7140,293 +7488,598 @@ func file_device_v1_device_proto_rawDescGZIP() []byte {
 }
 
 var file_device_v1_device_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_device_v1_device_proto_msgTypes = make([]protoimpl.MessageInfo, 100)
+var file_device_v1_device_proto_msgTypes = make([]protoimpl.MessageInfo, 115)
 var file_device_v1_device_proto_goTypes = []any{
-	(DeviceStatus)(0),                       // 0: device.v1.DeviceStatus
-	(*DeviceInput)(nil),                     // 1: device.v1.DeviceInput
-	(*DeviceFilter)(nil),                    // 2: device.v1.DeviceFilter
-	(*GroupLabel)(nil),                      // 3: device.v1.GroupLabel
-	(*Actor)(nil),                           // 4: device.v1.Actor
-	(*DeviceRow)(nil),                       // 5: device.v1.DeviceRow
-	(*DeviceDetail)(nil),                    // 6: device.v1.DeviceDetail
-	(*GroupRow)(nil),                        // 7: device.v1.GroupRow
-	(*Target)(nil),                          // 8: device.v1.Target
-	(*Difference)(nil),                      // 9: device.v1.Difference
-	(*Event)(nil),                           // 10: device.v1.Event
-	(*Receipt)(nil),                         // 11: device.v1.Receipt
-	(*Counts)(nil),                          // 12: device.v1.Counts
-	(*ItemResult)(nil),                      // 13: device.v1.ItemResult
-	(*DeviceLabel)(nil),                     // 14: device.v1.DeviceLabel
-	(*Preview)(nil),                         // 15: device.v1.Preview
-	(*BatchPreview)(nil),                    // 16: device.v1.BatchPreview
-	(*BatchResult)(nil),                     // 17: device.v1.BatchResult
-	(*Workbook)(nil),                        // 18: device.v1.Workbook
-	(*Selection)(nil),                       // 19: device.v1.Selection
-	(*ExportJob)(nil),                       // 20: device.v1.ExportJob
-	(*ListDevicesRequest)(nil),              // 21: device.v1.ListDevicesRequest
-	(*ListDevicesResponse)(nil),             // 22: device.v1.ListDevicesResponse
-	(*GetDeviceRequest)(nil),                // 23: device.v1.GetDeviceRequest
-	(*GetDeviceResponse)(nil),               // 24: device.v1.GetDeviceResponse
-	(*ListDeviceHistoryRequest)(nil),        // 25: device.v1.ListDeviceHistoryRequest
-	(*ListDeviceHistoryResponse)(nil),       // 26: device.v1.ListDeviceHistoryResponse
-	(*PreviewRegistrationRequest)(nil),      // 27: device.v1.PreviewRegistrationRequest
-	(*PreviewRegistrationResponse)(nil),     // 28: device.v1.PreviewRegistrationResponse
-	(*RegisterDeviceRequest)(nil),           // 29: device.v1.RegisterDeviceRequest
-	(*RegisterDeviceResponse)(nil),          // 30: device.v1.RegisterDeviceResponse
-	(*PreviewDeviceUpdateRequest)(nil),      // 31: device.v1.PreviewDeviceUpdateRequest
-	(*PreviewDeviceUpdateResponse)(nil),     // 32: device.v1.PreviewDeviceUpdateResponse
-	(*UpdateDeviceRequest)(nil),             // 33: device.v1.UpdateDeviceRequest
-	(*UpdateDeviceResponse)(nil),            // 34: device.v1.UpdateDeviceResponse
-	(*PreviewEnableRequest)(nil),            // 35: device.v1.PreviewEnableRequest
-	(*PreviewEnableResponse)(nil),           // 36: device.v1.PreviewEnableResponse
-	(*EnableDevicesRequest)(nil),            // 37: device.v1.EnableDevicesRequest
-	(*EnableDevicesResponse)(nil),           // 38: device.v1.EnableDevicesResponse
-	(*PreviewDisableRequest)(nil),           // 39: device.v1.PreviewDisableRequest
-	(*PreviewDisableResponse)(nil),          // 40: device.v1.PreviewDisableResponse
-	(*DisableDevicesRequest)(nil),           // 41: device.v1.DisableDevicesRequest
-	(*DisableDevicesResponse)(nil),          // 42: device.v1.DisableDevicesResponse
-	(*PreviewRetireRequest)(nil),            // 43: device.v1.PreviewRetireRequest
-	(*PreviewRetireResponse)(nil),           // 44: device.v1.PreviewRetireResponse
-	(*RetireDevicesRequest)(nil),            // 45: device.v1.RetireDevicesRequest
-	(*RetireDevicesResponse)(nil),           // 46: device.v1.RetireDevicesResponse
-	(*PreviewDeleteRequest)(nil),            // 47: device.v1.PreviewDeleteRequest
-	(*PreviewDeleteResponse)(nil),           // 48: device.v1.PreviewDeleteResponse
-	(*DeleteDevicesRequest)(nil),            // 49: device.v1.DeleteDevicesRequest
-	(*DeleteDevicesResponse)(nil),           // 50: device.v1.DeleteDevicesResponse
-	(*ListDeviceGroupsRequest)(nil),         // 51: device.v1.ListDeviceGroupsRequest
-	(*ListDeviceGroupsResponse)(nil),        // 52: device.v1.ListDeviceGroupsResponse
-	(*GetDeviceGroupRequest)(nil),           // 53: device.v1.GetDeviceGroupRequest
-	(*GetDeviceGroupResponse)(nil),          // 54: device.v1.GetDeviceGroupResponse
-	(*CreateDeviceGroupRequest)(nil),        // 55: device.v1.CreateDeviceGroupRequest
-	(*CreateDeviceGroupResponse)(nil),       // 56: device.v1.CreateDeviceGroupResponse
-	(*UpdateDeviceGroupRequest)(nil),        // 57: device.v1.UpdateDeviceGroupRequest
-	(*UpdateDeviceGroupResponse)(nil),       // 58: device.v1.UpdateDeviceGroupResponse
-	(*PreviewGroupDeletionRequest)(nil),     // 59: device.v1.PreviewGroupDeletionRequest
-	(*PreviewGroupDeletionResponse)(nil),    // 60: device.v1.PreviewGroupDeletionResponse
-	(*DeleteDeviceGroupRequest)(nil),        // 61: device.v1.DeleteDeviceGroupRequest
-	(*DeleteDeviceGroupResponse)(nil),       // 62: device.v1.DeleteDeviceGroupResponse
-	(*ListMembershipOptionsRequest)(nil),    // 63: device.v1.ListMembershipOptionsRequest
-	(*ListMembershipOptionsResponse)(nil),   // 64: device.v1.ListMembershipOptionsResponse
-	(*PreviewMembershipRequest)(nil),        // 65: device.v1.PreviewMembershipRequest
-	(*PreviewMembershipResponse)(nil),       // 66: device.v1.PreviewMembershipResponse
-	(*ChangeMembershipRequest)(nil),         // 67: device.v1.ChangeMembershipRequest
-	(*ChangeMembershipResponse)(nil),        // 68: device.v1.ChangeMembershipResponse
-	(*ListVisibleDeviceGroupsRequest)(nil),  // 69: device.v1.ListVisibleDeviceGroupsRequest
-	(*ListVisibleDeviceGroupsResponse)(nil), // 70: device.v1.ListVisibleDeviceGroupsResponse
-	(*GetImportTemplateRequest)(nil),        // 71: device.v1.GetImportTemplateRequest
-	(*GetImportTemplateResponse)(nil),       // 72: device.v1.GetImportTemplateResponse
-	(*PreviewImportRequest)(nil),            // 73: device.v1.PreviewImportRequest
-	(*PreviewImportResponse)(nil),           // 74: device.v1.PreviewImportResponse
-	(*ListImportRowsRequest)(nil),           // 75: device.v1.ListImportRowsRequest
-	(*ListImportRowsResponse)(nil),          // 76: device.v1.ListImportRowsResponse
-	(*ImportDevicesRequest)(nil),            // 77: device.v1.ImportDevicesRequest
-	(*ImportDevicesResponse)(nil),           // 78: device.v1.ImportDevicesResponse
-	(*GetImportResultRequest)(nil),          // 79: device.v1.GetImportResultRequest
-	(*GetImportResultResponse)(nil),         // 80: device.v1.GetImportResultResponse
-	(*GetImportFailuresRequest)(nil),        // 81: device.v1.GetImportFailuresRequest
-	(*GetImportFailuresResponse)(nil),       // 82: device.v1.GetImportFailuresResponse
-	(*PreviewExportRequest)(nil),            // 83: device.v1.PreviewExportRequest
-	(*PreviewExportResponse)(nil),           // 84: device.v1.PreviewExportResponse
-	(*StartExportRequest)(nil),              // 85: device.v1.StartExportRequest
-	(*StartExportResponse)(nil),             // 86: device.v1.StartExportResponse
-	(*GetExportStatusRequest)(nil),          // 87: device.v1.GetExportStatusRequest
-	(*GetExportStatusResponse)(nil),         // 88: device.v1.GetExportStatusResponse
-	(*DownloadExportPartRequest)(nil),       // 89: device.v1.DownloadExportPartRequest
-	(*DownloadExportPartResponse)(nil),      // 90: device.v1.DownloadExportPartResponse
-	(*CancelExportRequest)(nil),             // 91: device.v1.CancelExportRequest
-	(*CancelExportResponse)(nil),            // 92: device.v1.CancelExportResponse
-	(*GetMembershipResultRequest)(nil),      // 93: device.v1.GetMembershipResultRequest
-	(*GetMembershipResultResponse)(nil),     // 94: device.v1.GetMembershipResultResponse
-	(*GetDeviceOperationRequest)(nil),       // 95: device.v1.GetDeviceOperationRequest
-	(*GetDeviceOperationResponse)(nil),      // 96: device.v1.GetDeviceOperationResponse
-	(*GetGroupOperationRequest)(nil),        // 97: device.v1.GetGroupOperationRequest
-	(*GetGroupOperationResponse)(nil),       // 98: device.v1.GetGroupOperationResponse
-	(*GetGroupCreationRequest)(nil),         // 99: device.v1.GetGroupCreationRequest
-	(*GetGroupCreationResponse)(nil),        // 100: device.v1.GetGroupCreationResponse
-	(*timestamppb.Timestamp)(nil),           // 101: google.protobuf.Timestamp
+	(ChoiceKind)(0),                             // 0: device.v1.ChoiceKind
+	(*ListDevicesRequest)(nil),                  // 1: device.v1.ListDevicesRequest
+	(*DeviceDistribution)(nil),                  // 2: device.v1.DeviceDistribution
+	(*ListDevicesResponse)(nil),                 // 3: device.v1.ListDevicesResponse
+	(*GetDeviceRequest)(nil),                    // 4: device.v1.GetDeviceRequest
+	(*GetDeviceResponse)(nil),                   // 5: device.v1.GetDeviceResponse
+	(*ListDeviceHistoryRequest)(nil),            // 6: device.v1.ListDeviceHistoryRequest
+	(*ListDeviceHistoryResponse)(nil),           // 7: device.v1.ListDeviceHistoryResponse
+	(*PreviewRegistrationRequest)(nil),          // 8: device.v1.PreviewRegistrationRequest
+	(*PreviewRegistrationResponse)(nil),         // 9: device.v1.PreviewRegistrationResponse
+	(*RegisterDeviceRequest)(nil),               // 10: device.v1.RegisterDeviceRequest
+	(*RegisterDeviceResponse)(nil),              // 11: device.v1.RegisterDeviceResponse
+	(*PreviewDeviceUpdateRequest)(nil),          // 12: device.v1.PreviewDeviceUpdateRequest
+	(*PreviewDeviceUpdateResponse)(nil),         // 13: device.v1.PreviewDeviceUpdateResponse
+	(*UpdateDeviceRequest)(nil),                 // 14: device.v1.UpdateDeviceRequest
+	(*UpdateDeviceResponse)(nil),                // 15: device.v1.UpdateDeviceResponse
+	(*PreviewEnableRequest)(nil),                // 16: device.v1.PreviewEnableRequest
+	(*PreviewEnableResponse)(nil),               // 17: device.v1.PreviewEnableResponse
+	(*EnableDevicesRequest)(nil),                // 18: device.v1.EnableDevicesRequest
+	(*EnableDevicesResponse)(nil),               // 19: device.v1.EnableDevicesResponse
+	(*PreviewDisableRequest)(nil),               // 20: device.v1.PreviewDisableRequest
+	(*PreviewDisableResponse)(nil),              // 21: device.v1.PreviewDisableResponse
+	(*DisableDevicesRequest)(nil),               // 22: device.v1.DisableDevicesRequest
+	(*DisableDevicesResponse)(nil),              // 23: device.v1.DisableDevicesResponse
+	(*PreviewRetireRequest)(nil),                // 24: device.v1.PreviewRetireRequest
+	(*PreviewRetireResponse)(nil),               // 25: device.v1.PreviewRetireResponse
+	(*RetireDevicesRequest)(nil),                // 26: device.v1.RetireDevicesRequest
+	(*RetireDevicesResponse)(nil),               // 27: device.v1.RetireDevicesResponse
+	(*PreviewDeleteRequest)(nil),                // 28: device.v1.PreviewDeleteRequest
+	(*PreviewDeleteResponse)(nil),               // 29: device.v1.PreviewDeleteResponse
+	(*DeleteDevicesRequest)(nil),                // 30: device.v1.DeleteDevicesRequest
+	(*DeleteDevicesResponse)(nil),               // 31: device.v1.DeleteDevicesResponse
+	(*ListDeviceGroupsRequest)(nil),             // 32: device.v1.ListDeviceGroupsRequest
+	(*ListDeviceGroupsResponse)(nil),            // 33: device.v1.ListDeviceGroupsResponse
+	(*GetDeviceGroupRequest)(nil),               // 34: device.v1.GetDeviceGroupRequest
+	(*GetDeviceGroupResponse)(nil),              // 35: device.v1.GetDeviceGroupResponse
+	(*CreateDeviceGroupRequest)(nil),            // 36: device.v1.CreateDeviceGroupRequest
+	(*CreateDeviceGroupResponse)(nil),           // 37: device.v1.CreateDeviceGroupResponse
+	(*UpdateDeviceGroupRequest)(nil),            // 38: device.v1.UpdateDeviceGroupRequest
+	(*UpdateDeviceGroupResponse)(nil),           // 39: device.v1.UpdateDeviceGroupResponse
+	(*PreviewGroupDeletionRequest)(nil),         // 40: device.v1.PreviewGroupDeletionRequest
+	(*PreviewGroupDeletionResponse)(nil),        // 41: device.v1.PreviewGroupDeletionResponse
+	(*DeleteDeviceGroupRequest)(nil),            // 42: device.v1.DeleteDeviceGroupRequest
+	(*DeleteDeviceGroupResponse)(nil),           // 43: device.v1.DeleteDeviceGroupResponse
+	(*ListMembershipOptionsRequest)(nil),        // 44: device.v1.ListMembershipOptionsRequest
+	(*ListMembershipOptionsResponse)(nil),       // 45: device.v1.ListMembershipOptionsResponse
+	(*PreviewMembershipRequest)(nil),            // 46: device.v1.PreviewMembershipRequest
+	(*PreviewMembershipResponse)(nil),           // 47: device.v1.PreviewMembershipResponse
+	(*ChangeMembershipRequest)(nil),             // 48: device.v1.ChangeMembershipRequest
+	(*ChangeMembershipResponse)(nil),            // 49: device.v1.ChangeMembershipResponse
+	(*ListVisibleDeviceGroupsRequest)(nil),      // 50: device.v1.ListVisibleDeviceGroupsRequest
+	(*ListVisibleDeviceGroupsResponse)(nil),     // 51: device.v1.ListVisibleDeviceGroupsResponse
+	(*GetImportTemplateRequest)(nil),            // 52: device.v1.GetImportTemplateRequest
+	(*GetImportTemplateResponse)(nil),           // 53: device.v1.GetImportTemplateResponse
+	(*PreviewImportRequest)(nil),                // 54: device.v1.PreviewImportRequest
+	(*PreviewImportResponse)(nil),               // 55: device.v1.PreviewImportResponse
+	(*ListImportRowsRequest)(nil),               // 56: device.v1.ListImportRowsRequest
+	(*ListImportRowsResponse)(nil),              // 57: device.v1.ListImportRowsResponse
+	(*ImportDevicesRequest)(nil),                // 58: device.v1.ImportDevicesRequest
+	(*ImportDevicesResponse)(nil),               // 59: device.v1.ImportDevicesResponse
+	(*GetImportResultRequest)(nil),              // 60: device.v1.GetImportResultRequest
+	(*GetImportResultResponse)(nil),             // 61: device.v1.GetImportResultResponse
+	(*GetImportFailuresRequest)(nil),            // 62: device.v1.GetImportFailuresRequest
+	(*GetImportFailuresResponse)(nil),           // 63: device.v1.GetImportFailuresResponse
+	(*PreviewExportRequest)(nil),                // 64: device.v1.PreviewExportRequest
+	(*PreviewExportResponse)(nil),               // 65: device.v1.PreviewExportResponse
+	(*StartExportRequest)(nil),                  // 66: device.v1.StartExportRequest
+	(*StartExportResponse)(nil),                 // 67: device.v1.StartExportResponse
+	(*GetExportStatusRequest)(nil),              // 68: device.v1.GetExportStatusRequest
+	(*GetExportStatusResponse)(nil),             // 69: device.v1.GetExportStatusResponse
+	(*DownloadExportPartRequest)(nil),           // 70: device.v1.DownloadExportPartRequest
+	(*DownloadExportPartResponse)(nil),          // 71: device.v1.DownloadExportPartResponse
+	(*CancelExportRequest)(nil),                 // 72: device.v1.CancelExportRequest
+	(*CancelExportResponse)(nil),                // 73: device.v1.CancelExportResponse
+	(*GetMembershipResultRequest)(nil),          // 74: device.v1.GetMembershipResultRequest
+	(*GetMembershipResultResponse)(nil),         // 75: device.v1.GetMembershipResultResponse
+	(*GetDeviceOperationRequest)(nil),           // 76: device.v1.GetDeviceOperationRequest
+	(*GetDeviceOperationResponse)(nil),          // 77: device.v1.GetDeviceOperationResponse
+	(*GetGroupOperationRequest)(nil),            // 78: device.v1.GetGroupOperationRequest
+	(*GetGroupOperationResponse)(nil),           // 79: device.v1.GetGroupOperationResponse
+	(*GetGroupCreationRequest)(nil),             // 80: device.v1.GetGroupCreationRequest
+	(*GetGroupCreationResponse)(nil),            // 81: device.v1.GetGroupCreationResponse
+	(*GetLinkedModelRequest)(nil),               // 82: device.v1.GetLinkedModelRequest
+	(*GetLinkedModelResponse)(nil),              // 83: device.v1.GetLinkedModelResponse
+	(*CatalogOption)(nil),                       // 84: device.v1.CatalogOption
+	(*ListVisibleCatalogFiltersRequest)(nil),    // 85: device.v1.ListVisibleCatalogFiltersRequest
+	(*ListVisibleCatalogFiltersResponse)(nil),   // 86: device.v1.ListVisibleCatalogFiltersResponse
+	(*ListRegistrationOptionsRequest)(nil),      // 87: device.v1.ListRegistrationOptionsRequest
+	(*ListRegistrationOptionsResponse)(nil),     // 88: device.v1.ListRegistrationOptionsResponse
+	(*ListDirectTypeOptionsRequest)(nil),        // 89: device.v1.ListDirectTypeOptionsRequest
+	(*ListDirectTypeOptionsResponse)(nil),       // 90: device.v1.ListDirectTypeOptionsResponse
+	(*ListModelBindingOptionsRequest)(nil),      // 91: device.v1.ListModelBindingOptionsRequest
+	(*ListModelBindingOptionsResponse)(nil),     // 92: device.v1.ListModelBindingOptionsResponse
+	(*ListModelReplacementOptionsRequest)(nil),  // 93: device.v1.ListModelReplacementOptionsRequest
+	(*ListModelReplacementOptionsResponse)(nil), // 94: device.v1.ListModelReplacementOptionsResponse
+	(*ListBatchBindingOptionsRequest)(nil),      // 95: device.v1.ListBatchBindingOptionsRequest
+	(*ListBatchBindingOptionsResponse)(nil),     // 96: device.v1.ListBatchBindingOptionsResponse
+	(*PreviewModelBindingRequest)(nil),          // 97: device.v1.PreviewModelBindingRequest
+	(*PreviewModelBindingResponse)(nil),         // 98: device.v1.PreviewModelBindingResponse
+	(*BindDeviceModelRequest)(nil),              // 99: device.v1.BindDeviceModelRequest
+	(*BindDeviceModelResponse)(nil),             // 100: device.v1.BindDeviceModelResponse
+	(*PreviewModelReplacementRequest)(nil),      // 101: device.v1.PreviewModelReplacementRequest
+	(*PreviewModelReplacementResponse)(nil),     // 102: device.v1.PreviewModelReplacementResponse
+	(*ReplaceDeviceModelRequest)(nil),           // 103: device.v1.ReplaceDeviceModelRequest
+	(*ReplaceDeviceModelResponse)(nil),          // 104: device.v1.ReplaceDeviceModelResponse
+	(*PreviewModelDetachmentRequest)(nil),       // 105: device.v1.PreviewModelDetachmentRequest
+	(*PreviewModelDetachmentResponse)(nil),      // 106: device.v1.PreviewModelDetachmentResponse
+	(*UnbindDeviceModelRequest)(nil),            // 107: device.v1.UnbindDeviceModelRequest
+	(*UnbindDeviceModelResponse)(nil),           // 108: device.v1.UnbindDeviceModelResponse
+	(*PreviewBatchModelBindingRequest)(nil),     // 109: device.v1.PreviewBatchModelBindingRequest
+	(*PreviewBatchModelBindingResponse)(nil),    // 110: device.v1.PreviewBatchModelBindingResponse
+	(*BindingDecision)(nil),                     // 111: device.v1.BindingDecision
+	(*BatchBindDeviceModelRequest)(nil),         // 112: device.v1.BatchBindDeviceModelRequest
+	(*BatchBindDeviceModelResponse)(nil),        // 113: device.v1.BatchBindDeviceModelResponse
+	(*GetBindingResultRequest)(nil),             // 114: device.v1.GetBindingResultRequest
+	(*GetBindingResultResponse)(nil),            // 115: device.v1.GetBindingResultResponse
+	(*DeviceFilter)(nil),                        // 116: device.v1.DeviceFilter
+	(*DeviceRow)(nil),                           // 117: device.v1.DeviceRow
+	(*DeviceDetail)(nil),                        // 118: device.v1.DeviceDetail
+	(*timestamppb.Timestamp)(nil),               // 119: google.protobuf.Timestamp
+	(*Event)(nil),                               // 120: device.v1.Event
+	(*DeviceInput)(nil),                         // 121: device.v1.DeviceInput
+	(*Preview)(nil),                             // 122: device.v1.Preview
+	(*Receipt)(nil),                             // 123: device.v1.Receipt
+	(*Target)(nil),                              // 124: device.v1.Target
+	(*DevicePatch)(nil),                         // 125: device.v1.DevicePatch
+	(*BatchPreview)(nil),                        // 126: device.v1.BatchPreview
+	(*BatchResult)(nil),                         // 127: device.v1.BatchResult
+	(*GroupRow)(nil),                            // 128: device.v1.GroupRow
+	(DeviceStatus)(0),                           // 129: device.v1.DeviceStatus
+	(*GroupLabel)(nil),                          // 130: device.v1.GroupLabel
+	(*DeviceLabel)(nil),                         // 131: device.v1.DeviceLabel
+	(*Workbook)(nil),                            // 132: device.v1.Workbook
+	(*ItemResult)(nil),                          // 133: device.v1.ItemResult
+	(*Selection)(nil),                           // 134: device.v1.Selection
+	(*ExportJob)(nil),                           // 135: device.v1.ExportJob
+	(*ModelSummary)(nil),                        // 136: device.v1.ModelSummary
+	(*EffectiveType)(nil),                       // 137: device.v1.EffectiveType
+	(*TypeTarget)(nil),                          // 138: device.v1.TypeTarget
+	(*ModelTarget)(nil),                         // 139: device.v1.ModelTarget
+	(*ListDeviceTypesRequest)(nil),              // 140: device.v1.ListDeviceTypesRequest
+	(*GetDeviceTypeRequest)(nil),                // 141: device.v1.GetDeviceTypeRequest
+	(*ListTypeEventsRequest)(nil),               // 142: device.v1.ListTypeEventsRequest
+	(*CreateDeviceTypeRequest)(nil),             // 143: device.v1.CreateDeviceTypeRequest
+	(*PreviewTypeUpdateRequest)(nil),            // 144: device.v1.PreviewTypeUpdateRequest
+	(*UpdateDeviceTypeRequest)(nil),             // 145: device.v1.UpdateDeviceTypeRequest
+	(*PreviewTypeMoveRequest)(nil),              // 146: device.v1.PreviewTypeMoveRequest
+	(*MoveDeviceTypeRequest)(nil),               // 147: device.v1.MoveDeviceTypeRequest
+	(*PreviewTypeEnableRequest)(nil),            // 148: device.v1.PreviewTypeEnableRequest
+	(*EnableDeviceTypeRequest)(nil),             // 149: device.v1.EnableDeviceTypeRequest
+	(*PreviewTypeDisableRequest)(nil),           // 150: device.v1.PreviewTypeDisableRequest
+	(*DisableDeviceTypeRequest)(nil),            // 151: device.v1.DisableDeviceTypeRequest
+	(*PreviewTypeDeletionRequest)(nil),          // 152: device.v1.PreviewTypeDeletionRequest
+	(*DeleteDeviceTypeRequest)(nil),             // 153: device.v1.DeleteDeviceTypeRequest
+	(*BeginTypeSplitRequest)(nil),               // 154: device.v1.BeginTypeSplitRequest
+	(*PutTypeSplitPartRequest)(nil),             // 155: device.v1.PutTypeSplitPartRequest
+	(*PreviewTypeSplitRequest)(nil),             // 156: device.v1.PreviewTypeSplitRequest
+	(*SplitDeviceTypeRequest)(nil),              // 157: device.v1.SplitDeviceTypeRequest
+	(*GetTypeOperationRequest)(nil),             // 158: device.v1.GetTypeOperationRequest
+	(*ListDeviceModelsRequest)(nil),             // 159: device.v1.ListDeviceModelsRequest
+	(*GetDeviceModelRequest)(nil),               // 160: device.v1.GetDeviceModelRequest
+	(*PreviewModelCreationRequest)(nil),         // 161: device.v1.PreviewModelCreationRequest
+	(*CreateDeviceModelRequest)(nil),            // 162: device.v1.CreateDeviceModelRequest
+	(*PreviewModelUpdateRequest)(nil),           // 163: device.v1.PreviewModelUpdateRequest
+	(*UpdateDeviceModelRequest)(nil),            // 164: device.v1.UpdateDeviceModelRequest
+	(*PreviewModelCorrectionRequest)(nil),       // 165: device.v1.PreviewModelCorrectionRequest
+	(*CorrectModelIdentityRequest)(nil),         // 166: device.v1.CorrectModelIdentityRequest
+	(*PreviewModelEnableRequest)(nil),           // 167: device.v1.PreviewModelEnableRequest
+	(*EnableDeviceModelsRequest)(nil),           // 168: device.v1.EnableDeviceModelsRequest
+	(*PreviewModelDisableRequest)(nil),          // 169: device.v1.PreviewModelDisableRequest
+	(*DisableDeviceModelsRequest)(nil),          // 170: device.v1.DisableDeviceModelsRequest
+	(*PreviewModelDeletionRequest)(nil),         // 171: device.v1.PreviewModelDeletionRequest
+	(*DeleteDeviceModelRequest)(nil),            // 172: device.v1.DeleteDeviceModelRequest
+	(*PreviewModelClassificationRequest)(nil),   // 173: device.v1.PreviewModelClassificationRequest
+	(*ClassifyDeviceModelsRequest)(nil),         // 174: device.v1.ClassifyDeviceModelsRequest
+	(*ListModelEventsRequest)(nil),              // 175: device.v1.ListModelEventsRequest
+	(*GetModelOperationRequest)(nil),            // 176: device.v1.GetModelOperationRequest
+	(*ListPreviewMaterialsRequest)(nil),         // 177: device.v1.ListPreviewMaterialsRequest
+	(*ListDownloadMaterialsRequest)(nil),        // 178: device.v1.ListDownloadMaterialsRequest
+	(*ListVersionedMaterialsRequest)(nil),       // 179: device.v1.ListVersionedMaterialsRequest
+	(*ListMaterialVersionsRequest)(nil),         // 180: device.v1.ListMaterialVersionsRequest
+	(*StartMaterialPreviewRequest)(nil),         // 181: device.v1.StartMaterialPreviewRequest
+	(*ReadMaterialPreviewRequest)(nil),          // 182: device.v1.ReadMaterialPreviewRequest
+	(*StartMaterialDownloadRequest)(nil),        // 183: device.v1.StartMaterialDownloadRequest
+	(*ReadMaterialPartRequest)(nil),             // 184: device.v1.ReadMaterialPartRequest
+	(*ListManagedMaterialsRequest)(nil),         // 185: device.v1.ListManagedMaterialsRequest
+	(*BeginMaterialUploadRequest)(nil),          // 186: device.v1.BeginMaterialUploadRequest
+	(*PutMaterialPartRequest)(nil),              // 187: device.v1.PutMaterialPartRequest
+	(*PrepareMaterialUploadRequest)(nil),        // 188: device.v1.PrepareMaterialUploadRequest
+	(*GetMaterialUploadRequest)(nil),            // 189: device.v1.GetMaterialUploadRequest
+	(*CancelMaterialUploadRequest)(nil),         // 190: device.v1.CancelMaterialUploadRequest
+	(*PreviewMaterialChangeRequest)(nil),        // 191: device.v1.PreviewMaterialChangeRequest
+	(*SaveModelMaterialRequest)(nil),            // 192: device.v1.SaveModelMaterialRequest
+	(*SetModelCoverRequest)(nil),                // 193: device.v1.SetModelCoverRequest
+	(*ListDeletableMaterialsRequest)(nil),       // 194: device.v1.ListDeletableMaterialsRequest
+	(*PreviewMaterialDeletionRequest)(nil),      // 195: device.v1.PreviewMaterialDeletionRequest
+	(*DeleteModelMaterialRequest)(nil),          // 196: device.v1.DeleteModelMaterialRequest
+	(*GetMaterialOperationRequest)(nil),         // 197: device.v1.GetMaterialOperationRequest
+	(*ListDeviceTypesResponse)(nil),             // 198: device.v1.ListDeviceTypesResponse
+	(*GetDeviceTypeResponse)(nil),               // 199: device.v1.GetDeviceTypeResponse
+	(*ListTypeEventsResponse)(nil),              // 200: device.v1.ListTypeEventsResponse
+	(*CreateDeviceTypeResponse)(nil),            // 201: device.v1.CreateDeviceTypeResponse
+	(*PreviewTypeUpdateResponse)(nil),           // 202: device.v1.PreviewTypeUpdateResponse
+	(*UpdateDeviceTypeResponse)(nil),            // 203: device.v1.UpdateDeviceTypeResponse
+	(*PreviewTypeMoveResponse)(nil),             // 204: device.v1.PreviewTypeMoveResponse
+	(*MoveDeviceTypeResponse)(nil),              // 205: device.v1.MoveDeviceTypeResponse
+	(*PreviewTypeEnableResponse)(nil),           // 206: device.v1.PreviewTypeEnableResponse
+	(*EnableDeviceTypeResponse)(nil),            // 207: device.v1.EnableDeviceTypeResponse
+	(*PreviewTypeDisableResponse)(nil),          // 208: device.v1.PreviewTypeDisableResponse
+	(*DisableDeviceTypeResponse)(nil),           // 209: device.v1.DisableDeviceTypeResponse
+	(*PreviewTypeDeletionResponse)(nil),         // 210: device.v1.PreviewTypeDeletionResponse
+	(*DeleteDeviceTypeResponse)(nil),            // 211: device.v1.DeleteDeviceTypeResponse
+	(*BeginTypeSplitResponse)(nil),              // 212: device.v1.BeginTypeSplitResponse
+	(*PutTypeSplitPartResponse)(nil),            // 213: device.v1.PutTypeSplitPartResponse
+	(*PreviewTypeSplitResponse)(nil),            // 214: device.v1.PreviewTypeSplitResponse
+	(*SplitDeviceTypeResponse)(nil),             // 215: device.v1.SplitDeviceTypeResponse
+	(*GetTypeOperationResponse)(nil),            // 216: device.v1.GetTypeOperationResponse
+	(*ListDeviceModelsResponse)(nil),            // 217: device.v1.ListDeviceModelsResponse
+	(*GetDeviceModelResponse)(nil),              // 218: device.v1.GetDeviceModelResponse
+	(*PreviewModelCreationResponse)(nil),        // 219: device.v1.PreviewModelCreationResponse
+	(*CreateDeviceModelResponse)(nil),           // 220: device.v1.CreateDeviceModelResponse
+	(*PreviewModelUpdateResponse)(nil),          // 221: device.v1.PreviewModelUpdateResponse
+	(*UpdateDeviceModelResponse)(nil),           // 222: device.v1.UpdateDeviceModelResponse
+	(*PreviewModelCorrectionResponse)(nil),      // 223: device.v1.PreviewModelCorrectionResponse
+	(*CorrectModelIdentityResponse)(nil),        // 224: device.v1.CorrectModelIdentityResponse
+	(*PreviewModelEnableResponse)(nil),          // 225: device.v1.PreviewModelEnableResponse
+	(*EnableDeviceModelsResponse)(nil),          // 226: device.v1.EnableDeviceModelsResponse
+	(*PreviewModelDisableResponse)(nil),         // 227: device.v1.PreviewModelDisableResponse
+	(*DisableDeviceModelsResponse)(nil),         // 228: device.v1.DisableDeviceModelsResponse
+	(*PreviewModelDeletionResponse)(nil),        // 229: device.v1.PreviewModelDeletionResponse
+	(*DeleteDeviceModelResponse)(nil),           // 230: device.v1.DeleteDeviceModelResponse
+	(*PreviewModelClassificationResponse)(nil),  // 231: device.v1.PreviewModelClassificationResponse
+	(*ClassifyDeviceModelsResponse)(nil),        // 232: device.v1.ClassifyDeviceModelsResponse
+	(*ListModelEventsResponse)(nil),             // 233: device.v1.ListModelEventsResponse
+	(*GetModelOperationResponse)(nil),           // 234: device.v1.GetModelOperationResponse
+	(*ListPreviewMaterialsResponse)(nil),        // 235: device.v1.ListPreviewMaterialsResponse
+	(*ListDownloadMaterialsResponse)(nil),       // 236: device.v1.ListDownloadMaterialsResponse
+	(*ListVersionedMaterialsResponse)(nil),      // 237: device.v1.ListVersionedMaterialsResponse
+	(*ListMaterialVersionsResponse)(nil),        // 238: device.v1.ListMaterialVersionsResponse
+	(*StartMaterialPreviewResponse)(nil),        // 239: device.v1.StartMaterialPreviewResponse
+	(*ReadMaterialPreviewResponse)(nil),         // 240: device.v1.ReadMaterialPreviewResponse
+	(*StartMaterialDownloadResponse)(nil),       // 241: device.v1.StartMaterialDownloadResponse
+	(*ReadMaterialPartResponse)(nil),            // 242: device.v1.ReadMaterialPartResponse
+	(*ListManagedMaterialsResponse)(nil),        // 243: device.v1.ListManagedMaterialsResponse
+	(*BeginMaterialUploadResponse)(nil),         // 244: device.v1.BeginMaterialUploadResponse
+	(*PutMaterialPartResponse)(nil),             // 245: device.v1.PutMaterialPartResponse
+	(*PrepareMaterialUploadResponse)(nil),       // 246: device.v1.PrepareMaterialUploadResponse
+	(*GetMaterialUploadResponse)(nil),           // 247: device.v1.GetMaterialUploadResponse
+	(*CancelMaterialUploadResponse)(nil),        // 248: device.v1.CancelMaterialUploadResponse
+	(*PreviewMaterialChangeResponse)(nil),       // 249: device.v1.PreviewMaterialChangeResponse
+	(*SaveModelMaterialResponse)(nil),           // 250: device.v1.SaveModelMaterialResponse
+	(*SetModelCoverResponse)(nil),               // 251: device.v1.SetModelCoverResponse
+	(*ListDeletableMaterialsResponse)(nil),      // 252: device.v1.ListDeletableMaterialsResponse
+	(*PreviewMaterialDeletionResponse)(nil),     // 253: device.v1.PreviewMaterialDeletionResponse
+	(*DeleteModelMaterialResponse)(nil),         // 254: device.v1.DeleteModelMaterialResponse
+	(*GetMaterialOperationResponse)(nil),        // 255: device.v1.GetMaterialOperationResponse
 }
 var file_device_v1_device_proto_depIdxs = []int32{
-	0,   // 0: device.v1.DeviceFilter.statuses:type_name -> device.v1.DeviceStatus
-	101, // 1: device.v1.DeviceFilter.created_from:type_name -> google.protobuf.Timestamp
-	101, // 2: device.v1.DeviceFilter.created_until:type_name -> google.protobuf.Timestamp
-	0,   // 3: device.v1.DeviceRow.status:type_name -> device.v1.DeviceStatus
-	3,   // 4: device.v1.DeviceRow.groups:type_name -> device.v1.GroupLabel
-	101, // 5: device.v1.DeviceRow.created_at:type_name -> google.protobuf.Timestamp
-	101, // 6: device.v1.DeviceRow.updated_at:type_name -> google.protobuf.Timestamp
-	5,   // 7: device.v1.DeviceDetail.device:type_name -> device.v1.DeviceRow
-	4,   // 8: device.v1.DeviceDetail.created_by:type_name -> device.v1.Actor
-	4,   // 9: device.v1.DeviceDetail.updated_by:type_name -> device.v1.Actor
-	101, // 10: device.v1.DeviceDetail.first_enabled_at:type_name -> google.protobuf.Timestamp
-	101, // 11: device.v1.DeviceDetail.retired_at:type_name -> google.protobuf.Timestamp
-	4,   // 12: device.v1.DeviceDetail.retired_by:type_name -> device.v1.Actor
-	3,   // 13: device.v1.DeviceDetail.retired_groups:type_name -> device.v1.GroupLabel
-	101, // 14: device.v1.GroupRow.created_at:type_name -> google.protobuf.Timestamp
-	101, // 15: device.v1.GroupRow.updated_at:type_name -> google.protobuf.Timestamp
-	101, // 16: device.v1.Event.occurred_at:type_name -> google.protobuf.Timestamp
-	4,   // 17: device.v1.Event.actor:type_name -> device.v1.Actor
-	9,   // 18: device.v1.Event.changes:type_name -> device.v1.Difference
-	3,   // 19: device.v1.Event.group:type_name -> device.v1.GroupLabel
-	0,   // 20: device.v1.ItemResult.status:type_name -> device.v1.DeviceStatus
-	1,   // 21: device.v1.ItemResult.input:type_name -> device.v1.DeviceInput
-	14,  // 22: device.v1.ItemResult.matches:type_name -> device.v1.DeviceLabel
-	14,  // 23: device.v1.ItemResult.current:type_name -> device.v1.DeviceLabel
-	101, // 24: device.v1.Preview.expires_at:type_name -> google.protobuf.Timestamp
-	13,  // 25: device.v1.Preview.items:type_name -> device.v1.ItemResult
-	1,   // 26: device.v1.Preview.input:type_name -> device.v1.DeviceInput
-	9,   // 27: device.v1.Preview.changes:type_name -> device.v1.Difference
-	14,  // 28: device.v1.Preview.matches:type_name -> device.v1.DeviceLabel
-	101, // 29: device.v1.BatchPreview.expires_at:type_name -> google.protobuf.Timestamp
-	12,  // 30: device.v1.BatchPreview.counts:type_name -> device.v1.Counts
-	13,  // 31: device.v1.BatchPreview.items:type_name -> device.v1.ItemResult
-	3,   // 32: device.v1.BatchPreview.group:type_name -> device.v1.GroupLabel
-	12,  // 33: device.v1.BatchResult.counts:type_name -> device.v1.Counts
-	13,  // 34: device.v1.BatchResult.items:type_name -> device.v1.ItemResult
-	101, // 35: device.v1.ExportJob.expires_at:type_name -> google.protobuf.Timestamp
-	2,   // 36: device.v1.ListDevicesRequest.filter:type_name -> device.v1.DeviceFilter
-	5,   // 37: device.v1.ListDevicesResponse.items:type_name -> device.v1.DeviceRow
-	6,   // 38: device.v1.GetDeviceResponse.detail:type_name -> device.v1.DeviceDetail
-	101, // 39: device.v1.ListDeviceHistoryRequest.from:type_name -> google.protobuf.Timestamp
-	101, // 40: device.v1.ListDeviceHistoryRequest.until:type_name -> google.protobuf.Timestamp
-	10,  // 41: device.v1.ListDeviceHistoryResponse.items:type_name -> device.v1.Event
-	1,   // 42: device.v1.PreviewRegistrationRequest.input:type_name -> device.v1.DeviceInput
-	15,  // 43: device.v1.PreviewRegistrationResponse.preview:type_name -> device.v1.Preview
-	11,  // 44: device.v1.RegisterDeviceResponse.receipt:type_name -> device.v1.Receipt
-	5,   // 45: device.v1.RegisterDeviceResponse.device:type_name -> device.v1.DeviceRow
-	8,   // 46: device.v1.PreviewDeviceUpdateRequest.target:type_name -> device.v1.Target
-	1,   // 47: device.v1.PreviewDeviceUpdateRequest.input:type_name -> device.v1.DeviceInput
-	15,  // 48: device.v1.PreviewDeviceUpdateResponse.preview:type_name -> device.v1.Preview
-	11,  // 49: device.v1.UpdateDeviceResponse.receipt:type_name -> device.v1.Receipt
-	5,   // 50: device.v1.UpdateDeviceResponse.device:type_name -> device.v1.DeviceRow
-	8,   // 51: device.v1.PreviewEnableRequest.items:type_name -> device.v1.Target
-	16,  // 52: device.v1.PreviewEnableResponse.preview:type_name -> device.v1.BatchPreview
-	17,  // 53: device.v1.EnableDevicesResponse.batch:type_name -> device.v1.BatchResult
-	8,   // 54: device.v1.PreviewDisableRequest.items:type_name -> device.v1.Target
-	16,  // 55: device.v1.PreviewDisableResponse.preview:type_name -> device.v1.BatchPreview
-	17,  // 56: device.v1.DisableDevicesResponse.batch:type_name -> device.v1.BatchResult
-	8,   // 57: device.v1.PreviewRetireRequest.items:type_name -> device.v1.Target
-	16,  // 58: device.v1.PreviewRetireResponse.preview:type_name -> device.v1.BatchPreview
-	17,  // 59: device.v1.RetireDevicesResponse.batch:type_name -> device.v1.BatchResult
-	8,   // 60: device.v1.PreviewDeleteRequest.items:type_name -> device.v1.Target
-	16,  // 61: device.v1.PreviewDeleteResponse.preview:type_name -> device.v1.BatchPreview
-	17,  // 62: device.v1.DeleteDevicesResponse.batch:type_name -> device.v1.BatchResult
-	7,   // 63: device.v1.ListDeviceGroupsResponse.items:type_name -> device.v1.GroupRow
-	0,   // 64: device.v1.GetDeviceGroupRequest.status:type_name -> device.v1.DeviceStatus
-	7,   // 65: device.v1.GetDeviceGroupResponse.group:type_name -> device.v1.GroupRow
-	5,   // 66: device.v1.GetDeviceGroupResponse.items:type_name -> device.v1.DeviceRow
-	11,  // 67: device.v1.CreateDeviceGroupResponse.receipt:type_name -> device.v1.Receipt
-	11,  // 68: device.v1.UpdateDeviceGroupResponse.receipt:type_name -> device.v1.Receipt
-	7,   // 69: device.v1.UpdateDeviceGroupResponse.group:type_name -> device.v1.GroupRow
-	15,  // 70: device.v1.PreviewGroupDeletionResponse.preview:type_name -> device.v1.Preview
-	11,  // 71: device.v1.DeleteDeviceGroupResponse.receipt:type_name -> device.v1.Receipt
-	3,   // 72: device.v1.ListMembershipOptionsResponse.groups:type_name -> device.v1.GroupLabel
-	14,  // 73: device.v1.ListMembershipOptionsResponse.devices:type_name -> device.v1.DeviceLabel
-	8,   // 74: device.v1.PreviewMembershipRequest.items:type_name -> device.v1.Target
-	16,  // 75: device.v1.PreviewMembershipResponse.preview:type_name -> device.v1.BatchPreview
-	17,  // 76: device.v1.ChangeMembershipResponse.batch:type_name -> device.v1.BatchResult
-	3,   // 77: device.v1.ListVisibleDeviceGroupsResponse.items:type_name -> device.v1.GroupLabel
-	18,  // 78: device.v1.GetImportTemplateResponse.workbook:type_name -> device.v1.Workbook
-	16,  // 79: device.v1.PreviewImportResponse.preview:type_name -> device.v1.BatchPreview
-	13,  // 80: device.v1.ListImportRowsResponse.items:type_name -> device.v1.ItemResult
-	17,  // 81: device.v1.ImportDevicesResponse.batch:type_name -> device.v1.BatchResult
-	17,  // 82: device.v1.GetImportResultResponse.batch:type_name -> device.v1.BatchResult
-	18,  // 83: device.v1.GetImportFailuresResponse.workbook:type_name -> device.v1.Workbook
-	19,  // 84: device.v1.PreviewExportRequest.selection:type_name -> device.v1.Selection
-	2,   // 85: device.v1.PreviewExportRequest.filter:type_name -> device.v1.DeviceFilter
-	15,  // 86: device.v1.PreviewExportResponse.preview:type_name -> device.v1.Preview
-	20,  // 87: device.v1.StartExportResponse.job:type_name -> device.v1.ExportJob
-	20,  // 88: device.v1.GetExportStatusResponse.job:type_name -> device.v1.ExportJob
-	18,  // 89: device.v1.DownloadExportPartResponse.workbook:type_name -> device.v1.Workbook
-	11,  // 90: device.v1.CancelExportResponse.receipt:type_name -> device.v1.Receipt
-	17,  // 91: device.v1.GetMembershipResultResponse.batch:type_name -> device.v1.BatchResult
-	11,  // 92: device.v1.GetDeviceOperationResponse.receipt:type_name -> device.v1.Receipt
-	17,  // 93: device.v1.GetDeviceOperationResponse.batch:type_name -> device.v1.BatchResult
-	11,  // 94: device.v1.GetGroupOperationResponse.receipt:type_name -> device.v1.Receipt
-	11,  // 95: device.v1.GetGroupCreationResponse.receipt:type_name -> device.v1.Receipt
-	21,  // 96: device.v1.DeviceService.ListDevices:input_type -> device.v1.ListDevicesRequest
-	23,  // 97: device.v1.DeviceService.GetDevice:input_type -> device.v1.GetDeviceRequest
-	25,  // 98: device.v1.DeviceService.ListDeviceHistory:input_type -> device.v1.ListDeviceHistoryRequest
-	27,  // 99: device.v1.DeviceService.PreviewRegistration:input_type -> device.v1.PreviewRegistrationRequest
-	29,  // 100: device.v1.DeviceService.RegisterDevice:input_type -> device.v1.RegisterDeviceRequest
-	31,  // 101: device.v1.DeviceService.PreviewDeviceUpdate:input_type -> device.v1.PreviewDeviceUpdateRequest
-	33,  // 102: device.v1.DeviceService.UpdateDevice:input_type -> device.v1.UpdateDeviceRequest
-	35,  // 103: device.v1.DeviceService.PreviewEnable:input_type -> device.v1.PreviewEnableRequest
-	37,  // 104: device.v1.DeviceService.EnableDevices:input_type -> device.v1.EnableDevicesRequest
-	39,  // 105: device.v1.DeviceService.PreviewDisable:input_type -> device.v1.PreviewDisableRequest
-	41,  // 106: device.v1.DeviceService.DisableDevices:input_type -> device.v1.DisableDevicesRequest
-	43,  // 107: device.v1.DeviceService.PreviewRetire:input_type -> device.v1.PreviewRetireRequest
-	45,  // 108: device.v1.DeviceService.RetireDevices:input_type -> device.v1.RetireDevicesRequest
-	47,  // 109: device.v1.DeviceService.PreviewDelete:input_type -> device.v1.PreviewDeleteRequest
-	49,  // 110: device.v1.DeviceService.DeleteDevices:input_type -> device.v1.DeleteDevicesRequest
-	51,  // 111: device.v1.DeviceService.ListDeviceGroups:input_type -> device.v1.ListDeviceGroupsRequest
-	53,  // 112: device.v1.DeviceService.GetDeviceGroup:input_type -> device.v1.GetDeviceGroupRequest
-	55,  // 113: device.v1.DeviceService.CreateDeviceGroup:input_type -> device.v1.CreateDeviceGroupRequest
-	57,  // 114: device.v1.DeviceService.UpdateDeviceGroup:input_type -> device.v1.UpdateDeviceGroupRequest
-	59,  // 115: device.v1.DeviceService.PreviewGroupDeletion:input_type -> device.v1.PreviewGroupDeletionRequest
-	61,  // 116: device.v1.DeviceService.DeleteDeviceGroup:input_type -> device.v1.DeleteDeviceGroupRequest
-	63,  // 117: device.v1.DeviceService.ListMembershipOptions:input_type -> device.v1.ListMembershipOptionsRequest
-	65,  // 118: device.v1.DeviceService.PreviewMembership:input_type -> device.v1.PreviewMembershipRequest
-	67,  // 119: device.v1.DeviceService.ChangeMembership:input_type -> device.v1.ChangeMembershipRequest
-	69,  // 120: device.v1.DeviceService.ListVisibleDeviceGroups:input_type -> device.v1.ListVisibleDeviceGroupsRequest
-	71,  // 121: device.v1.DeviceService.GetImportTemplate:input_type -> device.v1.GetImportTemplateRequest
-	73,  // 122: device.v1.DeviceService.PreviewImport:input_type -> device.v1.PreviewImportRequest
-	75,  // 123: device.v1.DeviceService.ListImportRows:input_type -> device.v1.ListImportRowsRequest
-	77,  // 124: device.v1.DeviceService.ImportDevices:input_type -> device.v1.ImportDevicesRequest
-	79,  // 125: device.v1.DeviceService.GetImportResult:input_type -> device.v1.GetImportResultRequest
-	81,  // 126: device.v1.DeviceService.GetImportFailures:input_type -> device.v1.GetImportFailuresRequest
-	83,  // 127: device.v1.DeviceService.PreviewExport:input_type -> device.v1.PreviewExportRequest
-	85,  // 128: device.v1.DeviceService.StartExport:input_type -> device.v1.StartExportRequest
-	87,  // 129: device.v1.DeviceService.GetExportStatus:input_type -> device.v1.GetExportStatusRequest
-	89,  // 130: device.v1.DeviceService.DownloadExportPart:input_type -> device.v1.DownloadExportPartRequest
-	91,  // 131: device.v1.DeviceService.CancelExport:input_type -> device.v1.CancelExportRequest
-	93,  // 132: device.v1.DeviceService.GetMembershipResult:input_type -> device.v1.GetMembershipResultRequest
-	95,  // 133: device.v1.DeviceService.GetDeviceOperation:input_type -> device.v1.GetDeviceOperationRequest
-	97,  // 134: device.v1.DeviceService.GetGroupOperation:input_type -> device.v1.GetGroupOperationRequest
-	99,  // 135: device.v1.DeviceService.GetGroupCreation:input_type -> device.v1.GetGroupCreationRequest
-	22,  // 136: device.v1.DeviceService.ListDevices:output_type -> device.v1.ListDevicesResponse
-	24,  // 137: device.v1.DeviceService.GetDevice:output_type -> device.v1.GetDeviceResponse
-	26,  // 138: device.v1.DeviceService.ListDeviceHistory:output_type -> device.v1.ListDeviceHistoryResponse
-	28,  // 139: device.v1.DeviceService.PreviewRegistration:output_type -> device.v1.PreviewRegistrationResponse
-	30,  // 140: device.v1.DeviceService.RegisterDevice:output_type -> device.v1.RegisterDeviceResponse
-	32,  // 141: device.v1.DeviceService.PreviewDeviceUpdate:output_type -> device.v1.PreviewDeviceUpdateResponse
-	34,  // 142: device.v1.DeviceService.UpdateDevice:output_type -> device.v1.UpdateDeviceResponse
-	36,  // 143: device.v1.DeviceService.PreviewEnable:output_type -> device.v1.PreviewEnableResponse
-	38,  // 144: device.v1.DeviceService.EnableDevices:output_type -> device.v1.EnableDevicesResponse
-	40,  // 145: device.v1.DeviceService.PreviewDisable:output_type -> device.v1.PreviewDisableResponse
-	42,  // 146: device.v1.DeviceService.DisableDevices:output_type -> device.v1.DisableDevicesResponse
-	44,  // 147: device.v1.DeviceService.PreviewRetire:output_type -> device.v1.PreviewRetireResponse
-	46,  // 148: device.v1.DeviceService.RetireDevices:output_type -> device.v1.RetireDevicesResponse
-	48,  // 149: device.v1.DeviceService.PreviewDelete:output_type -> device.v1.PreviewDeleteResponse
-	50,  // 150: device.v1.DeviceService.DeleteDevices:output_type -> device.v1.DeleteDevicesResponse
-	52,  // 151: device.v1.DeviceService.ListDeviceGroups:output_type -> device.v1.ListDeviceGroupsResponse
-	54,  // 152: device.v1.DeviceService.GetDeviceGroup:output_type -> device.v1.GetDeviceGroupResponse
-	56,  // 153: device.v1.DeviceService.CreateDeviceGroup:output_type -> device.v1.CreateDeviceGroupResponse
-	58,  // 154: device.v1.DeviceService.UpdateDeviceGroup:output_type -> device.v1.UpdateDeviceGroupResponse
-	60,  // 155: device.v1.DeviceService.PreviewGroupDeletion:output_type -> device.v1.PreviewGroupDeletionResponse
-	62,  // 156: device.v1.DeviceService.DeleteDeviceGroup:output_type -> device.v1.DeleteDeviceGroupResponse
-	64,  // 157: device.v1.DeviceService.ListMembershipOptions:output_type -> device.v1.ListMembershipOptionsResponse
-	66,  // 158: device.v1.DeviceService.PreviewMembership:output_type -> device.v1.PreviewMembershipResponse
-	68,  // 159: device.v1.DeviceService.ChangeMembership:output_type -> device.v1.ChangeMembershipResponse
-	70,  // 160: device.v1.DeviceService.ListVisibleDeviceGroups:output_type -> device.v1.ListVisibleDeviceGroupsResponse
-	72,  // 161: device.v1.DeviceService.GetImportTemplate:output_type -> device.v1.GetImportTemplateResponse
-	74,  // 162: device.v1.DeviceService.PreviewImport:output_type -> device.v1.PreviewImportResponse
-	76,  // 163: device.v1.DeviceService.ListImportRows:output_type -> device.v1.ListImportRowsResponse
-	78,  // 164: device.v1.DeviceService.ImportDevices:output_type -> device.v1.ImportDevicesResponse
-	80,  // 165: device.v1.DeviceService.GetImportResult:output_type -> device.v1.GetImportResultResponse
-	82,  // 166: device.v1.DeviceService.GetImportFailures:output_type -> device.v1.GetImportFailuresResponse
-	84,  // 167: device.v1.DeviceService.PreviewExport:output_type -> device.v1.PreviewExportResponse
-	86,  // 168: device.v1.DeviceService.StartExport:output_type -> device.v1.StartExportResponse
-	88,  // 169: device.v1.DeviceService.GetExportStatus:output_type -> device.v1.GetExportStatusResponse
-	90,  // 170: device.v1.DeviceService.DownloadExportPart:output_type -> device.v1.DownloadExportPartResponse
-	92,  // 171: device.v1.DeviceService.CancelExport:output_type -> device.v1.CancelExportResponse
-	94,  // 172: device.v1.DeviceService.GetMembershipResult:output_type -> device.v1.GetMembershipResultResponse
-	96,  // 173: device.v1.DeviceService.GetDeviceOperation:output_type -> device.v1.GetDeviceOperationResponse
-	98,  // 174: device.v1.DeviceService.GetGroupOperation:output_type -> device.v1.GetGroupOperationResponse
-	100, // 175: device.v1.DeviceService.GetGroupCreation:output_type -> device.v1.GetGroupCreationResponse
-	136, // [136:176] is the sub-list for method output_type
-	96,  // [96:136] is the sub-list for method input_type
-	96,  // [96:96] is the sub-list for extension type_name
-	96,  // [96:96] is the sub-list for extension extendee
-	0,   // [0:96] is the sub-list for field type_name
+	116, // 0: device.v1.ListDevicesRequest.filter:type_name -> device.v1.DeviceFilter
+	2,   // 1: device.v1.ListDevicesResponse.distribution:type_name -> device.v1.DeviceDistribution
+	117, // 2: device.v1.ListDevicesResponse.items:type_name -> device.v1.DeviceRow
+	118, // 3: device.v1.GetDeviceResponse.detail:type_name -> device.v1.DeviceDetail
+	119, // 4: device.v1.ListDeviceHistoryRequest.from:type_name -> google.protobuf.Timestamp
+	119, // 5: device.v1.ListDeviceHistoryRequest.until:type_name -> google.protobuf.Timestamp
+	120, // 6: device.v1.ListDeviceHistoryResponse.items:type_name -> device.v1.Event
+	121, // 7: device.v1.PreviewRegistrationRequest.input:type_name -> device.v1.DeviceInput
+	122, // 8: device.v1.PreviewRegistrationResponse.preview:type_name -> device.v1.Preview
+	123, // 9: device.v1.RegisterDeviceResponse.receipt:type_name -> device.v1.Receipt
+	117, // 10: device.v1.RegisterDeviceResponse.device:type_name -> device.v1.DeviceRow
+	124, // 11: device.v1.PreviewDeviceUpdateRequest.target:type_name -> device.v1.Target
+	125, // 12: device.v1.PreviewDeviceUpdateRequest.input:type_name -> device.v1.DevicePatch
+	122, // 13: device.v1.PreviewDeviceUpdateResponse.preview:type_name -> device.v1.Preview
+	123, // 14: device.v1.UpdateDeviceResponse.receipt:type_name -> device.v1.Receipt
+	117, // 15: device.v1.UpdateDeviceResponse.device:type_name -> device.v1.DeviceRow
+	124, // 16: device.v1.PreviewEnableRequest.items:type_name -> device.v1.Target
+	126, // 17: device.v1.PreviewEnableResponse.preview:type_name -> device.v1.BatchPreview
+	127, // 18: device.v1.EnableDevicesResponse.batch:type_name -> device.v1.BatchResult
+	124, // 19: device.v1.PreviewDisableRequest.items:type_name -> device.v1.Target
+	126, // 20: device.v1.PreviewDisableResponse.preview:type_name -> device.v1.BatchPreview
+	127, // 21: device.v1.DisableDevicesResponse.batch:type_name -> device.v1.BatchResult
+	124, // 22: device.v1.PreviewRetireRequest.items:type_name -> device.v1.Target
+	126, // 23: device.v1.PreviewRetireResponse.preview:type_name -> device.v1.BatchPreview
+	127, // 24: device.v1.RetireDevicesResponse.batch:type_name -> device.v1.BatchResult
+	124, // 25: device.v1.PreviewDeleteRequest.items:type_name -> device.v1.Target
+	126, // 26: device.v1.PreviewDeleteResponse.preview:type_name -> device.v1.BatchPreview
+	127, // 27: device.v1.DeleteDevicesResponse.batch:type_name -> device.v1.BatchResult
+	128, // 28: device.v1.ListDeviceGroupsResponse.items:type_name -> device.v1.GroupRow
+	129, // 29: device.v1.GetDeviceGroupRequest.status:type_name -> device.v1.DeviceStatus
+	128, // 30: device.v1.GetDeviceGroupResponse.group:type_name -> device.v1.GroupRow
+	117, // 31: device.v1.GetDeviceGroupResponse.items:type_name -> device.v1.DeviceRow
+	123, // 32: device.v1.CreateDeviceGroupResponse.receipt:type_name -> device.v1.Receipt
+	123, // 33: device.v1.UpdateDeviceGroupResponse.receipt:type_name -> device.v1.Receipt
+	128, // 34: device.v1.UpdateDeviceGroupResponse.group:type_name -> device.v1.GroupRow
+	122, // 35: device.v1.PreviewGroupDeletionResponse.preview:type_name -> device.v1.Preview
+	123, // 36: device.v1.DeleteDeviceGroupResponse.receipt:type_name -> device.v1.Receipt
+	130, // 37: device.v1.ListMembershipOptionsResponse.groups:type_name -> device.v1.GroupLabel
+	131, // 38: device.v1.ListMembershipOptionsResponse.devices:type_name -> device.v1.DeviceLabel
+	124, // 39: device.v1.PreviewMembershipRequest.items:type_name -> device.v1.Target
+	126, // 40: device.v1.PreviewMembershipResponse.preview:type_name -> device.v1.BatchPreview
+	127, // 41: device.v1.ChangeMembershipResponse.batch:type_name -> device.v1.BatchResult
+	130, // 42: device.v1.ListVisibleDeviceGroupsResponse.items:type_name -> device.v1.GroupLabel
+	132, // 43: device.v1.GetImportTemplateResponse.workbook:type_name -> device.v1.Workbook
+	126, // 44: device.v1.PreviewImportResponse.preview:type_name -> device.v1.BatchPreview
+	133, // 45: device.v1.ListImportRowsResponse.items:type_name -> device.v1.ItemResult
+	127, // 46: device.v1.ImportDevicesResponse.batch:type_name -> device.v1.BatchResult
+	127, // 47: device.v1.GetImportResultResponse.batch:type_name -> device.v1.BatchResult
+	132, // 48: device.v1.GetImportFailuresResponse.workbook:type_name -> device.v1.Workbook
+	134, // 49: device.v1.PreviewExportRequest.selection:type_name -> device.v1.Selection
+	116, // 50: device.v1.PreviewExportRequest.filter:type_name -> device.v1.DeviceFilter
+	122, // 51: device.v1.PreviewExportResponse.preview:type_name -> device.v1.Preview
+	135, // 52: device.v1.StartExportResponse.job:type_name -> device.v1.ExportJob
+	135, // 53: device.v1.GetExportStatusResponse.job:type_name -> device.v1.ExportJob
+	132, // 54: device.v1.DownloadExportPartResponse.workbook:type_name -> device.v1.Workbook
+	123, // 55: device.v1.CancelExportResponse.receipt:type_name -> device.v1.Receipt
+	127, // 56: device.v1.GetMembershipResultResponse.batch:type_name -> device.v1.BatchResult
+	123, // 57: device.v1.GetDeviceOperationResponse.receipt:type_name -> device.v1.Receipt
+	127, // 58: device.v1.GetDeviceOperationResponse.batch:type_name -> device.v1.BatchResult
+	123, // 59: device.v1.GetGroupOperationResponse.receipt:type_name -> device.v1.Receipt
+	123, // 60: device.v1.GetGroupCreationResponse.receipt:type_name -> device.v1.Receipt
+	136, // 61: device.v1.GetLinkedModelResponse.model_summary:type_name -> device.v1.ModelSummary
+	137, // 62: device.v1.GetLinkedModelResponse.effective_type:type_name -> device.v1.EffectiveType
+	137, // 63: device.v1.CatalogOption.effective_type:type_name -> device.v1.EffectiveType
+	136, // 64: device.v1.CatalogOption.model_summary:type_name -> device.v1.ModelSummary
+	138, // 65: device.v1.CatalogOption.type_target:type_name -> device.v1.TypeTarget
+	139, // 66: device.v1.CatalogOption.model_target:type_name -> device.v1.ModelTarget
+	0,   // 67: device.v1.ListVisibleCatalogFiltersRequest.kind:type_name -> device.v1.ChoiceKind
+	84,  // 68: device.v1.ListVisibleCatalogFiltersResponse.items:type_name -> device.v1.CatalogOption
+	0,   // 69: device.v1.ListRegistrationOptionsRequest.kind:type_name -> device.v1.ChoiceKind
+	84,  // 70: device.v1.ListRegistrationOptionsResponse.items:type_name -> device.v1.CatalogOption
+	124, // 71: device.v1.ListDirectTypeOptionsRequest.target:type_name -> device.v1.Target
+	84,  // 72: device.v1.ListDirectTypeOptionsResponse.items:type_name -> device.v1.CatalogOption
+	124, // 73: device.v1.ListModelBindingOptionsRequest.target:type_name -> device.v1.Target
+	84,  // 74: device.v1.ListModelBindingOptionsResponse.items:type_name -> device.v1.CatalogOption
+	124, // 75: device.v1.ListModelReplacementOptionsRequest.target:type_name -> device.v1.Target
+	84,  // 76: device.v1.ListModelReplacementOptionsResponse.items:type_name -> device.v1.CatalogOption
+	124, // 77: device.v1.ListBatchBindingOptionsRequest.items:type_name -> device.v1.Target
+	84,  // 78: device.v1.ListBatchBindingOptionsResponse.items:type_name -> device.v1.CatalogOption
+	124, // 79: device.v1.PreviewModelBindingRequest.target:type_name -> device.v1.Target
+	139, // 80: device.v1.PreviewModelBindingRequest.model:type_name -> device.v1.ModelTarget
+	122, // 81: device.v1.PreviewModelBindingResponse.preview:type_name -> device.v1.Preview
+	123, // 82: device.v1.BindDeviceModelResponse.receipt:type_name -> device.v1.Receipt
+	117, // 83: device.v1.BindDeviceModelResponse.device:type_name -> device.v1.DeviceRow
+	124, // 84: device.v1.PreviewModelReplacementRequest.target:type_name -> device.v1.Target
+	139, // 85: device.v1.PreviewModelReplacementRequest.model:type_name -> device.v1.ModelTarget
+	122, // 86: device.v1.PreviewModelReplacementResponse.preview:type_name -> device.v1.Preview
+	123, // 87: device.v1.ReplaceDeviceModelResponse.receipt:type_name -> device.v1.Receipt
+	117, // 88: device.v1.ReplaceDeviceModelResponse.device:type_name -> device.v1.DeviceRow
+	124, // 89: device.v1.PreviewModelDetachmentRequest.target:type_name -> device.v1.Target
+	122, // 90: device.v1.PreviewModelDetachmentResponse.preview:type_name -> device.v1.Preview
+	123, // 91: device.v1.UnbindDeviceModelResponse.receipt:type_name -> device.v1.Receipt
+	117, // 92: device.v1.UnbindDeviceModelResponse.device:type_name -> device.v1.DeviceRow
+	124, // 93: device.v1.PreviewBatchModelBindingRequest.items:type_name -> device.v1.Target
+	139, // 94: device.v1.PreviewBatchModelBindingRequest.model:type_name -> device.v1.ModelTarget
+	126, // 95: device.v1.PreviewBatchModelBindingResponse.preview:type_name -> device.v1.BatchPreview
+	111, // 96: device.v1.BatchBindDeviceModelRequest.confirmations:type_name -> device.v1.BindingDecision
+	127, // 97: device.v1.BatchBindDeviceModelResponse.batch:type_name -> device.v1.BatchResult
+	127, // 98: device.v1.GetBindingResultResponse.batch:type_name -> device.v1.BatchResult
+	1,   // 99: device.v1.DeviceService.ListDevices:input_type -> device.v1.ListDevicesRequest
+	4,   // 100: device.v1.DeviceService.GetDevice:input_type -> device.v1.GetDeviceRequest
+	6,   // 101: device.v1.DeviceService.ListDeviceHistory:input_type -> device.v1.ListDeviceHistoryRequest
+	8,   // 102: device.v1.DeviceService.PreviewRegistration:input_type -> device.v1.PreviewRegistrationRequest
+	10,  // 103: device.v1.DeviceService.RegisterDevice:input_type -> device.v1.RegisterDeviceRequest
+	12,  // 104: device.v1.DeviceService.PreviewDeviceUpdate:input_type -> device.v1.PreviewDeviceUpdateRequest
+	14,  // 105: device.v1.DeviceService.UpdateDevice:input_type -> device.v1.UpdateDeviceRequest
+	16,  // 106: device.v1.DeviceService.PreviewEnable:input_type -> device.v1.PreviewEnableRequest
+	18,  // 107: device.v1.DeviceService.EnableDevices:input_type -> device.v1.EnableDevicesRequest
+	20,  // 108: device.v1.DeviceService.PreviewDisable:input_type -> device.v1.PreviewDisableRequest
+	22,  // 109: device.v1.DeviceService.DisableDevices:input_type -> device.v1.DisableDevicesRequest
+	24,  // 110: device.v1.DeviceService.PreviewRetire:input_type -> device.v1.PreviewRetireRequest
+	26,  // 111: device.v1.DeviceService.RetireDevices:input_type -> device.v1.RetireDevicesRequest
+	28,  // 112: device.v1.DeviceService.PreviewDelete:input_type -> device.v1.PreviewDeleteRequest
+	30,  // 113: device.v1.DeviceService.DeleteDevices:input_type -> device.v1.DeleteDevicesRequest
+	32,  // 114: device.v1.DeviceService.ListDeviceGroups:input_type -> device.v1.ListDeviceGroupsRequest
+	34,  // 115: device.v1.DeviceService.GetDeviceGroup:input_type -> device.v1.GetDeviceGroupRequest
+	36,  // 116: device.v1.DeviceService.CreateDeviceGroup:input_type -> device.v1.CreateDeviceGroupRequest
+	38,  // 117: device.v1.DeviceService.UpdateDeviceGroup:input_type -> device.v1.UpdateDeviceGroupRequest
+	40,  // 118: device.v1.DeviceService.PreviewGroupDeletion:input_type -> device.v1.PreviewGroupDeletionRequest
+	42,  // 119: device.v1.DeviceService.DeleteDeviceGroup:input_type -> device.v1.DeleteDeviceGroupRequest
+	44,  // 120: device.v1.DeviceService.ListMembershipOptions:input_type -> device.v1.ListMembershipOptionsRequest
+	46,  // 121: device.v1.DeviceService.PreviewMembership:input_type -> device.v1.PreviewMembershipRequest
+	48,  // 122: device.v1.DeviceService.ChangeMembership:input_type -> device.v1.ChangeMembershipRequest
+	50,  // 123: device.v1.DeviceService.ListVisibleDeviceGroups:input_type -> device.v1.ListVisibleDeviceGroupsRequest
+	52,  // 124: device.v1.DeviceService.GetImportTemplate:input_type -> device.v1.GetImportTemplateRequest
+	54,  // 125: device.v1.DeviceService.PreviewImport:input_type -> device.v1.PreviewImportRequest
+	56,  // 126: device.v1.DeviceService.ListImportRows:input_type -> device.v1.ListImportRowsRequest
+	58,  // 127: device.v1.DeviceService.ImportDevices:input_type -> device.v1.ImportDevicesRequest
+	60,  // 128: device.v1.DeviceService.GetImportResult:input_type -> device.v1.GetImportResultRequest
+	62,  // 129: device.v1.DeviceService.GetImportFailures:input_type -> device.v1.GetImportFailuresRequest
+	64,  // 130: device.v1.DeviceService.PreviewExport:input_type -> device.v1.PreviewExportRequest
+	66,  // 131: device.v1.DeviceService.StartExport:input_type -> device.v1.StartExportRequest
+	68,  // 132: device.v1.DeviceService.GetExportStatus:input_type -> device.v1.GetExportStatusRequest
+	70,  // 133: device.v1.DeviceService.DownloadExportPart:input_type -> device.v1.DownloadExportPartRequest
+	72,  // 134: device.v1.DeviceService.CancelExport:input_type -> device.v1.CancelExportRequest
+	74,  // 135: device.v1.DeviceService.GetMembershipResult:input_type -> device.v1.GetMembershipResultRequest
+	76,  // 136: device.v1.DeviceService.GetDeviceOperation:input_type -> device.v1.GetDeviceOperationRequest
+	78,  // 137: device.v1.DeviceService.GetGroupOperation:input_type -> device.v1.GetGroupOperationRequest
+	80,  // 138: device.v1.DeviceService.GetGroupCreation:input_type -> device.v1.GetGroupCreationRequest
+	140, // 139: device.v1.DeviceService.ListDeviceTypes:input_type -> device.v1.ListDeviceTypesRequest
+	141, // 140: device.v1.DeviceService.GetDeviceType:input_type -> device.v1.GetDeviceTypeRequest
+	142, // 141: device.v1.DeviceService.ListTypeEvents:input_type -> device.v1.ListTypeEventsRequest
+	143, // 142: device.v1.DeviceService.CreateDeviceType:input_type -> device.v1.CreateDeviceTypeRequest
+	144, // 143: device.v1.DeviceService.PreviewTypeUpdate:input_type -> device.v1.PreviewTypeUpdateRequest
+	145, // 144: device.v1.DeviceService.UpdateDeviceType:input_type -> device.v1.UpdateDeviceTypeRequest
+	146, // 145: device.v1.DeviceService.PreviewTypeMove:input_type -> device.v1.PreviewTypeMoveRequest
+	147, // 146: device.v1.DeviceService.MoveDeviceType:input_type -> device.v1.MoveDeviceTypeRequest
+	148, // 147: device.v1.DeviceService.PreviewTypeEnable:input_type -> device.v1.PreviewTypeEnableRequest
+	149, // 148: device.v1.DeviceService.EnableDeviceType:input_type -> device.v1.EnableDeviceTypeRequest
+	150, // 149: device.v1.DeviceService.PreviewTypeDisable:input_type -> device.v1.PreviewTypeDisableRequest
+	151, // 150: device.v1.DeviceService.DisableDeviceType:input_type -> device.v1.DisableDeviceTypeRequest
+	152, // 151: device.v1.DeviceService.PreviewTypeDeletion:input_type -> device.v1.PreviewTypeDeletionRequest
+	153, // 152: device.v1.DeviceService.DeleteDeviceType:input_type -> device.v1.DeleteDeviceTypeRequest
+	154, // 153: device.v1.DeviceService.BeginTypeSplit:input_type -> device.v1.BeginTypeSplitRequest
+	155, // 154: device.v1.DeviceService.PutTypeSplitPart:input_type -> device.v1.PutTypeSplitPartRequest
+	156, // 155: device.v1.DeviceService.PreviewTypeSplit:input_type -> device.v1.PreviewTypeSplitRequest
+	157, // 156: device.v1.DeviceService.SplitDeviceType:input_type -> device.v1.SplitDeviceTypeRequest
+	158, // 157: device.v1.DeviceService.GetTypeOperation:input_type -> device.v1.GetTypeOperationRequest
+	159, // 158: device.v1.DeviceService.ListDeviceModels:input_type -> device.v1.ListDeviceModelsRequest
+	160, // 159: device.v1.DeviceService.GetDeviceModel:input_type -> device.v1.GetDeviceModelRequest
+	161, // 160: device.v1.DeviceService.PreviewModelCreation:input_type -> device.v1.PreviewModelCreationRequest
+	162, // 161: device.v1.DeviceService.CreateDeviceModel:input_type -> device.v1.CreateDeviceModelRequest
+	163, // 162: device.v1.DeviceService.PreviewModelUpdate:input_type -> device.v1.PreviewModelUpdateRequest
+	164, // 163: device.v1.DeviceService.UpdateDeviceModel:input_type -> device.v1.UpdateDeviceModelRequest
+	165, // 164: device.v1.DeviceService.PreviewModelCorrection:input_type -> device.v1.PreviewModelCorrectionRequest
+	166, // 165: device.v1.DeviceService.CorrectModelIdentity:input_type -> device.v1.CorrectModelIdentityRequest
+	167, // 166: device.v1.DeviceService.PreviewModelEnable:input_type -> device.v1.PreviewModelEnableRequest
+	168, // 167: device.v1.DeviceService.EnableDeviceModels:input_type -> device.v1.EnableDeviceModelsRequest
+	169, // 168: device.v1.DeviceService.PreviewModelDisable:input_type -> device.v1.PreviewModelDisableRequest
+	170, // 169: device.v1.DeviceService.DisableDeviceModels:input_type -> device.v1.DisableDeviceModelsRequest
+	171, // 170: device.v1.DeviceService.PreviewModelDeletion:input_type -> device.v1.PreviewModelDeletionRequest
+	172, // 171: device.v1.DeviceService.DeleteDeviceModel:input_type -> device.v1.DeleteDeviceModelRequest
+	173, // 172: device.v1.DeviceService.PreviewModelClassification:input_type -> device.v1.PreviewModelClassificationRequest
+	174, // 173: device.v1.DeviceService.ClassifyDeviceModels:input_type -> device.v1.ClassifyDeviceModelsRequest
+	175, // 174: device.v1.DeviceService.ListModelEvents:input_type -> device.v1.ListModelEventsRequest
+	176, // 175: device.v1.DeviceService.GetModelOperation:input_type -> device.v1.GetModelOperationRequest
+	82,  // 176: device.v1.DeviceService.GetLinkedModel:input_type -> device.v1.GetLinkedModelRequest
+	85,  // 177: device.v1.DeviceService.ListVisibleCatalogFilters:input_type -> device.v1.ListVisibleCatalogFiltersRequest
+	87,  // 178: device.v1.DeviceService.ListRegistrationOptions:input_type -> device.v1.ListRegistrationOptionsRequest
+	89,  // 179: device.v1.DeviceService.ListDirectTypeOptions:input_type -> device.v1.ListDirectTypeOptionsRequest
+	91,  // 180: device.v1.DeviceService.ListModelBindingOptions:input_type -> device.v1.ListModelBindingOptionsRequest
+	93,  // 181: device.v1.DeviceService.ListModelReplacementOptions:input_type -> device.v1.ListModelReplacementOptionsRequest
+	95,  // 182: device.v1.DeviceService.ListBatchBindingOptions:input_type -> device.v1.ListBatchBindingOptionsRequest
+	97,  // 183: device.v1.DeviceService.PreviewModelBinding:input_type -> device.v1.PreviewModelBindingRequest
+	99,  // 184: device.v1.DeviceService.BindDeviceModel:input_type -> device.v1.BindDeviceModelRequest
+	101, // 185: device.v1.DeviceService.PreviewModelReplacement:input_type -> device.v1.PreviewModelReplacementRequest
+	103, // 186: device.v1.DeviceService.ReplaceDeviceModel:input_type -> device.v1.ReplaceDeviceModelRequest
+	105, // 187: device.v1.DeviceService.PreviewModelDetachment:input_type -> device.v1.PreviewModelDetachmentRequest
+	107, // 188: device.v1.DeviceService.UnbindDeviceModel:input_type -> device.v1.UnbindDeviceModelRequest
+	109, // 189: device.v1.DeviceService.PreviewBatchModelBinding:input_type -> device.v1.PreviewBatchModelBindingRequest
+	112, // 190: device.v1.DeviceService.BatchBindDeviceModel:input_type -> device.v1.BatchBindDeviceModelRequest
+	114, // 191: device.v1.DeviceService.GetBindingResult:input_type -> device.v1.GetBindingResultRequest
+	177, // 192: device.v1.DeviceService.ListPreviewMaterials:input_type -> device.v1.ListPreviewMaterialsRequest
+	178, // 193: device.v1.DeviceService.ListDownloadMaterials:input_type -> device.v1.ListDownloadMaterialsRequest
+	179, // 194: device.v1.DeviceService.ListVersionedMaterials:input_type -> device.v1.ListVersionedMaterialsRequest
+	180, // 195: device.v1.DeviceService.ListMaterialVersions:input_type -> device.v1.ListMaterialVersionsRequest
+	181, // 196: device.v1.DeviceService.StartMaterialPreview:input_type -> device.v1.StartMaterialPreviewRequest
+	182, // 197: device.v1.DeviceService.ReadMaterialPreview:input_type -> device.v1.ReadMaterialPreviewRequest
+	183, // 198: device.v1.DeviceService.StartMaterialDownload:input_type -> device.v1.StartMaterialDownloadRequest
+	184, // 199: device.v1.DeviceService.ReadMaterialPart:input_type -> device.v1.ReadMaterialPartRequest
+	185, // 200: device.v1.DeviceService.ListManagedMaterials:input_type -> device.v1.ListManagedMaterialsRequest
+	186, // 201: device.v1.DeviceService.BeginMaterialUpload:input_type -> device.v1.BeginMaterialUploadRequest
+	187, // 202: device.v1.DeviceService.PutMaterialPart:input_type -> device.v1.PutMaterialPartRequest
+	188, // 203: device.v1.DeviceService.PrepareMaterialUpload:input_type -> device.v1.PrepareMaterialUploadRequest
+	189, // 204: device.v1.DeviceService.GetMaterialUpload:input_type -> device.v1.GetMaterialUploadRequest
+	190, // 205: device.v1.DeviceService.CancelMaterialUpload:input_type -> device.v1.CancelMaterialUploadRequest
+	191, // 206: device.v1.DeviceService.PreviewMaterialChange:input_type -> device.v1.PreviewMaterialChangeRequest
+	192, // 207: device.v1.DeviceService.SaveModelMaterial:input_type -> device.v1.SaveModelMaterialRequest
+	193, // 208: device.v1.DeviceService.SetModelCover:input_type -> device.v1.SetModelCoverRequest
+	194, // 209: device.v1.DeviceService.ListDeletableMaterials:input_type -> device.v1.ListDeletableMaterialsRequest
+	195, // 210: device.v1.DeviceService.PreviewMaterialDeletion:input_type -> device.v1.PreviewMaterialDeletionRequest
+	196, // 211: device.v1.DeviceService.DeleteModelMaterial:input_type -> device.v1.DeleteModelMaterialRequest
+	197, // 212: device.v1.DeviceService.GetMaterialOperation:input_type -> device.v1.GetMaterialOperationRequest
+	3,   // 213: device.v1.DeviceService.ListDevices:output_type -> device.v1.ListDevicesResponse
+	5,   // 214: device.v1.DeviceService.GetDevice:output_type -> device.v1.GetDeviceResponse
+	7,   // 215: device.v1.DeviceService.ListDeviceHistory:output_type -> device.v1.ListDeviceHistoryResponse
+	9,   // 216: device.v1.DeviceService.PreviewRegistration:output_type -> device.v1.PreviewRegistrationResponse
+	11,  // 217: device.v1.DeviceService.RegisterDevice:output_type -> device.v1.RegisterDeviceResponse
+	13,  // 218: device.v1.DeviceService.PreviewDeviceUpdate:output_type -> device.v1.PreviewDeviceUpdateResponse
+	15,  // 219: device.v1.DeviceService.UpdateDevice:output_type -> device.v1.UpdateDeviceResponse
+	17,  // 220: device.v1.DeviceService.PreviewEnable:output_type -> device.v1.PreviewEnableResponse
+	19,  // 221: device.v1.DeviceService.EnableDevices:output_type -> device.v1.EnableDevicesResponse
+	21,  // 222: device.v1.DeviceService.PreviewDisable:output_type -> device.v1.PreviewDisableResponse
+	23,  // 223: device.v1.DeviceService.DisableDevices:output_type -> device.v1.DisableDevicesResponse
+	25,  // 224: device.v1.DeviceService.PreviewRetire:output_type -> device.v1.PreviewRetireResponse
+	27,  // 225: device.v1.DeviceService.RetireDevices:output_type -> device.v1.RetireDevicesResponse
+	29,  // 226: device.v1.DeviceService.PreviewDelete:output_type -> device.v1.PreviewDeleteResponse
+	31,  // 227: device.v1.DeviceService.DeleteDevices:output_type -> device.v1.DeleteDevicesResponse
+	33,  // 228: device.v1.DeviceService.ListDeviceGroups:output_type -> device.v1.ListDeviceGroupsResponse
+	35,  // 229: device.v1.DeviceService.GetDeviceGroup:output_type -> device.v1.GetDeviceGroupResponse
+	37,  // 230: device.v1.DeviceService.CreateDeviceGroup:output_type -> device.v1.CreateDeviceGroupResponse
+	39,  // 231: device.v1.DeviceService.UpdateDeviceGroup:output_type -> device.v1.UpdateDeviceGroupResponse
+	41,  // 232: device.v1.DeviceService.PreviewGroupDeletion:output_type -> device.v1.PreviewGroupDeletionResponse
+	43,  // 233: device.v1.DeviceService.DeleteDeviceGroup:output_type -> device.v1.DeleteDeviceGroupResponse
+	45,  // 234: device.v1.DeviceService.ListMembershipOptions:output_type -> device.v1.ListMembershipOptionsResponse
+	47,  // 235: device.v1.DeviceService.PreviewMembership:output_type -> device.v1.PreviewMembershipResponse
+	49,  // 236: device.v1.DeviceService.ChangeMembership:output_type -> device.v1.ChangeMembershipResponse
+	51,  // 237: device.v1.DeviceService.ListVisibleDeviceGroups:output_type -> device.v1.ListVisibleDeviceGroupsResponse
+	53,  // 238: device.v1.DeviceService.GetImportTemplate:output_type -> device.v1.GetImportTemplateResponse
+	55,  // 239: device.v1.DeviceService.PreviewImport:output_type -> device.v1.PreviewImportResponse
+	57,  // 240: device.v1.DeviceService.ListImportRows:output_type -> device.v1.ListImportRowsResponse
+	59,  // 241: device.v1.DeviceService.ImportDevices:output_type -> device.v1.ImportDevicesResponse
+	61,  // 242: device.v1.DeviceService.GetImportResult:output_type -> device.v1.GetImportResultResponse
+	63,  // 243: device.v1.DeviceService.GetImportFailures:output_type -> device.v1.GetImportFailuresResponse
+	65,  // 244: device.v1.DeviceService.PreviewExport:output_type -> device.v1.PreviewExportResponse
+	67,  // 245: device.v1.DeviceService.StartExport:output_type -> device.v1.StartExportResponse
+	69,  // 246: device.v1.DeviceService.GetExportStatus:output_type -> device.v1.GetExportStatusResponse
+	71,  // 247: device.v1.DeviceService.DownloadExportPart:output_type -> device.v1.DownloadExportPartResponse
+	73,  // 248: device.v1.DeviceService.CancelExport:output_type -> device.v1.CancelExportResponse
+	75,  // 249: device.v1.DeviceService.GetMembershipResult:output_type -> device.v1.GetMembershipResultResponse
+	77,  // 250: device.v1.DeviceService.GetDeviceOperation:output_type -> device.v1.GetDeviceOperationResponse
+	79,  // 251: device.v1.DeviceService.GetGroupOperation:output_type -> device.v1.GetGroupOperationResponse
+	81,  // 252: device.v1.DeviceService.GetGroupCreation:output_type -> device.v1.GetGroupCreationResponse
+	198, // 253: device.v1.DeviceService.ListDeviceTypes:output_type -> device.v1.ListDeviceTypesResponse
+	199, // 254: device.v1.DeviceService.GetDeviceType:output_type -> device.v1.GetDeviceTypeResponse
+	200, // 255: device.v1.DeviceService.ListTypeEvents:output_type -> device.v1.ListTypeEventsResponse
+	201, // 256: device.v1.DeviceService.CreateDeviceType:output_type -> device.v1.CreateDeviceTypeResponse
+	202, // 257: device.v1.DeviceService.PreviewTypeUpdate:output_type -> device.v1.PreviewTypeUpdateResponse
+	203, // 258: device.v1.DeviceService.UpdateDeviceType:output_type -> device.v1.UpdateDeviceTypeResponse
+	204, // 259: device.v1.DeviceService.PreviewTypeMove:output_type -> device.v1.PreviewTypeMoveResponse
+	205, // 260: device.v1.DeviceService.MoveDeviceType:output_type -> device.v1.MoveDeviceTypeResponse
+	206, // 261: device.v1.DeviceService.PreviewTypeEnable:output_type -> device.v1.PreviewTypeEnableResponse
+	207, // 262: device.v1.DeviceService.EnableDeviceType:output_type -> device.v1.EnableDeviceTypeResponse
+	208, // 263: device.v1.DeviceService.PreviewTypeDisable:output_type -> device.v1.PreviewTypeDisableResponse
+	209, // 264: device.v1.DeviceService.DisableDeviceType:output_type -> device.v1.DisableDeviceTypeResponse
+	210, // 265: device.v1.DeviceService.PreviewTypeDeletion:output_type -> device.v1.PreviewTypeDeletionResponse
+	211, // 266: device.v1.DeviceService.DeleteDeviceType:output_type -> device.v1.DeleteDeviceTypeResponse
+	212, // 267: device.v1.DeviceService.BeginTypeSplit:output_type -> device.v1.BeginTypeSplitResponse
+	213, // 268: device.v1.DeviceService.PutTypeSplitPart:output_type -> device.v1.PutTypeSplitPartResponse
+	214, // 269: device.v1.DeviceService.PreviewTypeSplit:output_type -> device.v1.PreviewTypeSplitResponse
+	215, // 270: device.v1.DeviceService.SplitDeviceType:output_type -> device.v1.SplitDeviceTypeResponse
+	216, // 271: device.v1.DeviceService.GetTypeOperation:output_type -> device.v1.GetTypeOperationResponse
+	217, // 272: device.v1.DeviceService.ListDeviceModels:output_type -> device.v1.ListDeviceModelsResponse
+	218, // 273: device.v1.DeviceService.GetDeviceModel:output_type -> device.v1.GetDeviceModelResponse
+	219, // 274: device.v1.DeviceService.PreviewModelCreation:output_type -> device.v1.PreviewModelCreationResponse
+	220, // 275: device.v1.DeviceService.CreateDeviceModel:output_type -> device.v1.CreateDeviceModelResponse
+	221, // 276: device.v1.DeviceService.PreviewModelUpdate:output_type -> device.v1.PreviewModelUpdateResponse
+	222, // 277: device.v1.DeviceService.UpdateDeviceModel:output_type -> device.v1.UpdateDeviceModelResponse
+	223, // 278: device.v1.DeviceService.PreviewModelCorrection:output_type -> device.v1.PreviewModelCorrectionResponse
+	224, // 279: device.v1.DeviceService.CorrectModelIdentity:output_type -> device.v1.CorrectModelIdentityResponse
+	225, // 280: device.v1.DeviceService.PreviewModelEnable:output_type -> device.v1.PreviewModelEnableResponse
+	226, // 281: device.v1.DeviceService.EnableDeviceModels:output_type -> device.v1.EnableDeviceModelsResponse
+	227, // 282: device.v1.DeviceService.PreviewModelDisable:output_type -> device.v1.PreviewModelDisableResponse
+	228, // 283: device.v1.DeviceService.DisableDeviceModels:output_type -> device.v1.DisableDeviceModelsResponse
+	229, // 284: device.v1.DeviceService.PreviewModelDeletion:output_type -> device.v1.PreviewModelDeletionResponse
+	230, // 285: device.v1.DeviceService.DeleteDeviceModel:output_type -> device.v1.DeleteDeviceModelResponse
+	231, // 286: device.v1.DeviceService.PreviewModelClassification:output_type -> device.v1.PreviewModelClassificationResponse
+	232, // 287: device.v1.DeviceService.ClassifyDeviceModels:output_type -> device.v1.ClassifyDeviceModelsResponse
+	233, // 288: device.v1.DeviceService.ListModelEvents:output_type -> device.v1.ListModelEventsResponse
+	234, // 289: device.v1.DeviceService.GetModelOperation:output_type -> device.v1.GetModelOperationResponse
+	83,  // 290: device.v1.DeviceService.GetLinkedModel:output_type -> device.v1.GetLinkedModelResponse
+	86,  // 291: device.v1.DeviceService.ListVisibleCatalogFilters:output_type -> device.v1.ListVisibleCatalogFiltersResponse
+	88,  // 292: device.v1.DeviceService.ListRegistrationOptions:output_type -> device.v1.ListRegistrationOptionsResponse
+	90,  // 293: device.v1.DeviceService.ListDirectTypeOptions:output_type -> device.v1.ListDirectTypeOptionsResponse
+	92,  // 294: device.v1.DeviceService.ListModelBindingOptions:output_type -> device.v1.ListModelBindingOptionsResponse
+	94,  // 295: device.v1.DeviceService.ListModelReplacementOptions:output_type -> device.v1.ListModelReplacementOptionsResponse
+	96,  // 296: device.v1.DeviceService.ListBatchBindingOptions:output_type -> device.v1.ListBatchBindingOptionsResponse
+	98,  // 297: device.v1.DeviceService.PreviewModelBinding:output_type -> device.v1.PreviewModelBindingResponse
+	100, // 298: device.v1.DeviceService.BindDeviceModel:output_type -> device.v1.BindDeviceModelResponse
+	102, // 299: device.v1.DeviceService.PreviewModelReplacement:output_type -> device.v1.PreviewModelReplacementResponse
+	104, // 300: device.v1.DeviceService.ReplaceDeviceModel:output_type -> device.v1.ReplaceDeviceModelResponse
+	106, // 301: device.v1.DeviceService.PreviewModelDetachment:output_type -> device.v1.PreviewModelDetachmentResponse
+	108, // 302: device.v1.DeviceService.UnbindDeviceModel:output_type -> device.v1.UnbindDeviceModelResponse
+	110, // 303: device.v1.DeviceService.PreviewBatchModelBinding:output_type -> device.v1.PreviewBatchModelBindingResponse
+	113, // 304: device.v1.DeviceService.BatchBindDeviceModel:output_type -> device.v1.BatchBindDeviceModelResponse
+	115, // 305: device.v1.DeviceService.GetBindingResult:output_type -> device.v1.GetBindingResultResponse
+	235, // 306: device.v1.DeviceService.ListPreviewMaterials:output_type -> device.v1.ListPreviewMaterialsResponse
+	236, // 307: device.v1.DeviceService.ListDownloadMaterials:output_type -> device.v1.ListDownloadMaterialsResponse
+	237, // 308: device.v1.DeviceService.ListVersionedMaterials:output_type -> device.v1.ListVersionedMaterialsResponse
+	238, // 309: device.v1.DeviceService.ListMaterialVersions:output_type -> device.v1.ListMaterialVersionsResponse
+	239, // 310: device.v1.DeviceService.StartMaterialPreview:output_type -> device.v1.StartMaterialPreviewResponse
+	240, // 311: device.v1.DeviceService.ReadMaterialPreview:output_type -> device.v1.ReadMaterialPreviewResponse
+	241, // 312: device.v1.DeviceService.StartMaterialDownload:output_type -> device.v1.StartMaterialDownloadResponse
+	242, // 313: device.v1.DeviceService.ReadMaterialPart:output_type -> device.v1.ReadMaterialPartResponse
+	243, // 314: device.v1.DeviceService.ListManagedMaterials:output_type -> device.v1.ListManagedMaterialsResponse
+	244, // 315: device.v1.DeviceService.BeginMaterialUpload:output_type -> device.v1.BeginMaterialUploadResponse
+	245, // 316: device.v1.DeviceService.PutMaterialPart:output_type -> device.v1.PutMaterialPartResponse
+	246, // 317: device.v1.DeviceService.PrepareMaterialUpload:output_type -> device.v1.PrepareMaterialUploadResponse
+	247, // 318: device.v1.DeviceService.GetMaterialUpload:output_type -> device.v1.GetMaterialUploadResponse
+	248, // 319: device.v1.DeviceService.CancelMaterialUpload:output_type -> device.v1.CancelMaterialUploadResponse
+	249, // 320: device.v1.DeviceService.PreviewMaterialChange:output_type -> device.v1.PreviewMaterialChangeResponse
+	250, // 321: device.v1.DeviceService.SaveModelMaterial:output_type -> device.v1.SaveModelMaterialResponse
+	251, // 322: device.v1.DeviceService.SetModelCover:output_type -> device.v1.SetModelCoverResponse
+	252, // 323: device.v1.DeviceService.ListDeletableMaterials:output_type -> device.v1.ListDeletableMaterialsResponse
+	253, // 324: device.v1.DeviceService.PreviewMaterialDeletion:output_type -> device.v1.PreviewMaterialDeletionResponse
+	254, // 325: device.v1.DeviceService.DeleteModelMaterial:output_type -> device.v1.DeleteModelMaterialResponse
+	255, // 326: device.v1.DeviceService.GetMaterialOperation:output_type -> device.v1.GetMaterialOperationResponse
+	213, // [213:327] is the sub-list for method output_type
+	99,  // [99:213] is the sub-list for method input_type
+	99,  // [99:99] is the sub-list for extension type_name
+	99,  // [99:99] is the sub-list for extension extendee
+	0,   // [0:99] is the sub-list for field type_name
 }
 
 func init() { file_device_v1_device_proto_init() }
@@ -7434,54 +8087,60 @@ func file_device_v1_device_proto_init() {
 	if File_device_v1_device_proto != nil {
 		return
 	}
+	file_device_v1_shared_proto_init()
+	file_device_v1_catalog_proto_init()
+	file_device_v1_material_proto_init()
 	file_device_v1_device_proto_msgTypes[0].OneofWrappers = []any{}
-	file_device_v1_device_proto_msgTypes[1].OneofWrappers = []any{}
 	file_device_v1_device_proto_msgTypes[5].OneofWrappers = []any{}
-	file_device_v1_device_proto_msgTypes[6].OneofWrappers = []any{}
 	file_device_v1_device_proto_msgTypes[9].OneofWrappers = []any{}
 	file_device_v1_device_proto_msgTypes[10].OneofWrappers = []any{}
-	file_device_v1_device_proto_msgTypes[12].OneofWrappers = []any{}
+	file_device_v1_device_proto_msgTypes[13].OneofWrappers = []any{}
 	file_device_v1_device_proto_msgTypes[14].OneofWrappers = []any{}
-	file_device_v1_device_proto_msgTypes[15].OneofWrappers = []any{}
-	file_device_v1_device_proto_msgTypes[16].OneofWrappers = []any{}
+	file_device_v1_device_proto_msgTypes[17].OneofWrappers = []any{}
 	file_device_v1_device_proto_msgTypes[19].OneofWrappers = []any{}
-	file_device_v1_device_proto_msgTypes[20].OneofWrappers = []any{}
-	file_device_v1_device_proto_msgTypes[24].OneofWrappers = []any{}
-	file_device_v1_device_proto_msgTypes[28].OneofWrappers = []any{}
+	file_device_v1_device_proto_msgTypes[21].OneofWrappers = []any{}
+	file_device_v1_device_proto_msgTypes[25].OneofWrappers = []any{}
 	file_device_v1_device_proto_msgTypes[29].OneofWrappers = []any{}
-	file_device_v1_device_proto_msgTypes[32].OneofWrappers = []any{}
+	file_device_v1_device_proto_msgTypes[31].OneofWrappers = []any{}
 	file_device_v1_device_proto_msgTypes[33].OneofWrappers = []any{}
-	file_device_v1_device_proto_msgTypes[36].OneofWrappers = []any{}
+	file_device_v1_device_proto_msgTypes[35].OneofWrappers = []any{}
+	file_device_v1_device_proto_msgTypes[37].OneofWrappers = []any{}
 	file_device_v1_device_proto_msgTypes[38].OneofWrappers = []any{}
-	file_device_v1_device_proto_msgTypes[40].OneofWrappers = []any{}
-	file_device_v1_device_proto_msgTypes[44].OneofWrappers = []any{}
-	file_device_v1_device_proto_msgTypes[48].OneofWrappers = []any{}
-	file_device_v1_device_proto_msgTypes[50].OneofWrappers = []any{}
-	file_device_v1_device_proto_msgTypes[52].OneofWrappers = []any{}
-	file_device_v1_device_proto_msgTypes[54].OneofWrappers = []any{}
-	file_device_v1_device_proto_msgTypes[56].OneofWrappers = []any{}
+	file_device_v1_device_proto_msgTypes[43].OneofWrappers = []any{}
+	file_device_v1_device_proto_msgTypes[47].OneofWrappers = []any{}
+	file_device_v1_device_proto_msgTypes[49].OneofWrappers = []any{}
+	file_device_v1_device_proto_msgTypes[55].OneofWrappers = []any{}
 	file_device_v1_device_proto_msgTypes[57].OneofWrappers = []any{}
-	file_device_v1_device_proto_msgTypes[62].OneofWrappers = []any{}
-	file_device_v1_device_proto_msgTypes[66].OneofWrappers = []any{}
-	file_device_v1_device_proto_msgTypes[68].OneofWrappers = []any{}
-	file_device_v1_device_proto_msgTypes[74].OneofWrappers = []any{}
-	file_device_v1_device_proto_msgTypes[76].OneofWrappers = []any{}
-	file_device_v1_device_proto_msgTypes[78].OneofWrappers = []any{}
-	file_device_v1_device_proto_msgTypes[82].OneofWrappers = []any{
+	file_device_v1_device_proto_msgTypes[59].OneofWrappers = []any{}
+	file_device_v1_device_proto_msgTypes[63].OneofWrappers = []any{
 		(*PreviewExportRequest_Selection)(nil),
 		(*PreviewExportRequest_Filter)(nil),
 	}
+	file_device_v1_device_proto_msgTypes[67].OneofWrappers = []any{}
+	file_device_v1_device_proto_msgTypes[73].OneofWrappers = []any{}
+	file_device_v1_device_proto_msgTypes[75].OneofWrappers = []any{}
+	file_device_v1_device_proto_msgTypes[76].OneofWrappers = []any{}
+	file_device_v1_device_proto_msgTypes[83].OneofWrappers = []any{}
+	file_device_v1_device_proto_msgTypes[84].OneofWrappers = []any{}
 	file_device_v1_device_proto_msgTypes[86].OneofWrappers = []any{}
+	file_device_v1_device_proto_msgTypes[88].OneofWrappers = []any{}
+	file_device_v1_device_proto_msgTypes[90].OneofWrappers = []any{}
 	file_device_v1_device_proto_msgTypes[92].OneofWrappers = []any{}
 	file_device_v1_device_proto_msgTypes[94].OneofWrappers = []any{}
-	file_device_v1_device_proto_msgTypes[95].OneofWrappers = []any{}
+	file_device_v1_device_proto_msgTypes[98].OneofWrappers = []any{}
+	file_device_v1_device_proto_msgTypes[99].OneofWrappers = []any{}
+	file_device_v1_device_proto_msgTypes[102].OneofWrappers = []any{}
+	file_device_v1_device_proto_msgTypes[103].OneofWrappers = []any{}
+	file_device_v1_device_proto_msgTypes[107].OneofWrappers = []any{}
+	file_device_v1_device_proto_msgTypes[111].OneofWrappers = []any{}
+	file_device_v1_device_proto_msgTypes[113].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_device_v1_device_proto_rawDesc), len(file_device_v1_device_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   100,
+			NumMessages:   115,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

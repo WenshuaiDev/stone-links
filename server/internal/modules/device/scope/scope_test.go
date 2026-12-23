@@ -29,7 +29,7 @@ func plan(bs ...in.Binding) in.Plan {
 
 func TestA01A05V04Catalog(t *testing.T) {
 	m := a.Device()
-	if len(m.Scopes) != 7 || len(m.Permissions) != 15 || len(m.RPCs) != 40 {
+	if m.Version != 2 || len(m.Scopes) != 9 || len(m.Permissions) != 41 || len(m.RPCs) != 114 {
 		t.Fatal("device catalog incomplete")
 	}
 	catalog, e := a.Freeze([]a.Module{m})
@@ -54,7 +54,9 @@ func TestA01A05V04Catalog(t *testing.T) {
 		}
 	}
 	for _, p := range m.Permissions {
-		if p.ProtectTarget != (p.Code == a.MembershipManage) || p.ScopeRequired != (p.Code != a.GroupCreate) || !slices.Equal(p.SubjectKinds, []string{in.UserKind}) {
+		protected := slices.Contains([]string{a.MembershipManage, a.TypeSplit, a.ModelCorrect, a.MaterialDelete}, p.Code)
+		scoped := p.SortOrder < 16 && p.Code != a.GroupCreate || p.SortOrder >= 33 && p.SortOrder <= 39
+		if p.ProtectTarget != protected || (p.RiskLevel == a.RiskProtected) != protected || p.ScopeRequired != scoped || !slices.Equal(p.SubjectKinds, []string{in.UserKind}) {
 			t.Fatal(p.Code)
 		}
 		for _, s := range m.Scopes {
@@ -165,5 +167,41 @@ func TestA06A15CreateReadDependency(t *testing.T) {
 				t.Fatal("create with restricted read", create)
 			}
 		}
+	}
+}
+
+func TestCatalogGlobalSourcesAndExtraRequirements(t *testing.T) {
+	global := func(code string) in.Binding {
+		return in.Binding{Mode: in.Global, PermissionCode: code, Generation: uuid.NewString()}
+	}
+	read := global(a.TypeRead)
+	p := plan(global(a.TypeMove), read)
+	activation := plan(global(a.TypeEnable), read)
+	activation.Subject = p.Subject
+	p.Related = map[string]in.Plan{a.TypeEnable: activation}
+	if len(WithRequirement(p, a.TypeEnable).Branches) != 0 {
+		t.Fatal("borrowed enable from another grant")
+	}
+	activation.Branches[0].GrantID = p.Branches[0].GrantID
+	matched := WithRequirement(p, a.TypeEnable)
+	if len(matched.Branches) != 1 || len(matched.Branches[0].Required) != 3 {
+		t.Fatal("missing enable requirement")
+	}
+	keys := Sources(matched, "", "", nil)
+	if len(keys) != 3 {
+		t.Fatal("missing global sources", keys)
+	}
+	matched.Branches[0].GrantVersion++
+	if slices.Equal(keys, Sources(matched, "", "", nil)) {
+		t.Fatal("resumed grant reused old authorization proof")
+	}
+	matched.Branches[0].GrantVersion--
+	matched.Branches[0].RoleVersion++
+	if slices.Equal(keys, Sources(matched, "", "", nil)) {
+		t.Fatal("resumed role reused old authorization proof")
+	}
+	activation.Branches[0].Required[1].Generation = uuid.NewString()
+	if len(WithRequirement(p, a.TypeEnable).Branches) != 0 {
+		t.Fatal("used grant of a different generation")
 	}
 }

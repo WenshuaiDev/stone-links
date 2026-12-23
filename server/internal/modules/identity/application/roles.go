@@ -176,6 +176,11 @@ func (c *change) role(r *in.Response) error {
 		}
 		c.impact.Added = added
 		c.impact.Removed = removed
+		var chosen []d.Binding
+		for _, code := range req.PermissionCodes {
+			chosen = append(chosen, d.Binding{PermissionCode: code})
+		}
+		c.advise(chosen)
 		c.impact.AffectedSubjects = role.SubjectCount
 		c.impact.AffectedGrants = role.GrantCount
 		if role.EffectiveGrantCount > 0 && len(removed) > 0 {

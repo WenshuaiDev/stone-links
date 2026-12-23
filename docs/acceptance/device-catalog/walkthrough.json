@@ -1,0 +1,447 @@
+{
+  "chromium": {
+    "": {
+      "browserName": "chromium",
+      "actor": "fieldzhang",
+      "total": 5,
+      "submitted": 3
+    },
+    "-manual": {
+      "browser": "chromium",
+      "actor": "fieldli",
+      "models": 3,
+      "deviceRequests": 0,
+      "deviceTotals": false,
+      "modelId": "de358110-207b-44e2-a2a7-94ac43d2f96a",
+      "assetId": "73350f37-e258-4089-a708-9e70b6a2e31a",
+      "revisionId": "22b8c0ae-50a0-4888-9e90-86918ea42667",
+      "revision": 1,
+      "source": "L1",
+      "historical": true,
+      "bytes": 150003,
+      "sha256": "8ff2550d41ed30c2ce75fcfd8d9cadb5c404e1f13d3120d8861b2540ec489ce1"
+    },
+    "-scale": {
+      "browserName": "chromium",
+      "total": "20",
+      "pending": "20",
+      "exportable": 20
+    },
+    "-file": {
+      "suggested": "验收.pdf",
+      "served": "验收.pdf"
+    },
+    "tree": [
+      {
+        "engine": "chromium",
+        "account": "fieldclass",
+        "operationId": "fb9cf63d-c88b-4502-ad49-8313eb286ecb",
+        "modelId": "de358110-207b-44e2-a2a7-94ac43d2f96a",
+        "typeId": "4aa1a137-73d5-4a5b-8dae-ebe4120d9d5b",
+        "path": "传感器 / 应变传感器 / 振弦式",
+        "request": "111cbe4c-be0d-4dca-bf2b-1235ca041a25"
+      },
+      {
+        "engine": "chromium",
+        "account": "fieldclass",
+        "operationId": "fb9cf63d-c88b-4502-ad49-8313eb286ecb",
+        "modelId": "e21804a0-649b-4072-8333-707d7f338f2e",
+        "typeId": "be068d5b-e922-4201-9014-4e8bf9468041",
+        "path": "传感器 / 应变传感器 / 电阻式",
+        "request": "111cbe4c-be0d-4dca-bf2b-1235ca041a25"
+      },
+      {
+        "engine": "chromium",
+        "account": "devfull",
+        "path": "传感器 / 应变传感器",
+        "descendants": true,
+        "total": "6",
+        "deviceCode": "SPEC-D7",
+        "deviceId": "3e84fe8d-f879-49f6-bf3b-c7e0bf0272dd",
+        "effectivePath": "传感器 / 应变传感器 / 电阻式",
+        "request": "b930bd85-b2ff-4a4a-9a22-f62c15871695"
+      },
+      {
+        "engine": "chromium",
+        "account": "devfull",
+        "path": "传感器 / 应变传感器",
+        "descendants": true,
+        "total": "6",
+        "deviceCode": "SPEC-D5",
+        "deviceId": "b4134586-ffe8-4b3e-8114-31a6486ef48a",
+        "effectivePath": "传感器 / 应变传感器",
+        "request": "b930bd85-b2ff-4a4a-9a22-f62c15871695"
+      },
+      {
+        "engine": "chromium",
+        "account": "devfull",
+        "path": "传感器 / 应变传感器",
+        "descendants": true,
+        "total": "6",
+        "deviceCode": "SPEC-D4",
+        "deviceId": "53f99ecc-0187-4ba6-a5b0-fb89d9b61240",
+        "effectivePath": "传感器 / 应变传感器",
+        "request": "b930bd85-b2ff-4a4a-9a22-f62c15871695"
+      },
+      {
+        "engine": "chromium",
+        "account": "devfull",
+        "path": "传感器 / 应变传感器",
+        "descendants": true,
+        "total": "6",
+        "deviceCode": "SPEC-D3",
+        "deviceId": "faa5ab23-5741-4266-9dba-8639cad98ab0",
+        "effectivePath": "传感器 / 应变传感器 / 振弦式",
+        "request": "b930bd85-b2ff-4a4a-9a22-f62c15871695"
+      },
+      {
+        "engine": "chromium",
+        "account": "devfull",
+        "path": "传感器 / 应变传感器",
+        "descendants": true,
+        "total": "6",
+        "deviceCode": "SPEC-D2",
+        "deviceId": "2b33ea1c-a6c6-4ae0-8cbe-a63924825cfa",
+        "effectivePath": "传感器 / 应变传感器 / 振弦式",
+        "request": "b930bd85-b2ff-4a4a-9a22-f62c15871695"
+      },
+      {
+        "engine": "chromium",
+        "account": "devfull",
+        "path": "传感器 / 应变传感器",
+        "descendants": true,
+        "total": "6",
+        "deviceCode": "SPEC-D1",
+        "deviceId": "ad37c896-0f34-450c-b58e-c4f8dfbc53d5",
+        "effectivePath": "传感器 / 应变传感器 / 振弦式",
+        "request": "b930bd85-b2ff-4a4a-9a22-f62c15871695"
+      },
+      {
+        "engine": "chromium",
+        "account": "devfull",
+        "path": "传感器 / 应变传感器",
+        "descendants": false,
+        "total": "2",
+        "deviceCode": "SPEC-D5",
+        "deviceId": "b4134586-ffe8-4b3e-8114-31a6486ef48a",
+        "effectivePath": "传感器 / 应变传感器",
+        "request": "684ece66-df48-483a-8d36-658cfc9d8f44"
+      },
+      {
+        "engine": "chromium",
+        "account": "devfull",
+        "path": "传感器 / 应变传感器",
+        "descendants": false,
+        "total": "2",
+        "deviceCode": "SPEC-D4",
+        "deviceId": "53f99ecc-0187-4ba6-a5b0-fb89d9b61240",
+        "effectivePath": "传感器 / 应变传感器",
+        "request": "684ece66-df48-483a-8d36-658cfc9d8f44"
+      },
+      {
+        "engine": "chromium",
+        "account": "devfull",
+        "path": "传感器 / 应变传感器 / 振弦式",
+        "descendants": true,
+        "total": "3",
+        "deviceCode": "SPEC-D3",
+        "deviceId": "faa5ab23-5741-4266-9dba-8639cad98ab0",
+        "effectivePath": "传感器 / 应变传感器 / 振弦式",
+        "request": "eba364f1-32e8-4011-9463-ccc4ecd15417"
+      },
+      {
+        "engine": "chromium",
+        "account": "devfull",
+        "path": "传感器 / 应变传感器 / 振弦式",
+        "descendants": true,
+        "total": "3",
+        "deviceCode": "SPEC-D2",
+        "deviceId": "2b33ea1c-a6c6-4ae0-8cbe-a63924825cfa",
+        "effectivePath": "传感器 / 应变传感器 / 振弦式",
+        "request": "eba364f1-32e8-4011-9463-ccc4ecd15417"
+      },
+      {
+        "engine": "chromium",
+        "account": "devfull",
+        "path": "传感器 / 应变传感器 / 振弦式",
+        "descendants": true,
+        "total": "3",
+        "deviceCode": "SPEC-D1",
+        "deviceId": "ad37c896-0f34-450c-b58e-c4f8dfbc53d5",
+        "effectivePath": "传感器 / 应变传感器 / 振弦式",
+        "request": "eba364f1-32e8-4011-9463-ccc4ecd15417"
+      },
+      {
+        "engine": "chromium",
+        "account": "devfull",
+        "path": "传感器 / 应变传感器 / 电阻式",
+        "descendants": true,
+        "total": "1",
+        "deviceCode": "SPEC-D7",
+        "deviceId": "3e84fe8d-f879-49f6-bf3b-c7e0bf0272dd",
+        "effectivePath": "传感器 / 应变传感器 / 电阻式",
+        "request": "f4beae14-f2ea-4f1a-8629-859426208361"
+      },
+      {
+        "engine": "chromium",
+        "account": "fieldzhang",
+        "path": "传感器 / 应变传感器 / 电阻式",
+        "total": "0",
+        "request": "944f3d6a-a0e2-43b1-bf42-c2ec81a9c849"
+      }
+    ],
+    "loss": [
+      {
+        "browserName": "chromium",
+        "code": "SPEC-D2",
+        "id": "2b33ea1c-a6c6-4ae0-8cbe-a63924825cfa",
+        "remaining": 1,
+        "revoked": true
+      },
+      {
+        "browserName": "chromium",
+        "code": "SPEC-D1",
+        "id": "ad37c896-0f34-450c-b58e-c4f8dfbc53d5",
+        "remaining": 0,
+        "revoked": true
+      }
+    ],
+    "device-cache": {
+      "engine": "chromium",
+      "persisted": false,
+      "restored": true,
+      "reasons": "masked"
+    },
+    "device-revocation": {
+      "elapsed": 25911
+    },
+    "material-idle": {
+      "browserName": "chromium",
+      "elapsed": 8381,
+      "rounds": 10,
+      "expired": true
+    }
+  },
+  "webkit": {
+    "": {
+      "browserName": "webkit",
+      "actor": "fieldzhang",
+      "total": 5,
+      "submitted": 3
+    },
+    "-manual": {
+      "browser": "webkit",
+      "actor": "fieldli",
+      "models": 3,
+      "deviceRequests": 0,
+      "deviceTotals": false,
+      "modelId": "6b43eace-2816-44e9-b345-90e6ee3a473c",
+      "assetId": "1ecc39d8-30a5-4a6d-9cbe-e1d75980572f",
+      "revisionId": "ea22f8cf-b6af-4951-8eaf-7d2707b5c144",
+      "revision": 1,
+      "source": "L1",
+      "historical": true,
+      "bytes": 150003,
+      "sha256": "8ff2550d41ed30c2ce75fcfd8d9cadb5c404e1f13d3120d8861b2540ec489ce1"
+    },
+    "-scale": {
+      "browserName": "webkit",
+      "total": "20",
+      "pending": "20",
+      "exportable": 20
+    },
+    "-file": {
+      "suggested": "验收.pdf",
+      "served": "验收.pdf"
+    },
+    "tree": [
+      {
+        "engine": "webkit",
+        "account": "fieldclass",
+        "operationId": "4b2c997e-4c41-4aaa-af39-45935d78dd7f",
+        "modelId": "05033425-6608-43a0-affb-7c23720f45ef",
+        "typeId": "7fd2c5e4-b628-4abb-a05e-425b1edc0c23",
+        "path": "传感器 / 应变传感器 / 电阻式",
+        "request": "ef982f33-3768-4546-94ff-f50b7daba3fa"
+      },
+      {
+        "engine": "webkit",
+        "account": "fieldclass",
+        "operationId": "4b2c997e-4c41-4aaa-af39-45935d78dd7f",
+        "modelId": "6b43eace-2816-44e9-b345-90e6ee3a473c",
+        "typeId": "a5a13397-9c9b-43d2-9aa8-0e7acfcb2d59",
+        "path": "传感器 / 应变传感器 / 振弦式",
+        "request": "ef982f33-3768-4546-94ff-f50b7daba3fa"
+      },
+      {
+        "engine": "webkit",
+        "account": "devfull",
+        "path": "传感器 / 应变传感器",
+        "descendants": true,
+        "total": "6",
+        "deviceCode": "SPEC-D7",
+        "deviceId": "609b4046-d56d-4ad7-a487-6b5a4a495529",
+        "effectivePath": "传感器 / 应变传感器 / 电阻式",
+        "request": "b297f712-d7a1-4390-bc5b-17499b21a558"
+      },
+      {
+        "engine": "webkit",
+        "account": "devfull",
+        "path": "传感器 / 应变传感器",
+        "descendants": true,
+        "total": "6",
+        "deviceCode": "SPEC-D5",
+        "deviceId": "0469fd2f-4af2-4465-863a-bda6e0e515ea",
+        "effectivePath": "传感器 / 应变传感器",
+        "request": "b297f712-d7a1-4390-bc5b-17499b21a558"
+      },
+      {
+        "engine": "webkit",
+        "account": "devfull",
+        "path": "传感器 / 应变传感器",
+        "descendants": true,
+        "total": "6",
+        "deviceCode": "SPEC-D4",
+        "deviceId": "50ba59ae-445e-410f-ab24-53e0c1c0afcc",
+        "effectivePath": "传感器 / 应变传感器",
+        "request": "b297f712-d7a1-4390-bc5b-17499b21a558"
+      },
+      {
+        "engine": "webkit",
+        "account": "devfull",
+        "path": "传感器 / 应变传感器",
+        "descendants": true,
+        "total": "6",
+        "deviceCode": "SPEC-D3",
+        "deviceId": "3bc9f242-959d-4315-b937-dabfb3b8c09c",
+        "effectivePath": "传感器 / 应变传感器 / 振弦式",
+        "request": "b297f712-d7a1-4390-bc5b-17499b21a558"
+      },
+      {
+        "engine": "webkit",
+        "account": "devfull",
+        "path": "传感器 / 应变传感器",
+        "descendants": true,
+        "total": "6",
+        "deviceCode": "SPEC-D2",
+        "deviceId": "c87160ed-8746-49dc-98de-3aa2aa0339c5",
+        "effectivePath": "传感器 / 应变传感器 / 振弦式",
+        "request": "b297f712-d7a1-4390-bc5b-17499b21a558"
+      },
+      {
+        "engine": "webkit",
+        "account": "devfull",
+        "path": "传感器 / 应变传感器",
+        "descendants": true,
+        "total": "6",
+        "deviceCode": "SPEC-D1",
+        "deviceId": "c4bbdd09-6240-430b-aa88-59ea7bc60c63",
+        "effectivePath": "传感器 / 应变传感器 / 振弦式",
+        "request": "b297f712-d7a1-4390-bc5b-17499b21a558"
+      },
+      {
+        "engine": "webkit",
+        "account": "devfull",
+        "path": "传感器 / 应变传感器",
+        "descendants": false,
+        "total": "2",
+        "deviceCode": "SPEC-D5",
+        "deviceId": "0469fd2f-4af2-4465-863a-bda6e0e515ea",
+        "effectivePath": "传感器 / 应变传感器",
+        "request": "2bbdbbbe-be7f-4b72-b1d9-6cac39e1a3aa"
+      },
+      {
+        "engine": "webkit",
+        "account": "devfull",
+        "path": "传感器 / 应变传感器",
+        "descendants": false,
+        "total": "2",
+        "deviceCode": "SPEC-D4",
+        "deviceId": "50ba59ae-445e-410f-ab24-53e0c1c0afcc",
+        "effectivePath": "传感器 / 应变传感器",
+        "request": "2bbdbbbe-be7f-4b72-b1d9-6cac39e1a3aa"
+      },
+      {
+        "engine": "webkit",
+        "account": "devfull",
+        "path": "传感器 / 应变传感器 / 振弦式",
+        "descendants": true,
+        "total": "3",
+        "deviceCode": "SPEC-D3",
+        "deviceId": "3bc9f242-959d-4315-b937-dabfb3b8c09c",
+        "effectivePath": "传感器 / 应变传感器 / 振弦式",
+        "request": "beba7732-2122-4de6-90be-57a6619817ba"
+      },
+      {
+        "engine": "webkit",
+        "account": "devfull",
+        "path": "传感器 / 应变传感器 / 振弦式",
+        "descendants": true,
+        "total": "3",
+        "deviceCode": "SPEC-D2",
+        "deviceId": "c87160ed-8746-49dc-98de-3aa2aa0339c5",
+        "effectivePath": "传感器 / 应变传感器 / 振弦式",
+        "request": "beba7732-2122-4de6-90be-57a6619817ba"
+      },
+      {
+        "engine": "webkit",
+        "account": "devfull",
+        "path": "传感器 / 应变传感器 / 振弦式",
+        "descendants": true,
+        "total": "3",
+        "deviceCode": "SPEC-D1",
+        "deviceId": "c4bbdd09-6240-430b-aa88-59ea7bc60c63",
+        "effectivePath": "传感器 / 应变传感器 / 振弦式",
+        "request": "beba7732-2122-4de6-90be-57a6619817ba"
+      },
+      {
+        "engine": "webkit",
+        "account": "devfull",
+        "path": "传感器 / 应变传感器 / 电阻式",
+        "descendants": true,
+        "total": "1",
+        "deviceCode": "SPEC-D7",
+        "deviceId": "609b4046-d56d-4ad7-a487-6b5a4a495529",
+        "effectivePath": "传感器 / 应变传感器 / 电阻式",
+        "request": "3b79e4e9-9836-4ca8-b325-63868ea79af9"
+      },
+      {
+        "engine": "webkit",
+        "account": "fieldzhang",
+        "path": "传感器 / 应变传感器 / 电阻式",
+        "total": "0",
+        "request": "b784dffb-3d9b-4681-bbaa-868072d58a1d"
+      }
+    ],
+    "loss": [
+      {
+        "browserName": "webkit",
+        "code": "SPEC-D2",
+        "id": "c87160ed-8746-49dc-98de-3aa2aa0339c5",
+        "remaining": 1,
+        "revoked": true
+      },
+      {
+        "browserName": "webkit",
+        "code": "SPEC-D1",
+        "id": "c4bbdd09-6240-430b-aa88-59ea7bc60c63",
+        "remaining": 0,
+        "revoked": true
+      }
+    ],
+    "device-cache": {
+      "engine": "webkit",
+      "persisted": false,
+      "restored": true
+    },
+    "device-revocation": {
+      "elapsed": 23941
+    },
+    "material-idle": {
+      "browserName": "webkit",
+      "elapsed": 6103,
+      "rounds": 7,
+      "expired": true
+    }
+  }
+}

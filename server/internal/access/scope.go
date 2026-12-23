@@ -72,6 +72,10 @@ func (c Constraints) Decimal(value string) (*big.Rat, bool) {
 }
 
 func (s ScopeDefinition) valid(module string, editors map[string]bool) bool {
+	// These constraints belong to one permission, never to a shared scope.
+	if s.RequiresPermission != "" || s.MaxGroups != 0 || s.GroupSlot != "" || s.Standalone {
+		return false
+	}
 	if !validCode(s.Code, module) || !validCode(s.Domain, module) || s.Module != module || s.Version <= 0 ||
 		!validLabel(s.Name) || !validParameterType(s.ParameterType) ||
 		!slices.Contains(s.Capabilities, "MATCH") || !slices.Contains(s.Capabilities, "FILTER") {

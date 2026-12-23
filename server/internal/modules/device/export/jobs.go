@@ -119,7 +119,7 @@ func textRow(r *pb.DeviceDetail, groups []*pb.GroupLabel) []string {
 	}
 	slices.Sort(labels)
 	format := func(t *timestamppb.Timestamp) string { return t.AsTime().In(zone).Format("2006-01-02 15:04:05.999999") }
-	return []string{d.DeviceCode, d.Name, d.TypeName, d.Manufacturer, d.Model, d.SerialNumber, statuses[d.Status], strings.Join(slices.Compact(labels), "、"), r.Remark, format(d.CreatedAt), format(d.UpdatedAt)}
+	return []string{d.DeviceCode, d.Name, strings.Join(d.EffectiveType.PathNames, "/"), d.ModelSummary.GetCode(), d.ModelSummary.GetName(), d.Manufacturer, d.ModelSummary.GetVendorModel(), d.ModelSummary.GetHardwareVersion(), d.SerialNumber, statuses[d.Status], strings.Join(slices.Compact(labels), "、"), r.Remark, format(d.CreatedAt), format(d.UpdatedAt)}
 }
 
 type readKey struct{}

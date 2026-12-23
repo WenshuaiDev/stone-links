@@ -17,7 +17,16 @@ type BranchInspector interface {
 }
 
 // Coverage compares the two complete unions of authorized objects.
-type Coverage struct{ Added, Removed, Retained, Uncertain bool }
+type Coverage struct {
+	Added, Removed, Retained, Uncertain bool
+	SourcesReduced, SourcesAdded        bool
+}
+
+// CombinationAdvisor only receives action and scope codes of its own module.
+// It cannot inspect targets or grant any authority.
+type CombinationAdvisor interface {
+	Notices(actions, scopes map[string]bool) []string
+}
 type CoverageProvider interface {
 	CompareCoverage(context.Context, View, Plan, Plan) (Coverage, error)
 }

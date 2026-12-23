@@ -126,16 +126,19 @@ export function Inspector() {
     }),
   })
   const action = directory.data?.find(p => p.code === code)
-  const needsTarget = action?.inspectionMode === InspectionMode.TARGET || action?.inspectionMode === InspectionMode.TRANSFER
+  const optionalTarget = action?.inspectionMode === InspectionMode.GLOBAL && !!action.targetDomain
+  const needsTarget = action?.inspectionMode === InspectionMode.TARGET || action?.inspectionMode === InspectionMode.TRANSFER ||
+    (optionalTarget && !!target.trim())
+  const fields = optionalTarget && !needsTarget ? [] : action?.contextFields ?? []
   const valid = !!subject && !!action && (!needsTarget || !!target.trim()) &&
-    action.contextFields.every(f => (!f.required && !context[f.name]) || validParameters(f.parameterType, context[f.name]))
+    fields.every(f => (!f.required && !context[f.name]) || validParameters(f.parameterType, context[f.name]))
   function reset(next: string) { setCode(next); setTarget(''); set({}); show(undefined) }
   const inspect = () => run(async () => {
     if (!subject || !action || !valid) return
     show(undefined)
     const response = await api(routes.inspectAccess, {
-      subject: subjectRef(subject), permissionCode: code, targetRef: needsTarget ? { domain: action.scopeDomain, id: target } : undefined,
-      context: action.contextFields.filter(f => context[f.name]).map(f => ({ name: f.name, value: context[f.name] })),
+      subject: subjectRef(subject), permissionCode: code, targetRef: needsTarget ? { domain: action.targetDomain || action.scopeDomain, id: target.trim() } : undefined,
+      context: fields.filter(f => context[f.name]).map(f => ({ name: f.name, value: context[f.name] })),
     })
     show(response.inspection)
   })
@@ -156,10 +159,16 @@ export function Inspector() {
                 <option value="">请选择操作</option>{permissions.map(p => <option value={p.code} key={p.code}>{p.name} · {p.code}</option>)}
               </select>
             </label>}</Result>
-            {needsTarget && <label>目标 ID<input autoComplete="off" placeholder={action?.scopeDomain} value={target}
-              onChange={e => { show(undefined); setTarget(e.target.value) }} /></label>}
-            {action?.contextFields.map(f => <ContextParameter field={f} key={f.name} value={context[f.name]}
-              change={value => { show(undefined); set({ ...context, [f.name]: value }) }} />)}
+            {optionalTarget && <p className="hint">不填目标仅检查功能授权。填写目标后，将按当前状态和路径核实实际资格。</p>}
+            {(needsTarget || optionalTarget) && <label>目标 ID<input autoComplete="off" placeholder={action?.targetDomain || action?.scopeDomain} value={target}
+              onChange={e => { show(undefined); setTarget(e.target.value); if (!e.target.value.trim()) set({}) }} /></label>}
+            {fields.map(f => <ContextParameter field={f} key={f.name} value={context[f.name]}
+              change={value => {
+                show(undefined)
+                const next = { ...context, [f.name]: value }
+                if (!f.required && !validParameters(f.parameterType, value)) delete next[f.name]
+                set(next)
+              }} />)}
             <Issue error={error} />
             <Button className="w-full" disabled={!valid || pending} onClick={inspect}><ScanSearch />模拟检查</Button>
           </section>
@@ -168,6 +177,7 @@ export function Inspector() {
               {result.decision === InspectionDecision.ALLOW ? <><CheckCircle2 className="text-green-700" />允许执行</> : <><CircleX className="text-destructive" />拒绝执行</>}
             </h2>
             <p className="hint">{dateTime(result.asOf)}（上海时间） · {result.reasonCodes.join('、')}</p>
+            {result.reasonCodes.includes('FEATURE_ONLY') && <p className="note">仅核对功能授权，未核对具体对象。</p>}
             <p>匹配来源 {result.matchedSources.length} 项</p>
             <Sources sources={result.matchedSources} />
             {!!result.failedConditions.length && <p className="note">未命中条件　{result.failedConditions.join('、')}</p>}

@@ -1,0 +1,288 @@
+syntax = "proto3";
+
+package device.v1;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "stone-links/server/gen/device/v1;devicev1";
+
+enum DeviceStatus {
+  DEVICE_STATUS_UNSPECIFIED = 0;
+  DEVICE_STATUS_PENDING = 1;
+  DEVICE_STATUS_ENABLED = 2;
+  DEVICE_STATUS_DISABLED = 3;
+  DEVICE_STATUS_RETIRED = 4;
+}
+
+message TypeTarget {
+  string type_id = 1;
+  int64 expected_version = 2;
+  string tree_stamp = 3;
+}
+message ModelTarget {
+  string model_id = 1;
+  int64 expected_version = 2;
+  string catalog_stamp = 3;
+}
+message EffectiveType {
+  string type_id = 1;
+  string name = 2;
+  repeated string path_ids = 3;
+  repeated string path_names = 4;
+}
+message ModelSummary {
+  string model_id = 1;
+  string code = 2;
+  string name = 3;
+  string manufacturer = 4;
+  string vendor_model = 5;
+  string hardware_version = 6;
+}
+message DirectProfile {
+  string type_id = 1;
+  optional string manufacturer = 2;
+}
+message DeviceInput {
+  optional string device_code = 1;
+  string name = 2;
+  oneof profile {
+    DirectProfile direct = 3;
+    string model_id = 4;
+  }
+  optional string serial_number = 5;
+  optional string remark = 6;
+}
+enum DeviceField {
+  DEVICE_FIELD_UNSPECIFIED = 0;
+  DEVICE_FIELD_DEVICE_CODE = 1;
+  DEVICE_FIELD_NAME = 2;
+  DEVICE_FIELD_SERIAL_NUMBER = 3;
+  DEVICE_FIELD_REMARK = 4;
+  DEVICE_FIELD_DIRECT_TYPE_ID = 5;
+  DEVICE_FIELD_DIRECT_MANUFACTURER = 6;
+}
+message DevicePatch {
+  repeated DeviceField changed_fields = 1;
+  optional string device_code = 2;
+  optional string name = 3;
+  optional string serial_number = 4;
+  optional string remark = 5;
+  optional string direct_type_id = 6;
+  optional string direct_manufacturer = 7;
+}
+enum AssociationState {
+  ASSOCIATION_STATE_UNSPECIFIED = 0;
+  ASSOCIATION_STATE_LINKED = 1;
+  ASSOCIATION_STATE_DIRECT = 2;
+}
+message DeviceFilter {
+  optional string keyword = 1;
+  repeated DeviceStatus statuses = 2;
+  repeated string type_ids = 3;
+  repeated string manufacturers = 4;
+  repeated string model_ids = 5;
+  repeated string group_ids = 6;
+  optional bool ungrouped = 7;
+  optional google.protobuf.Timestamp created_from = 8;
+  optional google.protobuf.Timestamp created_until = 9;
+  optional string sort_by = 10;
+  optional bool descending = 11;
+  optional bool include_descendants = 12;
+  optional AssociationState association_state = 13;
+  optional string path_query = 14;
+  optional string model_code = 15;
+}
+message GroupLabel {
+  string group_id = 1;
+  string name = 2;
+}
+message Actor {
+  string id = 1;
+  string display_name = 2;
+}
+message DeviceRow {
+  string device_id = 1;
+  string device_code = 2;
+  string name = 3;
+  EffectiveType effective_type = 4;
+  string manufacturer = 5;
+  optional ModelSummary model_summary = 6;
+  string serial_number = 7;
+  DeviceStatus status = 8;
+  repeated GroupLabel groups = 9;
+  int64 version = 10;
+  int64 membership_version = 11;
+  google.protobuf.Timestamp created_at = 12;
+  google.protobuf.Timestamp updated_at = 13;
+  repeated string allowed_actions = 14;
+  string catalog_stamp = 15;
+  optional google.protobuf.Timestamp catalog_updated_at = 16;
+  bool ungrouped = 17;
+}
+message DeviceDetail {
+  DeviceRow device = 1;
+  string remark = 2;
+  Actor created_by = 3;
+  Actor updated_by = 4;
+  optional google.protobuf.Timestamp first_enabled_at = 5;
+  optional google.protobuf.Timestamp retired_at = 6;
+  optional Actor retired_by = 7;
+  optional string retire_reason = 8;
+  repeated GroupLabel retired_groups = 9;
+}
+message GroupRow {
+  string group_id = 1;
+  string name = 2;
+  string description = 3;
+  int64 version = 4;
+  int64 member_revision = 5;
+  optional int64 visible_count = 6;
+  google.protobuf.Timestamp created_at = 7;
+  google.protobuf.Timestamp updated_at = 8;
+  repeated string allowed_actions = 9;
+}
+message Target {
+  string device_id = 1;
+  int64 expected_version = 2;
+  int64 expected_membership_version = 3;
+  string catalog_stamp = 4;
+}
+message Difference {
+  string field = 1;
+  string before = 2;
+  string after = 3;
+}
+message Event {
+  string event_id = 1;
+  string event_type = 2;
+  google.protobuf.Timestamp occurred_at = 3;
+  optional Actor actor = 4;
+  string source = 5;
+  string reason = 6;
+  repeated Difference changes = 7;
+  optional GroupLabel group = 8;
+  string request_id = 9;
+  optional string batch_id = 10;
+  string operation_id = 11;
+  int64 version = 12;
+  optional string item_id = 13;
+}
+message Receipt {
+  string operation_id = 1;
+  string outcome = 2;
+  string request_id = 3;
+  optional string target_id = 4;
+  optional int64 version = 5;
+  optional string batch_id = 6;
+  optional string reason_code = 7;
+  optional string client_request_id = 8;
+}
+message Counts {
+  int32 total = 1;
+  int32 ready = 2;
+  int32 duplicate = 3;
+  int32 success = 4;
+  int32 failed = 5;
+  int32 skipped = 6;
+  int32 unknown = 7;
+  int32 pending = 8;
+  int32 processing = 9;
+}
+message ItemResult {
+  string item_id = 1;
+  int32 position = 2;
+  optional int32 row_number = 3;
+  optional string device_id = 4;
+  optional string device_code = 5;
+  string result = 6;
+  optional string reason_code = 7;
+  optional string field = 8;
+  optional string message = 9;
+  optional string request_id = 10;
+  optional int64 version = 11;
+  optional int64 membership_version = 12;
+  optional DeviceStatus status = 13;
+  optional DeviceInput input = 14;
+  repeated int32 matching_rows = 15;
+  repeated DeviceLabel matches = 16;
+  repeated string affected_actions = 17;
+  optional string name = 18;
+  // The fields above describe the original result. Only a currently
+  // readable device can be selected for a subsequent operation.
+  optional DeviceLabel current = 19;
+  optional string model_id = 20;
+  repeated Difference changes = 21;
+  string catalog_stamp = 22;
+  repeated string original_cells = 23;
+  optional EffectiveType effective_type = 24;
+  optional ModelSummary model_summary = 25;
+  optional string matched_by = 26;
+  bool difference_required = 27;
+  bool duplicate = 28;
+}
+message DeviceLabel {
+  string device_id = 1;
+  string device_code = 2;
+  string name = 3;
+  int64 version = 4;
+  int64 membership_version = 5;
+  string catalog_stamp = 6;
+}
+message Preview {
+  string preview_token = 1;
+  google.protobuf.Timestamp expires_at = 2;
+  string summary = 3;
+  repeated ItemResult items = 4;
+  repeated string warnings = 5;
+  optional DeviceInput input = 6;
+  repeated Difference changes = 7;
+  bool duplicate = 8;
+  repeated DeviceLabel matches = 9;
+  repeated string affected_actions = 10;
+  optional EffectiveType effective_type = 11;
+  optional ModelSummary model_summary = 12;
+  bool difference_required = 13;
+  optional string manufacturer = 14;
+}
+message BatchPreview {
+  string batch_id = 1;
+  string preview_token = 2;
+  google.protobuf.Timestamp expires_at = 3;
+  Counts counts = 4;
+  repeated ItemResult items = 5;
+  string summary = 6;
+  repeated string warnings = 7;
+  optional GroupLabel group = 8;
+  optional bool joining = 9;
+}
+message BatchResult {
+  string batch_id = 1;
+  string operation_id = 2;
+  string status = 3;
+  Counts counts = 4;
+  repeated ItemResult items = 5;
+  optional string continuation = 6;
+  int32 page = 7;
+  int32 page_size = 8;
+  optional string message = 9;
+  string action = 10;
+}
+message Workbook {
+  string file_name = 1;
+  string media_type = 2;
+  string content_base64 = 3;
+}
+message Selection {
+  repeated string device_ids = 1;
+}
+message ExportJob {
+  string export_id = 1;
+  string operation_id = 2;
+  string status = 3;
+  int32 progress = 4;
+  int32 row_count = 5;
+  int32 parts = 6;
+  google.protobuf.Timestamp expires_at = 7;
+  optional string reason_code = 8;
+}
+

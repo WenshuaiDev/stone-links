@@ -16,9 +16,10 @@ import { AuditService } from '@/gen/identity/v1/audit_pb'
 type WireObject = Record<string, JsonValue>
 export type RequestPolicy = {
   read: boolean
+  passive?: boolean
   maxBytes: number
   details: Readonly<Record<string, string>>
-  verify(input: WireObject, reply: WireObject): void
+  verify(input: WireObject, reply: WireObject, method: string): void
 }
 
 export function route<I extends DescMessage, O extends DescMessage>(rpc: DescMethodUnary<I, O>, policy?: RequestPolicy) {
@@ -224,14 +225,14 @@ export function makeClient(bridge: SessionBridge) {
     if (policy && !read && (typeof businessId !== 'string' || !idPattern.test(businessId))) throw new ApiFailure({})
     let started = bridge.epoch()
     const anonymous = Object.is(rpc, AuthService.method.login) || Object.is(rpc, AuthService.method.setPassword)
-    if (!read && !anonymous && !Object.is(rpc, AuthService.method.logout) && bridge.beforeChange) {
+    if (!read && !policy?.passive && !anonymous && !Object.is(rpc, AuthService.method.logout) && bridge.beforeChange) {
       const csrf = bridge.csrf()
       await bridge.beforeChange(!!policy)
       if (csrf !== bridge.csrf()) throw new DOMException('已取消', 'AbortError')
       started = bridge.epoch()
     }
     const headers = new Headers({ Accept: mediaType })
-    if (passive || (read && bridge.passive?.())) headers.set('X-Session-Refresh', 'passive')
+    if (policy?.passive || passive || (read && bridge.passive?.())) headers.set('X-Session-Refresh', 'passive')
     const clientRequestId = body ? crypto.randomUUID() : undefined
     const operationId = typeof businessId === 'string' ? businessId : policy ? undefined : clientRequestId
     if (clientRequestId) {
@@ -268,7 +269,7 @@ export function makeClient(bridge: SessionBridge) {
         verifyShape(rpc.output, raw)
         if (policy) {
           if (!object(raw) || !idPattern.test(requestId)) throw new Error()
-          policy.verify(fields, raw)
+          policy.verify(fields, raw, rpc.localName)
         }
         if (path.includes('{id}') && object(raw)) {
           const target = raw.user ?? raw.role ?? raw.candidate ?? raw.grant ?? raw.event
@@ -296,9 +297,9 @@ export function makeClient(bridge: SessionBridge) {
     }
     if (started !== bridge.epoch() || signal?.aborted) throw new DOMException('已取消', 'AbortError')
     if (!anonymous && !Object.is(rpc, AuthService.method.getMe) && !Object.is(rpc, AuthService.method.logout)) {
-      const fresh = bridge.observe?.({ revision, forbidden: issue?.code === 403, changed: !read && (!issue || issue.reason === ErrorReason.OUTCOME_UNKNOWN) })
+      const fresh = bridge.observe?.({ revision, forbidden: issue?.code === 403, changed: !read && !policy?.passive && (!issue || issue.reason === ErrorReason.OUTCOME_UNKNOWN) })
       if (read && result && fresh === false) throw new DOMException('已取消', 'AbortError')
-      if (policy && !read && result) await bridge.afterChange?.()
+      if (policy && !read && !policy.passive && result) await bridge.afterChange?.()
     }
     if (result) return result
     if (issue?.code === 401 && issue.reason === ErrorReason.SESSION_INVALID) bridge.expired()

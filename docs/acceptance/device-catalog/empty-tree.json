@@ -1,0 +1,26 @@
+{
+  "chromium": {
+    "step": {
+      "test": "T01 · 同名子类型按路径定位，清空搜索恢复展开和选择",
+      "step": "空树显示建根提示"
+    },
+    "result": {
+      "project": "chromium",
+      "title": "T01 · 同名子类型按路径定位，清空搜索恢复展开和选择",
+      "status": "passed",
+      "duration": 2192
+    }
+  },
+  "webkit": {
+    "step": {
+      "test": "T01 · 同名子类型按路径定位，清空搜索恢复展开和选择",
+      "step": "空树显示建根提示"
+    },
+    "result": {
+      "project": "webkit",
+      "title": "T01 · 同名子类型按路径定位，清空搜索恢复展开和选择",
+      "status": "passed",
+      "duration": 14943
+    }
+  }
+}

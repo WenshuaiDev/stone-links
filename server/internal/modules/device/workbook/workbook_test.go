@@ -10,7 +10,7 @@ import (
 )
 
 func TestTextRoundTrip(t *testing.T) {
-	a := [7]string{"abc", "测试", "应变计", "厂商", "_x000A_", "001", "=SUM(1,2)"}
+	a := [8]string{"abc", "测试", "应变计", "MDL-00000001", "厂商", "_x000A_", "001", "=SUM(1,2)"}
 	b, err := write(sheet{"设备", [][]string{columns, nil, a[:]}})
 	if err != nil {
 		t.Fatal(err)

@@ -9,9 +9,9 @@
 | `make check` | 双端生成物重复生成和漂移检查、Buf lint、gofmt、Go vet、Oxlint、严格类型检查，以及 `make test` |
 | `make test` | Go 单元、竞态与架构负例，前端 Vitest 单元测试 |
 | `make test-integration` | 空库迁移、事务、权限、并发与故障，包含设备策略和设备业务。启动前核对 PostgreSQL 与 Redis 的独占实例标识 |
-| `make test-contract` | TLS 下真实生成客户端的成功与拒绝响应、账号安全、授权、设备操作、Excel 与审计 |
+| `make test-contract` | TLS 下 43 个身份和 114 个设备方法的生成客户端成功与拒绝响应、范围、目录、资料、Excel 和审计 |
 | `make test-e2e` | Chromium 和 WebKit 下的账号、角色、响应式布局与设备页面，以及双开发项目隔离、恢复和故障演练 |
-| `make test-performance` | 账号和授权负载，设备三轮各五分钟负载，空闲及并发条件下的批量启用、导入、导出与中断恢复 |
+| `make test-performance` | 账号和授权负载，设备三轮各五分钟负载，目录细分、启用、补关联、导入、导出、中断恢复与三用户文件处理及恢复校验 |
 | `make build` | 构建一套正式服务端和 Web 镜像，核对 CLI、版本和产物。可用 `STONE_TAG` 标识交付批次 |
 | `make verify` | 全部检查、架构实验、生产镜像与统一报告。任一阶段失败均返回非零状态 |
 
@@ -34,6 +34,8 @@
 | `report.json`、`stages.tsv`、`stages/` | 统一结果、用例数量、阶段耗时、镜像 ID 和各阶段日志 |
 | `frozen.json`、`images.txt` | 输入路径、模式、摘要及实际使用的镜像 ID |
 | `integration/`、`contract/`、`rbac/`、`security/`、`boundaries/` | Go 集成结果、身份接口和权限检查 |
+| `device/api/` | 真实 TLS 请求号、逐项断言、授权矩阵、失败清单、工作簿比对和文件校验 |
+| `device/performance/` | `v09.ndjson` 三轮时延、`v08-*.ndjson` SQL 与等待、`v09-links.ndjson` 批次、`v10*.txt` 恢复对照及 `v10.ndjson` 资源 |
 | `chromium/`、`webkit/`、`rbac-*/`、`layout-*/`、`device/` | 浏览器记录、视口截图、设备 API、工作簿和设备负载结果 |
 | `performance/`、`authorization/`、`operations/` | 账号、权限性能数据与运维演练记录 |
 | `extensions/`、`coexistence/`、`third-role/` | 样例安装、重装、跨模块和角色实验 |

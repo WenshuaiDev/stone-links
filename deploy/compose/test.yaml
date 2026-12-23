@@ -32,7 +32,10 @@ services:
       - tls:/tls:ro
       - ./web/tests:/workspace/web/tests:ro
       - ./web/playwright.config.ts:/workspace/web/playwright.config.ts:ro
-    environment: *harness-env
+    environment:
+      <<: *harness-env
+      # Chromium uses the host locale when suggesting names for downloaded files.
+      LANG: C.UTF-8
     entrypoint: [sh, /runner.sh]
   integration:
     profiles: [tests]

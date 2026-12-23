@@ -12,17 +12,20 @@ id=$(compose ps -q server)
 ) >"$EVIDENCE_DIR/memory.txt" &
 monitor=$!
 export STONE_LOAD=idle
+harness node /checks/performance/device/load.mjs write "$STONE_LOAD"
 device_browser chromium --grep 性能
 harness node /checks/performance/device/load.mjs busy >"$EVIDENCE_DIR/busy.log" 2>&1 &
 concurrent=$!
 for i in $(seq 1 60);do [ ! -e "$EVIDENCE_DIR/started" ] || break;sleep 1;done
 test -s "$EVIDENCE_DIR/started"
 export STONE_LOAD=busy
+harness node /checks/performance/device/load.mjs write "$STONE_LOAD"
 device_browser chromium --grep 性能
 touch "$EVIDENCE_DIR/finished"
 wait "$monitor"
 unset monitor
 wait "$concurrent"
+. ./tests/performance/device/material.sh
 cat "$EVIDENCE_DIR/busy.log"
 cat "$EVIDENCE_DIR/device-performance.ndjson"
 test "$(wc -l < "$EVIDENCE_DIR/device-performance.ndjson")" -eq 6

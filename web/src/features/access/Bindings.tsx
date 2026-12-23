@@ -26,7 +26,10 @@ export function useDefinitions(permissions: BindingCandidate[], purpose: Binding
       }),
     })),
   })
-  const byCode = new Map(scoped.map((p, i) => [p.code, queries[i]?.data ?? []]))
+  const available = new Set(permissions.map(p => p.code))
+  const byCode = new Map(scoped.map((p, i) => [p.code,
+    (queries[i]?.data ?? []).filter(d => !d.requiresPermission || available.has(d.requiresPermission)),
+  ]))
   return { byCode, loading: queries.some(q => q.isPending), failure: queries.find(q => q.isError) }
 }
 
@@ -88,6 +91,7 @@ export function validBindings(permissions: BindingCandidate[], bindings: Binding
       group.conditions.every(c => {
         const d = defs.find(d => d.code === c.scopeCode && d.version === c.scopeVersion)
         if (d?.standalone && group.conditions.length !== 1) return false
+        if (d?.requiresPermission && !permissions.some(other => other.code === d.requiresPermission)) return false
         const unavailable = restricted?.(c.scopeCode)
         if (unavailable && selection(c.parameters).some(id => unavailable.has(id))) return false
         return !!d && supported(d) && validParameters(d.parameterType, c.parameters, d)
@@ -187,6 +191,7 @@ export function BindingEditor({ permissions, bindings, purpose, definitions, res
         <legend className="px-2 font-semibold">{p.name}</legend>
         <p className="hint">{p.code} · {p.scopeDomain || '全局操作，随角色一并授予'}</p>
         {p.scopeRequired && <>
+          {!definitions.loading && !definitions.failure && !defs.length && <p role="alert" className="note">当前角色没有可用范围，请检查前置权限。</p>}
           {!!required.length && <p className="note">每组必须同时指定{required.join('和')}，不同组之间不交叉匹配。</p>}
           {limit(defs) === 1 && defs.length === 1 && <p className="hint">{defs[0]?.description}</p>}
           {!!sources.length && <div className="flex flex-wrap items-center gap-2">

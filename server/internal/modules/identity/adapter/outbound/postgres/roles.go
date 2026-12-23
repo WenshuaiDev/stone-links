@@ -109,6 +109,7 @@ func (t transaction) Roles(q out.RoleQuery) ([]domain.Role, int64, error) {
 		a := links[result[i].ID]
 		result[i].Associations = a.ids
 		result[i].Introduced = a.versions
+		result[i].GlobalPermissions = a.globals
 		result[i].Protected = a.protected
 		result[i].PermissionCount = int32(len(a.ids))
 	}
@@ -122,6 +123,59 @@ func (t transaction) Roles(q out.RoleQuery) ([]domain.Role, int64, error) {
 		}
 	}
 	return result, total, nil
+}
+
+// roleCandidates supplies the ordinary resolver with the inputs for counting
+// effective grants. Join scopes once, using the role links and status already
+// read in this transaction. The left joins preserve global-only grants.
+func (t transaction) roleCandidates(q out.GrantQuery) ([]domain.GrantRecord, int64, error) {
+	ids := make([]string, 0, len(q.CountRoles))
+	var estimate int64
+	for id, role := range q.CountRoles {
+		ids = append(ids, id)
+		estimate += role.GrantCount
+	}
+	rows, err := t.db.Raw(`SELECT g.id,g.role_id,'SUBJECT_KIND_'||g.subject_kind,g.issuer,g.subject_id,
+ coalesce(u.password_hash IS NOT NULL AND u.status='USER_STATUS_ENABLED',false),
+ g.accepted_role_version,g.version,g.valid_from,g.valid_until,
+ coalesce(x.id::text,''),coalesce(x.role_permission_id::text,''),coalesce(p.code,''),
+ coalesce(c.scope_code,''),coalesce(c.scope_version,0),c.parameters
+ FROM grants g LEFT JOIN users u ON g.user_id=u.id
+ LEFT JOIN grant_scope_groups x ON x.grant_id=g.id
+ LEFT JOIN permissions p ON x.permission_id=p.id
+ LEFT JOIN grant_scope_conditions c ON c.group_id=x.id
+ WHERE g.role_id=ANY(?::uuid[]) AND g.status='ACTIVE' AND (g.valid_until IS NULL OR g.valid_until>?)
+ ORDER BY g.id,p.code,x.position,c.position`, "{"+strings.Join(ids, ",")+"}", q.At).Rows()
+	if err != nil {
+		return nil, 0, dbError(err)
+	}
+	defer rows.Close()
+	records := make([]domain.GrantRecord, 0, min(estimate, 4096))
+	var g domain.GrantRecord
+	var roleID string
+	for rows.Next() {
+		var group, generation, code string
+		var c domain.Condition
+		var params []byte
+		if err := rows.Scan(&g.ID, &roleID, &g.Subject.Kind, &g.Subject.Issuer, &g.Subject.ID, &g.Subject.Available,
+			&g.AcceptedRoleVersion, &g.Version, &g.ValidFrom, &g.ValidUntil, &group, &generation, &code, &c.ScopeCode, &c.ScopeVersion, &params); err != nil {
+			return nil, 0, dbError(err)
+		}
+		if n := len(records); n == 0 || records[n-1].ID != g.ID {
+			r := q.CountRoles[roleID]
+			g.Role, g.RoleStatus, g.CurrentRoleVersion, g.Status = r.RoleRef, r.Status, r.Version, domain.Active
+			g.Current, g.Introduced = r.Associations, r.Introduced
+			g.Bindings = nil
+			applyGlobals(&g, r.GlobalPermissions)
+			records = append(records, g)
+		}
+		if group != "" {
+			if err := appendCondition(&records[len(records)-1], group, generation, code, c, params); err != nil {
+				return nil, 0, dbError(err)
+			}
+		}
+	}
+	return records, int64(len(records)), dbError(rows.Err())
 }
 
 // One immutable association map per role can be shared by many grants.

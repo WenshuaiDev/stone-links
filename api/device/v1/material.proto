@@ -1,0 +1,314 @@
+syntax = "proto3";
+
+package device.v1;
+
+import "device/v1/shared.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "stone-links/server/gen/device/v1;devicev1";
+
+enum MaterialCategory {
+  MATERIAL_CATEGORY_UNSPECIFIED = 0;
+  MATERIAL_CATEGORY_IMAGE = 1;
+  MATERIAL_CATEGORY_MANUAL = 2;
+  MATERIAL_CATEGORY_SPECIFICATION = 3;
+  MATERIAL_CATEGORY_INSTALLATION = 4;
+  MATERIAL_CATEGORY_WIRING = 5;
+  MATERIAL_CATEGORY_PROTOCOL = 6;
+  MATERIAL_CATEGORY_SOFTWARE = 7;
+  MATERIAL_CATEGORY_OTHER = 8;
+}
+
+message MaterialSource {
+  string source = 1;
+  string model_id = 2;
+  optional string source_device_id = 3;
+}
+message MaterialTarget {
+  string asset_id = 1;
+  int64 expected_version = 2;
+  string revision_id = 3;
+}
+message MaterialFilter {
+  optional MaterialCategory category = 1;
+  optional string title = 2;
+  optional string version_label = 3;
+  optional google.protobuf.Timestamp updated_from = 4;
+  optional google.protobuf.Timestamp updated_until = 5;
+  optional int32 page = 6;
+  optional int32 page_size = 7;
+}
+message MaterialMetadata {
+  MaterialCategory category = 1;
+  string title = 2;
+  optional string version_label = 3;
+  optional string note = 4;
+}
+message MaterialRow {
+  string asset_id = 1;
+  string model_id = 2;
+  int64 version = 3;
+  string revision_id = 4;
+  int32 revision_no = 5;
+  MaterialMetadata metadata = 6;
+  bool current = 7;
+  bool cover = 8;
+  bool external = 9;
+  bool previewable = 10;
+  string media_type = 11;
+  int64 size = 12;
+  google.protobuf.Timestamp updated_at = 13;
+  optional Actor actor = 14;
+  repeated string changed_fields = 15;
+  repeated string allowed_actions = 16;
+  optional string masked_host = 17;
+  optional string change_note = 18;
+}
+message MaterialList {
+  repeated MaterialRow items = 1;
+  int64 total = 2;
+  int64 collection_version = 3;
+  optional string cover_asset_id = 4;
+}
+message ListPreviewMaterialsRequest {
+  MaterialSource source = 1;
+  optional MaterialFilter filter = 2;
+}
+message ListPreviewMaterialsResponse {
+  MaterialList list = 1;
+}
+message ListDownloadMaterialsRequest {
+  MaterialSource source = 1;
+  optional MaterialFilter filter = 2;
+}
+message ListDownloadMaterialsResponse {
+  MaterialList list = 1;
+}
+message ListVersionedMaterialsRequest {
+  MaterialSource source = 1;
+  optional MaterialFilter filter = 2;
+}
+message ListVersionedMaterialsResponse {
+  MaterialList list = 1;
+}
+message ListMaterialVersionsRequest {
+  MaterialSource source = 1;
+  string asset_id = 2;
+  optional int32 page = 3;
+  optional int32 page_size = 4;
+}
+message ListMaterialVersionsResponse {
+  MaterialList list = 1;
+}
+
+message MaterialDelivery {
+  string delivery_id = 1;
+  string ticket = 2;
+  string revision_id = 3;
+  google.protobuf.Timestamp expires_at = 4;
+  int32 pages = 5;
+  bool external = 6;
+  optional int64 size = 7;
+  optional int32 parts = 8;
+  optional string sha256 = 9;
+  optional string file_name = 10;
+}
+message MaterialChunk {
+  string delivery_id = 1;
+  string revision_id = 2;
+  int32 part = 3;
+  int32 parts = 4;
+  string content_base64 = 5;
+  string sha256 = 6;
+  string object_sha256 = 7;
+  optional int32 page = 8;
+  optional int32 width = 9;
+  optional int32 height = 10;
+  string media_type = 11;
+}
+message StartMaterialPreviewRequest {
+  string operation_id = 1;
+  MaterialSource source = 2;
+  MaterialTarget target = 3;
+  bool historical = 4;
+}
+message StartMaterialPreviewResponse {
+  Receipt receipt = 1;
+  MaterialDelivery delivery = 2;
+}
+message PreviewPagePart {
+  int32 page = 1;
+  int32 part = 2;
+}
+message ReadMaterialPreviewRequest {
+  string operation_id = 1;
+  string delivery_id = 2;
+  string ticket = 3;
+  oneof action {
+    PreviewPagePart read = 4;
+    bool cancel = 5;
+  }
+}
+message ReadMaterialPreviewResponse {
+  Receipt receipt = 1;
+  optional MaterialChunk chunk = 2;
+  bool cancelled = 3;
+}
+message StartMaterialDownloadRequest {
+  string operation_id = 1;
+  MaterialSource source = 2;
+  MaterialTarget target = 3;
+  bool historical = 4;
+}
+message StartMaterialDownloadResponse {
+  Receipt receipt = 1;
+  MaterialDelivery delivery = 2;
+}
+message ReadMaterialPartRequest {
+  string operation_id = 1;
+  string delivery_id = 2;
+  string ticket = 3;
+  oneof action {
+    int32 part = 4;
+    bool open_external = 5;
+    bool cancel = 6;
+  }
+}
+message ReadMaterialPartResponse {
+  Receipt receipt = 1;
+  optional MaterialChunk chunk = 2;
+  optional string external_url = 3;
+  bool cancelled = 4;
+}
+
+message ListManagedMaterialsRequest {
+  string model_id = 1;
+  optional MaterialFilter filter = 2;
+}
+message ListManagedMaterialsResponse {
+  MaterialList list = 1;
+}
+message MaterialUpload {
+  string upload_id = 1;
+  string model_id = 2;
+  string state = 3;
+  int32 next_part = 4;
+  int64 received_bytes = 5;
+  google.protobuf.Timestamp expires_at = 6;
+  string file_name = 7;
+  int64 size = 8;
+  string sha256 = 9;
+  optional string reason_code = 10;
+  optional MaterialTarget replacement = 11;
+}
+message BeginMaterialUploadRequest {
+  string operation_id = 1;
+  ModelTarget model = 2;
+  optional MaterialTarget replacement = 3;
+  string file_name = 4;
+  string media_type = 5;
+  int64 size = 6;
+  string sha256 = 7;
+}
+message BeginMaterialUploadResponse {
+  Receipt receipt = 1;
+  MaterialUpload upload = 2;
+}
+message PutMaterialPartRequest {
+  string operation_id = 1;
+  string upload_id = 2;
+  int32 part = 3;
+  string sha256 = 4;
+  string content_base64 = 5;
+}
+message PutMaterialPartResponse {
+  Receipt receipt = 1;
+  int32 next_part = 2;
+}
+message PrepareMaterialUploadRequest {
+  string operation_id = 1;
+  string upload_id = 2;
+  int32 parts = 3;
+  string sha256 = 4;
+}
+message PrepareMaterialUploadResponse {
+  Receipt receipt = 1;
+  MaterialUpload upload = 2;
+}
+message GetMaterialUploadRequest {
+  string upload_id = 1;
+}
+message GetMaterialUploadResponse {
+  MaterialUpload upload = 1;
+}
+message CancelMaterialUploadRequest {
+  string operation_id = 1;
+  string upload_id = 2;
+}
+message CancelMaterialUploadResponse {
+  Receipt receipt = 1;
+}
+message PreviewMaterialChangeRequest {
+  ModelTarget model = 1;
+  optional MaterialTarget replacement = 2;
+  MaterialMetadata metadata = 3;
+  optional string change_note = 4;
+  oneof content {
+    string upload_id = 5;
+    string external_url = 6;
+    bool keep_content = 7;
+  }
+}
+message PreviewMaterialChangeResponse {
+  Preview preview = 1;
+}
+message SaveModelMaterialRequest {
+  string operation_id = 1;
+  string preview_token = 2;
+  string summary = 3;
+}
+message SaveModelMaterialResponse {
+  Receipt receipt = 1;
+  string revision_id = 2;
+}
+message SetModelCoverRequest {
+  string operation_id = 1;
+  ModelTarget model = 2;
+  int64 collection_version = 3;
+  oneof action {
+    MaterialTarget cover = 4;
+    bool clear = 5;
+  }
+}
+message SetModelCoverResponse {
+  Receipt receipt = 1;
+}
+message ListDeletableMaterialsRequest {
+  string model_id = 1;
+  optional MaterialFilter filter = 2;
+}
+message ListDeletableMaterialsResponse {
+  MaterialList list = 1;
+}
+message PreviewMaterialDeletionRequest {
+  string model_id = 1;
+  MaterialTarget target = 2;
+  string reason = 3;
+}
+message PreviewMaterialDeletionResponse {
+  Preview preview = 1;
+}
+message DeleteModelMaterialRequest {
+  string operation_id = 1;
+  string preview_token = 2;
+  string summary = 3;
+}
+message DeleteModelMaterialResponse {
+  Receipt receipt = 1;
+}
+message GetMaterialOperationRequest {
+  string operation_id = 1;
+}
+message GetMaterialOperationResponse {
+  Receipt receipt = 1;
+}

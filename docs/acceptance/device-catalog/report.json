@@ -1,0 +1,247 @@
+{
+  "status": "passed",
+  "durationSeconds": {
+    "check": 60,
+    "test-integration": 153,
+    "build": 81,
+    "test-contract": 102,
+    "test-e2e": 982,
+    "operations": 71,
+    "extensions": 168,
+    "coexistence": 36,
+    "third-role": 53,
+    "test-performance": 1298,
+    "release": 16
+  },
+  "counts": {
+    "go-integration": 170,
+    "ts-contract": 5,
+    "identityRPC": 43,
+    "deviceRPC": 114,
+    "rpcTotal": 157,
+    "chromium": 8,
+    "rbac-chromium": 3,
+    "layout-chromium": 3,
+    "webkit": 8,
+    "rbac-webkit": 3,
+    "layout-webkit": 3,
+    "device-chromium": 53,
+    "device-webkit": 53,
+    "performance": 2120,
+    "authorization": 4000,
+    "deviceLoadRounds": 3,
+    "go-unit": 57,
+    "ts-unit": 46
+  },
+  "images": [
+    "sha256:b134a8f89ffde5050d08dcbbeca850d1c2d5af5349c8423717eec7b6a3d90ae4",
+    "sha256:c890ed5d19c7ef8486e0eade26adf3cd8f01a18c0b71bcc2056f08a5d25220de"
+  ],
+  "identityRpcStatuses": {
+    "BatchCreateGrants": [
+      200,
+      401,
+      403
+    ],
+    "BatchRevokeGrants": [
+      200,
+      401,
+      403
+    ],
+    "ChangePassword": [
+      200,
+      401,
+      403
+    ],
+    "CopyRole": [
+      200,
+      401,
+      403
+    ],
+    "CreateGrant": [
+      200,
+      401,
+      403
+    ],
+    "CreateRole": [
+      200,
+      401,
+      403
+    ],
+    "CreateUser": [
+      200,
+      401,
+      403,
+      409
+    ],
+    "DeleteRole": [
+      200,
+      401,
+      403
+    ],
+    "DisableRole": [
+      200,
+      401,
+      403
+    ],
+    "DisableUser": [
+      200,
+      401,
+      403,
+      409
+    ],
+    "EnableRole": [
+      200,
+      401,
+      403
+    ],
+    "EnableUser": [
+      200,
+      401,
+      403
+    ],
+    "GetAuthorizationAudit": [
+      200,
+      401
+    ],
+    "GetEffectivePermissions": [
+      200,
+      401
+    ],
+    "GetGrant": [
+      200,
+      401
+    ],
+    "GetMe": [
+      200,
+      401
+    ],
+    "GetMyPermissions": [
+      200,
+      401
+    ],
+    "GetRole": [
+      200,
+      401,
+      404
+    ],
+    "GetRolePermissions": [
+      200,
+      401
+    ],
+    "GetUser": [
+      200,
+      401,
+      403
+    ],
+    "InspectAccess": [
+      200,
+      401,
+      403
+    ],
+    "ListAuthorizationAudits": [
+      200,
+      401
+    ],
+    "ListGrantSubjects": [
+      200,
+      401
+    ],
+    "ListGrants": [
+      200,
+      401
+    ],
+    "ListPermissions": [
+      200,
+      401
+    ],
+    "ListRoles": [
+      200,
+      401
+    ],
+    "ListScopeDefinitions": [
+      200,
+      401
+    ],
+    "ListScopeOptions": [
+      200,
+      401
+    ],
+    "ListUsers": [
+      200,
+      401
+    ],
+    "Login": [
+      200,
+      401
+    ],
+    "Logout": [
+      200,
+      401,
+      403
+    ],
+    "PreviewChange": [
+      200,
+      401,
+      403,
+      409
+    ],
+    "ReplaceGrant": [
+      200,
+      401,
+      403
+    ],
+    "ResetPassword": [
+      200,
+      401,
+      403,
+      409
+    ],
+    "ResumeGrant": [
+      200,
+      401,
+      403
+    ],
+    "RevokeGrant": [
+      200,
+      401,
+      403
+    ],
+    "RevokeUserSessions": [
+      200,
+      401,
+      403,
+      409
+    ],
+    "SetPassword": [
+      200,
+      400
+    ],
+    "SetRolePermissions": [
+      200,
+      401,
+      403
+    ],
+    "SuspendGrant": [
+      200,
+      401,
+      403
+    ],
+    "UpdateRole": [
+      200,
+      401,
+      403
+    ],
+    "UpdateUser": [
+      200,
+      401,
+      403,
+      409
+    ],
+    "ValidateScope": [
+      200,
+      401,
+      403
+    ]
+  }
+}

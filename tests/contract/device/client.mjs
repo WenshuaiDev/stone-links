@@ -10,8 +10,8 @@ export const out=process.env.EVIDENCE_DIR
 export const ok=new Map()
 export const rejected=new Set()
 export const detail=(name,data)=>appendFileSync(out+"/assertions.ndjson",JSON.stringify({name,...data})+"\n")
-export const filter=(extra={})=>({statuses:[],typeNames:[],manufacturers:[],models:[],groupIds:[],...extra})
-export const target=d=>({deviceId:d.deviceId,expectedVersion:d.version,expectedMembershipVersion:d.membershipVersion})
+export const filter=(extra={})=>({statuses:[],typeIds:[],manufacturers:[],modelIds:[],groupIds:[],...extra})
+export const target=d=>({deviceId:d.deviceId,expectedVersion:d.version,expectedMembershipVersion:d.membershipVersion,catalogStamp:d.catalogStamp})
 export const confirm=(x,extra={})=>({operationId:uuid(),previewToken:x.previewToken,...extra})
 export const file=name=>({fileName:name+".xlsx",contentBase64:readFileSync("/fixture/"+name+".xlsx").toString("base64")})
 export const save=(name,book)=>writeFileSync(out+"/"+name+".xlsx",Buffer.from(book.contentBase64,"base64"))
@@ -48,6 +48,8 @@ export async function device(s,i,input={},expected=200,reason,opts={}){
    if(!ok.has(i)){
     const safe={...input}
     if(safe.previewToken)safe.previewToken=uuid()
+    if(safe.ticket)safe.ticket="x".repeat(43)
+    if(safe.externalUrl)safe.externalUrl="https://example.com/file"
     if(safe.contentBase64)safe.contentBase64="eA=="
     if(safe.continuation)safe.continuation=uuid()
     ok.set(i,{...methods[i],input:safe})
@@ -62,7 +64,7 @@ export async function batch(user,i,x,options={}){
  let result=(await device(user,i,body)).batch
  for(let segment=1;result.continuation;segment++){
   check(segment<100,"batch progress")
-  result=(await device(user,i,{operationId,batchId:x.batchId,continuation:result.continuation,...i===29?{confirmedRowNumbers:[]}:{} })).batch
+  result=(await device(user,i,{operationId,batchId:x.batchId,continuation:result.continuation,...i===29?{confirmedRowNumbers:[]}:i===92?{confirmations:[]}:{} })).batch
  }
  equal(result.operationId,operationId,"batch operation")
  const c=result.counts
@@ -94,6 +96,27 @@ export async function assign(admin,id,name,codes,bindings=[]){
 }
 export const get=async(user,deviceId)=>(await device(user,2,{deviceId})).detail.device
 export const list=async(user,extra={})=>device(user,1,{filter:filter(extra)})
+export const typeTarget=t=>({typeId:t.typeId,expectedVersion:t.version,treeStamp:t.treeStamp})
+export const modelTarget=m=>({modelId:m.modelId,expectedVersion:m.version,catalogStamp:m.catalogStamp})
+export async function seedCatalog(full){
+ const types={},models=[]
+ for(const name of ["传感器","采集设备","应变计","采集器","计","类型","导入测试"]){
+  const {rootRevision}=await device(full,41)
+  types[name]=(await device(full,44,{operationId:uuid(),rootRevision,input:{name}})).type
+ }
+ for(const [root,name] of [["传感器","应变传感器"],["采集设备","数据采集器"]]){
+  types[name]=(await device(full,44,{operationId:uuid(),parent:typeTarget(types[root]),input:{name}})).type
+ }
+ for(const [manufacturer,vendorModel,name,hardwareVersion,type] of [["甲厂","VW-800","振弦应变计","V1.0","应变传感器"],["乙厂","RS-20","电阻应变计",undefined,"应变传感器"],["丙厂","MC-3200","多通道采集器",undefined,"数据采集器"]]){
+  const input={type:typeTarget(types[type]),name,manufacturer,vendorModel,hardwareVersion,descriptionLines:[],specificationLines:[]}
+  const {preview}=await device(full,62,{input})
+  models.push((await device(full,63,confirm(preview,{confirmModelDuplicate:false}))).model)
+ }
+ equal(models[0].code,"MDL-00000001","M1 generated code")
+ const {preview}=await device(full,68,{targets:models.map(modelTarget)})
+ equal((await batch(full,69,preview)).counts.success,3,"enable catalog")
+ return {types,models:await Promise.all(models.map(async m=>(await device(full,61,{modelId:m.modelId})).model))}
+}
 export async function seed(){
  const admin=await login()
  const perms=(await send("GET","/auth/me",undefined,admin)).value.session.permissions
@@ -108,11 +131,14 @@ export async function seed(){
  await assign(admin,svc.devaudit,"设备审计核对",["identity.audit.authorization.read","identity.audit.security.read"])
  const codes=[...actionCodes,...["read","create","update","delete"].map(group)]
  await assign(admin,svc.devfull,"设备管理",codes,codes.filter(c=>c!==group("create")).map(all))
+ const extra=[...new Set(methods.slice(41).map(x=>x.action))].filter(c=>![item("create"),item("update")].includes(c))
+ await assign(admin,svc.devfull,"目录管理",extra,extra.flatMap(c=>c.startsWith("device.item.")?[all(c)]:["device.material.preview","device.material.download","device.material.history"].includes(c)?[binding(c,[scope("device.model.library")])]:[]))
  const ops=["read","update","delete"].map(group)
  await assign(admin,svc.devgroupops,"分组操作",ops,ops.map(all))
  const reg=[item("read"),item("import")]
  await assign(admin,svc.devregister,"设备登记",reg,reg.map(all))
  const full=await login("devfull"),registrar=await login("devregister")
+ const {types,models}=await seedCatalog(full)
  const {preview}=await device(registrar,27,file("four"))
  equal(preview.items.map(x=>x.rowNumber),[2,4,5,6],"B06 input row positions")
  equal(await count("select count(*) n from devices"),0,"preview does not create devices")
@@ -121,7 +147,7 @@ export async function seed(){
  const {items}=(await device(registrar,30,{batchId:preview.batchId})).batch
  const ids=items.map(r=>r.deviceId)
  check(new Set(ids).size===4&&ids.every(Boolean),"four IDs")
- await device(registrar,4,{input:{name:"禁止手动",typeName:"计"}},403,"FORBIDDEN")
+ await device(registrar,4,{input:{name:"禁止手动",direct:{typeId:types.计.typeId}}},403,"FORBIDDEN")
  const groups=[]
  for(const name of ["野外观测站","实验室","空组"]){
   const {receipt}=await device(full,18,{operationId:uuid(),name})
@@ -142,7 +168,7 @@ export async function seed(){
  equal(view.items.map(d=>d.deviceId).sort(),ids.slice(0,3).sort(),"Zhang visible devices")
  detail("§1 A01 G07",{ids,groups,roles:[zrole.id],grant:zg.id,actor:svc.devzhang})
  console.log("A01 §1 4 devices, 3 groups, independent registrar, maintainer, role operator, grantor and reader")
- return {admin,full,z,registrar,svc,ids,A,B,C,zg}
+ return {admin,full,z,registrar,svc,ids,A,B,C,zg,types,models}
 }
 
 export async function start(s,request,ids=[]){

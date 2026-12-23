@@ -65,8 +65,12 @@ func (provider) CompareCoverage(ctx context.Context, v in.View, before, after in
 		return out, nil
 	case a.GroupRead, a.GroupUpdate, a.GroupDelete:
 		return compare(ctx, db, before, after, "device_groups")
-	default:
+	case a.MaterialPreview, a.MaterialDownload, a.MaterialHistory:
+		return materialCoverage(ctx, db, before, after)
+	case a.DeviceRead, a.DeviceUpdate, a.DeviceEnable, a.DeviceDisable, a.DeviceRetire, a.DeviceDelete, a.DeviceHistory, a.DeviceExport, a.BindModel, a.ReplaceModel, a.UnbindModel, a.BatchBindModel:
 		return compare(ctx, db, before, after, "devices")
+	default:
+		return in.Coverage{Uncertain: true}, nil
 	}
 }
 
@@ -103,4 +107,74 @@ func outcome(ctx context.Context, db reader, result *in.Coverage, before, after 
 	result.Removed = result.Removed || lost
 	result.Retained = result.Retained || common
 	return nil
+}
+
+// Only matching grants for L2 contribute a device predicate. L1 grants
+// contribute a model-only row. Grouping the two sides by model preserves
+// access if another device still covers it, while reporting the source loss.
+func materialCoverage(ctx context.Context, db reader, before, after in.Plan) (in.Coverage, error) {
+	var out in.Coverage
+	for _, history := range []bool{false, true} {
+		if history && before.PermissionCode == a.MaterialHistory {
+			break
+		}
+		leftGlobal := len(sourcePlan(before, "L1", history).Branches) > 0
+		rightGlobal := len(sourcePlan(after, "L1", history).Branches) > 0
+		devicePlan := func(p in.Plan) in.Plan {
+			chosen := sourcePlan(p, "L2", history)
+			plan := in.Plan{Subject: p.Subject, PermissionCode: a.DeviceRead}
+			for _, b := range chosen.Branches {
+				for _, r := range b.Required {
+					if r.PermissionCode == a.DeviceRead {
+						b.Required = []in.Binding{r}
+						plan.Branches = append(plan.Branches, b)
+						break
+					}
+				}
+			}
+			return plan
+		}
+		left, right := devicePlan(before), devicePlan(after)
+		if !leftGlobal && !rightGlobal && len(left.Branches) == 0 && len(right.Branches) == 0 {
+			continue
+		}
+		l, args, err := Predicate(left, "d", 3)
+		if err != nil {
+			return out, err
+		}
+		r, more, err := Predicate(right, "d", 3+len(args))
+		if err != nil {
+			return out, err
+		}
+		params := append([]any{leftGlobal, rightGlobal}, args...)
+		params = append(params, more...)
+		query := `WITH by_source AS (
+            SELECT id AS model_id,$1::boolean AS previous,$2::boolean AS updated
+            FROM device_models WHERE deleted_at IS NULL AND ($1 OR $2)
+            UNION ALL
+            SELECT d.model_id,` + l + `,` + r + ` FROM devices d
+            JOIN device_models m ON m.id=d.model_id AND m.deleted_at IS NULL
+            WHERE d.deleted_at IS NULL AND d.model_id IS NOT NULL
+        ), by_model AS (
+            SELECT model_id,bool_or(previous) AS previous,bool_or(updated) AS updated,
+                bool_or(previous AND NOT updated) AS reduced,bool_or(updated AND NOT previous) AS expanded
+            FROM by_source WHERE previous OR updated GROUP BY model_id
+        )
+        SELECT coalesce(bool_or(previous AND NOT updated),false),
+            coalesce(bool_or(updated AND NOT previous),false),
+            coalesce(bool_or(previous AND updated),false),
+            coalesce(bool_or(reduced AND updated),false),
+            coalesce(bool_or(expanded AND previous),false) FROM by_model`
+		var result in.Coverage
+		err = db.QueryRowContext(ctx, query, params...).Scan(&result.Removed, &result.Added, &result.Retained, &result.SourcesReduced, &result.SourcesAdded)
+		if err != nil {
+			return out, unavailable()
+		}
+		out.Removed = out.Removed || result.Removed
+		out.Added = out.Added || result.Added
+		out.Retained = out.Retained || result.Retained
+		out.SourcesReduced = out.SourcesReduced || result.SourcesReduced
+		out.SourcesAdded = out.SourcesAdded || result.SourcesAdded
+	}
+	return out, nil
 }

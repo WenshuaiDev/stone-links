@@ -4,6 +4,7 @@ package domain
 import (
 	"regexp"
 	"strings"
+	"time"
 	"unicode"
 	"unicode/utf8"
 )
@@ -19,7 +20,11 @@ func Text(s string, required bool, limit int) (string, bool) {
 }
 
 type Profile struct {
-	Code, Name, TypeName, Manufacturer, Model, SerialNumber, Remark string
+	Code, Name, Manufacturer, SerialNumber, Remark                             string
+	TypeID, ModelID, ModelCode, ModelName, VendorModel, HardwareVersion, Stamp string
+	PathIDs, PathNames                                                         []string
+	CatalogUpdated                                                             time.Time
+	MatchedBy                                                                  string
 }
 
 func (p *Profile) Normalize() string {
@@ -29,8 +34,8 @@ func (p *Profile) Normalize() string {
 		limit    int
 		required bool
 	}{
-		{&p.Code, "deviceCode", 64, false}, {&p.Name, "name", 100, true}, {&p.TypeName, "typeName", 64, true},
-		{&p.Manufacturer, "manufacturer", 128, false}, {&p.Model, "model", 100, false},
+		{&p.Code, "deviceCode", 64, false}, {&p.Name, "name", 100, true},
+		{&p.Manufacturer, "manufacturer", 128, false},
 		{&p.SerialNumber, "serialNumber", 128, false}, {&p.Remark, "remark", 500, false},
 	}
 	var invalid string
@@ -51,7 +56,7 @@ func (p *Profile) Normalize() string {
 	return invalid
 }
 
-func fold(s string) string {
+func Fold(s string) string {
 	return strings.Map(func(c rune) rune {
 		if c >= 'a' && c <= 'z' {
 			return c - 'a' + 'A'
@@ -60,7 +65,7 @@ func fold(s string) string {
 	}, s)
 }
 
-func (p Profile) Key() (string, string) { return fold(p.Manufacturer), fold(p.SerialNumber) }
+func (p Profile) Key() (string, string) { return Fold(p.Manufacturer), Fold(p.SerialNumber) }
 func (p Profile) DuplicateKey() string {
 	if p.Manufacturer == "" || p.SerialNumber == "" {
 		return ""
@@ -74,8 +79,9 @@ type Change struct{ Field, Before, After string }
 func (p Profile) Diff(next Profile) []Change {
 	var out []Change
 	for _, c := range []Change{
-		{"deviceCode", p.Code, next.Code}, {"name", p.Name, next.Name}, {"typeName", p.TypeName, next.TypeName},
-		{"manufacturer", p.Manufacturer, next.Manufacturer}, {"model", p.Model, next.Model},
+		{"deviceCode", p.Code, next.Code}, {"name", p.Name, next.Name}, {"typePath", strings.Join(p.PathNames, " / "), strings.Join(next.PathNames, " / ")},
+		{"manufacturer", p.Manufacturer, next.Manufacturer}, {"modelCode", p.ModelCode, next.ModelCode}, {"modelName", p.ModelName, next.ModelName},
+		{"vendorModel", p.VendorModel, next.VendorModel}, {"hardwareVersion", p.HardwareVersion, next.HardwareVersion},
 		{"serialNumber", p.SerialNumber, next.SerialNumber}, {"remark", p.Remark, next.Remark},
 	} {
 		if c.Before != c.After {
@@ -108,7 +114,7 @@ func EditStatus(status string, hasFirstEnable, codePresent bool, code string) st
 		if codePresent {
 			return "CODE_LOCKED"
 		}
-	} else if !codePresent || code == "" {
+	} else if codePresent && code == "" {
 		return "INVALID_ARGUMENT"
 	}
 	return ""

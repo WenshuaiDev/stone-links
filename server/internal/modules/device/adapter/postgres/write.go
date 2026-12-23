@@ -86,12 +86,25 @@ func (s Store) Duplicates(profiles []d.Profile, except, batch string) (map[strin
 	if len(makers) == 0 {
 		return result, nil
 	}
-	rows, err := s.rows(`SELECT d.manufacturer_key,d.serial_key,d.id,d.version FROM
+	// A successful sibling changes its own version. If the device already
+	// matched before binding, compare its original version with the preview.
+	// Newly introduced matches were explicitly confirmed as intra-batch
+	// duplicates. Any later external edit must still invalidate the preview.
+	rows, err := s.rows(`SELECT d.manufacturer_key,d.serial_key,d.id,
+ CASE WHEN b.device_id IS NULL THEN d.version ELSE b.version-1 END FROM
  unnest($1::text[],$2::text[]) pairs(maker,serial)
- JOIN devices d ON d.manufacturer_key=pairs.maker AND d.serial_key=pairs.serial
+ JOIN (
+   SELECT manufacturer_key,serial_key,id,version,deleted_at FROM devices WHERE status='RETIRED'
+   UNION ALL
+   SELECT manufacturer_key,serial_key,id,version,deleted_at FROM devices WHERE status<>'RETIRED' AND model_id IS NULL
+   UNION ALL
+   SELECT m.manufacturer_key,d.serial_key,d.id,d.version,d.deleted_at FROM devices d JOIN device_models m ON d.model_id=m.id
+     WHERE d.status<>'RETIRED' AND m.deleted_at IS NULL
+ ) d ON d.manufacturer_key=pairs.maker AND d.serial_key=pairs.serial
+ LEFT JOIN device_batch_items b ON b.batch_id=nullif($4,'')::uuid
+   AND b.device_id=d.id AND b.result='SUCCESS' AND b.version=d.version
  WHERE d.deleted_at IS NULL AND d.id IS DISTINCT FROM nullif($3,'')::uuid
- AND NOT EXISTS (SELECT 1 FROM device_batch_items b WHERE b.batch_id=nullif($4,'')::uuid
-   AND b.device_id=d.id AND b.result='SUCCESS' AND b.version=d.version)
+   AND (b.device_id IS NULL OR b.same_duplicate_key)
  ORDER BY d.id`, makers, serials, except, batch)
 	if err != nil {
 		return nil, err
@@ -123,11 +136,11 @@ func (s Store) Register(p d.Profile, actor, name string, reserved map[string]boo
 			}
 		}
 		var id string
-		err := s.row(`INSERT INTO devices(device_code,name,type_name,manufacturer,model,serial_number,remark,
+		err := s.row(`INSERT INTO devices(device_code,name,direct_type_id,direct_manufacturer,model_id,serial_number,remark,
    created_by,updated_by,created_by_name,updated_by_name)
-   VALUES ($1,$2,$3,nullif($4,''),nullif($5,''),nullif($6,''),nullif($7,''),$8,$8,$9,$9)
+   VALUES ($1,$2,CASE WHEN $5='' THEN $3::uuid END,CASE WHEN $5='' THEN nullif($4,'') END,nullif($5,'')::uuid,nullif($6,''),nullif($7,''),$8,$8,$9,$9)
    ON CONFLICT (device_code) WHERE deleted_at IS NULL DO NOTHING RETURNING id`,
-			code, p.Name, p.TypeName, p.Manufacturer, p.Model, p.SerialNumber, p.Remark, actor, name).Scan(&id)
+			code, p.Name, p.TypeID, p.Manufacturer, p.ModelID, p.SerialNumber, p.Remark, actor, name).Scan(&id)
 		if err == sql.ErrNoRows {
 			if p.Code != "" {
 				return "", "", taken()
@@ -142,11 +155,11 @@ func (s Store) Register(p d.Profile, actor, name string, reserved map[string]boo
 }
 
 func (s Store) Edit(x Device, p d.Profile, actor, name string) error {
-	return unique(s.one(`UPDATE devices SET device_code=$1,name=$2,type_name=$3,manufacturer=nullif($4,''),
- model=nullif($5,''),serial_number=nullif($6,''),remark=nullif($7,''),updated_by=$8,updated_by_name=$9,
+	return unique(s.one(`UPDATE devices SET device_code=$1,name=$2,direct_type_id=CASE WHEN $5='' THEN $3::uuid END,direct_manufacturer=CASE WHEN $5='' THEN nullif($4,'') END,
+ model_id=nullif($5,'')::uuid,serial_number=nullif($6,''),remark=nullif($7,''),updated_by=$8,updated_by_name=$9,
  version=version+1,updated_at=clock_timestamp() WHERE id=$10 AND version=$11 AND deleted_at IS NULL
  AND status<>'RETIRED' AND (device_code=$1 OR (status='PENDING' AND first_enabled_at IS NULL))`,
-		p.Code, p.Name, p.TypeName, p.Manufacturer, p.Model, p.SerialNumber, p.Remark, actor, name, x.ID, x.Version))
+		p.Code, p.Name, p.TypeID, p.Manufacturer, p.ModelID, p.SerialNumber, p.Remark, actor, name, x.ID, x.Version))
 }
 func (s Store) Transition(x Device, action, actor, name, reason string) error {
 	args := []any{actor, name, x.ID, x.Version}
@@ -163,9 +176,15 @@ func (s Store) Transition(x Device, action, actor, name, reason string) error {
 		if err != nil {
 			return err
 		}
-		fields = "status='RETIRED',retired_at=clock_timestamp(),retired_by=$1,retired_by_name=$2,retire_reason=$5,retired_groups=$6"
+		fields = "status='RETIRED',retired_at=clock_timestamp(),retired_by=$1,retired_by_name=$2,retire_reason=$5,retired_groups=$6,retired_catalog=$7"
 		allowed = "status IN ('PENDING','DISABLED')"
-		args = append(args, reason, groups)
+		snapshot, err := json.Marshal(map[string]any{"typeId": x.TypeID, "pathIds": x.PathIDs, "pathNames": x.PathNames, "modelId": x.ModelID,
+			"modelName": x.ModelName, "modelCode": x.ModelCode, "vendorModel": x.VendorModel, "hardwareVersion": x.HardwareVersion,
+			"manufacturer": x.Manufacturer, "stamp": x.Stamp, "updatedAt": x.CatalogUpdated})
+		if err != nil {
+			return err
+		}
+		args = append(args, reason, groups, snapshot)
 	case d.Delete:
 		fields = "deleted_by=$1,deleted_at=clock_timestamp()"
 		allowed = `status='PENDING' AND first_enabled_at IS NULL

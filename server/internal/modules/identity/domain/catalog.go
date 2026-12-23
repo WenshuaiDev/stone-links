@@ -25,6 +25,14 @@ func Freeze(exts []Extension) (Catalog, error) {
 		if len(m.Scopes) > 0 && ext.Provider == nil {
 			return Catalog{}, fmt.Errorf("missing scope provider for %q", m.Module)
 		}
+		for _, p := range m.Permissions {
+			targetContext := p.ScopeRequired && len(p.ContextFields) > 0 && (p.InspectionMode == "" || p.InspectionMode == "INSPECTION_MODE_TARGET")
+			if p.TargetDomain != "" || targetContext || len(p.ConditionalDependencies) > 0 {
+				if _, ok := ext.Provider.(BranchInspector); !ok {
+					return Catalog{}, fmt.Errorf("missing branch inspector for %q", m.Module)
+				}
+			}
+		}
 		modules = append(modules, m)
 		providers[m.Module] = ext.Provider
 		revisions[m.Module] = ext.SessionRevision
@@ -62,10 +70,8 @@ func (c Catalog) ValidateRole(codes []string) error {
 		set[code] = true
 	}
 	for code := range set {
-		for _, k := range c.Permissions[code].Dependencies {
-			if !set[k] {
-				return Invalid("permissionCodes")
-			}
+		if !c.Permissions[code].AllowsRole(func(k string) bool { return set[k] }) {
+			return Invalid("permissionCodes")
 		}
 	}
 	return nil

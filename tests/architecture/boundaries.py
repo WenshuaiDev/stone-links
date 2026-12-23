@@ -3,7 +3,7 @@ from pathlib import Path
 import re
 
 ASSEMBLY = {"server/internal/assembly/assembly.go", "web/src/main.tsx"}
-DEVICE = ("api/device/v1/device.proto", "server/gen/device", "server/internal/access/permissions_device.go",
+DEVICE = ("api/device/v1", "web/src/features/catalog", "web/src/features/material", "server/gen/device", "server/internal/access/permissions_device.go",
           "server/internal/modules/device", "server/tests/integration/device_policy_test.go",
           "server/tests/integration/device_core_test.go", "web/src/gen/device", "web/src/features/device",
           "web/tests/device", "tests/contract/device")
@@ -29,7 +29,7 @@ def descriptors(graph):
             if dep not in graph or dep.split("/")[0] not in {"common", key.split("/")[0]}:
                 raise ValueError(f"unexpected dependency {key} -> {dep}")
     identity = {"audit", "auth", "authorization", "grant", "permission", "role", "scope", "user"}
-    required = {"common/v1/error.proto", "device/v1/device.proto"}
+    required = {"common/v1/error.proto", "device/v1/device.proto", "device/v1/shared.proto", "device/v1/material.proto", "device/v1/catalog.proto"}
     required.update(f"identity/v1/{name}.proto" for name in identity)
     if set(graph) != required:
         raise ValueError(f"unexpected descriptor changes {sorted(set(graph) ^ required)}")
@@ -74,7 +74,7 @@ def rpc_policies(root):
 def isolation(key, text):
     inside_device = any(Path(key).is_relative_to(directory) for directory in DEVICE)
     if not inside_device and key not in ASSEMBLY and key.startswith(("server/internal/", "server/cmd/", "web/src/")):
-        if re.search(r'/(modules|features|gen)/device(?:/|["\'])|access[.]Device\(|device[.]item[.]', text):
+        if re.search(r'/(modules|features|gen)/(?:device|catalog|material)(?:/|["\'])|access[.]Device\(|device[.]item[.]', text):
             raise ValueError("unexpected device import outside composition root " + key)
     if inside_device and key.startswith("server/internal/") and not key.endswith("_test.go"):
         sql_boundaries(text, True)

@@ -46,6 +46,7 @@ message ScopeDefinition {
   string group_slot = 13;
   bool standalone = 14;
   int32 max_groups = 15;
+  optional string requires_permission = 16;
 }
 
 message NoParameters {}
@@ -128,6 +129,7 @@ message SimulationCandidate {
   InspectionMode inspection_mode = 4;
   repeated ContextField context_fields = 5;
   bool scope_required = 6;
+  optional string target_domain = 7;
 }
 
 message ListPermissionsResponse {

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { api, usePrivateSession } from '@/app/session'
 import { Button } from '@/components/ui'
 import { idPattern } from '@/lib/client'
-import type { BatchResult, ExportJob, Receipt } from '@/gen/device/v1/device_pb'
+import type { BatchResult, ExportJob, Receipt } from '@/gen/device/v1/shared_pb'
 import { deviceRoutes as routes } from './api'
 import { grants, operationTypes, useWorkspace, type Check } from './model'
 import { Job } from './Export'
@@ -11,12 +11,17 @@ import { Codes, Sheet, useTask } from './shared'
 
 type Reply = { receipt?: Receipt; batch?: BatchResult; job?: ExportJob }
 const codes = {
+  type: grants.types, model: grants.models, material: grants.models, binding: grants.read,
   item: grants.read, creation: grants.addGroup, group: grants.groups,
   member: grants.member, import: grants.import, export: grants.export,
 }
 const byBatch = (type: Check['type']) => type === 'member' || type === 'import'
-function lookup(type: Check['type'], id: string, signal: AbortSignal): Promise<Reply> {
+function lookup(type: Check['type'], id: string, batchId: string, signal: AbortSignal): Promise<Reply> {
   switch (type) {
+    case 'type': return api(routes.getTypeOperation, { operationId: id }, signal)
+    case 'model': return api(routes.getModelOperation, { operationId: id, batchId: batchId || undefined }, signal)
+    case 'material': return api(routes.getMaterialOperation, { operationId: id }, signal)
+    case 'binding': return api(routes.getBindingResult, { operationId: id, batchId }, signal)
     case 'item': return api(routes.getDeviceOperation, { operationId: id }, signal)
     case 'creation': return api(routes.getGroupCreation, { operationId: id }, signal)
     case 'group': return api(routes.getGroupOperation, { operationId: id }, signal)
@@ -33,23 +38,26 @@ export function Lookup({ initial }: { initial?: Check }) {
   const task = useTask()
   const [type, choose] = useState(initial?.type ?? kinds[0]!)
   const [id, set] = useState(initial ? byBatch(initial.type) ? initial.batchId ?? '' : initial.id : '')
+  const [batch, setBatch] = useState(initial?.batchId ?? '')
   const [result, update] = useState<Reply>()
-  const check = (kind: Check['type'], value: string) => {
+  const check = (kind: Check['type'], value: string, batchId = batch) => {
     if (!idPattern.test(value.trim()) || !kinds.includes(kind)) return
-    choose(kind); set(value); update(undefined)
-    void task.run(async signal => update(await lookup(kind, value.trim(), signal)))
+    choose(kind); setBatch(batchId); set(value); update(undefined)
+    void task.run(async signal => update(await lookup(kind, value.trim(), batchId.trim(), signal)))
   }
   return <Sheet title="操作核对" hint="仅核对本人操作。不重新提交原请求，未找到回执时仍需核对。">
     <form autoComplete="off" onSubmit={e => { e.preventDefault(); check(type, id) }}>
       <label>操作类型<select value={type} disabled={task.pending} onChange={e => {
-        choose(e.target.value as Check['type']); set(''); update(undefined)
+        choose(e.target.value as Check['type']); set(''); setBatch(''); update(undefined)
       }}>
         {kinds.map(k => <option key={k} value={k}>{operationTypes[k]}</option>)}
       </select></label>
       <label>{byBatch(type) ? '批次编号' : '业务操作编号'}
         <input value={id} onChange={e => { set(e.target.value); update(undefined) }} disabled={task.pending}
           placeholder="请输入完整编号" aria-invalid={!!id && !idPattern.test(id.trim())} /></label>
-      <Button type="submit" disabled={task.pending || !idPattern.test(id.trim())}>查询办理结果</Button>
+      {(type === 'binding' || type === 'model') && <label>批次编号{type === 'model' && '（批量操作填写）'}
+        <input value={batch} disabled={task.pending} onChange={e => { setBatch(e.target.value); update(undefined) }} /></label>}
+      <Button type="submit" disabled={task.pending || ((type === 'binding' || (type === 'model' && !!batch)) && !idPattern.test(batch.trim())) || !idPattern.test(id.trim())}>查询办理结果</Button>
     </form>
     {task.feedback}
     {!!task.error && <p className="note">结果待核对。请保留编号，必要时联系有权人员通过审计核对。</p>}
@@ -61,7 +69,7 @@ export function Lookup({ initial }: { initial?: Check }) {
       <ul>{recent.filter(r => kinds.includes(r.type)).map(r => {
         const value = byBatch(r.type) ? r.batchId! : r.id
         return <li key={r.id}>
-          <Button variant="link" disabled={task.pending} onClick={() => check(r.type, value)}>{operationTypes[r.type]} · {value}</Button>
+          <Button variant="link" disabled={task.pending} onClick={() => check(r.type, value, r.batchId ?? '')}>{operationTypes[r.type]} · {value}</Button>
         </li>
       })}</ul>
     </section>}

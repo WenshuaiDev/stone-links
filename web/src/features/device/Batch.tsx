@@ -3,7 +3,7 @@ import { api } from '@/app/session'
 import { Button } from '@/components/ui'
 import { FormActions } from '@/components/layout'
 import { Empty, SelectionBar } from '@/components/list'
-import type { BatchPreview, GroupLabel, GroupRow } from '@/gen/device/v1/device_pb'
+import type { BatchPreview, GroupLabel, GroupRow } from '@/gen/device/v1/shared_pb'
 import { deviceRoutes as routes } from './api'
 import { actions, grants, target, validate, type BatchAction, type Picked } from './model'
 import { firstPage, Pager, Result, Sheet, time, useExpiry, useRead, useTask } from './shared'
@@ -54,7 +54,7 @@ function Upload({ file, choose }: { file?: File; choose(file?: File): void }) {
       saveWorkbook((await api(routes.getImportTemplate, {}, signal)).workbook!)
     })}>下载导入模板</Button>
     {task.feedback}
-    <p>请按模板填写“设备”工作表，最多 1,000 条。名称与类型必填，编码和序列号请使用文本格式。</p>
+    <p>请按模板填写“设备”工作表，最多 1,000 条。填写设备名称和型号编码、厂商组合或完整类型路径。编码和序列号请使用文本格式。</p>
     <label>选择工作簿（.xlsx，最多 2 MiB）
       <input type="file" accept=".xlsx" aria-invalid={!!error} aria-describedby={error ? errorId : undefined}
         onChange={e => choose(e.target.files?.[0])} /></label>

@@ -34,7 +34,7 @@ func (c *change) directory(r *in.Response) error {
 		if q.Intent != "" {
 			var candidates []in.SimulationCandidate
 			for _, p := range rows {
-				candidates = append(candidates, in.SimulationCandidate{Code: p.Code, Name: p.Name, ScopeDomain: p.ScopeDomain, InspectionMode: p.InspectionMode, ContextFields: p.ContextFields, ScopeRequired: p.ScopeRequired})
+				candidates = append(candidates, in.SimulationCandidate{Code: p.Code, TargetDomain: p.TargetDomain, Name: p.Name, ScopeDomain: p.ScopeDomain, InspectionMode: p.InspectionMode, ContextFields: p.ContextFields, ScopeRequired: p.ScopeRequired})
 			}
 			r.Candidates = candidates
 		} else {

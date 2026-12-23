@@ -8,7 +8,20 @@ import (
 )
 
 func (v *view) bindingIssues(subject d.Subject, purpose string, current map[string]string, bindings map[string]d.Binding) map[string]string {
-	var issues map[string]string
+	issues := map[string]string{}
+	for code, b := range bindings {
+		p := v.policy.Catalog.Permissions[code]
+		if len(p.ConditionalDependencies) == 0 {
+			continue
+		}
+		for _, group := range b.Groups {
+			for _, condition := range group.Conditions {
+				if req := p.SourceRequirement(condition.ScopeCode); req != "" && (current[req] == "" || current[req] != bindings[req].Generation) {
+					issues[code] = "groups"
+				}
+			}
+		}
+	}
 	for module, provider := range v.policy.Catalog.Providers {
 		validator, ok := provider.(d.BindingValidator)
 		if !ok {
@@ -31,9 +44,6 @@ func (v *view) bindingIssues(subject d.Subject, purpose string, current map[stri
 		for code, field := range validator.ValidateBindings(subject, purpose, generations, local) {
 			if _, ok := local[code]; !ok {
 				continue
-			}
-			if issues == nil {
-				issues = map[string]string{}
 			}
 			issues[code] = field
 		}
@@ -65,10 +75,10 @@ func (v *view) related(r resolved, permission access.Permission, includeProjecti
 		}
 		same := permission.ScopeDomain != "" && permission.ScopeDomain == other.ScopeDomain
 		projected := slices.Contains(permission.Projections, code)
-		if !same && !projected {
+		if !same && !projected && !permission.UsesPurpose(code) {
 			continue
 		}
-		if includeProjection && projected && !same {
+		if includeProjection && ((projected && !same) || len(other.ConditionalDependencies) > 0) {
 			p.Related = v.related(r, other, false)
 		}
 		plans[code] = p

@@ -257,13 +257,27 @@ export function Roles() {
   </>
 }
 
+function sources(p: Permission) {
+  return p.conditionalDependencies.filter(d => d.scopeCode).map(d => d.permissionCode)
+}
+
+export function missingEntrance(p: Permission, selected: Set<string>) {
+  const alternatives = sources(p)
+  return alternatives.length > 0 && !alternatives.some(code => selected.has(code))
+}
+
 export function linkedSelection(selected: string[], code: string, permissions: Permission[]) {
   const selectedSet = new Set(selected)
   const rules = new Map(permissions.map(p => [p.code, p]))
   const remove = selectedSet.has(code)
   const affected = new Set([code])
   function visit(item: string) {
-    const related = remove ? permissions.filter(p => selectedSet.has(p.code) && p.dependencies.includes(item)).map(p => p.code)
+    const related = remove ? permissions.filter(p => {
+      if (!selectedSet.has(p.code)) return false
+      const alternatives = sources(p)
+      return p.dependencies.includes(item) || (alternatives.includes(item) &&
+        !alternatives.some(parent => selectedSet.has(parent) && !affected.has(parent)))
+    }).map(p => p.code)
       : rules.get(item)?.dependencies ?? []
     for (const dep of related) {
       if (affected.has(dep)) continue
@@ -310,6 +324,8 @@ function PermissionEditor({ id, role, current, retired, reload, form }: {
     else set({ codes: next.next, version })
   }
   const selected = new Set(codes)
+  const incomplete = permissions.filter(p => selected.has(p.code) && missingEntrance(p, selected))
+  const groupFor = (p: Permission) => p.groupName ? p.module + ' · ' + p.groupName : p.module
   const shown = permissions.filter(p => (!only || selected.has(p.code)) && (!module || p.module === module)
     && [p.code, p.name, p.module, p.description].some(f => f.toLowerCase().includes(search.toLowerCase())))
   const added = codes.filter(c => !current.some(p => p.code === c))
@@ -329,16 +345,19 @@ function PermissionEditor({ id, role, current, retired, reload, form }: {
     {editable && !manageProtected && <p className="hint">配置受保护操作还需要管理受保护授权权限。</p>}
     {!!retired.length && <p className="note">失效权限　{retired.join('、')}。保存当前有效权限后重新配置关联授权。</p>}
     <Result query={directory}>{() => <div className="space-y-5">
-      {[...new Set(shown.map(p => p.module))].map(group => <fieldset key={group}>
+      {[...new Set(shown.map(groupFor))].map(group => <fieldset key={group}>
         <legend className="mb-2 font-semibold">{group === 'identity' ? '后台管理' : group}</legend>
         <FormGrid>
-          {shown.filter(p => p.module === group).map(p => <label className="check" key={p.code}>
+          {shown.filter(p => groupFor(p) === group).map(p => <label className="check" key={p.code}>
             <input type="checkbox" aria-label={p.code} disabled={!editable || (p.riskLevel === RiskLevel.PROTECTED && !manageProtected) || p.status !== PermissionStatus.ACTIVE}
               checked={selected.has(p.code)} onChange={() => toggle(p.code)} />
             <span className="min-w-0"><strong className="text-base">{p.name}</strong>{p.riskLevel === RiskLevel.PROTECTED ? ' · 受保护' : p.riskLevel !== RiskLevel.NORMAL ? <span className="text-destructive"> · 高风险</span> : ''}
               <span className="mt-1 block text-sm text-muted-foreground">{p.code}</span>
               <span className="hint mt-2 block">{p.description} {p.scopeRequired ? '需配置范围' : '全局操作'}</span>
               {!!p.dependencies.length && <span className="mt-1 block text-sm text-primary">依赖 {p.dependencies.map(name).join('、')}</span>}
+              {!!sources(p).length && <span className="mt-1 block text-sm text-primary">同一授权至少选择一个入口　{sources(p).map(name).join(' 或 ')}</span>}
+              {p.conditionalDependencies.filter(d => d.purpose).map(d =>
+                <span key={d.permissionCode} className="mt-1 block text-sm text-primary">{d.purpose}时，同一授权另需{name(d.permissionCode)}</span>)}
             </span>
           </label>)}
         </FormGrid>
@@ -347,6 +366,7 @@ function PermissionEditor({ id, role, current, retired, reload, form }: {
     </div>}</Result>
     {editable && <>
       <p className="hint">新增操作需要逐条补配授权。移除后立即失效，重新添加也不会自动恢复。</p>
+      {!!incomplete.length && <p role="alert" className="note">请为{incomplete.map(p => p.name).join('、')}选择至少一个入口权限。</p>}
       {codes.length > 100 && <p className="note">每个角色最多 100 项权限。</p>}
       {changed && <p className="note">角色已更新至版本 {String(role.version)}。请核对新增、移除列表，再选择沿用草稿或重新配置。
         <Button variant="link" onClick={() => set({ codes, version: role.version })}>确认沿用草稿</Button></p>}
@@ -355,7 +375,7 @@ function PermissionEditor({ id, role, current, retired, reload, form }: {
         <div className="text-sm">新增 {added.length} 项　移除 {removed.length} 项</div>
         <div className="flex flex-wrap gap-2">
           <Button variant="outline" onClick={() => { set(undefined); setReason(''); reload() }}>重读角色</Button>
-          <Review disabled={changed || !validReason(reason) || codes.length > 100 || (!added.length && !removed.length && !retired.length)}
+          <Review disabled={changed || !validReason(reason) || incomplete.length > 0 || codes.length > 100 || (!added.length && !removed.length && !retired.length)}
             draft={{ operation: ChangeOperation.SET_ROLE_PERMISSIONS, input: { case: 'setRolePermissions', value: { id, change } } }}
             onError={reload} commit={async previewToken => {
               await api(routes.setRolePermissions, { id, change: { ...change, previewToken } })

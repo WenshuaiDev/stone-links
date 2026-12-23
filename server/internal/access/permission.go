@@ -35,31 +35,48 @@ type ContextField struct {
 // ScopeRule refines a scope for one action. A slot requires exactly one
 // condition from its alternatives in every conjunction.
 type ScopeRule struct {
-	Code       string
-	GroupSlot  string
-	Standalone bool
+	Code           string
+	GroupSlot      string
+	Standalone     bool
+	RequiresSource bool `json:",omitempty"`
+}
+
+// A source may select a prerequisite in a different object domain.
+// Purpose-based checks apply only when the module performs that operation.
+// No conditional prerequisite can ever be borrowed from another grant.
+type ConditionalDependency struct {
+	PermissionCode string `json:"permissionCode"`
+	ScopeCode      string `json:"scopeCode,omitempty"`
+	Purpose        string `json:"purpose,omitempty"`
+	Domain         string `json:"domain,omitempty"`
+	SameGrant      bool   `json:"sameGrant"`
 }
 
 type Permission struct {
-	ScopeRules      []ScopeRule    `json:"-"`
-	MaxGroups       int32          `json:"-"`
-	Projections     []string       `json:"-"`
-	ReferenceScopes []string       `json:"-"`
-	Code            string         `json:"code"`
-	Module          string         `json:"module"`
-	Name            string         `json:"name"`
-	Description     string         `json:"description"`
-	ScopeDomain     string         `json:"scopeDomain"`
-	ScopeRequired   bool           `json:"scopeRequired"`
-	Dependencies    []string       `json:"dependencies"`
-	ProtectTarget   bool           `json:"-"`
-	RiskLevel       string         `json:"riskLevel"`
-	SubjectKinds    []string       `json:"subjectKinds"`
-	Status          string         `json:"status"`
-	Version         int32          `json:"version"`
-	SortOrder       int32          `json:"sortOrder"`
-	InspectionMode  string         `json:"inspectionMode"`
-	ContextFields   []ContextField `json:"contextFields"`
+	ConditionalDependencies []ConditionalDependency `json:"conditionalDependencies,omitempty"`
+	TargetDomain            string                  `json:"targetDomain,omitempty"`
+	GroupName               string                  `json:"groupName,omitempty"`
+	ReadOnly                bool                    `json:"-"`
+	DisplayActions          []string                `json:"-"`
+	ScopeRules              []ScopeRule             `json:"-"`
+	MaxGroups               int32                   `json:"-"`
+	Projections             []string                `json:"-"`
+	ReferenceScopes         []string                `json:"-"`
+	Code                    string                  `json:"code"`
+	Module                  string                  `json:"module"`
+	Name                    string                  `json:"name"`
+	Description             string                  `json:"description"`
+	ScopeDomain             string                  `json:"scopeDomain"`
+	ScopeRequired           bool                    `json:"scopeRequired"`
+	Dependencies            []string                `json:"dependencies"`
+	ProtectTarget           bool                    `json:"-"`
+	RiskLevel               string                  `json:"riskLevel"`
+	SubjectKinds            []string                `json:"subjectKinds"`
+	Status                  string                  `json:"status"`
+	Version                 int32                   `json:"version"`
+	SortOrder               int32                   `json:"sortOrder"`
+	InspectionMode          string                  `json:"inspectionMode"`
+	ContextFields           []ContextField          `json:"contextFields"`
 }
 
 type Option struct {
@@ -77,21 +94,22 @@ type Constraints struct {
 }
 
 type ScopeDefinition struct {
-	GroupSlot     string      `json:"groupSlot,omitempty"`
-	Standalone    bool        `json:"standalone,omitempty"`
-	MaxGroups     int32       `json:"maxGroups,omitempty"`
-	Code          string      `json:"code"`
-	Module        string      `json:"module"`
-	Domain        string      `json:"domain"`
-	Name          string      `json:"name"`
-	Description   string      `json:"description"`
-	Version       int32       `json:"version"`
-	ParameterType string      `json:"parameterType"`
-	EditorKey     string      `json:"editorKey"`
-	Dynamic       bool        `json:"dynamic"`
-	Capabilities  []string    `json:"capabilities"`
-	Constraints   Constraints `json:"constraints"`
-	Options       []Option    `json:"options"`
+	RequiresPermission string      `json:"requiresPermission,omitempty"`
+	GroupSlot          string      `json:"groupSlot,omitempty"`
+	Standalone         bool        `json:"standalone,omitempty"`
+	MaxGroups          int32       `json:"maxGroups,omitempty"`
+	Code               string      `json:"code"`
+	Module             string      `json:"module"`
+	Domain             string      `json:"domain"`
+	Name               string      `json:"name"`
+	Description        string      `json:"description"`
+	Version            int32       `json:"version"`
+	ParameterType      string      `json:"parameterType"`
+	EditorKey          string      `json:"editorKey"`
+	Dynamic            bool        `json:"dynamic"`
+	Capabilities       []string    `json:"capabilities"`
+	Constraints        Constraints `json:"constraints"`
+	Options            []Option    `json:"options"`
 }
 
 func (p *Permission) defaults() {
@@ -110,7 +128,7 @@ func (p *Permission) defaults() {
 }
 
 func (p Permission) valid(module string, categories map[string]bool) bool {
-	if !validCode(p.Code, module) || p.Module != module || p.Version <= 0 || !validLabel(p.Name) ||
+	if !validCode(p.Code, module) || p.Module != module || p.Version <= 0 || !validLabel(p.Name) || p.GroupName != "" && !validLabel(p.GroupName) ||
 		p.ScopeRequired != (p.ScopeDomain != "") || p.ScopeRequired && !categories[p.ScopeDomain] || len(p.SubjectKinds) == 0 {
 		return false
 	}
@@ -118,12 +136,16 @@ func (p Permission) valid(module string, categories map[string]bool) bool {
 		return false
 	}
 	switch p.InspectionMode {
-	case "INSPECTION_MODE_GLOBAL", "INSPECTION_MODE_TARGET":
-		if (p.InspectionMode == "INSPECTION_MODE_TARGET") != p.ScopeRequired || len(p.ContextFields) != 0 {
+	case "INSPECTION_MODE_GLOBAL":
+		if p.ScopeRequired || (len(p.ContextFields) > 0) != (p.TargetDomain != "") || p.TargetDomain != "" && !validCode(p.TargetDomain, module) {
+			return false
+		}
+	case "INSPECTION_MODE_TARGET":
+		if !p.ScopeRequired || p.TargetDomain != "" {
 			return false
 		}
 	case "INSPECTION_MODE_CREATE", "INSPECTION_MODE_TRANSFER":
-		if !p.ScopeRequired || len(p.ContextFields) == 0 {
+		if !p.ScopeRequired || p.TargetDomain != "" || len(p.ContextFields) == 0 {
 			return false
 		}
 	default:
@@ -137,7 +159,7 @@ func (p Permission) valid(module string, categories map[string]bool) bool {
 		seen[k] = true
 	}
 	for _, f := range p.ContextFields {
-		if !segment.MatchString(f.Name) || seen[f.Name] || !validParameterType(f.ParameterType) || f.Domain != "" && !validCode(f.Domain, module) {
+		if !validLabel(f.Label) || !segment.MatchString(f.Name) || seen[f.Name] || !validParameterType(f.ParameterType) || f.Domain != "" && !validCode(f.Domain, module) {
 			return false
 		}
 		seen[f.Name] = true

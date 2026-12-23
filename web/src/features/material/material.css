@@ -1,0 +1,31 @@
+.materials {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.materials .material-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  align-items: end;
+  gap: .75rem;
+}
+.materials summary {
+  padding-block: .75rem;
+  cursor: pointer;
+  font-weight: 600;
+}
+.material-page {
+  overflow: auto;
+  max-height: 55dvh;
+  background-color: var(--muted);
+}
+.material-page > div {
+  position: relative;
+  margin-inline: auto;
+  overflow: clip;
+}
+.material-page img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  max-width: none;
+}

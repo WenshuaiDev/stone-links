@@ -22,7 +22,7 @@ import (
 	in "stone-links/server/internal/modules/identity/port/inbound"
 )
 
-var headers = []string{"设备编码", "名称", "类型", "厂商", "型号", "出厂序列号", "管理状态", "本人可见分组", "备注", "创建时间（北京时间）", "最后修改时间（北京时间）"}
+var headers = []string{"设备编码", "名称", "类型路径", "型号编码", "型号名称", "厂商", "厂商型号", "硬件版本", "出厂序列号", "管理状态", "本人可见分组", "备注", "创建时间（北京时间）", "实物最后修改时间（北京时间）"}
 
 const maxRows = 10000
 const partSize = 256 << 10
@@ -35,11 +35,12 @@ type preview struct {
 	Expires        time.Time
 }
 type bound struct {
-	ID      string
-	Version int64
-	Groups  []*pb.GroupLabel
-	Sources []string
-	Grants  []string
+	ID                         string
+	Version, MembershipVersion int64
+	CatalogStamp               string
+	Groups                     []*pb.GroupLabel
+	Sources                    []string
+	Grants                     []string
 }
 
 func digest(x any) string {
@@ -83,7 +84,7 @@ func selectRows(ctx context.Context, v in.View, p in.Plan, filter *pb.DeviceFilt
 		d := r.Device
 		// Only a grant satisfying this row and its complete read dependency
 		// is an original delivery source. Other grants may be revoked safely.
-		b := bound{ID: d.DeviceId, Version: d.Version, Groups: d.Groups}
+		b := bound{ID: d.DeviceId, Version: d.Version, MembershipVersion: d.MembershipVersion, CatalogStamp: d.CatalogStamp, Groups: d.Groups}
 		for index := range p.Branches {
 			single := p
 			single.Branches = p.Branches[index : index+1]
@@ -103,7 +104,7 @@ func selectRows(ctx context.Context, v in.View, p in.Plan, filter *pb.DeviceFilt
 	return bounds, rows, nil
 }
 func retains(a, b bound) bool {
-	if a.ID != b.ID || a.Version != b.Version {
+	if a.ID != b.ID || a.Version != b.Version || a.MembershipVersion != b.MembershipVersion || a.CatalogStamp != b.CatalogStamp {
 		return false
 	}
 	for _, k := range a.Sources {

@@ -12,8 +12,70 @@ import (
 )
 
 func input(x d.Profile) *pb.DeviceInput {
-	return &pb.DeviceInput{DeviceCode: nonempty(x.Code), Name: x.Name, TypeName: x.TypeName,
-		Manufacturer: nonempty(x.Manufacturer), Model: nonempty(x.Model), SerialNumber: nonempty(x.SerialNumber), Remark: nonempty(x.Remark)}
+	out := &pb.DeviceInput{DeviceCode: nonempty(x.Code), Name: x.Name, SerialNumber: nonempty(x.SerialNumber), Remark: nonempty(x.Remark)}
+	if x.ModelID != "" {
+		out.Profile = &pb.DeviceInput_ModelId{ModelId: x.ModelID}
+	} else if x.TypeID != "" {
+		out.Profile = &pb.DeviceInput_Direct{Direct: &pb.DirectProfile{TypeId: x.TypeID, Manufacturer: nonempty(x.Manufacturer)}}
+	} else {
+		return nil
+	}
+	return out
+}
+func mergeCatalog(x *d.Profile, o pg.Option) {
+	o.Code, o.Name, o.SerialNumber, o.Remark = x.Code, x.Name, x.SerialNumber, x.Remark
+	if o.ModelID == "" {
+		o.Manufacturer = x.Manufacturer
+	}
+	*x = o.Profile
+}
+func matchesTarget(x pg.Device, t *pb.Target) bool {
+	return x.Version == t.ExpectedVersion && x.MembershipVersion == t.ExpectedMembershipVersion && x.Stamp == t.CatalogStamp
+}
+func changePatch(db pg.Store, x pg.Device, r *pb.DevicePatch) (d.Profile, error) {
+	next := x.Profile
+	if r == nil || len(r.ChangedFields) == 0 {
+		return next, invalid("input.changedFields")
+	}
+	fields := []*string{nil, r.DeviceCode, r.Name, r.SerialNumber, r.Remark, r.DirectTypeId, r.DirectManufacturer}
+	seen := map[pb.DeviceField]bool{}
+	for _, f := range r.ChangedFields {
+		if f <= 0 || int(f) >= len(fields) || seen[f] || fields[f] == nil || (x.ModelID != "" && f >= pb.DeviceField_DEVICE_FIELD_DIRECT_TYPE_ID) {
+			return next, invalid("input.changedFields")
+		}
+		seen[f] = true
+	}
+	for i, val := range fields {
+		if val != nil && !seen[pb.DeviceField(i)] {
+			return next, invalid("input.changedFields")
+		}
+	}
+	if r.Name != nil {
+		next.Name = *r.Name
+	}
+	if r.DeviceCode != nil {
+		next.Code = *r.DeviceCode
+	}
+	if r.SerialNumber != nil {
+		next.SerialNumber = *r.SerialNumber
+	}
+	if r.Remark != nil {
+		next.Remark = *r.Remark
+	}
+	if r.DirectManufacturer != nil {
+		next.Manufacturer = *r.DirectManufacturer
+	}
+	if r.DirectTypeId != nil && x.TypeID != *r.DirectTypeId {
+		if !valid(*r.DirectTypeId) {
+			return next, invalid("input.directTypeId")
+		}
+		o, err := db.Resolve(*r.DirectTypeId, "")
+		if err != nil {
+			return next, err
+		}
+		mergeCatalog(&next, o)
+	}
+	return next, nil
 }
 func event(ctx context.Context, op pg.Operation, item string) pg.Event {
 	m := in.AuditFrom(ctx)
@@ -24,6 +86,9 @@ func event(ctx context.Context, op pg.Operation, item string) pg.Event {
 func targetOK(target *pb.Target) error {
 	if target == nil || !valid(target.DeviceId) {
 		return invalid("deviceId")
+	}
+	if target.CatalogStamp == "" {
+		return invalid("catalogStamp")
 	}
 	if target.ExpectedVersion <= 0 {
 		return invalid("expectedVersion")
@@ -38,7 +103,7 @@ func checkEdit(x pg.Device, p in.Plan, target *pb.Target, codePresent bool, next
 	if !allowed(p, x) {
 		return fail("FORBIDDEN")
 	}
-	if x.Version != target.ExpectedVersion {
+	if !matchesTarget(x, target) {
 		return fail("VERSION_CONFLICT")
 	}
 	if reason := d.EditStatus(x.Status, x.FirstEnabledAt != nil, codePresent, next.Code); reason != "" {
@@ -63,7 +128,7 @@ func duplicateFacts(db pg.Store, next d.Profile, old pg.Device, batch string) ([
 			return nil, conflict("CODE_TAKEN", "input.deviceCode")
 		}
 	}
-	if next.DuplicateKey() == "" || next.Manufacturer == old.Manufacturer && next.SerialNumber == old.SerialNumber {
+	if next.DuplicateKey() == "" || next.ModelID == old.ModelID && next.Manufacturer == old.Manufacturer && next.SerialNumber == old.SerialNumber {
 		return nil, nil
 	}
 	matches, err := db.Duplicates([]d.Profile{next}, old.ID, batch)
@@ -94,15 +159,8 @@ func visibleMatches(db pg.Store, p in.Plan, matches []pg.Match) (map[string][]*p
 	}
 	return out, nil
 }
-func (s *Service) previewProfile(ctx context.Context, v in.View, p in.Plan, r *pb.DeviceInput, target *pb.Target) (*pb.Preview, error) {
-	if r == nil {
-		return nil, invalid("input")
-	}
-	change := &preview{Profile: d.Profile{Code: r.GetDeviceCode(), Name: r.Name, TypeName: r.TypeName, Manufacturer: r.GetManufacturer(),
-		Model: r.GetModel(), SerialNumber: r.GetSerialNumber(), Remark: r.GetRemark()}, Target: target, CodePresent: r.DeviceCode != nil}
-	if bad := change.Profile.Normalize(); bad != "" {
-		return nil, invalid("input." + bad)
-	}
+func (s *Service) previewProfile(ctx context.Context, v in.View, p in.Plan, r *pb.DeviceInput, patch *pb.DevicePatch, target *pb.Target) (*pb.Preview, error) {
+	change := &preview{Target: target}
 	db := pg.From(ctx, v)
 	out := &pb.Preview{}
 	old := pg.Device{}
@@ -115,6 +173,17 @@ func (s *Service) previewProfile(ctx context.Context, v in.View, p in.Plan, r *p
 		if err != nil {
 			return nil, err
 		}
+		if !allowed(p, old) {
+			return nil, fail("FORBIDDEN")
+		}
+		change.Profile, err = changePatch(db, old, patch)
+		if err != nil {
+			return nil, err
+		}
+		if bad := change.Profile.Normalize(); bad != "" {
+			return nil, invalid("input." + bad)
+		}
+		change.CodePresent = patch.DeviceCode != nil
 		if err = checkEdit(old, p, target, change.CodePresent, &change.Profile); err != nil {
 			return nil, err
 		}
@@ -125,6 +194,31 @@ func (s *Service) previewProfile(ctx context.Context, v in.View, p in.Plan, r *p
 			return nil, invalid("input")
 		}
 	} else {
+		if r == nil {
+			return nil, invalid("input")
+		}
+		x := d.Profile{Code: r.GetDeviceCode(), Name: r.Name, Manufacturer: r.GetDirect().GetManufacturer(), SerialNumber: r.GetSerialNumber(), Remark: r.GetRemark()}
+		if bad := x.Normalize(); bad != "" {
+			return nil, invalid("input." + bad)
+		}
+		if x.Code != "" {
+			taken, err := db.Occupied([]string{x.Code}, "")
+			if err != nil {
+				return nil, err
+			}
+			if taken[x.Code] {
+				return nil, conflict("CODE_TAKEN", "input.deviceCode")
+			}
+		}
+		if !valid(r.GetDirect().GetTypeId()) && !valid(r.GetModelId()) {
+			return nil, invalid("input.profile")
+		}
+		o, err := db.Resolve(r.GetDirect().GetTypeId(), r.GetModelId())
+		if err != nil {
+			return nil, err
+		}
+		mergeCatalog(&x, o)
+		change.Profile = x
 		code := change.Profile.Code
 		if code == "" {
 			code = "保存时自动分配"
@@ -132,6 +226,9 @@ func (s *Service) previewProfile(ctx context.Context, v in.View, p in.Plan, r *p
 		out.Summary = code + "，登记后状态为待启用，默认不加入分组"
 	}
 	out.Input = input(change.Profile)
+	out.EffectiveType = effective(change.Profile)
+	out.ModelSummary = summary(change.Profile)
+	out.Manufacturer = nonempty(change.Profile.Manufacturer)
 	matches, err := duplicateFacts(db, change.Profile, old, "")
 	if err != nil {
 		return nil, err
@@ -150,12 +247,12 @@ func (s *Service) previewProfile(ctx context.Context, v in.View, p in.Plan, r *p
 	return out, err
 }
 func (s *Service) PreviewRegistration(ctx context.Context, v in.View, p in.Plan, msg proto.Message) (proto.Message, error) {
-	result, err := s.previewProfile(ctx, v, p, msg.(*pb.PreviewRegistrationRequest).Input, nil)
+	result, err := s.previewProfile(ctx, v, p, msg.(*pb.PreviewRegistrationRequest).Input, nil, nil)
 	return &pb.PreviewRegistrationResponse{Preview: result}, err
 }
 func (s *Service) PreviewDeviceUpdate(ctx context.Context, v in.View, p in.Plan, msg proto.Message) (proto.Message, error) {
 	r := msg.(*pb.PreviewDeviceUpdateRequest)
-	result, err := s.previewProfile(ctx, v, p, r.Input, r.Target)
+	result, err := s.previewProfile(ctx, v, p, nil, r.Input, r.Target)
 	return &pb.PreviewDeviceUpdateResponse{Preview: result}, err
 }
 
@@ -163,6 +260,21 @@ func (s *Service) PreviewDeviceUpdate(ctx context.Context, v in.View, p in.Plan,
 // serialization, event format and transaction. A file's sibling rows only
 // bypass a duplicate that was part of the confirmed preview.
 func register(db pg.Store, next d.Profile, matches string, confirmed bool, reserved map[string]bool, e pg.Event) (string, string, error) {
+	if err := db.LockCatalog(); err != nil {
+		return "", "", err
+	}
+	if next.Code != "" {
+		if err := db.Lock("device-code:" + next.Code); err != nil {
+			return "", "", err
+		}
+	}
+	o, err := db.Resolve(next.TypeID, next.ModelID)
+	if err != nil {
+		return "", "", err
+	}
+	if o.Stamp != next.Stamp {
+		return "", "", stale()
+	}
 	if err := db.LockDuplicates(next.DuplicateKey()); err != nil {
 		return "", "", err
 	}
@@ -223,6 +335,14 @@ func (s *Service) confirmProfile(ctx context.Context, v in.View, p in.Plan, id, 
 			}
 		} else {
 			op.Target = change.Target.DeviceId
+			if err = db.LockCatalog(); err != nil {
+				return nil, nil, err
+			}
+			if change.CodePresent {
+				if err = db.Lock("device-code:" + change.Profile.Code); err != nil {
+					return nil, nil, err
+				}
+			}
 			if err = db.LockDuplicates(change.OldKey, change.Profile.DuplicateKey()); err != nil {
 				return nil, nil, err
 			}
@@ -232,6 +352,15 @@ func (s *Service) confirmProfile(ctx context.Context, v in.View, p in.Plan, id, 
 			}
 			if err = checkEdit(old, fixed, change.Target, change.CodePresent, &change.Profile); err != nil {
 				return nil, nil, err
+			}
+			if change.Profile.TypeID != old.TypeID {
+				o, err := db.Resolve(change.Profile.TypeID, "")
+				if err != nil {
+					return nil, nil, err
+				}
+				if o.Stamp != change.Profile.Stamp {
+					return nil, nil, stale()
+				}
 			}
 			actual, err := duplicateFacts(db, change.Profile, old, "")
 			if err != nil {

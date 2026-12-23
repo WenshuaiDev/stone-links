@@ -63,10 +63,14 @@ func (c *change) inspect(r *in.Response) error {
 				}
 				unrestricted := false
 				for _, g := range binding.Groups {
-					group := in.AccessGroup{ID: g.ID, GrantID: b.GrantID, Dependencies: c.policy.Catalog.Permissions[binding.PermissionCode].Dependencies}
+					rule := c.policy.Catalog.Permissions[binding.PermissionCode]
+					group := in.AccessGroup{ID: g.ID, GrantID: b.GrantID, Dependencies: slices.Clone(rule.Dependencies)}
 					var labels []string
 					for _, condition := range g.Conditions {
 						def := c.policy.Catalog.Scopes[condition.ScopeCode]
+						if parent := rule.SourceRequirement(condition.ScopeCode); parent != "" {
+							group.Dependencies = append(group.Dependencies, parent)
+						}
 						if len(g.Conditions) == 1 && slices.Contains(def.Capabilities, "ALL") && condition.ScopeCode != access.AllUsers {
 							unrestricted = true
 						}
@@ -101,14 +105,24 @@ func (c *change) match(a resolved, r *in.Response) error {
 	if !ok {
 		return d.Invalid("permissionCode")
 	}
-	needTarget := p.InspectionMode == "INSPECTION_MODE_TARGET" || p.InspectionMode == "INSPECTION_MODE_TRANSFER"
+	global := p.InspectionMode == "INSPECTION_MODE_GLOBAL"
+	featureOnly := global && q.TargetRef == nil
+	if featureOnly && len(q.Context) != 0 {
+		return d.Invalid("context")
+	}
+	needTarget := p.InspectionMode == "INSPECTION_MODE_TARGET" || p.InspectionMode == "INSPECTION_MODE_TRANSFER" ||
+		global && p.TargetDomain != "" && !featureOnly
+	domain := p.ScopeDomain
+	if global {
+		domain = p.TargetDomain
+	}
 	if needTarget != (q.TargetRef != nil) {
 		return d.Invalid("targetRef")
 	}
 	var target d.TargetRef
 	if needTarget {
 		target = *q.TargetRef
-		if target.Domain != p.ScopeDomain || strings.TrimSpace(target.ID) == "" || utf8.RuneCountInString(target.ID) > 128 || !d.ValidText(target.ID) || p.ScopeDomain == access.UserDomain && !d.ValidID(target.ID) {
+		if target.Domain != domain || strings.TrimSpace(target.ID) == "" || utf8.RuneCountInString(target.ID) > 128 || !d.ValidText(target.ID) || p.ScopeDomain == access.UserDomain && !d.ValidID(target.ID) {
 			return d.Invalid("targetRef")
 		}
 	}
@@ -127,12 +141,15 @@ func (c *change) match(a resolved, r *in.Response) error {
 		delete(fields, v.Name)
 	}
 	for _, f := range fields {
-		if f.Required {
+		if f.Required && !featureOnly {
 			return d.Invalid("context")
 		}
 	}
 	inspector, custom := c.policy.Catalog.Providers[p.Module].(d.BranchInspector)
-	if custom {
+	if !featureOnly && global && !custom {
+		return d.Fail("DEPENDENCY_UNAVAILABLE")
+	}
+	if custom && !featureOnly {
 		if e := inspector.ValidateTarget(p.Code, target, q.Context); e != nil {
 			return e
 		}
@@ -142,6 +159,9 @@ func (c *change) match(a resolved, r *in.Response) error {
 	plan, ok := a.plans[p.Code]
 	if !ok {
 		inspect.ReasonCodes = []string{"NO_EFFECTIVE_PERMISSION"}
+		if featureOnly {
+			inspect.ReasonCodes = append(inspect.ReasonCodes, "FEATURE_ONLY")
+		}
 		return nil
 	}
 	var user d.User
@@ -157,9 +177,12 @@ func (c *change) match(a resolved, r *in.Response) error {
 			return nil
 		}
 	}
+	if custom && !featureOnly {
+		plan.Related = c.related(a, p, true)
+	}
 	for _, b := range plan.Branches {
 		matched := true
-		if p.ScopeRequired && len(b.Required) > 0 {
+		if !featureOnly && len(b.Required) > 0 {
 			one := plan
 			one.Branches = []d.Branch{b}
 			if custom {
@@ -212,6 +235,9 @@ func (c *change) match(a resolved, r *in.Response) error {
 			// nor may a missing target be distinguished from a hidden one.
 			inspect.FailedConditions = []string{"目标不可用或不满足操作条件"}
 		}
+	}
+	if featureOnly {
+		inspect.ReasonCodes = append(inspect.ReasonCodes, "FEATURE_ONLY")
 	}
 	return nil
 }

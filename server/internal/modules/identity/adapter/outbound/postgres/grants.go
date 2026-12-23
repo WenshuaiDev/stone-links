@@ -11,6 +11,9 @@ import (
 )
 
 func (t transaction) Grants(q out.GrantQuery) ([]domain.GrantRecord, int64, error) {
+	if q.CountRoles != nil {
+		return t.roleCandidates(q)
+	}
 	return t.readGrants(q, nil)
 }
 
@@ -39,9 +42,6 @@ func (t transaction) readGrants(q out.GrantQuery, candidates []domain.GrantRecor
 	}
 	if q.UserIDs != nil {
 		add("g.user_id=ANY(?::uuid[])", "{"+strings.Join(q.UserIDs, ",")+"}")
-	}
-	if q.RoleIDs != nil {
-		add("g.role_id=ANY(?::uuid[])", "{"+strings.Join(q.RoleIDs, ",")+"}")
 	}
 	if q.Subjects != nil {
 		keys := make([][]any, len(q.Subjects))
@@ -152,11 +152,7 @@ func (t transaction) readGrants(q out.GrantQuery, candidates []domain.GrantRecor
 		g.Current = a.ids
 		g.Introduced = a.versions
 		g.Protected = g.Protected || a.protected
-		for _, code := range a.globals {
-			if a.versions[code] <= g.AcceptedRoleVersion {
-				g.Bindings = append(g.Bindings, domain.Binding{PermissionCode: code, Generation: a.ids[code], Mode: domain.Global, Groups: []domain.Group{}})
-			}
-		}
+		applyGlobals(g, a.globals)
 	}
 	rows, err = t.db.Raw(`SELECT x.grant_id,x.id,x.role_permission_id,p.code,coalesce(c.scope_code,''),coalesce(c.scope_version,0),coalesce(c.parameters,'{}'::jsonb)
  FROM grant_scope_groups x JOIN permissions p ON x.permission_id=p.id LEFT JOIN grant_scope_conditions c ON c.group_id=x.id
@@ -173,29 +169,44 @@ func (t transaction) readGrants(q out.GrantQuery, candidates []domain.GrantRecor
 			return nil, 0, dbError(err)
 		}
 		g := &records[indexes[grant]]
-		g.Protected = g.Protected || c.ScopeCode == access.AllAccounts
-		if g.Current[code] != generation || g.Introduced[code] > g.AcceptedRoleVersion {
-			continue
-		}
-		if n := len(g.Bindings); n == 0 || g.Bindings[n-1].Generation != generation {
-			g.Bindings = append(g.Bindings, domain.Binding{PermissionCode: code, Generation: generation, Mode: domain.Scoped})
-		}
-		b := &g.Bindings[len(g.Bindings)-1]
-		if n := len(b.Groups); n == 0 || b.Groups[n-1].ID != group {
-			b.Groups = append(b.Groups, domain.Group{ID: group})
-		}
-		if c.ScopeCode != "" {
-			if err = json.Unmarshal(params, &c.Parameters); err != nil {
-				return nil, 0, dbError(err)
-			}
-			v := &b.Groups[len(b.Groups)-1]
-			v.Conditions = append(v.Conditions, c)
+		if err = appendCondition(g, group, generation, code, c, params); err != nil {
+			return nil, 0, dbError(err)
 		}
 	}
 	for i := range records {
 		sortBindings(records[i].Bindings)
 	}
 	return records, total, dbError(rows.Err())
+}
+
+func applyGlobals(g *domain.GrantRecord, globals []string) {
+	for _, code := range globals {
+		if g.Introduced[code] <= g.AcceptedRoleVersion {
+			g.Bindings = append(g.Bindings, domain.Binding{PermissionCode: code, Generation: g.Current[code], Mode: domain.Global, Groups: []domain.Group{}})
+		}
+	}
+}
+
+func appendCondition(g *domain.GrantRecord, group, generation, code string, c domain.Condition, params []byte) error {
+	g.Protected = g.Protected || c.ScopeCode == access.AllAccounts
+	if g.Current[code] != generation || g.Introduced[code] > g.AcceptedRoleVersion {
+		return nil
+	}
+	if n := len(g.Bindings); n == 0 || g.Bindings[n-1].Generation != generation {
+		g.Bindings = append(g.Bindings, domain.Binding{PermissionCode: code, Generation: generation, Mode: domain.Scoped})
+	}
+	b := &g.Bindings[len(g.Bindings)-1]
+	if n := len(b.Groups); n == 0 || b.Groups[n-1].ID != group {
+		b.Groups = append(b.Groups, domain.Group{ID: group})
+	}
+	if c.ScopeCode != "" {
+		if err := json.Unmarshal(params, &c.Parameters); err != nil {
+			return err
+		}
+		v := &b.Groups[len(b.Groups)-1]
+		v.Conditions = append(v.Conditions, c)
+	}
+	return nil
 }
 func sortBindings(bindings []domain.Binding) {
 	slices.SortFunc(bindings, func(a, b domain.Binding) int { return strings.Compare(a.PermissionCode, b.PermissionCode) })

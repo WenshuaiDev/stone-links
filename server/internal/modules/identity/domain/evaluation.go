@@ -43,7 +43,7 @@ func (c Catalog) Evaluate(g *GrantRecord, at time.Time, valid map[string]Binding
 		return branches
 	}
 	for code := range valid {
-		b := Branch{Role: g.Role, GrantID: g.ID, From: &g.ValidFrom, Until: g.ValidUntil}
+		b := Branch{Role: g.Role, GrantID: g.ID, GrantVersion: g.Version, RoleVersion: g.CurrentRoleVersion, From: &g.ValidFrom, Until: g.ValidUntil}
 		used := map[string]bool{}
 		var add func(string) bool
 		add = func(k string) bool {
@@ -60,6 +60,15 @@ func (c Catalog) Evaluate(g *GrantRecord, at time.Time, valid map[string]Binding
 			}
 			used[k] = true
 			b.Required = append(b.Required, binding)
+			if len(op.ScopeRules) > 0 && op.ScopeRules[0].RequiresSource {
+				if binding.Mode != Scoped || len(binding.Groups) != 1 || len(binding.Groups[0].Conditions) != 1 {
+					return false
+				}
+				required := op.SourceRequirement(binding.Groups[0].Conditions[0].ScopeCode)
+				if required == "" || !add(required) {
+					return false
+				}
+			}
 			for _, parent := range op.Dependencies {
 				if k == access.UserCreate && !HasCreateRead(valid[parent]) {
 					return false

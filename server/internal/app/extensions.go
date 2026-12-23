@@ -41,6 +41,7 @@ const (
 type Operation struct {
 	// Detached reads perform expensive decoding after an authority check,
 	// outside the transaction. The handler obtains a fresh read-only view.
+	Passive      bool
 	Detached     bool
 	Method, Path string
 	Limit        int64
@@ -135,6 +136,9 @@ func (e endpoint) mount(server *kh.Server, s in.Service, origin string, metrics 
 			}
 			ctx := r.Context()
 			meta := middleware.Meta(ctx)
+			if e.policy.Passive {
+				meta.Passive = true
+			}
 			started := time.Now()
 			if e.details != nil && r.Method == "POST" && meta.ClientRequestID == "" {
 				return nil, &in.Error{Reason: "INVALID_ARGUMENT", Field: "X-Client-Request-Id"}

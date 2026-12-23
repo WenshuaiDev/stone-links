@@ -112,7 +112,13 @@ func (s *Service) Execute(ctx context.Context, principal in.Subject, authVersion
 			}
 			plan.AccessRevision = d.Digest([]any{sub.Subject, sub.AuthVersion, v.state.Revision, v.state.CatalogDigest, selected, r.facts[permission.Module]})
 		}
-		if permission.ScopeRequired || len(permission.Projections) > 0 {
+		plan.AllowedActions = []string{permission.Code}
+		for _, code := range permission.DisplayActions {
+			if r.allows(code) {
+				plan.AllowedActions = append(plan.AllowedActions, code)
+			}
+		}
+		if permission.ScopeRequired || len(permission.Projections) > 0 || len(permission.ConditionalDependencies) > 0 {
 			plan.Related = v.related(r, permission, true)
 		}
 		plan.Reference = v.reference(principal, permission, nil)

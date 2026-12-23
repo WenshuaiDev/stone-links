@@ -1,4 +1,4 @@
-import type { Workbook } from '@/gen/device/v1/device_pb'
+import type { Workbook } from '@/gen/device/v1/shared_pb'
 import { api } from '@/app/session'
 import { deviceRoutes as routes } from './api'
 

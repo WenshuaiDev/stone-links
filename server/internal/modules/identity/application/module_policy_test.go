@@ -184,3 +184,99 @@ func TestExtensionActionPolicy(t *testing.T) {
 		t.Fatal("coverage uncertainty suppressed")
 	}
 }
+
+// Exercise the extension point without installing a business module. The two
+// sources require a global action or an action from a different scoped domain.
+func TestConditionalArchiveSources(t *testing.T) {
+	const (
+		readAll  = "archive.library.read"
+		download = "archive.entry.download"
+	)
+	example := func() d.Extension {
+		ext := archiveExtension(&archiveProvider{})
+		m := &ext.Definition
+		m.RPCs["/archive.v1.Archive/Library"] = readAll
+		m.RPCs["/archive.v1.Archive/Download"] = download
+		m.Permissions = append(m.Permissions,
+			a.Permission{Code: readAll, Name: readAll, Module: m.Module, Version: 1, SubjectKinds: []string{d.UserKind}, ReadOnly: true},
+			a.Permission{Code: download, Name: download, Module: m.Module, Version: 1, SubjectKinds: []string{d.UserKind}, ScopeRequired: true, ScopeDomain: "archive.entry",
+				MaxGroups: 1, ScopeRules: []a.ScopeRule{{Code: archiveBy, Standalone: true, RequiresSource: true}, {Code: archiveTo, Standalone: true, RequiresSource: true}},
+				ConditionalDependencies: []a.ConditionalDependency{
+					{ScopeCode: archiveBy, PermissionCode: archiveMap, Domain: "archive.folder", SameGrant: true},
+					{ScopeCode: archiveTo, PermissionCode: readAll, SameGrant: true},
+				},
+			})
+		m.Permissions[0].Projections = append(m.Permissions[0].Projections, readAll)
+		return ext
+	}
+	catalog, err := d.Freeze([]d.Extension{example()})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for name, mutate := range map[string]func(*a.Module){
+		"source": func(m *a.Module) {
+			deps := m.Permissions[4].ConditionalDependencies
+			deps[0].ScopeCode, deps[1].ScopeCode = deps[1].ScopeCode, deps[0].ScopeCode
+		},
+		"required version": func(m *a.Module) { m.Permissions[3].Version++ },
+		"scope":            func(m *a.Module) { m.Scopes[0].Version++ },
+	} {
+		x := example()
+		mutate(&x.Definition)
+		updated, err := d.Freeze([]d.Extension{x})
+		if err != nil || updated.Digest == catalog.Digest || updated.Digests[download] == catalog.Digests[download] {
+			t.Fatal("missing semantic change", name, err)
+		}
+		if name == "required version" && updated.Digests[archiveRead] == catalog.Digests[archiveRead] {
+			t.Fatal("required version missing from projection digest")
+		}
+	}
+	for name, mutate := range map[string]func(*a.Permission){
+		"unknown":      func(p *a.Permission) { p.ConditionalDependencies[1].PermissionCode = "archive.nonexistent" },
+		"module":       func(p *a.Permission) { p.ConditionalDependencies[1].PermissionCode = a.SelfRead },
+		"cross domain": func(p *a.Permission) { p.ConditionalDependencies[0].Domain = "archive.entry" },
+		"cycle": func(p *a.Permission) {
+			p.ConditionalDependencies[0].PermissionCode = download
+			p.ConditionalDependencies[0].Domain = p.ScopeDomain
+		},
+		"duplicate":       func(p *a.Permission) { p.ConditionalDependencies[1].ScopeCode = archiveBy },
+		"missing":         func(p *a.Permission) { p.ConditionalDependencies = p.ConditionalDependencies[:1] },
+		"no sources":      func(p *a.Permission) { p.ConditionalDependencies = nil },
+		"no generation":   func(p *a.Permission) { p.ConditionalDependencies[0].SameGrant = false },
+		"multiple groups": func(p *a.Permission) { p.MaxGroups = 2 },
+	} {
+		x := example()
+		mutate(&x.Definition.Permissions[4])
+		if _, e := d.Freeze([]d.Extension{x}); e == nil {
+			t.Fatal("accepted", name)
+		}
+	}
+	x := example()
+	x.Definition.Permissions[3].ReadOnly = false
+	if _, e := d.Freeze([]d.Extension{x}); e == nil {
+		t.Fatal("projected mutable global action")
+	}
+	op := catalog.Permissions[download]
+	if op.AllowsRole(func(string) bool { return false }) || !op.AllowsRole(func(k string) bool { return k == archiveMap }) || !op.AllowsRole(func(k string) bool { return k == readAll }) {
+		t.Fatal("source alternatives incorrectly evaluated")
+	}
+	sub := d.UserSubject(newID())
+	required := d.Binding{PermissionCode: readAll, Generation: newID(), Mode: d.Global}
+	file := d.Binding{PermissionCode: download, Generation: newID(), Mode: d.Scoped, Groups: []d.Group{{Conditions: []d.Condition{{ScopeCode: archiveTo}}}}}
+	g := d.GrantRecord{ID: newID(), Version: 4, CurrentRoleVersion: 3, AcceptedRoleVersion: 1, Subject: d.SubjectSummary{Subject: sub, Available: true}, RoleStatus: d.RoleEnabled, Status: d.Active,
+		Current: map[string]string{download: file.Generation, readAll: required.Generation}, Introduced: map[string]int64{download: 1, readAll: 1}}
+	valid := map[string]d.Binding{download: file, readAll: required}
+	branch := catalog.Evaluate(&g, time.Now(), valid, false)[download]
+	if len(branch.Required) != 2 || branch.Required[1].Generation != required.Generation || branch.GrantVersion != 4 || branch.RoleVersion != 3 {
+		t.Fatal("incomplete source receipt")
+	}
+	g.Introduced[readAll] = 2
+	if len(catalog.Evaluate(&g, time.Now(), valid, false)) > 0 {
+		t.Fatal("accepted a later generation")
+	}
+	g.Introduced[readAll] = 1
+	file.Groups[0].Conditions[0].ScopeCode = archiveBy
+	if len(catalog.Evaluate(&g, time.Now(), valid, false)[download].Required) > 0 {
+		t.Fatal("substituted an unrelated alternative")
+	}
+}

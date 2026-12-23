@@ -4,7 +4,7 @@ import {existsSync,writeFileSync} from "node:fs"
 import {randomUUID} from "node:crypto"
 import {login,run,rows,check} from "../../support/http.mjs"
 import {state} from "../../support/access.mjs"
-import {all,assign,device,start,download,out,filter,wait,item,equal,count,confirm} from "./client.mjs"
+import {all,assign,device,start,download,out,filter,wait,item,equal,count,confirm,modelTarget,target,upload} from "./client.mjs"
 
 const scale={filter:filter({keyword:"idleV10-export"})}
 const submit=async(user,request=scale)=>{
@@ -45,6 +45,15 @@ async function interruptions(){
  // Stop the worker immediately after its first or final READ. The HTTP
  // authority transaction has ended by this point. PostgreSQL exposes a
  // waiting lock only once this exact phase has been reached.
+ const [linked]=await rows("select model_id from devices where device_code='SCALE-000001'")
+ const rename=async (id,suffix)=>{
+  const {model}=await device(full,61,{modelId:id})
+  const {preview}=await device(full,64,{target:modelTarget(model),changedFields:['MODEL_FIELD_NAME'],name:'导出时核对'+suffix,descriptionLines:[],specificationLines:[]})
+  await device(full,65,confirm(preview))
+ }
+ const {preview:prior}=await device(full,32,scale)
+ await rename(linked.model_id,'预检')
+ await device(full,33,confirm(prior,{confirmedDeviceIds:[]}),409)
  const block=async(progress)=>{
   await rows(`CREATE OR REPLACE FUNCTION verification_pause() RETURNS trigger LANGUAGE plpgsql AS $$
    BEGIN IF NEW.status='GENERATING' AND NEW.progress=${progress} THEN
@@ -66,7 +75,24 @@ async function interruptions(){
   await device(user,35,{exportId:job.exportId,part:1},403)
   console.log("E03 E04 blocked",label)
  }
+ await block(18)
+ const generating=await submit(full)
+ await held()
+ try { await rename(linked.model_id,'生成') } finally { await release() }
+ await until(()=>is(generating,'CANCELLED'),'X09 changes during generation')
  await rows("drop trigger pause_export on device_export_jobs")
+ for (const part of [1,2]) {
+  const job=await start(full,scale)
+  if(part===2) {
+   const [unrelated]=await rows("select id from device_models where code='MDL-00000001'")
+   await rename(unrelated.id,'无关')
+   await device(full,35,{exportId:job.exportId,part:1})
+  }
+  await rename(linked.model_id,'分片'+part)
+  await device(full,35,{exportId:job.exportId,part},409)
+  await until(()=>is(job,'CANCELLED'),'X09 selected model change')
+ }
+ console.log('X09 preview, generating, ready, unrelated edit and download-part checks')
  for(const [label,part] of [["DOWNLOAD",1],["SEND",2]]){
   const granted=await authorize(label)
   const job=await start(user,scale)
@@ -89,6 +115,18 @@ async function interruptions(){
  const cancelled=await submit(full)
  await device(full,36,{exportId:cancelled.exportId,operationId:randomUUID()})
  await device(full,35,{exportId:cancelled.exportId,part:1},409)
+ // Preserve a second independent, committed batch across the same real restart.
+ const imported=await upload(full,'last')
+ equal(imported.counts.success,41,'C07 create restart fixture')
+ const {items}=await device(full,1,{filter:filter({keyword:'末页验证'}),pageSize:50})
+ const {items:models}=await device(full,60,{keyword:'MDL-00000001'})
+ const {preview:plan}=await device(full,91,{items:items.map(target),model:modelTarget(models[0])})
+ const operationId=randomUUID(), batchId=plan.batchId
+ const confirmations=plan.items.map(x=>({itemId:x.itemId,confirmDifference:true,confirmDuplicate:false}))
+ const first={operationId,batchId,previewToken:plan.previewToken,confirmations}
+ const {batch:segment}=await device(full,92,first)
+ check(segment.continuation&&segment.counts.success>0&&segment.counts.success<=20,'C07 first segment')
+ equal((await device(full,92,first)).batch.counts,segment.counts,'C07 duplicate initial')
  await block(18)
  const interrupted=await submit(full)
  await held()
@@ -100,6 +138,18 @@ async function interruptions(){
  check(await is(interrupted,"EXPIRED"),"restart retained job")
  await device(full,35,{exportId:interrupted.exportId,part:1},409)
  equal(await count("select count(*) n from device_export_jobs where status in ('READY','QUEUED','GENERATING')"),0,"E06 restart cleanup")
+ const command=continuation=>({operationId,batchId,continuation,confirmations:[]})
+ const {batch:current}=await device(full,93,{operationId,batchId})
+ equal(current.counts,segment.counts,'C07 restart retained counts')
+ equal(current.continuation,segment.continuation,'C07 persisted cursor')
+ const resume=command(current.continuation)
+ let next=(await device(full,92,resume)).batch
+ equal((await device(full,92,resume)).batch.counts,next.counts,'C07 cursor replay')
+ while(next.continuation)next=(await device(full,92,command(next.continuation))).batch
+ equal([next.counts.success,next.counts.total],[41,41],'C07 resume all')
+ equal(await count("select count(distinct device_id) n from device_events where batch_id=$1 and event_type='BATCH_BIND_MODEL'",[batchId]),41,'C07 unique events')
+ equal(await count("select count(*) n from device_events where batch_id=$1",[batchId]),41,'C07 no duplicate')
+ console.log('C07 persisted batch',batchId,'operation',operationId,'41/41')
  console.log("E06 storage failure, explicit cancellation and server restart")
 }
 async function idle(){

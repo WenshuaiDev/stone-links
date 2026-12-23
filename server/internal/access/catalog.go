@@ -144,6 +144,8 @@ func (c Catalog) register(m Module) error {
 		p.defaults()
 		p.ScopeRules = slices.Clone(p.ScopeRules)
 		p.Projections = slices.Clone(p.Projections)
+		p.ConditionalDependencies = slices.Clone(p.ConditionalDependencies)
+		p.DisplayActions = slices.Clone(p.DisplayActions)
 		p.ReferenceScopes = slices.Clone(p.ReferenceScopes)
 		if !c.validRules(p) {
 			return invalid(p.Code)
@@ -180,7 +182,15 @@ func (c Catalog) checkDependencies() error {
 		}
 		for _, projection := range p.Projections {
 			sibling := c.Permissions[projection]
-			if sibling.Module != p.Module || !sibling.ScopeRequired || sibling.InspectionMode != "INSPECTION_MODE_TARGET" || projection == code {
+			if sibling.Module != p.Module || projection == code ||
+				(sibling.InspectionMode != "INSPECTION_MODE_TARGET" && !(sibling.ReadOnly && sibling.InspectionMode == "INSPECTION_MODE_GLOBAL")) ||
+				!supportsKinds(p, sibling) {
+				return false
+			}
+		}
+		for _, key := range p.DisplayActions {
+			hint := c.Permissions[key]
+			if key == code || hint.Module != p.Module || hint.ScopeRequired || !supportsKinds(p, hint) {
 				return false
 			}
 		}
@@ -189,12 +199,15 @@ func (c Catalog) checkDependencies() error {
 		for _, key := range p.Dependencies {
 			d := c.Permissions[key]
 			if seen[key] || d.Module != p.Module ||
-				slices.ContainsFunc(p.SubjectKinds, func(kind string) bool { return !slices.Contains(d.SubjectKinds, kind) }) ||
+				!supportsKinds(p, d) ||
 				d.ScopeRequired && d.ScopeDomain != p.ScopeDomain && !(code == UserCreate && key == UserRead) ||
 				!visit(key) {
 				return false
 			}
 			seen[key] = true
+		}
+		if !c.validConditional(p, seen, visit) {
+			return false
 		}
 		mark[code] = 2
 		return true
@@ -219,7 +232,7 @@ func (s ScopeDefinition) semanticDigest() (string, error) {
 }
 
 func (c Catalog) semanticDigest(p Permission, scopes map[string]string) (string, error) {
-	p.Name, p.Description, p.SortOrder = "", "", 0
+	p.Name, p.Description, p.GroupName, p.SortOrder = "", "", "", 0
 	p.ContextFields = slices.Clone(p.ContextFields)
 	for i := range p.ContextFields {
 		p.ContextFields[i].Label = ""
@@ -230,7 +243,19 @@ func (c Catalog) semanticDigest(p Permission, scopes map[string]string) (string,
 	for _, code := range p.Dependencies {
 		versions[code] = c.Permissions[code].Version
 	}
+	for _, dep := range p.ConditionalDependencies {
+		versions[dep.PermissionCode] = c.Permissions[dep.PermissionCode].Version
+	}
+	for _, code := range p.Projections {
+		versions[code] = c.Permissions[code].Version
+	}
+	for _, code := range p.DisplayActions {
+		versions[code] = c.Permissions[code].Version
+	}
 	parts := []any{p, p.ProtectTarget, scopes, versions}
+	if p.ReadOnly || len(p.DisplayActions) > 0 {
+		parts = append(parts, p.ReadOnly, p.DisplayActions)
+	}
 	if len(p.ScopeRules) > 0 || p.MaxGroups > 0 || len(p.ReferenceScopes) > 0 || len(p.Projections) > 0 {
 		parts = append(parts, p.ScopeRules, p.MaxGroups, p.ReferenceScopes, p.Projections)
 	}

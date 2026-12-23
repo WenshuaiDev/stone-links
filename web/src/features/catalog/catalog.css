@@ -1,0 +1,33 @@
+.catalog-wrap { min-width: 0; container: catalog / inline-size; }
+.catalog-layout { display: grid; grid-template-columns: minmax(230px, 32%) minmax(0, 1fr); gap: 16px; align-items: start; }
+.catalog-layout > *, .catalog-card > *, .catalog-sheet > * { min-width: 0; }
+.catalog-card { padding: 16px; overflow-wrap: anywhere; }
+.catalog-card nav { padding-block: 4px; }
+.catalog-card button, .catalog-sheet button { max-width: 100%; height: auto; min-height: 44px; white-space: normal; overflow-wrap: anywhere; }
+.catalog-card .list-pagination, .catalog-sheet .list-pagination { padding-inline: 0; }
+.catalog-tree [role="treeitem"] {
+  display: flex; gap: 8px; align-items: center; width: 100%; text-align: left; min-height: 44px;
+  padding-block: 8px; padding-right: 6px; font-size: var(--text-sm); border-radius: 8px; cursor: pointer;
+}
+.catalog-tree svg { width: 16px; height: 16px; flex: none; }
+.catalog-tree [role="treeitem"]:hover, .catalog-tree [aria-selected="true"] { background: var(--color-muted); }
+.catalog-tree [aria-selected="true"] { color: var(--color-primary); font-weight: 600; }
+.catalog-choice { display: grid; gap: 2px; max-height: min(33dvh, 320px); overflow-y: auto; overscroll-behavior: contain; padding: 4px; }
+.catalog-choice .choice { min-width: 0; padding-block: 4px; }
+.catalog-choice span { min-width: 0; overflow-wrap: anywhere; }
+.catalog-sheet .device-facts dd, .catalog-changes p { white-space: pre-wrap; }
+.catalog-scroll { padding: 4px; max-height: min(40dvh, 440px); overflow-y: auto; overscroll-behavior: contain; }
+.catalog-sheet textarea { width: 100%; min-height: 110px; resize: vertical; }
+.catalog-sheet fieldset { min-width: 0; }
+.catalog-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px,100%),1fr)); gap: 10px; align-items: end; }
+.catalog-pair > * { min-width: 0; }
+.catalog-filters { padding: 14px; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit,minmax(min(185px,100%),1fr)); }
+.catalog-filters > * { min-width: 0; }
+.catalog-availability { white-space: normal; font-size: var(--text-sm); }
+.catalog-availability[data-blocked="true"] { color: var(--color-destructive); }
+@container catalog (width < 640px) {
+  .catalog-layout { display: flex; flex-direction: column; }
+  .catalog-layout > * { width: 100%; }
+  .catalog-card { padding: 12px; }
+  .catalog-tree { overflow-y: auto; max-height: 36dvh; }
+}

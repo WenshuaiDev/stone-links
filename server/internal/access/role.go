@@ -56,10 +56,8 @@ func (c Catalog) registerRoles(roles []Role) error {
 			}
 			human = human && slices.Contains(p.SubjectKinds, UserKind)
 			app = app && slices.Contains(p.SubjectKinds, ApplicationKind)
-			for _, required := range p.Dependencies {
-				if !slices.Contains(r.Permissions, required) {
-					return invalid(code)
-				}
+			if !p.AllowsRole(func(required string) bool { return slices.Contains(r.Permissions, required) }) {
+				return invalid(code)
 			}
 		}
 		if !human && !app {

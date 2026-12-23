@@ -1,8 +1,27 @@
 import type { JsonValue } from '@bufbuild/protobuf'
+import { verifyAssociations } from './response'
 import { DeviceService } from '@/gen/device/v1/device_pb'
 import { idPattern, route, type RequestPolicy } from '@/lib/client'
 
 export const reasons: Record<string, string> = {
+  TYPE_NAME_TAKEN: '同级已存在该名称。',
+  TYPE_IN_USE: '类型仍有引用，不能删除。',
+  SPLIT_REQUIRED: '请通过细分安置现有型号。',
+  TYPE_UNAVAILABLE: '类型不存在、停用或不可选。',
+  MODEL_CODE_TAKEN: '型号编码已占用。',
+  MODEL_CODE_LOCKED: '型号已使用，编码不可改。',
+  MODEL_IN_USE: '型号已有使用记录或被引用。',
+  MODEL_INCOMPLETE: '启用前请补全型号身份。',
+  MODEL_NOT_SELECTABLE: '型号当前不可选。',
+  MODEL_AMBIGUOUS: '请用型号编码指定唯一型号。',
+  MODEL_MISMATCH: '工作表内容与型号资料不符。',
+  MODEL_DUPLICATE_CONFIRM_REQUIRED: '请单独确认疑似重复型号。',
+  LINK_CHANGED: '设备的型号关系已变化。',
+  DIFFERENCE_CONFIRM_REQUIRED: '请确认类型或厂商差异。',
+  ASSET_VERSION_CHANGED: '资料已更新，请重新核对。',
+  UPLOAD_INCOMPLETE: '上传不完整，请核对已收到的分片。',
+  CONTENT_REJECTED: '文件或链接校验未通过。',
+  DELIVERY_EXPIRED: '交付已失效，请重新申请。',
   CODE_TAKEN: '设备编码已占用，请更换编码。',
   CODE_LOCKED: '设备编码已锁定，请保留原编码。',
   GROUP_NAME_TAKEN: '分组名称已使用，请更换名称。',
@@ -49,7 +68,8 @@ function verifyBatch(batch: Record<string, JsonValue>, preview: boolean) {
     seen.add(item.itemId)
   }
 }
-const verify: RequestPolicy['verify'] = (input, result) => {
+const verify: RequestPolicy['verify'] = (input, result, method) => {
+  verifyAssociations(method, input, result)
   checkIds(result)
   if (object(result.batch)) verifyBatch(result.batch, false)
   if (object(result.preview) && result.preview.counts) verifyBatch(result.preview, true)
@@ -60,7 +80,18 @@ const verify: RequestPolicy['verify'] = (input, result) => {
   if (input.batchId && object(result.batch) && result.batch.batchId !== input.batchId) throw new Error()
   if (input.exportId && (object(result.job) ? result.job.exportId
     : object(result.receipt) ? result.receipt.targetId : result.exportId) !== input.exportId) throw new Error()
-  if (input.part && input.part !== result.part) throw new Error()
+  if (input.part && !input.ticket && !input.uploadId && input.part !== result.part) throw new Error()
+  if (input.ticket && (input.part || input.read)) {
+    const page = object(input.read) ? input.read.page : undefined
+    const part = object(input.read) ? input.read.part : input.part
+    if (!object(result.chunk) || result.chunk.part !== part || result.chunk.page !== page ||
+      result.chunk.deliveryId !== input.deliveryId) throw new Error()
+  }
+  if (input.uploadId && object(result.upload) && (result.upload.uploadId !== input.uploadId ||
+    (input.part && Number(result.upload.nextPart) <= Number(input.part)))) throw new Error()
+  if (input.typeId && object(result.type) && result.type.typeId !== input.typeId) throw new Error()
+  if (input.modelId && object(result.model) && result.model.modelId !== input.modelId) throw new Error()
+  if (input.deviceId && result.deviceId && result.deviceId !== input.deviceId) throw new Error()
   if (object(result.detail) && (!object(result.detail.device) || result.detail.device.deviceId !== input.deviceId)) throw new Error()
   if (object(result.group) && result.group.groupId !== input.groupId) throw new Error()
   if (object(result.preview) && input.joining !== undefined &&
@@ -68,7 +99,10 @@ const verify: RequestPolicy['verify'] = (input, result) => {
   if (object(result.receipt) && object(result.device) && result.receipt.targetId !== result.device.deviceId) throw new Error()
   if (result.batch && result.receipt) throw new Error()
 }
-const policy = (read: boolean, kib = 16): RequestPolicy => ({ read, maxBytes: kib * 1024, details: reasons, verify })
+const passiveMethods = new Set(['startMaterialPreview', 'readMaterialPreview', 'startMaterialDownload', 'readMaterialPart', 'putMaterialPart', 'prepareMaterialUpload', 'getMaterialUpload'])
+const policy = (read: boolean, kib = 16, method = ''): RequestPolicy => ({
+  read, maxBytes: kib * 1024, details: reasons, verify, passive: passiveMethods.has(method),
+})
 const read = policy(true), write = policy(false), selection = policy(true, 256)
 const m = DeviceService.method
 export const deviceRoutes = {
@@ -112,4 +146,78 @@ export const deviceRoutes = {
   getDeviceOperation: route(m.getDeviceOperation, read),
   getGroupOperation: route(m.getGroupOperation, read),
   getGroupCreation: route(m.getGroupCreation, read),
+  listDeviceTypes: route(m.listDeviceTypes, policy(true, 16, 'listDeviceTypes')),
+  getDeviceType: route(m.getDeviceType, policy(true, 16, 'getDeviceType')),
+  listTypeEvents: route(m.listTypeEvents, policy(true, 16, 'listTypeEvents')),
+  createDeviceType: route(m.createDeviceType, policy(false, 16, 'createDeviceType')),
+  previewTypeUpdate: route(m.previewTypeUpdate, policy(true, 16, 'previewTypeUpdate')),
+  updateDeviceType: route(m.updateDeviceType, policy(false, 16, 'updateDeviceType')),
+  previewTypeMove: route(m.previewTypeMove, policy(true, 16, 'previewTypeMove')),
+  moveDeviceType: route(m.moveDeviceType, policy(false, 16, 'moveDeviceType')),
+  previewTypeEnable: route(m.previewTypeEnable, policy(true, 16, 'previewTypeEnable')),
+  enableDeviceType: route(m.enableDeviceType, policy(false, 16, 'enableDeviceType')),
+  previewTypeDisable: route(m.previewTypeDisable, policy(true, 16, 'previewTypeDisable')),
+  disableDeviceType: route(m.disableDeviceType, policy(false, 16, 'disableDeviceType')),
+  previewTypeDeletion: route(m.previewTypeDeletion, policy(true, 16, 'previewTypeDeletion')),
+  deleteDeviceType: route(m.deleteDeviceType, policy(false, 16, 'deleteDeviceType')),
+  beginTypeSplit: route(m.beginTypeSplit, policy(false, 256, 'beginTypeSplit')),
+  putTypeSplitPart: route(m.putTypeSplitPart, policy(false, 256, 'putTypeSplitPart')),
+  previewTypeSplit: route(m.previewTypeSplit, policy(true, 16, 'previewTypeSplit')),
+  splitDeviceType: route(m.splitDeviceType, policy(false, 16, 'splitDeviceType')),
+  getTypeOperation: route(m.getTypeOperation, policy(true, 16, 'getTypeOperation')),
+  listDeviceModels: route(m.listDeviceModels, policy(true, 16, 'listDeviceModels')),
+  getDeviceModel: route(m.getDeviceModel, policy(true, 16, 'getDeviceModel')),
+  previewModelCreation: route(m.previewModelCreation, policy(true, 256, 'previewModelCreation')),
+  createDeviceModel: route(m.createDeviceModel, policy(false, 16, 'createDeviceModel')),
+  previewModelUpdate: route(m.previewModelUpdate, policy(true, 256, 'previewModelUpdate')),
+  updateDeviceModel: route(m.updateDeviceModel, policy(false, 16, 'updateDeviceModel')),
+  previewModelCorrection: route(m.previewModelCorrection, policy(true, 16, 'previewModelCorrection')),
+  correctModelIdentity: route(m.correctModelIdentity, policy(false, 16, 'correctModelIdentity')),
+  previewModelEnable: route(m.previewModelEnable, policy(true, 256, 'previewModelEnable')),
+  enableDeviceModels: route(m.enableDeviceModels, policy(false, 16, 'enableDeviceModels')),
+  previewModelDisable: route(m.previewModelDisable, policy(true, 256, 'previewModelDisable')),
+  disableDeviceModels: route(m.disableDeviceModels, policy(false, 16, 'disableDeviceModels')),
+  previewModelDeletion: route(m.previewModelDeletion, policy(true, 16, 'previewModelDeletion')),
+  deleteDeviceModel: route(m.deleteDeviceModel, policy(false, 16, 'deleteDeviceModel')),
+  previewModelClassification: route(m.previewModelClassification, policy(true, 256, 'previewModelClassification')),
+  classifyDeviceModels: route(m.classifyDeviceModels, policy(false, 16, 'classifyDeviceModels')),
+  listModelEvents: route(m.listModelEvents, policy(true, 16, 'listModelEvents')),
+  getModelOperation: route(m.getModelOperation, policy(true, 16, 'getModelOperation')),
+  getLinkedModel: route(m.getLinkedModel, policy(true, 16, 'getLinkedModel')),
+  listVisibleCatalogFilters: route(m.listVisibleCatalogFilters, policy(true, 16, 'listVisibleCatalogFilters')),
+  listRegistrationOptions: route(m.listRegistrationOptions, policy(true, 16, 'listRegistrationOptions')),
+  listDirectTypeOptions: route(m.listDirectTypeOptions, policy(true, 16, 'listDirectTypeOptions')),
+  listModelBindingOptions: route(m.listModelBindingOptions, policy(true, 16, 'listModelBindingOptions')),
+  listModelReplacementOptions: route(m.listModelReplacementOptions, policy(true, 16, 'listModelReplacementOptions')),
+  listBatchBindingOptions: route(m.listBatchBindingOptions, policy(true, 256, 'listBatchBindingOptions')),
+  previewModelBinding: route(m.previewModelBinding, policy(true, 16, 'previewModelBinding')),
+  bindDeviceModel: route(m.bindDeviceModel, policy(false, 16, 'bindDeviceModel')),
+  previewModelReplacement: route(m.previewModelReplacement, policy(true, 16, 'previewModelReplacement')),
+  replaceDeviceModel: route(m.replaceDeviceModel, policy(false, 16, 'replaceDeviceModel')),
+  previewModelDetachment: route(m.previewModelDetachment, policy(true, 16, 'previewModelDetachment')),
+  unbindDeviceModel: route(m.unbindDeviceModel, policy(false, 16, 'unbindDeviceModel')),
+  previewBatchModelBinding: route(m.previewBatchModelBinding, policy(true, 256, 'previewBatchModelBinding')),
+  batchBindDeviceModel: route(m.batchBindDeviceModel, policy(false, 256, 'batchBindDeviceModel')),
+  getBindingResult: route(m.getBindingResult, policy(true, 16, 'getBindingResult')),
+  listPreviewMaterials: route(m.listPreviewMaterials, policy(true, 16, 'listPreviewMaterials')),
+  listDownloadMaterials: route(m.listDownloadMaterials, policy(true, 16, 'listDownloadMaterials')),
+  listVersionedMaterials: route(m.listVersionedMaterials, policy(true, 16, 'listVersionedMaterials')),
+  listMaterialVersions: route(m.listMaterialVersions, policy(true, 16, 'listMaterialVersions')),
+  startMaterialPreview: route(m.startMaterialPreview, policy(false, 16, 'startMaterialPreview')),
+  readMaterialPreview: route(m.readMaterialPreview, policy(false, 16, 'readMaterialPreview')),
+  startMaterialDownload: route(m.startMaterialDownload, policy(false, 16, 'startMaterialDownload')),
+  readMaterialPart: route(m.readMaterialPart, policy(false, 16, 'readMaterialPart')),
+  listManagedMaterials: route(m.listManagedMaterials, policy(true, 16, 'listManagedMaterials')),
+  beginMaterialUpload: route(m.beginMaterialUpload, policy(false, 16, 'beginMaterialUpload')),
+  putMaterialPart: route(m.putMaterialPart, policy(false, 256, 'putMaterialPart')),
+  prepareMaterialUpload: route(m.prepareMaterialUpload, policy(false, 16, 'prepareMaterialUpload')),
+  getMaterialUpload: route(m.getMaterialUpload, policy(true, 16, 'getMaterialUpload')),
+  cancelMaterialUpload: route(m.cancelMaterialUpload, policy(false, 16, 'cancelMaterialUpload')),
+  previewMaterialChange: route(m.previewMaterialChange, policy(true, 256, 'previewMaterialChange')),
+  saveModelMaterial: route(m.saveModelMaterial, policy(false, 16, 'saveModelMaterial')),
+  setModelCover: route(m.setModelCover, policy(false, 16, 'setModelCover')),
+  listDeletableMaterials: route(m.listDeletableMaterials, policy(true, 16, 'listDeletableMaterials')),
+  previewMaterialDeletion: route(m.previewMaterialDeletion, policy(true, 16, 'previewMaterialDeletion')),
+  deleteModelMaterial: route(m.deleteModelMaterial, policy(false, 16, 'deleteModelMaterial')),
+  getMaterialOperation: route(m.getMaterialOperation, policy(true, 16, 'getMaterialOperation')),
 } satisfies Record<keyof typeof m, ReturnType<typeof route>>

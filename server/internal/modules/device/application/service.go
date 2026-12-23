@@ -95,7 +95,7 @@ func status(s string) pb.DeviceStatus {
 	return pb.DeviceStatus(pb.DeviceStatus_value["DEVICE_STATUS_"+s])
 }
 func label(x pg.Device) *pb.DeviceLabel {
-	return &pb.DeviceLabel{DeviceId: x.ID, DeviceCode: x.Code, Name: x.Name, Version: x.Version, MembershipVersion: x.MembershipVersion}
+	return &pb.DeviceLabel{DeviceId: x.ID, DeviceCode: x.Code, Name: x.Name, Version: x.Version, MembershipVersion: x.MembershipVersion, CatalogStamp: x.Stamp}
 }
 func groupLabel(g pg.GroupLabel) *pb.GroupLabel { return &pb.GroupLabel{GroupId: g.ID, Name: g.Name} }
 func changes(diff []d.Change) []*pb.Difference {
@@ -119,6 +119,8 @@ type preview struct {
 	Group                        pg.GroupLabel
 	GroupVersion, MemberRevision int64
 	Impact                       string
+	Reason                       string
+	Difference                   bool
 	Batch                        *batch
 }
 
@@ -188,12 +190,15 @@ func (s *Service) load(ctx context.Context, p in.Plan, token string) (*preview, 
 func groupKeys(b in.Branch) []string {
 	var keys []string
 	for _, binding := range b.Required {
+		if len(binding.Groups) == 0 {
+			keys = append(keys, fingerprint([]any{b.GrantID, b.GrantVersion, b.RoleVersion, b.From, b.Until, binding.Generation}))
+		}
 		for _, group := range binding.Groups {
 			id := group.ID
 			if id == "" {
 				id = fingerprint(group.Conditions)
 			}
-			keys = append(keys, fingerprint([]any{b.GrantID, b.From, b.Until, binding.Generation, id}))
+			keys = append(keys, fingerprint([]any{b.GrantID, b.GrantVersion, b.RoleVersion, b.From, b.Until, binding.Generation, id}))
 		}
 	}
 	return keys

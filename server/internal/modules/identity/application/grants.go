@@ -564,12 +564,15 @@ func (c *change) grants(r *in.Response) error {
 	if noExpiry {
 		c.impact.Warnings = append(c.impact.Warnings, "长期授权，无自动截止时间")
 	}
+	if len(records) > 0 && records[0].Status == d.Active && at.Before(records[0].ValidFrom) {
+		c.impact.Warnings = append(c.impact.Warnings, "计划生效时间为 "+grantTime(records[0].ValidFrom)+"，在此之前不增加可用权限")
+	}
 	if batch {
 		c.impact.Warnings = append(c.impact.Warnings, "整批同时生效，任一项失败则全部回滚")
 	}
 	for _, code := range c.impact.Added {
 		p := c.policy.Catalog.Permissions[code]
-		if len(p.Dependencies) > 0 {
+		if len(p.Dependencies) > 0 || len(p.ConditionalDependencies) > 0 {
 			c.impact.Warnings = append(c.impact.Warnings, code+" 受同一授权内的依赖范围限制")
 		}
 	}

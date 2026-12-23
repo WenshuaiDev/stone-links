@@ -4,7 +4,11 @@ import { Button } from '@/components/ui'
 import { FormActions } from '@/components/layout'
 import { DraftGuard } from '@/features/access/Shared'
 import { ErrorReason } from '@/gen/common/v1/error_pb'
-import { DeviceStatus as S, type Actor, type DeviceDetail, type DeviceRow, type Preview, type Receipt } from '@/gen/device/v1/device_pb'
+import type { MessageInitShape } from '@bufbuild/protobuf'
+import type { CatalogOption } from '@/gen/device/v1/device_pb'
+import { Materials } from '@/features/material/Materials'
+import { Choices, modelText, optionId, optionText } from './Choices'
+import { DeviceField as F, type DevicePatchSchema, DeviceStatus as S, type Actor, type DeviceDetail, type DeviceRow, type Preview, type Receipt } from '@/gen/device/v1/shared_pb'
 import { ApiFailure } from '@/lib/client'
 import { issueText } from '@/lib/issues'
 import { deviceRoutes as routes } from './api'
@@ -15,6 +19,8 @@ import { Changes, Codes, Details, fallback, firstPage, instant, Pager, refreshRe
 const actorName = (actor?: Pick<Actor, 'displayName' | 'id'>) => actor?.displayName || actor?.id || '未记录'
 const events: Record<string, string> = {
   REGISTER: '手动登记', IMPORT: '导入登记', UPDATE: '编辑资料', FIRST_ENABLE: '首次启用', DISABLE: '停用',
+  TYPE_CHANGED: '随类型路径变化', MODEL_CHANGED: '随型号调整',
+  BIND_MODEL: '补关联型号', REPLACE_MODEL: '更正型号', UNBIND_MODEL: '解除关联', BATCH_BIND_MODEL: '批量补关联',
   RE_ENABLE: '重新启用', RETIRE: '退役', JOIN: '加入分组', LEAVE: '移出分组',
 }
 
@@ -45,7 +51,7 @@ function History({ id }: { id: string }) {
       {!data.items.length && <p className="hint">没有符合条件的历史事件</p>}
       <ul className="device-rows">{data.items.map(e => <li key={e.eventId}>
         <strong>{events[e.eventType] ?? e.eventType} · {time(e.occurredAt)}</strong>
-        <p>{actorName(e.actor)} · {e.source} · 版本 {String(e.version)}</p>
+        <p>{e.actor ? actorName(e.actor) : '操作者受限'} · {({ MODEL: '型号', TYPE: '类型', MANUAL: '手动办理', EXCEL: '导入', BATCH: '批量办理' } as Record<string, string>)[e.source] ?? e.source} · 版本 {String(e.version)}</p>
         {['JOIN', 'LEAVE'].includes(e.eventType) && <p>{e.group?.name || '受限分组'}</p>}
         {e.reason && <p>原因　{e.reason}</p>}
         <Changes items={e.changes} />
@@ -59,6 +65,13 @@ function History({ id }: { id: string }) {
   </div>
 }
 
+function Linked({ row }: { row: DeviceRow }) {
+  const query = useRead(routes.getLinkedModel, { deviceId: row.deviceId })
+  return <Result query={query}>{data => data.modelSummary?.modelId === row.modelSummary?.modelId ?
+    <Materials modelId={data.modelSummary!.modelId} sourceDeviceId={row.deviceId} actions={data.allowedActions} /> :
+    <p className="note">型号关联已变化，请刷新设备详情。</p>}</Result>
+}
+
 function Facts({ info }: { info: DeviceDetail }) {
   const d = info.device!
   const [history, toggle] = useState(false)
@@ -70,13 +83,15 @@ function Facts({ info }: { info: DeviceDetail }) {
     {d.status === S.RETIRED && <p className="note">退役不可恢复。只能查阅资料或由分组侧移出，不能再次入组。</p>}
     <h3>基本资料</h3>
     <Details rows={[
-      ['设备 ID', d.deviceId], ['设备类型', d.typeName], ['设备厂商', d.manufacturer], ['设备型号', d.model],
+      ['设备 ID', d.deviceId], ['分类来源', d.modelSummary ? '随型号确定' : '直接分类'], ['设备类型', d.effectiveType?.pathNames.join(' / ')], ['设备厂商', d.manufacturer],
+      ['设备型号', modelText(d.modelSummary)], ['目录更新时间', time(d.catalogUpdatedAt)],
       ['出厂序列号', d.serialNumber], ['备注', info.remark], ['登记人', actorName(info.createdBy)], ['登记时间', time(d.createdAt)],
       ['最后修改人', actorName(info.updatedBy)], ['修改时间', time(d.updatedAt)], ['资料版本', String(d.version)],
       ['首次启用', info.firstEnabledAt ? time(info.firstEnabledAt) : '尚未启用'],
     ]} />
+    {d.modelSummary && <><h3>{d.status === S.RETIRED ? '退役时型号 · 当前公共资料' : '型号公共资料'}</h3><Linked row={d} /></>}
     <h3>所属组</h3>
-    <p>{d.groups.map(g => g.name).join('、') || '暂无可见分组'}</p>
+    <p>{d.ungrouped ? '未分组' : d.groups.map(g => g.name).join('、') || '暂无可见分组'}</p>
     {info.retiredAt && <Details rows={[['退役时间', time(info.retiredAt)], ['退役人', actorName(info.retiredBy)],
       ['退役原因', info.retireReason], ['退役时可见组', info.retiredGroups.map(g => g.name).join('、') || '暂无可见分组']]} />}
     {d.allowedActions.includes(grants.history) && <>
@@ -107,8 +122,8 @@ export function Editor({ id }: { id?: string }) {
 function read(detail?: DeviceDetail) {
   const row = detail?.device
   return {
-    name: row?.name ?? '', typeName: row?.typeName ?? '', deviceCode: row?.deviceCode ?? '',
-    manufacturer: row?.manufacturer ?? '', model: row?.model ?? '', serialNumber: row?.serialNumber ?? '', remark: detail?.remark ?? '',
+    name: row?.name ?? '', deviceCode: row?.deviceCode ?? '',
+    manufacturer: row?.manufacturer ?? '', serialNumber: row?.serialNumber ?? '', remark: detail?.remark ?? '',
   }
 }
 function cleaned(input: Record<Field, string>) {
@@ -124,6 +139,11 @@ function EditForm({ original }: { original?: DeviceDetail }) {
   const task = useTask()
   const [base, update] = useState(original)
   const [draft, set] = useState(read(base))
+  const [usingModel, mode] = useState(false)
+  const [choice, choose] = useState<CatalogOption>()
+  const [typeError, warn] = useState(false)
+  const linked = base?.device?.modelSummary || choice?.modelSummary
+  const typeId = choice?.effectiveType?.typeId ?? base?.device?.effectiveType?.typeId
   const [latest, compare] = useState<DeviceDetail>()
   const [preview, show] = useState<Preview>()
   const [receipt, finish] = useState<{ receipt: Receipt; device?: DeviceRow }>()
@@ -135,21 +155,33 @@ function EditForm({ original }: { original?: DeviceDetail }) {
   const codeEditable = !base || (base.device?.status === S.PENDING && !base.firstEnabledAt)
   const normalized = cleaned(draft)
   const previous = read(base)
-  const dirty = fields.some(field => previous[field] !== normalized[field])
+  const dirty = !!choice?.modelSummary || typeId !== base?.device?.effectiveType?.typeId || fields.some(field => previous[field] !== normalized[field])
   const startOver = () => {
-    finish(undefined); show(undefined); set(read()); confirm(false); report({})
+    finish(undefined); show(undefined); set(read()); confirm(false); report({}); mode(false); choose(undefined); warn(false)
   }
   const check = () => {
     const issues = validateInput(draft, codeEditable, !base)
     report(issues)
     const first = fields.find(f => issues[f])
     if (first) { form.current?.querySelector<HTMLInputElement>('[name="' + first + '"]')?.focus(); return }
-    const input = { ...normalized, deviceCode: codeEditable ? normalized.deviceCode || undefined : undefined }
+    if (!typeId) { warn(true); return }
+    const patch: MessageInitShape<typeof DevicePatchSchema> = { changedFields: [] }
+    const { manufacturer, deviceCode, ...ordinary } = normalized
+    if (codeEditable && previous.deviceCode !== deviceCode) { patch.changedFields!.push(F.DEVICE_CODE); patch.deviceCode = deviceCode }
+    const fieldTypes = { name: F.NAME, serialNumber: F.SERIAL_NUMBER, remark: F.REMARK }
+    for (const key of Object.keys(fieldTypes) as (keyof typeof fieldTypes)[]) {
+      if (ordinary[key] !== previous[key]) { patch.changedFields!.push(fieldTypes[key]); patch[key] = ordinary[key] }
+    }
+    if (!linked && typeId !== base?.device?.effectiveType?.typeId) { patch.changedFields!.push(F.DIRECT_TYPE_ID); patch.directTypeId = typeId }
+    if (!linked && previous.manufacturer !== manufacturer) { patch.changedFields!.push(F.DIRECT_MANUFACTURER); patch.directManufacturer = manufacturer }
     void task.run(async signal => {
       try {
         const result = base
-          ? await api(routes.previewDeviceUpdate, { target: target(base.device!), input }, signal)
-          : await api(routes.previewRegistration, { input }, signal)
+          ? await api(routes.previewDeviceUpdate, { target: target(base.device!), input: patch }, signal)
+          : await api(routes.previewRegistration, { input: {
+            ...ordinary, deviceCode: deviceCode || undefined, profile: linked ? { case: 'modelId', value: linked.modelId }
+              : { case: 'direct', value: { typeId, manufacturer: manufacturer || undefined } },
+          } }, signal)
         show(result.preview)
         confirm(false)
       } catch (e) {
@@ -192,7 +224,7 @@ function EditForm({ original }: { original?: DeviceDetail }) {
     return <Sheet title={title} hint="请关闭面板，重新检查当前资格。">{task.feedback}</Sheet>
   }
   const conflict = task.error instanceof ApiFailure && task.error.reason === ErrorReason.VERSION_CONFLICT
-  return <Sheet title={title} hint={base ? '资料版本 ' + base.device?.version + ' · 清空选填项将移除原值。' : '登记后为待启用，默认不加入分组。名称和类型必填。'}
+  return <Sheet title={title} hint={base ? '资料版本 ' + base.device?.version + ' · 清空选填项将移除原值。' : '登记后为待启用，默认不加入分组。选择已有型号，或直接选择类型。'}
     busy={task.pending} dirty={dirty && !task.unknown}>
     <DraftGuard dirty={dirty && !task.unknown} />
     {task.feedback}
@@ -201,7 +233,8 @@ function EditForm({ original }: { original?: DeviceDetail }) {
         <h2>核对资料</h2>
         <p>{preview.summary}</p>
         {base ? <Changes items={preview.changes} /> : <Details rows={fields.map(field =>
-          [labels[field], preview.input?.[field] || (field === 'deviceCode' ? '保存时自动分配' : '未填写')])} />}
+          [labels[field], (field === 'manufacturer' ? preview.manufacturer : preview.input?.[field]) || (field === 'deviceCode' ? '保存时自动分配' : '未填写')])} />}
+        <Details rows={[['设备类型', preview.effectiveType?.pathNames.join(' / ')], ['关联型号', modelText(preview.modelSummary)]]} />
         {preview.duplicate && <div className="note">
           {preview.warnings.map(s => <p key={s}>{s}</p>)}
           {preview.matches.map(item => <p key={item.deviceId}>{item.deviceCode} · {item.name}</p>)}
@@ -214,13 +247,22 @@ function EditForm({ original }: { original?: DeviceDetail }) {
         </FormActions>
       </> : <form ref={form} noValidate autoComplete="off" onSubmit={e => { e.preventDefault(); if (dirty) check() }}>
         <fieldset disabled={task.pending} className="space-y-3">
+          {!base && <div className="device-tools">{[false, true].map(value => <label key={String(value)} className="choice">
+            <input type="radio" name="registration" checked={usingModel === value} onChange={() => { mode(value); choose(undefined); warn(false) }} />
+            {value ? '按型号登记' : '直接选择类型'}</label>)}</div>}
+          {base?.device?.modelSummary ? <p className="note">类型和厂商随型号维护。{modelText(linked)}</p> :
+            <Choices key={String(usingModel)} purpose={base ? 'edit' : 'register'} model={usingModel} items={base ? [base.device!] : []}
+              selected={choice ? { id: optionId(choice), label: optionText(choice) } : base ?
+                { id: base.device!.effectiveType!.typeId, label: base.device!.effectiveType!.pathNames.join(' / ') } : undefined}
+              choose={value => { choose(value); warn(false) }} />}
+          {typeError && <p role="alert" className="text-destructive">{usingModel ? '请选择设备型号' : '请选择设备类型'}</p>}
           {fields.map(key => {
             const code = key === 'deviceCode'
-            const locked = code && !codeEditable
-            const required = key === 'name' || key === 'typeName' || (code && !!base && !locked)
+            const locked = (code && !codeEditable) || (key === 'manufacturer' && !!linked)
+            const required = key === 'name' || (code && !!base && !locked)
             return <div key={key}>
               <label>{labels[key]}{required && '（必填）'}
-                <input name={key} aria-label={labels[key]} value={draft[key]} required={required} readOnly={locked}
+                <input name={key} aria-label={labels[key]} value={key === 'manufacturer' && linked ? linked.manufacturer : draft[key]} required={required} readOnly={locked}
                   placeholder={code && !base ? '留空自动分配' : '最多 ' + limits[key] + ' 个字符'}
                   onChange={e => { set({ ...draft, [key]: e.target.value }); report({ ...errors, [key]: undefined }) }}
                   aria-invalid={!!errors[key]} aria-describedby={errors[key] ? prefix + key : undefined} />
@@ -239,7 +281,7 @@ function EditForm({ original }: { original?: DeviceDetail }) {
         })}>对照最新版本</Button>}
         {latest && <div className="space-y-2"><p className="note">最新资料版本 {String(latest.device!.version)}。下列字段与当前草稿不同，请逐项核对。</p>
           <Details rows={fields.filter(key => read(latest)[key] !== normalized[key]).map(key => [labels[key], fallback(read(latest)[key])])} />
-          <Button onClick={() => { update(latest); compare(undefined); if (latest.firstEnabledAt) set({ ...draft, deviceCode: latest.device!.deviceCode }) }}>
+          <Button onClick={() => { update(latest); compare(undefined); if (latest.device?.modelSummary) choose(undefined); if (latest.firstEnabledAt) set({ ...draft, deviceCode: latest.device!.deviceCode }) }}>
             保留草稿并使用最新版本
           </Button></div>}
         <FormActions><Button type="submit" disabled={!dirty || task.pending || !!latest || conflict}>{task.pending ? '核对中…' : '预检资料'}</Button></FormActions>

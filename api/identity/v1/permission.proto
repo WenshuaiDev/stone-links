@@ -68,6 +68,16 @@ message ContextField {
   string domain = 5;
 }
 
+// scope_code selects a prerequisite when the grant is bound. A purpose
+// instead requires the extra permission only for that runtime operation.
+message ConditionalDependency {
+  string permission_code = 1;
+  string scope_code = 2;
+  string purpose = 3;
+  bool same_grant = 4;
+  string domain = 5;
+}
+
 message Permission {
   string code = 1;
   string module = 2;
@@ -84,4 +94,7 @@ message Permission {
   InspectionMode inspection_mode = 14;
   repeated ContextField context_fields = 15;
   optional string role_permission_id = 16;
+  repeated ConditionalDependency conditional_dependencies = 17;
+  optional string target_domain = 18;
+  optional string group_name = 19;
 }

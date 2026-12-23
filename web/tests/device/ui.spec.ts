@@ -57,7 +57,7 @@ for (const user of ['admin', 'devread', 'devgroups', 'devcreate', 'devfull']) {
         await expect(dialog(page)).toContainText('办理结果')
         await close(page)
       } else if (user === 'devgroups') {
-        await row(page, '野外观测站').getByRole('button', { name: '详情' }).click()
+        await rows(page).filter({ has: page.getByText('野外观测站', { exact: true }) }).getByRole('button', { name: '详情' }).click()
         await expect(dialog(page)).toContainText('无设备查看权限')
         await expect(dialog(page)).not.toContainText('CJ-001')
         await close(page)
@@ -65,7 +65,7 @@ for (const user of ['admin', 'devread', 'devgroups', 'devcreate', 'devfull']) {
         await expect(row(page, 'CJ-001')).toBeVisible()
         if (user === 'devfull') {
           await button(page, '设备分组').click()
-          await expect(row(page, '实验室')).toBeVisible()
+          await expect(rows(page).filter({ has: page.getByText('实验室', { exact: true }) })).toBeVisible()
         } else {
           await expect(button(page, '设备分组')).toHaveCount(0)
           await expect(button(page, '登记设备')).toHaveCount(0)
@@ -95,7 +95,7 @@ test('W02 W03 · 台账断点、录入、修改、首次启用与历史', async 
       await list.evaluate((el, w) => { el.style.width = w + 'px' }, width)
       const mode = width < 640 ? 'cards' : width < 896 ? 'compact' : 'full'
       await expect(list).toHaveAttribute('data-list-mode', mode)
-      await expect(list.getByText('1 号采集器', { exact: true })).toBeVisible()
+      await expect(row(page, 'CJ-001').getByText('1 号采集器', { exact: true })).toBeVisible()
       await expect(list.getByText('CJ-001', { exact: true })).toBeVisible()
       await expect(row(page, 'CJ-001').getByText('待启用', { exact: true })).toBeVisible()
       await fits(page)
@@ -108,7 +108,7 @@ test('W02 W03 · 台账断点、录入、修改、首次启用与历史', async 
   await test.step('登记预览、返回修改、缩放与单次提交', async () => {
     await button(page, '登记设备').click()
     await field(page, '设备名称').fill('长名称'.repeat(32))
-    await field(page, '设备类型').fill('传感器')
+    await field(page, '设备类型').selectOption({ label: '传感器' })
     await field(page, '设备编码').fill(' ui-register ')
     await rotate(page)
     await expect(field(page, '设备名称')).toHaveValue('长名称'.repeat(32))
@@ -132,9 +132,9 @@ test('W02 W03 · 台账断点、录入、修改、首次启用与历史', async 
     await search(page, 'UI-REGISTER')
     await expect(rows(page)).toHaveCount(1)
     await row(page, 'UI-REGISTER').getByRole('button', { name: '编辑' }).click()
-    await field(page, '设备型号').fill('M0001')
+    await field(page, '设备厂商').fill('M0001')
     await rotate(page)
-    await expect(field(page, '设备型号')).toHaveValue('M0001')
+    await expect(field(page, '设备厂商')).toHaveValue('M0001')
     await button(page, '预检资料').click()
     await expect(dialog(page)).toContainText('M0001')
     await button(page, '确认保存').click()

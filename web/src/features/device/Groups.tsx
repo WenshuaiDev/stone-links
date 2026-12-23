@@ -1,3 +1,4 @@
+import { modelText } from './Choices'
 import { useId, useState } from 'react'
 import { FolderPlus } from 'lucide-react'
 import { api, useCan, useListDraft, usePrivateSession } from '@/app/session'
@@ -5,7 +6,7 @@ import { Button } from '@/components/ui'
 import { FormActions, PageHeader, Refresh } from '@/components/layout'
 import { DataList, Empty, FilterBar, RecordActions } from '@/components/list'
 import { ErrorReason } from '@/gen/common/v1/error_pb'
-import type { DeviceStatus, GroupRow, Preview, Receipt } from '@/gen/device/v1/device_pb'
+import type { DeviceStatus, GroupRow, Preview, Receipt } from '@/gen/device/v1/shared_pb'
 import { ApiFailure } from '@/lib/client'
 import { DraftGuard, useFilters } from '@/features/access/Shared'
 import { deviceRoutes as routes } from './api'
@@ -107,6 +108,8 @@ export function GroupDetails({ id }: { id: string }) {
             fields={[
               { key: 'name', label: '设备名称', kind: 'identity', render: d => d.name },
               { key: 'code', label: '设备编码', kind: 'subtitle', render: d => d.deviceCode },
+              { key: 'type', label: '设备类型', render: d => d.effectiveType?.pathNames.join(' / ') },
+              { key: 'model', label: '型号', render: d => modelText(d.modelSummary) },
               { key: 'status', label: '状态', kind: 'status', render: d => <Status value={d.status} /> },
             ]} actions={d => <Button variant="link" onClick={() => open({ kind: 'view', id: d.deviceId })}>设备详情</Button>} />
           <Pager {...filter} total={data.total} change={patch => set({ ...filter, ...patch })} />

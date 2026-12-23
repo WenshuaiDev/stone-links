@@ -94,7 +94,7 @@ test('W06 · 角色维护、普通创建候选、跨页选择及逐动作授权'
   await expect(read.getByRole('button', { name: /^移除 .* · / })).toHaveCount(2)
   await read.getByRole('combobox', { name: '条件 1' }).selectOption('device.item.by_group')
   await expect(read).toContainText('包含今后入组设备')
-  for (const name of ['野外观测站', '实验室']) await read.getByRole('checkbox', { name }).check()
+  for (const name of ['野外观测站', '实验室']) await read.getByRole('checkbox', { name, exact: true }).check()
   await scope(author, 'update', 'by_group', ['野外观测站'])
   await scope(author, 'export', 'by_group', ['实验室'])
   await finish(author, false)
@@ -107,6 +107,9 @@ for (const user of ['devinspect', 'devsimulate']) {
     const calls: string[] = []
     page.on('request', req => calls.push(new URL(req.url()).pathname))
     await identity(page, user, '/system/grants/inspect')
+    const actor = page.getByRole('searchbox', { name: '搜索主体' })
+    await actor.fill('devzhang')
+    await actor.press('Enter')
     await page.getByRole('radio', { name: /devzhang/ }).check()
     if (user === 'devinspect') {
       await expect(page.getByText('device.item.update', { exact: true })).toBeVisible()

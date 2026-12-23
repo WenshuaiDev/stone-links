@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react'
 import type { MessageInitShape } from '@bufbuild/protobuf'
-import { DeviceStatus as S, type DeviceInput, type DeviceLabel, type GroupRow, type DeviceFilterSchema } from '@/gen/device/v1/device_pb'
+import { DeviceStatus as S, type DeviceLabel, type GroupRow, type DeviceFilterSchema } from '@/gen/device/v1/shared_pb'
 
 export const stateNames: Record<S, string> = { [S.PENDING]: '待启用', [S.ENABLED]: '已启用', [S.DISABLED]: '已停用', [S.RETIRED]: '已退役', [S.UNSPECIFIED]: '未知状态' }
 export const states = [S.PENDING, S.ENABLED, S.DISABLED, S.RETIRED] as const
@@ -12,20 +12,23 @@ export const grants = {
   enable: 'device.item.enable', disable: 'device.item.disable', retire: 'device.item.retire', delete: 'device.item.delete',
   history: 'device.item.history', import: 'device.item.import', export: 'device.item.export',
   groups: 'device.group.read', addGroup: 'device.group.create', editGroup: 'device.group.update', removeGroup: 'device.group.delete',
-  member: 'device.membership.manage',
+  member: 'device.membership.manage', types: 'device.type.read', models: 'device.model.read',
+  bind: 'device.item.bind_model', replace: 'device.item.replace_model', unbind: 'device.item.unbind_model',
+  batchBind: 'device.item.batch_bind_model',
 }
 export const stateActions = ['enable', 'disable', 'retire', 'delete'] as const
 export type StateAction = typeof stateActions[number]
 export type BatchAction = keyof typeof actions
-export type Picked = Pick<DeviceLabel, 'deviceId' | 'deviceCode' | 'version' | 'membershipVersion' | 'name'>
-export const target = (d: Picked) => ({ deviceId: d.deviceId, expectedVersion: d.version, expectedMembershipVersion: d.membershipVersion })
+export type Picked = Pick<DeviceLabel, 'deviceId' | 'deviceCode' | 'version' | 'membershipVersion' | 'name' | 'catalogStamp'>
+export const target = (d: Picked) => ({ deviceId: d.deviceId, expectedVersion: d.version, expectedMembershipVersion: d.membershipVersion, catalogStamp: d.catalogStamp })
 export type Filter = MessageInitShape<typeof DeviceFilterSchema>
 
 export const operationTypes = {
-  item: '设备登记、编辑或状态变更', creation: '创建分组', group: '修改或删除分组', member: '成员调整', import: '导入', export: '导出',
+  item: '设备登记、编辑、型号关联或状态变更', type: '设备类型', model: '设备型号', material: '技术资料', binding: '批量补关联', creation: '创建分组', group: '修改或删除分组', member: '成员调整', import: '导入', export: '导出',
 }
 export type Check = { type: keyof typeof operationTypes; id: string; batchId?: string }
 export type Dialog =
+  | { kind: 'link'; mode: 'bind' | 'replace' | 'unbind' | 'batch'; items: Picked[]; oldModelId?: string }
   | { kind: 'view'; id: string }
   | { kind: 'edit'; id?: string }
   | { kind: 'group'; id: string }
@@ -45,23 +48,23 @@ export const Workspace = createContext<{
 export const useWorkspace = () => useContext(Workspace)!
 
 export const labels = {
-  deviceCode: '设备编码', name: '设备名称', typeName: '设备类型', manufacturer: '设备厂商', model: '设备型号',
+  deviceCode: '设备编码', name: '设备名称', manufacturer: '设备厂商',
   serialNumber: '出厂序列号', remark: '备注',
 }
 export type Field = keyof typeof labels
 export const fields = Object.keys(labels) as Field[]
-export const limits: Record<Field, number> = { deviceCode: 64, name: 100, typeName: 64, manufacturer: 128, model: 100, serialNumber: 128, remark: 500 }
+export const limits: Record<Field, number> = { deviceCode: 64, name: 100, manufacturer: 128, serialNumber: 128, remark: 500 }
 export function validate(value: string, max: number, required = false) {
   if (required && !value.trim()) return '请填写此项'
   if (/[\p{Cc}\p{Cs}\p{Zl}\p{Zp}]/u.test(value)) return '请使用单行纯文本，不能包含控制字符'
   if ([...value.trim()].length > max) return '不能超过 ' + max + ' 个字符'
 }
-export function validateInput(input: Partial<DeviceInput>, editableCode: boolean, registering: boolean) {
+export function validateInput(input: Partial<Record<Field, string>>, editableCode: boolean, registering: boolean) {
   const errors: Partial<Record<Field, string>> = {}
   for (const field of fields) {
     if (!editableCode && field === 'deviceCode') continue
     const text = input[field] ?? ''
-    const required = field === 'name' || field === 'typeName' || (!registering && field === 'deviceCode')
+    const required = field === 'name' || (!registering && field === 'deviceCode')
     const message = validate(text, limits[field], required)
     if (message) errors[field] = message
     else if (field === 'deviceCode' && text.trim() && !/^[a-zA-Z0-9][a-zA-Z0-9._-]*$/.test(text.trim())) {

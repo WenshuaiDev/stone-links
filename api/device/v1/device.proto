@@ -2,217 +2,13 @@ syntax = "proto3";
 
 package device.v1;
 
+import "device/v1/shared.proto";
+import "device/v1/catalog.proto";
+import "device/v1/material.proto";
 import "google/api/annotations.proto";
 import "google/protobuf/timestamp.proto";
 
 option go_package = "stone-links/server/gen/device/v1;devicev1";
-
-enum DeviceStatus {
-  DEVICE_STATUS_UNSPECIFIED = 0;
-  DEVICE_STATUS_PENDING = 1;
-  DEVICE_STATUS_ENABLED = 2;
-  DEVICE_STATUS_DISABLED = 3;
-  DEVICE_STATUS_RETIRED = 4;
-}
-
-message DeviceInput {
-  optional string device_code = 1;
-  string name = 2;
-  string type_name = 3;
-  optional string manufacturer = 4;
-  optional string model = 5;
-  optional string serial_number = 6;
-  optional string remark = 7;
-}
-
-message DeviceFilter {
-  optional string keyword = 1;
-  repeated DeviceStatus statuses = 2;
-  repeated string type_names = 3;
-  repeated string manufacturers = 4;
-  repeated string models = 5;
-  repeated string group_ids = 6;
-  optional bool ungrouped = 7;
-  optional google.protobuf.Timestamp created_from = 8;
-  optional google.protobuf.Timestamp created_until = 9;
-  optional string sort_by = 10;
-  optional bool descending = 11;
-}
-message GroupLabel {
-  string group_id = 1;
-  string name = 2;
-}
-message Actor {
-  string id = 1;
-  string display_name = 2;
-}
-message DeviceRow {
-  string device_id = 1;
-  string device_code = 2;
-  string name = 3;
-  string type_name = 4;
-  string manufacturer = 5;
-  string model = 6;
-  string serial_number = 7;
-  DeviceStatus status = 8;
-  repeated GroupLabel groups = 9;
-  int64 version = 10;
-  int64 membership_version = 11;
-  google.protobuf.Timestamp created_at = 12;
-  google.protobuf.Timestamp updated_at = 13;
-  repeated string allowed_actions = 14;
-}
-message DeviceDetail {
-  DeviceRow device = 1;
-  string remark = 2;
-  Actor created_by = 3;
-  Actor updated_by = 4;
-  optional google.protobuf.Timestamp first_enabled_at = 5;
-  optional google.protobuf.Timestamp retired_at = 6;
-  optional Actor retired_by = 7;
-  optional string retire_reason = 8;
-  repeated GroupLabel retired_groups = 9;
-}
-message GroupRow {
-  string group_id = 1;
-  string name = 2;
-  string description = 3;
-  int64 version = 4;
-  int64 member_revision = 5;
-  optional int64 visible_count = 6;
-  google.protobuf.Timestamp created_at = 7;
-  google.protobuf.Timestamp updated_at = 8;
-  repeated string allowed_actions = 9;
-}
-message Target {
-  string device_id = 1;
-  int64 expected_version = 2;
-  int64 expected_membership_version = 3;
-}
-message Difference {
-  string field = 1;
-  string before = 2;
-  string after = 3;
-}
-message Event {
-  string event_id = 1;
-  string event_type = 2;
-  google.protobuf.Timestamp occurred_at = 3;
-  Actor actor = 4;
-  string source = 5;
-  string reason = 6;
-  repeated Difference changes = 7;
-  optional GroupLabel group = 8;
-  string request_id = 9;
-  optional string batch_id = 10;
-  string operation_id = 11;
-  int64 version = 12;
-  optional string item_id = 13;
-}
-message Receipt {
-  string operation_id = 1;
-  string outcome = 2;
-  string request_id = 3;
-  optional string target_id = 4;
-  optional int64 version = 5;
-  optional string batch_id = 6;
-  optional string reason_code = 7;
-  optional string client_request_id = 8;
-}
-message Counts {
-  int32 total = 1;
-  int32 ready = 2;
-  int32 duplicate = 3;
-  int32 success = 4;
-  int32 failed = 5;
-  int32 skipped = 6;
-  int32 unknown = 7;
-  int32 pending = 8;
-  int32 processing = 9;
-}
-message ItemResult {
-  string item_id = 1;
-  int32 position = 2;
-  optional int32 row_number = 3;
-  optional string device_id = 4;
-  optional string device_code = 5;
-  string result = 6;
-  optional string reason_code = 7;
-  optional string field = 8;
-  optional string message = 9;
-  optional string request_id = 10;
-  optional int64 version = 11;
-  optional int64 membership_version = 12;
-  optional DeviceStatus status = 13;
-  optional DeviceInput input = 14;
-  repeated int32 matching_rows = 15;
-  repeated DeviceLabel matches = 16;
-  repeated string affected_actions = 17;
-  optional string name = 18;
-  // The fields above describe the original result. Only a currently
-  // readable device can be selected for a subsequent operation.
-  optional DeviceLabel current = 19;
-}
-message DeviceLabel {
-  string device_id = 1;
-  string device_code = 2;
-  string name = 3;
-  int64 version = 4;
-  int64 membership_version = 5;
-}
-message Preview {
-  string preview_token = 1;
-  google.protobuf.Timestamp expires_at = 2;
-  string summary = 3;
-  repeated ItemResult items = 4;
-  repeated string warnings = 5;
-  optional DeviceInput input = 6;
-  repeated Difference changes = 7;
-  bool duplicate = 8;
-  repeated DeviceLabel matches = 9;
-  repeated string affected_actions = 10;
-}
-message BatchPreview {
-  string batch_id = 1;
-  string preview_token = 2;
-  google.protobuf.Timestamp expires_at = 3;
-  Counts counts = 4;
-  repeated ItemResult items = 5;
-  string summary = 6;
-  repeated string warnings = 7;
-  optional GroupLabel group = 8;
-  optional bool joining = 9;
-}
-message BatchResult {
-  string batch_id = 1;
-  string operation_id = 2;
-  string status = 3;
-  Counts counts = 4;
-  repeated ItemResult items = 5;
-  optional string continuation = 6;
-  int32 page = 7;
-  int32 page_size = 8;
-  optional string message = 9;
-  string action = 10;
-}
-message Workbook {
-  string file_name = 1;
-  string media_type = 2;
-  string content_base64 = 3;
-}
-message Selection {
-  repeated string device_ids = 1;
-}
-message ExportJob {
-  string export_id = 1;
-  string operation_id = 2;
-  string status = 3;
-  int32 progress = 4;
-  int32 row_count = 5;
-  int32 parts = 6;
-  google.protobuf.Timestamp expires_at = 7;
-  optional string reason_code = 8;
-}
 
 service DeviceService {
   // D01 P01
@@ -447,6 +243,302 @@ service DeviceService {
   rpc GetGroupCreation(GetGroupCreationRequest) returns (GetGroupCreationResponse) {
     option (google.api.http) = {get: "/api/device/v1/groups/creation"};
   }
+  // N01 P16
+  rpc ListDeviceTypes(ListDeviceTypesRequest) returns (ListDeviceTypesResponse) {
+    option (google.api.http) = {post: "/api/device/v1/types/list" body: "*"};
+  }
+  // N02 P16
+  rpc GetDeviceType(GetDeviceTypeRequest) returns (GetDeviceTypeResponse) {
+    option (google.api.http) = {get: "/api/device/v1/types/detail"};
+  }
+  // N03 P16
+  rpc ListTypeEvents(ListTypeEventsRequest) returns (ListTypeEventsResponse) {
+    option (google.api.http) = {get: "/api/device/v1/types/history"};
+  }
+  // N04 P17
+  rpc CreateDeviceType(CreateDeviceTypeRequest) returns (CreateDeviceTypeResponse) {
+    option (google.api.http) = {post: "/api/device/v1/types/create" body: "*"};
+  }
+  // N05 P18
+  rpc PreviewTypeUpdate(PreviewTypeUpdateRequest) returns (PreviewTypeUpdateResponse) {
+    option (google.api.http) = {post: "/api/device/v1/types/update-preview" body: "*"};
+  }
+  // N06 P18
+  rpc UpdateDeviceType(UpdateDeviceTypeRequest) returns (UpdateDeviceTypeResponse) {
+    option (google.api.http) = {post: "/api/device/v1/types/update" body: "*"};
+  }
+  // N07 P19
+  rpc PreviewTypeMove(PreviewTypeMoveRequest) returns (PreviewTypeMoveResponse) {
+    option (google.api.http) = {post: "/api/device/v1/types/move-preview" body: "*"};
+  }
+  // N08 P19
+  rpc MoveDeviceType(MoveDeviceTypeRequest) returns (MoveDeviceTypeResponse) {
+    option (google.api.http) = {post: "/api/device/v1/types/move" body: "*"};
+  }
+  // N09 P20
+  rpc PreviewTypeEnable(PreviewTypeEnableRequest) returns (PreviewTypeEnableResponse) {
+    option (google.api.http) = {post: "/api/device/v1/types/enable-preview" body: "*"};
+  }
+  // N10 P20
+  rpc EnableDeviceType(EnableDeviceTypeRequest) returns (EnableDeviceTypeResponse) {
+    option (google.api.http) = {post: "/api/device/v1/types/enable" body: "*"};
+  }
+  // N11 P21
+  rpc PreviewTypeDisable(PreviewTypeDisableRequest) returns (PreviewTypeDisableResponse) {
+    option (google.api.http) = {post: "/api/device/v1/types/disable-preview" body: "*"};
+  }
+  // N12 P21
+  rpc DisableDeviceType(DisableDeviceTypeRequest) returns (DisableDeviceTypeResponse) {
+    option (google.api.http) = {post: "/api/device/v1/types/disable" body: "*"};
+  }
+  // N13 P22
+  rpc PreviewTypeDeletion(PreviewTypeDeletionRequest) returns (PreviewTypeDeletionResponse) {
+    option (google.api.http) = {post: "/api/device/v1/types/delete-preview" body: "*"};
+  }
+  // N14 P22
+  rpc DeleteDeviceType(DeleteDeviceTypeRequest) returns (DeleteDeviceTypeResponse) {
+    option (google.api.http) = {post: "/api/device/v1/types/delete" body: "*"};
+  }
+  // N15 P23
+  rpc BeginTypeSplit(BeginTypeSplitRequest) returns (BeginTypeSplitResponse) {
+    option (google.api.http) = {post: "/api/device/v1/types/split-begin" body: "*"};
+  }
+  // N16 P23
+  rpc PutTypeSplitPart(PutTypeSplitPartRequest) returns (PutTypeSplitPartResponse) {
+    option (google.api.http) = {post: "/api/device/v1/types/split-part" body: "*"};
+  }
+  // N17 P23
+  rpc PreviewTypeSplit(PreviewTypeSplitRequest) returns (PreviewTypeSplitResponse) {
+    option (google.api.http) = {post: "/api/device/v1/types/split-preview" body: "*"};
+  }
+  // N18 P23
+  rpc SplitDeviceType(SplitDeviceTypeRequest) returns (SplitDeviceTypeResponse) {
+    option (google.api.http) = {post: "/api/device/v1/types/split" body: "*"};
+  }
+  // N19 P16
+  rpc GetTypeOperation(GetTypeOperationRequest) returns (GetTypeOperationResponse) {
+    option (google.api.http) = {get: "/api/device/v1/types/operation"};
+  }
+  // N20 P24
+  rpc ListDeviceModels(ListDeviceModelsRequest) returns (ListDeviceModelsResponse) {
+    option (google.api.http) = {post: "/api/device/v1/models/list" body: "*"};
+  }
+  // N21 P24
+  rpc GetDeviceModel(GetDeviceModelRequest) returns (GetDeviceModelResponse) {
+    option (google.api.http) = {get: "/api/device/v1/models/detail"};
+  }
+  // N22 P25
+  rpc PreviewModelCreation(PreviewModelCreationRequest) returns (PreviewModelCreationResponse) {
+    option (google.api.http) = {post: "/api/device/v1/models/create-preview" body: "*"};
+  }
+  // N23 P25
+  rpc CreateDeviceModel(CreateDeviceModelRequest) returns (CreateDeviceModelResponse) {
+    option (google.api.http) = {post: "/api/device/v1/models/create" body: "*"};
+  }
+  // N24 P26
+  rpc PreviewModelUpdate(PreviewModelUpdateRequest) returns (PreviewModelUpdateResponse) {
+    option (google.api.http) = {post: "/api/device/v1/models/update-preview" body: "*"};
+  }
+  // N25 P26
+  rpc UpdateDeviceModel(UpdateDeviceModelRequest) returns (UpdateDeviceModelResponse) {
+    option (google.api.http) = {post: "/api/device/v1/models/update" body: "*"};
+  }
+  // N26 P27
+  rpc PreviewModelCorrection(PreviewModelCorrectionRequest) returns (PreviewModelCorrectionResponse) {
+    option (google.api.http) = {post: "/api/device/v1/models/correct-preview" body: "*"};
+  }
+  // N27 P27
+  rpc CorrectModelIdentity(CorrectModelIdentityRequest) returns (CorrectModelIdentityResponse) {
+    option (google.api.http) = {post: "/api/device/v1/models/correct" body: "*"};
+  }
+  // N28 P28
+  rpc PreviewModelEnable(PreviewModelEnableRequest) returns (PreviewModelEnableResponse) {
+    option (google.api.http) = {post: "/api/device/v1/models/enable-preview" body: "*"};
+  }
+  // N29 P28
+  rpc EnableDeviceModels(EnableDeviceModelsRequest) returns (EnableDeviceModelsResponse) {
+    option (google.api.http) = {post: "/api/device/v1/models/enable" body: "*"};
+  }
+  // N30 P29
+  rpc PreviewModelDisable(PreviewModelDisableRequest) returns (PreviewModelDisableResponse) {
+    option (google.api.http) = {post: "/api/device/v1/models/disable-preview" body: "*"};
+  }
+  // N31 P29
+  rpc DisableDeviceModels(DisableDeviceModelsRequest) returns (DisableDeviceModelsResponse) {
+    option (google.api.http) = {post: "/api/device/v1/models/disable" body: "*"};
+  }
+  // N32 P30
+  rpc PreviewModelDeletion(PreviewModelDeletionRequest) returns (PreviewModelDeletionResponse) {
+    option (google.api.http) = {post: "/api/device/v1/models/delete-preview" body: "*"};
+  }
+  // N33 P30
+  rpc DeleteDeviceModel(DeleteDeviceModelRequest) returns (DeleteDeviceModelResponse) {
+    option (google.api.http) = {post: "/api/device/v1/models/delete" body: "*"};
+  }
+  // N34 P31
+  rpc PreviewModelClassification(PreviewModelClassificationRequest) returns (PreviewModelClassificationResponse) {
+    option (google.api.http) = {post: "/api/device/v1/models/classify-preview" body: "*"};
+  }
+  // N35 P31
+  rpc ClassifyDeviceModels(ClassifyDeviceModelsRequest) returns (ClassifyDeviceModelsResponse) {
+    option (google.api.http) = {post: "/api/device/v1/models/classify" body: "*"};
+  }
+  // N36 P32
+  rpc ListModelEvents(ListModelEventsRequest) returns (ListModelEventsResponse) {
+    option (google.api.http) = {get: "/api/device/v1/models/history"};
+  }
+  // N37 P24
+  rpc GetModelOperation(GetModelOperationRequest) returns (GetModelOperationResponse) {
+    option (google.api.http) = {get: "/api/device/v1/models/operation"};
+  }
+  // N38 P01
+  rpc GetLinkedModel(GetLinkedModelRequest) returns (GetLinkedModelResponse) {
+    option (google.api.http) = {get: "/api/device/v1/items/linked-model"};
+  }
+  // N39 P01
+  rpc ListVisibleCatalogFilters(ListVisibleCatalogFiltersRequest) returns (ListVisibleCatalogFiltersResponse) {
+    option (google.api.http) = {post: "/api/device/v1/items/catalog-filters" body: "*"};
+  }
+  // N40 P02
+  rpc ListRegistrationOptions(ListRegistrationOptionsRequest) returns (ListRegistrationOptionsResponse) {
+    option (google.api.http) = {post: "/api/device/v1/choices/create" body: "*"};
+  }
+  // N41 P03
+  rpc ListDirectTypeOptions(ListDirectTypeOptionsRequest) returns (ListDirectTypeOptionsResponse) {
+    option (google.api.http) = {post: "/api/device/v1/choices/edit" body: "*"};
+  }
+  // N42 P33
+  rpc ListModelBindingOptions(ListModelBindingOptionsRequest) returns (ListModelBindingOptionsResponse) {
+    option (google.api.http) = {post: "/api/device/v1/choices/bind" body: "*"};
+  }
+  // N43 P34
+  rpc ListModelReplacementOptions(ListModelReplacementOptionsRequest) returns (ListModelReplacementOptionsResponse) {
+    option (google.api.http) = {post: "/api/device/v1/choices/replace" body: "*"};
+  }
+  // N44 P36
+  rpc ListBatchBindingOptions(ListBatchBindingOptionsRequest) returns (ListBatchBindingOptionsResponse) {
+    option (google.api.http) = {post: "/api/device/v1/choices/batch" body: "*"};
+  }
+  // N45 P33
+  rpc PreviewModelBinding(PreviewModelBindingRequest) returns (PreviewModelBindingResponse) {
+    option (google.api.http) = {post: "/api/device/v1/links/bind-preview" body: "*"};
+  }
+  // N46 P33
+  rpc BindDeviceModel(BindDeviceModelRequest) returns (BindDeviceModelResponse) {
+    option (google.api.http) = {post: "/api/device/v1/links/bind" body: "*"};
+  }
+  // N47 P34
+  rpc PreviewModelReplacement(PreviewModelReplacementRequest) returns (PreviewModelReplacementResponse) {
+    option (google.api.http) = {post: "/api/device/v1/links/replace-preview" body: "*"};
+  }
+  // N48 P34
+  rpc ReplaceDeviceModel(ReplaceDeviceModelRequest) returns (ReplaceDeviceModelResponse) {
+    option (google.api.http) = {post: "/api/device/v1/links/replace" body: "*"};
+  }
+  // N49 P35
+  rpc PreviewModelDetachment(PreviewModelDetachmentRequest) returns (PreviewModelDetachmentResponse) {
+    option (google.api.http) = {post: "/api/device/v1/links/unbind-preview" body: "*"};
+  }
+  // N50 P35
+  rpc UnbindDeviceModel(UnbindDeviceModelRequest) returns (UnbindDeviceModelResponse) {
+    option (google.api.http) = {post: "/api/device/v1/links/unbind" body: "*"};
+  }
+  // N51 P36
+  rpc PreviewBatchModelBinding(PreviewBatchModelBindingRequest) returns (PreviewBatchModelBindingResponse) {
+    option (google.api.http) = {post: "/api/device/v1/links/batch-preview" body: "*"};
+  }
+  // N52 P36
+  rpc BatchBindDeviceModel(BatchBindDeviceModelRequest) returns (BatchBindDeviceModelResponse) {
+    option (google.api.http) = {post: "/api/device/v1/links/batch" body: "*"};
+  }
+  // N53 P01
+  rpc GetBindingResult(GetBindingResultRequest) returns (GetBindingResultResponse) {
+    option (google.api.http) = {get: "/api/device/v1/links/result"};
+  }
+  // N54 P37
+  rpc ListPreviewMaterials(ListPreviewMaterialsRequest) returns (ListPreviewMaterialsResponse) {
+    option (google.api.http) = {post: "/api/device/v1/materials/preview-list" body: "*"};
+  }
+  // N55 P38
+  rpc ListDownloadMaterials(ListDownloadMaterialsRequest) returns (ListDownloadMaterialsResponse) {
+    option (google.api.http) = {post: "/api/device/v1/materials/download-list" body: "*"};
+  }
+  // N56 P39
+  rpc ListVersionedMaterials(ListVersionedMaterialsRequest) returns (ListVersionedMaterialsResponse) {
+    option (google.api.http) = {post: "/api/device/v1/materials/history-list" body: "*"};
+  }
+  // N57 P39
+  rpc ListMaterialVersions(ListMaterialVersionsRequest) returns (ListMaterialVersionsResponse) {
+    option (google.api.http) = {post: "/api/device/v1/materials/versions" body: "*"};
+  }
+  // N58 P37
+  rpc StartMaterialPreview(StartMaterialPreviewRequest) returns (StartMaterialPreviewResponse) {
+    option (google.api.http) = {post: "/api/device/v1/materials/preview-start" body: "*"};
+  }
+  // N59 P37
+  rpc ReadMaterialPreview(ReadMaterialPreviewRequest) returns (ReadMaterialPreviewResponse) {
+    option (google.api.http) = {post: "/api/device/v1/materials/preview-part" body: "*"};
+  }
+  // N60 P38
+  rpc StartMaterialDownload(StartMaterialDownloadRequest) returns (StartMaterialDownloadResponse) {
+    option (google.api.http) = {post: "/api/device/v1/materials/download-start" body: "*"};
+  }
+  // N61 P38
+  rpc ReadMaterialPart(ReadMaterialPartRequest) returns (ReadMaterialPartResponse) {
+    option (google.api.http) = {post: "/api/device/v1/materials/download-part" body: "*"};
+  }
+  // N62 P40
+  rpc ListManagedMaterials(ListManagedMaterialsRequest) returns (ListManagedMaterialsResponse) {
+    option (google.api.http) = {post: "/api/device/v1/materials/manage-list" body: "*"};
+  }
+  // N63 P40
+  rpc BeginMaterialUpload(BeginMaterialUploadRequest) returns (BeginMaterialUploadResponse) {
+    option (google.api.http) = {post: "/api/device/v1/materials/upload-begin" body: "*"};
+  }
+  // N64 P40
+  rpc PutMaterialPart(PutMaterialPartRequest) returns (PutMaterialPartResponse) {
+    option (google.api.http) = {post: "/api/device/v1/materials/upload-part" body: "*"};
+  }
+  // N65 P40
+  rpc PrepareMaterialUpload(PrepareMaterialUploadRequest) returns (PrepareMaterialUploadResponse) {
+    option (google.api.http) = {post: "/api/device/v1/materials/upload-prepare" body: "*"};
+  }
+  // N66 P40
+  rpc GetMaterialUpload(GetMaterialUploadRequest) returns (GetMaterialUploadResponse) {
+    option (google.api.http) = {get: "/api/device/v1/materials/upload-status"};
+  }
+  // N67 P40
+  rpc CancelMaterialUpload(CancelMaterialUploadRequest) returns (CancelMaterialUploadResponse) {
+    option (google.api.http) = {post: "/api/device/v1/materials/upload-cancel" body: "*"};
+  }
+  // N68 P40
+  rpc PreviewMaterialChange(PreviewMaterialChangeRequest) returns (PreviewMaterialChangeResponse) {
+    option (google.api.http) = {post: "/api/device/v1/materials/save-preview" body: "*"};
+  }
+  // N69 P40
+  rpc SaveModelMaterial(SaveModelMaterialRequest) returns (SaveModelMaterialResponse) {
+    option (google.api.http) = {post: "/api/device/v1/materials/save" body: "*"};
+  }
+  // N70 P40
+  rpc SetModelCover(SetModelCoverRequest) returns (SetModelCoverResponse) {
+    option (google.api.http) = {post: "/api/device/v1/materials/cover" body: "*"};
+  }
+  // N71 P41
+  rpc ListDeletableMaterials(ListDeletableMaterialsRequest) returns (ListDeletableMaterialsResponse) {
+    option (google.api.http) = {post: "/api/device/v1/materials/delete-list" body: "*"};
+  }
+  // N72 P41
+  rpc PreviewMaterialDeletion(PreviewMaterialDeletionRequest) returns (PreviewMaterialDeletionResponse) {
+    option (google.api.http) = {post: "/api/device/v1/materials/delete-preview" body: "*"};
+  }
+  // N73 P41
+  rpc DeleteModelMaterial(DeleteModelMaterialRequest) returns (DeleteModelMaterialResponse) {
+    option (google.api.http) = {post: "/api/device/v1/materials/delete" body: "*"};
+  }
+  // N74 P24
+  rpc GetMaterialOperation(GetMaterialOperationRequest) returns (GetMaterialOperationResponse) {
+    option (google.api.http) = {get: "/api/device/v1/materials/operation"};
+  }
 }
 
 message ListDevicesRequest {
@@ -454,7 +546,14 @@ message ListDevicesRequest {
   optional int32 page = 2;
   optional int32 page_size = 3;
 }
+message DeviceDistribution {
+  int64 pending = 1;
+  int64 enabled = 2;
+  int64 disabled = 3;
+  int64 retired = 4;
+}
 message ListDevicesResponse {
+  DeviceDistribution distribution = 5;
   repeated DeviceRow items = 1;
   int64 total = 2;
   int32 page = 3;
@@ -502,7 +601,7 @@ message RegisterDeviceResponse {
 
 message PreviewDeviceUpdateRequest {
   Target target = 1;
-  DeviceInput input = 2;
+  DevicePatch input = 2;
 }
 message PreviewDeviceUpdateResponse {
   Preview preview = 1;
@@ -837,3 +936,182 @@ message GetGroupCreationRequest {
 message GetGroupCreationResponse {
   Receipt receipt = 1;
 }
+
+message GetLinkedModelRequest { string device_id = 1; }
+message GetLinkedModelResponse {
+  ModelSummary model_summary = 1;
+  EffectiveType effective_type = 2;
+  repeated string allowed_actions = 3;
+  string device_id = 4;
+}
+message CatalogOption {
+  EffectiveType effective_type = 1;
+  optional ModelSummary model_summary = 2;
+  optional TypeTarget type_target = 3;
+  optional ModelTarget model_target = 4;
+}
+enum ChoiceKind {
+  CHOICE_KIND_UNSPECIFIED = 0;
+  CHOICE_KIND_TYPE = 1;
+  CHOICE_KIND_MODEL = 2;
+}
+message ListVisibleCatalogFiltersRequest {
+  optional string keyword = 1;
+  optional string path_query = 2;
+  optional int32 page = 3;
+  optional int32 page_size = 4;
+  optional string parent_id = 5;
+  // Only direct children of the parent (roots if absent), from authorized candidate paths.
+  optional bool browse_children = 7;
+  ChoiceKind kind = 6;
+}
+message ListVisibleCatalogFiltersResponse {
+  repeated CatalogOption items = 1;
+  int64 total = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+}
+message ListRegistrationOptionsRequest {
+  optional string keyword = 1;
+  optional string path_query = 2;
+  optional int32 page = 3;
+  optional int32 page_size = 4;
+  optional string parent_id = 5;
+  // Only direct children of the parent (roots if absent), from authorized candidate paths.
+  optional bool browse_children = 7;
+  ChoiceKind kind = 6;
+}
+message ListRegistrationOptionsResponse {
+  repeated CatalogOption items = 1;
+  int64 total = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+}
+message ListDirectTypeOptionsRequest {
+  optional string keyword = 1;
+  optional string path_query = 2;
+  optional int32 page = 3;
+  optional int32 page_size = 4;
+  optional string parent_id = 5;
+  // Only direct children of the parent (roots if absent), from authorized candidate paths.
+  optional bool browse_children = 7;
+  Target target = 6;
+}
+message ListDirectTypeOptionsResponse {
+  repeated CatalogOption items = 1;
+  int64 total = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+}
+message ListModelBindingOptionsRequest {
+  optional string keyword = 1;
+  optional string path_query = 2;
+  optional int32 page = 3;
+  optional int32 page_size = 4;
+  optional string parent_id = 5;
+  // Only direct children of the parent (roots if absent), from authorized candidate paths.
+  optional bool browse_children = 7;
+  Target target = 6;
+}
+message ListModelBindingOptionsResponse {
+  repeated CatalogOption items = 1;
+  int64 total = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+}
+message ListModelReplacementOptionsRequest {
+  optional string keyword = 1;
+  optional string path_query = 2;
+  optional int32 page = 3;
+  optional int32 page_size = 4;
+  optional string parent_id = 5;
+  // Only direct children of the parent (roots if absent), from authorized candidate paths.
+  optional bool browse_children = 7;
+  Target target = 6;
+}
+message ListModelReplacementOptionsResponse {
+  repeated CatalogOption items = 1;
+  int64 total = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+}
+message ListBatchBindingOptionsRequest {
+  optional string keyword = 1;
+  optional string path_query = 2;
+  optional int32 page = 3;
+  optional int32 page_size = 4;
+  optional string parent_id = 5;
+  // Only direct children of the parent (roots if absent), from authorized candidate paths.
+  optional bool browse_children = 7;
+  repeated Target items = 6;
+}
+message ListBatchBindingOptionsResponse {
+  repeated CatalogOption items = 1;
+  int64 total = 2;
+  int32 page = 3;
+  int32 page_size = 4;
+}
+message PreviewModelBindingRequest {
+  Target target = 1;
+  ModelTarget model = 2;
+}
+message PreviewModelBindingResponse { Preview preview = 1; }
+message BindDeviceModelRequest {
+  string operation_id = 1;
+  string preview_token = 2;
+  optional bool confirm_difference = 3;
+  optional bool confirm_duplicate = 4;
+}
+message BindDeviceModelResponse { Receipt receipt = 1; optional DeviceRow device = 2; }
+message PreviewModelReplacementRequest {
+  Target target = 1;
+  ModelTarget model = 2;
+  string old_model_id = 3;
+  string reason = 4;
+}
+message PreviewModelReplacementResponse { Preview preview = 1; }
+message ReplaceDeviceModelRequest {
+  string operation_id = 1;
+  string preview_token = 2;
+  optional bool confirm_difference = 3;
+  optional bool confirm_duplicate = 4;
+}
+message ReplaceDeviceModelResponse { Receipt receipt = 1; optional DeviceRow device = 2; }
+message PreviewModelDetachmentRequest {
+  Target target = 1;
+  string old_model_id = 3;
+  string reason = 4;
+}
+message PreviewModelDetachmentResponse { Preview preview = 1; }
+message UnbindDeviceModelRequest {
+  string operation_id = 1;
+  string preview_token = 2;
+}
+message UnbindDeviceModelResponse { Receipt receipt = 1; optional DeviceRow device = 2; }
+
+message PreviewBatchModelBindingRequest {
+  repeated Target items = 1;
+  ModelTarget model = 2;
+}
+message PreviewBatchModelBindingResponse { BatchPreview preview = 1; }
+message BindingDecision {
+  string item_id = 1;
+  bool confirm_difference = 2;
+  bool confirm_duplicate = 3;
+}
+message BatchBindDeviceModelRequest {
+  string operation_id = 1;
+  string batch_id = 2;
+  optional string preview_token = 3;
+  optional string continuation = 4;
+  repeated BindingDecision confirmations = 5;
+}
+message BatchBindDeviceModelResponse { BatchResult batch = 1; }
+message GetBindingResultRequest {
+  string operation_id = 1;
+  string batch_id = 2;
+  optional string result = 3;
+  optional int32 page = 4;
+  optional int32 page_size = 5;
+}
+message GetBindingResultResponse { BatchResult batch = 1; }

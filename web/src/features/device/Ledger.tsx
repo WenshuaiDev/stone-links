@@ -5,23 +5,28 @@ import { Button, Panel } from '@/components/ui'
 import { FormActions, PageHeader, Refresh } from '@/components/layout'
 import { DataList, Empty, FilterBar, RecordActions, SelectionBar } from '@/components/list'
 import { useFilters } from '@/features/access/Shared'
-import { DeviceStatus as S, type DeviceRow, type GroupLabel } from '@/gen/device/v1/device_pb'
+import { AssociationState, DeviceStatus as S, type DeviceRow, type GroupLabel } from '@/gen/device/v1/shared_pb'
 import { deviceRoutes as routes } from './api'
+import { Choices, modelText, optionId, optionText } from './Choices'
 import { actions, grants, stateActions, stateNames, states, useWorkspace, validate, type Filter, type Picked } from './model'
 import { fallback, firstPage, instant, Pager, Result, Status, time, useRead } from './shared'
 
 const sorts = { createdAt: '创建时间', updatedAt: '更新时间', name: '名称', deviceCode: '编码', status: '状态' }
-const values = { typeNames: '设备类型', manufacturers: '厂商', models: '型号' }
 const empty = {
-  keyword: '', statuses: [] as S[], typeNames: '', manufacturers: '', models: '', groups: [] as string[],
+  keyword: '', statuses: [] as S[], typeIds: [] as string[], manufacturers: '', modelIds: [] as string[],
+  includeDescendants: true, associationState: AssociationState.UNSPECIFIED as AssociationState, modelCode: '', pathQuery: '', groups: [] as string[],
   ungrouped: false, createdFrom: '', createdUntil: '', sortBy: 'createdAt', descending: true,
 }
 type Criteria = typeof empty
-const split = (v: string) => [...new Set(v.split(/[,，]/).map(part => part.trim()).filter(Boolean))]
+export function catalogFilter({ manufacturers, ...filter }: { typeIds?: string[]; modelIds?: string[]; includeDescendants?: boolean; manufacturers?: string[] }) {
+  return { ...firstPage, filter: { ...empty, ...filter, manufacturers: manufacturers?.join('\n') ?? '' } }
+}
+const makers = (v: string) => [...new Set(v.split('\n').map(part => part.trim()).filter(Boolean))]
 function filter(v: Criteria): Filter {
   return {
-    keyword: v.keyword.trim() || undefined, statuses: v.statuses, typeNames: split(v.typeNames),
-    manufacturers: split(v.manufacturers), models: split(v.models), groupIds: v.groups,
+    keyword: v.keyword.trim() || undefined, statuses: v.statuses, typeIds: v.typeIds, includeDescendants: v.includeDescendants,
+    associationState: v.associationState || undefined, modelCode: v.modelCode.trim() || undefined, pathQuery: v.pathQuery.trim() || undefined,
+    manufacturers: makers(v.manufacturers), modelIds: v.modelIds, groupIds: v.groups,
     ungrouped: v.ungrouped || undefined, createdFrom: instant(v.createdFrom), createdUntil: instant(v.createdUntil),
     sortBy: v.sortBy, descending: v.descending,
   }
@@ -53,18 +58,18 @@ function GroupPicker({ selected, change, labels }: {
 function Filters({ current, change }: { current: Criteria; change(next: Criteria): void }) {
   const [v, set] = useState(current)
   const [labels, remember] = useListDraft<Record<string, string>>('device.groupLabels', {})
-  const groupNames = (ids: string[]) => ids.every(id => labels[id]) ? ids.map(id => labels[id]).join('、') : ids.length + ' 个分组'
+  const groupNames = (ids: string[]) => ids.every(id => labels[id]) ? ids.map(id => labels[id]).join('、') : ids.length + ' 项'
   const [error, report] = useState<{ key: string; text: string }>()
   const update = (patch: Partial<Criteria>) => { report(undefined); set({ ...v, ...patch }) }
   const apply = (next: Criteria) => {
+    if (next.associationState === AssociationState.DIRECT && (next.modelIds.length || next.modelCode.trim())) {
+      return report({ key: 'associationState', text: '查询未关联的设备时，请先清除型号和型号编码。' })
+    }
     const text = validate(next.keyword, 64)
     if (text) return report({ key: 'keyword', text })
-    for (const key of Object.keys(values) as (keyof typeof values)[]) {
-      const list = split(next[key])
-      const limit = { typeNames: 64, manufacturers: 128, models: 100 }[key]
-      if (list.length > 100 || list.some(value => validate(value, limit))) {
-        return report({ key, text: values[key] + '最多填写 100 项，每项最多 ' + limit + ' 个字符' })
-      }
+    const list = makers(next.manufacturers)
+    if (list.length > 100 || list.some(value => validate(value, 128))) {
+      return report({ key: 'manufacturers', text: '厂商最多填写 100 项，每项最多 128 个字符' })
     }
     const { createdFrom: from, createdUntil: until } = filter(next)
     if ((next.createdFrom && !from) || (next.createdUntil && !until) || (from && until && from.seconds! >= until.seconds!)) {
@@ -74,7 +79,9 @@ function Filters({ current, change }: { current: Criteria; change(next: Criteria
   }
   const tags = [
     ['keyword', '关键词', current.keyword], ['createdFrom', '创建自', current.createdFrom], ['createdUntil', '截止', current.createdUntil],
-    ['typeNames', '类型', current.typeNames], ['manufacturers', '厂商', current.manufacturers], ['models', '型号', current.models],
+    ['typeIds', current.includeDescendants ? '类型含下级' : '直属类型', groupNames(current.typeIds)], ['manufacturers', '厂商', makers(current.manufacturers).join('、')],
+    ['modelIds', '型号', groupNames(current.modelIds)], ['pathQuery', '路径', current.pathQuery], ['modelCode', '型号编码', current.modelCode],
+    ['associationState', '关联', current.associationState === AssociationState.LINKED ? '已关联' : current.associationState === AssociationState.DIRECT ? '未关联' : ''],
     ['statuses', '状态', current.statuses.map(s => stateNames[s]).join('、')],
     ['groups', '分组', groupNames(current.groups)], ['ungrouped', '归属', current.ungrouped ? '未分组' : ''],
   ] as const
@@ -91,9 +98,22 @@ function Filters({ current, change }: { current: Criteria; change(next: Criteria
           <input type="checkbox" checked={v.statuses.includes(s)} onChange={e => update({ statuses: e.target.checked
             ? [...v.statuses, s] : v.statuses.filter(x => x !== s) })} />{stateNames[s]}</label>)}</div>
       </fieldset>
-      {(Object.keys(values) as (keyof typeof values)[]).map(key => <label key={key}>{values[key]}
-        <input autoComplete="off" value={v[key]} onChange={e => update({ [key]: e.target.value })}
-          aria-invalid={error?.key === key} placeholder="精确匹配，多项用逗号分隔" /></label>)}
+      {(['typeIds', 'modelIds'] as const).map(key => <div key={key} className="space-y-2">
+        <Choices purpose="filter" model={key === 'modelIds'} choose={option => {
+          if (!option || v[key].length >= 100 || v[key].includes(optionId(option))) return
+          remember({ ...labels, [optionId(option)]: optionText(option) })
+          update({ [key]: [...v[key], optionId(option)] })
+        }} />
+        {v[key].map(id => <Button variant="link" type="button" key={id} onClick={() => update({ [key]: v[key].filter(k => k !== id) })}>移除 {labels[id] ?? id}</Button>)}
+      </div>)}
+      <label className="choice"><input type="checkbox" checked={v.includeDescendants} onChange={e => update({ includeDescendants: e.target.checked })} />包含下级类型</label>
+      <label>型号关联<select value={v.associationState} onChange={e => update({ associationState: Number(e.target.value) as AssociationState })}>
+        <option value={AssociationState.UNSPECIFIED}>全部</option><option value={AssociationState.LINKED}>已关联</option><option value={AssociationState.DIRECT}>未关联</option>
+      </select></label>
+      <label>类型路径<input value={v.pathQuery} onChange={e => update({ pathQuery: e.target.value })} /></label>
+      <label>型号编码<input value={v.modelCode} maxLength={64} onChange={e => update({ modelCode: e.target.value })} /></label>
+      <label>厂商<textarea rows={2} autoComplete="off" value={v.manufacturers} onChange={e => update({ manufacturers: e.target.value })}
+        aria-invalid={error?.key === 'manufacturers'} placeholder="精确匹配，每行填写一个完整厂商名" /></label>
       {(['createdFrom', 'createdUntil'] as const).map(key => <label key={key}>{key === 'createdFrom' ? '创建自（含）' : '截止（不含）'} · 北京时间
         <input type="datetime-local" step="1" aria-invalid={error?.key === key} value={v[key]} onChange={e => update({ [key]: e.target.value })} /></label>)}
       <label className="choice"><input type="checkbox" checked={v.ungrouped} onChange={e => update({ ungrouped: e.target.checked, groups: [] })} />仅未分组设备</label>
@@ -117,7 +137,11 @@ export function RowActions({ row, detail }: { row: DeviceRow; detail?: boolean }
   const more = stateActions.filter(action => row.allowedActions.includes(grants[action]))
   const member = permissions.includes(grants.member)
   const canExport = row.allowedActions.includes(grants.export)
+  const link = (['bind', 'replace', 'unbind'] as const).filter(mode => row.allowedActions.includes(grants[mode]))
   const buttons = <>
+    {link.map(mode => <Button variant="link" key={mode} onClick={() => open({ kind: 'link', mode, items: [row], oldModelId: row.modelSummary?.modelId })}>
+      {{ bind: '补关联型号', replace: '更正型号', unbind: '解除关联' }[mode]}
+    </Button>)}
     {more.map(action => <Button key={action} variant="link" onClick={() => open({ kind: 'batch', action, items: [row] })}>{actions[action]}</Button>)}
     {member && (['join', 'leave'] as const).map(action => action === 'join' && row.status === S.RETIRED ? null :
       <Button key={action} variant="link" onClick={() => open({ kind: 'batch', action, items: [row] })}>{actions[action]}</Button>)}
@@ -127,10 +151,10 @@ export function RowActions({ row, detail }: { row: DeviceRow; detail?: boolean }
   if (detail) return <div className="device-tools">{edit}{buttons}</div>
   return <RecordActions label={row.deviceCode}
     detail={<Button variant="link" onClick={() => open({ kind: 'view', id: row.deviceId })}>详情</Button>}
-    primary={edit} more={(more.length > 0 || member || canExport) && buttons} />
+    primary={edit} more={(more.length > 0 || link.length > 0 || member || canExport) && buttons} />
 }
 
-export function Ledger() {
+export function Ledger({ suspend }: { suspend: boolean }) {
   const { open } = useWorkspace()
   const { permissions, epoch, revision } = usePrivateSession()
   // Reapply submitted criteria after our own scope-changing write. Labels
@@ -140,7 +164,9 @@ export function Ledger() {
   const [next, ask] = useState<Criteria>()
   const { page, pageSize, filter: current } = applied
   const criteria = filter(current)
-  const query = useRead(routes.listDevices, { page, pageSize, filter: criteria })
+  // Own writes can advance the scope revision on every segment. Wait until
+  // the sheet closes before fetching a new, authorized ledger snapshot.
+  const query = useRead(routes.listDevices, { page, pageSize, filter: criteria }, !suspend)
   const toggle = (rows: Picked[], state: boolean) => {
     const keys = new Set(rows.map(d => d.deviceId))
     const rest = selected.filter(d => !keys.has(d.deviceId))
@@ -156,9 +182,9 @@ export function Ledger() {
     select([])
   }
   const filtered = Object.entries(current).some(([key, value]) =>
-    !['sortBy', 'descending'].includes(key) && (Array.isArray(value) ? !!value.length : !!value))
+    !['sortBy', 'descending', 'includeDescendants'].includes(key) && (Array.isArray(value) ? !!value.length : !!value))
   const batch = stateActions.filter(a => permissions.includes(grants[a]))
-  const canSelect = batch.length > 0 || permissions.includes(grants.export) || permissions.includes(grants.member)
+  const canSelect = permissions.includes(grants.batchBind) || batch.length > 0 || permissions.includes(grants.export) || permissions.includes(grants.member)
   return <>
     <PageHeader title="设备台账" embedded>
       <Refresh query={query} />
@@ -176,6 +202,7 @@ export function Ledger() {
       <span>跨页保留</span>
       {batch.map(action => <Button key={action} size="sm" variant="outline"
         onClick={() => open({ kind: 'batch', action, items: selected })}>批量{actions[action]}</Button>)}
+      {permissions.includes(grants.batchBind) && <Button size="sm" variant="outline" disabled={selected.length > 200} onClick={() => open({ kind: 'link', mode: 'batch', items: selected })}>批量补关联</Button>}
       {permissions.includes(grants.member) && (['join', 'leave'] as const).map(action => <Button key={action} size="sm" variant="outline"
         onClick={() => open({ kind: 'batch', action, items: selected })}>{actions[action]}</Button>)}
       {permissions.includes(grants.export) && <Button size="sm" variant="outline" onClick={() => open({ kind: 'export', items: selected })}>导出已选</Button>}
@@ -187,6 +214,7 @@ export function Ledger() {
           onChange={e => toggle(onPage, e.target.checked)} />全选本页</label>}
       </div>
       <Result query={query}>{data => <>
+        {data.distribution && <p className="hint">当前筛选　待启用 {String(data.distribution.pending)} · 已启用 {String(data.distribution.enabled)} · 已停用 {String(data.distribution.disabled)} · 已退役 {String(data.distribution.retired)}</p>}
         <DataList label="设备列表" records={data.items} recordKey={d => d.deviceId}
           selection={canSelect ? d => <label><input type="checkbox" checked={on(d)} disabled={!on(d) && selected.length >= 200}
             aria-label={'选择 ' + d.deviceCode} onChange={e => toggle([d], e.target.checked)} /></label> : undefined}
@@ -194,10 +222,10 @@ export function Ledger() {
             { key: 'name', label: '设备名称', kind: 'identity', width: 145, group: '设备', render: d => <strong>{d.name}</strong> },
             { key: 'code', label: '设备编码', kind: 'subtitle', width: 140, group: '设备', render: d => <code>{d.deviceCode}</code> },
             { key: 'status', label: '状态', kind: 'status', width: 118, render: d => <Status value={d.status} /> },
-            { key: 'type', label: '设备类型', width: 110, render: d => d.typeName },
-            { key: 'groups', label: '可见分组', compactDetail: true, render: d => d.groups.map(g => g.name).join('、') || '暂无可见分组' },
+            { key: 'type', label: '设备类型', width: 110, render: d => d.effectiveType?.pathNames.join(' / ') },
+            { key: 'groups', label: '可见分组', compactDetail: true, render: d => d.ungrouped ? '未分组' : d.groups.map(g => g.name).join('、') || '暂无可见分组' },
             { key: 'manufacturer', label: '厂商 / 型号', kind: 'secondary', width: 126, render: d => <div>
-              {fallback(d.manufacturer)}<p className="hint">{fallback(d.model)}</p>
+              {fallback(d.manufacturer)}<p className="hint">{modelText(d.modelSummary)}</p>
             </div> },
             { key: 'updated', label: '更新于（北京）', kind: 'secondary', width: 156, render: d => <span className="text-sm">{time(d.updatedAt)}</span> },
           ]}

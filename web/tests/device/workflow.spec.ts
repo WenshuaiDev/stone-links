@@ -85,8 +85,8 @@ test('业务场景 1、2 · 跨组去重，直接越权被拒，两个导出入�
   await expect(page.getByText('共 3 条')).toBeVisible()
   const d = items.find((r: { deviceCode: string }) => r.deviceCode === D3)
   expect(await denied(page, 'items/update-preview', {
-    target: { deviceId: d.deviceId, expectedVersion: d.version, expectedMembershipVersion: d.membershipVersion },
-    input: { name: '越权编辑', typeName: '计', deviceCode: D3 },
+    target: { deviceId: d.deviceId, expectedVersion: d.version, expectedMembershipVersion: d.membershipVersion, catalogStamp: d.catalogStamp },
+    input: { changedFields: ['DEVICE_FIELD_NAME'], name: '越权编辑' },
   })).toBe(403)
   await button(page, '导出所有匹配项').click()
   await button(page, '预检导出').click()
@@ -164,7 +164,7 @@ test('业务场景 7 · 确认疑似、重复行、成功项加入分组、首�
   await field(page, '按结果筛选').selectOption('SUCCESS')
   for (const code of ['OK-01', 'OK-02']) await dialog(page).getByLabel('选择 ' + code).check()
   await button(page, '加入分组（2 / 200）').click()
-  await dialog(page).getByRole('radio', { name: A }).check()
+  await dialog(page).getByRole('radio', { name: A, exact: true }).check()
   await confirm(page, '加入分组', 2)
   const reader = await device(browser)
   await enter(reader, 'devzhang')
@@ -177,7 +177,7 @@ test('业务场景 7 · 确认疑似、重复行、成功项加入分组、首�
     await expect(rows(page)).toHaveCount(2)
     await field(page, '全选本页').check()
     await button(page, action === '移出分组' ? action : '批量' + action).click()
-    if (action === '移出分组') await dialog(page).getByRole('radio', { name: A }).check()
+    if (action === '移出分组') await dialog(page).getByRole('radio', { name: A, exact: true }).check()
     await confirm(page, action, 2)
   }
   await test.step('C07 · 核对办理时状态，按当前版本单独入组', async () => {
@@ -223,7 +223,7 @@ test('业务场景 8 · 删除后复用编码，退役后不可恢复且永久�
     await button(page, '登记设备').click()
     await field(page, '设备名称').fill('待撤测试档案')
     await field(page, '设备编码').fill('LIFE-01')
-    await field(page, '设备类型').fill('计')
+    await field(page, '设备类型').selectOption({ label: '计' })
     await button(page, '预检资料').click()
   }
   for (const action of ['删除', '退役']) {
@@ -257,9 +257,9 @@ test('F11 G09 · 仅目标组在目录和详情提供成员维护', async ({ pag
   for (const name of [A, B, '空组']) {
     const allowed = name === '空组'
     const more = button(page, '更多操作 ' + name)
-    await expect(row(page, name)).toBeVisible()
+    await expect(rows(page).filter({ has: page.getByText(name, { exact: true }) })).toBeVisible()
     await expect(more).toHaveCount(allowed ? 1 : 0)
-    await row(page, name).getByRole('button', { name: '详情' }).click()
+    await rows(page).filter({ has: page.getByText(name, { exact: true }) }).getByRole('button', { name: '详情' }).click()
     await expect(dialog(page).getByRole('heading', { name, exact: true })).toBeVisible()
     for (const action of ['添加成员', '移出成员']) {
       await expect(dialog(page).getByRole('button', { name: action, exact: true })).toHaveCount(allowed ? 1 : 0)
@@ -285,12 +285,12 @@ test('业务场景 4 W06 · P15 两行独立条件，阻止单台及批量自行
   await search(page, 'YB-')
   await row(page, D3).getByRole('button', { name: '详情' }).click()
   await button(page, '加入分组').click()
-  await dialog(page).getByRole('radio', { name: A }).check()
+  await dialog(page).getByRole('radio', { name: A, exact: true }).check()
   await confirm(page, '加入分组', 1, 0)
   await field(page, '选择 ' + D2).check()
   await field(page, '选择 ' + D3).check()
   await button(page, '加入分组').click()
-  await dialog(page).getByRole('radio', { name: A }).check()
+  await dialog(page).getByRole('radio', { name: A, exact: true }).check()
   await confirm(page, '加入分组', 2, 0)
   await expect(row(page, D3).getByRole('button', { name: '编辑' })).toHaveCount(0)
   await revoke(admin, grant)

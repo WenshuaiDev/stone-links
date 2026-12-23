@@ -1,0 +1,517 @@
+{
+  "host": "CPU=14 memory=8318910464",
+  "queries": [
+    {
+      "round": 1,
+      "users": 10,
+      "elapsed": 300096,
+      "calls": [
+        14,
+        14
+      ],
+      "comparisons": {
+        "list": [
+          14,
+          14
+        ],
+        "tree": [
+          15,
+          15
+        ],
+        "models": [
+          12,
+          12
+        ],
+        "byType": [
+          14,
+          14
+        ],
+        "byModel": [
+          14,
+          14
+        ]
+      },
+      "errors": 0,
+      "list": {
+        "requests": 31044,
+        "p50": 29,
+        "p95": 126,
+        "p99": 150
+      },
+      "detail": {
+        "requests": 25674,
+        "p50": 8,
+        "p95": 14,
+        "p99": 20
+      },
+      "tree": {
+        "requests": 14181,
+        "p50": 15,
+        "p95": 26,
+        "p99": 33
+      },
+      "models": {
+        "requests": 14180,
+        "p50": 23,
+        "p95": 37,
+        "p99": 47
+      },
+      "byType": {
+        "requests": 14181,
+        "p50": 32,
+        "p95": 112,
+        "p99": 136
+      },
+      "byModel": {
+        "requests": 14177,
+        "p50": 10,
+        "p95": 18,
+        "p99": 24
+      },
+      "scopes": {
+        "all": {
+          "requests": 4040,
+          "p50": 72,
+          "p95": 95,
+          "p99": 123
+        },
+        "id": {
+          "requests": 11432,
+          "p50": 13,
+          "p95": 22,
+          "p99": 29
+        },
+        "mine": {
+          "requests": 7428,
+          "p50": 29,
+          "p95": 49,
+          "p99": 62
+        },
+        "overlap": {
+          "requests": 2777,
+          "p50": 124,
+          "p95": 159,
+          "p99": 192
+        },
+        "none": {
+          "requests": 5367,
+          "p50": 100,
+          "p95": 126,
+          "p99": 148
+        }
+      }
+    },
+    {
+      "round": 2,
+      "users": 10,
+      "elapsed": 300078,
+      "calls": [
+        14,
+        14
+      ],
+      "comparisons": {
+        "list": [
+          14,
+          14
+        ],
+        "tree": [
+          15,
+          15
+        ],
+        "models": [
+          12,
+          12
+        ],
+        "byType": [
+          14,
+          14
+        ],
+        "byModel": [
+          14,
+          14
+        ]
+      },
+      "errors": 0,
+      "list": {
+        "requests": 30806,
+        "p50": 30,
+        "p95": 128,
+        "p99": 149
+      },
+      "detail": {
+        "requests": 25674,
+        "p50": 8,
+        "p95": 14,
+        "p99": 18
+      },
+      "tree": {
+        "requests": 14121,
+        "p50": 16,
+        "p95": 25,
+        "p99": 33
+      },
+      "models": {
+        "requests": 14120,
+        "p50": 23,
+        "p95": 36,
+        "p99": 46
+      },
+      "byType": {
+        "requests": 14119,
+        "p50": 32,
+        "p95": 111,
+        "p99": 130
+      },
+      "byModel": {
+        "requests": 14118,
+        "p50": 10,
+        "p95": 18,
+        "p99": 24
+      },
+      "scopes": {
+        "all": {
+          "requests": 4036,
+          "p50": 73,
+          "p95": 96,
+          "p99": 120
+        },
+        "id": {
+          "requests": 11377,
+          "p50": 13,
+          "p95": 22,
+          "p99": 28
+        },
+        "mine": {
+          "requests": 7499,
+          "p50": 30,
+          "p95": 44,
+          "p99": 57
+        },
+        "overlap": {
+          "requests": 2764,
+          "p50": 127,
+          "p95": 156,
+          "p99": 191
+        },
+        "none": {
+          "requests": 5130,
+          "p50": 102,
+          "p95": 126,
+          "p99": 150
+        }
+      }
+    },
+    {
+      "round": 3,
+      "users": 10,
+      "elapsed": 300066,
+      "calls": [
+        14,
+        14
+      ],
+      "comparisons": {
+        "list": [
+          14,
+          14
+        ],
+        "tree": [
+          15,
+          15
+        ],
+        "models": [
+          12,
+          12
+        ],
+        "byType": [
+          14,
+          14
+        ],
+        "byModel": [
+          14,
+          14
+        ]
+      },
+      "errors": 0,
+      "list": {
+        "requests": 31821,
+        "p50": 28,
+        "p95": 126,
+        "p99": 153
+      },
+      "detail": {
+        "requests": 26593,
+        "p50": 7,
+        "p95": 14,
+        "p99": 19
+      },
+      "tree": {
+        "requests": 14605,
+        "p50": 15,
+        "p95": 25,
+        "p99": 33
+      },
+      "models": {
+        "requests": 14604,
+        "p50": 22,
+        "p95": 38,
+        "p99": 49
+      },
+      "byType": {
+        "requests": 14602,
+        "p50": 31,
+        "p95": 109,
+        "p99": 135
+      },
+      "byModel": {
+        "requests": 14603,
+        "p50": 9,
+        "p95": 18,
+        "p99": 25
+      },
+      "scopes": {
+        "all": {
+          "requests": 4081,
+          "p50": 72,
+          "p95": 99,
+          "p99": 128
+        },
+        "id": {
+          "requests": 11979,
+          "p50": 12,
+          "p95": 22,
+          "p99": 28
+        },
+        "mine": {
+          "requests": 7743,
+          "p50": 28,
+          "p95": 46,
+          "p99": 62
+        },
+        "overlap": {
+          "requests": 2791,
+          "p50": 123,
+          "p95": 169,
+          "p99": 207
+        },
+        "none": {
+          "requests": 5227,
+          "p50": 99,
+          "p95": 132,
+          "p99": 155
+        }
+      }
+    }
+  ],
+  "directory": [
+    {
+      "label": "idle",
+      "splitMs": 154,
+      "split": 500,
+      "enableMs": 1250,
+      "enabled": 200,
+      "splitOperationId": "4adc41d7-79dc-4ade-940e-faca82d6febd",
+      "operationId": "cc938b9b-9de5-427c-ad28-f96df0c006bf",
+      "batchId": "b4b21479-c169-4d95-a92d-49c9ff768ca9"
+    },
+    {
+      "label": "busy",
+      "splitMs": 104,
+      "split": 500,
+      "enableMs": 1295,
+      "enabled": 200,
+      "splitOperationId": "6485f66a-7450-4206-ba95-6bbcecae7bdf",
+      "operationId": "33c16377-1231-43dc-9773-9c2a96d5bbc5",
+      "batchId": "082d760c-b8ca-44be-b180-13169ed60ae4"
+    }
+  ],
+  "binding": [
+    {
+      "label": "idle",
+      "elapsed": 1759,
+      "batch": "51da7843-8a65-44b4-a000-5243a5e43639",
+      "counts": {
+        "total": 200,
+        "ready": 0,
+        "duplicate": 0,
+        "success": 200,
+        "failed": 0,
+        "skipped": 0,
+        "unknown": 0,
+        "pending": 0,
+        "processing": 0
+      }
+    },
+    {
+      "label": "busy",
+      "elapsed": 1697,
+      "batch": "e6523e0f-a57d-4933-9413-ee61add0473d",
+      "counts": {
+        "total": 200,
+        "ready": 0,
+        "duplicate": 0,
+        "success": 200,
+        "failed": 0,
+        "skipped": 0,
+        "unknown": 0,
+        "pending": 0,
+        "processing": 0
+      }
+    }
+  ],
+  "bulk": [
+    {
+      "load": "idle",
+      "name": "enable",
+      "elapsed": 2986,
+      "success": 200,
+      "limitMs": 30000
+    },
+    {
+      "load": "idle",
+      "name": "import",
+      "elapsed": 17983,
+      "success": 1000,
+      "limitMs": 120000
+    },
+    {
+      "load": "idle",
+      "name": "export",
+      "elapsed": 8918,
+      "success": 10000,
+      "limitMs": 60000
+    },
+    {
+      "load": "busy",
+      "name": "enable",
+      "elapsed": 2973,
+      "success": 200,
+      "limitMs": 30000
+    },
+    {
+      "load": "busy",
+      "name": "import",
+      "elapsed": 17983,
+      "success": 1000,
+      "limitMs": 120000
+    },
+    {
+      "load": "busy",
+      "name": "export",
+      "elapsed": 9943,
+      "success": 10000,
+      "limitMs": 60000
+    }
+  ],
+  "materials": {
+    "label": "busy",
+    "users": 3,
+    "initial": {
+      "db_bytes": "200436883",
+      "staged": "0",
+      "preview": "0",
+      "originals": "0",
+      "active": "0"
+    },
+    "peakStaged": 62914560,
+    "peakDB": 306171027,
+    "peakWorkers": 2,
+    "final": {
+      "db_bytes": "306228371",
+      "staged": "0",
+      "preview": "10793901",
+      "originals": "87946539",
+      "active": "0"
+    },
+    "firstPageP95": 180,
+    "checks": [
+      {
+        "kind": "pdf",
+        "actor": "43d0f9b9-d73e-4de7-b025-799c59da5b5e",
+        "assetId": "03a6e3d1-b0d3-40cd-bb47-0c045ca15d16",
+        "bytes": 20971520,
+        "sha256": "ec65f788edd0ecb7f68f62a33c6f00bda99408a18f4d3ba2d9e2477b34a44eab",
+        "workerPeakKiB": 157336,
+        "prepareMs": 427.77,
+        "uploadAndCheckMs": 2790,
+        "previewMs": 141,
+        "previewSha256": "83c5607c5ddd785b5c5988bd5b1d2d0d42847be25cf7e1b7cbfb218e214f7d0d",
+        "downloadMs": 1610
+      },
+      {
+        "kind": "pdf",
+        "actor": "5bdd49ff-cc03-4f84-b141-7dbcd33d76e9",
+        "assetId": "2d7daa5a-306b-4f9e-a451-89c2c927d7fc",
+        "bytes": 20971520,
+        "sha256": "ec65f788edd0ecb7f68f62a33c6f00bda99408a18f4d3ba2d9e2477b34a44eab",
+        "workerPeakKiB": 159100,
+        "prepareMs": 394.659,
+        "uploadAndCheckMs": 3043,
+        "previewMs": 144,
+        "previewSha256": "83c5607c5ddd785b5c5988bd5b1d2d0d42847be25cf7e1b7cbfb218e214f7d0d",
+        "downloadMs": 1648
+      },
+      {
+        "kind": "pdf",
+        "actor": "33773dea-bb0f-408a-a802-de83e9e58670",
+        "assetId": "1fc3e6ab-6d2a-4223-a0c1-ef5d517cf7ac",
+        "bytes": 20971520,
+        "sha256": "ec65f788edd0ecb7f68f62a33c6f00bda99408a18f4d3ba2d9e2477b34a44eab",
+        "workerPeakKiB": 157336,
+        "prepareMs": 462.17,
+        "uploadAndCheckMs": 2777,
+        "previewMs": 134,
+        "previewSha256": "83c5607c5ddd785b5c5988bd5b1d2d0d42847be25cf7e1b7cbfb218e214f7d0d",
+        "downloadMs": 1677
+      },
+      {
+        "kind": "png",
+        "actor": "5bdd49ff-cc03-4f84-b141-7dbcd33d76e9",
+        "assetId": "23bbf6c3-aaee-49e2-825f-28e94f9f8391",
+        "bytes": 8343993,
+        "sha256": "50e5fd56d9c7493f959c5ddebca518446498bb5198ed95c93496f00f4becff4e",
+        "workerPeakKiB": 159100,
+        "prepareMs": 323.203,
+        "uploadAndCheckMs": 1697,
+        "previewMs": 180,
+        "previewSha256": "4d82dd19d543bf6a156ce8fcf03b8f46708504489d9a38c912ddfc73a0dd6c53",
+        "downloadMs": 651
+      },
+      {
+        "kind": "png",
+        "actor": "33773dea-bb0f-408a-a802-de83e9e58670",
+        "assetId": "1d453993-a47b-4e47-93b3-7b43f05122b4",
+        "bytes": 8343993,
+        "sha256": "50e5fd56d9c7493f959c5ddebca518446498bb5198ed95c93496f00f4becff4e",
+        "workerPeakKiB": 159100,
+        "prepareMs": 327.9,
+        "uploadAndCheckMs": 1281,
+        "previewMs": 177,
+        "previewSha256": "4d82dd19d543bf6a156ce8fcf03b8f46708504489d9a38c912ddfc73a0dd6c53",
+        "downloadMs": 662
+      },
+      {
+        "kind": "png",
+        "actor": "43d0f9b9-d73e-4de7-b025-799c59da5b5e",
+        "assetId": "f1b9ce70-0a2a-4904-bfb6-aba6b9198ea3",
+        "bytes": 8343993,
+        "sha256": "50e5fd56d9c7493f959c5ddebca518446498bb5198ed95c93496f00f4becff4e",
+        "workerPeakKiB": 159100,
+        "prepareMs": 330.046,
+        "uploadAndCheckMs": 1259,
+        "previewMs": 174,
+        "previewSha256": "4d82dd19d543bf6a156ce8fcf03b8f46708504489d9a38c912ddfc73a0dd6c53",
+        "downloadMs": 670
+      }
+    ],
+    "revokedAfterFirstPart": true,
+    "expiredUpload": "9acc6658-dc3d-41fd-b080-635bba5f01ff",
+    "l2Lists": 20,
+    "shared": {
+      "originals": "1",
+      "devices": "300"
+    }
+  },
+  "primary": "1664d726a996420b4cdfcab001eb5f2e12284117824d65101762a7fc1879d531",
+  "restored": "1664d726a996420b4cdfcab001eb5f2e12284117824d65101762a7fc1879d531",
+  "restoredRows": 1502
+}

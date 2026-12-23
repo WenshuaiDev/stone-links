@@ -19,8 +19,11 @@ type RoleQuery struct {
 	At                              time.Time
 }
 type GrantQuery struct {
-	IDs, UserIDs, RoleIDs []string
-	Subjects              []domain.Subject
+	IDs, UserIDs []string
+	// CountRoles reuses the associations of an already-read role page.
+	// Its candidates are never used for a grant response.
+	CountRoles map[string]*domain.Role
+	Subjects   []domain.Subject
 	Page
 	ID, RoleID, Module, ScopeCode, Status, State string
 	Subject                                      domain.Subject

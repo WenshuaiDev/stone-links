@@ -164,14 +164,22 @@ func Sources(p in.Plan, id, createdBy string, groups []string) []string {
 	for _, branch := range p.Branches {
 		one := p
 		one.Branches = []in.Branch{branch}
-		if !t.allows(one) {
+		global := len(branch.Required) > 0 && branch.Required[0].PermissionCode == p.PermissionCode &&
+			!slices.ContainsFunc(branch.Required, func(r in.Binding) bool { return r.Mode != in.Global || len(r.Groups) > 0 })
+		if !global && !t.allows(one) {
 			continue
 		}
 		for _, binding := range branch.Required {
+			record := func(group in.Group) {
+				raw, _ := json.Marshal([]any{p.Subject, p.PermissionCode, branch.GrantID, branch.GrantVersion, branch.Role.ID, branch.RoleVersion, branch.From, branch.Until, binding.PermissionCode, binding.Generation, group.ID, group.Conditions})
+				out = append(out, fmt.Sprintf("%x", sha256.Sum256(raw)))
+			}
+			if binding.Mode == in.Global && len(binding.Groups) == 0 {
+				record(in.Group{})
+			}
 			for _, group := range binding.Groups {
 				if len(group.Conditions) > 0 && !slices.ContainsFunc(group.Conditions, func(c in.Condition) bool { return !t.matches(c) }) {
-					raw, _ := json.Marshal([]any{branch.GrantID, binding.Generation, group.ID, group.Conditions})
-					out = append(out, fmt.Sprintf("%x", sha256.Sum256(raw)))
+					record(group)
 				}
 			}
 		}

@@ -54,12 +54,16 @@ func grantDifference(old, next d.GrantRecord) grantDelta {
 	return diff
 }
 
+func grantTime(at time.Time) string {
+	return at.In(time.FixedZone("CST", 8*3600)).Format(time.RFC3339Nano)
+}
+
 func period(g d.GrantRecord) string {
 	until := "长期"
 	if g.ValidUntil != nil {
-		until = g.ValidUntil.UTC().Format(time.RFC3339Nano)
+		until = grantTime(*g.ValidUntil)
 	}
-	return g.ValidFrom.UTC().Format(time.RFC3339Nano) + " 至 " + until
+	return grantTime(g.ValidFrom) + " 至 " + until
 }
 
 func scopeCounts(bindings []d.Binding) map[string]int {
@@ -169,12 +173,49 @@ type sourceCheck struct {
 	codes    []string
 }
 
+// Omitted generations have to be removed from the candidate binding before
+// resolving conditional dependents. A role can, for example, retain one
+// of two possible read entrances while disabling the one a grant used.
+func (c *change) expandImpact(checks []sourceCheck) {
+	for i := range checks {
+		check := &checks[i]
+		if c.req.Operation == "SetRolePermissions" {
+			next := check.record
+			next.Current = maps.Clone(next.Current)
+			for _, code := range c.impact.Removed {
+				delete(next.Current, code)
+			}
+			check.next = &next
+		}
+		affected := map[string]bool{}
+		for _, code := range check.codes {
+			affected[code] = true
+		}
+		for n := 0; n < len(check.codes); n++ {
+			parent := check.codes[n]
+			for _, b := range check.record.Bindings {
+				code := b.PermissionCode
+				if affected[code] || b.Generation != check.record.Current[code] {
+					continue
+				}
+				p := c.policy.Catalog.Permissions[code]
+				if slices.Contains(p.Dependencies, parent) || slices.ContainsFunc(p.ConditionalDependencies, func(dep access.ConditionalDependency) bool { return dep.PermissionCode == parent }) {
+					check.codes = append(check.codes, code)
+					affected[code] = true
+				}
+			}
+		}
+		slices.Sort(check.codes)
+	}
+}
+
 // Query user grants once per change, including all subjects of a batch.
 // External IDs are namespaced and may not be treated as user UUIDs.
 func (c *change) remainingSources(checks []sourceCheck) error {
 	if len(checks) == 0 {
 		return nil
 	}
+	c.expandImpact(checks)
 	excluded := map[string]bool{}
 	bySubject := map[d.Subject][]int{}
 	var userIDs []string
@@ -353,7 +394,7 @@ func (c *change) remainingSources(checks []sourceCheck) error {
 				survivors[subject] = map[string][]d.Branch{}
 			}
 			for code, branch := range previous {
-				if len(c.policy.Catalog.Permissions[code].ReferenceScopes) > 0 && !slices.Contains(check.codes, code) {
+				if !slices.Contains(check.codes, code) {
 					survivors[subject][code] = append(survivors[subject][code], branch)
 				}
 			}
@@ -371,6 +412,7 @@ func (c *change) remainingSources(checks []sourceCheck) error {
 			compare(subject, code, delta.after, delta.before, &delta.gained)
 		}
 	}
+	c.combinationWarnings(checks, survivors)
 	differences = append(differences, c.referenceImpact(modules, checks, survivors)...)
 	if err := c.moduleImpact(modules, checks, survivors, &warnings); err != nil {
 		return err

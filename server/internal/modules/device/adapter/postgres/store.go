@@ -136,7 +136,7 @@ func (x Device) GroupIDs() []string {
 	return out
 }
 
-const deviceSource = " FROM devices d WHERE d.deleted_at IS NULL"
+const deviceSource = " FROM device_projection d WHERE d.deleted_at IS NULL"
 
 func (s Store) DeviceCount(q Query) (int64, error) {
 	var total int64
@@ -147,7 +147,8 @@ func (s Store) DeviceCount(q Query) (int64, error) {
 // The page query loads facts for all related actions together. The membership
 // join never contributes to either the page count or pagination.
 func (s Store) Devices(q Query, limit, offset int) ([]Device, error) {
-	rows, err := s.rows(`SELECT d.id,d.device_code,d.name,d.type_name,coalesce(d.manufacturer,''),coalesce(d.model,''),
+	rows, err := s.rows(`SELECT d.id,d.device_code,d.name,d.type_id,to_json(d.path_ids),to_json(d.path_names),d.manufacturer,
+ coalesce(d.model_id::text,''),d.model_code,d.model_name,d.vendor_model,d.hardware_version,d.catalog_stamp,d.catalog_updated_at,
  coalesce(d.serial_number,''),coalesce(d.remark,''),d.status,d.version,d.membership_version,
  d.created_by,d.created_by_name,d.updated_by,d.updated_by_name,d.created_at,d.updated_at,
  d.first_enabled_at,d.retired_at,coalesce(d.retired_by::text,''),coalesce(d.retired_by_name,''),coalesce(d.retire_reason,''),
@@ -167,12 +168,15 @@ func (s Store) Devices(q Query, limit, offset int) ([]Device, error) {
 	var out []Device
 	for rows.Next() {
 		var x Device
-		var retired, groups []byte
-		err = rows.Scan(&x.ID, &x.Code, &x.Name, &x.TypeName, &x.Manufacturer, &x.Model, &x.SerialNumber, &x.Remark, &x.Status,
+		var retired, groups, pathIDs, pathNames []byte
+		err = rows.Scan(&x.ID, &x.Code, &x.Name, &x.TypeID, &pathIDs, &pathNames, &x.Manufacturer, &x.ModelID, &x.ModelCode, &x.ModelName, &x.VendorModel, &x.HardwareVersion, &x.Stamp, &x.CatalogUpdated, &x.SerialNumber, &x.Remark, &x.Status,
 			&x.Version, &x.MembershipVersion, &x.Creator, &x.CreatorName, &x.Updater, &x.UpdaterName, &x.CreatedAt, &x.UpdatedAt, &x.FirstEnabledAt, &x.RetiredAt,
 			&x.RetiredBy, &x.RetiredByName, &x.RetireReason, &retired, &groups, &x.Referenced)
 		if err != nil {
 			return nil, err
+		}
+		if json.Unmarshal(pathIDs, &x.PathIDs) != nil || json.Unmarshal(pathNames, &x.PathNames) != nil || len(x.PathIDs) == 0 || len(x.PathNames) != len(x.PathIDs) {
+			return nil, errors.New("incomplete device catalog")
 		}
 		if len(groups) > 0 {
 			if err = json.Unmarshal(groups, &x.Groups); err != nil {

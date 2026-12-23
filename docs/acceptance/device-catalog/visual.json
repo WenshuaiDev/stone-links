@@ -1,0 +1,42 @@
+{
+  "sha256": "1e2e8f4aab06315b6bad27a034951f8c17a171615545720899f143e896bf7aaa",
+  "bytes": 230882,
+  "revision": {
+    "name": "H08 visual manual",
+    "modelId": "2fa178c8-8938-4df5-b825-ba02bf36b141",
+    "deviceId": "2381e2a7-c51b-44b2-acd4-ee5e2dd379fb",
+    "assetId": "3e4e5e08-fdb4-435a-a033-ae12712ff74b",
+    "revisionId": "61760691-86b5-4117-ad59-1260f6dd9fef",
+    "expectedVersion": "3"
+  },
+  "pages": [
+    {
+      "browserName": "chromium",
+      "page": 1,
+      "width": 1200,
+      "height": 1538,
+      "sha256": "b4304364e10844cca8ed760866881eb6d160547d88cacab38a1237d6227d0bb5"
+    },
+    {
+      "browserName": "chromium",
+      "page": 2,
+      "width": 1200,
+      "height": 1538,
+      "sha256": "7175401cdb986b8ee03ec51506ca310ebb3af1a132efabdc6df42854d5e0960b"
+    },
+    {
+      "browserName": "webkit",
+      "page": 1,
+      "width": 1200,
+      "height": 1538,
+      "sha256": "c45f52cde0d675a5434eed8f13e0d5ee0820c8ffedbe151f8f3ee6d225872848"
+    },
+    {
+      "browserName": "webkit",
+      "page": 2,
+      "width": 1200,
+      "height": 1538,
+      "sha256": "b67d139e51635aefc024a3878bea02efbb11cd1156f662b726f7ab606494ce16"
+    }
+  ]
+}

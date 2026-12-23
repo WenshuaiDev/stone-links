@@ -39,7 +39,7 @@ func New() sql.Module {
 			p.Dependencies = []string{domain + ".read"}
 		case "transfer", "create":
 			p.InspectionMode = "INSPECTION_MODE_" + strings.ToUpper(name)
-			p.ContextFields = []access.ContextField{{Name: "category", ParameterType: "PARAMETER_TYPE_IDENTIFIER", Required: true, Domain: module + ".category"}}
+			p.ContextFields = []access.ContextField{{Name: "category", Label: "目标分类", ParameterType: "PARAMETER_TYPE_IDENTIFIER", Required: true, Domain: module + ".category"}}
 			if name == "transfer" {
 				p.Dependencies = []string{domain + ".update"}
 			}

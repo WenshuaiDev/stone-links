@@ -21,12 +21,12 @@ const relNS = "http://schemas.openxmlformats.org/officeDocument/2006/relationshi
 const packageNS = "http://schemas.openxmlformats.org/package/2006/relationships"
 const declaration = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>`
 
-var columns = []string{"设备编码", "设备名称", "设备类型", "设备厂商", "设备型号", "出厂序列号", "备注"}
+var columns = []string{"设备编码", "设备名称", "设备类型路径", "型号编码", "设备厂商", "厂商型号", "出厂序列号", "备注"}
 var escaped = regexp.MustCompile(`_x[0-9A-Fa-f]{4}_`)
 
 type Row struct {
 	Number         int32
-	Cells          [7]string
+	Cells          [8]string
 	Field, Problem string
 }
 type sheet struct {
@@ -35,10 +35,12 @@ type sheet struct {
 }
 
 var instructions = [][]string{
-	{"设备名称、设备类型必填，其余列选填。每台设备一行，全部使用文本格式。"},
+	{"设备名称必填。填写型号编码、设备厂商和厂商型号组合或完整设备类型路径。每台设备一行，全部使用文本格式。"},
 	{"编码留空将在确认时分配。请保留序列号前导零，勿使用数字、日期或公式。"},
 	{"一次最多 1,000 行，文件最大 2 MiB。没有编码及完整厂商和序列号的设备重复上传可能重复建档。"},
-	columns, {"CJ-001", "1 号采集器", "采集器", "示例厂商", "A1", "000012", "示例，不会导入"},
+	columns, {"YB-001", "1 号应变计", "", "MDL-00000001", "", "", "000012", "按型号编码登记"},
+	{"CJ-001", "1 号采集器", "", "", "示例厂商", "A1", "000013", "按厂商和厂商型号登记"},
+	{"BY-001", "备用传感器", "传感器/应变传感器", "", "", "", "000014", "直接登记类型"},
 }
 var failureHead = []string{"新行号", "原行号", "字段", "错误", "处理建议"}
 

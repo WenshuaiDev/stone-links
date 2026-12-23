@@ -44,9 +44,10 @@ func queryDevices(db pg.Store, p in.Plan, f *pb.DeviceFilter, ids []string) (pg.
 	if keyword != "" {
 		pattern := q.Arg(keyword)
 		var parts []string
-		for _, field := range []string{"device_code", "name", "type_name", "manufacturer", "model", "serial_number"} {
+		for _, field := range []string{"device_code", "name", "manufacturer", "model_name", "model_code", "vendor_model", "serial_number"} {
 			parts = append(parts, "strpos(lower(d."+field+"),lower("+pattern+"))>0")
 		}
+		parts = append(parts, "strpos(lower(array_to_string(d.path_names,'/')),lower("+pattern+"))>0")
 		q.And(strings.Join(parts, " OR "))
 	}
 	if len(f.Statuses) > 0 {
@@ -59,20 +60,45 @@ func queryDevices(db pg.Store, p in.Plan, f *pb.DeviceFilter, ids []string) (pg.
 		}
 		q.And("d.status=ANY(" + q.Arg(names) + "::text[])")
 	}
-	for _, values := range []struct {
-		key, field string
-		items      []string
-		max        int
-	}{
-		{"typeNames", "type_name", f.TypeNames, 64}, {"manufacturers", "manufacturer", f.Manufacturers, 128}, {"models", "model", f.Models, 100},
-	} {
-		if len(values.items) == 0 {
-			continue
+	if f.GetAssociationState() == pb.AssociationState_ASSOCIATION_STATE_DIRECT {
+		if len(f.ModelIds) > 0 || f.ModelCode != nil {
+			return q, invalid("filter.associationState")
 		}
-		if err := uniqueStrings(values.items, "filter."+values.key, values.max, false); err != nil {
+		q.And("d.model_id IS NULL")
+	} else if f.GetAssociationState() == pb.AssociationState_ASSOCIATION_STATE_LINKED {
+		q.And("d.model_id IS NOT NULL")
+	} else if f.AssociationState != nil {
+		return q, invalid("filter.associationState")
+	}
+	if f.ModelCode != nil {
+		code, ok := d.Text(f.GetModelCode(), true, 64)
+		if !ok {
+			return q, invalid("filter.modelCode")
+		}
+		q.And("strpos(d.model_code," + q.Arg(d.Fold(code)) + ")>0")
+	}
+	if path, err := pathQuery(f.GetPathQuery()); err != nil {
+		return q, err
+	} else if path != "" {
+		q.And("strpos(lower(array_to_string(d.path_names,'/')),lower(" + q.Arg(path) + "))>0")
+	}
+	if len(f.Manufacturers) > 0 {
+		if err := uniqueStrings(f.Manufacturers, "filter.manufacturers", 128, false); err != nil {
 			return q, err
 		}
-		q.And("d." + values.field + "=ANY(" + q.Arg(values.items) + "::text[])")
+		q.And("d.manufacturer=ANY(" + q.Arg(f.Manufacturers) + "::text[])")
+	}
+	if len(f.TypeIds) > 0 {
+		if err := uniqueStrings(f.TypeIds, "filter.typeIds", 36, true); err != nil {
+			return q, err
+		}
+		q.Types(f.TypeIds, f.IncludeDescendants == nil || f.GetIncludeDescendants())
+	}
+	if len(f.ModelIds) > 0 {
+		if err := uniqueStrings(f.ModelIds, "filter.modelIds", 36, true); err != nil {
+			return q, err
+		}
+		q.And("d.model_id=ANY(" + q.Arg(f.ModelIds) + "::uuid[])")
 	}
 	if len(f.GroupIds) > 0 {
 		if f.GetUngrouped() {
@@ -134,12 +160,23 @@ func available(p in.Plan, x pg.Device) []string {
 		}
 		actions = append(actions, item.code)
 	}
+	if x.Status != d.Retired {
+		codes := []string{a.BindModel, a.BatchBindModel}
+		if x.ModelID != "" {
+			codes = []string{a.ReplaceModel, a.UnbindModel}
+		}
+		for _, code := range codes {
+			if allowed(plan(p, code), x) {
+				actions = append(actions, code)
+			}
+		}
+	}
 	return actions
 }
 
 func row(p in.Plan, x pg.Device) *pb.DeviceRow {
 	r := &pb.DeviceRow{
-		DeviceId: x.ID, DeviceCode: x.Code, Name: x.Name, TypeName: x.TypeName, Manufacturer: x.Manufacturer, Model: x.Model,
+		DeviceId: x.ID, DeviceCode: x.Code, Name: x.Name, EffectiveType: effective(x.Profile), ModelSummary: summary(x.Profile), Manufacturer: x.Manufacturer, CatalogStamp: x.Stamp, CatalogUpdatedAt: timestamppb.New(x.CatalogUpdated), Ungrouped: len(x.Groups) == 0,
 		SerialNumber: x.SerialNumber, Status: status(x.Status), Version: x.Version, MembershipVersion: x.MembershipVersion,
 		CreatedAt: timestamppb.New(x.CreatedAt), UpdatedAt: timestamppb.New(x.UpdatedAt), AllowedActions: available(p, x),
 	}
@@ -201,7 +238,7 @@ func (s *Service) ListDevices(ctx context.Context, v in.View, p in.Plan, msg pro
 	if err != nil {
 		return nil, err
 	}
-	total, err := db.DeviceCount(q)
+	counts, err := db.Distribution(q)
 	if err != nil {
 		return nil, err
 	}
@@ -209,7 +246,7 @@ func (s *Service) ListDevices(ctx context.Context, v in.View, p in.Plan, msg pro
 	if err != nil {
 		return nil, err
 	}
-	out := &pb.ListDevicesResponse{Total: total, Page: page.number, PageSize: page.size}
+	out := &pb.ListDevicesResponse{Total: counts[0] + counts[1] + counts[2] + counts[3], Distribution: &pb.DeviceDistribution{Pending: counts[0], Enabled: counts[1], Disabled: counts[2], Retired: counts[3]}, Page: page.number, PageSize: page.size}
 	for _, x := range devices {
 		out.Items = append(out.Items, row(p, x))
 	}
@@ -239,7 +276,7 @@ func (s *Service) ListDeviceHistory(ctx context.Context, v in.View, p in.Plan, m
 	q := pg.Query{}
 	q.And("device_id=" + q.Arg(x.ID))
 	if r.EventType != nil {
-		if !slices.Contains([]string{"REGISTER", "UPDATE", "IMPORT", "FIRST_ENABLE", "RE_ENABLE", d.Disable, d.Retire, d.Delete, d.Join, d.Leave}, *r.EventType) {
+		if !slices.Contains([]string{"REGISTER", "UPDATE", "IMPORT", "FIRST_ENABLE", "RE_ENABLE", d.Disable, d.Retire, d.Delete, d.Join, d.Leave, "BIND_MODEL", "UNBIND_MODEL", "REPLACE_MODEL", "BATCH_BIND_MODEL", "TYPE_CHANGED", "MODEL_CHANGED"}, *r.EventType) {
 			return nil, invalid("eventType")
 		}
 		q.And("event_type=" + q.Arg(*r.EventType))
@@ -256,6 +293,12 @@ func (s *Service) ListDeviceHistory(ctx context.Context, v in.View, p in.Plan, m
 		event := &pb.Event{EventId: e.ID, EventType: e.Type, Actor: &pb.Actor{Id: e.ActorID, DisplayName: e.ActorName},
 			OccurredAt: timestamppb.New(e.At), Reason: e.Reason, Source: e.Source, Changes: changes(e.Changes), RequestId: e.RequestID,
 			OperationId: e.OperationID, BatchId: nonempty(e.BatchID), ItemId: nonempty(e.ItemID), Version: e.Version}
+		// A device history grant covers its projected labels, not directory
+		// operators or internal identifiers of other batch items.
+		if e.Source == "TYPE" && len(plan(p, a.TypeRead).Branches) == 0 ||
+			e.Source == "MODEL" && len(plan(p, a.ModelHistory).Branches) == 0 {
+			event.Actor, event.BatchId, event.ItemId = nil, nil, nil
+		}
 		if e.Group.ID != "" && visibleGroup(p, e.Group.ID) {
 			event.Group = groupLabel(e.Group)
 		}

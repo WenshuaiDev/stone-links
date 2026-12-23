@@ -220,8 +220,8 @@ func (c cell) value(table []string) (string, string) {
 	return c.Value, "请使用文本单元格"
 }
 
-var refPattern = regexp.MustCompile(`^([A-G])([1-9][0-9]{0,4})$`)
-var fields = []string{"deviceCode", "name", "typeName", "manufacturer", "model", "serialNumber", "remark"}
+var refPattern = regexp.MustCompile(`^([A-H])([1-9][0-9]{0,4})$`)
+var fields = []string{"deviceCode", "name", "typePath", "modelCode", "manufacturer", "vendorModel", "serialNumber", "remark"}
 
 func scan(data []byte, table []string, title string) ([]Row, error) {
 	decoder := xml.NewDecoder(bytes.NewReader(data))
@@ -327,7 +327,7 @@ func scan(data []byte, table []string, title string) ([]Row, error) {
 					if row.Problem != "" {
 						return nil, invalid
 					}
-					var expected [7]string
+					var expected [8]string
 					if title == "说明" {
 						if line > len(instructions) {
 							return nil, invalid
@@ -337,7 +337,7 @@ func scan(data []byte, table []string, title string) ([]Row, error) {
 						copy(expected[:], failureHead)
 					} else {
 						original, err := strconv.Atoi(row.Cells[1])
-						if line > 1001 || err != nil || original < 2 || original > 10001 || row.Cells[0] != strconv.Itoa(line) || row.Cells[4] != "请修正设备页对应列，重新上传并预检" || row.Cells[5] != "" || row.Cells[6] != "" {
+						if line > 1001 || err != nil || original < 2 || original > 10001 || row.Cells[0] != strconv.Itoa(line) || row.Cells[4] != "请修正设备页对应列，重新上传并预检" || row.Cells[5] != "" || row.Cells[6] != "" || row.Cells[7] != "" {
 							return nil, invalid
 						}
 						expected = row.Cells

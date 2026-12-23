@@ -10,7 +10,7 @@ import type { Message, UnknownEnum } from "@bufbuild/protobuf";
  * Describes the file identity/v1/permission.proto.
  */
 export const file_identity_v1_permission: GenFile = /*@__PURE__*/
-  fileDesc("ChxpZGVudGl0eS92MS9wZXJtaXNzaW9uLnByb3RvEgtpZGVudGl0eS52MSJQCgpTdWJqZWN0UmVmEiYKBGtpbmQYASABKA4yGC5pZGVudGl0eS52MS5TdWJqZWN0S2luZBIOCgZpc3N1ZXIYAiABKAkSCgoCaWQYAyABKAkidgoOU3ViamVjdFN1bW1hcnkSJgoEa2luZBgBIAEoDjIYLmlkZW50aXR5LnYxLlN1YmplY3RLaW5kEg4KBmlzc3VlchgCIAEoCRIKCgJpZBgDIAEoCRINCgVsYWJlbBgEIAEoCRIRCglhdmFpbGFibGUYBSABKAgigQEKDENvbnRleHRGaWVsZBIMCgRuYW1lGAEgASgJEg0KBWxhYmVsGAIgASgJEjIKDnBhcmFtZXRlcl90eXBlGAMgASgOMhouaWRlbnRpdHkudjEuUGFyYW1ldGVyVHlwZRIQCghyZXF1aXJlZBgEIAEoCBIOCgZkb21haW4YBSABKAki4wMKClBlcm1pc3Npb24SDAoEY29kZRgBIAEoCRIOCgZtb2R1bGUYAiABKAkSDAoEbmFtZRgDIAEoCRITCgtkZXNjcmlwdGlvbhgEIAEoCRIUCgxzY29wZV9kb21haW4YBSABKAkSFgoOc2NvcGVfcmVxdWlyZWQYBiABKAgSFAoMZGVwZW5kZW5jaWVzGAcgAygJEioKCnJpc2tfbGV2ZWwYCSABKA4yFi5pZGVudGl0eS52MS5SaXNrTGV2ZWwSLwoNc3ViamVjdF9raW5kcxgKIAMoDjIYLmlkZW50aXR5LnYxLlN1YmplY3RLaW5kEi0KBnN0YXR1cxgLIAEoDjIdLmlkZW50aXR5LnYxLlBlcm1pc3Npb25TdGF0dXMSDwoHdmVyc2lvbhgMIAEoBRISCgpzb3J0X29yZGVyGA0gASgFEjQKD2luc3BlY3Rpb25fbW9kZRgOIAEoDjIbLmlkZW50aXR5LnYxLkluc3BlY3Rpb25Nb2RlEjEKDmNvbnRleHRfZmllbGRzGA8gAygLMhkuaWRlbnRpdHkudjEuQ29udGV4dEZpZWxkEh8KEnJvbGVfcGVybWlzc2lvbl9pZBgQIAEoCUgAiAEBQhUKE19yb2xlX3Blcm1pc3Npb25faWQqYAoLU3ViamVjdEtpbmQSHAoYU1VCSkVDVF9LSU5EX1VOU1BFQ0lGSUVEEAASFQoRU1VCSkVDVF9LSU5EX1VTRVIQARIcChhTVUJKRUNUX0tJTkRfQVBQTElDQVRJT04QAiptCglSaXNrTGV2ZWwSGgoWUklTS19MRVZFTF9VTlNQRUNJRklFRBAAEhUKEVJJU0tfTEVWRUxfTk9STUFMEAESEwoPUklTS19MRVZFTF9ISUdIEAISGAoUUklTS19MRVZFTF9QUk9URUNURUQQAyqjAQoOSW5zcGVjdGlvbk1vZGUSHwobSU5TUEVDVElPTl9NT0RFX1VOU1BFQ0lGSUVEEAASGgoWSU5TUEVDVElPTl9NT0RFX0dMT0JBTBABEhoKFklOU1BFQ1RJT05fTU9ERV9UQVJHRVQQAhIaChZJTlNQRUNUSU9OX01PREVfQ1JFQVRFEAMSHAoYSU5TUEVDVElPTl9NT0RFX1RSQU5TRkVSEAQqcgoQUGVybWlzc2lvblN0YXR1cxIhCh1QRVJNSVNTSU9OX1NUQVRVU19VTlNQRUNJRklFRBAAEhwKGFBFUk1JU1NJT05fU1RBVFVTX0FDVElWRRABEh0KGVBFUk1JU1NJT05fU1RBVFVTX1JFVElSRUQQAir0AgoNUGFyYW1ldGVyVHlwZRIeChpQQVJBTUVURVJfVFlQRV9VTlNQRUNJRklFRBAAEhcKE1BBUkFNRVRFUl9UWVBFX05PTkUQARIdChlQQVJBTUVURVJfVFlQRV9JREVOVElGSUVSEAISIgoeUEFSQU1FVEVSX1RZUEVfSURFTlRJRklFUl9MSVNUEAMSGQoVUEFSQU1FVEVSX1RZUEVfU1RSSU5HEAQSHgoaUEFSQU1FVEVSX1RZUEVfU1RSSU5HX0xJU1QQBRIZChVQQVJBTUVURVJfVFlQRV9OVU1CRVIQBhIfChtQQVJBTUVURVJfVFlQRV9OVU1CRVJfUkFOR0UQBxIaChZQQVJBTUVURVJfVFlQRV9CT09MRUFOEAgSFwoTUEFSQU1FVEVSX1RZUEVfRU5VTRAJEhwKGFBBUkFNRVRFUl9UWVBFX0VOVU1fTElTVBAKEh0KGVBBUkFNRVRFUl9UWVBFX1RJTUVfUkFOR0UQC0IvWi1zdG9uZS1saW5rcy9zZXJ2ZXIvZ2VuL2lkZW50aXR5L3YxO2lkZW50aXR5djFiBnByb3RvMw");
+  fileDesc("ChxpZGVudGl0eS92MS9wZXJtaXNzaW9uLnByb3RvEgtpZGVudGl0eS52MSJQCgpTdWJqZWN0UmVmEiYKBGtpbmQYASABKA4yGC5pZGVudGl0eS52MS5TdWJqZWN0S2luZBIOCgZpc3N1ZXIYAiABKAkSCgoCaWQYAyABKAkidgoOU3ViamVjdFN1bW1hcnkSJgoEa2luZBgBIAEoDjIYLmlkZW50aXR5LnYxLlN1YmplY3RLaW5kEg4KBmlzc3VlchgCIAEoCRIKCgJpZBgDIAEoCRINCgVsYWJlbBgEIAEoCRIRCglhdmFpbGFibGUYBSABKAgigQEKDENvbnRleHRGaWVsZBIMCgRuYW1lGAEgASgJEg0KBWxhYmVsGAIgASgJEjIKDnBhcmFtZXRlcl90eXBlGAMgASgOMhouaWRlbnRpdHkudjEuUGFyYW1ldGVyVHlwZRIQCghyZXF1aXJlZBgEIAEoCBIOCgZkb21haW4YBSABKAkieQoVQ29uZGl0aW9uYWxEZXBlbmRlbmN5EhcKD3Blcm1pc3Npb25fY29kZRgBIAEoCRISCgpzY29wZV9jb2RlGAIgASgJEg8KB3B1cnBvc2UYAyABKAkSEgoKc2FtZV9ncmFudBgEIAEoCBIOCgZkb21haW4YBSABKAki/wQKClBlcm1pc3Npb24SDAoEY29kZRgBIAEoCRIOCgZtb2R1bGUYAiABKAkSDAoEbmFtZRgDIAEoCRITCgtkZXNjcmlwdGlvbhgEIAEoCRIUCgxzY29wZV9kb21haW4YBSABKAkSFgoOc2NvcGVfcmVxdWlyZWQYBiABKAgSFAoMZGVwZW5kZW5jaWVzGAcgAygJEioKCnJpc2tfbGV2ZWwYCSABKA4yFi5pZGVudGl0eS52MS5SaXNrTGV2ZWwSLwoNc3ViamVjdF9raW5kcxgKIAMoDjIYLmlkZW50aXR5LnYxLlN1YmplY3RLaW5kEi0KBnN0YXR1cxgLIAEoDjIdLmlkZW50aXR5LnYxLlBlcm1pc3Npb25TdGF0dXMSDwoHdmVyc2lvbhgMIAEoBRISCgpzb3J0X29yZGVyGA0gASgFEjQKD2luc3BlY3Rpb25fbW9kZRgOIAEoDjIbLmlkZW50aXR5LnYxLkluc3BlY3Rpb25Nb2RlEjEKDmNvbnRleHRfZmllbGRzGA8gAygLMhkuaWRlbnRpdHkudjEuQ29udGV4dEZpZWxkEh8KEnJvbGVfcGVybWlzc2lvbl9pZBgQIAEoCUgAiAEBEkQKGGNvbmRpdGlvbmFsX2RlcGVuZGVuY2llcxgRIAMoCzIiLmlkZW50aXR5LnYxLkNvbmRpdGlvbmFsRGVwZW5kZW5jeRIaCg10YXJnZXRfZG9tYWluGBIgASgJSAGIAQESFwoKZ3JvdXBfbmFtZRgTIAEoCUgCiAEBQhUKE19yb2xlX3Blcm1pc3Npb25faWRCEAoOX3RhcmdldF9kb21haW5CDQoLX2dyb3VwX25hbWUqYAoLU3ViamVjdEtpbmQSHAoYU1VCSkVDVF9LSU5EX1VOU1BFQ0lGSUVEEAASFQoRU1VCSkVDVF9LSU5EX1VTRVIQARIcChhTVUJKRUNUX0tJTkRfQVBQTElDQVRJT04QAiptCglSaXNrTGV2ZWwSGgoWUklTS19MRVZFTF9VTlNQRUNJRklFRBAAEhUKEVJJU0tfTEVWRUxfTk9STUFMEAESEwoPUklTS19MRVZFTF9ISUdIEAISGAoUUklTS19MRVZFTF9QUk9URUNURUQQAyqjAQoOSW5zcGVjdGlvbk1vZGUSHwobSU5TUEVDVElPTl9NT0RFX1VOU1BFQ0lGSUVEEAASGgoWSU5TUEVDVElPTl9NT0RFX0dMT0JBTBABEhoKFklOU1BFQ1RJT05fTU9ERV9UQVJHRVQQAhIaChZJTlNQRUNUSU9OX01PREVfQ1JFQVRFEAMSHAoYSU5TUEVDVElPTl9NT0RFX1RSQU5TRkVSEAQqcgoQUGVybWlzc2lvblN0YXR1cxIhCh1QRVJNSVNTSU9OX1NUQVRVU19VTlNQRUNJRklFRBAAEhwKGFBFUk1JU1NJT05fU1RBVFVTX0FDVElWRRABEh0KGVBFUk1JU1NJT05fU1RBVFVTX1JFVElSRUQQAir0AgoNUGFyYW1ldGVyVHlwZRIeChpQQVJBTUVURVJfVFlQRV9VTlNQRUNJRklFRBAAEhcKE1BBUkFNRVRFUl9UWVBFX05PTkUQARIdChlQQVJBTUVURVJfVFlQRV9JREVOVElGSUVSEAISIgoeUEFSQU1FVEVSX1RZUEVfSURFTlRJRklFUl9MSVNUEAMSGQoVUEFSQU1FVEVSX1RZUEVfU1RSSU5HEAQSHgoaUEFSQU1FVEVSX1RZUEVfU1RSSU5HX0xJU1QQBRIZChVQQVJBTUVURVJfVFlQRV9OVU1CRVIQBhIfChtQQVJBTUVURVJfVFlQRV9OVU1CRVJfUkFOR0UQBxIaChZQQVJBTUVURVJfVFlQRV9CT09MRUFOEAgSFwoTUEFSQU1FVEVSX1RZUEVfRU5VTRAJEhwKGFBBUkFNRVRFUl9UWVBFX0VOVU1fTElTVBAKEh0KGVBBUkFNRVRFUl9UWVBFX1RJTUVfUkFOR0UQC0IvWi1zdG9uZS1saW5rcy9zZXJ2ZXIvZ2VuL2lkZW50aXR5L3YxO2lkZW50aXR5djFiBnByb3RvMw");
 
 /**
  * @generated from message identity.v1.SubjectRef
@@ -114,6 +114,46 @@ export const ContextFieldSchema: GenMessage<ContextField> = /*@__PURE__*/
   messageDesc(file_identity_v1_permission, 2);
 
 /**
+ * scope_code selects a prerequisite when the grant is bound. A purpose
+ * instead requires the extra permission only for that runtime operation.
+ *
+ * @generated from message identity.v1.ConditionalDependency
+ */
+export type ConditionalDependency = Message<"identity.v1.ConditionalDependency"> & {
+  /**
+   * @generated from field: string permission_code = 1;
+   */
+  permissionCode: string;
+
+  /**
+   * @generated from field: string scope_code = 2;
+   */
+  scopeCode: string;
+
+  /**
+   * @generated from field: string purpose = 3;
+   */
+  purpose: string;
+
+  /**
+   * @generated from field: bool same_grant = 4;
+   */
+  sameGrant: boolean;
+
+  /**
+   * @generated from field: string domain = 5;
+   */
+  domain: string;
+};
+
+/**
+ * Describes the message identity.v1.ConditionalDependency.
+ * Use `create(ConditionalDependencySchema)` to create a new message.
+ */
+export const ConditionalDependencySchema: GenMessage<ConditionalDependency> = /*@__PURE__*/
+  messageDesc(file_identity_v1_permission, 3);
+
+/**
  * @generated from message identity.v1.Permission
  */
 export type Permission = Message<"identity.v1.Permission"> & {
@@ -191,6 +231,21 @@ export type Permission = Message<"identity.v1.Permission"> & {
    * @generated from field: optional string role_permission_id = 16;
    */
   rolePermissionId?: string | undefined;
+
+  /**
+   * @generated from field: repeated identity.v1.ConditionalDependency conditional_dependencies = 17;
+   */
+  conditionalDependencies: ConditionalDependency[];
+
+  /**
+   * @generated from field: optional string target_domain = 18;
+   */
+  targetDomain?: string | undefined;
+
+  /**
+   * @generated from field: optional string group_name = 19;
+   */
+  groupName?: string | undefined;
 };
 
 /**
@@ -198,7 +253,7 @@ export type Permission = Message<"identity.v1.Permission"> & {
  * Use `create(PermissionSchema)` to create a new message.
  */
 export const PermissionSchema: GenMessage<Permission> = /*@__PURE__*/
-  messageDesc(file_identity_v1_permission, 3);
+  messageDesc(file_identity_v1_permission, 4);
 
 /**
  * @generated from enum identity.v1.SubjectKind

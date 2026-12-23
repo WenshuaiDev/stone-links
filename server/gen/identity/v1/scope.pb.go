@@ -215,24 +215,25 @@ func (x *ScopeConstraints) GetSearchable() bool {
 }
 
 type ScopeDefinition struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Code          string                 `protobuf:"bytes,1,opt,name=code,proto3" json:"code,omitempty"`
-	Module        string                 `protobuf:"bytes,2,opt,name=module,proto3" json:"module,omitempty"`
-	Domain        string                 `protobuf:"bytes,3,opt,name=domain,proto3" json:"domain,omitempty"`
-	Name          string                 `protobuf:"bytes,4,opt,name=name,proto3" json:"name,omitempty"`
-	Description   string                 `protobuf:"bytes,5,opt,name=description,proto3" json:"description,omitempty"`
-	Version       int32                  `protobuf:"varint,6,opt,name=version,proto3" json:"version,omitempty"`
-	ParameterType ParameterType          `protobuf:"varint,7,opt,name=parameter_type,json=parameterType,proto3,enum=identity.v1.ParameterType" json:"parameter_type,omitempty"`
-	EditorKey     string                 `protobuf:"bytes,8,opt,name=editor_key,json=editorKey,proto3" json:"editor_key,omitempty"`
-	Dynamic       bool                   `protobuf:"varint,9,opt,name=dynamic,proto3" json:"dynamic,omitempty"`
-	Capabilities  []string               `protobuf:"bytes,10,rep,name=capabilities,proto3" json:"capabilities,omitempty"`
-	Constraints   *ScopeConstraints      `protobuf:"bytes,11,opt,name=constraints,proto3" json:"constraints,omitempty"`
-	Options       []*ScopeOption         `protobuf:"bytes,12,rep,name=options,proto3" json:"options,omitempty"`
-	GroupSlot     string                 `protobuf:"bytes,13,opt,name=group_slot,json=groupSlot,proto3" json:"group_slot,omitempty"`
-	Standalone    bool                   `protobuf:"varint,14,opt,name=standalone,proto3" json:"standalone,omitempty"`
-	MaxGroups     int32                  `protobuf:"varint,15,opt,name=max_groups,json=maxGroups,proto3" json:"max_groups,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	Code               string                 `protobuf:"bytes,1,opt,name=code,proto3" json:"code,omitempty"`
+	Module             string                 `protobuf:"bytes,2,opt,name=module,proto3" json:"module,omitempty"`
+	Domain             string                 `protobuf:"bytes,3,opt,name=domain,proto3" json:"domain,omitempty"`
+	Name               string                 `protobuf:"bytes,4,opt,name=name,proto3" json:"name,omitempty"`
+	Description        string                 `protobuf:"bytes,5,opt,name=description,proto3" json:"description,omitempty"`
+	Version            int32                  `protobuf:"varint,6,opt,name=version,proto3" json:"version,omitempty"`
+	ParameterType      ParameterType          `protobuf:"varint,7,opt,name=parameter_type,json=parameterType,proto3,enum=identity.v1.ParameterType" json:"parameter_type,omitempty"`
+	EditorKey          string                 `protobuf:"bytes,8,opt,name=editor_key,json=editorKey,proto3" json:"editor_key,omitempty"`
+	Dynamic            bool                   `protobuf:"varint,9,opt,name=dynamic,proto3" json:"dynamic,omitempty"`
+	Capabilities       []string               `protobuf:"bytes,10,rep,name=capabilities,proto3" json:"capabilities,omitempty"`
+	Constraints        *ScopeConstraints      `protobuf:"bytes,11,opt,name=constraints,proto3" json:"constraints,omitempty"`
+	Options            []*ScopeOption         `protobuf:"bytes,12,rep,name=options,proto3" json:"options,omitempty"`
+	GroupSlot          string                 `protobuf:"bytes,13,opt,name=group_slot,json=groupSlot,proto3" json:"group_slot,omitempty"`
+	Standalone         bool                   `protobuf:"varint,14,opt,name=standalone,proto3" json:"standalone,omitempty"`
+	MaxGroups          int32                  `protobuf:"varint,15,opt,name=max_groups,json=maxGroups,proto3" json:"max_groups,omitempty"`
+	RequiresPermission *string                `protobuf:"bytes,16,opt,name=requires_permission,json=requiresPermission,proto3,oneof" json:"requires_permission,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *ScopeDefinition) Reset() {
@@ -368,6 +369,13 @@ func (x *ScopeDefinition) GetMaxGroups() int32 {
 		return x.MaxGroups
 	}
 	return 0
+}
+
+func (x *ScopeDefinition) GetRequiresPermission() string {
+	if x != nil && x.RequiresPermission != nil {
+		return *x.RequiresPermission
+	}
+	return ""
 }
 
 type NoParameters struct {
@@ -984,6 +992,7 @@ type SimulationCandidate struct {
 	InspectionMode InspectionMode         `protobuf:"varint,4,opt,name=inspection_mode,json=inspectionMode,proto3,enum=identity.v1.InspectionMode" json:"inspection_mode,omitempty"`
 	ContextFields  []*ContextField        `protobuf:"bytes,5,rep,name=context_fields,json=contextFields,proto3" json:"context_fields,omitempty"`
 	ScopeRequired  bool                   `protobuf:"varint,6,opt,name=scope_required,json=scopeRequired,proto3" json:"scope_required,omitempty"`
+	TargetDomain   *string                `protobuf:"bytes,7,opt,name=target_domain,json=targetDomain,proto3,oneof" json:"target_domain,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -1058,6 +1067,13 @@ func (x *SimulationCandidate) GetScopeRequired() bool {
 		return x.ScopeRequired
 	}
 	return false
+}
+
+func (x *SimulationCandidate) GetTargetDomain() string {
+	if x != nil && x.TargetDomain != nil {
+		return *x.TargetDomain
+	}
+	return ""
 }
 
 type ListPermissionsResponse struct {
@@ -1828,7 +1844,7 @@ const file_identity_v1_scope_proto_rawDesc = "" +
 	"\amaximum\x18\x05 \x01(\tR\amaximum\x12\x1e\n" +
 	"\n" +
 	"searchable\x18\x06 \x01(\bR\n" +
-	"searchable\"\x98\x04\n" +
+	"searchable\"\xe6\x04\n" +
 	"\x0fScopeDefinition\x12\x12\n" +
 	"\x04code\x18\x01 \x01(\tR\x04code\x12\x16\n" +
 	"\x06module\x18\x02 \x01(\tR\x06module\x12\x16\n" +
@@ -1850,7 +1866,9 @@ const file_identity_v1_scope_proto_rawDesc = "" +
 	"standalone\x18\x0e \x01(\bR\n" +
 	"standalone\x12\x1d\n" +
 	"\n" +
-	"max_groups\x18\x0f \x01(\x05R\tmaxGroups\"\x0e\n" +
+	"max_groups\x18\x0f \x01(\x05R\tmaxGroups\x124\n" +
+	"\x13requires_permission\x18\x10 \x01(\tH\x00R\x12requiresPermission\x88\x01\x01B\x16\n" +
+	"\x14_requires_permission\"\x0e\n" +
 	"\fNoParameters\" \n" +
 	"\x06Values\x12\x16\n" +
 	"\x06values\x18\x01 \x03(\tR\x06values\"7\n" +
@@ -1907,14 +1925,16 @@ const file_identity_v1_scope_proto_rawDesc = "" +
 	"\a_moduleB\x0f\n" +
 	"\r_scope_domainB\t\n" +
 	"\a_intentB\a\n" +
-	"\x05_kind\"\x8f\x02\n" +
+	"\x05_kind\"\xcb\x02\n" +
 	"\x13SimulationCandidate\x12\x12\n" +
 	"\x04code\x18\x01 \x01(\tR\x04code\x12\x12\n" +
 	"\x04name\x18\x02 \x01(\tR\x04name\x12!\n" +
 	"\fscope_domain\x18\x03 \x01(\tR\vscopeDomain\x12D\n" +
 	"\x0finspection_mode\x18\x04 \x01(\x0e2\x1b.identity.v1.InspectionModeR\x0einspectionMode\x12@\n" +
 	"\x0econtext_fields\x18\x05 \x03(\v2\x19.identity.v1.ContextFieldR\rcontextFields\x12%\n" +
-	"\x0escope_required\x18\x06 \x01(\bR\rscopeRequired\"\xdd\x01\n" +
+	"\x0escope_required\x18\x06 \x01(\bR\rscopeRequired\x12(\n" +
+	"\rtarget_domain\x18\a \x01(\tH\x00R\ftargetDomain\x88\x01\x01B\x10\n" +
+	"\x0e_target_domain\"\xdd\x01\n" +
 	"\x17ListPermissionsResponse\x12@\n" +
 	"\n" +
 	"candidates\x18\x05 \x03(\v2 .identity.v1.SimulationCandidateR\n" +
@@ -2117,6 +2137,7 @@ func file_identity_v1_scope_proto_init() {
 		return
 	}
 	file_identity_v1_permission_proto_init()
+	file_identity_v1_scope_proto_msgTypes[2].OneofWrappers = []any{}
 	file_identity_v1_scope_proto_msgTypes[7].OneofWrappers = []any{
 		(*Parameters_None)(nil),
 		(*Parameters_Identifier)(nil),
@@ -2131,6 +2152,7 @@ func file_identity_v1_scope_proto_init() {
 		(*Parameters_TimeRange)(nil),
 	}
 	file_identity_v1_scope_proto_msgTypes[10].OneofWrappers = []any{}
+	file_identity_v1_scope_proto_msgTypes[11].OneofWrappers = []any{}
 	file_identity_v1_scope_proto_msgTypes[13].OneofWrappers = []any{}
 	file_identity_v1_scope_proto_msgTypes[15].OneofWrappers = []any{}
 	file_identity_v1_scope_proto_msgTypes[17].OneofWrappers = []any{}

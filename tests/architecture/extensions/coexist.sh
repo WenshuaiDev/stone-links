@@ -9,7 +9,7 @@ mkdir "${EVIDENCE_DIR:?}"
 export IP_LIMIT=2000 FAILURE_LIMIT=200
 start_test_environment coexist
 device_up
-harness node /checks/contract/device/cases.mjs seed
+harness node /checks/contract/device/cases.mjs coexist
 compose stop server web
 prepare_providers
 for unit in assembly a b; do

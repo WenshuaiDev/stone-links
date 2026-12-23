@@ -31,7 +31,18 @@ type execution interface {
 func (s *Service) freeze(ctx context.Context, db pg.Store, p in.Plan, r execution, confirmed []int32) (bool, error) {
 	id := r.GetBatchId()
 	token := r.GetPreviewToken()
-	op, replay, err := begin(ctx, db, p, r.GetOperationId(), token, id, confirmed)
+	var proof any = confirmed
+	decisions := map[string]*pb.BindingDecision{}
+	if bind, ok := r.(*pb.BatchBindDeviceModelRequest); ok {
+		proof = bind.Confirmations
+		for _, c := range bind.Confirmations {
+			if c == nil || !valid(c.ItemId) || decisions[c.ItemId] != nil {
+				return false, invalid("confirmations")
+			}
+			decisions[c.ItemId] = c
+		}
+	}
+	op, replay, err := begin(ctx, db, p, r.GetOperationId(), token, id, proof)
 	if err != nil {
 		return false, err
 	}
@@ -74,11 +85,27 @@ func (s *Service) freeze(ctx context.Context, db pg.Store, p in.Plan, r executio
 				}
 			}
 		}
+		if b.Kind == batchLink {
+			y.SameDuplicateKey = it.OldKey != "" && it.OldKey == it.Profile.DuplicateKey()
+		}
+		if b.Kind == batchLink && it.Result == duplicate {
+			c := decisions[it.ID]
+			delete(decisions, it.ID)
+			it.Confirmed = c.GetConfirmDuplicate()
+			if it.Difference && !c.GetConfirmDifference() {
+				it.Result, it.Reason = skipped, "DIFFERENCE_NOT_CONFIRMED"
+			} else if it.Duplicate && !it.Confirmed {
+				it.Result, it.Reason = skipped, "DUPLICATE_NOT_CONFIRMED"
+			}
+		}
 		y.Payload, err = json.Marshal(it)
 		if err != nil {
 			return false, err
 		}
 		records[i] = y
+	}
+	if len(decisions) > 0 {
+		return false, invalid("confirmations")
 	}
 	if len(choices) > 0 {
 		return false, invalid("confirmedRowNumbers")
@@ -142,6 +169,9 @@ func (s *Service) claim(ctx context.Context, r execution, confirmed []int32) (pg
 func applyExisting(ctx context.Context, db pg.Store, p in.Plan, b *batch, x item, e pg.Event) (int64, error) {
 	if x.Target == nil {
 		return 0, fail("INTERNAL")
+	}
+	if err := db.LockCatalog(); err != nil {
+		return 0, err
 	}
 	var g pg.Group
 	var err error
@@ -264,11 +294,30 @@ func apply(ctx context.Context, db pg.Store, p in.Plan, b *batch, op pg.Operatio
 	}
 	it.Result = success
 	var err error
-	if b.Kind == "IMPORT" {
+	if b.Kind == batchLink {
+		it.Version, err = saveLink(db, p, x, e)
+		meta.Category = "AUTHORIZATION"
+		meta.Summary = batchLink
+		meta.VersionBefore = it.Version - 1
+		meta.VersionAfter = it.Version
+	} else if b.Kind == "IMPORT" {
+		if err = db.LockCatalog(); err != nil {
+			return err
+		}
+		o, err := resolveRow(db, x.FileRow, nil)
+		if err != nil {
+			return err
+		}
+		if o.Stamp != x.Profile.Stamp || o.TypeID != x.Profile.TypeID || o.ModelID != x.Profile.ModelID {
+			return stale()
+		}
 		if !allowed(p, pg.Device{Creator: p.Subject.ID}) {
 			return fail("FORBIDDEN")
 		}
 		it.Device, _, err = register(db, x.Profile, x.Matches, x.Confirmed, b.Reserved, e)
+		if err != nil {
+			return err
+		}
 		it.Version = 1
 		meta.TargetID = it.Device
 		meta.VersionAfter = 1

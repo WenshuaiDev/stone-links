@@ -24,8 +24,8 @@ const deviceRPC = "/device.v1.DeviceService/"
 
 type deviceFixture struct {
 	*fixture
-	runtime, catalog        *gorm.DB
-	A, B, C, D1, D2, D3, D4 string
+	runtime, catalog                      *gorm.DB
+	A, B, C, D1, D2, D3, D4, DeviceTypeID string
 }
 
 func policyFixture(t *testing.T) *deviceFixture {
@@ -53,8 +53,10 @@ func policyFixture(t *testing.T) *deviceFixture {
 	for id, name := range map[string]string{x.A: "野外观测站", x.B: "实验室", x.C: "空组"} {
 		f.exec("INSERT INTO device_groups(id,name,created_by,updated_by) VALUES(?,?,?,?)", id, name, f.a.ID, f.a.ID)
 	}
+	x.DeviceTypeID = uuid.NewString()
+	f.exec("INSERT INTO device_types(id,name,created_by,updated_by) VALUES(?,'应变计',?,?)", x.DeviceTypeID, f.a.ID, f.a.ID)
 	for id, code := range map[string]string{x.D1: "CJ-001", x.D2: "YB-001", x.D3: "YB-002", x.D4: "YB-003"} {
-		f.exec("INSERT INTO devices(id,device_code,name,type_name,created_by,updated_by) VALUES(?,?,?,'应变计',?,?)", id, code, "合成样本 "+code, f.a.ID, f.a.ID)
+		f.exec("INSERT INTO devices(id,device_code,name,direct_type_id,created_by,updated_by) VALUES(?,?,?,?,?,?)", id, code, "合成样本 "+code, x.DeviceTypeID, f.a.ID, f.a.ID)
 	}
 	for _, pair := range [][2]string{{x.A, x.D1}, {x.A, x.D2}, {x.B, x.D2}, {x.B, x.D3}} {
 		f.exec("INSERT INTO device_group_members(group_id,device_id,joined_by) VALUES(?,?,?)", pair[0], pair[1], f.a.ID)
@@ -153,8 +155,8 @@ func (x *deviceFixture) grant(who in.User, roleName string, codes ...string) *d.
 
 func TestDevicePolicyA01A09A14G07G08(t *testing.T) {
 	x := policyFixture(t)
-	x.expectCount(15, "SELECT count(*) FROM permissions WHERE module='device' AND status='ACTIVE'")
-	x.expectCount(7, "SELECT count(*) FROM scope_versions WHERE scope_domain LIKE 'device.%'")
+	x.expectCount(41, "SELECT count(*) FROM permissions WHERE module='device' AND status='ACTIVE'")
+	x.expectCount(9, "SELECT count(*) FROM scope_versions WHERE scope_domain LIKE 'device.%'")
 	x.expectCount(0, "SELECT count(*) FROM role_permissions rp JOIN permissions p ON p.id=rp.permission_id WHERE p.module='device'")
 	for _, who := range []in.Meta{x.member, x.admin} {
 		x.execute(who, "ListDevices", "FORBIDDEN", nil)
@@ -309,7 +311,7 @@ func TestDevicePolicyA02A03CandidatesA04A05(t *testing.T) {
 	x.expectCount(count, "SELECT count(*) FROM grants")
 
 	many := deviceBinding(a.DeviceRead, a.SelectedDevices, x.D1)
-	x.exec("INSERT INTO devices(device_code,name,type_name,created_by,updated_by) SELECT 'BOUND-'||i,'样本','设备',?,? FROM generate_series(1,101)i", x.a.ID, x.a.ID)
+	x.exec("INSERT INTO devices(device_code,name,direct_type_id,created_by,updated_by) SELECT 'BOUND-'||i,'样本',?,?,? FROM generate_series(1,101)i", x.DeviceTypeID, x.a.ID, x.a.ID)
 	var ids []string
 	check(t, x.maintenance.Raw("SELECT id FROM devices WHERE device_code LIKE 'BOUND-%' ORDER BY id").Scan(&ids).Error)
 	many.Groups = nil
@@ -481,7 +483,7 @@ func TestDevicePolicyA09NoStitchingAndA12Remainder(t *testing.T) {
 		if row.DeviceId == x.D2 {
 			core.call(x.member, core.previewEdit(x.member, x.D2, "YB-001"), "")
 		} else {
-			core.call(x.member, &pb.PreviewDeviceUpdateRequest{Target: coreTarget(row.DeviceId, row.Version, row.MembershipVersion), Input: &pb.DeviceInput{Name: "不可见操作", TypeName: "传感器", DeviceCode: &row.DeviceCode}}, "FORBIDDEN")
+			core.call(x.member, &pb.PreviewDeviceUpdateRequest{Target: core.coreTarget(row.DeviceId, row.Version, row.MembershipVersion), Input: editDevice("不可见操作", row.DeviceCode)}, "FORBIDDEN")
 		}
 	}
 	x.expectCount(1, "SELECT count(*) FROM device_events WHERE event_type='UPDATE' AND device_id=?", x.D2)
@@ -524,7 +526,7 @@ func TestDevicePolicyA09NoStitchingAndA12Remainder(t *testing.T) {
 	x.inspect(x.admin, x.target(a.DeviceUpdate, x.D2), false)
 	x.update(x.D1, "")
 	x.update(x.D2, "FORBIDDEN")
-	x.exec("UPDATE devices SET status='RETIRED',retired_at=clock_timestamp(), retired_by=?, retire_reason='停用',retired_groups='[]' WHERE id=?", x.a.ID, x.D1)
+	x.exec("UPDATE devices SET status='RETIRED',retired_at=clock_timestamp(), retired_by=?, retire_reason='停用',retired_groups='[]', retired_catalog=(SELECT jsonb_build_object('typeId',id,'pathIds',path_ids,'pathNames',path_names,'stamp',tree_stamp,'manufacturer','') FROM device_type_view WHERE id=devices.direct_type_id) WHERE id=?", x.a.ID, x.D1)
 	x.inspect(x.admin, x.target(a.DeviceUpdate, x.D1), false)
 }
 
@@ -902,7 +904,7 @@ func TestDevicePolicyV02V03Reinstallation(t *testing.T) {
 		check(t, identity.SyncCatalog(ctx, x.catalog, x.config.Extensions, nil, nil))
 		x.expectCount(rev, "SELECT revision FROM authorization_state")
 		x.expectCount(1, "SELECT count(*) FROM grants WHERE id=? AND version=1", holder.ID)
-		x.expectCount(15, "SELECT count(*) FROM permissions WHERE module='device' AND status='ACTIVE'")
+		x.expectCount(41, "SELECT count(*) FROM permissions WHERE module='device' AND status='ACTIVE'")
 	}
 	// Two additional modules share the same local method name and target
 	// reference. Only the full RPC can select the corresponding action.
@@ -989,20 +991,196 @@ func TestDevicePolicyG12RestrictedMembership(t *testing.T) {
 	if options.Total != 1 || len(options.Devices) != 1 || options.Devices[0].DeviceId != x.D4 {
 		t.Fatal("unrelated devices offered")
 	}
-	stale := x.members(x.member, true, x.C, coreList(x.D4)...)
+	stale := x.members(x.member, true, x.C, x.coreList(x.D4)...)
 	x.call(x.second, &pb.UpdateDeviceGroupRequest{OperationId: uuid.NewString(), GroupId: x.C, ExpectedVersion: 1, Name: "仅限四号"}, "")
 	failed := x.checkBatch(x.member, stale, 0, 1, 0)
 	if failed.Items[0].GetReasonCode() != "PREVIEW_STALE" {
 		t.Fatal(failed.Items[0].GetReasonCode())
 	}
-	x.checkBatch(x.member, x.members(x.member, true, x.C, coreList(x.D4)...), 1, 0, 0)
+	x.checkBatch(x.member, x.members(x.member, true, x.C, x.coreList(x.D4)...), 1, 0, 0)
 	x.call(x.second, &pb.PreviewGroupDeletionRequest{GroupId: x.C, ExpectedVersion: 2, ExpectedMemberRevision: 2}, "STATE_CONFLICT")
-	x.checkBatch(x.member, x.members(x.member, false, x.C, coreTarget(x.D4, 1, 2)), 1, 0, 0)
-	denied := x.members(x.member, true, x.C, coreTarget(x.D4, 1, 3))
+	x.checkBatch(x.member, x.members(x.member, false, x.C, x.coreTarget(x.D4, 1, 2)), 1, 0, 0)
+	denied := x.members(x.member, true, x.C, x.coreTarget(x.D4, 1, 3))
 	x.commit(in.Request{Operation: "RevokeGrant", ID: holder.ID, ExpectedVersion: 1})
 	x.call(x.member, denied, "FORBIDDEN")
 	x.call(x.member, &pb.ListMembershipOptionsRequest{}, "FORBIDDEN")
 	del := x.call(x.second, &pb.PreviewGroupDeletionRequest{GroupId: x.C, ExpectedVersion: 2, ExpectedMemberRevision: 3}, "").(*pb.PreviewGroupDeletionResponse)
 	x.call(x.second, &pb.DeleteDeviceGroupRequest{OperationId: uuid.NewString(), PreviewToken: del.Preview.PreviewToken}, "")
 	x.expectCount(1, "SELECT count(*) FROM devices WHERE id=? AND deleted_at IS NULL AND version=1 AND membership_version=3", x.D4)
+}
+
+func (x *deviceFixture) policyModels() (string, string) {
+	x.t.Helper()
+	one, two := uuid.NewString(), uuid.NewString()
+	for id, code := range map[string]string{one: "M1", two: "M2"} {
+		x.exec("INSERT INTO device_models(id,code,name,type_id,manufacturer,vendor_model,status,created_by,updated_by) VALUES(?,?,?,?,?,?, 'ENABLED',?,?)", id, code, code, x.DeviceTypeID, "示例厂", code, x.a.ID, x.a.ID)
+	}
+	check(x.t, x.maintenance.Transaction(func(tx *gorm.DB) error {
+		if err := tx.Exec("UPDATE devices SET model_id=?,direct_type_id=NULL WHERE id IN (?,?)", one, x.D1, x.D2).Error; err != nil {
+			return err
+		}
+		return tx.Exec(`INSERT INTO device_events(device_id,event_type,actor_id,actor_name,source,changes,version,membership_version,operation_id,request_id,client_request_id)
+            SELECT id,'BIND_MODEL',?,'样本管理','MANUAL','[]',version,membership_version,gen_random_uuid(),gen_random_uuid(),gen_random_uuid() FROM devices WHERE model_id=?`, x.a.ID, one).Error
+	}))
+	return one, two
+}
+
+// A scoped source depends on its own read branch. A permission in another
+// grant cannot complete a missing dependency, even for the same recipient.
+func TestDevicePolicyCatalogA02A06A07(t *testing.T) {
+	x := policyFixture(t)
+	m1, m2 := x.policyModels()
+	restricted := x.role("关联实物", a.DeviceRead, a.MaterialPreview, a.ReplaceModel)
+	independent := x.role("独立型号", a.ModelRead, a.MaterialPreview)
+	l1, l2 := deviceBinding(a.MaterialPreview, a.ModelLibrary), deviceBinding(a.MaterialPreview, a.ModelViaDevice)
+	both := l1
+	both.Groups = append(slices.Clone(l1.Groups), l2.Groups...)
+	replace := deviceBinding(a.ReplaceModel, a.DevicesByGroup, x.A)
+	for _, q := range []in.Request{
+		grantTo(restricted, x.u.ID, deviceRead(x.B), l1, replace),
+		grantTo(independent, x.u.ID, l2),
+		grantTo(independent, x.u.ID, both),
+	} {
+		x.manage(x.admin, "PreviewChange", q, "INVALID_ARGUMENT")
+	}
+	for _, codes := range [][]string{{a.MaterialDownload}, {a.MaterialHistory}, {a.MaterialPreview}, {a.BindModel}, {a.DeviceRead, a.BatchBindModel}, {a.ModelCorrect}} {
+		x.manage(x.admin, "PreviewChange", in.Request{ID: independent.ID, Operation: "SetRolePermissions", PermissionCodes: codes, ExpectedVersion: independent.Version, Reason: "依赖缺失"}, "INVALID_ARGUMENT")
+	}
+	x.commit(grantTo(restricted, x.u.ID, deviceRead(x.B), l2, replace))
+	x.commit(grantTo(x.role("另一条读权", a.DeviceRead), x.u.ID, deviceRead(x.A)))
+	x.selected("PreviewModelReplacement", x.D2)
+	for _, row := range []struct {
+		source, id, model string
+		allowed           bool
+	}{
+		{"L2", x.D1, m1, false}, {"L2", x.D2, m1, true}, {"L2", x.D3, m1, false}, {"L2", x.D2, m2, false}, {"L1", "", m1, false},
+	} {
+		x.execute(x.member, "GetLinkedModel", "", func(v in.View, p in.Plan) error {
+			q, err := scope.MaterialAccess(ctx, v, p.Related[a.MaterialPreview], row.source, row.id, row.model, false)
+			if (len(q.Branches) > 0) != row.allowed {
+				t.Fatal("stitched read", row)
+			}
+			return err
+		})
+	}
+	for _, id := range []string{x.D1, x.D2, x.D3} {
+		q := x.target(a.ReplaceModel, id)
+		x.manage(x.admin, "InspectAccess", q, "INVALID_ARGUMENT")
+		q.Context = []d.ContextValue{{Name: "model_id", Value: d.Parameters{Identifier: &m2}}}
+		x.inspect(x.admin, q, id == x.D2)
+		q.Context[0].Value.Identifier = &m1
+		x.inspect(x.admin, q, false)
+	}
+}
+
+func TestDevicePolicyCatalogA08A09Impact(t *testing.T) {
+	x := policyFixture(t)
+	m1, _ := x.policyModels()
+	role := x.role("经设备读取", a.DeviceRead, a.MaterialDownload)
+	link := deviceBinding(a.MaterialDownload, a.ModelViaDevice)
+	g1 := x.commit(grantTo(role, x.u.ID, deviceRead(x.A), link)).Grant
+	g2 := x.commit(grantTo(role, x.u.ID, deviceRead(x.B), link)).Grant
+	p := x.impact(in.Request{Operation: "RevokeGrant", ID: g1.ID, ExpectedVersion: 1})
+	if slices.Contains(p.EffectiveRemoved, a.MaterialDownload) || !strings.Contains(strings.Join(p.Warnings, " "), "访问来源减少") {
+		t.Fatal("one model still covered by D2", p.EffectiveRemoved, p.Warnings)
+	}
+	q := in.Request{Operation: "BatchRevokeGrants", Items: []in.GrantVersion{{ID: g1.ID, ExpectedVersion: 1}, {ID: g2.ID, ExpectedVersion: 1}}}
+	if p = x.impact(q); !slices.Contains(p.EffectiveRemoved, a.MaterialDownload) {
+		t.Fatal("last route to M1 not reported", p.EffectiveRemoved, p.Warnings)
+	}
+	x.commit(q)
+	role = x.role("历史资料", a.ModelRead, a.MaterialDownload, a.MaterialHistory)
+	x.commit(grantTo(role, x.u.ID, deviceBinding(a.MaterialDownload, a.ModelLibrary), deviceBinding(a.MaterialHistory, a.ModelLibrary)))
+	q = in.Request{Operation: "SetRolePermissions", ID: role.ID, ExpectedVersion: role.Version, PermissionCodes: []string{a.ModelRead, a.MaterialDownload}}
+	if p = x.impact(q); !slices.Contains(p.EffectiveRemoved, a.MaterialDownload) || !slices.Contains(p.EffectiveRemoved, a.MaterialHistory) {
+		t.Fatal("historical purpose loss not reported", p.EffectiveRemoved, p.Warnings)
+	}
+	x.commit(q)
+	x.commit(grantTo(x.role("独立历史元数据", a.ModelRead, a.MaterialHistory), x.u.ID, deviceBinding(a.MaterialHistory, a.ModelLibrary)))
+	x.execute(x.member, "ListDownloadMaterials", "", func(v in.View, p in.Plan) error {
+		for _, history := range []bool{false, true} {
+			chosen, err := scope.MaterialAccess(ctx, v, p, "L1", "", m1, history)
+			check(t, err)
+			if (len(chosen.Branches) > 0) == history {
+				t.Fatal("stitched old content from two grants", history)
+			}
+		}
+		return nil
+	})
+}
+
+func TestDevicePolicyCatalogA14GlobalTarget(t *testing.T) {
+	x := policyFixture(t)
+	m1, _ := x.policyModels()
+	other, parent := uuid.NewString(), uuid.NewString()
+	x.exec("INSERT INTO device_types(id,name,enabled,created_by,updated_by) VALUES(?, '可用目标',true,?,?),(?, '停用祖先',false,?,?)", other, x.a.ID, x.a.ID, parent, x.a.ID, x.a.ID)
+	x.exec("UPDATE device_types SET parent_id=? WHERE id=?", parent, x.DeviceTypeID)
+	x.grant(x.u, "移动及调类", a.TypeRead, a.TypeMove, a.ModelRead, a.ModelClassify)
+	x.grant(x.u, "独立启用", a.TypeRead, a.TypeEnable, a.ModelRead, a.ModelEnable)
+	move := in.Request{Subject: d.UserSubject(x.u.ID), PermissionCode: a.TypeMove, TargetRef: &d.TargetRef{Domain: a.TypeDomain, ID: x.DeviceTypeID},
+		Context: []d.ContextValue{{Name: "to_root", Value: d.Parameters{Boolean: boolRef(true)}}}}
+	classify := in.Request{Subject: d.UserSubject(x.u.ID), PermissionCode: a.ModelClassify, TargetRef: &d.TargetRef{Domain: a.ModelDomain, ID: m1},
+		Context: []d.ContextValue{{Name: "type_id", Value: d.Parameters{Identifier: &other}}}}
+	for _, q := range []in.Request{move, classify} {
+		x.inspect(x.admin, q, false)
+		q.Context = nil
+		x.manage(x.admin, "InspectAccess", q, "INVALID_ARGUMENT")
+		q.TargetRef = nil
+		result := x.manage(x.admin, "InspectAccess", q, "").Inspection
+		if !slices.Contains(result.ReasonCodes, "FEATURE_ONLY") {
+			t.Fatal("missing global-only warning", result.ReasonCodes)
+		}
+	}
+	x.grant(x.u, "同一来源", a.TypeRead, a.TypeEnable, a.TypeMove, a.ModelRead, a.ModelEnable, a.ModelClassify)
+	x.inspect(x.admin, move, true)
+	x.inspect(x.admin, classify, true)
+}
+
+// A dependency failure must not become a false denial or a zero-impact preview.
+func TestDevicePolicyCatalogA15MissingFacts(t *testing.T) {
+	x := policyFixture(t)
+	_, m2 := x.policyModels()
+	role := x.role("校正与资料", a.DeviceRead, a.ReplaceModel, a.MaterialDownload)
+	g := x.commit(grantTo(role, x.u.ID, deviceRead(x.A), deviceBinding(a.ReplaceModel, a.AllDevices), deviceBinding(a.MaterialDownload, a.ModelViaDevice))).Grant
+	inspect := x.target(a.ReplaceModel, x.D1)
+	inspect.Context = []d.ContextValue{{Name: "model_id", Value: d.Parameters{Identifier: &m2}}}
+	x.inspect(x.admin, inspect, true)
+	// The private schema is discarded with the fixture.
+	x.exec("REVOKE SELECT ON device_model_view FROM stone_app")
+	x.manage(x.admin, "InspectAccess", inspect, "DEPENDENCY_UNAVAILABLE")
+	x.exec("REVOKE SELECT ON device_models FROM stone_app")
+	x.manage(x.admin, "PreviewChange", in.Request{Operation: "RevokeGrant", ID: g.ID, ExpectedVersion: g.Version, Reason: "核对影响"}, "DEPENDENCY_UNAVAILABLE")
+}
+
+func TestDevicePolicyCatalogRoleCounts(t *testing.T) {
+	x := policyFixture(t)
+	global := x.role("核算全局", a.ModelRead)
+	scoped := x.role("核算条件", a.DeviceRead, a.MaterialPreview)
+	x.commit(grantTo(global, x.u.ID))
+	link := deviceBinding(a.MaterialPreview, a.ModelViaDevice)
+	combined := deviceRead(x.A)
+	combined.Groups = append(combined.Groups, deviceRead(x.B).Groups...)
+	g := x.commit(grantTo(scoped, x.u.ID, combined, link)).Grant
+	x.commit(grantTo(scoped, x.u.ID, deviceRead(x.B), link))
+	assert := func(count int64) {
+		t.Helper()
+		page := x.manage(x.admin, "ListRoles", in.Request{Keyword: "核算", Page: 1, PageSize: 20}, "")
+		if len(page.Roles) != 2 {
+			t.Fatal("role page size", len(page.Roles))
+		}
+		for _, role := range page.Roles {
+			expected := map[string]int64{global.ID: 1, scoped.ID: count}[role.ID]
+			detail := x.manage(x.admin, "GetRole", in.Request{ID: role.ID}, "").Role
+			if role.EffectiveGrantCount != expected || detail.EffectiveGrantCount != expected {
+				t.Fatalf("%s grants: list=%d detail=%d want=%d", role.Name, role.EffectiveGrantCount, detail.EffectiveGrantCount, expected)
+			}
+		}
+	}
+	assert(2)
+	x.commit(in.Request{Operation: "SuspendGrant", ID: g.ID, ExpectedVersion: g.Version})
+	assert(1)
+	// Retire all scoped associations, then introduce an unaccepted global
+	// permission. The old groups must not supply either generation.
+	x.commit(in.Request{Operation: "SetRolePermissions", ID: scoped.ID, ExpectedVersion: scoped.Version, PermissionCodes: []string{a.TypeRead}})
+	assert(0)
 }

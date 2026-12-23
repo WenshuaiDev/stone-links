@@ -1,0 +1,573 @@
+syntax = "proto3";
+
+package device.v1;
+
+import "device/v1/shared.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "stone-links/server/gen/device/v1;devicev1";
+
+// The tree stamp covers the entire path. A root revision is never a sentinel ID.
+message DeviceType {
+  string type_id = 1;
+  optional string parent_id = 2;
+  string name = 3;
+  string description = 4;
+  int32 sort_order = 5;
+  bool enabled = 6;
+  int64 version = 7;
+  string tree_stamp = 8;
+  bool leaf = 9;
+  bool available = 10;
+  optional string blocked_by = 11;
+  repeated string path_ids = 12;
+  repeated string path_names = 13;
+  repeated string allowed_actions = 14;
+  google.protobuf.Timestamp updated_at = 15;
+}
+
+message CatalogTotals {
+  int64 total = 1;
+  int64 pending = 2;
+  int64 enabled = 3;
+  int64 disabled = 4;
+  int64 retired = 5;
+  int64 unlinked = 6;
+  repeated string manufacturers = 7;
+}
+
+message TypeInput {
+  string name = 1;
+  optional string description = 2;
+  optional int32 sort_order = 3;
+}
+
+enum TypeField {
+  TYPE_FIELD_UNSPECIFIED = 0;
+  TYPE_FIELD_NAME = 1;
+  TYPE_FIELD_DESCRIPTION = 2;
+  TYPE_FIELD_SORT_ORDER = 3;
+}
+
+enum ModelField {
+  MODEL_FIELD_UNSPECIFIED = 0;
+  MODEL_FIELD_CODE = 1;
+  MODEL_FIELD_NAME = 2;
+  MODEL_FIELD_DESCRIPTION = 3;
+  MODEL_FIELD_SPECIFICATION = 4;
+}
+
+enum IdentityField {
+  IDENTITY_FIELD_UNSPECIFIED = 0;
+  IDENTITY_FIELD_MANUFACTURER = 1;
+  IDENTITY_FIELD_VENDOR_MODEL = 2;
+  IDENTITY_FIELD_HARDWARE_VERSION = 3;
+}
+
+enum ModelStatus {
+  MODEL_STATUS_UNSPECIFIED = 0;
+  MODEL_STATUS_PENDING = 1;
+  MODEL_STATUS_ENABLED = 2;
+  MODEL_STATUS_DISABLED = 3;
+}
+
+message ModelInput {
+  TypeTarget type = 1;
+  optional string code = 2;
+  string name = 3;
+  optional string manufacturer = 4;
+  optional string vendor_model = 5;
+  optional string hardware_version = 6;
+  repeated string description_lines = 7;
+  repeated string specification_lines = 8;
+}
+
+message ModelCompleteness {
+  repeated string required_missing = 1;
+  repeated string optional_missing = 2;
+  repeated string material_categories = 3;
+}
+
+message DeviceModel {
+  string model_id = 1;
+  string code = 2;
+  string name = 3;
+  string manufacturer = 4;
+  string vendor_model = 5;
+  string hardware_version = 6;
+  string type_id = 7;
+  EffectiveType effective_type = 8;
+  ModelStatus status = 9;
+  bool available = 10;
+  optional string blocked_by = 11;
+  int64 version = 12;
+  string catalog_stamp = 13;
+  optional google.protobuf.Timestamp first_used_at = 14;
+  bool code_locked = 15;
+  repeated string description_lines = 16;
+  repeated string specification_lines = 17;
+  ModelCompleteness completeness = 18;
+  optional string cover_asset_id = 19;
+  int64 material_version = 20;
+  repeated string allowed_actions = 21;
+  google.protobuf.Timestamp updated_at = 22;
+}
+
+message CatalogPreview {
+  string preview_token = 1;
+  google.protobuf.Timestamp expires_at = 2;
+  string summary = 3;
+  repeated Difference changes = 4;
+  repeated string warnings = 5;
+  bool confirm_restore = 6;
+  bool duplicate_model = 7;
+  bool duplicate_device = 8;
+  repeated DeviceModel matching_models = 9;
+  repeated DeviceLabel matching_devices = 10;
+  optional int64 affected_models = 11;
+  optional int64 affected_devices = 12;
+  optional int64 retained_devices = 13;
+  optional int32 max_depth = 14;
+  optional int64 affected_types = 15;
+  repeated SplitPreviewRow assignments = 16;
+  optional int64 unassigned = 17;
+  optional ModelInput model_input = 18;
+}
+
+message ListDeviceTypesRequest {
+  optional string parent_id = 1;
+  optional string keyword = 2;
+  optional string path_query = 3;
+  optional int32 page = 4;
+  optional int32 page_size = 5;
+  optional bool selectable_only = 6;
+  optional bool leaf_only = 7;
+}
+
+message ListDeviceTypesResponse {
+  repeated DeviceType items = 1;
+  int64 total = 2;
+  int64 root_revision = 3;
+}
+
+message GetDeviceTypeRequest {
+  string type_id = 1;
+  optional bool include_descendants = 2;
+  optional string manufacturer = 3;
+}
+
+message GetDeviceTypeResponse {
+  DeviceType type = 1;
+  optional CatalogTotals models = 2;
+  optional CatalogTotals devices = 3;
+}
+
+message ListTypeEventsRequest {
+  string type_id = 1;
+  optional string action = 2;
+  optional google.protobuf.Timestamp from = 3;
+  optional google.protobuf.Timestamp until = 4;
+  optional int32 page = 5;
+  optional int32 page_size = 6;
+}
+
+message ListTypeEventsResponse {
+  repeated Event items = 1;
+  int64 total = 2;
+}
+
+message CreateDeviceTypeRequest {
+  string operation_id = 1;
+  oneof location {
+    int64 root_revision = 2;
+    TypeTarget parent = 3;
+  }
+  TypeInput input = 4;
+}
+
+message CreateDeviceTypeResponse {
+  Receipt receipt = 1;
+  optional DeviceType type = 2;
+}
+
+message PreviewTypeUpdateRequest {
+  TypeTarget target = 1;
+  repeated TypeField changed_fields = 2;
+  optional string name = 3;
+  optional string description = 4;
+  optional int32 sort_order = 5;
+}
+
+message PreviewTypeMoveRequest {
+  TypeTarget target = 1;
+  oneof location {
+    int64 root_revision = 2;
+    TypeTarget parent = 3;
+  }
+  optional int32 sort_order = 4;
+}
+
+message PreviewTypeEnableRequest {
+  TypeTarget target = 1;
+}
+
+message PreviewTypeDisableRequest {
+  TypeTarget target = 1;
+  string reason = 2;
+}
+
+message PreviewTypeDeletionRequest {
+  TypeTarget target = 1;
+  string reason = 2;
+}
+
+message SplitChild {
+  string child_key = 1;
+  TypeInput input = 2;
+}
+
+message SplitAssignment {
+  string child_key = 1;
+  ModelTarget model = 2;
+}
+
+message SplitPreviewRow {
+  string child_key = 1;
+  string model_id = 2;
+  string code = 3;
+  string name = 4;
+  ModelStatus status = 5;
+  string before = 6;
+  string after = 7;
+  optional int64 affected_devices = 8;
+}
+
+message SplitChildResult {
+  string child_key = 1;
+  string type_id = 2;
+}
+
+message BeginTypeSplitRequest {
+  string operation_id = 1;
+  TypeTarget target = 2;
+  repeated SplitChild children = 3;
+  string reason = 4;
+}
+
+message BeginTypeSplitResponse {
+  Receipt receipt = 1;
+  string draft_id = 2;
+  string collection_stamp = 3;
+  int64 model_count = 4;
+}
+
+message PutTypeSplitPartRequest {
+  string operation_id = 1;
+  string draft_id = 2;
+  int32 part = 3;
+  repeated SplitAssignment assignments = 4;
+}
+
+message PutTypeSplitPartResponse {
+  Receipt receipt = 1;
+  int32 part = 2;
+  repeated int32 received_parts = 3;
+}
+
+message PreviewTypeSplitRequest {
+  string draft_id = 1;
+  int32 total_parts = 2;
+}
+
+message GetTypeOperationRequest {
+  string operation_id = 1;
+}
+
+message GetTypeOperationResponse {
+  Receipt receipt = 1;
+  repeated SplitChildResult children = 2;
+}
+
+message ListDeviceModelsRequest {
+  optional string keyword = 1;
+  optional string path_query = 2;
+  optional string type_id = 3;
+  optional bool include_descendants = 4;
+  optional ModelStatus status = 5;
+  optional bool available = 6;
+  optional string missing = 7;
+  optional string manufacturer = 8;
+  optional int32 page = 9;
+  optional int32 page_size = 10;
+}
+
+message ListDeviceModelsResponse {
+  repeated DeviceModel items = 1;
+  int64 total = 2;
+}
+
+message GetDeviceModelRequest {
+  string model_id = 1;
+}
+
+message GetDeviceModelResponse {
+  DeviceModel model = 1;
+  optional CatalogTotals devices = 2;
+}
+
+message PreviewModelCreationRequest {
+  ModelInput input = 1;
+}
+
+message PreviewModelUpdateRequest {
+  ModelTarget target = 1;
+  repeated ModelField changed_fields = 2;
+  optional string code = 3;
+  optional string name = 4;
+  repeated string description_lines = 5;
+  repeated string specification_lines = 6;
+}
+
+message PreviewModelCorrectionRequest {
+  ModelTarget target = 1;
+  repeated IdentityField changed_fields = 2;
+  optional string manufacturer = 3;
+  optional string vendor_model = 4;
+  optional string hardware_version = 5;
+  string reason = 6;
+}
+
+message PreviewModelEnableRequest {
+  repeated ModelTarget targets = 1;
+}
+
+message PreviewModelDisableRequest {
+  repeated ModelTarget targets = 1;
+  string reason = 2;
+}
+
+message PreviewModelClassificationRequest {
+  repeated ModelTarget targets = 1;
+  TypeTarget type = 2;
+  string reason = 3;
+}
+
+message PreviewModelDeletionRequest {
+  ModelTarget target = 1;
+  string reason = 2;
+}
+
+message ListModelEventsRequest {
+  string model_id = 1;
+  optional string action = 2;
+  optional google.protobuf.Timestamp from = 3;
+  optional google.protobuf.Timestamp until = 4;
+  optional int32 page = 5;
+  optional int32 page_size = 6;
+}
+
+message ListModelEventsResponse {
+  repeated Event items = 1;
+  int64 total = 2;
+}
+
+message GetModelOperationRequest {
+  string operation_id = 1;
+  optional string batch_id = 2;
+  optional int32 page = 3;
+  optional int32 page_size = 4;
+}
+
+message GetModelOperationResponse {
+  optional Receipt receipt = 1;
+  optional BatchResult batch = 2;
+}
+
+message PreviewTypeUpdateResponse {
+  CatalogPreview preview = 1;
+}
+
+message UpdateDeviceTypeRequest {
+  string operation_id = 1;
+  string preview_token = 2;
+}
+
+message UpdateDeviceTypeResponse {
+  Receipt receipt = 1;
+  optional DeviceType type = 2;
+}
+
+message PreviewTypeMoveResponse {
+  CatalogPreview preview = 1;
+}
+
+message MoveDeviceTypeRequest {
+  string operation_id = 1;
+  string preview_token = 2;
+  bool confirm_restore = 3;
+}
+
+message MoveDeviceTypeResponse {
+  Receipt receipt = 1;
+  optional DeviceType type = 2;
+}
+
+message PreviewTypeEnableResponse {
+  CatalogPreview preview = 1;
+}
+
+message EnableDeviceTypeRequest {
+  string operation_id = 1;
+  string preview_token = 2;
+}
+
+message EnableDeviceTypeResponse {
+  Receipt receipt = 1;
+  optional DeviceType type = 2;
+}
+
+message PreviewTypeDisableResponse {
+  CatalogPreview preview = 1;
+}
+
+message DisableDeviceTypeRequest {
+  string operation_id = 1;
+  string preview_token = 2;
+}
+
+message DisableDeviceTypeResponse {
+  Receipt receipt = 1;
+  optional DeviceType type = 2;
+}
+
+message PreviewTypeDeletionResponse {
+  CatalogPreview preview = 1;
+}
+
+message DeleteDeviceTypeRequest {
+  string operation_id = 1;
+  string preview_token = 2;
+}
+
+message DeleteDeviceTypeResponse {
+  Receipt receipt = 1;
+}
+
+message PreviewTypeSplitResponse {
+  CatalogPreview preview = 1;
+}
+
+message SplitDeviceTypeRequest {
+  string operation_id = 1;
+  string preview_token = 2;
+}
+
+message SplitDeviceTypeResponse {
+  Receipt receipt = 1;
+  optional DeviceType type = 2;
+  repeated SplitChildResult children = 3;
+}
+
+message PreviewModelCreationResponse {
+  CatalogPreview preview = 1;
+}
+
+message CreateDeviceModelRequest {
+  string operation_id = 1;
+  string preview_token = 2;
+  bool confirm_model_duplicate = 3;
+}
+
+message CreateDeviceModelResponse {
+  Receipt receipt = 1;
+  optional DeviceModel model = 2;
+}
+
+message PreviewModelUpdateResponse {
+  CatalogPreview preview = 1;
+}
+
+message UpdateDeviceModelRequest {
+  string operation_id = 1;
+  string preview_token = 2;
+}
+
+message UpdateDeviceModelResponse {
+  Receipt receipt = 1;
+  optional DeviceModel model = 2;
+}
+
+message PreviewModelCorrectionResponse {
+  CatalogPreview preview = 1;
+}
+
+message CorrectModelIdentityRequest {
+  string operation_id = 1;
+  string preview_token = 2;
+  bool confirm_model_duplicate = 3;
+  bool confirm_device_duplicate = 4;
+}
+
+message CorrectModelIdentityResponse {
+  Receipt receipt = 1;
+  optional DeviceModel model = 2;
+}
+
+message PreviewModelEnableResponse {
+  BatchPreview preview = 1;
+}
+
+message EnableDeviceModelsRequest {
+  string operation_id = 1;
+  optional string preview_token = 2;
+  string batch_id = 3;
+  optional string continuation = 4;
+}
+
+message EnableDeviceModelsResponse {
+  BatchResult batch = 1;
+}
+
+message PreviewModelDisableResponse {
+  BatchPreview preview = 1;
+}
+
+message DisableDeviceModelsRequest {
+  string operation_id = 1;
+  optional string preview_token = 2;
+  string batch_id = 3;
+  optional string continuation = 4;
+}
+
+message DisableDeviceModelsResponse {
+  BatchResult batch = 1;
+}
+
+message PreviewModelDeletionResponse {
+  CatalogPreview preview = 1;
+}
+
+message DeleteDeviceModelRequest {
+  string operation_id = 1;
+  string preview_token = 2;
+}
+
+message DeleteDeviceModelResponse {
+  Receipt receipt = 1;
+}
+
+message PreviewModelClassificationResponse {
+  BatchPreview preview = 1;
+}
+
+message ClassifyDeviceModelsRequest {
+  string operation_id = 1;
+  optional string preview_token = 2;
+  string batch_id = 3;
+  optional string continuation = 4;
+  bool confirm_restore = 5;
+}
+
+message ClassifyDeviceModelsResponse {
+  BatchResult batch = 1;
+}

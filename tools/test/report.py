@@ -44,6 +44,8 @@ if mode in ("integration", "full"):
     integration = checked_log("integration/go.log", go=True)
     for item in ("TestX", "TestDevicePolicy", "TestDeviceCore"):
         require("--- PASS: " + item in integration, "missing " + item)
+if mode == "missing-device":
+    device.api(omit="GetMaterialOperation")
 if mode in ("contract", "full", "missing"):
     statuses = identity.contracts(omit=mode == "missing")
     checked_log("contract.log", vitest=True)
@@ -69,7 +71,7 @@ if mode != "full":
     sys.exit(0)
 
 unit = checked_log("stages/check.log", go=True, vitest=True)
-require("--- PASS: TestDeviceRPCs " in unit and unit.count("PASS: TestDeviceRPCs/D") == counts["deviceRPC"],
+require("--- PASS: TestDeviceRPCs " in unit and len(re.findall(r"PASS: TestDeviceRPCs/[DN]\d{2}_", unit)) == counts["deviceRPC"],
         "missing generated device contract tests")
 require("--- PASS: TestProductIncludesDeviceLifecycle " in unit, "product registration test missing")
 service_logs("operations", "release")

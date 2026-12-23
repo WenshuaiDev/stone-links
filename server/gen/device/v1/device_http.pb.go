@@ -17,31 +17,74 @@ var _ = new(context.Context)
 
 const _ = http.SupportPackageIsVersion3
 
+const OperationDeviceServiceBatchBindDeviceModel = "/device.v1.DeviceService/BatchBindDeviceModel"
+const OperationDeviceServiceBeginMaterialUpload = "/device.v1.DeviceService/BeginMaterialUpload"
+const OperationDeviceServiceBeginTypeSplit = "/device.v1.DeviceService/BeginTypeSplit"
+const OperationDeviceServiceBindDeviceModel = "/device.v1.DeviceService/BindDeviceModel"
 const OperationDeviceServiceCancelExport = "/device.v1.DeviceService/CancelExport"
+const OperationDeviceServiceCancelMaterialUpload = "/device.v1.DeviceService/CancelMaterialUpload"
 const OperationDeviceServiceChangeMembership = "/device.v1.DeviceService/ChangeMembership"
+const OperationDeviceServiceClassifyDeviceModels = "/device.v1.DeviceService/ClassifyDeviceModels"
+const OperationDeviceServiceCorrectModelIdentity = "/device.v1.DeviceService/CorrectModelIdentity"
 const OperationDeviceServiceCreateDeviceGroup = "/device.v1.DeviceService/CreateDeviceGroup"
+const OperationDeviceServiceCreateDeviceModel = "/device.v1.DeviceService/CreateDeviceModel"
+const OperationDeviceServiceCreateDeviceType = "/device.v1.DeviceService/CreateDeviceType"
 const OperationDeviceServiceDeleteDeviceGroup = "/device.v1.DeviceService/DeleteDeviceGroup"
+const OperationDeviceServiceDeleteDeviceModel = "/device.v1.DeviceService/DeleteDeviceModel"
+const OperationDeviceServiceDeleteDeviceType = "/device.v1.DeviceService/DeleteDeviceType"
 const OperationDeviceServiceDeleteDevices = "/device.v1.DeviceService/DeleteDevices"
+const OperationDeviceServiceDeleteModelMaterial = "/device.v1.DeviceService/DeleteModelMaterial"
+const OperationDeviceServiceDisableDeviceModels = "/device.v1.DeviceService/DisableDeviceModels"
+const OperationDeviceServiceDisableDeviceType = "/device.v1.DeviceService/DisableDeviceType"
 const OperationDeviceServiceDisableDevices = "/device.v1.DeviceService/DisableDevices"
 const OperationDeviceServiceDownloadExportPart = "/device.v1.DeviceService/DownloadExportPart"
+const OperationDeviceServiceEnableDeviceModels = "/device.v1.DeviceService/EnableDeviceModels"
+const OperationDeviceServiceEnableDeviceType = "/device.v1.DeviceService/EnableDeviceType"
 const OperationDeviceServiceEnableDevices = "/device.v1.DeviceService/EnableDevices"
+const OperationDeviceServiceGetBindingResult = "/device.v1.DeviceService/GetBindingResult"
 const OperationDeviceServiceGetDevice = "/device.v1.DeviceService/GetDevice"
 const OperationDeviceServiceGetDeviceGroup = "/device.v1.DeviceService/GetDeviceGroup"
+const OperationDeviceServiceGetDeviceModel = "/device.v1.DeviceService/GetDeviceModel"
 const OperationDeviceServiceGetDeviceOperation = "/device.v1.DeviceService/GetDeviceOperation"
+const OperationDeviceServiceGetDeviceType = "/device.v1.DeviceService/GetDeviceType"
 const OperationDeviceServiceGetExportStatus = "/device.v1.DeviceService/GetExportStatus"
 const OperationDeviceServiceGetGroupCreation = "/device.v1.DeviceService/GetGroupCreation"
 const OperationDeviceServiceGetGroupOperation = "/device.v1.DeviceService/GetGroupOperation"
 const OperationDeviceServiceGetImportFailures = "/device.v1.DeviceService/GetImportFailures"
 const OperationDeviceServiceGetImportResult = "/device.v1.DeviceService/GetImportResult"
 const OperationDeviceServiceGetImportTemplate = "/device.v1.DeviceService/GetImportTemplate"
+const OperationDeviceServiceGetLinkedModel = "/device.v1.DeviceService/GetLinkedModel"
+const OperationDeviceServiceGetMaterialOperation = "/device.v1.DeviceService/GetMaterialOperation"
+const OperationDeviceServiceGetMaterialUpload = "/device.v1.DeviceService/GetMaterialUpload"
 const OperationDeviceServiceGetMembershipResult = "/device.v1.DeviceService/GetMembershipResult"
+const OperationDeviceServiceGetModelOperation = "/device.v1.DeviceService/GetModelOperation"
+const OperationDeviceServiceGetTypeOperation = "/device.v1.DeviceService/GetTypeOperation"
 const OperationDeviceServiceImportDevices = "/device.v1.DeviceService/ImportDevices"
+const OperationDeviceServiceListBatchBindingOptions = "/device.v1.DeviceService/ListBatchBindingOptions"
+const OperationDeviceServiceListDeletableMaterials = "/device.v1.DeviceService/ListDeletableMaterials"
 const OperationDeviceServiceListDeviceGroups = "/device.v1.DeviceService/ListDeviceGroups"
 const OperationDeviceServiceListDeviceHistory = "/device.v1.DeviceService/ListDeviceHistory"
+const OperationDeviceServiceListDeviceModels = "/device.v1.DeviceService/ListDeviceModels"
+const OperationDeviceServiceListDeviceTypes = "/device.v1.DeviceService/ListDeviceTypes"
 const OperationDeviceServiceListDevices = "/device.v1.DeviceService/ListDevices"
+const OperationDeviceServiceListDirectTypeOptions = "/device.v1.DeviceService/ListDirectTypeOptions"
+const OperationDeviceServiceListDownloadMaterials = "/device.v1.DeviceService/ListDownloadMaterials"
 const OperationDeviceServiceListImportRows = "/device.v1.DeviceService/ListImportRows"
+const OperationDeviceServiceListManagedMaterials = "/device.v1.DeviceService/ListManagedMaterials"
+const OperationDeviceServiceListMaterialVersions = "/device.v1.DeviceService/ListMaterialVersions"
 const OperationDeviceServiceListMembershipOptions = "/device.v1.DeviceService/ListMembershipOptions"
+const OperationDeviceServiceListModelBindingOptions = "/device.v1.DeviceService/ListModelBindingOptions"
+const OperationDeviceServiceListModelEvents = "/device.v1.DeviceService/ListModelEvents"
+const OperationDeviceServiceListModelReplacementOptions = "/device.v1.DeviceService/ListModelReplacementOptions"
+const OperationDeviceServiceListPreviewMaterials = "/device.v1.DeviceService/ListPreviewMaterials"
+const OperationDeviceServiceListRegistrationOptions = "/device.v1.DeviceService/ListRegistrationOptions"
+const OperationDeviceServiceListTypeEvents = "/device.v1.DeviceService/ListTypeEvents"
+const OperationDeviceServiceListVersionedMaterials = "/device.v1.DeviceService/ListVersionedMaterials"
+const OperationDeviceServiceListVisibleCatalogFilters = "/device.v1.DeviceService/ListVisibleCatalogFilters"
 const OperationDeviceServiceListVisibleDeviceGroups = "/device.v1.DeviceService/ListVisibleDeviceGroups"
+const OperationDeviceServiceMoveDeviceType = "/device.v1.DeviceService/MoveDeviceType"
+const OperationDeviceServicePrepareMaterialUpload = "/device.v1.DeviceService/PrepareMaterialUpload"
+const OperationDeviceServicePreviewBatchModelBinding = "/device.v1.DeviceService/PreviewBatchModelBinding"
 const OperationDeviceServicePreviewDelete = "/device.v1.DeviceService/PreviewDelete"
 const OperationDeviceServicePreviewDeviceUpdate = "/device.v1.DeviceService/PreviewDeviceUpdate"
 const OperationDeviceServicePreviewDisable = "/device.v1.DeviceService/PreviewDisable"
@@ -49,38 +92,107 @@ const OperationDeviceServicePreviewEnable = "/device.v1.DeviceService/PreviewEna
 const OperationDeviceServicePreviewExport = "/device.v1.DeviceService/PreviewExport"
 const OperationDeviceServicePreviewGroupDeletion = "/device.v1.DeviceService/PreviewGroupDeletion"
 const OperationDeviceServicePreviewImport = "/device.v1.DeviceService/PreviewImport"
+const OperationDeviceServicePreviewMaterialChange = "/device.v1.DeviceService/PreviewMaterialChange"
+const OperationDeviceServicePreviewMaterialDeletion = "/device.v1.DeviceService/PreviewMaterialDeletion"
 const OperationDeviceServicePreviewMembership = "/device.v1.DeviceService/PreviewMembership"
+const OperationDeviceServicePreviewModelBinding = "/device.v1.DeviceService/PreviewModelBinding"
+const OperationDeviceServicePreviewModelClassification = "/device.v1.DeviceService/PreviewModelClassification"
+const OperationDeviceServicePreviewModelCorrection = "/device.v1.DeviceService/PreviewModelCorrection"
+const OperationDeviceServicePreviewModelCreation = "/device.v1.DeviceService/PreviewModelCreation"
+const OperationDeviceServicePreviewModelDeletion = "/device.v1.DeviceService/PreviewModelDeletion"
+const OperationDeviceServicePreviewModelDetachment = "/device.v1.DeviceService/PreviewModelDetachment"
+const OperationDeviceServicePreviewModelDisable = "/device.v1.DeviceService/PreviewModelDisable"
+const OperationDeviceServicePreviewModelEnable = "/device.v1.DeviceService/PreviewModelEnable"
+const OperationDeviceServicePreviewModelReplacement = "/device.v1.DeviceService/PreviewModelReplacement"
+const OperationDeviceServicePreviewModelUpdate = "/device.v1.DeviceService/PreviewModelUpdate"
 const OperationDeviceServicePreviewRegistration = "/device.v1.DeviceService/PreviewRegistration"
 const OperationDeviceServicePreviewRetire = "/device.v1.DeviceService/PreviewRetire"
+const OperationDeviceServicePreviewTypeDeletion = "/device.v1.DeviceService/PreviewTypeDeletion"
+const OperationDeviceServicePreviewTypeDisable = "/device.v1.DeviceService/PreviewTypeDisable"
+const OperationDeviceServicePreviewTypeEnable = "/device.v1.DeviceService/PreviewTypeEnable"
+const OperationDeviceServicePreviewTypeMove = "/device.v1.DeviceService/PreviewTypeMove"
+const OperationDeviceServicePreviewTypeSplit = "/device.v1.DeviceService/PreviewTypeSplit"
+const OperationDeviceServicePreviewTypeUpdate = "/device.v1.DeviceService/PreviewTypeUpdate"
+const OperationDeviceServicePutMaterialPart = "/device.v1.DeviceService/PutMaterialPart"
+const OperationDeviceServicePutTypeSplitPart = "/device.v1.DeviceService/PutTypeSplitPart"
+const OperationDeviceServiceReadMaterialPart = "/device.v1.DeviceService/ReadMaterialPart"
+const OperationDeviceServiceReadMaterialPreview = "/device.v1.DeviceService/ReadMaterialPreview"
 const OperationDeviceServiceRegisterDevice = "/device.v1.DeviceService/RegisterDevice"
+const OperationDeviceServiceReplaceDeviceModel = "/device.v1.DeviceService/ReplaceDeviceModel"
 const OperationDeviceServiceRetireDevices = "/device.v1.DeviceService/RetireDevices"
+const OperationDeviceServiceSaveModelMaterial = "/device.v1.DeviceService/SaveModelMaterial"
+const OperationDeviceServiceSetModelCover = "/device.v1.DeviceService/SetModelCover"
+const OperationDeviceServiceSplitDeviceType = "/device.v1.DeviceService/SplitDeviceType"
 const OperationDeviceServiceStartExport = "/device.v1.DeviceService/StartExport"
+const OperationDeviceServiceStartMaterialDownload = "/device.v1.DeviceService/StartMaterialDownload"
+const OperationDeviceServiceStartMaterialPreview = "/device.v1.DeviceService/StartMaterialPreview"
+const OperationDeviceServiceUnbindDeviceModel = "/device.v1.DeviceService/UnbindDeviceModel"
 const OperationDeviceServiceUpdateDevice = "/device.v1.DeviceService/UpdateDevice"
 const OperationDeviceServiceUpdateDeviceGroup = "/device.v1.DeviceService/UpdateDeviceGroup"
+const OperationDeviceServiceUpdateDeviceModel = "/device.v1.DeviceService/UpdateDeviceModel"
+const OperationDeviceServiceUpdateDeviceType = "/device.v1.DeviceService/UpdateDeviceType"
 
 type DeviceServiceHTTPServer interface {
+	// BatchBindDeviceModel N52 P36
+	BatchBindDeviceModel(context.Context, *BatchBindDeviceModelRequest) (*BatchBindDeviceModelResponse, error)
+	// BeginMaterialUpload N63 P40
+	BeginMaterialUpload(context.Context, *BeginMaterialUploadRequest) (*BeginMaterialUploadResponse, error)
+	// BeginTypeSplit N15 P23
+	BeginTypeSplit(context.Context, *BeginTypeSplitRequest) (*BeginTypeSplitResponse, error)
+	// BindDeviceModel N46 P33
+	BindDeviceModel(context.Context, *BindDeviceModelRequest) (*BindDeviceModelResponse, error)
 	// CancelExport D36 P10
 	CancelExport(context.Context, *CancelExportRequest) (*CancelExportResponse, error)
+	// CancelMaterialUpload N67 P40
+	CancelMaterialUpload(context.Context, *CancelMaterialUploadRequest) (*CancelMaterialUploadResponse, error)
 	// ChangeMembership D24 P15
 	ChangeMembership(context.Context, *ChangeMembershipRequest) (*ChangeMembershipResponse, error)
+	// ClassifyDeviceModels N35 P31
+	ClassifyDeviceModels(context.Context, *ClassifyDeviceModelsRequest) (*ClassifyDeviceModelsResponse, error)
+	// CorrectModelIdentity N27 P27
+	CorrectModelIdentity(context.Context, *CorrectModelIdentityRequest) (*CorrectModelIdentityResponse, error)
 	// CreateDeviceGroup D18 P12
 	CreateDeviceGroup(context.Context, *CreateDeviceGroupRequest) (*CreateDeviceGroupResponse, error)
+	// CreateDeviceModel N23 P25
+	CreateDeviceModel(context.Context, *CreateDeviceModelRequest) (*CreateDeviceModelResponse, error)
+	// CreateDeviceType N04 P17
+	CreateDeviceType(context.Context, *CreateDeviceTypeRequest) (*CreateDeviceTypeResponse, error)
 	// DeleteDeviceGroup D21 P14
 	DeleteDeviceGroup(context.Context, *DeleteDeviceGroupRequest) (*DeleteDeviceGroupResponse, error)
+	// DeleteDeviceModel N33 P30
+	DeleteDeviceModel(context.Context, *DeleteDeviceModelRequest) (*DeleteDeviceModelResponse, error)
+	// DeleteDeviceType N14 P22
+	DeleteDeviceType(context.Context, *DeleteDeviceTypeRequest) (*DeleteDeviceTypeResponse, error)
 	// DeleteDevices D15 P07
 	DeleteDevices(context.Context, *DeleteDevicesRequest) (*DeleteDevicesResponse, error)
+	// DeleteModelMaterial N73 P41
+	DeleteModelMaterial(context.Context, *DeleteModelMaterialRequest) (*DeleteModelMaterialResponse, error)
+	// DisableDeviceModels N31 P29
+	DisableDeviceModels(context.Context, *DisableDeviceModelsRequest) (*DisableDeviceModelsResponse, error)
+	// DisableDeviceType N12 P21
+	DisableDeviceType(context.Context, *DisableDeviceTypeRequest) (*DisableDeviceTypeResponse, error)
 	// DisableDevices D11 P05
 	DisableDevices(context.Context, *DisableDevicesRequest) (*DisableDevicesResponse, error)
 	// DownloadExportPart D35 P10
 	DownloadExportPart(context.Context, *DownloadExportPartRequest) (*DownloadExportPartResponse, error)
+	// EnableDeviceModels N29 P28
+	EnableDeviceModels(context.Context, *EnableDeviceModelsRequest) (*EnableDeviceModelsResponse, error)
+	// EnableDeviceType N10 P20
+	EnableDeviceType(context.Context, *EnableDeviceTypeRequest) (*EnableDeviceTypeResponse, error)
 	// EnableDevices D09 P04
 	EnableDevices(context.Context, *EnableDevicesRequest) (*EnableDevicesResponse, error)
+	// GetBindingResult N53 P01
+	GetBindingResult(context.Context, *GetBindingResultRequest) (*GetBindingResultResponse, error)
 	// GetDevice D02 P01
 	GetDevice(context.Context, *GetDeviceRequest) (*GetDeviceResponse, error)
 	// GetDeviceGroup D17 P11
 	GetDeviceGroup(context.Context, *GetDeviceGroupRequest) (*GetDeviceGroupResponse, error)
+	// GetDeviceModel N21 P24
+	GetDeviceModel(context.Context, *GetDeviceModelRequest) (*GetDeviceModelResponse, error)
 	// GetDeviceOperation D38 P01
 	GetDeviceOperation(context.Context, *GetDeviceOperationRequest) (*GetDeviceOperationResponse, error)
+	// GetDeviceType N02 P16
+	GetDeviceType(context.Context, *GetDeviceTypeRequest) (*GetDeviceTypeResponse, error)
 	// GetExportStatus D34 P10
 	GetExportStatus(context.Context, *GetExportStatusRequest) (*GetExportStatusResponse, error)
 	// GetGroupCreation D40 P12
@@ -93,22 +205,70 @@ type DeviceServiceHTTPServer interface {
 	GetImportResult(context.Context, *GetImportResultRequest) (*GetImportResultResponse, error)
 	// GetImportTemplate D26 P09
 	GetImportTemplate(context.Context, *GetImportTemplateRequest) (*GetImportTemplateResponse, error)
+	// GetLinkedModel N38 P01
+	GetLinkedModel(context.Context, *GetLinkedModelRequest) (*GetLinkedModelResponse, error)
+	// GetMaterialOperation N74 P24
+	GetMaterialOperation(context.Context, *GetMaterialOperationRequest) (*GetMaterialOperationResponse, error)
+	// GetMaterialUpload N66 P40
+	GetMaterialUpload(context.Context, *GetMaterialUploadRequest) (*GetMaterialUploadResponse, error)
 	// GetMembershipResult D37 P15
 	GetMembershipResult(context.Context, *GetMembershipResultRequest) (*GetMembershipResultResponse, error)
+	// GetModelOperation N37 P24
+	GetModelOperation(context.Context, *GetModelOperationRequest) (*GetModelOperationResponse, error)
+	// GetTypeOperation N19 P16
+	GetTypeOperation(context.Context, *GetTypeOperationRequest) (*GetTypeOperationResponse, error)
 	// ImportDevices D29 P09
 	ImportDevices(context.Context, *ImportDevicesRequest) (*ImportDevicesResponse, error)
+	// ListBatchBindingOptions N44 P36
+	ListBatchBindingOptions(context.Context, *ListBatchBindingOptionsRequest) (*ListBatchBindingOptionsResponse, error)
+	// ListDeletableMaterials N71 P41
+	ListDeletableMaterials(context.Context, *ListDeletableMaterialsRequest) (*ListDeletableMaterialsResponse, error)
 	// ListDeviceGroups D16 P11
 	ListDeviceGroups(context.Context, *ListDeviceGroupsRequest) (*ListDeviceGroupsResponse, error)
 	// ListDeviceHistory D03 P08
 	ListDeviceHistory(context.Context, *ListDeviceHistoryRequest) (*ListDeviceHistoryResponse, error)
+	// ListDeviceModels N20 P24
+	ListDeviceModels(context.Context, *ListDeviceModelsRequest) (*ListDeviceModelsResponse, error)
+	// ListDeviceTypes N01 P16
+	ListDeviceTypes(context.Context, *ListDeviceTypesRequest) (*ListDeviceTypesResponse, error)
 	// ListDevices D01 P01
 	ListDevices(context.Context, *ListDevicesRequest) (*ListDevicesResponse, error)
+	// ListDirectTypeOptions N41 P03
+	ListDirectTypeOptions(context.Context, *ListDirectTypeOptionsRequest) (*ListDirectTypeOptionsResponse, error)
+	// ListDownloadMaterials N55 P38
+	ListDownloadMaterials(context.Context, *ListDownloadMaterialsRequest) (*ListDownloadMaterialsResponse, error)
 	// ListImportRows D28 P09
 	ListImportRows(context.Context, *ListImportRowsRequest) (*ListImportRowsResponse, error)
+	// ListManagedMaterials N62 P40
+	ListManagedMaterials(context.Context, *ListManagedMaterialsRequest) (*ListManagedMaterialsResponse, error)
+	// ListMaterialVersions N57 P39
+	ListMaterialVersions(context.Context, *ListMaterialVersionsRequest) (*ListMaterialVersionsResponse, error)
 	// ListMembershipOptions D22 P15
 	ListMembershipOptions(context.Context, *ListMembershipOptionsRequest) (*ListMembershipOptionsResponse, error)
+	// ListModelBindingOptions N42 P33
+	ListModelBindingOptions(context.Context, *ListModelBindingOptionsRequest) (*ListModelBindingOptionsResponse, error)
+	// ListModelEvents N36 P32
+	ListModelEvents(context.Context, *ListModelEventsRequest) (*ListModelEventsResponse, error)
+	// ListModelReplacementOptions N43 P34
+	ListModelReplacementOptions(context.Context, *ListModelReplacementOptionsRequest) (*ListModelReplacementOptionsResponse, error)
+	// ListPreviewMaterials N54 P37
+	ListPreviewMaterials(context.Context, *ListPreviewMaterialsRequest) (*ListPreviewMaterialsResponse, error)
+	// ListRegistrationOptions N40 P02
+	ListRegistrationOptions(context.Context, *ListRegistrationOptionsRequest) (*ListRegistrationOptionsResponse, error)
+	// ListTypeEvents N03 P16
+	ListTypeEvents(context.Context, *ListTypeEventsRequest) (*ListTypeEventsResponse, error)
+	// ListVersionedMaterials N56 P39
+	ListVersionedMaterials(context.Context, *ListVersionedMaterialsRequest) (*ListVersionedMaterialsResponse, error)
+	// ListVisibleCatalogFilters N39 P01
+	ListVisibleCatalogFilters(context.Context, *ListVisibleCatalogFiltersRequest) (*ListVisibleCatalogFiltersResponse, error)
 	// ListVisibleDeviceGroups D25 P01
 	ListVisibleDeviceGroups(context.Context, *ListVisibleDeviceGroupsRequest) (*ListVisibleDeviceGroupsResponse, error)
+	// MoveDeviceType N08 P19
+	MoveDeviceType(context.Context, *MoveDeviceTypeRequest) (*MoveDeviceTypeResponse, error)
+	// PrepareMaterialUpload N65 P40
+	PrepareMaterialUpload(context.Context, *PrepareMaterialUploadRequest) (*PrepareMaterialUploadResponse, error)
+	// PreviewBatchModelBinding N51 P36
+	PreviewBatchModelBinding(context.Context, *PreviewBatchModelBindingRequest) (*PreviewBatchModelBindingResponse, error)
 	// PreviewDelete D14 P07
 	PreviewDelete(context.Context, *PreviewDeleteRequest) (*PreviewDeleteResponse, error)
 	// PreviewDeviceUpdate D06 P03
@@ -123,22 +283,84 @@ type DeviceServiceHTTPServer interface {
 	PreviewGroupDeletion(context.Context, *PreviewGroupDeletionRequest) (*PreviewGroupDeletionResponse, error)
 	// PreviewImport D27 P09
 	PreviewImport(context.Context, *PreviewImportRequest) (*PreviewImportResponse, error)
+	// PreviewMaterialChange N68 P40
+	PreviewMaterialChange(context.Context, *PreviewMaterialChangeRequest) (*PreviewMaterialChangeResponse, error)
+	// PreviewMaterialDeletion N72 P41
+	PreviewMaterialDeletion(context.Context, *PreviewMaterialDeletionRequest) (*PreviewMaterialDeletionResponse, error)
 	// PreviewMembership D23 P15
 	PreviewMembership(context.Context, *PreviewMembershipRequest) (*PreviewMembershipResponse, error)
+	// PreviewModelBinding N45 P33
+	PreviewModelBinding(context.Context, *PreviewModelBindingRequest) (*PreviewModelBindingResponse, error)
+	// PreviewModelClassification N34 P31
+	PreviewModelClassification(context.Context, *PreviewModelClassificationRequest) (*PreviewModelClassificationResponse, error)
+	// PreviewModelCorrection N26 P27
+	PreviewModelCorrection(context.Context, *PreviewModelCorrectionRequest) (*PreviewModelCorrectionResponse, error)
+	// PreviewModelCreation N22 P25
+	PreviewModelCreation(context.Context, *PreviewModelCreationRequest) (*PreviewModelCreationResponse, error)
+	// PreviewModelDeletion N32 P30
+	PreviewModelDeletion(context.Context, *PreviewModelDeletionRequest) (*PreviewModelDeletionResponse, error)
+	// PreviewModelDetachment N49 P35
+	PreviewModelDetachment(context.Context, *PreviewModelDetachmentRequest) (*PreviewModelDetachmentResponse, error)
+	// PreviewModelDisable N30 P29
+	PreviewModelDisable(context.Context, *PreviewModelDisableRequest) (*PreviewModelDisableResponse, error)
+	// PreviewModelEnable N28 P28
+	PreviewModelEnable(context.Context, *PreviewModelEnableRequest) (*PreviewModelEnableResponse, error)
+	// PreviewModelReplacement N47 P34
+	PreviewModelReplacement(context.Context, *PreviewModelReplacementRequest) (*PreviewModelReplacementResponse, error)
+	// PreviewModelUpdate N24 P26
+	PreviewModelUpdate(context.Context, *PreviewModelUpdateRequest) (*PreviewModelUpdateResponse, error)
 	// PreviewRegistration D04 P02
 	PreviewRegistration(context.Context, *PreviewRegistrationRequest) (*PreviewRegistrationResponse, error)
 	// PreviewRetire D12 P06
 	PreviewRetire(context.Context, *PreviewRetireRequest) (*PreviewRetireResponse, error)
+	// PreviewTypeDeletion N13 P22
+	PreviewTypeDeletion(context.Context, *PreviewTypeDeletionRequest) (*PreviewTypeDeletionResponse, error)
+	// PreviewTypeDisable N11 P21
+	PreviewTypeDisable(context.Context, *PreviewTypeDisableRequest) (*PreviewTypeDisableResponse, error)
+	// PreviewTypeEnable N09 P20
+	PreviewTypeEnable(context.Context, *PreviewTypeEnableRequest) (*PreviewTypeEnableResponse, error)
+	// PreviewTypeMove N07 P19
+	PreviewTypeMove(context.Context, *PreviewTypeMoveRequest) (*PreviewTypeMoveResponse, error)
+	// PreviewTypeSplit N17 P23
+	PreviewTypeSplit(context.Context, *PreviewTypeSplitRequest) (*PreviewTypeSplitResponse, error)
+	// PreviewTypeUpdate N05 P18
+	PreviewTypeUpdate(context.Context, *PreviewTypeUpdateRequest) (*PreviewTypeUpdateResponse, error)
+	// PutMaterialPart N64 P40
+	PutMaterialPart(context.Context, *PutMaterialPartRequest) (*PutMaterialPartResponse, error)
+	// PutTypeSplitPart N16 P23
+	PutTypeSplitPart(context.Context, *PutTypeSplitPartRequest) (*PutTypeSplitPartResponse, error)
+	// ReadMaterialPart N61 P38
+	ReadMaterialPart(context.Context, *ReadMaterialPartRequest) (*ReadMaterialPartResponse, error)
+	// ReadMaterialPreview N59 P37
+	ReadMaterialPreview(context.Context, *ReadMaterialPreviewRequest) (*ReadMaterialPreviewResponse, error)
 	// RegisterDevice D05 P02
 	RegisterDevice(context.Context, *RegisterDeviceRequest) (*RegisterDeviceResponse, error)
+	// ReplaceDeviceModel N48 P34
+	ReplaceDeviceModel(context.Context, *ReplaceDeviceModelRequest) (*ReplaceDeviceModelResponse, error)
 	// RetireDevices D13 P06
 	RetireDevices(context.Context, *RetireDevicesRequest) (*RetireDevicesResponse, error)
+	// SaveModelMaterial N69 P40
+	SaveModelMaterial(context.Context, *SaveModelMaterialRequest) (*SaveModelMaterialResponse, error)
+	// SetModelCover N70 P40
+	SetModelCover(context.Context, *SetModelCoverRequest) (*SetModelCoverResponse, error)
+	// SplitDeviceType N18 P23
+	SplitDeviceType(context.Context, *SplitDeviceTypeRequest) (*SplitDeviceTypeResponse, error)
 	// StartExport D33 P10
 	StartExport(context.Context, *StartExportRequest) (*StartExportResponse, error)
+	// StartMaterialDownload N60 P38
+	StartMaterialDownload(context.Context, *StartMaterialDownloadRequest) (*StartMaterialDownloadResponse, error)
+	// StartMaterialPreview N58 P37
+	StartMaterialPreview(context.Context, *StartMaterialPreviewRequest) (*StartMaterialPreviewResponse, error)
+	// UnbindDeviceModel N50 P35
+	UnbindDeviceModel(context.Context, *UnbindDeviceModelRequest) (*UnbindDeviceModelResponse, error)
 	// UpdateDevice D07 P03
 	UpdateDevice(context.Context, *UpdateDeviceRequest) (*UpdateDeviceResponse, error)
 	// UpdateDeviceGroup D19 P13
 	UpdateDeviceGroup(context.Context, *UpdateDeviceGroupRequest) (*UpdateDeviceGroupResponse, error)
+	// UpdateDeviceModel N25 P26
+	UpdateDeviceModel(context.Context, *UpdateDeviceModelRequest) (*UpdateDeviceModelResponse, error)
+	// UpdateDeviceType N06 P18
+	UpdateDeviceType(context.Context, *UpdateDeviceTypeRequest) (*UpdateDeviceTypeResponse, error)
 }
 
 func RegisterDeviceServiceHTTPServer(s *http.Server, srv DeviceServiceHTTPServer) {
@@ -183,6 +405,80 @@ func RegisterDeviceServiceHTTPServer(s *http.Server, srv DeviceServiceHTTPServer
 	r.Handle("GET", "/api/device/v1/items/operation", _DeviceService_GetDeviceOperation0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/device/v1/groups/operation", _DeviceService_GetGroupOperation0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/device/v1/groups/creation", _DeviceService_GetGroupCreation0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/types/list", _DeviceService_ListDeviceTypes0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/device/v1/types/detail", _DeviceService_GetDeviceType0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/device/v1/types/history", _DeviceService_ListTypeEvents0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/types/create", _DeviceService_CreateDeviceType0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/types/update-preview", _DeviceService_PreviewTypeUpdate0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/types/update", _DeviceService_UpdateDeviceType0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/types/move-preview", _DeviceService_PreviewTypeMove0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/types/move", _DeviceService_MoveDeviceType0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/types/enable-preview", _DeviceService_PreviewTypeEnable0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/types/enable", _DeviceService_EnableDeviceType0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/types/disable-preview", _DeviceService_PreviewTypeDisable0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/types/disable", _DeviceService_DisableDeviceType0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/types/delete-preview", _DeviceService_PreviewTypeDeletion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/types/delete", _DeviceService_DeleteDeviceType0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/types/split-begin", _DeviceService_BeginTypeSplit0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/types/split-part", _DeviceService_PutTypeSplitPart0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/types/split-preview", _DeviceService_PreviewTypeSplit0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/types/split", _DeviceService_SplitDeviceType0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/device/v1/types/operation", _DeviceService_GetTypeOperation0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/models/list", _DeviceService_ListDeviceModels0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/device/v1/models/detail", _DeviceService_GetDeviceModel0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/models/create-preview", _DeviceService_PreviewModelCreation0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/models/create", _DeviceService_CreateDeviceModel0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/models/update-preview", _DeviceService_PreviewModelUpdate0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/models/update", _DeviceService_UpdateDeviceModel0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/models/correct-preview", _DeviceService_PreviewModelCorrection0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/models/correct", _DeviceService_CorrectModelIdentity0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/models/enable-preview", _DeviceService_PreviewModelEnable0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/models/enable", _DeviceService_EnableDeviceModels0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/models/disable-preview", _DeviceService_PreviewModelDisable0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/models/disable", _DeviceService_DisableDeviceModels0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/models/delete-preview", _DeviceService_PreviewModelDeletion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/models/delete", _DeviceService_DeleteDeviceModel0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/models/classify-preview", _DeviceService_PreviewModelClassification0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/models/classify", _DeviceService_ClassifyDeviceModels0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/device/v1/models/history", _DeviceService_ListModelEvents0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/device/v1/models/operation", _DeviceService_GetModelOperation0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/device/v1/items/linked-model", _DeviceService_GetLinkedModel0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/items/catalog-filters", _DeviceService_ListVisibleCatalogFilters0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/choices/create", _DeviceService_ListRegistrationOptions0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/choices/edit", _DeviceService_ListDirectTypeOptions0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/choices/bind", _DeviceService_ListModelBindingOptions0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/choices/replace", _DeviceService_ListModelReplacementOptions0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/choices/batch", _DeviceService_ListBatchBindingOptions0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/links/bind-preview", _DeviceService_PreviewModelBinding0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/links/bind", _DeviceService_BindDeviceModel0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/links/replace-preview", _DeviceService_PreviewModelReplacement0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/links/replace", _DeviceService_ReplaceDeviceModel0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/links/unbind-preview", _DeviceService_PreviewModelDetachment0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/links/unbind", _DeviceService_UnbindDeviceModel0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/links/batch-preview", _DeviceService_PreviewBatchModelBinding0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/links/batch", _DeviceService_BatchBindDeviceModel0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/device/v1/links/result", _DeviceService_GetBindingResult0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/materials/preview-list", _DeviceService_ListPreviewMaterials0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/materials/download-list", _DeviceService_ListDownloadMaterials0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/materials/history-list", _DeviceService_ListVersionedMaterials0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/materials/versions", _DeviceService_ListMaterialVersions0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/materials/preview-start", _DeviceService_StartMaterialPreview0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/materials/preview-part", _DeviceService_ReadMaterialPreview0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/materials/download-start", _DeviceService_StartMaterialDownload0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/materials/download-part", _DeviceService_ReadMaterialPart0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/materials/manage-list", _DeviceService_ListManagedMaterials0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/materials/upload-begin", _DeviceService_BeginMaterialUpload0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/materials/upload-part", _DeviceService_PutMaterialPart0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/materials/upload-prepare", _DeviceService_PrepareMaterialUpload0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/device/v1/materials/upload-status", _DeviceService_GetMaterialUpload0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/materials/upload-cancel", _DeviceService_CancelMaterialUpload0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/materials/save-preview", _DeviceService_PreviewMaterialChange0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/materials/save", _DeviceService_SaveModelMaterial0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/materials/cover", _DeviceService_SetModelCover0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/materials/delete-list", _DeviceService_ListDeletableMaterials0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/materials/delete-preview", _DeviceService_PreviewMaterialDeletion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/materials/delete", _DeviceService_DeleteModelMaterial0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/device/v1/materials/operation", _DeviceService_GetMaterialOperation0_HTTP_Handler(srv))
 }
 
 func _DeviceService_ListDevices0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
@@ -945,29 +1241,1473 @@ func _DeviceService_GetGroupCreation0_HTTP_Handler(srv DeviceServiceHTTPServer) 
 	}
 }
 
+func _DeviceService_ListDeviceTypes0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListDeviceTypesRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceListDeviceTypes)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListDeviceTypes(ctx, req.(*ListDeviceTypesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListDeviceTypesResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_GetDeviceType0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in GetDeviceTypeRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceGetDeviceType)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetDeviceType(ctx, req.(*GetDeviceTypeRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GetDeviceTypeResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_ListTypeEvents0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListTypeEventsRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceListTypeEvents)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListTypeEvents(ctx, req.(*ListTypeEventsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListTypeEventsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_CreateDeviceType0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in CreateDeviceTypeRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceCreateDeviceType)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CreateDeviceType(ctx, req.(*CreateDeviceTypeRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CreateDeviceTypeResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_PreviewTypeUpdate0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PreviewTypeUpdateRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServicePreviewTypeUpdate)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreviewTypeUpdate(ctx, req.(*PreviewTypeUpdateRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PreviewTypeUpdateResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_UpdateDeviceType0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in UpdateDeviceTypeRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceUpdateDeviceType)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.UpdateDeviceType(ctx, req.(*UpdateDeviceTypeRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*UpdateDeviceTypeResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_PreviewTypeMove0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PreviewTypeMoveRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServicePreviewTypeMove)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreviewTypeMove(ctx, req.(*PreviewTypeMoveRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PreviewTypeMoveResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_MoveDeviceType0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in MoveDeviceTypeRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceMoveDeviceType)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.MoveDeviceType(ctx, req.(*MoveDeviceTypeRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*MoveDeviceTypeResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_PreviewTypeEnable0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PreviewTypeEnableRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServicePreviewTypeEnable)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreviewTypeEnable(ctx, req.(*PreviewTypeEnableRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PreviewTypeEnableResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_EnableDeviceType0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EnableDeviceTypeRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceEnableDeviceType)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EnableDeviceType(ctx, req.(*EnableDeviceTypeRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*EnableDeviceTypeResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_PreviewTypeDisable0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PreviewTypeDisableRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServicePreviewTypeDisable)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreviewTypeDisable(ctx, req.(*PreviewTypeDisableRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PreviewTypeDisableResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_DisableDeviceType0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DisableDeviceTypeRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceDisableDeviceType)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DisableDeviceType(ctx, req.(*DisableDeviceTypeRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DisableDeviceTypeResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_PreviewTypeDeletion0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PreviewTypeDeletionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServicePreviewTypeDeletion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreviewTypeDeletion(ctx, req.(*PreviewTypeDeletionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PreviewTypeDeletionResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_DeleteDeviceType0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DeleteDeviceTypeRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceDeleteDeviceType)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DeleteDeviceType(ctx, req.(*DeleteDeviceTypeRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DeleteDeviceTypeResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_BeginTypeSplit0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in BeginTypeSplitRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceBeginTypeSplit)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.BeginTypeSplit(ctx, req.(*BeginTypeSplitRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*BeginTypeSplitResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_PutTypeSplitPart0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PutTypeSplitPartRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServicePutTypeSplitPart)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PutTypeSplitPart(ctx, req.(*PutTypeSplitPartRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PutTypeSplitPartResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_PreviewTypeSplit0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PreviewTypeSplitRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServicePreviewTypeSplit)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreviewTypeSplit(ctx, req.(*PreviewTypeSplitRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PreviewTypeSplitResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_SplitDeviceType0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in SplitDeviceTypeRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceSplitDeviceType)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SplitDeviceType(ctx, req.(*SplitDeviceTypeRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SplitDeviceTypeResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_GetTypeOperation0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in GetTypeOperationRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceGetTypeOperation)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetTypeOperation(ctx, req.(*GetTypeOperationRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GetTypeOperationResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_ListDeviceModels0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListDeviceModelsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceListDeviceModels)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListDeviceModels(ctx, req.(*ListDeviceModelsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListDeviceModelsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_GetDeviceModel0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in GetDeviceModelRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceGetDeviceModel)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetDeviceModel(ctx, req.(*GetDeviceModelRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GetDeviceModelResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_PreviewModelCreation0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PreviewModelCreationRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServicePreviewModelCreation)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreviewModelCreation(ctx, req.(*PreviewModelCreationRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PreviewModelCreationResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_CreateDeviceModel0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in CreateDeviceModelRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceCreateDeviceModel)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CreateDeviceModel(ctx, req.(*CreateDeviceModelRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CreateDeviceModelResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_PreviewModelUpdate0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PreviewModelUpdateRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServicePreviewModelUpdate)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreviewModelUpdate(ctx, req.(*PreviewModelUpdateRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PreviewModelUpdateResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_UpdateDeviceModel0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in UpdateDeviceModelRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceUpdateDeviceModel)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.UpdateDeviceModel(ctx, req.(*UpdateDeviceModelRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*UpdateDeviceModelResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_PreviewModelCorrection0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PreviewModelCorrectionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServicePreviewModelCorrection)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreviewModelCorrection(ctx, req.(*PreviewModelCorrectionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PreviewModelCorrectionResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_CorrectModelIdentity0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in CorrectModelIdentityRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceCorrectModelIdentity)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CorrectModelIdentity(ctx, req.(*CorrectModelIdentityRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CorrectModelIdentityResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_PreviewModelEnable0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PreviewModelEnableRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServicePreviewModelEnable)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreviewModelEnable(ctx, req.(*PreviewModelEnableRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PreviewModelEnableResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_EnableDeviceModels0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in EnableDeviceModelsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceEnableDeviceModels)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.EnableDeviceModels(ctx, req.(*EnableDeviceModelsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*EnableDeviceModelsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_PreviewModelDisable0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PreviewModelDisableRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServicePreviewModelDisable)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreviewModelDisable(ctx, req.(*PreviewModelDisableRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PreviewModelDisableResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_DisableDeviceModels0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DisableDeviceModelsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceDisableDeviceModels)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DisableDeviceModels(ctx, req.(*DisableDeviceModelsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DisableDeviceModelsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_PreviewModelDeletion0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PreviewModelDeletionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServicePreviewModelDeletion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreviewModelDeletion(ctx, req.(*PreviewModelDeletionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PreviewModelDeletionResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_DeleteDeviceModel0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DeleteDeviceModelRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceDeleteDeviceModel)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DeleteDeviceModel(ctx, req.(*DeleteDeviceModelRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DeleteDeviceModelResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_PreviewModelClassification0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PreviewModelClassificationRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServicePreviewModelClassification)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreviewModelClassification(ctx, req.(*PreviewModelClassificationRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PreviewModelClassificationResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_ClassifyDeviceModels0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ClassifyDeviceModelsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceClassifyDeviceModels)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ClassifyDeviceModels(ctx, req.(*ClassifyDeviceModelsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ClassifyDeviceModelsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_ListModelEvents0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListModelEventsRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceListModelEvents)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListModelEvents(ctx, req.(*ListModelEventsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListModelEventsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_GetModelOperation0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in GetModelOperationRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceGetModelOperation)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetModelOperation(ctx, req.(*GetModelOperationRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GetModelOperationResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_GetLinkedModel0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in GetLinkedModelRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceGetLinkedModel)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetLinkedModel(ctx, req.(*GetLinkedModelRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GetLinkedModelResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_ListVisibleCatalogFilters0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListVisibleCatalogFiltersRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceListVisibleCatalogFilters)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListVisibleCatalogFilters(ctx, req.(*ListVisibleCatalogFiltersRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListVisibleCatalogFiltersResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_ListRegistrationOptions0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListRegistrationOptionsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceListRegistrationOptions)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListRegistrationOptions(ctx, req.(*ListRegistrationOptionsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListRegistrationOptionsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_ListDirectTypeOptions0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListDirectTypeOptionsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceListDirectTypeOptions)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListDirectTypeOptions(ctx, req.(*ListDirectTypeOptionsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListDirectTypeOptionsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_ListModelBindingOptions0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListModelBindingOptionsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceListModelBindingOptions)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListModelBindingOptions(ctx, req.(*ListModelBindingOptionsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListModelBindingOptionsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_ListModelReplacementOptions0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListModelReplacementOptionsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceListModelReplacementOptions)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListModelReplacementOptions(ctx, req.(*ListModelReplacementOptionsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListModelReplacementOptionsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_ListBatchBindingOptions0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListBatchBindingOptionsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceListBatchBindingOptions)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListBatchBindingOptions(ctx, req.(*ListBatchBindingOptionsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListBatchBindingOptionsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_PreviewModelBinding0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PreviewModelBindingRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServicePreviewModelBinding)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreviewModelBinding(ctx, req.(*PreviewModelBindingRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PreviewModelBindingResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_BindDeviceModel0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in BindDeviceModelRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceBindDeviceModel)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.BindDeviceModel(ctx, req.(*BindDeviceModelRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*BindDeviceModelResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_PreviewModelReplacement0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PreviewModelReplacementRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServicePreviewModelReplacement)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreviewModelReplacement(ctx, req.(*PreviewModelReplacementRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PreviewModelReplacementResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_ReplaceDeviceModel0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ReplaceDeviceModelRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceReplaceDeviceModel)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ReplaceDeviceModel(ctx, req.(*ReplaceDeviceModelRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ReplaceDeviceModelResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_PreviewModelDetachment0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PreviewModelDetachmentRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServicePreviewModelDetachment)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreviewModelDetachment(ctx, req.(*PreviewModelDetachmentRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PreviewModelDetachmentResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_UnbindDeviceModel0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in UnbindDeviceModelRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceUnbindDeviceModel)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.UnbindDeviceModel(ctx, req.(*UnbindDeviceModelRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*UnbindDeviceModelResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_PreviewBatchModelBinding0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PreviewBatchModelBindingRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServicePreviewBatchModelBinding)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreviewBatchModelBinding(ctx, req.(*PreviewBatchModelBindingRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PreviewBatchModelBindingResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_BatchBindDeviceModel0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in BatchBindDeviceModelRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceBatchBindDeviceModel)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.BatchBindDeviceModel(ctx, req.(*BatchBindDeviceModelRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*BatchBindDeviceModelResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_GetBindingResult0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in GetBindingResultRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceGetBindingResult)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetBindingResult(ctx, req.(*GetBindingResultRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GetBindingResultResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_ListPreviewMaterials0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListPreviewMaterialsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceListPreviewMaterials)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListPreviewMaterials(ctx, req.(*ListPreviewMaterialsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListPreviewMaterialsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_ListDownloadMaterials0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListDownloadMaterialsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceListDownloadMaterials)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListDownloadMaterials(ctx, req.(*ListDownloadMaterialsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListDownloadMaterialsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_ListVersionedMaterials0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListVersionedMaterialsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceListVersionedMaterials)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListVersionedMaterials(ctx, req.(*ListVersionedMaterialsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListVersionedMaterialsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_ListMaterialVersions0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListMaterialVersionsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceListMaterialVersions)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListMaterialVersions(ctx, req.(*ListMaterialVersionsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListMaterialVersionsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_StartMaterialPreview0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in StartMaterialPreviewRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceStartMaterialPreview)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.StartMaterialPreview(ctx, req.(*StartMaterialPreviewRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*StartMaterialPreviewResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_ReadMaterialPreview0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ReadMaterialPreviewRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceReadMaterialPreview)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ReadMaterialPreview(ctx, req.(*ReadMaterialPreviewRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ReadMaterialPreviewResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_StartMaterialDownload0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in StartMaterialDownloadRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceStartMaterialDownload)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.StartMaterialDownload(ctx, req.(*StartMaterialDownloadRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*StartMaterialDownloadResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_ReadMaterialPart0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ReadMaterialPartRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceReadMaterialPart)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ReadMaterialPart(ctx, req.(*ReadMaterialPartRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ReadMaterialPartResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_ListManagedMaterials0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListManagedMaterialsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceListManagedMaterials)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListManagedMaterials(ctx, req.(*ListManagedMaterialsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListManagedMaterialsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_BeginMaterialUpload0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in BeginMaterialUploadRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceBeginMaterialUpload)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.BeginMaterialUpload(ctx, req.(*BeginMaterialUploadRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*BeginMaterialUploadResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_PutMaterialPart0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PutMaterialPartRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServicePutMaterialPart)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PutMaterialPart(ctx, req.(*PutMaterialPartRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PutMaterialPartResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_PrepareMaterialUpload0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PrepareMaterialUploadRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServicePrepareMaterialUpload)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PrepareMaterialUpload(ctx, req.(*PrepareMaterialUploadRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PrepareMaterialUploadResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_GetMaterialUpload0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in GetMaterialUploadRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceGetMaterialUpload)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetMaterialUpload(ctx, req.(*GetMaterialUploadRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GetMaterialUploadResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_CancelMaterialUpload0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in CancelMaterialUploadRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceCancelMaterialUpload)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CancelMaterialUpload(ctx, req.(*CancelMaterialUploadRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CancelMaterialUploadResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_PreviewMaterialChange0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PreviewMaterialChangeRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServicePreviewMaterialChange)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreviewMaterialChange(ctx, req.(*PreviewMaterialChangeRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PreviewMaterialChangeResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_SaveModelMaterial0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in SaveModelMaterialRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceSaveModelMaterial)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SaveModelMaterial(ctx, req.(*SaveModelMaterialRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SaveModelMaterialResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_SetModelCover0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in SetModelCoverRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceSetModelCover)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SetModelCover(ctx, req.(*SetModelCoverRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SetModelCoverResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_ListDeletableMaterials0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListDeletableMaterialsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceListDeletableMaterials)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListDeletableMaterials(ctx, req.(*ListDeletableMaterialsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListDeletableMaterialsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_PreviewMaterialDeletion0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PreviewMaterialDeletionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServicePreviewMaterialDeletion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreviewMaterialDeletion(ctx, req.(*PreviewMaterialDeletionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PreviewMaterialDeletionResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_DeleteModelMaterial0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DeleteModelMaterialRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceDeleteModelMaterial)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DeleteModelMaterial(ctx, req.(*DeleteModelMaterialRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DeleteModelMaterialResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_GetMaterialOperation0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in GetMaterialOperationRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceGetMaterialOperation)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetMaterialOperation(ctx, req.(*GetMaterialOperationRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GetMaterialOperationResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
 type DeviceServiceHTTPClient interface {
+	// BatchBindDeviceModel N52 P36
+	BatchBindDeviceModel(ctx context.Context, req *BatchBindDeviceModelRequest, opts ...http.CallOption) (rsp *BatchBindDeviceModelResponse, err error)
+	// BeginMaterialUpload N63 P40
+	BeginMaterialUpload(ctx context.Context, req *BeginMaterialUploadRequest, opts ...http.CallOption) (rsp *BeginMaterialUploadResponse, err error)
+	// BeginTypeSplit N15 P23
+	BeginTypeSplit(ctx context.Context, req *BeginTypeSplitRequest, opts ...http.CallOption) (rsp *BeginTypeSplitResponse, err error)
+	// BindDeviceModel N46 P33
+	BindDeviceModel(ctx context.Context, req *BindDeviceModelRequest, opts ...http.CallOption) (rsp *BindDeviceModelResponse, err error)
 	// CancelExport D36 P10
 	CancelExport(ctx context.Context, req *CancelExportRequest, opts ...http.CallOption) (rsp *CancelExportResponse, err error)
+	// CancelMaterialUpload N67 P40
+	CancelMaterialUpload(ctx context.Context, req *CancelMaterialUploadRequest, opts ...http.CallOption) (rsp *CancelMaterialUploadResponse, err error)
 	// ChangeMembership D24 P15
 	ChangeMembership(ctx context.Context, req *ChangeMembershipRequest, opts ...http.CallOption) (rsp *ChangeMembershipResponse, err error)
+	// ClassifyDeviceModels N35 P31
+	ClassifyDeviceModels(ctx context.Context, req *ClassifyDeviceModelsRequest, opts ...http.CallOption) (rsp *ClassifyDeviceModelsResponse, err error)
+	// CorrectModelIdentity N27 P27
+	CorrectModelIdentity(ctx context.Context, req *CorrectModelIdentityRequest, opts ...http.CallOption) (rsp *CorrectModelIdentityResponse, err error)
 	// CreateDeviceGroup D18 P12
 	CreateDeviceGroup(ctx context.Context, req *CreateDeviceGroupRequest, opts ...http.CallOption) (rsp *CreateDeviceGroupResponse, err error)
+	// CreateDeviceModel N23 P25
+	CreateDeviceModel(ctx context.Context, req *CreateDeviceModelRequest, opts ...http.CallOption) (rsp *CreateDeviceModelResponse, err error)
+	// CreateDeviceType N04 P17
+	CreateDeviceType(ctx context.Context, req *CreateDeviceTypeRequest, opts ...http.CallOption) (rsp *CreateDeviceTypeResponse, err error)
 	// DeleteDeviceGroup D21 P14
 	DeleteDeviceGroup(ctx context.Context, req *DeleteDeviceGroupRequest, opts ...http.CallOption) (rsp *DeleteDeviceGroupResponse, err error)
+	// DeleteDeviceModel N33 P30
+	DeleteDeviceModel(ctx context.Context, req *DeleteDeviceModelRequest, opts ...http.CallOption) (rsp *DeleteDeviceModelResponse, err error)
+	// DeleteDeviceType N14 P22
+	DeleteDeviceType(ctx context.Context, req *DeleteDeviceTypeRequest, opts ...http.CallOption) (rsp *DeleteDeviceTypeResponse, err error)
 	// DeleteDevices D15 P07
 	DeleteDevices(ctx context.Context, req *DeleteDevicesRequest, opts ...http.CallOption) (rsp *DeleteDevicesResponse, err error)
+	// DeleteModelMaterial N73 P41
+	DeleteModelMaterial(ctx context.Context, req *DeleteModelMaterialRequest, opts ...http.CallOption) (rsp *DeleteModelMaterialResponse, err error)
+	// DisableDeviceModels N31 P29
+	DisableDeviceModels(ctx context.Context, req *DisableDeviceModelsRequest, opts ...http.CallOption) (rsp *DisableDeviceModelsResponse, err error)
+	// DisableDeviceType N12 P21
+	DisableDeviceType(ctx context.Context, req *DisableDeviceTypeRequest, opts ...http.CallOption) (rsp *DisableDeviceTypeResponse, err error)
 	// DisableDevices D11 P05
 	DisableDevices(ctx context.Context, req *DisableDevicesRequest, opts ...http.CallOption) (rsp *DisableDevicesResponse, err error)
 	// DownloadExportPart D35 P10
 	DownloadExportPart(ctx context.Context, req *DownloadExportPartRequest, opts ...http.CallOption) (rsp *DownloadExportPartResponse, err error)
+	// EnableDeviceModels N29 P28
+	EnableDeviceModels(ctx context.Context, req *EnableDeviceModelsRequest, opts ...http.CallOption) (rsp *EnableDeviceModelsResponse, err error)
+	// EnableDeviceType N10 P20
+	EnableDeviceType(ctx context.Context, req *EnableDeviceTypeRequest, opts ...http.CallOption) (rsp *EnableDeviceTypeResponse, err error)
 	// EnableDevices D09 P04
 	EnableDevices(ctx context.Context, req *EnableDevicesRequest, opts ...http.CallOption) (rsp *EnableDevicesResponse, err error)
+	// GetBindingResult N53 P01
+	GetBindingResult(ctx context.Context, req *GetBindingResultRequest, opts ...http.CallOption) (rsp *GetBindingResultResponse, err error)
 	// GetDevice D02 P01
 	GetDevice(ctx context.Context, req *GetDeviceRequest, opts ...http.CallOption) (rsp *GetDeviceResponse, err error)
 	// GetDeviceGroup D17 P11
 	GetDeviceGroup(ctx context.Context, req *GetDeviceGroupRequest, opts ...http.CallOption) (rsp *GetDeviceGroupResponse, err error)
+	// GetDeviceModel N21 P24
+	GetDeviceModel(ctx context.Context, req *GetDeviceModelRequest, opts ...http.CallOption) (rsp *GetDeviceModelResponse, err error)
 	// GetDeviceOperation D38 P01
 	GetDeviceOperation(ctx context.Context, req *GetDeviceOperationRequest, opts ...http.CallOption) (rsp *GetDeviceOperationResponse, err error)
+	// GetDeviceType N02 P16
+	GetDeviceType(ctx context.Context, req *GetDeviceTypeRequest, opts ...http.CallOption) (rsp *GetDeviceTypeResponse, err error)
 	// GetExportStatus D34 P10
 	GetExportStatus(ctx context.Context, req *GetExportStatusRequest, opts ...http.CallOption) (rsp *GetExportStatusResponse, err error)
 	// GetGroupCreation D40 P12
@@ -980,22 +2720,70 @@ type DeviceServiceHTTPClient interface {
 	GetImportResult(ctx context.Context, req *GetImportResultRequest, opts ...http.CallOption) (rsp *GetImportResultResponse, err error)
 	// GetImportTemplate D26 P09
 	GetImportTemplate(ctx context.Context, req *GetImportTemplateRequest, opts ...http.CallOption) (rsp *GetImportTemplateResponse, err error)
+	// GetLinkedModel N38 P01
+	GetLinkedModel(ctx context.Context, req *GetLinkedModelRequest, opts ...http.CallOption) (rsp *GetLinkedModelResponse, err error)
+	// GetMaterialOperation N74 P24
+	GetMaterialOperation(ctx context.Context, req *GetMaterialOperationRequest, opts ...http.CallOption) (rsp *GetMaterialOperationResponse, err error)
+	// GetMaterialUpload N66 P40
+	GetMaterialUpload(ctx context.Context, req *GetMaterialUploadRequest, opts ...http.CallOption) (rsp *GetMaterialUploadResponse, err error)
 	// GetMembershipResult D37 P15
 	GetMembershipResult(ctx context.Context, req *GetMembershipResultRequest, opts ...http.CallOption) (rsp *GetMembershipResultResponse, err error)
+	// GetModelOperation N37 P24
+	GetModelOperation(ctx context.Context, req *GetModelOperationRequest, opts ...http.CallOption) (rsp *GetModelOperationResponse, err error)
+	// GetTypeOperation N19 P16
+	GetTypeOperation(ctx context.Context, req *GetTypeOperationRequest, opts ...http.CallOption) (rsp *GetTypeOperationResponse, err error)
 	// ImportDevices D29 P09
 	ImportDevices(ctx context.Context, req *ImportDevicesRequest, opts ...http.CallOption) (rsp *ImportDevicesResponse, err error)
+	// ListBatchBindingOptions N44 P36
+	ListBatchBindingOptions(ctx context.Context, req *ListBatchBindingOptionsRequest, opts ...http.CallOption) (rsp *ListBatchBindingOptionsResponse, err error)
+	// ListDeletableMaterials N71 P41
+	ListDeletableMaterials(ctx context.Context, req *ListDeletableMaterialsRequest, opts ...http.CallOption) (rsp *ListDeletableMaterialsResponse, err error)
 	// ListDeviceGroups D16 P11
 	ListDeviceGroups(ctx context.Context, req *ListDeviceGroupsRequest, opts ...http.CallOption) (rsp *ListDeviceGroupsResponse, err error)
 	// ListDeviceHistory D03 P08
 	ListDeviceHistory(ctx context.Context, req *ListDeviceHistoryRequest, opts ...http.CallOption) (rsp *ListDeviceHistoryResponse, err error)
+	// ListDeviceModels N20 P24
+	ListDeviceModels(ctx context.Context, req *ListDeviceModelsRequest, opts ...http.CallOption) (rsp *ListDeviceModelsResponse, err error)
+	// ListDeviceTypes N01 P16
+	ListDeviceTypes(ctx context.Context, req *ListDeviceTypesRequest, opts ...http.CallOption) (rsp *ListDeviceTypesResponse, err error)
 	// ListDevices D01 P01
 	ListDevices(ctx context.Context, req *ListDevicesRequest, opts ...http.CallOption) (rsp *ListDevicesResponse, err error)
+	// ListDirectTypeOptions N41 P03
+	ListDirectTypeOptions(ctx context.Context, req *ListDirectTypeOptionsRequest, opts ...http.CallOption) (rsp *ListDirectTypeOptionsResponse, err error)
+	// ListDownloadMaterials N55 P38
+	ListDownloadMaterials(ctx context.Context, req *ListDownloadMaterialsRequest, opts ...http.CallOption) (rsp *ListDownloadMaterialsResponse, err error)
 	// ListImportRows D28 P09
 	ListImportRows(ctx context.Context, req *ListImportRowsRequest, opts ...http.CallOption) (rsp *ListImportRowsResponse, err error)
+	// ListManagedMaterials N62 P40
+	ListManagedMaterials(ctx context.Context, req *ListManagedMaterialsRequest, opts ...http.CallOption) (rsp *ListManagedMaterialsResponse, err error)
+	// ListMaterialVersions N57 P39
+	ListMaterialVersions(ctx context.Context, req *ListMaterialVersionsRequest, opts ...http.CallOption) (rsp *ListMaterialVersionsResponse, err error)
 	// ListMembershipOptions D22 P15
 	ListMembershipOptions(ctx context.Context, req *ListMembershipOptionsRequest, opts ...http.CallOption) (rsp *ListMembershipOptionsResponse, err error)
+	// ListModelBindingOptions N42 P33
+	ListModelBindingOptions(ctx context.Context, req *ListModelBindingOptionsRequest, opts ...http.CallOption) (rsp *ListModelBindingOptionsResponse, err error)
+	// ListModelEvents N36 P32
+	ListModelEvents(ctx context.Context, req *ListModelEventsRequest, opts ...http.CallOption) (rsp *ListModelEventsResponse, err error)
+	// ListModelReplacementOptions N43 P34
+	ListModelReplacementOptions(ctx context.Context, req *ListModelReplacementOptionsRequest, opts ...http.CallOption) (rsp *ListModelReplacementOptionsResponse, err error)
+	// ListPreviewMaterials N54 P37
+	ListPreviewMaterials(ctx context.Context, req *ListPreviewMaterialsRequest, opts ...http.CallOption) (rsp *ListPreviewMaterialsResponse, err error)
+	// ListRegistrationOptions N40 P02
+	ListRegistrationOptions(ctx context.Context, req *ListRegistrationOptionsRequest, opts ...http.CallOption) (rsp *ListRegistrationOptionsResponse, err error)
+	// ListTypeEvents N03 P16
+	ListTypeEvents(ctx context.Context, req *ListTypeEventsRequest, opts ...http.CallOption) (rsp *ListTypeEventsResponse, err error)
+	// ListVersionedMaterials N56 P39
+	ListVersionedMaterials(ctx context.Context, req *ListVersionedMaterialsRequest, opts ...http.CallOption) (rsp *ListVersionedMaterialsResponse, err error)
+	// ListVisibleCatalogFilters N39 P01
+	ListVisibleCatalogFilters(ctx context.Context, req *ListVisibleCatalogFiltersRequest, opts ...http.CallOption) (rsp *ListVisibleCatalogFiltersResponse, err error)
 	// ListVisibleDeviceGroups D25 P01
 	ListVisibleDeviceGroups(ctx context.Context, req *ListVisibleDeviceGroupsRequest, opts ...http.CallOption) (rsp *ListVisibleDeviceGroupsResponse, err error)
+	// MoveDeviceType N08 P19
+	MoveDeviceType(ctx context.Context, req *MoveDeviceTypeRequest, opts ...http.CallOption) (rsp *MoveDeviceTypeResponse, err error)
+	// PrepareMaterialUpload N65 P40
+	PrepareMaterialUpload(ctx context.Context, req *PrepareMaterialUploadRequest, opts ...http.CallOption) (rsp *PrepareMaterialUploadResponse, err error)
+	// PreviewBatchModelBinding N51 P36
+	PreviewBatchModelBinding(ctx context.Context, req *PreviewBatchModelBindingRequest, opts ...http.CallOption) (rsp *PreviewBatchModelBindingResponse, err error)
 	// PreviewDelete D14 P07
 	PreviewDelete(ctx context.Context, req *PreviewDeleteRequest, opts ...http.CallOption) (rsp *PreviewDeleteResponse, err error)
 	// PreviewDeviceUpdate D06 P03
@@ -1010,22 +2798,84 @@ type DeviceServiceHTTPClient interface {
 	PreviewGroupDeletion(ctx context.Context, req *PreviewGroupDeletionRequest, opts ...http.CallOption) (rsp *PreviewGroupDeletionResponse, err error)
 	// PreviewImport D27 P09
 	PreviewImport(ctx context.Context, req *PreviewImportRequest, opts ...http.CallOption) (rsp *PreviewImportResponse, err error)
+	// PreviewMaterialChange N68 P40
+	PreviewMaterialChange(ctx context.Context, req *PreviewMaterialChangeRequest, opts ...http.CallOption) (rsp *PreviewMaterialChangeResponse, err error)
+	// PreviewMaterialDeletion N72 P41
+	PreviewMaterialDeletion(ctx context.Context, req *PreviewMaterialDeletionRequest, opts ...http.CallOption) (rsp *PreviewMaterialDeletionResponse, err error)
 	// PreviewMembership D23 P15
 	PreviewMembership(ctx context.Context, req *PreviewMembershipRequest, opts ...http.CallOption) (rsp *PreviewMembershipResponse, err error)
+	// PreviewModelBinding N45 P33
+	PreviewModelBinding(ctx context.Context, req *PreviewModelBindingRequest, opts ...http.CallOption) (rsp *PreviewModelBindingResponse, err error)
+	// PreviewModelClassification N34 P31
+	PreviewModelClassification(ctx context.Context, req *PreviewModelClassificationRequest, opts ...http.CallOption) (rsp *PreviewModelClassificationResponse, err error)
+	// PreviewModelCorrection N26 P27
+	PreviewModelCorrection(ctx context.Context, req *PreviewModelCorrectionRequest, opts ...http.CallOption) (rsp *PreviewModelCorrectionResponse, err error)
+	// PreviewModelCreation N22 P25
+	PreviewModelCreation(ctx context.Context, req *PreviewModelCreationRequest, opts ...http.CallOption) (rsp *PreviewModelCreationResponse, err error)
+	// PreviewModelDeletion N32 P30
+	PreviewModelDeletion(ctx context.Context, req *PreviewModelDeletionRequest, opts ...http.CallOption) (rsp *PreviewModelDeletionResponse, err error)
+	// PreviewModelDetachment N49 P35
+	PreviewModelDetachment(ctx context.Context, req *PreviewModelDetachmentRequest, opts ...http.CallOption) (rsp *PreviewModelDetachmentResponse, err error)
+	// PreviewModelDisable N30 P29
+	PreviewModelDisable(ctx context.Context, req *PreviewModelDisableRequest, opts ...http.CallOption) (rsp *PreviewModelDisableResponse, err error)
+	// PreviewModelEnable N28 P28
+	PreviewModelEnable(ctx context.Context, req *PreviewModelEnableRequest, opts ...http.CallOption) (rsp *PreviewModelEnableResponse, err error)
+	// PreviewModelReplacement N47 P34
+	PreviewModelReplacement(ctx context.Context, req *PreviewModelReplacementRequest, opts ...http.CallOption) (rsp *PreviewModelReplacementResponse, err error)
+	// PreviewModelUpdate N24 P26
+	PreviewModelUpdate(ctx context.Context, req *PreviewModelUpdateRequest, opts ...http.CallOption) (rsp *PreviewModelUpdateResponse, err error)
 	// PreviewRegistration D04 P02
 	PreviewRegistration(ctx context.Context, req *PreviewRegistrationRequest, opts ...http.CallOption) (rsp *PreviewRegistrationResponse, err error)
 	// PreviewRetire D12 P06
 	PreviewRetire(ctx context.Context, req *PreviewRetireRequest, opts ...http.CallOption) (rsp *PreviewRetireResponse, err error)
+	// PreviewTypeDeletion N13 P22
+	PreviewTypeDeletion(ctx context.Context, req *PreviewTypeDeletionRequest, opts ...http.CallOption) (rsp *PreviewTypeDeletionResponse, err error)
+	// PreviewTypeDisable N11 P21
+	PreviewTypeDisable(ctx context.Context, req *PreviewTypeDisableRequest, opts ...http.CallOption) (rsp *PreviewTypeDisableResponse, err error)
+	// PreviewTypeEnable N09 P20
+	PreviewTypeEnable(ctx context.Context, req *PreviewTypeEnableRequest, opts ...http.CallOption) (rsp *PreviewTypeEnableResponse, err error)
+	// PreviewTypeMove N07 P19
+	PreviewTypeMove(ctx context.Context, req *PreviewTypeMoveRequest, opts ...http.CallOption) (rsp *PreviewTypeMoveResponse, err error)
+	// PreviewTypeSplit N17 P23
+	PreviewTypeSplit(ctx context.Context, req *PreviewTypeSplitRequest, opts ...http.CallOption) (rsp *PreviewTypeSplitResponse, err error)
+	// PreviewTypeUpdate N05 P18
+	PreviewTypeUpdate(ctx context.Context, req *PreviewTypeUpdateRequest, opts ...http.CallOption) (rsp *PreviewTypeUpdateResponse, err error)
+	// PutMaterialPart N64 P40
+	PutMaterialPart(ctx context.Context, req *PutMaterialPartRequest, opts ...http.CallOption) (rsp *PutMaterialPartResponse, err error)
+	// PutTypeSplitPart N16 P23
+	PutTypeSplitPart(ctx context.Context, req *PutTypeSplitPartRequest, opts ...http.CallOption) (rsp *PutTypeSplitPartResponse, err error)
+	// ReadMaterialPart N61 P38
+	ReadMaterialPart(ctx context.Context, req *ReadMaterialPartRequest, opts ...http.CallOption) (rsp *ReadMaterialPartResponse, err error)
+	// ReadMaterialPreview N59 P37
+	ReadMaterialPreview(ctx context.Context, req *ReadMaterialPreviewRequest, opts ...http.CallOption) (rsp *ReadMaterialPreviewResponse, err error)
 	// RegisterDevice D05 P02
 	RegisterDevice(ctx context.Context, req *RegisterDeviceRequest, opts ...http.CallOption) (rsp *RegisterDeviceResponse, err error)
+	// ReplaceDeviceModel N48 P34
+	ReplaceDeviceModel(ctx context.Context, req *ReplaceDeviceModelRequest, opts ...http.CallOption) (rsp *ReplaceDeviceModelResponse, err error)
 	// RetireDevices D13 P06
 	RetireDevices(ctx context.Context, req *RetireDevicesRequest, opts ...http.CallOption) (rsp *RetireDevicesResponse, err error)
+	// SaveModelMaterial N69 P40
+	SaveModelMaterial(ctx context.Context, req *SaveModelMaterialRequest, opts ...http.CallOption) (rsp *SaveModelMaterialResponse, err error)
+	// SetModelCover N70 P40
+	SetModelCover(ctx context.Context, req *SetModelCoverRequest, opts ...http.CallOption) (rsp *SetModelCoverResponse, err error)
+	// SplitDeviceType N18 P23
+	SplitDeviceType(ctx context.Context, req *SplitDeviceTypeRequest, opts ...http.CallOption) (rsp *SplitDeviceTypeResponse, err error)
 	// StartExport D33 P10
 	StartExport(ctx context.Context, req *StartExportRequest, opts ...http.CallOption) (rsp *StartExportResponse, err error)
+	// StartMaterialDownload N60 P38
+	StartMaterialDownload(ctx context.Context, req *StartMaterialDownloadRequest, opts ...http.CallOption) (rsp *StartMaterialDownloadResponse, err error)
+	// StartMaterialPreview N58 P37
+	StartMaterialPreview(ctx context.Context, req *StartMaterialPreviewRequest, opts ...http.CallOption) (rsp *StartMaterialPreviewResponse, err error)
+	// UnbindDeviceModel N50 P35
+	UnbindDeviceModel(ctx context.Context, req *UnbindDeviceModelRequest, opts ...http.CallOption) (rsp *UnbindDeviceModelResponse, err error)
 	// UpdateDevice D07 P03
 	UpdateDevice(ctx context.Context, req *UpdateDeviceRequest, opts ...http.CallOption) (rsp *UpdateDeviceResponse, err error)
 	// UpdateDeviceGroup D19 P13
 	UpdateDeviceGroup(ctx context.Context, req *UpdateDeviceGroupRequest, opts ...http.CallOption) (rsp *UpdateDeviceGroupResponse, err error)
+	// UpdateDeviceModel N25 P26
+	UpdateDeviceModel(ctx context.Context, req *UpdateDeviceModelRequest, opts ...http.CallOption) (rsp *UpdateDeviceModelResponse, err error)
+	// UpdateDeviceType N06 P18
+	UpdateDeviceType(ctx context.Context, req *UpdateDeviceTypeRequest, opts ...http.CallOption) (rsp *UpdateDeviceTypeResponse, err error)
 }
 
 type DeviceServiceHTTPClientImpl struct {
@@ -1034,6 +2884,78 @@ type DeviceServiceHTTPClientImpl struct {
 
 func NewDeviceServiceHTTPClient(client *http.Client) DeviceServiceHTTPClient {
 	return &DeviceServiceHTTPClientImpl{client}
+}
+
+// BatchBindDeviceModel N52 P36
+func (c *DeviceServiceHTTPClientImpl) BatchBindDeviceModel(ctx context.Context, in *BatchBindDeviceModelRequest, opts ...http.CallOption) (*BatchBindDeviceModelResponse, error) {
+	var out BatchBindDeviceModelResponse
+	pattern := "/api/device/v1/links/batch"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceBatchBindDeviceModel),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// BeginMaterialUpload N63 P40
+func (c *DeviceServiceHTTPClientImpl) BeginMaterialUpload(ctx context.Context, in *BeginMaterialUploadRequest, opts ...http.CallOption) (*BeginMaterialUploadResponse, error) {
+	var out BeginMaterialUploadResponse
+	pattern := "/api/device/v1/materials/upload-begin"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceBeginMaterialUpload),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// BeginTypeSplit N15 P23
+func (c *DeviceServiceHTTPClientImpl) BeginTypeSplit(ctx context.Context, in *BeginTypeSplitRequest, opts ...http.CallOption) (*BeginTypeSplitResponse, error) {
+	var out BeginTypeSplitResponse
+	pattern := "/api/device/v1/types/split-begin"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceBeginTypeSplit),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// BindDeviceModel N46 P33
+func (c *DeviceServiceHTTPClientImpl) BindDeviceModel(ctx context.Context, in *BindDeviceModelRequest, opts ...http.CallOption) (*BindDeviceModelResponse, error) {
+	var out BindDeviceModelResponse
+	pattern := "/api/device/v1/links/bind"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceBindDeviceModel),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
 }
 
 // CancelExport D36 P10
@@ -1045,6 +2967,24 @@ func (c *DeviceServiceHTTPClientImpl) CancelExport(ctx context.Context, in *Canc
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationDeviceServiceCancelExport),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CancelMaterialUpload N67 P40
+func (c *DeviceServiceHTTPClientImpl) CancelMaterialUpload(ctx context.Context, in *CancelMaterialUploadRequest, opts ...http.CallOption) (*CancelMaterialUploadResponse, error) {
+	var out CancelMaterialUploadResponse
+	pattern := "/api/device/v1/materials/upload-cancel"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceCancelMaterialUpload),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1072,6 +3012,42 @@ func (c *DeviceServiceHTTPClientImpl) ChangeMembership(ctx context.Context, in *
 	return &out, nil
 }
 
+// ClassifyDeviceModels N35 P31
+func (c *DeviceServiceHTTPClientImpl) ClassifyDeviceModels(ctx context.Context, in *ClassifyDeviceModelsRequest, opts ...http.CallOption) (*ClassifyDeviceModelsResponse, error) {
+	var out ClassifyDeviceModelsResponse
+	pattern := "/api/device/v1/models/classify"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceClassifyDeviceModels),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CorrectModelIdentity N27 P27
+func (c *DeviceServiceHTTPClientImpl) CorrectModelIdentity(ctx context.Context, in *CorrectModelIdentityRequest, opts ...http.CallOption) (*CorrectModelIdentityResponse, error) {
+	var out CorrectModelIdentityResponse
+	pattern := "/api/device/v1/models/correct"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceCorrectModelIdentity),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // CreateDeviceGroup D18 P12
 func (c *DeviceServiceHTTPClientImpl) CreateDeviceGroup(ctx context.Context, in *CreateDeviceGroupRequest, opts ...http.CallOption) (*CreateDeviceGroupResponse, error) {
 	var out CreateDeviceGroupResponse
@@ -1081,6 +3057,42 @@ func (c *DeviceServiceHTTPClientImpl) CreateDeviceGroup(ctx context.Context, in 
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationDeviceServiceCreateDeviceGroup),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CreateDeviceModel N23 P25
+func (c *DeviceServiceHTTPClientImpl) CreateDeviceModel(ctx context.Context, in *CreateDeviceModelRequest, opts ...http.CallOption) (*CreateDeviceModelResponse, error) {
+	var out CreateDeviceModelResponse
+	pattern := "/api/device/v1/models/create"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceCreateDeviceModel),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CreateDeviceType N04 P17
+func (c *DeviceServiceHTTPClientImpl) CreateDeviceType(ctx context.Context, in *CreateDeviceTypeRequest, opts ...http.CallOption) (*CreateDeviceTypeResponse, error) {
+	var out CreateDeviceTypeResponse
+	pattern := "/api/device/v1/types/create"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceCreateDeviceType),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1108,6 +3120,42 @@ func (c *DeviceServiceHTTPClientImpl) DeleteDeviceGroup(ctx context.Context, in 
 	return &out, nil
 }
 
+// DeleteDeviceModel N33 P30
+func (c *DeviceServiceHTTPClientImpl) DeleteDeviceModel(ctx context.Context, in *DeleteDeviceModelRequest, opts ...http.CallOption) (*DeleteDeviceModelResponse, error) {
+	var out DeleteDeviceModelResponse
+	pattern := "/api/device/v1/models/delete"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceDeleteDeviceModel),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DeleteDeviceType N14 P22
+func (c *DeviceServiceHTTPClientImpl) DeleteDeviceType(ctx context.Context, in *DeleteDeviceTypeRequest, opts ...http.CallOption) (*DeleteDeviceTypeResponse, error) {
+	var out DeleteDeviceTypeResponse
+	pattern := "/api/device/v1/types/delete"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceDeleteDeviceType),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // DeleteDevices D15 P07
 func (c *DeviceServiceHTTPClientImpl) DeleteDevices(ctx context.Context, in *DeleteDevicesRequest, opts ...http.CallOption) (*DeleteDevicesResponse, error) {
 	var out DeleteDevicesResponse
@@ -1117,6 +3165,60 @@ func (c *DeviceServiceHTTPClientImpl) DeleteDevices(ctx context.Context, in *Del
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationDeviceServiceDeleteDevices),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DeleteModelMaterial N73 P41
+func (c *DeviceServiceHTTPClientImpl) DeleteModelMaterial(ctx context.Context, in *DeleteModelMaterialRequest, opts ...http.CallOption) (*DeleteModelMaterialResponse, error) {
+	var out DeleteModelMaterialResponse
+	pattern := "/api/device/v1/materials/delete"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceDeleteModelMaterial),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DisableDeviceModels N31 P29
+func (c *DeviceServiceHTTPClientImpl) DisableDeviceModels(ctx context.Context, in *DisableDeviceModelsRequest, opts ...http.CallOption) (*DisableDeviceModelsResponse, error) {
+	var out DisableDeviceModelsResponse
+	pattern := "/api/device/v1/models/disable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceDisableDeviceModels),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// DisableDeviceType N12 P21
+func (c *DeviceServiceHTTPClientImpl) DisableDeviceType(ctx context.Context, in *DisableDeviceTypeRequest, opts ...http.CallOption) (*DisableDeviceTypeResponse, error) {
+	var out DisableDeviceTypeResponse
+	pattern := "/api/device/v1/types/disable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceDisableDeviceType),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1161,6 +3263,42 @@ func (c *DeviceServiceHTTPClientImpl) DownloadExportPart(ctx context.Context, in
 	return &out, nil
 }
 
+// EnableDeviceModels N29 P28
+func (c *DeviceServiceHTTPClientImpl) EnableDeviceModels(ctx context.Context, in *EnableDeviceModelsRequest, opts ...http.CallOption) (*EnableDeviceModelsResponse, error) {
+	var out EnableDeviceModelsResponse
+	pattern := "/api/device/v1/models/enable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceEnableDeviceModels),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// EnableDeviceType N10 P20
+func (c *DeviceServiceHTTPClientImpl) EnableDeviceType(ctx context.Context, in *EnableDeviceTypeRequest, opts ...http.CallOption) (*EnableDeviceTypeResponse, error) {
+	var out EnableDeviceTypeResponse
+	pattern := "/api/device/v1/types/enable"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceEnableDeviceType),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // EnableDevices D09 P04
 func (c *DeviceServiceHTTPClientImpl) EnableDevices(ctx context.Context, in *EnableDevicesRequest, opts ...http.CallOption) (*EnableDevicesResponse, error) {
 	var out EnableDevicesResponse
@@ -1173,6 +3311,23 @@ func (c *DeviceServiceHTTPClientImpl) EnableDevices(ctx context.Context, in *Ena
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetBindingResult N53 P01
+func (c *DeviceServiceHTTPClientImpl) GetBindingResult(ctx context.Context, in *GetBindingResultRequest, opts ...http.CallOption) (*GetBindingResultResponse, error) {
+	var out GetBindingResultResponse
+	pattern := "/api/device/v1/links/result"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationDeviceServiceGetBindingResult),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1213,6 +3368,23 @@ func (c *DeviceServiceHTTPClientImpl) GetDeviceGroup(ctx context.Context, in *Ge
 	return &out, nil
 }
 
+// GetDeviceModel N21 P24
+func (c *DeviceServiceHTTPClientImpl) GetDeviceModel(ctx context.Context, in *GetDeviceModelRequest, opts ...http.CallOption) (*GetDeviceModelResponse, error) {
+	var out GetDeviceModelResponse
+	pattern := "/api/device/v1/models/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationDeviceServiceGetDeviceModel),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // GetDeviceOperation D38 P01
 func (c *DeviceServiceHTTPClientImpl) GetDeviceOperation(ctx context.Context, in *GetDeviceOperationRequest, opts ...http.CallOption) (*GetDeviceOperationResponse, error) {
 	var out GetDeviceOperationResponse
@@ -1221,6 +3393,23 @@ func (c *DeviceServiceHTTPClientImpl) GetDeviceOperation(ctx context.Context, in
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationDeviceServiceGetDeviceOperation),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetDeviceType N02 P16
+func (c *DeviceServiceHTTPClientImpl) GetDeviceType(ctx context.Context, in *GetDeviceTypeRequest, opts ...http.CallOption) (*GetDeviceTypeResponse, error) {
+	var out GetDeviceTypeResponse
+	pattern := "/api/device/v1/types/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationDeviceServiceGetDeviceType),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -1332,6 +3521,57 @@ func (c *DeviceServiceHTTPClientImpl) GetImportTemplate(ctx context.Context, in 
 	return &out, nil
 }
 
+// GetLinkedModel N38 P01
+func (c *DeviceServiceHTTPClientImpl) GetLinkedModel(ctx context.Context, in *GetLinkedModelRequest, opts ...http.CallOption) (*GetLinkedModelResponse, error) {
+	var out GetLinkedModelResponse
+	pattern := "/api/device/v1/items/linked-model"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationDeviceServiceGetLinkedModel),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetMaterialOperation N74 P24
+func (c *DeviceServiceHTTPClientImpl) GetMaterialOperation(ctx context.Context, in *GetMaterialOperationRequest, opts ...http.CallOption) (*GetMaterialOperationResponse, error) {
+	var out GetMaterialOperationResponse
+	pattern := "/api/device/v1/materials/operation"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationDeviceServiceGetMaterialOperation),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetMaterialUpload N66 P40
+func (c *DeviceServiceHTTPClientImpl) GetMaterialUpload(ctx context.Context, in *GetMaterialUploadRequest, opts ...http.CallOption) (*GetMaterialUploadResponse, error) {
+	var out GetMaterialUploadResponse
+	pattern := "/api/device/v1/materials/upload-status"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationDeviceServiceGetMaterialUpload),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // GetMembershipResult D37 P15
 func (c *DeviceServiceHTTPClientImpl) GetMembershipResult(ctx context.Context, in *GetMembershipResultRequest, opts ...http.CallOption) (*GetMembershipResultResponse, error) {
 	var out GetMembershipResultResponse
@@ -1340,6 +3580,40 @@ func (c *DeviceServiceHTTPClientImpl) GetMembershipResult(ctx context.Context, i
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationDeviceServiceGetMembershipResult),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetModelOperation N37 P24
+func (c *DeviceServiceHTTPClientImpl) GetModelOperation(ctx context.Context, in *GetModelOperationRequest, opts ...http.CallOption) (*GetModelOperationResponse, error) {
+	var out GetModelOperationResponse
+	pattern := "/api/device/v1/models/operation"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationDeviceServiceGetModelOperation),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetTypeOperation N19 P16
+func (c *DeviceServiceHTTPClientImpl) GetTypeOperation(ctx context.Context, in *GetTypeOperationRequest, opts ...http.CallOption) (*GetTypeOperationResponse, error) {
+	var out GetTypeOperationResponse
+	pattern := "/api/device/v1/types/operation"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationDeviceServiceGetTypeOperation),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -1358,6 +3632,42 @@ func (c *DeviceServiceHTTPClientImpl) ImportDevices(ctx context.Context, in *Imp
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationDeviceServiceImportDevices),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListBatchBindingOptions N44 P36
+func (c *DeviceServiceHTTPClientImpl) ListBatchBindingOptions(ctx context.Context, in *ListBatchBindingOptionsRequest, opts ...http.CallOption) (*ListBatchBindingOptionsResponse, error) {
+	var out ListBatchBindingOptionsResponse
+	pattern := "/api/device/v1/choices/batch"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceListBatchBindingOptions),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListDeletableMaterials N71 P41
+func (c *DeviceServiceHTTPClientImpl) ListDeletableMaterials(ctx context.Context, in *ListDeletableMaterialsRequest, opts ...http.CallOption) (*ListDeletableMaterialsResponse, error) {
+	var out ListDeletableMaterialsResponse
+	pattern := "/api/device/v1/materials/delete-list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceListDeletableMaterials),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1401,6 +3711,42 @@ func (c *DeviceServiceHTTPClientImpl) ListDeviceHistory(ctx context.Context, in 
 	return &out, nil
 }
 
+// ListDeviceModels N20 P24
+func (c *DeviceServiceHTTPClientImpl) ListDeviceModels(ctx context.Context, in *ListDeviceModelsRequest, opts ...http.CallOption) (*ListDeviceModelsResponse, error) {
+	var out ListDeviceModelsResponse
+	pattern := "/api/device/v1/models/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceListDeviceModels),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListDeviceTypes N01 P16
+func (c *DeviceServiceHTTPClientImpl) ListDeviceTypes(ctx context.Context, in *ListDeviceTypesRequest, opts ...http.CallOption) (*ListDeviceTypesResponse, error) {
+	var out ListDeviceTypesResponse
+	pattern := "/api/device/v1/types/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceListDeviceTypes),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ListDevices D01 P01
 func (c *DeviceServiceHTTPClientImpl) ListDevices(ctx context.Context, in *ListDevicesRequest, opts ...http.CallOption) (*ListDevicesResponse, error) {
 	var out ListDevicesResponse
@@ -1410,6 +3756,42 @@ func (c *DeviceServiceHTTPClientImpl) ListDevices(ctx context.Context, in *ListD
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationDeviceServiceListDevices),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListDirectTypeOptions N41 P03
+func (c *DeviceServiceHTTPClientImpl) ListDirectTypeOptions(ctx context.Context, in *ListDirectTypeOptionsRequest, opts ...http.CallOption) (*ListDirectTypeOptionsResponse, error) {
+	var out ListDirectTypeOptionsResponse
+	pattern := "/api/device/v1/choices/edit"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceListDirectTypeOptions),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListDownloadMaterials N55 P38
+func (c *DeviceServiceHTTPClientImpl) ListDownloadMaterials(ctx context.Context, in *ListDownloadMaterialsRequest, opts ...http.CallOption) (*ListDownloadMaterialsResponse, error) {
+	var out ListDownloadMaterialsResponse
+	pattern := "/api/device/v1/materials/download-list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceListDownloadMaterials),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1436,6 +3818,42 @@ func (c *DeviceServiceHTTPClientImpl) ListImportRows(ctx context.Context, in *Li
 	return &out, nil
 }
 
+// ListManagedMaterials N62 P40
+func (c *DeviceServiceHTTPClientImpl) ListManagedMaterials(ctx context.Context, in *ListManagedMaterialsRequest, opts ...http.CallOption) (*ListManagedMaterialsResponse, error) {
+	var out ListManagedMaterialsResponse
+	pattern := "/api/device/v1/materials/manage-list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceListManagedMaterials),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListMaterialVersions N57 P39
+func (c *DeviceServiceHTTPClientImpl) ListMaterialVersions(ctx context.Context, in *ListMaterialVersionsRequest, opts ...http.CallOption) (*ListMaterialVersionsResponse, error) {
+	var out ListMaterialVersionsResponse
+	pattern := "/api/device/v1/materials/versions"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceListMaterialVersions),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ListMembershipOptions D22 P15
 func (c *DeviceServiceHTTPClientImpl) ListMembershipOptions(ctx context.Context, in *ListMembershipOptionsRequest, opts ...http.CallOption) (*ListMembershipOptionsResponse, error) {
 	var out ListMembershipOptionsResponse
@@ -1453,6 +3871,148 @@ func (c *DeviceServiceHTTPClientImpl) ListMembershipOptions(ctx context.Context,
 	return &out, nil
 }
 
+// ListModelBindingOptions N42 P33
+func (c *DeviceServiceHTTPClientImpl) ListModelBindingOptions(ctx context.Context, in *ListModelBindingOptionsRequest, opts ...http.CallOption) (*ListModelBindingOptionsResponse, error) {
+	var out ListModelBindingOptionsResponse
+	pattern := "/api/device/v1/choices/bind"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceListModelBindingOptions),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListModelEvents N36 P32
+func (c *DeviceServiceHTTPClientImpl) ListModelEvents(ctx context.Context, in *ListModelEventsRequest, opts ...http.CallOption) (*ListModelEventsResponse, error) {
+	var out ListModelEventsResponse
+	pattern := "/api/device/v1/models/history"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationDeviceServiceListModelEvents),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListModelReplacementOptions N43 P34
+func (c *DeviceServiceHTTPClientImpl) ListModelReplacementOptions(ctx context.Context, in *ListModelReplacementOptionsRequest, opts ...http.CallOption) (*ListModelReplacementOptionsResponse, error) {
+	var out ListModelReplacementOptionsResponse
+	pattern := "/api/device/v1/choices/replace"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceListModelReplacementOptions),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListPreviewMaterials N54 P37
+func (c *DeviceServiceHTTPClientImpl) ListPreviewMaterials(ctx context.Context, in *ListPreviewMaterialsRequest, opts ...http.CallOption) (*ListPreviewMaterialsResponse, error) {
+	var out ListPreviewMaterialsResponse
+	pattern := "/api/device/v1/materials/preview-list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceListPreviewMaterials),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListRegistrationOptions N40 P02
+func (c *DeviceServiceHTTPClientImpl) ListRegistrationOptions(ctx context.Context, in *ListRegistrationOptionsRequest, opts ...http.CallOption) (*ListRegistrationOptionsResponse, error) {
+	var out ListRegistrationOptionsResponse
+	pattern := "/api/device/v1/choices/create"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceListRegistrationOptions),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListTypeEvents N03 P16
+func (c *DeviceServiceHTTPClientImpl) ListTypeEvents(ctx context.Context, in *ListTypeEventsRequest, opts ...http.CallOption) (*ListTypeEventsResponse, error) {
+	var out ListTypeEventsResponse
+	pattern := "/api/device/v1/types/history"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationDeviceServiceListTypeEvents),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListVersionedMaterials N56 P39
+func (c *DeviceServiceHTTPClientImpl) ListVersionedMaterials(ctx context.Context, in *ListVersionedMaterialsRequest, opts ...http.CallOption) (*ListVersionedMaterialsResponse, error) {
+	var out ListVersionedMaterialsResponse
+	pattern := "/api/device/v1/materials/history-list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceListVersionedMaterials),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListVisibleCatalogFilters N39 P01
+func (c *DeviceServiceHTTPClientImpl) ListVisibleCatalogFilters(ctx context.Context, in *ListVisibleCatalogFiltersRequest, opts ...http.CallOption) (*ListVisibleCatalogFiltersResponse, error) {
+	var out ListVisibleCatalogFiltersResponse
+	pattern := "/api/device/v1/items/catalog-filters"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceListVisibleCatalogFilters),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ListVisibleDeviceGroups D25 P01
 func (c *DeviceServiceHTTPClientImpl) ListVisibleDeviceGroups(ctx context.Context, in *ListVisibleDeviceGroupsRequest, opts ...http.CallOption) (*ListVisibleDeviceGroupsResponse, error) {
 	var out ListVisibleDeviceGroupsResponse
@@ -1464,6 +4024,60 @@ func (c *DeviceServiceHTTPClientImpl) ListVisibleDeviceGroups(ctx context.Contex
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// MoveDeviceType N08 P19
+func (c *DeviceServiceHTTPClientImpl) MoveDeviceType(ctx context.Context, in *MoveDeviceTypeRequest, opts ...http.CallOption) (*MoveDeviceTypeResponse, error) {
+	var out MoveDeviceTypeResponse
+	pattern := "/api/device/v1/types/move"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceMoveDeviceType),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PrepareMaterialUpload N65 P40
+func (c *DeviceServiceHTTPClientImpl) PrepareMaterialUpload(ctx context.Context, in *PrepareMaterialUploadRequest, opts ...http.CallOption) (*PrepareMaterialUploadResponse, error) {
+	var out PrepareMaterialUploadResponse
+	pattern := "/api/device/v1/materials/upload-prepare"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServicePrepareMaterialUpload),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PreviewBatchModelBinding N51 P36
+func (c *DeviceServiceHTTPClientImpl) PreviewBatchModelBinding(ctx context.Context, in *PreviewBatchModelBindingRequest, opts ...http.CallOption) (*PreviewBatchModelBindingResponse, error) {
+	var out PreviewBatchModelBindingResponse
+	pattern := "/api/device/v1/links/batch-preview"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServicePreviewBatchModelBinding),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -1596,6 +4210,42 @@ func (c *DeviceServiceHTTPClientImpl) PreviewImport(ctx context.Context, in *Pre
 	return &out, nil
 }
 
+// PreviewMaterialChange N68 P40
+func (c *DeviceServiceHTTPClientImpl) PreviewMaterialChange(ctx context.Context, in *PreviewMaterialChangeRequest, opts ...http.CallOption) (*PreviewMaterialChangeResponse, error) {
+	var out PreviewMaterialChangeResponse
+	pattern := "/api/device/v1/materials/save-preview"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServicePreviewMaterialChange),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PreviewMaterialDeletion N72 P41
+func (c *DeviceServiceHTTPClientImpl) PreviewMaterialDeletion(ctx context.Context, in *PreviewMaterialDeletionRequest, opts ...http.CallOption) (*PreviewMaterialDeletionResponse, error) {
+	var out PreviewMaterialDeletionResponse
+	pattern := "/api/device/v1/materials/delete-preview"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServicePreviewMaterialDeletion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // PreviewMembership D23 P15
 func (c *DeviceServiceHTTPClientImpl) PreviewMembership(ctx context.Context, in *PreviewMembershipRequest, opts ...http.CallOption) (*PreviewMembershipResponse, error) {
 	var out PreviewMembershipResponse
@@ -1605,6 +4255,186 @@ func (c *DeviceServiceHTTPClientImpl) PreviewMembership(ctx context.Context, in 
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationDeviceServicePreviewMembership),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PreviewModelBinding N45 P33
+func (c *DeviceServiceHTTPClientImpl) PreviewModelBinding(ctx context.Context, in *PreviewModelBindingRequest, opts ...http.CallOption) (*PreviewModelBindingResponse, error) {
+	var out PreviewModelBindingResponse
+	pattern := "/api/device/v1/links/bind-preview"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServicePreviewModelBinding),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PreviewModelClassification N34 P31
+func (c *DeviceServiceHTTPClientImpl) PreviewModelClassification(ctx context.Context, in *PreviewModelClassificationRequest, opts ...http.CallOption) (*PreviewModelClassificationResponse, error) {
+	var out PreviewModelClassificationResponse
+	pattern := "/api/device/v1/models/classify-preview"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServicePreviewModelClassification),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PreviewModelCorrection N26 P27
+func (c *DeviceServiceHTTPClientImpl) PreviewModelCorrection(ctx context.Context, in *PreviewModelCorrectionRequest, opts ...http.CallOption) (*PreviewModelCorrectionResponse, error) {
+	var out PreviewModelCorrectionResponse
+	pattern := "/api/device/v1/models/correct-preview"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServicePreviewModelCorrection),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PreviewModelCreation N22 P25
+func (c *DeviceServiceHTTPClientImpl) PreviewModelCreation(ctx context.Context, in *PreviewModelCreationRequest, opts ...http.CallOption) (*PreviewModelCreationResponse, error) {
+	var out PreviewModelCreationResponse
+	pattern := "/api/device/v1/models/create-preview"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServicePreviewModelCreation),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PreviewModelDeletion N32 P30
+func (c *DeviceServiceHTTPClientImpl) PreviewModelDeletion(ctx context.Context, in *PreviewModelDeletionRequest, opts ...http.CallOption) (*PreviewModelDeletionResponse, error) {
+	var out PreviewModelDeletionResponse
+	pattern := "/api/device/v1/models/delete-preview"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServicePreviewModelDeletion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PreviewModelDetachment N49 P35
+func (c *DeviceServiceHTTPClientImpl) PreviewModelDetachment(ctx context.Context, in *PreviewModelDetachmentRequest, opts ...http.CallOption) (*PreviewModelDetachmentResponse, error) {
+	var out PreviewModelDetachmentResponse
+	pattern := "/api/device/v1/links/unbind-preview"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServicePreviewModelDetachment),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PreviewModelDisable N30 P29
+func (c *DeviceServiceHTTPClientImpl) PreviewModelDisable(ctx context.Context, in *PreviewModelDisableRequest, opts ...http.CallOption) (*PreviewModelDisableResponse, error) {
+	var out PreviewModelDisableResponse
+	pattern := "/api/device/v1/models/disable-preview"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServicePreviewModelDisable),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PreviewModelEnable N28 P28
+func (c *DeviceServiceHTTPClientImpl) PreviewModelEnable(ctx context.Context, in *PreviewModelEnableRequest, opts ...http.CallOption) (*PreviewModelEnableResponse, error) {
+	var out PreviewModelEnableResponse
+	pattern := "/api/device/v1/models/enable-preview"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServicePreviewModelEnable),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PreviewModelReplacement N47 P34
+func (c *DeviceServiceHTTPClientImpl) PreviewModelReplacement(ctx context.Context, in *PreviewModelReplacementRequest, opts ...http.CallOption) (*PreviewModelReplacementResponse, error) {
+	var out PreviewModelReplacementResponse
+	pattern := "/api/device/v1/links/replace-preview"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServicePreviewModelReplacement),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PreviewModelUpdate N24 P26
+func (c *DeviceServiceHTTPClientImpl) PreviewModelUpdate(ctx context.Context, in *PreviewModelUpdateRequest, opts ...http.CallOption) (*PreviewModelUpdateResponse, error) {
+	var out PreviewModelUpdateResponse
+	pattern := "/api/device/v1/models/update-preview"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServicePreviewModelUpdate),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1650,6 +4480,186 @@ func (c *DeviceServiceHTTPClientImpl) PreviewRetire(ctx context.Context, in *Pre
 	return &out, nil
 }
 
+// PreviewTypeDeletion N13 P22
+func (c *DeviceServiceHTTPClientImpl) PreviewTypeDeletion(ctx context.Context, in *PreviewTypeDeletionRequest, opts ...http.CallOption) (*PreviewTypeDeletionResponse, error) {
+	var out PreviewTypeDeletionResponse
+	pattern := "/api/device/v1/types/delete-preview"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServicePreviewTypeDeletion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PreviewTypeDisable N11 P21
+func (c *DeviceServiceHTTPClientImpl) PreviewTypeDisable(ctx context.Context, in *PreviewTypeDisableRequest, opts ...http.CallOption) (*PreviewTypeDisableResponse, error) {
+	var out PreviewTypeDisableResponse
+	pattern := "/api/device/v1/types/disable-preview"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServicePreviewTypeDisable),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PreviewTypeEnable N09 P20
+func (c *DeviceServiceHTTPClientImpl) PreviewTypeEnable(ctx context.Context, in *PreviewTypeEnableRequest, opts ...http.CallOption) (*PreviewTypeEnableResponse, error) {
+	var out PreviewTypeEnableResponse
+	pattern := "/api/device/v1/types/enable-preview"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServicePreviewTypeEnable),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PreviewTypeMove N07 P19
+func (c *DeviceServiceHTTPClientImpl) PreviewTypeMove(ctx context.Context, in *PreviewTypeMoveRequest, opts ...http.CallOption) (*PreviewTypeMoveResponse, error) {
+	var out PreviewTypeMoveResponse
+	pattern := "/api/device/v1/types/move-preview"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServicePreviewTypeMove),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PreviewTypeSplit N17 P23
+func (c *DeviceServiceHTTPClientImpl) PreviewTypeSplit(ctx context.Context, in *PreviewTypeSplitRequest, opts ...http.CallOption) (*PreviewTypeSplitResponse, error) {
+	var out PreviewTypeSplitResponse
+	pattern := "/api/device/v1/types/split-preview"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServicePreviewTypeSplit),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PreviewTypeUpdate N05 P18
+func (c *DeviceServiceHTTPClientImpl) PreviewTypeUpdate(ctx context.Context, in *PreviewTypeUpdateRequest, opts ...http.CallOption) (*PreviewTypeUpdateResponse, error) {
+	var out PreviewTypeUpdateResponse
+	pattern := "/api/device/v1/types/update-preview"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServicePreviewTypeUpdate),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PutMaterialPart N64 P40
+func (c *DeviceServiceHTTPClientImpl) PutMaterialPart(ctx context.Context, in *PutMaterialPartRequest, opts ...http.CallOption) (*PutMaterialPartResponse, error) {
+	var out PutMaterialPartResponse
+	pattern := "/api/device/v1/materials/upload-part"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServicePutMaterialPart),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PutTypeSplitPart N16 P23
+func (c *DeviceServiceHTTPClientImpl) PutTypeSplitPart(ctx context.Context, in *PutTypeSplitPartRequest, opts ...http.CallOption) (*PutTypeSplitPartResponse, error) {
+	var out PutTypeSplitPartResponse
+	pattern := "/api/device/v1/types/split-part"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServicePutTypeSplitPart),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ReadMaterialPart N61 P38
+func (c *DeviceServiceHTTPClientImpl) ReadMaterialPart(ctx context.Context, in *ReadMaterialPartRequest, opts ...http.CallOption) (*ReadMaterialPartResponse, error) {
+	var out ReadMaterialPartResponse
+	pattern := "/api/device/v1/materials/download-part"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceReadMaterialPart),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ReadMaterialPreview N59 P37
+func (c *DeviceServiceHTTPClientImpl) ReadMaterialPreview(ctx context.Context, in *ReadMaterialPreviewRequest, opts ...http.CallOption) (*ReadMaterialPreviewResponse, error) {
+	var out ReadMaterialPreviewResponse
+	pattern := "/api/device/v1/materials/preview-part"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceReadMaterialPreview),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // RegisterDevice D05 P02
 func (c *DeviceServiceHTTPClientImpl) RegisterDevice(ctx context.Context, in *RegisterDeviceRequest, opts ...http.CallOption) (*RegisterDeviceResponse, error) {
 	var out RegisterDeviceResponse
@@ -1659,6 +4669,24 @@ func (c *DeviceServiceHTTPClientImpl) RegisterDevice(ctx context.Context, in *Re
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationDeviceServiceRegisterDevice),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ReplaceDeviceModel N48 P34
+func (c *DeviceServiceHTTPClientImpl) ReplaceDeviceModel(ctx context.Context, in *ReplaceDeviceModelRequest, opts ...http.CallOption) (*ReplaceDeviceModelResponse, error) {
+	var out ReplaceDeviceModelResponse
+	pattern := "/api/device/v1/links/replace"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceReplaceDeviceModel),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1686,6 +4714,60 @@ func (c *DeviceServiceHTTPClientImpl) RetireDevices(ctx context.Context, in *Ret
 	return &out, nil
 }
 
+// SaveModelMaterial N69 P40
+func (c *DeviceServiceHTTPClientImpl) SaveModelMaterial(ctx context.Context, in *SaveModelMaterialRequest, opts ...http.CallOption) (*SaveModelMaterialResponse, error) {
+	var out SaveModelMaterialResponse
+	pattern := "/api/device/v1/materials/save"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceSaveModelMaterial),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SetModelCover N70 P40
+func (c *DeviceServiceHTTPClientImpl) SetModelCover(ctx context.Context, in *SetModelCoverRequest, opts ...http.CallOption) (*SetModelCoverResponse, error) {
+	var out SetModelCoverResponse
+	pattern := "/api/device/v1/materials/cover"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceSetModelCover),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SplitDeviceType N18 P23
+func (c *DeviceServiceHTTPClientImpl) SplitDeviceType(ctx context.Context, in *SplitDeviceTypeRequest, opts ...http.CallOption) (*SplitDeviceTypeResponse, error) {
+	var out SplitDeviceTypeResponse
+	pattern := "/api/device/v1/types/split"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceSplitDeviceType),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // StartExport D33 P10
 func (c *DeviceServiceHTTPClientImpl) StartExport(ctx context.Context, in *StartExportRequest, opts ...http.CallOption) (*StartExportResponse, error) {
 	var out StartExportResponse
@@ -1695,6 +4777,60 @@ func (c *DeviceServiceHTTPClientImpl) StartExport(ctx context.Context, in *Start
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationDeviceServiceStartExport),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// StartMaterialDownload N60 P38
+func (c *DeviceServiceHTTPClientImpl) StartMaterialDownload(ctx context.Context, in *StartMaterialDownloadRequest, opts ...http.CallOption) (*StartMaterialDownloadResponse, error) {
+	var out StartMaterialDownloadResponse
+	pattern := "/api/device/v1/materials/download-start"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceStartMaterialDownload),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// StartMaterialPreview N58 P37
+func (c *DeviceServiceHTTPClientImpl) StartMaterialPreview(ctx context.Context, in *StartMaterialPreviewRequest, opts ...http.CallOption) (*StartMaterialPreviewResponse, error) {
+	var out StartMaterialPreviewResponse
+	pattern := "/api/device/v1/materials/preview-start"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceStartMaterialPreview),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// UnbindDeviceModel N50 P35
+func (c *DeviceServiceHTTPClientImpl) UnbindDeviceModel(ctx context.Context, in *UnbindDeviceModelRequest, opts ...http.CallOption) (*UnbindDeviceModelResponse, error) {
+	var out UnbindDeviceModelResponse
+	pattern := "/api/device/v1/links/unbind"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceUnbindDeviceModel),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -1731,6 +4867,42 @@ func (c *DeviceServiceHTTPClientImpl) UpdateDeviceGroup(ctx context.Context, in 
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationDeviceServiceUpdateDeviceGroup),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// UpdateDeviceModel N25 P26
+func (c *DeviceServiceHTTPClientImpl) UpdateDeviceModel(ctx context.Context, in *UpdateDeviceModelRequest, opts ...http.CallOption) (*UpdateDeviceModelResponse, error) {
+	var out UpdateDeviceModelResponse
+	pattern := "/api/device/v1/models/update"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceUpdateDeviceModel),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// UpdateDeviceType N06 P18
+func (c *DeviceServiceHTTPClientImpl) UpdateDeviceType(ctx context.Context, in *UpdateDeviceTypeRequest, opts ...http.CallOption) (*UpdateDeviceTypeResponse, error) {
+	var out UpdateDeviceTypeResponse
+	pattern := "/api/device/v1/types/update"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceUpdateDeviceType),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

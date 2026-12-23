@@ -39,18 +39,25 @@ type batch struct {
 }
 
 type item struct {
-	ID                    string
-	Position              int32
-	Target                *pb.Target
-	OldKey                string
-	FileRow               *workbook.Row
-	Profile               d.Profile
-	Matches               string
-	Confirmed             bool
-	Result, Reason, Field string
+	ID                               string
+	Position                         int32
+	Target                           *pb.Target
+	OldKey                           string
+	FileRow                          *workbook.Row
+	Profile                          d.Profile
+	Matches                          string
+	Confirmed, Difference, Duplicate bool
+	Result, Reason, Field            string
 }
 
 var advice = map[string]string{
+	"TYPE_UNAVAILABLE":           "请填写完整有效类型路径，或联系目录管理员",
+	"MODEL_AMBIGUOUS":            "匹配到多款型号，请填写唯一型号编码",
+	"MODEL_NOT_SELECTABLE":       "请核对型号编码及厂商型号，或联系管理员启用",
+	"MODEL_MISMATCH":             "与目标型号资料不符，请核对该列",
+	"LINK_CHANGED":               "已有关联，请单独办理更正",
+	"LINK_UNCHANGED":             "已关联此型号，无须重复办理",
+	"DIFFERENCE_NOT_CONFIRMED":   "未确认分类或厂商差异，已跳过",
 	"CODE_TAKEN":                 "设备编码已占用，请改用其他编码",
 	"FILE_CODE_DUPLICATE":        "文件内编码重复，请修正涉及的所有行",
 	"DUPLICATE_CONFIRM_REQUIRED": "厂商和出厂序列号相同，疑似重复，请核对后确认",
@@ -104,7 +111,12 @@ func present(x item) *pb.ItemResult {
 	r := &pb.ItemResult{ItemId: x.ID, Position: x.Position, Result: x.Result, ReasonCode: nonempty(x.Reason), Field: nonempty(x.Field), Message: message(x.Reason)}
 	if x.FileRow != nil {
 		r.RowNumber = &x.FileRow.Number
+		r.OriginalCells = x.FileRow.Cells[:]
 		r.Input = input(x.Profile)
+		r.EffectiveType = effective(x.Profile)
+		r.ModelSummary = summary(x.Profile)
+		r.MatchedBy = nonempty(x.Profile.MatchedBy)
+		r.CatalogStamp = x.Profile.Stamp
 		if x.FileRow.Problem != "" && x.Reason == "INVALID_ARGUMENT" {
 			r.Message = &x.FileRow.Problem
 		}
@@ -113,6 +125,9 @@ func present(x item) *pb.ItemResult {
 }
 func summarize(r *pb.ItemResult, x pg.Device) {
 	r.DeviceId = &x.ID
+	r.CatalogStamp = x.Stamp
+	r.EffectiveType = effective(x.Profile)
+	r.ModelSummary = summary(x.Profile)
 	r.DeviceCode = &x.Code
 	r.Name = &x.Name
 	r.Version = &x.Version
@@ -134,7 +149,7 @@ func assess(p in.Plan, x pg.Device, b *batch, t *pb.Target, blocked bool) (strin
 	} else if !allowed(p, x) {
 		return failed, "FORBIDDEN"
 	}
-	if x.Version != t.ExpectedVersion || ((transfer(b.Kind) || b.Kind == d.Retire || b.Kind == d.Delete) && x.MembershipVersion != t.ExpectedMembershipVersion) {
+	if x.Stamp != t.CatalogStamp || x.Version != t.ExpectedVersion || ((transfer(b.Kind) || b.Kind == d.Retire || b.Kind == d.Delete) && x.MembershipVersion != t.ExpectedMembershipVersion) {
 		return failed, "VERSION_CONFLICT"
 	}
 	_, _, why := d.Transition(x.Status, b.Kind, len(x.Groups) > 0 || x.Referenced, slices.Contains(x.GroupIDs(), b.Group.ID))

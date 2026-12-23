@@ -112,6 +112,14 @@ func results(ctx context.Context, db pg.Store, p in.Plan, id, action string, pgn
 				r.Version = &it.Version
 				r.MembershipVersion = &snap.MembershipVersion
 				r.Current = label(x)
+				// An ancestor or model edit changes labels without advancing
+				// the device version. Preserve only the event receipt in that case.
+				if x.Version == it.Version && x.Stamp == snap.CatalogStamp {
+					r.ModelId = nonempty(x.ModelID)
+					r.EffectiveType = effective(x.Profile)
+					r.ModelSummary = summary(x.Profile)
+					r.CatalogStamp = x.Stamp
+				}
 			default:
 				summarize(r, x)
 			}

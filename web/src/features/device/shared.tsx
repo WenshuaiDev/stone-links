@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { timestampDate, type Timestamp } from '@bufbuild/protobuf/wkt'
-import type { Difference, Receipt } from '@/gen/device/v1/device_pb'
-import { DeviceStatus as S } from '@/gen/device/v1/device_pb'
+import type { Difference, Receipt } from '@/gen/device/v1/shared_pb'
+import { DeviceStatus as S } from '@/gen/device/v1/shared_pb'
 import { Problem } from '@/components/Feedback'
 import { Button, Panel } from '@/components/ui'
 import { Pagination, usePageCorrection } from '@/components/list'
@@ -30,9 +30,14 @@ export function Details({ rows }: { rows: [string, ReactNode][] }) {
     <div key={title}><dt>{title}</dt><dd>{value || '未填写'}</dd></div>)}</dl>
 }
 
+const changeLabels: Record<string, string> = {
+  status: '管理状态', typeName: '设备类型', typePath: '类型路径', directTypeId: '直接类型', model: '关联型号',
+  modelName: '型号名称', code: '型号编码', path: '类型路径', manufacturer: '厂商',
+  modelCode: '型号编码', directManufacturer: '直接厂商', vendorModel: '厂商型号', hardwareVersion: '硬件版本',
+}
 export function Changes({ items }: { items: Difference[] }) {
   return <ul className="space-y-2">{items.map((item, i) => <li key={i} className="rounded-lg bg-muted/60 p-3 text-sm">
-    <strong>{labels[item.field as Field] || (item.field === 'status' ? '管理状态' : item.field)}</strong>
+    <strong>{labels[item.field as Field] || changeLabels[item.field] || item.field}</strong>
     <p>{fallback(item.before)} → {fallback(item.after)}</p>
   </li>)}</ul>
 }

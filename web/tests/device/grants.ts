@@ -31,7 +31,7 @@ export async function scope(page: Page, action: string, kind: string, values: st
       await search.fill(label)
       await search.press('Enter')
     }
-    await group.getByRole('checkbox', { name: new RegExp(label) }).check()
+    await group.getByRole('checkbox', kind === 'by_group' ? { name: label, exact: true } : { name: new RegExp(label) }).check()
   }
   return group
 }
