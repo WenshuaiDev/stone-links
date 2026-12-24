@@ -179,6 +179,11 @@ func (c *change) match(a resolved, r *in.Response) error {
 	}
 	if custom && !featureOnly {
 		plan.Related = c.related(a, p, true)
+		// Read projections across multiple targets may use independent
+		// complete branches. Keep the primary branch isolated for matching.
+		if p.ReadOnly && p.ScopeRequired {
+			plan.Related[p.Code] = a.plans[p.Code]
+		}
 	}
 	for _, b := range plan.Branches {
 		matched := true
@@ -189,6 +194,9 @@ func (c *change) match(a resolved, r *in.Response) error {
 				one.Reference = c.reference(a.subject.Subject, p, nil)
 				var err error
 				matched, err = inspector.InspectBranch(c.ctx, c.tx, one, target, q.Context)
+				if err != nil && failureReason(err) == "INVALID_ARGUMENT" {
+					return d.Invalid("context")
+				}
 				if err != nil {
 					return d.Fail("DEPENDENCY_UNAVAILABLE")
 				}

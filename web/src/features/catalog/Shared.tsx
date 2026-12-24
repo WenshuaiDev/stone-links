@@ -24,7 +24,7 @@ export const names: Record<string, string> = {
 }
 const actions: Record<string, string> = {
   CREATE: '创建', UPDATE: '编辑', ENABLE: '启用', DISABLE: '停用', DELETE: '删除', SPLIT: '细分', MOVE: '移动',
-  FIRST_USE: '首次使用', CORRECT: '身份纠错', CLASSIFY: '分类调整',
+  FIRST_USE: '首次使用', CORRECT: '身份纠错', CLASSIFY: '分类调整', CAPABILITY: '采集能力修订',
 }
 
 export function CatalogSheet({ title, close, children, dirty = false, busy }: {
@@ -221,7 +221,7 @@ export function History({ id, model = false }: { id: string; model?: boolean }) 
       <label className="d-block">
         <span className="form-label">动作</span>
         <select className="form-select" value={draft.action} onChange={e => edit({ ...draft, action: e.target.value })}>
-          <option value="">全部动作</option>{Object.entries(actions).filter(([k]) => model ? !['MOVE', 'SPLIT'].includes(k) : !['FIRST_USE', 'CORRECT', 'CLASSIFY'].includes(k))
+          <option value="">全部动作</option>{Object.entries(actions).filter(([k]) => model ? !['MOVE', 'SPLIT'].includes(k) : !['FIRST_USE', 'CORRECT', 'CLASSIFY', 'CAPABILITY'].includes(k))
             .map(([key, label]) => <option key={key} value={key}>{label}</option>)}</select>
       </label>
       {(['from', 'until'] as const).map(k => <label key={k} className="d-block">

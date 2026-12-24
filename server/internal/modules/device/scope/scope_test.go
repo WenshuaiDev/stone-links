@@ -29,7 +29,7 @@ func plan(bs ...in.Binding) in.Plan {
 
 func TestA01A05V04Catalog(t *testing.T) {
 	m := a.Device()
-	if m.Version != 2 || len(m.Scopes) != 10 || len(m.Permissions) != 41 || len(m.RPCs) != 114 {
+	if m.Version != 3 || len(m.Scopes) != 10 || len(m.Permissions) != 51 || len(m.RPCs) != 148 {
 		t.Fatal("device catalog incomplete")
 	}
 	catalog, e := a.Freeze([]a.Module{m})
@@ -57,8 +57,8 @@ func TestA01A05V04Catalog(t *testing.T) {
 		if !slices.Contains(catalog.Roles[a.SuperRole].Permissions, p.Code) {
 			t.Fatal("missing managed action", p.Code)
 		}
-		protected := slices.Contains([]string{a.MembershipManage, a.TypeSplit, a.ModelCorrect, a.MaterialDelete}, p.Code)
-		scoped := p.SortOrder < 16 && p.Code != a.GroupCreate || p.SortOrder >= 33 && p.SortOrder <= 39
+		protected := slices.Contains([]string{a.MembershipManage, a.TypeSplit, a.ModelCorrect, a.MaterialDelete, a.StandardDelete}, p.Code)
+		scoped := p.SortOrder < 16 && p.Code != a.GroupCreate || p.SortOrder >= 33 && p.SortOrder <= 39 || p.SortOrder >= 46
 		if p.ProtectTarget != protected || (p.RiskLevel == a.RiskProtected) != protected || p.ScopeRequired != scoped || !slices.Equal(p.SubjectKinds, []string{in.UserKind}) {
 			t.Fatal(p.Code)
 		}
@@ -108,6 +108,62 @@ func TestA01A05V04Catalog(t *testing.T) {
 		{a.AllTargetGroups: true}, {a.TargetGroups: true, a.AllTargetGroups: true, a.AllDevices: true}} {
 		if catalog.Permissions[a.MembershipManage].ValidGroup(bad) {
 			t.Fatal("incomplete pair")
+		}
+	}
+}
+
+func TestAcquisitionDependenciesAndProjections(t *testing.T) {
+	catalog, err := a.Freeze([]a.Module{a.Device()})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, want := range []struct {
+		code         string
+		dependencies []string
+		read         bool
+	}{
+		{a.StandardRead, nil, true},
+		{a.StandardManage, []string{a.StandardRead}, false},
+		{a.StandardDelete, []string{a.StandardRead}, false},
+		{a.CapabilityManage, []string{a.ModelRead}, false},
+		{a.AcquisitionRead, []string{a.DeviceRead}, true},
+		{a.ChannelManage, []string{a.AcquisitionRead}, false},
+		{a.MetricManage, []string{a.AcquisitionRead}, false},
+		{a.ConnectionRead, []string{a.AcquisitionRead}, true},
+		{a.ConnectionManage, []string{a.ConnectionRead}, false},
+		{a.AcquisitionHistory, []string{a.AcquisitionRead, a.DeviceHistory}, true},
+	} {
+		p := catalog.Permissions[want.code]
+		expected := slices.Sorted(slices.Values(want.dependencies))
+		if p.ReadOnly != want.read || !slices.Equal(slices.Sorted(slices.Values(p.Dependencies)), expected) {
+			t.Fatal("invalid read mode or dependency", want.code, p.Dependencies)
+		}
+	}
+	for _, code := range []string{a.StandardRead, a.StandardManage} {
+		p := catalog.Permissions[code]
+		if !slices.Equal(p.Projections, []string{a.ModelRead, a.AcquisitionRead, a.AcquisitionHistory}) {
+			t.Fatal("standard visibility", code, p.Projections)
+		}
+	}
+	for _, code := range []string{a.ModelRead, a.CapabilityManage} {
+		if !slices.Contains(catalog.Permissions[code].Projections, a.AcquisitionRead) {
+			t.Fatal("missing device impact projection", code)
+		}
+	}
+	for code, expected := range map[string][]string{
+		a.ChannelManage: {a.MetricManage, a.ConnectionManage},
+		a.MetricManage:  {a.ConnectionManage},
+	} {
+		p := catalog.Permissions[code]
+		var got []string
+		for _, d := range p.ConditionalDependencies {
+			if !d.SameGrant || d.Purpose == "" || d.Domain != a.DeviceDomain {
+				t.Fatal("incomplete compound action", code)
+			}
+			got = append(got, d.PermissionCode)
+		}
+		if !slices.Equal(got, expected) {
+			t.Fatal("incorrect combinations", code, got)
 		}
 	}
 }

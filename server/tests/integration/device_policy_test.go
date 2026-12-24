@@ -170,9 +170,9 @@ func TestDevicePolicyManagedTargetScopeCannotBeDelegated(t *testing.T) {
 
 func TestDevicePolicyA01A09A14G07G08(t *testing.T) {
 	x := policyFixture(t)
-	x.expectCount(41, "SELECT count(*) FROM permissions WHERE module='device' AND status='ACTIVE'")
+	x.expectCount(51, "SELECT count(*) FROM permissions WHERE module='device' AND status='ACTIVE'")
 	x.expectCount(10, "SELECT count(*) FROM scope_versions WHERE scope_domain LIKE 'device.%'")
-	x.expectCount(41, "SELECT count(*) FROM role_permissions rp JOIN permissions p ON p.id=rp.permission_id WHERE p.module='device'")
+	x.expectCount(51, "SELECT count(*) FROM role_permissions rp JOIN permissions p ON p.id=rp.permission_id WHERE p.module='device'")
 	for _, who := range []in.Meta{x.member, x.second} {
 		x.execute(who, "ListDevices", "FORBIDDEN", nil)
 	}
@@ -926,7 +926,7 @@ func TestDevicePolicyV02V03Reinstallation(t *testing.T) {
 		check(t, identity.SyncCatalog(ctx, x.catalog, x.config.Extensions, nil, nil))
 		x.expectCount(rev, "SELECT revision FROM authorization_state")
 		x.expectCount(1, "SELECT count(*) FROM grants WHERE id=? AND version=1", holder.ID)
-		x.expectCount(41, "SELECT count(*) FROM permissions WHERE module='device' AND status='ACTIVE'")
+		x.expectCount(51, "SELECT count(*) FROM permissions WHERE module='device' AND status='ACTIVE'")
 	}
 	// Two additional modules share the same local method name and target
 	// reference. Only the full RPC can select the corresponding action.

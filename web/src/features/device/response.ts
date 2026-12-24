@@ -18,6 +18,7 @@ const batchActions: Record<string, string> = {
 // Shape and UUID validation cannot distinguish a valid reply for another
 // target. Reject it before React Query, a form or a download sees the data.
 export function verifyAssociations(method: string, input: Fields, result: Fields) {
+  verifyAcquisition(method, input, result)
   const receipt = result.receipt && record(result.receipt)
   if (receipt) {
     if (receipt.outcome !== 'SUCCESS' || !receipt.requestId) throw new Error()
@@ -33,7 +34,7 @@ export function verifyAssociations(method: string, input: Fields, result: Fields
     const batch = record(result.batch)
     if (batch.action !== batchActions[method]) throw new Error()
   }
-  if (result.preview) {
+  if (result.preview && !acquisitionPreviews.has(method)) {
     const preview = record(result.preview)
     if (!preview.previewToken || !preview.expiresAt) throw new Error()
     const targets = input.targets ?? input.items
@@ -153,5 +154,153 @@ export function verifyAssociations(method: string, input: Fields, result: Fields
     case 'setModelCover':
       expectId(record(receipt).targetId, record(input.model).modelId)
       break
+  }
+}
+
+const acquisitionPreviews = new Set([
+  'previewStandardChange', 'previewStandardDeletion', 'previewCapabilityChange', 'previewChannelChange',
+  'previewMetricChange', 'previewChannelGeneration', 'previewConnectionChange',
+])
+const acquisitionWrites = new Set([
+  'saveMetricStandard', 'deleteMetricStandard', 'saveModelCapability', 'saveChannelChange',
+  'saveMetricChange', 'generateChannels', 'saveConnectionChange',
+])
+function verifyRows(value: JsonValue | undefined, preview: boolean, deviceId?: JsonValue) {
+  if (!Array.isArray(value)) throw new Error()
+  const numbers = new Set<number>()
+  for (const item of value) {
+    const row = record(item), n = Number(row.rowNumber)
+    if (!Number.isInteger(n) || n < 1 || numbers.has(n) || !['SKIPPED', ...(preview ? ['READY', 'BLOCKED'] : ['SUCCESS'])].includes(String(row.result))) throw new Error()
+    numbers.add(n)
+    if (deviceId) {
+      for (const key of ['channel', 'previousChannel', 'connection', 'previousConnection']) {
+        if (row[key]) expectId(record(row[key]).deviceId, deviceId)
+      }
+      for (const key of ['metrics', 'previousMetrics']) {
+        const metrics = row[key]
+        if (!Array.isArray(metrics)) throw new Error()
+        for (const m of metrics) expectId(record(m).deviceId, deviceId)
+      }
+    }
+  }
+  return value.map(record)
+}
+
+// New previews can be intentionally non-submittable. A blocked line always
+// invalidates the whole ticket, including other lines marked ready.
+function verifyAcquisition(method: string, input: Fields, result: Fields) {
+  if (acquisitionPreviews.has(method)) {
+    const p = record(result.preview), target = input.target ? record(input.target) : {}
+    const rows = verifyRows(p.rows, true, target.device && record(target.device).deviceId)
+    const canSubmit = rows.some(r => r.result === 'READY') && rows.every(r => r.result !== 'BLOCKED')
+    if (!rows.length || !!p.previewToken !== canSubmit || !!p.expiresAt !== canSubmit) throw new Error()
+    if (Array.isArray(input.rows)) {
+      for (const [index, entry] of input.rows.entries()) {
+        const expected = record(entry), row = rows[index]
+        if (!row || row.rowNumber !== expected.rowNumber) throw new Error()
+        const id = expected.channel && record(expected.channel).channelId
+        if (id && row.channel) expectId(record(row.channel).channelId, id)
+        if (expected.action && row.result !== 'BLOCKED') expectId(row.action, expected.action)
+        if (expected.metric && row.result !== 'BLOCKED' && Array.isArray(row.previousMetrics)) {
+          expectId(record(row.previousMetrics[0]).metricId, record(expected.metric).metricId)
+        }
+        if (expected.peer && row.peer) expectId(record(row.peer).deviceId, record(expected.peer).deviceId)
+        if (expected.connectionId && row.previousConnection) expectId(record(row.previousConnection).connectionId, expected.connectionId)
+        const requestedCode = expected.channelCode ?? (expected.channel && record(expected.channel).code)
+        if (requestedCode && row.channelCode) expectId(row.channelCode, String(requestedCode).trim().toUpperCase())
+        if (expected.peerCode && row.peer) expectId(record(row.peer).deviceCode, String(expected.peerCode).trim().toUpperCase())
+      }
+    }
+    for (const r of rows) {
+      if (input.action && r.result !== 'BLOCKED') expectId(r.action, input.action)
+      if (input.channel && r.previousChannel) expectId(record(r.previousChannel).channelId, record(input.channel).channelId)
+      for (const key of ['standard', 'previousStandard']) {
+        if (target.standardId && r[key]) expectId(record(r[key]).standardId, target.standardId)
+      }
+      if (target.modelId && r.capability) expectId(record(r.capability).modelId, target.modelId)
+    }
+    return
+  }
+  if (acquisitionWrites.has(method)) {
+    const receipt = record(result.receipt)
+    const rows = verifyRows(result.rows, false, ['saveMetricChange', 'saveChannelChange', 'generateChannels', 'saveConnectionChange'].includes(method) ? receipt.targetId : undefined)
+    if (Number(result.total) < rows.length) throw new Error()
+    if (rows.length && (!receipt.version || !receipt.targetId || !receipt.clientRequestId)) throw new Error()
+    for (const r of rows) {
+      if (r.standard) expectId(record(r.standard).standardId, receipt.targetId)
+      if (r.capability) expectId(record(r.capability).modelId, receipt.targetId)
+    }
+    return
+  }
+  switch (method) {
+    case 'listStandardEvents':
+      if (!Array.isArray(result.items) || result.items.some(e => record(e).targetId !== input.standardId)) throw new Error()
+      break
+    case 'getMetricStandard':
+      expectId(record(result.standard).standardId, input.standardId)
+      break
+    case 'getModelCapability':
+      expectId(record(result.capability).modelId, input.modelId)
+      break
+    case 'getAcquisitionSummary': {
+      const summary = record(result.summary)
+      expectId(record(record(summary.target).device).deviceId, input.deviceId)
+      if (Number(summary.totalMetrics) !== Number(summary.channelMetrics) + Number(summary.localMetrics)) throw new Error()
+      break
+    }
+    case 'getAcquisitionCapability':
+    case 'listMetricChoices':
+    case 'listAcquisitionHistory':
+    case 'checkAcquisition':
+    case 'listConnectionChoices':
+      expectId(result.deviceId, input.deviceId)
+      break
+    case 'listAcquisitionChannels':
+    case 'listDeviceMetrics':
+    case 'listDeviceConnections':
+      expectId(result.deviceId, input.deviceId)
+      if (!Array.isArray(result.items) || Number(result.total) < result.items.length) throw new Error()
+      for (const raw of result.items) {
+        const row = record(raw)
+        const reverse = method === 'listDeviceConnections' && input.direction === 'IN'
+        expectId(reverse ? row.peerId : row.deviceId, input.deviceId)
+        if (input.channelId) expectId(row.channelId, input.channelId)
+        if (input.metricId) expectId(row.metricId, input.metricId)
+        if (input.standardId) expectId(record(row.standard).standardId, input.standardId)
+        if (input.peerId) {
+          const peer = method === 'listAcquisitionChannels' ? record(row.connection).peerId : reverse ? row.deviceId : row.peerId
+          expectId(peer, input.peerId)
+        }
+        if (input.local === true && row.channelId) throw new Error()
+        if (method === 'listAcquisitionChannels') {
+          if (!Array.isArray(row.metrics)) throw new Error()
+          for (const metric of row.metrics) {
+            expectId(record(metric).deviceId, input.deviceId)
+            expectId(record(metric).channelId, row.channelId)
+          }
+          if (row.connection) {
+            expectId(record(row.connection).deviceId, input.deviceId)
+            expectId(record(row.connection).channelId, row.channelId)
+          }
+        }
+      }
+      break
+    case 'resolveCurrentMetric':
+    case 'resolveHistoricalMetric': {
+      const resolution = record(result.resolution)
+      expectId(resolution.deviceId, input.deviceId)
+      if (input.at) expectId(resolution.at, input.at)
+      for (const part of [resolution.channel, resolution.connection]) {
+        if (!part) continue
+        expectId(record(part).channelId, input.channelId)
+        expectId(record(part).deviceId, input.deviceId)
+      }
+      if (resolution.metric) {
+        const metric = record(resolution.metric)
+        expectId(metric.deviceId, input.deviceId)
+        if (metric.channelId !== input.channelId || record(metric.definition).metricKey !== String(input.metricKey).trim().toLowerCase()) throw new Error()
+      }
+      break
+    }
   }
 }

@@ -18,9 +18,9 @@ await run(async()=>{
  const groups=s=>fetch(process.env.BASE_URL+"/api/device/v1/groups/list",{headers:{Accept:"application/protojson",Cookie:s.cookie}})
  check((await groups(a)).status===200,"owner can access registered device route")
  check(roles.filter(r=>r.systemManaged).length===1&&a.user.roles.some(r=>r.systemManaged&&r.code==="identity.super_admin"),"managed installation role")
- check(permissions.length===70&&permissions.filter(p=>p.module==="device").length===41,"29 identity and 41 device permissions")
+ check(permissions.length===80&&permissions.filter(p=>p.module==="device").length===51,"29 identity and 51 device permissions")
  const migrations=await rows("select version_id::int as version from device_db_version where version_id>0 and is_applied order by version_id")
- check(migrations.map(m=>m.version).join(",")==="1,2,3","device migrations")
+ check(migrations.map(m=>m.version).join(",")==="1,2,3,4","device migrations")
  check((await rows("select count(*)::int as n from devices"))[0].n===0,"empty device ledger")
  console.log("V01 production device routes, schema, permissions and explicit authorization")
  const stored=await rows(`select r.id,r.version,r.code,array_agg(p.code order by p.code) as actions
@@ -46,7 +46,7 @@ await run(async()=>{
  const effective=(await send("GET","/auth/me",undefined,a)).value.session.permissions
  for(const code of ["identity.user.read","identity.grant.create","identity.grant.manage_protected"])check(effective.includes(code),"maintenance capability")
  const human=await rows("select code from permissions where status='ACTIVE' and 'USER'=any(subject_kinds)")
- check(effective.length===70&&effective.length===human.length&&human.every(p=>effective.includes(p.code)),"complete human catalog")
+ check(effective.length===80&&effective.length===human.length&&human.every(p=>effective.includes(p.code)),"complete human catalog")
  await managedCatalog(a)
  const member=(await send("POST","/users",{username:"release.member",displayName:"普通用户"},a)).value
  const newPassword=crypto.randomUUID()
@@ -60,7 +60,7 @@ await run(async()=>{
  await grant(a,subject(ordinary.user.id),draft({...platform.role,associations},scopes))
  const current=(await send("GET","/auth/me",undefined,ordinary)).value.session.permissions
  check(current.includes("identity.grant.create")&&!current.some(p=>p.startsWith("device.")),"platform administrator has no implicit device grant")
- for(const method of [1,16,41,60])await device(ordinary,method,{},403,"FORBIDDEN")
+ for(const method of [1,16,41,60,115])await device(ordinary,method,{},403,"FORBIDDEN")
  const isolated=(await send("POST","/roles",{name:"目录隔离核验"},a)).value.role
  for(const module of ["sample_a","sample_b"]){
   await preview(a,"SetRolePermissions",isolated.id,{expectedVersion:isolated.version,permissionCodes:[module+".record.read"],reason:"未登记权限"},400)

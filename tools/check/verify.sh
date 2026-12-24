@@ -63,6 +63,9 @@ if report missing >"$EVIDENCE_DIR/omission.txt" 2>&1; then fail '遗漏接口未
 grep -q 'deliberately missing GetMe' "$EVIDENCE_DIR/omission.txt"
 if report missing-device >"$EVIDENCE_DIR/device-omission.txt" 2>&1; then fail '遗漏设备回执未被拦截'; fi
 grep -q 'generated success GetMaterialOperation' "$EVIDENCE_DIR/device-omission.txt"
+docker run --rm --network none -v "$PWD:/tree:ro" -v "$EVIDENCE_DIR:/out" \
+  python:3.13-alpine python -B /tree/tools/test/omissions.py >"$EVIDENCE_DIR/omissions.log"
+cat "$EVIDENCE_DIR/omissions.log"
 report
 cd "$root"
 rm -rf "$EVIDENCE_DIR/source"

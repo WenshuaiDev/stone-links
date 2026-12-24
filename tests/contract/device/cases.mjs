@@ -280,20 +280,22 @@ async function protocol({full,ids}){
   await device(full,2,{},400,"INVALID_ARGUMENT",{direct,qs:"?deviceId="+ids[0]+"&deviceId="+ids[0]})
   for(const [headers,status] of [[{"Content-Type":"application/json"},415],[{"Content-Encoding":"gzip"},415],[{Cookie:undefined},401],[{"X-Client-Request-Id":undefined},400],[{"X-CSRF-Token":undefined},403],[{Origin:"https://other.invalid"},403]])await device(full,1,{},status,null,{direct,headers})
  }
+ const {exerciseMethods}=await import("./acquisition-seed.mjs")
+ await exerciseMethods(await login())
  const requests=[],ordinary=await login("devnone")
  const {session}=(await send("GET","/auth/me",undefined,ordinary)).value
  check(!session.permissions.some(code=>code.startsWith("device.")),"no implicit device grant for ordinary signup")
- for(let i=1;i<=114;i++){
+ for(let i=1;i<=148;i++){
   const sample=ok.get(i)
   check(sample,"missing D"+i+" "+methods[i].name)
   requests.push(sample)
   await device(ordinary,i,sample.input,403,"FORBIDDEN")
  }
- equal(rejected.size,114,"all 114 denied")
+ equal(rejected.size,148,"all 148 denied")
  writeFileSync(out+"/requests.json",JSON.stringify(requests))
  equal(await count("select count(*) n from device_events e where (select count(*) from audit_logs a where a.operation_id=e.operation_id and a.target_id=e.device_id and a.request_id=e.request_id::text and a.result='SUCCESS')<>1"),0,"V07 success audit count")
  equal(await count("select count(*) n from audit_logs where source='MODULE' and change_summary::text ~ '00001|previewToken|contentBase64|厂商甲'"),0,"V07 sensitive audit")
- console.log("V04 V05 V07 114 successful and 114 denied methods, direct and TLS negative checks, event correlation")
+ console.log("V04 V05 V07 148 successful and 148 denied methods, direct and TLS negative checks, event correlation")
 }
 
 async function invalidate({full,z,admin,zg,B,A,svc}){

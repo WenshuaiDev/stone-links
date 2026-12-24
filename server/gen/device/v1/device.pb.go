@@ -6764,7 +6764,7 @@ var File_device_v1_device_proto protoreflect.FileDescriptor
 
 const file_device_v1_device_proto_rawDesc = "" +
 	"\n" +
-	"\x16device/v1/device.proto\x12\tdevice.v1\x1a\x16device/v1/shared.proto\x1a\x17device/v1/catalog.proto\x1a\x18device/v1/material.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xa7\x01\n" +
+	"\x16device/v1/device.proto\x12\tdevice.v1\x1a\x16device/v1/shared.proto\x1a\x1bdevice/v1/acquisition.proto\x1a\x17device/v1/catalog.proto\x1a\x18device/v1/material.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xa7\x01\n" +
 	"\x12ListDevicesRequest\x124\n" +
 	"\x06filter\x18\x01 \x01(\v2\x17.device.v1.DeviceFilterH\x00R\x06filter\x88\x01\x01\x12\x17\n" +
 	"\x04page\x18\x02 \x01(\x05H\x01R\x04page\x88\x01\x01\x12 \n" +
@@ -7358,7 +7358,7 @@ const file_device_v1_device_proto_rawDesc = "" +
 	"ChoiceKind\x12\x1b\n" +
 	"\x17CHOICE_KIND_UNSPECIFIED\x10\x00\x12\x14\n" +
 	"\x10CHOICE_KIND_TYPE\x10\x01\x12\x15\n" +
-	"\x11CHOICE_KIND_MODEL\x10\x022\x8e~\n" +
+	"\x11CHOICE_KIND_MODEL\x10\x022\x86\xa7\x01\n" +
 	"\rDeviceService\x12r\n" +
 	"\vListDevices\x12\x1d.device.v1.ListDevicesRequest\x1a\x1e.device.v1.ListDevicesResponse\"$\x82\xd3\xe4\x93\x02\x1e:\x01*\"\x19/api/device/v1/items/list\x12k\n" +
 	"\tGetDevice\x12\x1b.device.v1.GetDeviceRequest\x1a\x1c.device.v1.GetDeviceResponse\"#\x82\xd3\xe4\x93\x02\x1d\x12\x1b/api/device/v1/items/detail\x12\x84\x01\n" +
@@ -7473,7 +7473,41 @@ const file_device_v1_device_proto_rawDesc = "" +
 	"\x16ListDeletableMaterials\x12(.device.v1.ListDeletableMaterialsRequest\x1a).device.v1.ListDeletableMaterialsResponse\"/\x82\xd3\xe4\x93\x02):\x01*\"$/api/device/v1/materials/delete-list\x12\xa4\x01\n" +
 	"\x17PreviewMaterialDeletion\x12).device.v1.PreviewMaterialDeletionRequest\x1a*.device.v1.PreviewMaterialDeletionResponse\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/device/v1/materials/delete-preview\x12\x90\x01\n" +
 	"\x13DeleteModelMaterial\x12%.device.v1.DeleteModelMaterialRequest\x1a&.device.v1.DeleteModelMaterialResponse\"*\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/device/v1/materials/delete\x12\x93\x01\n" +
-	"\x14GetMaterialOperation\x12&.device.v1.GetMaterialOperationRequest\x1a'.device.v1.GetMaterialOperationResponse\"*\x82\xd3\xe4\x93\x02$\x12\"/api/device/v1/materials/operationB+Z)stone-links/server/gen/device/v1;devicev1b\x06proto3"
+	"\x14GetMaterialOperation\x12&.device.v1.GetMaterialOperationRequest\x1a'.device.v1.GetMaterialOperationResponse\"*\x82\xd3\xe4\x93\x02$\x12\"/api/device/v1/materials/operation\x12\x8e\x01\n" +
+	"\x13ListMetricStandards\x12%.device.v1.ListMetricStandardsRequest\x1a&.device.v1.ListMetricStandardsResponse\"(\x82\xd3\xe4\x93\x02\":\x01*\"\x1d/api/device/v1/standards/list\x12\x87\x01\n" +
+	"\x11GetMetricStandard\x12#.device.v1.GetMetricStandardRequest\x1a$.device.v1.GetMetricStandardResponse\"'\x82\xd3\xe4\x93\x02!\x12\x1f/api/device/v1/standards/detail\x12\x8e\x01\n" +
+	"\x12ListStandardEvents\x12$.device.v1.ListStandardEventsRequest\x1a%.device.v1.ListStandardEventsResponse\"+\x82\xd3\xe4\x93\x02%:\x01*\" /api/device/v1/standards/history\x12\x9d\x01\n" +
+	"\x16ListStandardReferences\x12(.device.v1.ListStandardReferencesRequest\x1a).device.v1.ListStandardReferencesResponse\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/device/v1/standards/references\x12\x9e\x01\n" +
+	"\x15PreviewStandardChange\x12'.device.v1.PreviewStandardChangeRequest\x1a(.device.v1.PreviewStandardChangeResponse\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/device/v1/standards/change-preview\x12\x8d\x01\n" +
+	"\x12SaveMetricStandard\x12$.device.v1.SaveMetricStandardRequest\x1a%.device.v1.SaveMetricStandardResponse\"*\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/device/v1/standards/change\x12\xa4\x01\n" +
+	"\x17PreviewStandardDeletion\x12).device.v1.PreviewStandardDeletionRequest\x1a*.device.v1.PreviewStandardDeletionResponse\"2\x82\xd3\xe4\x93\x02,:\x01*\"'/api/device/v1/standards/delete-preview\x12\x93\x01\n" +
+	"\x14DeleteMetricStandard\x12&.device.v1.DeleteMetricStandardRequest\x1a'.device.v1.DeleteMetricStandardResponse\"*\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/device/v1/standards/delete\x12\x93\x01\n" +
+	"\x14GetStandardOperation\x12&.device.v1.GetStandardOperationRequest\x1a'.device.v1.GetStandardOperationResponse\"*\x82\xd3\xe4\x93\x02$\x12\"/api/device/v1/standards/operation\x12\x8d\x01\n" +
+	"\x12GetModelCapability\x12$.device.v1.GetModelCapabilityRequest\x1a%.device.v1.GetModelCapabilityResponse\"*\x82\xd3\xe4\x93\x02$\x12\"/api/device/v1/capabilities/detail\x12\xa0\x01\n" +
+	"\x17ListCapabilityStandards\x12).device.v1.ListCapabilityStandardsRequest\x1a*.device.v1.ListCapabilityStandardsResponse\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/device/v1/capabilities/choices\x12\xa7\x01\n" +
+	"\x17PreviewCapabilityChange\x12).device.v1.PreviewCapabilityChangeRequest\x1a*.device.v1.PreviewCapabilityChangeResponse\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/device/v1/capabilities/change-preview\x12\x93\x01\n" +
+	"\x13SaveModelCapability\x12%.device.v1.SaveModelCapabilityRequest\x1a&.device.v1.SaveModelCapabilityResponse\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/device/v1/capabilities/change\x12\x9c\x01\n" +
+	"\x16GetCapabilityOperation\x12(.device.v1.GetCapabilityOperationRequest\x1a).device.v1.GetCapabilityOperationResponse\"-\x82\xd3\xe4\x93\x02'\x12%/api/device/v1/capabilities/operation\x12\x96\x01\n" +
+	"\x15GetAcquisitionSummary\x12'.device.v1.GetAcquisitionSummaryRequest\x1a(.device.v1.GetAcquisitionSummaryResponse\"*\x82\xd3\xe4\x93\x02$\x12\"/api/device/v1/acquisition/summary\x12\xa0\x01\n" +
+	"\x17ListAcquisitionChannels\x12).device.v1.ListAcquisitionChannelsRequest\x1a*.device.v1.ListAcquisitionChannelsResponse\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/device/v1/acquisition/channels\x12\x8d\x01\n" +
+	"\x11ListDeviceMetrics\x12#.device.v1.ListDeviceMetricsRequest\x1a$.device.v1.ListDeviceMetricsResponse\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/device/v1/acquisition/metrics\x12\xa2\x01\n" +
+	"\x18GetAcquisitionCapability\x12*.device.v1.GetAcquisitionCapabilityRequest\x1a+.device.v1.GetAcquisitionCapabilityResponse\"-\x82\xd3\xe4\x93\x02'\x12%/api/device/v1/acquisition/capability\x12\x8d\x01\n" +
+	"\x11ListMetricChoices\x12#.device.v1.ListMetricChoicesRequest\x1a$.device.v1.ListMetricChoicesResponse\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/device/v1/acquisition/choices\x12\x9e\x01\n" +
+	"\x14PreviewChannelChange\x12&.device.v1.PreviewChannelChangeRequest\x1a'.device.v1.PreviewChannelChangeResponse\"5\x82\xd3\xe4\x93\x02/:\x01*\"*/api/device/v1/acquisition/channel-preview\x12\x8d\x01\n" +
+	"\x11SaveChannelChange\x12#.device.v1.SaveChannelChangeRequest\x1a$.device.v1.SaveChannelChangeResponse\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/device/v1/acquisition/channel\x12\x9a\x01\n" +
+	"\x13PreviewMetricChange\x12%.device.v1.PreviewMetricChangeRequest\x1a&.device.v1.PreviewMetricChangeResponse\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/device/v1/acquisition/metric-preview\x12\x89\x01\n" +
+	"\x10SaveMetricChange\x12\".device.v1.SaveMetricChangeRequest\x1a#.device.v1.SaveMetricChangeResponse\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/device/v1/acquisition/metric\x12\xab\x01\n" +
+	"\x18PreviewChannelGeneration\x12*.device.v1.PreviewChannelGenerationRequest\x1a+.device.v1.PreviewChannelGenerationResponse\"6\x82\xd3\xe4\x93\x020:\x01*\"+/api/device/v1/acquisition/generate-preview\x12\x8b\x01\n" +
+	"\x10GenerateChannels\x12\".device.v1.GenerateChannelsRequest\x1a#.device.v1.GenerateChannelsResponse\".\x82\xd3\xe4\x93\x02(:\x01*\"#/api/device/v1/acquisition/generate\x12\x96\x01\n" +
+	"\x15ListDeviceConnections\x12'.device.v1.ListDeviceConnectionsRequest\x1a(.device.v1.ListDeviceConnectionsResponse\"*\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/api/device/v1/connections/list\x12\x99\x01\n" +
+	"\x15ListConnectionChoices\x12'.device.v1.ListConnectionChoicesRequest\x1a(.device.v1.ListConnectionChoicesResponse\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/device/v1/connections/choices\x12\xa6\x01\n" +
+	"\x17PreviewConnectionChange\x12).device.v1.PreviewConnectionChangeRequest\x1a*.device.v1.PreviewConnectionChangeResponse\"4\x82\xd3\xe4\x93\x02.:\x01*\")/api/device/v1/connections/change-preview\x12\x95\x01\n" +
+	"\x14SaveConnectionChange\x12&.device.v1.SaveConnectionChangeRequest\x1a'.device.v1.SaveConnectionChangeResponse\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/device/v1/connections/change\x12\x9c\x01\n" +
+	"\x16ListAcquisitionHistory\x12(.device.v1.ListAcquisitionHistoryRequest\x1a).device.v1.ListAcquisitionHistoryResponse\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/device/v1/acquisition/history\x12\x88\x01\n" +
+	"\x10CheckAcquisition\x12\".device.v1.CheckAcquisitionRequest\x1a#.device.v1.CheckAcquisitionResponse\"+\x82\xd3\xe4\x93\x02%:\x01*\" /api/device/v1/acquisition/check\x12\x96\x01\n" +
+	"\x14ResolveCurrentMetric\x12&.device.v1.ResolveCurrentMetricRequest\x1a'.device.v1.ResolveCurrentMetricResponse\"-\x82\xd3\xe4\x93\x02':\x01*\"\"/api/device/v1/acquisition/resolve\x12\xa2\x01\n" +
+	"\x17ResolveHistoricalMetric\x12).device.v1.ResolveHistoricalMetricRequest\x1a*.device.v1.ResolveHistoricalMetricResponse\"0\x82\xd3\xe4\x93\x02*:\x01*\"%/api/device/v1/acquisition/resolve-at\x12\x9e\x01\n" +
+	"\x17GetAcquisitionOperation\x12).device.v1.GetAcquisitionOperationRequest\x1a*.device.v1.GetAcquisitionOperationResponse\",\x82\xd3\xe4\x93\x02&\x12$/api/device/v1/acquisition/operationB+Z)stone-links/server/gen/device/v1;devicev1b\x06proto3"
 
 var (
 	file_device_v1_device_proto_rawDescOnce sync.Once
@@ -7688,64 +7722,132 @@ var file_device_v1_device_proto_goTypes = []any{
 	(*PreviewMaterialDeletionRequest)(nil),      // 195: device.v1.PreviewMaterialDeletionRequest
 	(*DeleteModelMaterialRequest)(nil),          // 196: device.v1.DeleteModelMaterialRequest
 	(*GetMaterialOperationRequest)(nil),         // 197: device.v1.GetMaterialOperationRequest
-	(*ListDeviceTypesResponse)(nil),             // 198: device.v1.ListDeviceTypesResponse
-	(*GetDeviceTypeResponse)(nil),               // 199: device.v1.GetDeviceTypeResponse
-	(*ListTypeEventsResponse)(nil),              // 200: device.v1.ListTypeEventsResponse
-	(*CreateDeviceTypeResponse)(nil),            // 201: device.v1.CreateDeviceTypeResponse
-	(*PreviewTypeUpdateResponse)(nil),           // 202: device.v1.PreviewTypeUpdateResponse
-	(*UpdateDeviceTypeResponse)(nil),            // 203: device.v1.UpdateDeviceTypeResponse
-	(*PreviewTypeMoveResponse)(nil),             // 204: device.v1.PreviewTypeMoveResponse
-	(*MoveDeviceTypeResponse)(nil),              // 205: device.v1.MoveDeviceTypeResponse
-	(*PreviewTypeEnableResponse)(nil),           // 206: device.v1.PreviewTypeEnableResponse
-	(*EnableDeviceTypeResponse)(nil),            // 207: device.v1.EnableDeviceTypeResponse
-	(*PreviewTypeDisableResponse)(nil),          // 208: device.v1.PreviewTypeDisableResponse
-	(*DisableDeviceTypeResponse)(nil),           // 209: device.v1.DisableDeviceTypeResponse
-	(*PreviewTypeDeletionResponse)(nil),         // 210: device.v1.PreviewTypeDeletionResponse
-	(*DeleteDeviceTypeResponse)(nil),            // 211: device.v1.DeleteDeviceTypeResponse
-	(*BeginTypeSplitResponse)(nil),              // 212: device.v1.BeginTypeSplitResponse
-	(*PutTypeSplitPartResponse)(nil),            // 213: device.v1.PutTypeSplitPartResponse
-	(*PreviewTypeSplitResponse)(nil),            // 214: device.v1.PreviewTypeSplitResponse
-	(*SplitDeviceTypeResponse)(nil),             // 215: device.v1.SplitDeviceTypeResponse
-	(*GetTypeOperationResponse)(nil),            // 216: device.v1.GetTypeOperationResponse
-	(*ListDeviceModelsResponse)(nil),            // 217: device.v1.ListDeviceModelsResponse
-	(*GetDeviceModelResponse)(nil),              // 218: device.v1.GetDeviceModelResponse
-	(*PreviewModelCreationResponse)(nil),        // 219: device.v1.PreviewModelCreationResponse
-	(*CreateDeviceModelResponse)(nil),           // 220: device.v1.CreateDeviceModelResponse
-	(*PreviewModelUpdateResponse)(nil),          // 221: device.v1.PreviewModelUpdateResponse
-	(*UpdateDeviceModelResponse)(nil),           // 222: device.v1.UpdateDeviceModelResponse
-	(*PreviewModelCorrectionResponse)(nil),      // 223: device.v1.PreviewModelCorrectionResponse
-	(*CorrectModelIdentityResponse)(nil),        // 224: device.v1.CorrectModelIdentityResponse
-	(*PreviewModelEnableResponse)(nil),          // 225: device.v1.PreviewModelEnableResponse
-	(*EnableDeviceModelsResponse)(nil),          // 226: device.v1.EnableDeviceModelsResponse
-	(*PreviewModelDisableResponse)(nil),         // 227: device.v1.PreviewModelDisableResponse
-	(*DisableDeviceModelsResponse)(nil),         // 228: device.v1.DisableDeviceModelsResponse
-	(*PreviewModelDeletionResponse)(nil),        // 229: device.v1.PreviewModelDeletionResponse
-	(*DeleteDeviceModelResponse)(nil),           // 230: device.v1.DeleteDeviceModelResponse
-	(*PreviewModelClassificationResponse)(nil),  // 231: device.v1.PreviewModelClassificationResponse
-	(*ClassifyDeviceModelsResponse)(nil),        // 232: device.v1.ClassifyDeviceModelsResponse
-	(*ListModelEventsResponse)(nil),             // 233: device.v1.ListModelEventsResponse
-	(*GetModelOperationResponse)(nil),           // 234: device.v1.GetModelOperationResponse
-	(*ListPreviewMaterialsResponse)(nil),        // 235: device.v1.ListPreviewMaterialsResponse
-	(*ListDownloadMaterialsResponse)(nil),       // 236: device.v1.ListDownloadMaterialsResponse
-	(*ListVersionedMaterialsResponse)(nil),      // 237: device.v1.ListVersionedMaterialsResponse
-	(*ListMaterialVersionsResponse)(nil),        // 238: device.v1.ListMaterialVersionsResponse
-	(*StartMaterialPreviewResponse)(nil),        // 239: device.v1.StartMaterialPreviewResponse
-	(*ReadMaterialPreviewResponse)(nil),         // 240: device.v1.ReadMaterialPreviewResponse
-	(*StartMaterialDownloadResponse)(nil),       // 241: device.v1.StartMaterialDownloadResponse
-	(*ReadMaterialPartResponse)(nil),            // 242: device.v1.ReadMaterialPartResponse
-	(*ListManagedMaterialsResponse)(nil),        // 243: device.v1.ListManagedMaterialsResponse
-	(*BeginMaterialUploadResponse)(nil),         // 244: device.v1.BeginMaterialUploadResponse
-	(*PutMaterialPartResponse)(nil),             // 245: device.v1.PutMaterialPartResponse
-	(*PrepareMaterialUploadResponse)(nil),       // 246: device.v1.PrepareMaterialUploadResponse
-	(*GetMaterialUploadResponse)(nil),           // 247: device.v1.GetMaterialUploadResponse
-	(*CancelMaterialUploadResponse)(nil),        // 248: device.v1.CancelMaterialUploadResponse
-	(*PreviewMaterialChangeResponse)(nil),       // 249: device.v1.PreviewMaterialChangeResponse
-	(*SaveModelMaterialResponse)(nil),           // 250: device.v1.SaveModelMaterialResponse
-	(*SetModelCoverResponse)(nil),               // 251: device.v1.SetModelCoverResponse
-	(*ListDeletableMaterialsResponse)(nil),      // 252: device.v1.ListDeletableMaterialsResponse
-	(*PreviewMaterialDeletionResponse)(nil),     // 253: device.v1.PreviewMaterialDeletionResponse
-	(*DeleteModelMaterialResponse)(nil),         // 254: device.v1.DeleteModelMaterialResponse
-	(*GetMaterialOperationResponse)(nil),        // 255: device.v1.GetMaterialOperationResponse
+	(*ListMetricStandardsRequest)(nil),          // 198: device.v1.ListMetricStandardsRequest
+	(*GetMetricStandardRequest)(nil),            // 199: device.v1.GetMetricStandardRequest
+	(*ListStandardEventsRequest)(nil),           // 200: device.v1.ListStandardEventsRequest
+	(*ListStandardReferencesRequest)(nil),       // 201: device.v1.ListStandardReferencesRequest
+	(*PreviewStandardChangeRequest)(nil),        // 202: device.v1.PreviewStandardChangeRequest
+	(*SaveMetricStandardRequest)(nil),           // 203: device.v1.SaveMetricStandardRequest
+	(*PreviewStandardDeletionRequest)(nil),      // 204: device.v1.PreviewStandardDeletionRequest
+	(*DeleteMetricStandardRequest)(nil),         // 205: device.v1.DeleteMetricStandardRequest
+	(*GetStandardOperationRequest)(nil),         // 206: device.v1.GetStandardOperationRequest
+	(*GetModelCapabilityRequest)(nil),           // 207: device.v1.GetModelCapabilityRequest
+	(*ListCapabilityStandardsRequest)(nil),      // 208: device.v1.ListCapabilityStandardsRequest
+	(*PreviewCapabilityChangeRequest)(nil),      // 209: device.v1.PreviewCapabilityChangeRequest
+	(*SaveModelCapabilityRequest)(nil),          // 210: device.v1.SaveModelCapabilityRequest
+	(*GetCapabilityOperationRequest)(nil),       // 211: device.v1.GetCapabilityOperationRequest
+	(*GetAcquisitionSummaryRequest)(nil),        // 212: device.v1.GetAcquisitionSummaryRequest
+	(*ListAcquisitionChannelsRequest)(nil),      // 213: device.v1.ListAcquisitionChannelsRequest
+	(*ListDeviceMetricsRequest)(nil),            // 214: device.v1.ListDeviceMetricsRequest
+	(*GetAcquisitionCapabilityRequest)(nil),     // 215: device.v1.GetAcquisitionCapabilityRequest
+	(*ListMetricChoicesRequest)(nil),            // 216: device.v1.ListMetricChoicesRequest
+	(*PreviewChannelChangeRequest)(nil),         // 217: device.v1.PreviewChannelChangeRequest
+	(*SaveChannelChangeRequest)(nil),            // 218: device.v1.SaveChannelChangeRequest
+	(*PreviewMetricChangeRequest)(nil),          // 219: device.v1.PreviewMetricChangeRequest
+	(*SaveMetricChangeRequest)(nil),             // 220: device.v1.SaveMetricChangeRequest
+	(*PreviewChannelGenerationRequest)(nil),     // 221: device.v1.PreviewChannelGenerationRequest
+	(*GenerateChannelsRequest)(nil),             // 222: device.v1.GenerateChannelsRequest
+	(*ListDeviceConnectionsRequest)(nil),        // 223: device.v1.ListDeviceConnectionsRequest
+	(*ListConnectionChoicesRequest)(nil),        // 224: device.v1.ListConnectionChoicesRequest
+	(*PreviewConnectionChangeRequest)(nil),      // 225: device.v1.PreviewConnectionChangeRequest
+	(*SaveConnectionChangeRequest)(nil),         // 226: device.v1.SaveConnectionChangeRequest
+	(*ListAcquisitionHistoryRequest)(nil),       // 227: device.v1.ListAcquisitionHistoryRequest
+	(*CheckAcquisitionRequest)(nil),             // 228: device.v1.CheckAcquisitionRequest
+	(*ResolveCurrentMetricRequest)(nil),         // 229: device.v1.ResolveCurrentMetricRequest
+	(*ResolveHistoricalMetricRequest)(nil),      // 230: device.v1.ResolveHistoricalMetricRequest
+	(*GetAcquisitionOperationRequest)(nil),      // 231: device.v1.GetAcquisitionOperationRequest
+	(*ListDeviceTypesResponse)(nil),             // 232: device.v1.ListDeviceTypesResponse
+	(*GetDeviceTypeResponse)(nil),               // 233: device.v1.GetDeviceTypeResponse
+	(*ListTypeEventsResponse)(nil),              // 234: device.v1.ListTypeEventsResponse
+	(*CreateDeviceTypeResponse)(nil),            // 235: device.v1.CreateDeviceTypeResponse
+	(*PreviewTypeUpdateResponse)(nil),           // 236: device.v1.PreviewTypeUpdateResponse
+	(*UpdateDeviceTypeResponse)(nil),            // 237: device.v1.UpdateDeviceTypeResponse
+	(*PreviewTypeMoveResponse)(nil),             // 238: device.v1.PreviewTypeMoveResponse
+	(*MoveDeviceTypeResponse)(nil),              // 239: device.v1.MoveDeviceTypeResponse
+	(*PreviewTypeEnableResponse)(nil),           // 240: device.v1.PreviewTypeEnableResponse
+	(*EnableDeviceTypeResponse)(nil),            // 241: device.v1.EnableDeviceTypeResponse
+	(*PreviewTypeDisableResponse)(nil),          // 242: device.v1.PreviewTypeDisableResponse
+	(*DisableDeviceTypeResponse)(nil),           // 243: device.v1.DisableDeviceTypeResponse
+	(*PreviewTypeDeletionResponse)(nil),         // 244: device.v1.PreviewTypeDeletionResponse
+	(*DeleteDeviceTypeResponse)(nil),            // 245: device.v1.DeleteDeviceTypeResponse
+	(*BeginTypeSplitResponse)(nil),              // 246: device.v1.BeginTypeSplitResponse
+	(*PutTypeSplitPartResponse)(nil),            // 247: device.v1.PutTypeSplitPartResponse
+	(*PreviewTypeSplitResponse)(nil),            // 248: device.v1.PreviewTypeSplitResponse
+	(*SplitDeviceTypeResponse)(nil),             // 249: device.v1.SplitDeviceTypeResponse
+	(*GetTypeOperationResponse)(nil),            // 250: device.v1.GetTypeOperationResponse
+	(*ListDeviceModelsResponse)(nil),            // 251: device.v1.ListDeviceModelsResponse
+	(*GetDeviceModelResponse)(nil),              // 252: device.v1.GetDeviceModelResponse
+	(*PreviewModelCreationResponse)(nil),        // 253: device.v1.PreviewModelCreationResponse
+	(*CreateDeviceModelResponse)(nil),           // 254: device.v1.CreateDeviceModelResponse
+	(*PreviewModelUpdateResponse)(nil),          // 255: device.v1.PreviewModelUpdateResponse
+	(*UpdateDeviceModelResponse)(nil),           // 256: device.v1.UpdateDeviceModelResponse
+	(*PreviewModelCorrectionResponse)(nil),      // 257: device.v1.PreviewModelCorrectionResponse
+	(*CorrectModelIdentityResponse)(nil),        // 258: device.v1.CorrectModelIdentityResponse
+	(*PreviewModelEnableResponse)(nil),          // 259: device.v1.PreviewModelEnableResponse
+	(*EnableDeviceModelsResponse)(nil),          // 260: device.v1.EnableDeviceModelsResponse
+	(*PreviewModelDisableResponse)(nil),         // 261: device.v1.PreviewModelDisableResponse
+	(*DisableDeviceModelsResponse)(nil),         // 262: device.v1.DisableDeviceModelsResponse
+	(*PreviewModelDeletionResponse)(nil),        // 263: device.v1.PreviewModelDeletionResponse
+	(*DeleteDeviceModelResponse)(nil),           // 264: device.v1.DeleteDeviceModelResponse
+	(*PreviewModelClassificationResponse)(nil),  // 265: device.v1.PreviewModelClassificationResponse
+	(*ClassifyDeviceModelsResponse)(nil),        // 266: device.v1.ClassifyDeviceModelsResponse
+	(*ListModelEventsResponse)(nil),             // 267: device.v1.ListModelEventsResponse
+	(*GetModelOperationResponse)(nil),           // 268: device.v1.GetModelOperationResponse
+	(*ListPreviewMaterialsResponse)(nil),        // 269: device.v1.ListPreviewMaterialsResponse
+	(*ListDownloadMaterialsResponse)(nil),       // 270: device.v1.ListDownloadMaterialsResponse
+	(*ListVersionedMaterialsResponse)(nil),      // 271: device.v1.ListVersionedMaterialsResponse
+	(*ListMaterialVersionsResponse)(nil),        // 272: device.v1.ListMaterialVersionsResponse
+	(*StartMaterialPreviewResponse)(nil),        // 273: device.v1.StartMaterialPreviewResponse
+	(*ReadMaterialPreviewResponse)(nil),         // 274: device.v1.ReadMaterialPreviewResponse
+	(*StartMaterialDownloadResponse)(nil),       // 275: device.v1.StartMaterialDownloadResponse
+	(*ReadMaterialPartResponse)(nil),            // 276: device.v1.ReadMaterialPartResponse
+	(*ListManagedMaterialsResponse)(nil),        // 277: device.v1.ListManagedMaterialsResponse
+	(*BeginMaterialUploadResponse)(nil),         // 278: device.v1.BeginMaterialUploadResponse
+	(*PutMaterialPartResponse)(nil),             // 279: device.v1.PutMaterialPartResponse
+	(*PrepareMaterialUploadResponse)(nil),       // 280: device.v1.PrepareMaterialUploadResponse
+	(*GetMaterialUploadResponse)(nil),           // 281: device.v1.GetMaterialUploadResponse
+	(*CancelMaterialUploadResponse)(nil),        // 282: device.v1.CancelMaterialUploadResponse
+	(*PreviewMaterialChangeResponse)(nil),       // 283: device.v1.PreviewMaterialChangeResponse
+	(*SaveModelMaterialResponse)(nil),           // 284: device.v1.SaveModelMaterialResponse
+	(*SetModelCoverResponse)(nil),               // 285: device.v1.SetModelCoverResponse
+	(*ListDeletableMaterialsResponse)(nil),      // 286: device.v1.ListDeletableMaterialsResponse
+	(*PreviewMaterialDeletionResponse)(nil),     // 287: device.v1.PreviewMaterialDeletionResponse
+	(*DeleteModelMaterialResponse)(nil),         // 288: device.v1.DeleteModelMaterialResponse
+	(*GetMaterialOperationResponse)(nil),        // 289: device.v1.GetMaterialOperationResponse
+	(*ListMetricStandardsResponse)(nil),         // 290: device.v1.ListMetricStandardsResponse
+	(*GetMetricStandardResponse)(nil),           // 291: device.v1.GetMetricStandardResponse
+	(*ListStandardEventsResponse)(nil),          // 292: device.v1.ListStandardEventsResponse
+	(*ListStandardReferencesResponse)(nil),      // 293: device.v1.ListStandardReferencesResponse
+	(*PreviewStandardChangeResponse)(nil),       // 294: device.v1.PreviewStandardChangeResponse
+	(*SaveMetricStandardResponse)(nil),          // 295: device.v1.SaveMetricStandardResponse
+	(*PreviewStandardDeletionResponse)(nil),     // 296: device.v1.PreviewStandardDeletionResponse
+	(*DeleteMetricStandardResponse)(nil),        // 297: device.v1.DeleteMetricStandardResponse
+	(*GetStandardOperationResponse)(nil),        // 298: device.v1.GetStandardOperationResponse
+	(*GetModelCapabilityResponse)(nil),          // 299: device.v1.GetModelCapabilityResponse
+	(*ListCapabilityStandardsResponse)(nil),     // 300: device.v1.ListCapabilityStandardsResponse
+	(*PreviewCapabilityChangeResponse)(nil),     // 301: device.v1.PreviewCapabilityChangeResponse
+	(*SaveModelCapabilityResponse)(nil),         // 302: device.v1.SaveModelCapabilityResponse
+	(*GetCapabilityOperationResponse)(nil),      // 303: device.v1.GetCapabilityOperationResponse
+	(*GetAcquisitionSummaryResponse)(nil),       // 304: device.v1.GetAcquisitionSummaryResponse
+	(*ListAcquisitionChannelsResponse)(nil),     // 305: device.v1.ListAcquisitionChannelsResponse
+	(*ListDeviceMetricsResponse)(nil),           // 306: device.v1.ListDeviceMetricsResponse
+	(*GetAcquisitionCapabilityResponse)(nil),    // 307: device.v1.GetAcquisitionCapabilityResponse
+	(*ListMetricChoicesResponse)(nil),           // 308: device.v1.ListMetricChoicesResponse
+	(*PreviewChannelChangeResponse)(nil),        // 309: device.v1.PreviewChannelChangeResponse
+	(*SaveChannelChangeResponse)(nil),           // 310: device.v1.SaveChannelChangeResponse
+	(*PreviewMetricChangeResponse)(nil),         // 311: device.v1.PreviewMetricChangeResponse
+	(*SaveMetricChangeResponse)(nil),            // 312: device.v1.SaveMetricChangeResponse
+	(*PreviewChannelGenerationResponse)(nil),    // 313: device.v1.PreviewChannelGenerationResponse
+	(*GenerateChannelsResponse)(nil),            // 314: device.v1.GenerateChannelsResponse
+	(*ListDeviceConnectionsResponse)(nil),       // 315: device.v1.ListDeviceConnectionsResponse
+	(*ListConnectionChoicesResponse)(nil),       // 316: device.v1.ListConnectionChoicesResponse
+	(*PreviewConnectionChangeResponse)(nil),     // 317: device.v1.PreviewConnectionChangeResponse
+	(*SaveConnectionChangeResponse)(nil),        // 318: device.v1.SaveConnectionChangeResponse
+	(*ListAcquisitionHistoryResponse)(nil),      // 319: device.v1.ListAcquisitionHistoryResponse
+	(*CheckAcquisitionResponse)(nil),            // 320: device.v1.CheckAcquisitionResponse
+	(*ResolveCurrentMetricResponse)(nil),        // 321: device.v1.ResolveCurrentMetricResponse
+	(*ResolveHistoricalMetricResponse)(nil),     // 322: device.v1.ResolveHistoricalMetricResponse
+	(*GetAcquisitionOperationResponse)(nil),     // 323: device.v1.GetAcquisitionOperationResponse
 }
 var file_device_v1_device_proto_depIdxs = []int32{
 	116, // 0: device.v1.ListDevicesRequest.filter:type_name -> device.v1.DeviceFilter
@@ -7961,122 +8063,190 @@ var file_device_v1_device_proto_depIdxs = []int32{
 	195, // 210: device.v1.DeviceService.PreviewMaterialDeletion:input_type -> device.v1.PreviewMaterialDeletionRequest
 	196, // 211: device.v1.DeviceService.DeleteModelMaterial:input_type -> device.v1.DeleteModelMaterialRequest
 	197, // 212: device.v1.DeviceService.GetMaterialOperation:input_type -> device.v1.GetMaterialOperationRequest
-	3,   // 213: device.v1.DeviceService.ListDevices:output_type -> device.v1.ListDevicesResponse
-	5,   // 214: device.v1.DeviceService.GetDevice:output_type -> device.v1.GetDeviceResponse
-	7,   // 215: device.v1.DeviceService.ListDeviceHistory:output_type -> device.v1.ListDeviceHistoryResponse
-	9,   // 216: device.v1.DeviceService.PreviewRegistration:output_type -> device.v1.PreviewRegistrationResponse
-	11,  // 217: device.v1.DeviceService.RegisterDevice:output_type -> device.v1.RegisterDeviceResponse
-	13,  // 218: device.v1.DeviceService.PreviewDeviceUpdate:output_type -> device.v1.PreviewDeviceUpdateResponse
-	15,  // 219: device.v1.DeviceService.UpdateDevice:output_type -> device.v1.UpdateDeviceResponse
-	17,  // 220: device.v1.DeviceService.PreviewEnable:output_type -> device.v1.PreviewEnableResponse
-	19,  // 221: device.v1.DeviceService.EnableDevices:output_type -> device.v1.EnableDevicesResponse
-	21,  // 222: device.v1.DeviceService.PreviewDisable:output_type -> device.v1.PreviewDisableResponse
-	23,  // 223: device.v1.DeviceService.DisableDevices:output_type -> device.v1.DisableDevicesResponse
-	25,  // 224: device.v1.DeviceService.PreviewRetire:output_type -> device.v1.PreviewRetireResponse
-	27,  // 225: device.v1.DeviceService.RetireDevices:output_type -> device.v1.RetireDevicesResponse
-	29,  // 226: device.v1.DeviceService.PreviewDelete:output_type -> device.v1.PreviewDeleteResponse
-	31,  // 227: device.v1.DeviceService.DeleteDevices:output_type -> device.v1.DeleteDevicesResponse
-	33,  // 228: device.v1.DeviceService.ListDeviceGroups:output_type -> device.v1.ListDeviceGroupsResponse
-	35,  // 229: device.v1.DeviceService.GetDeviceGroup:output_type -> device.v1.GetDeviceGroupResponse
-	37,  // 230: device.v1.DeviceService.CreateDeviceGroup:output_type -> device.v1.CreateDeviceGroupResponse
-	39,  // 231: device.v1.DeviceService.UpdateDeviceGroup:output_type -> device.v1.UpdateDeviceGroupResponse
-	41,  // 232: device.v1.DeviceService.PreviewGroupDeletion:output_type -> device.v1.PreviewGroupDeletionResponse
-	43,  // 233: device.v1.DeviceService.DeleteDeviceGroup:output_type -> device.v1.DeleteDeviceGroupResponse
-	45,  // 234: device.v1.DeviceService.ListMembershipOptions:output_type -> device.v1.ListMembershipOptionsResponse
-	47,  // 235: device.v1.DeviceService.PreviewMembership:output_type -> device.v1.PreviewMembershipResponse
-	49,  // 236: device.v1.DeviceService.ChangeMembership:output_type -> device.v1.ChangeMembershipResponse
-	51,  // 237: device.v1.DeviceService.ListVisibleDeviceGroups:output_type -> device.v1.ListVisibleDeviceGroupsResponse
-	53,  // 238: device.v1.DeviceService.GetImportTemplate:output_type -> device.v1.GetImportTemplateResponse
-	55,  // 239: device.v1.DeviceService.PreviewImport:output_type -> device.v1.PreviewImportResponse
-	57,  // 240: device.v1.DeviceService.ListImportRows:output_type -> device.v1.ListImportRowsResponse
-	59,  // 241: device.v1.DeviceService.ImportDevices:output_type -> device.v1.ImportDevicesResponse
-	61,  // 242: device.v1.DeviceService.GetImportResult:output_type -> device.v1.GetImportResultResponse
-	63,  // 243: device.v1.DeviceService.GetImportFailures:output_type -> device.v1.GetImportFailuresResponse
-	65,  // 244: device.v1.DeviceService.PreviewExport:output_type -> device.v1.PreviewExportResponse
-	67,  // 245: device.v1.DeviceService.StartExport:output_type -> device.v1.StartExportResponse
-	69,  // 246: device.v1.DeviceService.GetExportStatus:output_type -> device.v1.GetExportStatusResponse
-	71,  // 247: device.v1.DeviceService.DownloadExportPart:output_type -> device.v1.DownloadExportPartResponse
-	73,  // 248: device.v1.DeviceService.CancelExport:output_type -> device.v1.CancelExportResponse
-	75,  // 249: device.v1.DeviceService.GetMembershipResult:output_type -> device.v1.GetMembershipResultResponse
-	77,  // 250: device.v1.DeviceService.GetDeviceOperation:output_type -> device.v1.GetDeviceOperationResponse
-	79,  // 251: device.v1.DeviceService.GetGroupOperation:output_type -> device.v1.GetGroupOperationResponse
-	81,  // 252: device.v1.DeviceService.GetGroupCreation:output_type -> device.v1.GetGroupCreationResponse
-	198, // 253: device.v1.DeviceService.ListDeviceTypes:output_type -> device.v1.ListDeviceTypesResponse
-	199, // 254: device.v1.DeviceService.GetDeviceType:output_type -> device.v1.GetDeviceTypeResponse
-	200, // 255: device.v1.DeviceService.ListTypeEvents:output_type -> device.v1.ListTypeEventsResponse
-	201, // 256: device.v1.DeviceService.CreateDeviceType:output_type -> device.v1.CreateDeviceTypeResponse
-	202, // 257: device.v1.DeviceService.PreviewTypeUpdate:output_type -> device.v1.PreviewTypeUpdateResponse
-	203, // 258: device.v1.DeviceService.UpdateDeviceType:output_type -> device.v1.UpdateDeviceTypeResponse
-	204, // 259: device.v1.DeviceService.PreviewTypeMove:output_type -> device.v1.PreviewTypeMoveResponse
-	205, // 260: device.v1.DeviceService.MoveDeviceType:output_type -> device.v1.MoveDeviceTypeResponse
-	206, // 261: device.v1.DeviceService.PreviewTypeEnable:output_type -> device.v1.PreviewTypeEnableResponse
-	207, // 262: device.v1.DeviceService.EnableDeviceType:output_type -> device.v1.EnableDeviceTypeResponse
-	208, // 263: device.v1.DeviceService.PreviewTypeDisable:output_type -> device.v1.PreviewTypeDisableResponse
-	209, // 264: device.v1.DeviceService.DisableDeviceType:output_type -> device.v1.DisableDeviceTypeResponse
-	210, // 265: device.v1.DeviceService.PreviewTypeDeletion:output_type -> device.v1.PreviewTypeDeletionResponse
-	211, // 266: device.v1.DeviceService.DeleteDeviceType:output_type -> device.v1.DeleteDeviceTypeResponse
-	212, // 267: device.v1.DeviceService.BeginTypeSplit:output_type -> device.v1.BeginTypeSplitResponse
-	213, // 268: device.v1.DeviceService.PutTypeSplitPart:output_type -> device.v1.PutTypeSplitPartResponse
-	214, // 269: device.v1.DeviceService.PreviewTypeSplit:output_type -> device.v1.PreviewTypeSplitResponse
-	215, // 270: device.v1.DeviceService.SplitDeviceType:output_type -> device.v1.SplitDeviceTypeResponse
-	216, // 271: device.v1.DeviceService.GetTypeOperation:output_type -> device.v1.GetTypeOperationResponse
-	217, // 272: device.v1.DeviceService.ListDeviceModels:output_type -> device.v1.ListDeviceModelsResponse
-	218, // 273: device.v1.DeviceService.GetDeviceModel:output_type -> device.v1.GetDeviceModelResponse
-	219, // 274: device.v1.DeviceService.PreviewModelCreation:output_type -> device.v1.PreviewModelCreationResponse
-	220, // 275: device.v1.DeviceService.CreateDeviceModel:output_type -> device.v1.CreateDeviceModelResponse
-	221, // 276: device.v1.DeviceService.PreviewModelUpdate:output_type -> device.v1.PreviewModelUpdateResponse
-	222, // 277: device.v1.DeviceService.UpdateDeviceModel:output_type -> device.v1.UpdateDeviceModelResponse
-	223, // 278: device.v1.DeviceService.PreviewModelCorrection:output_type -> device.v1.PreviewModelCorrectionResponse
-	224, // 279: device.v1.DeviceService.CorrectModelIdentity:output_type -> device.v1.CorrectModelIdentityResponse
-	225, // 280: device.v1.DeviceService.PreviewModelEnable:output_type -> device.v1.PreviewModelEnableResponse
-	226, // 281: device.v1.DeviceService.EnableDeviceModels:output_type -> device.v1.EnableDeviceModelsResponse
-	227, // 282: device.v1.DeviceService.PreviewModelDisable:output_type -> device.v1.PreviewModelDisableResponse
-	228, // 283: device.v1.DeviceService.DisableDeviceModels:output_type -> device.v1.DisableDeviceModelsResponse
-	229, // 284: device.v1.DeviceService.PreviewModelDeletion:output_type -> device.v1.PreviewModelDeletionResponse
-	230, // 285: device.v1.DeviceService.DeleteDeviceModel:output_type -> device.v1.DeleteDeviceModelResponse
-	231, // 286: device.v1.DeviceService.PreviewModelClassification:output_type -> device.v1.PreviewModelClassificationResponse
-	232, // 287: device.v1.DeviceService.ClassifyDeviceModels:output_type -> device.v1.ClassifyDeviceModelsResponse
-	233, // 288: device.v1.DeviceService.ListModelEvents:output_type -> device.v1.ListModelEventsResponse
-	234, // 289: device.v1.DeviceService.GetModelOperation:output_type -> device.v1.GetModelOperationResponse
-	83,  // 290: device.v1.DeviceService.GetLinkedModel:output_type -> device.v1.GetLinkedModelResponse
-	86,  // 291: device.v1.DeviceService.ListVisibleCatalogFilters:output_type -> device.v1.ListVisibleCatalogFiltersResponse
-	88,  // 292: device.v1.DeviceService.ListRegistrationOptions:output_type -> device.v1.ListRegistrationOptionsResponse
-	90,  // 293: device.v1.DeviceService.ListDirectTypeOptions:output_type -> device.v1.ListDirectTypeOptionsResponse
-	92,  // 294: device.v1.DeviceService.ListModelBindingOptions:output_type -> device.v1.ListModelBindingOptionsResponse
-	94,  // 295: device.v1.DeviceService.ListModelReplacementOptions:output_type -> device.v1.ListModelReplacementOptionsResponse
-	96,  // 296: device.v1.DeviceService.ListBatchBindingOptions:output_type -> device.v1.ListBatchBindingOptionsResponse
-	98,  // 297: device.v1.DeviceService.PreviewModelBinding:output_type -> device.v1.PreviewModelBindingResponse
-	100, // 298: device.v1.DeviceService.BindDeviceModel:output_type -> device.v1.BindDeviceModelResponse
-	102, // 299: device.v1.DeviceService.PreviewModelReplacement:output_type -> device.v1.PreviewModelReplacementResponse
-	104, // 300: device.v1.DeviceService.ReplaceDeviceModel:output_type -> device.v1.ReplaceDeviceModelResponse
-	106, // 301: device.v1.DeviceService.PreviewModelDetachment:output_type -> device.v1.PreviewModelDetachmentResponse
-	108, // 302: device.v1.DeviceService.UnbindDeviceModel:output_type -> device.v1.UnbindDeviceModelResponse
-	110, // 303: device.v1.DeviceService.PreviewBatchModelBinding:output_type -> device.v1.PreviewBatchModelBindingResponse
-	113, // 304: device.v1.DeviceService.BatchBindDeviceModel:output_type -> device.v1.BatchBindDeviceModelResponse
-	115, // 305: device.v1.DeviceService.GetBindingResult:output_type -> device.v1.GetBindingResultResponse
-	235, // 306: device.v1.DeviceService.ListPreviewMaterials:output_type -> device.v1.ListPreviewMaterialsResponse
-	236, // 307: device.v1.DeviceService.ListDownloadMaterials:output_type -> device.v1.ListDownloadMaterialsResponse
-	237, // 308: device.v1.DeviceService.ListVersionedMaterials:output_type -> device.v1.ListVersionedMaterialsResponse
-	238, // 309: device.v1.DeviceService.ListMaterialVersions:output_type -> device.v1.ListMaterialVersionsResponse
-	239, // 310: device.v1.DeviceService.StartMaterialPreview:output_type -> device.v1.StartMaterialPreviewResponse
-	240, // 311: device.v1.DeviceService.ReadMaterialPreview:output_type -> device.v1.ReadMaterialPreviewResponse
-	241, // 312: device.v1.DeviceService.StartMaterialDownload:output_type -> device.v1.StartMaterialDownloadResponse
-	242, // 313: device.v1.DeviceService.ReadMaterialPart:output_type -> device.v1.ReadMaterialPartResponse
-	243, // 314: device.v1.DeviceService.ListManagedMaterials:output_type -> device.v1.ListManagedMaterialsResponse
-	244, // 315: device.v1.DeviceService.BeginMaterialUpload:output_type -> device.v1.BeginMaterialUploadResponse
-	245, // 316: device.v1.DeviceService.PutMaterialPart:output_type -> device.v1.PutMaterialPartResponse
-	246, // 317: device.v1.DeviceService.PrepareMaterialUpload:output_type -> device.v1.PrepareMaterialUploadResponse
-	247, // 318: device.v1.DeviceService.GetMaterialUpload:output_type -> device.v1.GetMaterialUploadResponse
-	248, // 319: device.v1.DeviceService.CancelMaterialUpload:output_type -> device.v1.CancelMaterialUploadResponse
-	249, // 320: device.v1.DeviceService.PreviewMaterialChange:output_type -> device.v1.PreviewMaterialChangeResponse
-	250, // 321: device.v1.DeviceService.SaveModelMaterial:output_type -> device.v1.SaveModelMaterialResponse
-	251, // 322: device.v1.DeviceService.SetModelCover:output_type -> device.v1.SetModelCoverResponse
-	252, // 323: device.v1.DeviceService.ListDeletableMaterials:output_type -> device.v1.ListDeletableMaterialsResponse
-	253, // 324: device.v1.DeviceService.PreviewMaterialDeletion:output_type -> device.v1.PreviewMaterialDeletionResponse
-	254, // 325: device.v1.DeviceService.DeleteModelMaterial:output_type -> device.v1.DeleteModelMaterialResponse
-	255, // 326: device.v1.DeviceService.GetMaterialOperation:output_type -> device.v1.GetMaterialOperationResponse
-	213, // [213:327] is the sub-list for method output_type
-	99,  // [99:213] is the sub-list for method input_type
+	198, // 213: device.v1.DeviceService.ListMetricStandards:input_type -> device.v1.ListMetricStandardsRequest
+	199, // 214: device.v1.DeviceService.GetMetricStandard:input_type -> device.v1.GetMetricStandardRequest
+	200, // 215: device.v1.DeviceService.ListStandardEvents:input_type -> device.v1.ListStandardEventsRequest
+	201, // 216: device.v1.DeviceService.ListStandardReferences:input_type -> device.v1.ListStandardReferencesRequest
+	202, // 217: device.v1.DeviceService.PreviewStandardChange:input_type -> device.v1.PreviewStandardChangeRequest
+	203, // 218: device.v1.DeviceService.SaveMetricStandard:input_type -> device.v1.SaveMetricStandardRequest
+	204, // 219: device.v1.DeviceService.PreviewStandardDeletion:input_type -> device.v1.PreviewStandardDeletionRequest
+	205, // 220: device.v1.DeviceService.DeleteMetricStandard:input_type -> device.v1.DeleteMetricStandardRequest
+	206, // 221: device.v1.DeviceService.GetStandardOperation:input_type -> device.v1.GetStandardOperationRequest
+	207, // 222: device.v1.DeviceService.GetModelCapability:input_type -> device.v1.GetModelCapabilityRequest
+	208, // 223: device.v1.DeviceService.ListCapabilityStandards:input_type -> device.v1.ListCapabilityStandardsRequest
+	209, // 224: device.v1.DeviceService.PreviewCapabilityChange:input_type -> device.v1.PreviewCapabilityChangeRequest
+	210, // 225: device.v1.DeviceService.SaveModelCapability:input_type -> device.v1.SaveModelCapabilityRequest
+	211, // 226: device.v1.DeviceService.GetCapabilityOperation:input_type -> device.v1.GetCapabilityOperationRequest
+	212, // 227: device.v1.DeviceService.GetAcquisitionSummary:input_type -> device.v1.GetAcquisitionSummaryRequest
+	213, // 228: device.v1.DeviceService.ListAcquisitionChannels:input_type -> device.v1.ListAcquisitionChannelsRequest
+	214, // 229: device.v1.DeviceService.ListDeviceMetrics:input_type -> device.v1.ListDeviceMetricsRequest
+	215, // 230: device.v1.DeviceService.GetAcquisitionCapability:input_type -> device.v1.GetAcquisitionCapabilityRequest
+	216, // 231: device.v1.DeviceService.ListMetricChoices:input_type -> device.v1.ListMetricChoicesRequest
+	217, // 232: device.v1.DeviceService.PreviewChannelChange:input_type -> device.v1.PreviewChannelChangeRequest
+	218, // 233: device.v1.DeviceService.SaveChannelChange:input_type -> device.v1.SaveChannelChangeRequest
+	219, // 234: device.v1.DeviceService.PreviewMetricChange:input_type -> device.v1.PreviewMetricChangeRequest
+	220, // 235: device.v1.DeviceService.SaveMetricChange:input_type -> device.v1.SaveMetricChangeRequest
+	221, // 236: device.v1.DeviceService.PreviewChannelGeneration:input_type -> device.v1.PreviewChannelGenerationRequest
+	222, // 237: device.v1.DeviceService.GenerateChannels:input_type -> device.v1.GenerateChannelsRequest
+	223, // 238: device.v1.DeviceService.ListDeviceConnections:input_type -> device.v1.ListDeviceConnectionsRequest
+	224, // 239: device.v1.DeviceService.ListConnectionChoices:input_type -> device.v1.ListConnectionChoicesRequest
+	225, // 240: device.v1.DeviceService.PreviewConnectionChange:input_type -> device.v1.PreviewConnectionChangeRequest
+	226, // 241: device.v1.DeviceService.SaveConnectionChange:input_type -> device.v1.SaveConnectionChangeRequest
+	227, // 242: device.v1.DeviceService.ListAcquisitionHistory:input_type -> device.v1.ListAcquisitionHistoryRequest
+	228, // 243: device.v1.DeviceService.CheckAcquisition:input_type -> device.v1.CheckAcquisitionRequest
+	229, // 244: device.v1.DeviceService.ResolveCurrentMetric:input_type -> device.v1.ResolveCurrentMetricRequest
+	230, // 245: device.v1.DeviceService.ResolveHistoricalMetric:input_type -> device.v1.ResolveHistoricalMetricRequest
+	231, // 246: device.v1.DeviceService.GetAcquisitionOperation:input_type -> device.v1.GetAcquisitionOperationRequest
+	3,   // 247: device.v1.DeviceService.ListDevices:output_type -> device.v1.ListDevicesResponse
+	5,   // 248: device.v1.DeviceService.GetDevice:output_type -> device.v1.GetDeviceResponse
+	7,   // 249: device.v1.DeviceService.ListDeviceHistory:output_type -> device.v1.ListDeviceHistoryResponse
+	9,   // 250: device.v1.DeviceService.PreviewRegistration:output_type -> device.v1.PreviewRegistrationResponse
+	11,  // 251: device.v1.DeviceService.RegisterDevice:output_type -> device.v1.RegisterDeviceResponse
+	13,  // 252: device.v1.DeviceService.PreviewDeviceUpdate:output_type -> device.v1.PreviewDeviceUpdateResponse
+	15,  // 253: device.v1.DeviceService.UpdateDevice:output_type -> device.v1.UpdateDeviceResponse
+	17,  // 254: device.v1.DeviceService.PreviewEnable:output_type -> device.v1.PreviewEnableResponse
+	19,  // 255: device.v1.DeviceService.EnableDevices:output_type -> device.v1.EnableDevicesResponse
+	21,  // 256: device.v1.DeviceService.PreviewDisable:output_type -> device.v1.PreviewDisableResponse
+	23,  // 257: device.v1.DeviceService.DisableDevices:output_type -> device.v1.DisableDevicesResponse
+	25,  // 258: device.v1.DeviceService.PreviewRetire:output_type -> device.v1.PreviewRetireResponse
+	27,  // 259: device.v1.DeviceService.RetireDevices:output_type -> device.v1.RetireDevicesResponse
+	29,  // 260: device.v1.DeviceService.PreviewDelete:output_type -> device.v1.PreviewDeleteResponse
+	31,  // 261: device.v1.DeviceService.DeleteDevices:output_type -> device.v1.DeleteDevicesResponse
+	33,  // 262: device.v1.DeviceService.ListDeviceGroups:output_type -> device.v1.ListDeviceGroupsResponse
+	35,  // 263: device.v1.DeviceService.GetDeviceGroup:output_type -> device.v1.GetDeviceGroupResponse
+	37,  // 264: device.v1.DeviceService.CreateDeviceGroup:output_type -> device.v1.CreateDeviceGroupResponse
+	39,  // 265: device.v1.DeviceService.UpdateDeviceGroup:output_type -> device.v1.UpdateDeviceGroupResponse
+	41,  // 266: device.v1.DeviceService.PreviewGroupDeletion:output_type -> device.v1.PreviewGroupDeletionResponse
+	43,  // 267: device.v1.DeviceService.DeleteDeviceGroup:output_type -> device.v1.DeleteDeviceGroupResponse
+	45,  // 268: device.v1.DeviceService.ListMembershipOptions:output_type -> device.v1.ListMembershipOptionsResponse
+	47,  // 269: device.v1.DeviceService.PreviewMembership:output_type -> device.v1.PreviewMembershipResponse
+	49,  // 270: device.v1.DeviceService.ChangeMembership:output_type -> device.v1.ChangeMembershipResponse
+	51,  // 271: device.v1.DeviceService.ListVisibleDeviceGroups:output_type -> device.v1.ListVisibleDeviceGroupsResponse
+	53,  // 272: device.v1.DeviceService.GetImportTemplate:output_type -> device.v1.GetImportTemplateResponse
+	55,  // 273: device.v1.DeviceService.PreviewImport:output_type -> device.v1.PreviewImportResponse
+	57,  // 274: device.v1.DeviceService.ListImportRows:output_type -> device.v1.ListImportRowsResponse
+	59,  // 275: device.v1.DeviceService.ImportDevices:output_type -> device.v1.ImportDevicesResponse
+	61,  // 276: device.v1.DeviceService.GetImportResult:output_type -> device.v1.GetImportResultResponse
+	63,  // 277: device.v1.DeviceService.GetImportFailures:output_type -> device.v1.GetImportFailuresResponse
+	65,  // 278: device.v1.DeviceService.PreviewExport:output_type -> device.v1.PreviewExportResponse
+	67,  // 279: device.v1.DeviceService.StartExport:output_type -> device.v1.StartExportResponse
+	69,  // 280: device.v1.DeviceService.GetExportStatus:output_type -> device.v1.GetExportStatusResponse
+	71,  // 281: device.v1.DeviceService.DownloadExportPart:output_type -> device.v1.DownloadExportPartResponse
+	73,  // 282: device.v1.DeviceService.CancelExport:output_type -> device.v1.CancelExportResponse
+	75,  // 283: device.v1.DeviceService.GetMembershipResult:output_type -> device.v1.GetMembershipResultResponse
+	77,  // 284: device.v1.DeviceService.GetDeviceOperation:output_type -> device.v1.GetDeviceOperationResponse
+	79,  // 285: device.v1.DeviceService.GetGroupOperation:output_type -> device.v1.GetGroupOperationResponse
+	81,  // 286: device.v1.DeviceService.GetGroupCreation:output_type -> device.v1.GetGroupCreationResponse
+	232, // 287: device.v1.DeviceService.ListDeviceTypes:output_type -> device.v1.ListDeviceTypesResponse
+	233, // 288: device.v1.DeviceService.GetDeviceType:output_type -> device.v1.GetDeviceTypeResponse
+	234, // 289: device.v1.DeviceService.ListTypeEvents:output_type -> device.v1.ListTypeEventsResponse
+	235, // 290: device.v1.DeviceService.CreateDeviceType:output_type -> device.v1.CreateDeviceTypeResponse
+	236, // 291: device.v1.DeviceService.PreviewTypeUpdate:output_type -> device.v1.PreviewTypeUpdateResponse
+	237, // 292: device.v1.DeviceService.UpdateDeviceType:output_type -> device.v1.UpdateDeviceTypeResponse
+	238, // 293: device.v1.DeviceService.PreviewTypeMove:output_type -> device.v1.PreviewTypeMoveResponse
+	239, // 294: device.v1.DeviceService.MoveDeviceType:output_type -> device.v1.MoveDeviceTypeResponse
+	240, // 295: device.v1.DeviceService.PreviewTypeEnable:output_type -> device.v1.PreviewTypeEnableResponse
+	241, // 296: device.v1.DeviceService.EnableDeviceType:output_type -> device.v1.EnableDeviceTypeResponse
+	242, // 297: device.v1.DeviceService.PreviewTypeDisable:output_type -> device.v1.PreviewTypeDisableResponse
+	243, // 298: device.v1.DeviceService.DisableDeviceType:output_type -> device.v1.DisableDeviceTypeResponse
+	244, // 299: device.v1.DeviceService.PreviewTypeDeletion:output_type -> device.v1.PreviewTypeDeletionResponse
+	245, // 300: device.v1.DeviceService.DeleteDeviceType:output_type -> device.v1.DeleteDeviceTypeResponse
+	246, // 301: device.v1.DeviceService.BeginTypeSplit:output_type -> device.v1.BeginTypeSplitResponse
+	247, // 302: device.v1.DeviceService.PutTypeSplitPart:output_type -> device.v1.PutTypeSplitPartResponse
+	248, // 303: device.v1.DeviceService.PreviewTypeSplit:output_type -> device.v1.PreviewTypeSplitResponse
+	249, // 304: device.v1.DeviceService.SplitDeviceType:output_type -> device.v1.SplitDeviceTypeResponse
+	250, // 305: device.v1.DeviceService.GetTypeOperation:output_type -> device.v1.GetTypeOperationResponse
+	251, // 306: device.v1.DeviceService.ListDeviceModels:output_type -> device.v1.ListDeviceModelsResponse
+	252, // 307: device.v1.DeviceService.GetDeviceModel:output_type -> device.v1.GetDeviceModelResponse
+	253, // 308: device.v1.DeviceService.PreviewModelCreation:output_type -> device.v1.PreviewModelCreationResponse
+	254, // 309: device.v1.DeviceService.CreateDeviceModel:output_type -> device.v1.CreateDeviceModelResponse
+	255, // 310: device.v1.DeviceService.PreviewModelUpdate:output_type -> device.v1.PreviewModelUpdateResponse
+	256, // 311: device.v1.DeviceService.UpdateDeviceModel:output_type -> device.v1.UpdateDeviceModelResponse
+	257, // 312: device.v1.DeviceService.PreviewModelCorrection:output_type -> device.v1.PreviewModelCorrectionResponse
+	258, // 313: device.v1.DeviceService.CorrectModelIdentity:output_type -> device.v1.CorrectModelIdentityResponse
+	259, // 314: device.v1.DeviceService.PreviewModelEnable:output_type -> device.v1.PreviewModelEnableResponse
+	260, // 315: device.v1.DeviceService.EnableDeviceModels:output_type -> device.v1.EnableDeviceModelsResponse
+	261, // 316: device.v1.DeviceService.PreviewModelDisable:output_type -> device.v1.PreviewModelDisableResponse
+	262, // 317: device.v1.DeviceService.DisableDeviceModels:output_type -> device.v1.DisableDeviceModelsResponse
+	263, // 318: device.v1.DeviceService.PreviewModelDeletion:output_type -> device.v1.PreviewModelDeletionResponse
+	264, // 319: device.v1.DeviceService.DeleteDeviceModel:output_type -> device.v1.DeleteDeviceModelResponse
+	265, // 320: device.v1.DeviceService.PreviewModelClassification:output_type -> device.v1.PreviewModelClassificationResponse
+	266, // 321: device.v1.DeviceService.ClassifyDeviceModels:output_type -> device.v1.ClassifyDeviceModelsResponse
+	267, // 322: device.v1.DeviceService.ListModelEvents:output_type -> device.v1.ListModelEventsResponse
+	268, // 323: device.v1.DeviceService.GetModelOperation:output_type -> device.v1.GetModelOperationResponse
+	83,  // 324: device.v1.DeviceService.GetLinkedModel:output_type -> device.v1.GetLinkedModelResponse
+	86,  // 325: device.v1.DeviceService.ListVisibleCatalogFilters:output_type -> device.v1.ListVisibleCatalogFiltersResponse
+	88,  // 326: device.v1.DeviceService.ListRegistrationOptions:output_type -> device.v1.ListRegistrationOptionsResponse
+	90,  // 327: device.v1.DeviceService.ListDirectTypeOptions:output_type -> device.v1.ListDirectTypeOptionsResponse
+	92,  // 328: device.v1.DeviceService.ListModelBindingOptions:output_type -> device.v1.ListModelBindingOptionsResponse
+	94,  // 329: device.v1.DeviceService.ListModelReplacementOptions:output_type -> device.v1.ListModelReplacementOptionsResponse
+	96,  // 330: device.v1.DeviceService.ListBatchBindingOptions:output_type -> device.v1.ListBatchBindingOptionsResponse
+	98,  // 331: device.v1.DeviceService.PreviewModelBinding:output_type -> device.v1.PreviewModelBindingResponse
+	100, // 332: device.v1.DeviceService.BindDeviceModel:output_type -> device.v1.BindDeviceModelResponse
+	102, // 333: device.v1.DeviceService.PreviewModelReplacement:output_type -> device.v1.PreviewModelReplacementResponse
+	104, // 334: device.v1.DeviceService.ReplaceDeviceModel:output_type -> device.v1.ReplaceDeviceModelResponse
+	106, // 335: device.v1.DeviceService.PreviewModelDetachment:output_type -> device.v1.PreviewModelDetachmentResponse
+	108, // 336: device.v1.DeviceService.UnbindDeviceModel:output_type -> device.v1.UnbindDeviceModelResponse
+	110, // 337: device.v1.DeviceService.PreviewBatchModelBinding:output_type -> device.v1.PreviewBatchModelBindingResponse
+	113, // 338: device.v1.DeviceService.BatchBindDeviceModel:output_type -> device.v1.BatchBindDeviceModelResponse
+	115, // 339: device.v1.DeviceService.GetBindingResult:output_type -> device.v1.GetBindingResultResponse
+	269, // 340: device.v1.DeviceService.ListPreviewMaterials:output_type -> device.v1.ListPreviewMaterialsResponse
+	270, // 341: device.v1.DeviceService.ListDownloadMaterials:output_type -> device.v1.ListDownloadMaterialsResponse
+	271, // 342: device.v1.DeviceService.ListVersionedMaterials:output_type -> device.v1.ListVersionedMaterialsResponse
+	272, // 343: device.v1.DeviceService.ListMaterialVersions:output_type -> device.v1.ListMaterialVersionsResponse
+	273, // 344: device.v1.DeviceService.StartMaterialPreview:output_type -> device.v1.StartMaterialPreviewResponse
+	274, // 345: device.v1.DeviceService.ReadMaterialPreview:output_type -> device.v1.ReadMaterialPreviewResponse
+	275, // 346: device.v1.DeviceService.StartMaterialDownload:output_type -> device.v1.StartMaterialDownloadResponse
+	276, // 347: device.v1.DeviceService.ReadMaterialPart:output_type -> device.v1.ReadMaterialPartResponse
+	277, // 348: device.v1.DeviceService.ListManagedMaterials:output_type -> device.v1.ListManagedMaterialsResponse
+	278, // 349: device.v1.DeviceService.BeginMaterialUpload:output_type -> device.v1.BeginMaterialUploadResponse
+	279, // 350: device.v1.DeviceService.PutMaterialPart:output_type -> device.v1.PutMaterialPartResponse
+	280, // 351: device.v1.DeviceService.PrepareMaterialUpload:output_type -> device.v1.PrepareMaterialUploadResponse
+	281, // 352: device.v1.DeviceService.GetMaterialUpload:output_type -> device.v1.GetMaterialUploadResponse
+	282, // 353: device.v1.DeviceService.CancelMaterialUpload:output_type -> device.v1.CancelMaterialUploadResponse
+	283, // 354: device.v1.DeviceService.PreviewMaterialChange:output_type -> device.v1.PreviewMaterialChangeResponse
+	284, // 355: device.v1.DeviceService.SaveModelMaterial:output_type -> device.v1.SaveModelMaterialResponse
+	285, // 356: device.v1.DeviceService.SetModelCover:output_type -> device.v1.SetModelCoverResponse
+	286, // 357: device.v1.DeviceService.ListDeletableMaterials:output_type -> device.v1.ListDeletableMaterialsResponse
+	287, // 358: device.v1.DeviceService.PreviewMaterialDeletion:output_type -> device.v1.PreviewMaterialDeletionResponse
+	288, // 359: device.v1.DeviceService.DeleteModelMaterial:output_type -> device.v1.DeleteModelMaterialResponse
+	289, // 360: device.v1.DeviceService.GetMaterialOperation:output_type -> device.v1.GetMaterialOperationResponse
+	290, // 361: device.v1.DeviceService.ListMetricStandards:output_type -> device.v1.ListMetricStandardsResponse
+	291, // 362: device.v1.DeviceService.GetMetricStandard:output_type -> device.v1.GetMetricStandardResponse
+	292, // 363: device.v1.DeviceService.ListStandardEvents:output_type -> device.v1.ListStandardEventsResponse
+	293, // 364: device.v1.DeviceService.ListStandardReferences:output_type -> device.v1.ListStandardReferencesResponse
+	294, // 365: device.v1.DeviceService.PreviewStandardChange:output_type -> device.v1.PreviewStandardChangeResponse
+	295, // 366: device.v1.DeviceService.SaveMetricStandard:output_type -> device.v1.SaveMetricStandardResponse
+	296, // 367: device.v1.DeviceService.PreviewStandardDeletion:output_type -> device.v1.PreviewStandardDeletionResponse
+	297, // 368: device.v1.DeviceService.DeleteMetricStandard:output_type -> device.v1.DeleteMetricStandardResponse
+	298, // 369: device.v1.DeviceService.GetStandardOperation:output_type -> device.v1.GetStandardOperationResponse
+	299, // 370: device.v1.DeviceService.GetModelCapability:output_type -> device.v1.GetModelCapabilityResponse
+	300, // 371: device.v1.DeviceService.ListCapabilityStandards:output_type -> device.v1.ListCapabilityStandardsResponse
+	301, // 372: device.v1.DeviceService.PreviewCapabilityChange:output_type -> device.v1.PreviewCapabilityChangeResponse
+	302, // 373: device.v1.DeviceService.SaveModelCapability:output_type -> device.v1.SaveModelCapabilityResponse
+	303, // 374: device.v1.DeviceService.GetCapabilityOperation:output_type -> device.v1.GetCapabilityOperationResponse
+	304, // 375: device.v1.DeviceService.GetAcquisitionSummary:output_type -> device.v1.GetAcquisitionSummaryResponse
+	305, // 376: device.v1.DeviceService.ListAcquisitionChannels:output_type -> device.v1.ListAcquisitionChannelsResponse
+	306, // 377: device.v1.DeviceService.ListDeviceMetrics:output_type -> device.v1.ListDeviceMetricsResponse
+	307, // 378: device.v1.DeviceService.GetAcquisitionCapability:output_type -> device.v1.GetAcquisitionCapabilityResponse
+	308, // 379: device.v1.DeviceService.ListMetricChoices:output_type -> device.v1.ListMetricChoicesResponse
+	309, // 380: device.v1.DeviceService.PreviewChannelChange:output_type -> device.v1.PreviewChannelChangeResponse
+	310, // 381: device.v1.DeviceService.SaveChannelChange:output_type -> device.v1.SaveChannelChangeResponse
+	311, // 382: device.v1.DeviceService.PreviewMetricChange:output_type -> device.v1.PreviewMetricChangeResponse
+	312, // 383: device.v1.DeviceService.SaveMetricChange:output_type -> device.v1.SaveMetricChangeResponse
+	313, // 384: device.v1.DeviceService.PreviewChannelGeneration:output_type -> device.v1.PreviewChannelGenerationResponse
+	314, // 385: device.v1.DeviceService.GenerateChannels:output_type -> device.v1.GenerateChannelsResponse
+	315, // 386: device.v1.DeviceService.ListDeviceConnections:output_type -> device.v1.ListDeviceConnectionsResponse
+	316, // 387: device.v1.DeviceService.ListConnectionChoices:output_type -> device.v1.ListConnectionChoicesResponse
+	317, // 388: device.v1.DeviceService.PreviewConnectionChange:output_type -> device.v1.PreviewConnectionChangeResponse
+	318, // 389: device.v1.DeviceService.SaveConnectionChange:output_type -> device.v1.SaveConnectionChangeResponse
+	319, // 390: device.v1.DeviceService.ListAcquisitionHistory:output_type -> device.v1.ListAcquisitionHistoryResponse
+	320, // 391: device.v1.DeviceService.CheckAcquisition:output_type -> device.v1.CheckAcquisitionResponse
+	321, // 392: device.v1.DeviceService.ResolveCurrentMetric:output_type -> device.v1.ResolveCurrentMetricResponse
+	322, // 393: device.v1.DeviceService.ResolveHistoricalMetric:output_type -> device.v1.ResolveHistoricalMetricResponse
+	323, // 394: device.v1.DeviceService.GetAcquisitionOperation:output_type -> device.v1.GetAcquisitionOperationResponse
+	247, // [247:395] is the sub-list for method output_type
+	99,  // [99:247] is the sub-list for method input_type
 	99,  // [99:99] is the sub-list for extension type_name
 	99,  // [99:99] is the sub-list for extension extendee
 	0,   // [0:99] is the sub-list for field type_name
@@ -8088,6 +8258,7 @@ func file_device_v1_device_proto_init() {
 		return
 	}
 	file_device_v1_shared_proto_init()
+	file_device_v1_acquisition_proto_init()
 	file_device_v1_catalog_proto_init()
 	file_device_v1_material_proto_init()
 	file_device_v1_device_proto_msgTypes[0].OneofWrappers = []any{}

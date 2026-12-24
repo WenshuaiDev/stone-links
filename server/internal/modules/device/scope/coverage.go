@@ -2,6 +2,7 @@ package scope
 
 import (
 	"context"
+	"math/big"
 	"slices"
 
 	a "stone-links/server/internal/access"
@@ -85,7 +86,9 @@ func (provider) CompareCoverage(ctx context.Context, v in.View, before, after in
 		return compare(ctx, db, before, after, "device_groups")
 	case a.MaterialPreview, a.MaterialDownload, a.MaterialHistory:
 		return materialCoverage(ctx, db, before, after)
-	case a.DeviceRead, a.DeviceUpdate, a.DeviceEnable, a.DeviceDisable, a.DeviceRetire, a.DeviceDelete, a.DeviceHistory, a.DeviceExport, a.BindModel, a.ReplaceModel, a.UnbindModel, a.BatchBindModel:
+	case a.ConnectionManage:
+		return connectionCoverage(ctx, db, before, after)
+	case a.AcquisitionRead, a.AcquisitionHistory, a.ChannelManage, a.MetricManage, a.ConnectionRead, a.DeviceRead, a.DeviceUpdate, a.DeviceEnable, a.DeviceDisable, a.DeviceRetire, a.DeviceDelete, a.DeviceHistory, a.DeviceExport, a.BindModel, a.ReplaceModel, a.UnbindModel, a.BatchBindModel:
 		return compare(ctx, db, before, after, "devices")
 	default:
 		return in.Coverage{Uncertain: true}, nil
@@ -216,6 +219,145 @@ func materialCoverage(ctx context.Context, db reader, before, after in.Plan) (in
 		out.Retained = out.Retained || result.Retained
 		out.SourcesReduced = out.SourcesReduced || result.SourcesReduced
 		out.SourcesAdded = out.SourcesAdded || result.SourcesAdded
+	}
+	return out, nil
+}
+
+// A grant can keep the recorder and the installed sensor while losing just
+// one possible new sensor. Compare sources for the surviving choices as well
+// as the union of choices, without constructing every possible triple.
+type endpointSources map[string]*big.Int
+
+func (before endpointSources) reduced(after endpointSources, retained *big.Int) bool {
+	var lost big.Int
+	for grant, peers := range before {
+		lost.And(peers, retained)
+		if next := after[grant]; next != nil {
+			lost.AndNot(&lost, next)
+		}
+		if lost.Sign() != 0 {
+			return true
+		}
+	}
+	return false
+}
+
+// A grant contributes a set of possible endpoints. For one empty position
+// we union only sets containing the recorder. For a replacement each such
+// set must also contain the stored peer. This avoids a products-of-devices
+// query and detects loss of a three-party grant even if the per-device
+// union has not changed.
+func connectionCoverage(ctx context.Context, db reader, before, after in.Plan) (in.Coverage, error) {
+	var out in.Coverage
+	rows, err := db.QueryContext(ctx, `SELECT d.id,d.created_by,coalesce(string_agg(m.group_id::text,','),'')
+		FROM devices d LEFT JOIN device_group_members m ON m.device_id=d.id
+		WHERE d.status<>'RETIRED' AND d.deleted_at IS NULL GROUP BY d.id`)
+	if err != nil {
+		return out, unavailable()
+	}
+	defer rows.Close()
+	positions := map[string]int{}
+	old, next := endpointSources{}, endpointSources{}
+	add := func(p in.Plan, r endpointSources, t target, index int) {
+		for _, b := range p.Branches {
+			one := p
+			one.Branches = []in.Branch{b}
+			if !onItem(one, t) {
+				continue
+			}
+			if r[b.GrantID] == nil {
+				r[b.GrantID] = new(big.Int)
+			}
+			r[b.GrantID].SetBit(r[b.GrantID], index, 1)
+		}
+	}
+	for rows.Next() {
+		var item target
+		var groups string
+		if err = rows.Scan(&item.id, &item.creator, &groups); err != nil {
+			return out, unavailable()
+		}
+		item.members = groupIDs(groups)
+		index := len(positions)
+		positions[item.id] = index
+		add(before, old, item, index)
+		add(after, next, item, index)
+	}
+	if rows.Err() != nil {
+		return out, unavailable()
+	}
+	rows, err = db.QueryContext(ctx, `SELECT DISTINCT c.device_id,coalesce(w.peer_id::text,'')
+		FROM device_channels c LEFT JOIN device_connections w ON w.channel_id=c.id AND w.valid_to IS NULL
+		WHERE c.deleted_at IS NULL AND c.purpose IN ('EXTERNAL','BUILTIN')`)
+	if err != nil {
+		return out, unavailable()
+	}
+	defer rows.Close()
+	candidates := func(r endpointSources, host, peer int) (*big.Int, endpointSources) {
+		mask, grants := new(big.Int), endpointSources{}
+		for grant, branch := range r {
+			if branch.Bit(host) == 0 || peer >= 0 && branch.Bit(peer) == 0 {
+				continue
+			}
+			grants[grant] = branch
+			mask.Or(mask, branch)
+		}
+		mask.SetBit(mask, host, 0)
+		if peer >= 0 {
+			mask.SetBit(mask, peer, 0)
+		}
+		return mask, grants
+	}
+	lostReplacement, gainedReplacement := false, false
+	for rows.Next() {
+		var recorder, sensor string
+		if err = rows.Scan(&recorder, &sensor); err != nil {
+			return out, unavailable()
+		}
+		host, found := positions[recorder]
+		if !found {
+			continue
+		}
+		peer := -1
+		if sensor != "" {
+			peer, found = positions[sensor]
+			if !found {
+				return out, unavailable()
+			}
+		}
+		left, original := candidates(old, host, peer)
+		right, updated := candidates(next, host, peer)
+		lost, gained := new(big.Int).AndNot(left, right).Sign() != 0, new(big.Int).AndNot(right, left).Sign() != 0
+		retained := new(big.Int).And(left, right)
+		common := retained.Sign() != 0
+		if common {
+			out.SourcesReduced = out.SourcesReduced || original.reduced(updated, retained)
+			out.SourcesAdded = out.SourcesAdded || updated.reduced(original, retained)
+		}
+		if peer >= 0 {
+			lostReplacement = lostReplacement || lost
+			gainedReplacement = gainedReplacement || gained
+			// The right to disconnect the existing pair is independent of
+			// the existence of any new candidate.
+			n, m := len(original), len(updated)
+			lost = lost || n > 0 && m == 0
+			gained = gained || n == 0 && m > 0
+			common = common || n > 0 && m > 0
+			out.SourcesReduced = out.SourcesReduced || m > 0 && m < n
+			out.SourcesAdded = out.SourcesAdded || n > 0 && m > n
+		}
+		out.Removed = out.Removed || lost
+		out.Added = out.Added || gained
+		out.Retained = out.Retained || common
+	}
+	if rows.Err() != nil {
+		return out, unavailable()
+	}
+	if lostReplacement {
+		out.Notice = "失去部分更换组合，仍可分别访问设备不代表可以更换。"
+	}
+	if gainedReplacement {
+		out.Notice += "新增由同一授权覆盖采集仪和两端设备的更换组合。"
 	}
 	return out, nil
 }

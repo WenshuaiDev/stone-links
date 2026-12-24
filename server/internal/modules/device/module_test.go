@@ -20,7 +20,7 @@ func TestDeviceRPCs(t *testing.T) {
 	if _, err := access.Freeze([]access.Module{m.Manifest.Definition}); err != nil {
 		t.Fatal(err)
 	}
-	if len(m.Handlers) != 114 || len(m.Manifest.Definition.Permissions) != 41 || len(m.Manifest.Definition.Scopes) != 10 {
+	if len(m.Handlers) != 148 || len(m.Manifest.Definition.Permissions) != 51 || len(m.Manifest.Definition.Scopes) != 10 {
 		t.Fatal("incomplete catalog")
 	}
 	cases := []struct {
@@ -142,10 +142,46 @@ func TestDeviceRPCs(t *testing.T) {
 		{"PreviewMaterialDeletion", "POST", "/api/device/v1/materials/delete-preview", "device.material.delete", app.Read, 16},
 		{"DeleteModelMaterial", "POST", "/api/device/v1/materials/delete", "device.material.delete", app.Write, 16},
 		{"GetMaterialOperation", "GET", "/api/device/v1/materials/operation", "device.model.read", app.Read, 16},
+		{"ListMetricStandards", "POST", "/api/device/v1/standards/list", "device.standard.read", app.Read, 16},
+		{"GetMetricStandard", "GET", "/api/device/v1/standards/detail", "device.standard.read", app.Read, 16},
+		{"ListStandardEvents", "POST", "/api/device/v1/standards/history", "device.standard.read", app.Read, 16},
+		{"ListStandardReferences", "POST", "/api/device/v1/standards/references", "device.standard.read", app.Read, 16},
+		{"PreviewStandardChange", "POST", "/api/device/v1/standards/change-preview", "device.standard.manage", app.Read, 16},
+		{"SaveMetricStandard", "POST", "/api/device/v1/standards/change", "device.standard.manage", app.Write, 16},
+		{"PreviewStandardDeletion", "POST", "/api/device/v1/standards/delete-preview", "device.standard.delete", app.Read, 16},
+		{"DeleteMetricStandard", "POST", "/api/device/v1/standards/delete", "device.standard.delete", app.Write, 16},
+		{"GetStandardOperation", "GET", "/api/device/v1/standards/operation", "device.standard.read", app.Read, 16},
+		{"GetModelCapability", "GET", "/api/device/v1/capabilities/detail", "device.model.read", app.Read, 16},
+		{"ListCapabilityStandards", "POST", "/api/device/v1/capabilities/choices", "device.model.manage_capability", app.Read, 16},
+		{"PreviewCapabilityChange", "POST", "/api/device/v1/capabilities/change-preview", "device.model.manage_capability", app.Read, 256},
+		{"SaveModelCapability", "POST", "/api/device/v1/capabilities/change", "device.model.manage_capability", app.Write, 16},
+		{"GetCapabilityOperation", "GET", "/api/device/v1/capabilities/operation", "device.model.read", app.Read, 16},
+		{"GetAcquisitionSummary", "GET", "/api/device/v1/acquisition/summary", "device.item.read_acquisition", app.Read, 16},
+		{"ListAcquisitionChannels", "POST", "/api/device/v1/acquisition/channels", "device.item.read_acquisition", app.Read, 16},
+		{"ListDeviceMetrics", "POST", "/api/device/v1/acquisition/metrics", "device.item.read_acquisition", app.Read, 16},
+		{"GetAcquisitionCapability", "GET", "/api/device/v1/acquisition/capability", "device.item.read_acquisition", app.Read, 16},
+		{"ListMetricChoices", "POST", "/api/device/v1/acquisition/choices", "device.item.manage_metric", app.Read, 16},
+		{"PreviewChannelChange", "POST", "/api/device/v1/acquisition/channel-preview", "device.item.manage_channel", app.Read, 256},
+		{"SaveChannelChange", "POST", "/api/device/v1/acquisition/channel", "device.item.manage_channel", app.Write, 16},
+		{"PreviewMetricChange", "POST", "/api/device/v1/acquisition/metric-preview", "device.item.manage_metric", app.Read, 256},
+		{"SaveMetricChange", "POST", "/api/device/v1/acquisition/metric", "device.item.manage_metric", app.Write, 16},
+		{"PreviewChannelGeneration", "POST", "/api/device/v1/acquisition/generate-preview", "device.item.manage_channel", app.Read, 256},
+		{"GenerateChannels", "POST", "/api/device/v1/acquisition/generate", "device.item.manage_channel", app.Write, 16},
+		{"ListDeviceConnections", "POST", "/api/device/v1/connections/list", "device.item.read_connection", app.Read, 16},
+		{"ListConnectionChoices", "POST", "/api/device/v1/connections/choices", "device.item.manage_connection", app.Read, 16},
+		{"PreviewConnectionChange", "POST", "/api/device/v1/connections/change-preview", "device.item.manage_connection", app.Read, 256},
+		{"SaveConnectionChange", "POST", "/api/device/v1/connections/change", "device.item.manage_connection", app.Write, 16},
+		{"ListAcquisitionHistory", "POST", "/api/device/v1/acquisition/history", "device.item.acquisition_history", app.Read, 16},
+		{"CheckAcquisition", "POST", "/api/device/v1/acquisition/check", "device.item.read_acquisition", app.Read, 16},
+		{"ResolveCurrentMetric", "POST", "/api/device/v1/acquisition/resolve", "device.item.read_acquisition", app.Read, 16},
+		{"ResolveHistoricalMetric", "POST", "/api/device/v1/acquisition/resolve-at", "device.item.acquisition_history", app.Read, 16},
+		{"GetAcquisitionOperation", "GET", "/api/device/v1/acquisition/operation", "device.item.read_acquisition", app.Read, 16},
 	}
 	for i, c := range cases {
 		id := fmt.Sprintf("D%02d", i+1)
-		if i >= 40 {
+		if i >= 114 {
+			id = fmt.Sprintf("X%02d", i-113)
+		} else if i >= 40 {
 			id = fmt.Sprintf("N%02d", i-39)
 		}
 		t.Run(id+"_"+c.name, func(t *testing.T) {

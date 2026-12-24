@@ -162,7 +162,7 @@ func (s *Service) previewBatch(t transaction, r batchPreviewRequest) (*pb.BatchP
 	if err != nil {
 		return nil, err
 	}
-	out := &pb.BatchPreview{BatchId: b.ID, Counts: &pb.Counts{Total: int32(len(ids))}, Warnings: []string{"影响所有关联设备，数量仅显示你有权查看的部分。每个型号独立办理。"}}
+	out := &pb.BatchPreview{BatchId: b.ID, Counts: &pb.Counts{Total: int32(len(ids))}, Warnings: []string{"影响所有关联设备，数量仅显示你有权查看的部分。每个型号独立办理。请核对能力差异，现有采集配置保持不变。"}}
 	for i, target := range targets {
 		line := &pb.ItemResult{ItemId: uuid.NewString(), Position: int32(i + 1), ModelId: &target.ModelId}
 		current := byID[target.ModelId]

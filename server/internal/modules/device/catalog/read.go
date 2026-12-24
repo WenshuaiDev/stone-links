@@ -279,7 +279,8 @@ func (s *Service) GetDeviceType(ctx context.Context, v in.View, p in.Plan, msg p
 const modelColumns = `m.id,m.code,m.name,coalesce(m.manufacturer,''),coalesce(m.vendor_model,''),coalesce(m.hardware_version,''),
  m.type_id,to_json(m.path_ids),to_json(m.path_names),m.status,m.available,m.blocked_by,m.version,m.catalog_stamp,
  f.first_used_at,coalesce(m.description,''),coalesce(m.specification,''),a.cover_asset_id,coalesce(a.version,1),
- coalesce(to_json(a.categories),'[]'),m.updated_at`
+ coalesce(to_json(a.categories),'[]'),m.updated_at,
+ EXISTS(SELECT FROM device_capabilities cap WHERE cap.model_id=m.id AND cap.is_current AND NOT cap.cleared)`
 const modelSource = ` FROM device_model_view m
  LEFT JOIN device_model_first_use f ON f.model_id=m.id
  LEFT JOIN device_material_summary a ON a.model_id=m.id`
@@ -330,8 +331,9 @@ func (t transaction) scanModel(r scanner) (*pb.DeviceModel, error) {
 	var updated time.Time
 	var first *time.Time
 	var status, description, spec string
+	var hasCapability bool
 	err := r.Scan(&x.ModelId, &x.Code, &x.Name, &x.Manufacturer, &x.VendorModel, &x.HardwareVersion,
-		&x.TypeId, &ids, &names, &status, &x.Available, &x.BlockedBy, &x.Version, &x.CatalogStamp, &first, &description, &spec, &x.CoverAssetId, &x.MaterialVersion, &cats, &updated)
+		&x.TypeId, &ids, &names, &status, &x.Available, &x.BlockedBy, &x.Version, &x.CatalogStamp, &first, &description, &spec, &x.CoverAssetId, &x.MaterialVersion, &cats, &updated, &hasCapability)
 	if errors.Is(err, sql.ErrNoRows) {
 		return nil, missing()
 	}
@@ -363,11 +365,11 @@ func (t transaction) scanModel(r scanner) (*pb.DeviceModel, error) {
 		return nil, err
 	}
 	x.Completeness = completeness(x, material)
-	for _, code := range []string{a.ModelUpdate, a.ModelCorrect, a.ModelEnable, a.ModelDisable, a.ModelDelete, a.ModelClassify, a.ModelHistory, a.MaterialManage, a.MaterialDelete} {
+	for _, code := range []string{a.ModelUpdate, a.ModelCorrect, a.ModelEnable, a.ModelDisable, a.ModelDelete, a.ModelClassify, a.ModelHistory, a.MaterialManage, a.MaterialDelete, a.CapabilityManage} {
 		if !t.has(code) {
 			continue
 		}
-		if code == a.ModelEnable && status == "ENABLED" || code == a.ModelDisable && status != "ENABLED" || code == a.ModelDelete && x.CodeLocked {
+		if code == a.ModelEnable && status == "ENABLED" || code == a.ModelDisable && status != "ENABLED" || code == a.ModelDelete && (x.CodeLocked || hasCapability) {
 			continue
 		}
 		x.AllowedActions = append(x.AllowedActions, code)

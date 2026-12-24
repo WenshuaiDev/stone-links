@@ -5,7 +5,7 @@ import re
 ASSEMBLY = {"server/internal/assembly/assembly.go", "web/src/main.tsx"}
 DEVICE = ("api/device/v1", "web/src/features/catalog", "web/src/features/material", "server/gen/device", "server/internal/access/permissions_device.go",
           "server/internal/modules/device", "server/tests/integration/device_policy_test.go",
-          "server/tests/integration/device_core_test.go", "web/src/gen/device", "web/src/features/device",
+          "server/tests/integration/device_core_test.go", "server/tests/integration/device_acquisition_test.go", "web/src/gen/device", "web/src/features/device",
           "web/tests/device", "tests/contract/device")
 
 
@@ -29,7 +29,7 @@ def descriptors(graph):
             if dep not in graph or dep.split("/")[0] not in {"common", key.split("/")[0]}:
                 raise ValueError(f"unexpected dependency {key} -> {dep}")
     identity = {"audit", "auth", "authorization", "grant", "permission", "role", "scope", "user"}
-    required = {"common/v1/error.proto", "device/v1/device.proto", "device/v1/shared.proto", "device/v1/material.proto", "device/v1/catalog.proto"}
+    required = {"common/v1/error.proto", "device/v1/device.proto", "device/v1/shared.proto", "device/v1/material.proto", "device/v1/catalog.proto", "device/v1/acquisition.proto"}
     required.update(f"identity/v1/{name}.proto" for name in identity)
     if set(graph) != required:
         raise ValueError(f"unexpected descriptor changes {sorted(set(graph) ^ required)}")
@@ -110,6 +110,7 @@ def verify(root, files, compare):
         r'\bimport\s+(?:(?:public|weak)\s+)?"([^"]+)"', path.read_text()
     ) for path in (root / "api").rglob("*.proto")}
     descriptors(graph)
+    reject_if_accepted(descriptors, {k:v for k,v in graph.items() if k != "device/v1/acquisition.proto"})
     for key in ("identity/v1/auth.proto", "common/v1/error.proto"):
         for dep in ("extension/v1/private.proto", "device/v1/device.proto"):
             reject_if_accepted(descriptors, {**graph, key: [*graph[key], dep]})

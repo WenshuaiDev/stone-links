@@ -1,0 +1,760 @@
+syntax = "proto3";
+
+package device.v1;
+
+import "device/v1/shared.proto";
+import "google/protobuf/timestamp.proto";
+
+option go_package = "stone-links/server/gen/device/v1;devicev1";
+
+//  Standards and structured model capabilities
+enum StandardField {
+  STANDARD_FIELD_UNSPECIFIED = 0;
+  STANDARD_FIELD_CODE = 1;
+  STANDARD_FIELD_NAME = 2;
+  STANDARD_FIELD_VALUE_TYPE = 3;
+  STANDARD_FIELD_NATURES = 4;
+  STANDARD_FIELD_QUANTITY = 5;
+  STANDARD_FIELD_UNIT = 6;
+  STANDARD_FIELD_DESCRIPTION = 7;
+}
+enum ChannelField {
+  CHANNEL_FIELD_UNSPECIFIED = 0;
+  CHANNEL_FIELD_NAME = 1;
+  CHANNEL_FIELD_POSITION = 2;
+  CHANNEL_FIELD_REMARK = 3;
+  CHANNEL_FIELD_PARAMETERS = 4;
+  CHANNEL_FIELD_MODE = 5;
+}
+enum MetricField {
+  METRIC_FIELD_UNSPECIFIED = 0;
+  METRIC_FIELD_NAME = 1;
+  METRIC_FIELD_LOWER = 2;
+  METRIC_FIELD_UPPER = 3;
+  METRIC_FIELD_REMARK = 4;
+}
+message StandardDraft {
+  optional string code = 1;
+  optional string name = 2;
+  optional string value_type = 3;
+  repeated string natures = 4;
+  optional string quantity = 5;
+  optional string unit = 6;
+  optional string description = 7;
+  optional bool clear_description = 8;
+  optional bool clear_unit = 9;
+}
+message MetricStandard {
+  string standard_id = 1;
+  string code = 2;
+  string name = 3;
+  string value_type = 4;
+  repeated string natures = 5;
+  string quantity = 6;
+  string unit = 7;
+  string description = 8;
+  bool enabled = 9;
+  bool locked = 10;
+  int64 version = 11;
+  repeated string allowed_actions = 12;
+}
+message StandardTarget {
+  string standard_id = 1;
+  int64 expected_version = 2;
+}
+message StandardReference {
+  optional ModelSummary model = 1;
+  optional DeviceLabel device = 2;
+  optional DeviceMetric metric = 3;
+  optional int64 revision = 4;
+}
+message StandardReferences {
+  repeated StandardReference items = 1;
+  optional int64 model_count = 2;
+  optional int64 device_count = 3;
+  optional int64 metric_count = 4;
+}
+message CapabilityMetric {
+  string standard_id = 1;
+  optional string metric_key = 2;
+  optional string name = 3;
+  string nature = 4;
+  optional string purpose = 5;
+  optional bool selected = 6;
+  optional int64 standard_version = 7;
+}
+message ParameterDefinition {
+  string key = 1;
+  string name = 2;
+  string kind = 3;
+  optional string unit = 4;
+  optional bool required = 5;
+  optional string lower = 6;
+  optional string upper = 7;
+  repeated string options = 8;
+  optional string default_value = 9;
+}
+message ParameterSetting {
+  string key = 1;
+  string value = 2;
+}
+message AcquisitionMode {
+  string key = 1;
+  string name = 2;
+  optional string signal = 3;
+  optional bool complete = 4;
+  repeated CapabilityMetric metrics = 5;
+  repeated ParameterDefinition parameters = 6;
+}
+message ChannelGroup {
+  string key = 1;
+  string name = 2;
+  string kind = 3;
+  string purpose = 4;
+  string prefix = 5;
+  int32 start = 6;
+  int32 width = 7;
+  int32 count = 8;
+  string default_mode = 9;
+  repeated AcquisitionMode modes = 10;
+  optional string parent_code = 11;
+  optional string discriminator_prefix = 12;
+}
+message WiringScheme {
+  string key = 1;
+  string name = 2;
+  repeated ChannelGroup groups = 3;
+}
+message SensorMeasurement {
+  string object = 1;
+  optional string principle = 2;
+  string signal = 3;
+  optional string auxiliary_signal = 4;
+  optional string reference_range = 5;
+  repeated string modes = 6;
+  optional string standard_id = 7;
+  optional int64 standard_version = 8;
+}
+message CapabilityDraft {
+  repeated WiringScheme schemes = 1;
+  repeated CapabilityMetric local_metrics = 2;
+  repeated SensorMeasurement measurements = 3;
+}
+message ModelCapability {
+  string model_id = 1;
+  int64 revision = 2;
+  CapabilityDraft draft = 3;
+  bool cleared = 4;
+  repeated MetricStandard standards = 5;
+  repeated string allowed_actions = 6;
+  repeated Difference differences = 7;
+  optional int64 affected_devices = 8;
+  bool usable = 9;
+  optional ModelTarget target = 10;
+}
+//  Device configuration
+message AcquisitionTarget {
+  Target device = 1;
+  optional int64 config_revision = 2;
+  optional int64 wiring_revision = 3;
+}
+message AcquisitionSource {
+  optional string model_id = 1;
+  optional int64 revision = 2;
+  optional string scheme_key = 3;
+  optional string group_key = 4;
+  optional string mode_key = 5;
+  bool manual = 6;
+}
+message ChannelDraft {
+  optional string code = 1;
+  optional string name = 2;
+  optional string kind = 3;
+  optional string purpose = 4;
+  optional string parent_id = 5;
+  optional string discriminator = 6;
+  optional string position = 7;
+  optional string remark = 8;
+  repeated AcquisitionMode modes = 9;
+  optional string mode = 10;
+  repeated ParameterSetting parameters = 11;
+  optional bool enabled = 12;
+  optional bool clear_position = 13;
+  optional bool clear_remark = 14;
+}
+message ChannelTarget {
+  string channel_id = 1;
+  int64 expected_version = 2;
+}
+message MetricDraft {
+  optional string standard_id = 1;
+  optional string metric_key = 2;
+  optional string name = 3;
+  optional string nature = 4;
+  optional string purpose = 5;
+  optional string lower = 6;
+  optional string upper = 7;
+  optional string remark = 8;
+  optional bool enabled = 9;
+  optional bool clear_lower = 10;
+  optional bool clear_upper = 11;
+  optional bool clear_remark = 12;
+}
+message MetricTarget {
+  string metric_id = 1;
+  int64 expected_version = 2;
+}
+message MetricChange {
+  int32 row_number = 1;
+  string action = 2;
+  optional ChannelTarget channel = 3;
+  optional MetricTarget metric = 4;
+  optional MetricDraft draft = 5;
+  repeated MetricField changed_fields = 6;
+  optional bool manual_difference = 7;
+}
+message GenerationRow {
+  int32 row_number = 1;
+  ChannelDraft channel = 2;
+  repeated MetricDraft metrics = 3;
+  optional string group_key = 4;
+}
+message AcquisitionChannel {
+  string channel_id = 1;
+  string device_id = 2;
+  int64 version = 3;
+  google.protobuf.Timestamp valid_from = 4;
+  optional google.protobuf.Timestamp valid_to = 5;
+  ChannelDraft configuration = 6;
+  AcquisitionSource source = 7;
+  repeated DeviceMetric metrics = 8;
+  optional DeviceConnection connection = 9;
+  string connection_state = 10;
+  repeated string issues = 11;
+  repeated string allowed_actions = 12;
+  optional string difference = 13;
+}
+message DeviceMetric {
+  string metric_id = 1;
+  string device_id = 2;
+  optional string channel_id = 3;
+  int64 version = 4;
+  google.protobuf.Timestamp valid_from = 5;
+  optional google.protobuf.Timestamp valid_to = 6;
+  MetricDraft definition = 7;
+  MetricStandard standard = 8;
+  AcquisitionSource source = 9;
+  repeated string allowed_actions = 10;
+  optional string difference = 11;
+}
+message ConnectionChange {
+  int32 row_number = 1;
+  optional ChannelTarget channel = 2;
+  optional string channel_code = 3;
+  optional string connection_id = 4;
+  optional int64 expected_version = 5;
+  optional Target peer = 6;
+  optional string peer_code = 7;
+  optional string purpose = 8;
+  google.protobuf.Timestamp valid_from = 9;
+}
+message ConnectionFact {
+  optional Actor actor = 1;
+  string operation_id = 2;
+  string request_id = 3;
+  google.protobuf.Timestamp recorded_at = 4;
+  string reason = 5;
+  DeviceLabel device = 6;
+  DeviceLabel peer = 7;
+  string channel_code = 8;
+}
+message DeviceConnection {
+  string connection_id = 1;
+  string device_id = 2;
+  string channel_id = 3;
+  string peer_id = 4;
+  string purpose = 5;
+  int64 version = 6;
+  google.protobuf.Timestamp valid_from = 7;
+  optional google.protobuf.Timestamp valid_to = 8;
+  ConnectionFact start = 9;
+  optional ConnectionFact end = 10;
+  repeated ConnectionSegment segments = 11;
+  repeated string allowed_actions = 12;
+  optional DeviceStatus peer_status = 13;
+}
+message ConnectionSegment {
+  google.protobuf.Timestamp valid_from = 1;
+  optional google.protobuf.Timestamp valid_to = 2;
+  string channel_name = 3;
+  string mode = 4;
+  repeated DeviceMetric metrics = 5;
+  bool enabled = 6;
+}
+message ConnectionChoice {
+  DeviceLabel device = 1;
+  DeviceStatus status = 2;
+  optional ModelSummary model = 3;
+  repeated string usages = 4;
+}
+message AcquisitionSummary {
+  AcquisitionTarget target = 1;
+  int32 physical_count = 2;
+  int32 logical_count = 3;
+  int32 enabled_count = 4;
+  int32 channel_metrics = 5;
+  int32 local_metrics = 6;
+  int32 total_metrics = 7;
+  optional int32 visible_connections = 8;
+  bool restricted = 9;
+  string state = 10;
+  repeated string allowed_actions = 11;
+  optional google.protobuf.Timestamp updated_at = 12;
+}
+message AcquisitionIssue {
+  optional string channel_id = 1;
+  optional string metric_id = 2;
+  string code = 3;
+  string message = 4;
+  string severity = 5;
+  optional string action = 6;
+}
+message MetricResolution {
+  google.protobuf.Timestamp at = 1;
+  string device_id = 2;
+  optional AcquisitionChannel channel = 3;
+  optional DeviceMetric metric = 4;
+  string metric_state = 5;
+  string connection_state = 6;
+  optional DeviceConnection connection = 7;
+  string device_state = 8;
+  string peer_state = 9;
+  repeated string reasons = 10;
+  optional bool ready = 11;
+}
+//  A preview has no durable identifiers for new objects
+message AcquisitionRow {
+  int32 row_number = 1;
+  string result = 2;
+  string action = 3;
+  optional string field = 4;
+  optional string message = 5;
+  repeated string warnings = 6;
+  repeated Difference changes = 7;
+  optional MetricStandard standard = 8;
+  optional AcquisitionChannel channel = 9;
+  repeated DeviceMetric metrics = 10;
+  optional DeviceConnection connection = 11;
+  optional DeviceConnection previous_connection = 12;
+  optional google.protobuf.Timestamp valid_from = 13;
+  optional ModelCapability capability = 14;
+  optional AcquisitionChannel previous_channel = 15;
+  repeated DeviceMetric previous_metrics = 16;
+  optional MetricStandard previous_standard = 17;
+  optional ModelCapability previous_capability = 18;
+  optional ChannelDraft channel_draft = 19;
+  repeated MetricDraft metric_drafts = 20;
+  optional StandardDraft standard_draft = 21;
+  optional DeviceLabel peer = 22;
+  optional string channel_code = 23;
+  optional string purpose = 24;
+}
+message AcquisitionPreview {
+  optional string preview_token = 1;
+  optional google.protobuf.Timestamp expires_at = 2;
+  repeated AcquisitionRow rows = 3;
+  repeated string confirmations = 4;
+  int32 channels = 5;
+  int32 channel_metrics = 6;
+  int32 local_metrics = 7;
+  int32 skipped = 8;
+  optional StandardReferences references = 9;
+  repeated MetricStandard similar = 10;
+}
+message AcquisitionEvent {
+  string event_id = 1;
+  string operation_id = 2;
+  string request_id = 3;
+  optional Actor actor = 4;
+  google.protobuf.Timestamp recorded_at = 5;
+  string action = 6;
+  int64 version = 7;
+  optional string reason = 8;
+  repeated AcquisitionRow rows = 9;
+  string target_id = 10;
+}
+
+message ListMetricStandardsRequest {
+  optional string keyword = 1;
+  optional string quantity = 2;
+  optional string value_type = 3;
+  optional string unit = 4;
+  optional bool enabled = 5;
+  optional int32 page = 6;
+  optional int32 page_size = 7;
+}
+message ListMetricStandardsResponse {
+  repeated MetricStandard items = 1;
+  int64 total = 2;
+  repeated string allowed_actions = 3;
+}
+message GetMetricStandardRequest {
+  string standard_id = 1;
+}
+message GetMetricStandardResponse {
+  MetricStandard standard = 1;
+}
+message ListStandardEventsRequest {
+  string standard_id = 1;
+  optional string action = 2;
+  optional google.protobuf.Timestamp from = 3;
+  optional google.protobuf.Timestamp until = 4;
+  optional int32 page = 5;
+  optional int32 page_size = 6;
+}
+message ListStandardEventsResponse {
+  repeated AcquisitionEvent items = 1;
+  int64 total = 2;
+}
+message ListStandardReferencesRequest {
+  string standard_id = 1;
+  optional string dimension = 2;
+  optional bool include_ended = 3;
+  optional int32 page = 4;
+  optional int32 page_size = 5;
+}
+message ListStandardReferencesResponse {
+  StandardReferences references = 1;
+}
+message PreviewStandardChangeRequest {
+  string action = 1;
+  optional StandardTarget target = 2;
+  optional StandardDraft draft = 3;
+  repeated StandardField changed_fields = 4;
+  optional string reason = 5;
+}
+message PreviewStandardChangeResponse {
+  AcquisitionPreview preview = 1;
+}
+message SaveMetricStandardRequest {
+  string operation_id = 1;
+  string preview_token = 2;
+  repeated string confirmations = 3;
+}
+message SaveMetricStandardResponse {
+  Receipt receipt = 1;
+  repeated AcquisitionRow rows = 2;
+  int64 total = 3;
+}
+message PreviewStandardDeletionRequest {
+  StandardTarget target = 1;
+  string reason = 2;
+}
+message PreviewStandardDeletionResponse {
+  AcquisitionPreview preview = 1;
+}
+message DeleteMetricStandardRequest {
+  string operation_id = 1;
+  string preview_token = 2;
+  repeated string confirmations = 3;
+}
+message DeleteMetricStandardResponse {
+  Receipt receipt = 1;
+  repeated AcquisitionRow rows = 2;
+  int64 total = 3;
+}
+message GetStandardOperationRequest {
+  string operation_id = 1;
+}
+message GetStandardOperationResponse {
+  Receipt receipt = 1;
+  repeated AcquisitionRow rows = 2;
+  int64 total = 3;
+}
+message GetModelCapabilityRequest {
+  string model_id = 1;
+}
+message GetModelCapabilityResponse {
+  ModelCapability capability = 1;
+}
+message ListCapabilityStandardsRequest {
+  string model_id = 1;
+  optional string keyword = 2;
+  optional int32 page = 3;
+  optional int32 page_size = 4;
+}
+message ListCapabilityStandardsResponse {
+  repeated MetricStandard items = 1;
+  int64 total = 2;
+}
+message PreviewCapabilityChangeRequest {
+  ModelTarget target = 1;
+  optional int64 expected_revision = 2;
+  optional CapabilityDraft draft = 3;
+  optional bool clear = 4;
+  string reason = 5;
+}
+message PreviewCapabilityChangeResponse {
+  AcquisitionPreview preview = 1;
+}
+message SaveModelCapabilityRequest {
+  string operation_id = 1;
+  string preview_token = 2;
+  repeated string confirmations = 3;
+}
+message SaveModelCapabilityResponse {
+  Receipt receipt = 1;
+  repeated AcquisitionRow rows = 2;
+  int64 total = 3;
+}
+message GetCapabilityOperationRequest {
+  string operation_id = 1;
+}
+message GetCapabilityOperationResponse {
+  Receipt receipt = 1;
+  repeated AcquisitionRow rows = 2;
+  int64 total = 3;
+}
+message GetAcquisitionSummaryRequest {
+  string device_id = 1;
+}
+message GetAcquisitionSummaryResponse {
+  AcquisitionSummary summary = 1;
+}
+message ListAcquisitionChannelsRequest {
+  string device_id = 1;
+  optional string channel_id = 2;
+  optional string keyword = 3;
+  optional string mode = 4;
+  optional bool enabled = 5;
+  optional string state = 6;
+  optional string metric_key = 7;
+  optional string peer_id = 8;
+  optional int32 page = 9;
+  optional int32 page_size = 10;
+}
+message ListAcquisitionChannelsResponse {
+  string device_id = 1;
+  repeated AcquisitionChannel items = 2;
+  int64 total = 3;
+}
+message ListDeviceMetricsRequest {
+  string device_id = 1;
+  optional string channel_id = 2;
+  optional bool local = 3;
+  optional string metric_id = 4;
+  optional string standard_id = 5;
+  optional bool enabled = 6;
+  optional bool include_ended = 7;
+  optional google.protobuf.Timestamp at = 8;
+  optional string keyword = 9;
+  optional int32 page = 10;
+  optional int32 page_size = 11;
+}
+message ListDeviceMetricsResponse {
+  string device_id = 1;
+  repeated DeviceMetric items = 2;
+  int64 total = 3;
+}
+message GetAcquisitionCapabilityRequest {
+  string device_id = 1;
+}
+message GetAcquisitionCapabilityResponse {
+  string device_id = 1;
+  optional ModelCapability capability = 2;
+  repeated AcquisitionSource applied = 3;
+  repeated Difference differences = 4;
+}
+message ListMetricChoicesRequest {
+  string device_id = 1;
+  optional string channel_id = 2;
+  optional string keyword = 3;
+  optional int32 page = 4;
+  optional int32 page_size = 5;
+}
+message ListMetricChoicesResponse {
+  string device_id = 1;
+  repeated MetricStandard items = 2;
+  int64 total = 3;
+  repeated string warnings = 4;
+}
+message PreviewChannelChangeRequest {
+  AcquisitionTarget target = 1;
+  string action = 2;
+  optional ChannelTarget channel = 3;
+  optional ChannelDraft draft = 4;
+  repeated ChannelField changed_fields = 5;
+  repeated MetricTarget end_metrics = 6;
+  repeated MetricDraft add_metrics = 7;
+  google.protobuf.Timestamp valid_from = 8;
+  string reason = 9;
+  optional bool manual_difference = 10;
+}
+message PreviewChannelChangeResponse {
+  AcquisitionPreview preview = 1;
+}
+message SaveChannelChangeRequest {
+  string operation_id = 1;
+  string preview_token = 2;
+  repeated string confirmations = 3;
+}
+message SaveChannelChangeResponse {
+  Receipt receipt = 1;
+  repeated AcquisitionRow rows = 2;
+  int64 total = 3;
+}
+message PreviewMetricChangeRequest {
+  AcquisitionTarget target = 1;
+  repeated MetricChange rows = 2;
+  google.protobuf.Timestamp valid_from = 3;
+  string reason = 4;
+}
+message PreviewMetricChangeResponse {
+  AcquisitionPreview preview = 1;
+}
+message SaveMetricChangeRequest {
+  string operation_id = 1;
+  string preview_token = 2;
+  repeated string confirmations = 3;
+}
+message SaveMetricChangeResponse {
+  Receipt receipt = 1;
+  repeated AcquisitionRow rows = 2;
+  int64 total = 3;
+}
+message PreviewChannelGenerationRequest {
+  AcquisitionTarget target = 1;
+  optional ModelTarget model = 2;
+  optional int64 expected_revision = 3;
+  optional string scheme_key = 4;
+  repeated GenerationRow rows = 5;
+  repeated MetricDraft local_metrics = 6;
+  google.protobuf.Timestamp valid_from = 7;
+  string reason = 8;
+  optional bool manual_difference = 9;
+}
+message PreviewChannelGenerationResponse {
+  AcquisitionPreview preview = 1;
+}
+message GenerateChannelsRequest {
+  string operation_id = 1;
+  string preview_token = 2;
+  repeated string confirmations = 3;
+}
+message GenerateChannelsResponse {
+  Receipt receipt = 1;
+  repeated AcquisitionRow rows = 2;
+  int64 total = 3;
+}
+message ListDeviceConnectionsRequest {
+  string device_id = 1;
+  optional string direction = 2;
+  optional string channel_id = 3;
+  optional string peer_id = 4;
+  optional string purpose = 5;
+  optional bool history = 6;
+  optional google.protobuf.Timestamp from = 7;
+  optional google.protobuf.Timestamp until = 8;
+  optional int32 page = 9;
+  optional int32 page_size = 10;
+}
+message ListDeviceConnectionsResponse {
+  string device_id = 1;
+  repeated DeviceConnection items = 2;
+  int64 total = 3;
+}
+message ListConnectionChoicesRequest {
+  string device_id = 1;
+  ChannelTarget channel = 2;
+  string intent = 3;
+  optional string connection_id = 4;
+  optional string keyword = 5;
+  optional string type_id = 6;
+  optional int32 page = 7;
+  optional int32 page_size = 8;
+}
+message ListConnectionChoicesResponse {
+  string device_id = 1;
+  repeated ConnectionChoice items = 2;
+  int64 total = 3;
+}
+message PreviewConnectionChangeRequest {
+  AcquisitionTarget target = 1;
+  string action = 2;
+  repeated ConnectionChange rows = 3;
+  string reason = 4;
+}
+message PreviewConnectionChangeResponse {
+  AcquisitionPreview preview = 1;
+}
+message SaveConnectionChangeRequest {
+  string operation_id = 1;
+  string preview_token = 2;
+  repeated string confirmations = 3;
+}
+message SaveConnectionChangeResponse {
+  Receipt receipt = 1;
+  repeated AcquisitionRow rows = 2;
+  int64 total = 3;
+}
+message ListAcquisitionHistoryRequest {
+  string device_id = 1;
+  optional string channel_id = 2;
+  optional string metric_id = 3;
+  optional string action = 4;
+  optional google.protobuf.Timestamp valid_from = 5;
+  optional google.protobuf.Timestamp valid_until = 6;
+  optional google.protobuf.Timestamp recorded_from = 7;
+  optional google.protobuf.Timestamp recorded_until = 8;
+  optional string operation_id = 9;
+  optional int32 page = 10;
+  optional int32 page_size = 11;
+}
+message ListAcquisitionHistoryResponse {
+  string device_id = 1;
+  repeated AcquisitionEvent items = 2;
+  int64 total = 3;
+}
+message CheckAcquisitionRequest {
+  string device_id = 1;
+  optional string channel_id = 2;
+  optional string severity = 3;
+  optional int32 page = 4;
+  optional int32 page_size = 5;
+}
+message CheckAcquisitionResponse {
+  string device_id = 1;
+  string state = 2;
+  bool restricted = 3;
+  repeated AcquisitionIssue items = 4;
+  int64 total = 5;
+}
+message ResolveCurrentMetricRequest {
+  string device_id = 1;
+  optional string channel_id = 2;
+  optional bool local = 3;
+  string metric_key = 4;
+}
+message ResolveCurrentMetricResponse {
+  MetricResolution resolution = 1;
+}
+message ResolveHistoricalMetricRequest {
+  string device_id = 1;
+  optional string channel_id = 2;
+  optional bool local = 3;
+  string metric_key = 4;
+  google.protobuf.Timestamp at = 5;
+}
+message ResolveHistoricalMetricResponse {
+  MetricResolution resolution = 1;
+}
+message GetAcquisitionOperationRequest {
+  string operation_id = 1;
+  optional int32 page = 2;
+  optional int32 page_size = 3;
+}
+message GetAcquisitionOperationResponse {
+  Receipt receipt = 1;
+  repeated AcquisitionRow rows = 2;
+  int64 total = 3;
+}

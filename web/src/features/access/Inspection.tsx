@@ -3,12 +3,13 @@ import { useQuery } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
 import { create } from '@bufbuild/protobuf'
 import { IconArrowLeft, IconCircleCheck, IconCircleX, IconZoomScan, IconShieldCheck, IconUsers } from '@tabler/icons-react'
+import { inspectionIntents } from '@/app/extensions'
 import { api, useCan, useIdentityKey, useUser } from '@/app/session'
 import { AccordionItem, Button, StateTag } from '@/components/ui'
 import { PageHeader, Refresh } from '@/components/layout'
 import { Decision, InspectionDecision, type AccessSource, type EffectiveAccess, type Inspection } from '@/gen/identity/v1/authorization_pb'
 import { InspectionMode, SubjectKind, type ContextField, type SubjectSummary } from '@/gen/identity/v1/permission_pb'
-import { Intent, ScopeDefinitionSchema, type Parameters, type SimulationCandidate } from '@/gen/identity/v1/scope_pb'
+import { Intent, ParametersSchema, ScopeDefinitionSchema, type Parameters, type SimulationCandidate } from '@/gen/identity/v1/scope_pb'
 import { UserStatus, type User } from '@/gen/identity/v1/user_pb'
 import { routes } from '@/lib/client'
 import { dateTime } from '@/lib/utils'
@@ -129,6 +130,8 @@ export function Inspector() {
   const needsTarget = action?.inspectionMode === InspectionMode.TARGET || action?.inspectionMode === InspectionMode.TRANSFER ||
     (optionalTarget && !!target.trim())
   const fields = optionalTarget && !needsTarget ? [] : action?.contextFields ?? []
+  const intents = inspectionIntents(code)
+  const intent = context.intent?.value
   const valid = !!subject && !!action && (!needsTarget || !!target.trim()) &&
     fields.every(f => (!f.required && !context[f.name]) || validParameters(f.parameterType, context[f.name]))
   function reset(next: string) { setCode(next); setTarget(''); set({}); show(undefined) }
@@ -168,13 +171,30 @@ export function Inspector() {
                 <input className="form-control" autoComplete="off" placeholder={action?.targetDomain || action?.scopeDomain} value={target}
                   onChange={e => { show(undefined); setTarget(e.target.value); if (!e.target.value.trim()) set({}) }} /></label>}
               {optionalTarget && <div className="form-hint">留空仅检查功能授权。</div>}
-              {fields.map(f => <ContextParameter field={f} key={f.name} value={context[f.name]}
+              {fields.map(f => f.name === 'intent' && intents ? <label key={f.name}>
+                <span className="form-label">{f.label}</span>
+                <select className="form-select" value={intent?.case === 'stringValue' ? intent.value : ''} onChange={e => {
+                  show(undefined)
+                  set(e.target.value ? { intent: create(ParametersSchema, { value: { case: 'stringValue', value: e.target.value } }) } : {})
+                }}>
+                  <option value="">{f.required ? '选择模拟意图' : '本机历史'}</option>
+                  {Object.entries(intents).map(([value, label]) => <option value={value} key={value}>{label}</option>)}
+                </select>
+              </label> : <div key={f.name}>
+                <ContextParameter field={f} value={context[f.name]}
                 change={value => {
                   show(undefined)
                   const next = { ...context, [f.name]: value }
                   if (!f.required && !validParameters(f.parameterType, value)) delete next[f.name]
                   set(next)
-                }} />)}
+                }} />
+                {!f.required && context[f.name] && <Button variant="link" onClick={() => {
+                  const next = { ...context }
+                  delete next[f.name]
+                  set(next)
+                  show(undefined)
+                }}>清除{f.label}</Button>}
+              </div>)}
               <Issue error={error} />
               <Button className="w-100" disabled={!valid || pending} onClick={inspect}><IconZoomScan className="icon" />模拟检查</Button>
             </div>

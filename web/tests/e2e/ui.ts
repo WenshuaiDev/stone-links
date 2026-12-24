@@ -12,7 +12,7 @@ export const nav = (page: Page, name: string) => page.getByRole('navigation', { 
 export const grantField = (page: Page) => page.getByRole('textbox', { name: '一次性设密凭证', exact: true })
 export async function navigate(page: Page, name: string, keyboard = false) {
   const parent = [
-    ['设备管理', '设备台账', '设备分组', '设备类型', '设备型号'],
+    ['设备管理', '设备台账', '设备分组', '设备类型', '标准采集指标', '设备型号'],
     ['用户与角色', '用户管理', '角色管理', '新增角色'],
     ['权限管理', '授权管理', '新增授权', '权限检查', '权限审计'],
   ].find(([, ...items]) => items.includes(name))?.[0]

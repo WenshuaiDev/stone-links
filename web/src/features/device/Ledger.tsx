@@ -174,9 +174,13 @@ export function RowActions({ row, detail }: { row: DeviceRow; detail?: boolean }
   const { permissions } = usePrivateSession()
   const more = stateActions.filter(action => row.allowedActions.includes(grants[action]))
   const member = permissions.includes(grants.member)
+  const canConfigure = row.allowedActions.includes(grants.acquisition)
   const canExport = row.allowedActions.includes(grants.export)
   const link = (['bind', 'replace', 'unbind'] as const).filter(mode => row.allowedActions.includes(grants[mode]))
   const buttons = <>
+    {canConfigure && <Button variant="link" onClick={() => open({ kind: 'acquisition', id: row.deviceId })}>采集配置</Button>}
+    {detail && row.allowedActions.includes(grants.connections) &&
+      <Button variant="link" onClick={() => open({ kind: 'acquisition', id: row.deviceId, reverse: true })}>设备连接</Button>}
     {link.map(mode => <Button variant="link" key={mode} onClick={() => open({ kind: 'link', mode, items: [row], oldModelId: row.modelSummary?.modelId })}>
       {{ bind: '补关联型号', replace: '更正型号', unbind: '解除关联' }[mode]}
     </Button>)}
@@ -189,7 +193,7 @@ export function RowActions({ row, detail }: { row: DeviceRow; detail?: boolean }
   if (detail) return <div className="btn-list align-items-center">{edit}{buttons}</div>
   return <RecordActions label={row.deviceCode}
     detail={<Button variant="link" onClick={() => open({ kind: 'view', id: row.deviceId })}>详情</Button>}
-    primary={edit} more={(more.length > 0 || link.length > 0 || member || canExport) && buttons} />
+    primary={edit} more={(canConfigure || more.length > 0 || link.length > 0 || member || canExport) && buttons} />
 }
 
 export function Ledger({ suspend, renderHeader }: DeviceHeader & { suspend: boolean }) {

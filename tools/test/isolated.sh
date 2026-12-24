@@ -11,6 +11,19 @@ case "$1" in
     storage_up
     sql -c "CREATE SCHEMA verification; CREATE TABLE verification.instance(id int PRIMARY KEY CHECK(id=1),instance text NOT NULL); INSERT INTO verification.instance VALUES(1,'$PROJECT')"
     compose exec -T redis redis-cli SET verification:instance "$PROJECT" EX 1800 | grep -qx OK
+    if [ -n "${ACQUISITION_CASE:-}" ]; then
+      case "$ACQUISITION_CASE" in
+        K0[1-8]|T11) suffix=$ACQUISITION_CASE ;;
+        V01|K10) suffix=V01K10 ;;
+        A07|A13) suffix=A07A13 ;;
+        F47) suffix=F47 ;;
+        *) echo '无对应采集集成用例'; exit 2 ;;
+      esac
+      selector="TestDeviceAcquisition$suffix"
+      compose run --no-deps -T --rm -e "GOFLAGS=-run=^$selector$" integration >"$EVIDENCE_DIR/go.log" 2>&1 || { tail -50 "$EVIDENCE_DIR/go.log"; exit 1; }
+      grep "^--- PASS: $selector " "$EVIDENCE_DIR/go.log"
+      exit 0
+    fi
     compose run --no-deps -T --rm integration > "$EVIDENCE_DIR/go.log" 2>&1 || { tail -50 "$EVIDENCE_DIR/go.log"; exit 1; }
     for prefix in TestX TestDevicePolicy TestDeviceCore; do
       grep -q "^--- PASS: $prefix" "$EVIDENCE_DIR/go.log"
@@ -24,6 +37,9 @@ case "$1" in
     set -- "${1#device-}"
     case "$1" in
       api) . ./tests/contract/device/api.sh ;;
+      acquisition) . ./tests/contract/device/acquisition.sh ;;
+      acquisition-load) export ACQUISITION_LOAD=1; . ./tests/performance/device/performance.sh ;;
+      acquisition-chromium|acquisition-webkit) export ACQUISITION_BROWSER=1; set -- "${1#acquisition-}" acquisition; . ./tests/e2e/browser.sh ;;
       chromium|webkit) . ./tests/e2e/browser.sh ;;
       performance) . ./tests/performance/device/performance.sh ;;
       *) exit 2 ;;

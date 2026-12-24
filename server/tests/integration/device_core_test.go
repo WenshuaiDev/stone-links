@@ -63,7 +63,7 @@ func (c *coreDevice) allow(subject in.User, name string, codes ...string) *d.Gra
 	for _, code := range codes {
 		switch code {
 		case a.GroupCreate, a.TypeRead, a.TypeCreate, a.TypeUpdate, a.TypeEnable, a.TypeDisable, a.TypeMove, a.TypeDelete, a.TypeSplit,
-			a.ModelRead, a.ModelCreate, a.ModelUpdate, a.ModelEnable, a.ModelDisable, a.ModelClassify, a.ModelCorrect, a.ModelHistory, a.ModelDelete, a.MaterialManage, a.MaterialDelete:
+			a.ModelRead, a.ModelCreate, a.ModelUpdate, a.ModelEnable, a.ModelDisable, a.ModelClassify, a.ModelCorrect, a.ModelHistory, a.ModelDelete, a.MaterialManage, a.MaterialDelete, a.StandardRead, a.StandardManage, a.StandardDelete, a.CapabilityManage:
 		case a.MaterialHistory, a.MaterialPreview, a.MaterialDownload:
 			bindings = append(bindings, deviceBinding(code, a.ModelLibrary))
 		case a.MembershipManage:

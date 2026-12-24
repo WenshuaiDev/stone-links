@@ -123,7 +123,11 @@ export function GroupDetails({ id }: { id: string }) {
               { key: 'type', label: '设备类型', render: d => d.effectiveType?.pathNames.join(' / ') },
               { key: 'model', label: '型号', render: d => modelText(d.modelSummary) },
               { key: 'status', label: '状态', kind: 'status', render: d => <Status value={d.status} /> },
-            ]} actions={d => <Button variant="link" onClick={() => open({ kind: 'view', id: d.deviceId })}>设备详情</Button>} />
+            ]} actions={d => <div className="btn-list">
+              <Button variant="link" onClick={() => open({ kind: 'view', id: d.deviceId })}>设备详情</Button>
+              {d.allowedActions.includes(grants.acquisition) && <Button variant="link"
+                onClick={() => open({ kind: 'acquisition', id: d.deviceId })}>采集配置</Button>}
+            </div>} />
           <Pager {...filter} total={data.total} change={patch => set({ ...filter, ...patch })} />
         </>}
       </>

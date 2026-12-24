@@ -30,8 +30,8 @@ def api(omit=None):
     success = [r for r in lines("api/success-client.ndjson") if r["method"] != omit]
     denied = lines("api/device-client.ndjson")
     raw = lines("api/rpc.ndjson")
-    require(len({row["name"] for row in expected}) == len(expected) == 114, "method list")
-    require(len(denied) == 114, "generated client negative responses")
+    require(len({row["name"] for row in expected}) == len(expected) == 148, "method list")
+    require(len(denied) == 148, "generated client negative responses")
     for i, method in enumerate(expected, 1):
         name = method["name"]
         request_ids = {r["request"] for r in raw if r["i"] == i and r["name"] == name and r["status"] == 200}
@@ -44,16 +44,16 @@ def api(omit=None):
         require((root / "api" / (result + ".xlsx")).stat().st_size > 0, result)
     initial = read("api/initial.txt")
     require(initial == read("api/repeated-1.txt") == read("api/repeated-2.txt"), "repeat installation")
-    require(all(str(v) in initial.splitlines() for v in (1, 2, 3)), "device schema 1 2 3")
+    require(all(str(v) in initial.splitlines() for v in (1, 2, 3, 4)), "device schema 1 2 3 4")
     require(any(r.get("registered") == 300 and r.get("visible") == 20 and r.get("shared") == 5
                 for r in lines("api/assertions.ndjson")), "A12 scope totals")
-    require(len(read("api/catalog.txt").splitlines()) == 41, "actions")
+    require(len(read("api/catalog.txt").splitlines()) == 51, "actions")
     require("E05 expired session cancelled" in read("api.log"), "idle session destruction")
     require("E04 unrelated revoked source" in read("api.log"), "per-device authorization")
-    require("V04 V05 V07 114 successful" in read("api.log"), "API and audit")
+    require("V04 V05 V07 148 successful" in read("api.log"), "API and audit")
     read("api/history.txt")
     read("api/audit.txt")
-    print("V04 114 matching TLS success and denial pairs from the generated client")
+    print("V04 148 matching TLS success and denial pairs from the generated client")
 
 
 def browser():
@@ -94,6 +94,11 @@ def browser():
 
 def coexistence():
     stages = lines("../coexistence/browser-results.ndjson")
+    observations = [x for x in lines("../coexistence/assertions.ndjson") if x["name"] == "V10"]
+    require([x["phase"] for x in observations] == ["installed", "removed", "reinstalled"], "V10 retirement")
+    fact = observations[0]["fact"]
+    require(len(fact) == 7 and all(fact.values()) and all(x["fact"] == fact for x in observations),
+            "V10 persisted channel, peer, metric and connection")
     for phase in ("installed", "removed", "reinstalled"):
         require(any(" " + phase + " " in x["title"] and x["status"] == "passed" for x in stages), phase)
 

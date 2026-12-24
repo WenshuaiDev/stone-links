@@ -177,7 +177,7 @@ func (s Store) Transition(x Device, action, actor, name, reason string) error {
 			return err
 		}
 		fields = "status='RETIRED',retired_at=clock_timestamp(),retired_by=$1,retired_by_name=$2,retire_reason=$5,retired_groups=$6,retired_catalog=$7"
-		allowed = "status IN ('PENDING','DISABLED')"
+		allowed = "status IN ('PENDING','DISABLED') AND NOT device_wired(id)"
 		snapshot, err := json.Marshal(map[string]any{"typeId": x.TypeID, "pathIds": x.PathIDs, "pathNames": x.PathNames, "modelId": x.ModelID,
 			"modelName": x.ModelName, "modelCode": x.ModelCode, "vendorModel": x.VendorModel, "hardwareVersion": x.HardwareVersion,
 			"manufacturer": x.Manufacturer, "stamp": x.Stamp, "updatedAt": x.CatalogUpdated})
@@ -189,7 +189,8 @@ func (s Store) Transition(x Device, action, actor, name, reason string) error {
 		fields = "deleted_by=$1,deleted_at=clock_timestamp()"
 		allowed = `status='PENDING' AND first_enabled_at IS NULL
    AND NOT EXISTS(SELECT 1 FROM device_group_members m WHERE m.device_id=devices.id)
-   AND NOT EXISTS(SELECT 1 FROM device_references r WHERE r.device_id=devices.id)`
+   AND NOT EXISTS(SELECT 1 FROM device_references r WHERE r.device_id=devices.id)
+   AND NOT device_acquisition_used(devices.id)`
 	default:
 		return errors.New("unknown device transition")
 	}

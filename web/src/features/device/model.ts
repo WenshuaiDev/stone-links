@@ -14,6 +14,10 @@ export const grants = {
   groups: 'device.group.read', addGroup: 'device.group.create', editGroup: 'device.group.update', removeGroup: 'device.group.delete',
   member: 'device.membership.manage', types: 'device.type.read', models: 'device.model.read',
   bind: 'device.item.bind_model', replace: 'device.item.replace_model', unbind: 'device.item.unbind_model',
+  standards: 'device.standard.read', standardManage: 'device.standard.manage', standardDelete: 'device.standard.delete',
+  capability: 'device.model.manage_capability', acquisition: 'device.item.read_acquisition',
+  channel: 'device.item.manage_channel', metric: 'device.item.manage_metric',
+  connections: 'device.item.read_connection', wiring: 'device.item.manage_connection', timeline: 'device.item.acquisition_history',
   batchBind: 'device.item.batch_bind_model',
 }
 export const stateActions = ['enable', 'disable', 'retire', 'delete'] as const
@@ -25,10 +29,13 @@ export type Filter = MessageInitShape<typeof DeviceFilterSchema>
 
 export const operationTypes = {
   item: '设备登记、编辑、型号关联或状态变更', type: '设备类型', model: '设备型号', material: '技术资料', binding: '批量补关联', creation: '创建分组', group: '修改或删除分组', member: '成员调整', import: '导入', export: '导出',
+  standard: '标准采集指标', capability: '型号采集能力', acquisition: '采集配置与接线',
 }
 export type Check = { type: keyof typeof operationTypes; id: string; batchId?: string }
+export type HistoricalPosition = { channelId?: string; channelCode?: string; at: string; local?: boolean }
 export type Dialog =
   | { kind: 'link'; mode: 'bind' | 'replace' | 'unbind' | 'batch'; items: Picked[]; oldModelId?: string }
+  | { kind: 'acquisition'; id: string; reverse?: boolean; asOf?: HistoricalPosition }
   | { kind: 'view'; id: string }
   | { kind: 'edit'; id?: string }
   | { kind: 'group'; id: string }

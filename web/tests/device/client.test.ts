@@ -12,7 +12,7 @@ const { origin, password } = isolated()
 type Sample = { name: string; path: string; method: string; input: Record<string, JsonValue> }
 const samples: Sample[] = JSON.parse(readFileSync(join(process.env.EVIDENCE_DIR ?? '/evidence', 'requests.json'), 'utf8'))
 
-it('V04 · 114 个方法按实际生成协议通过 TLS 代理调用，无设备权限全部拒绝', async () => {
+it('V04 V06 · 148 个方法按实际生成协议通过 TLS 代理调用，无设备权限全部拒绝', async () => {
   let cookie = '', csrf = ''
   const sent = new Set<string>()
   const request = makeClient({
@@ -39,18 +39,18 @@ it('V04 · 114 个方法按实际生成协议通过 TLS 代理调用，无设备
   const login = await request(routes.login, { username: 'devnone', password })
   csrf = login.session!.csrfToken
   const methods = Object.values(deviceRoutes)
-  expect(methods).toHaveLength(114)
-  expect(samples).toHaveLength(114)
-  expect(new Set(samples.map(s => s.path)).size).toBe(114)
+  expect(methods).toHaveLength(148)
+  expect(samples).toHaveLength(148)
+  expect(new Set(samples.map(s => s.path)).size).toBe(148)
   for (const [index, rpc] of DeviceService.methods.entries()) {
     const number = index + 1
     const sample = samples.find(s => s.name === rpc.name)!
     const method: Endpoint<DescMessage, DescMessage> = methods.find(m => m.rpc === rpc)!
     expect(method.path).toBe(sample.path)
     expect(method.method).toBe(sample.method)
-    const read = method.method === 'GET' || [1, 4, 6, 8, 10, 12, 14, 20, 23, 27, 32, 41, 45, 47, 49, 51, 53, 57, 60, 62, 64, 66, 68, 70, 72, 74, 79, 80, 81, 82, 83, 84, 85, 87, 89, 91, 94, 95, 96, 97, 102, 108, 111, 112].includes(number)
+    const read = method.method === 'GET' || [1, 4, 6, 8, 10, 12, 14, 20, 23, 27, 32, 41, 45, 47, 49, 51, 53, 57, 60, 62, 64, 66, 68, 70, 72, 74, 79, 80, 81, 82, 83, 84, 85, 87, 89, 91, 94, 95, 96, 97, 102, 108, 111, 112, 115, 117, 118, 119, 121, 125, 126, 130, 131, 133, 134, 136, 138, 140, 141, 142, 144, 145, 146, 147].includes(number)
     expect(method.read).toBe(read)
-    const limit = number === 27 ? 3072 : [1, 8, 10, 12, 14, 23, 29, 32, 33, 55, 56, 62, 64, 68, 70, 74, 84, 91, 92, 104, 108].includes(number) ? 256 : 16
+    const limit = number === 27 ? 3072 : [1, 8, 10, 12, 14, 23, 29, 32, 33, 55, 56, 62, 64, 68, 70, 74, 84, 91, 92, 104, 108, 126, 134, 136, 138, 142].includes(number) ? 256 : 16
     expect(method.policy?.maxBytes).toBe(limit * 1024)
     expect(method.rpc.input.typeName).toBe('device.v1.' + rpc.name + 'Request')
     expect(method.rpc.output.typeName).toBe('device.v1.' + rpc.name + 'Response')

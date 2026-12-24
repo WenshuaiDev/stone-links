@@ -144,12 +144,13 @@ func available(p in.Plan, x pg.Device) []string {
 	var actions []string
 	for _, item := range []struct{ code, transition string }{
 		{a.DeviceHistory, ""}, {a.DeviceExport, ""}, {a.DeviceUpdate, ""},
+		{a.AcquisitionRead, ""}, {a.ConnectionRead, ""},
 		{a.DeviceEnable, d.Enable}, {a.DeviceDisable, d.Disable}, {a.DeviceRetire, d.Retire}, {a.DeviceDelete, d.Delete},
 	} {
 		if !allowed(plan(p, item.code), x) {
 			continue
 		}
-		if item.code == a.DeviceUpdate && x.Status == d.Retired {
+		if item.code == a.DeviceUpdate && x.Status == d.Retired || item.code == a.DeviceRetire && x.Wired {
 			continue
 		}
 		if item.transition != "" {

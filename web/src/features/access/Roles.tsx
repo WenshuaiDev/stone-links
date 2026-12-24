@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { z } from 'zod'
 import { IconArrowLeft, IconLock, IconPlus, IconShieldCheck } from '@tabler/icons-react'
@@ -305,7 +305,8 @@ export function linkedSelection(selected: string[], code: string, permissions: P
 function usePermissionDraft() {
   const [draft, set] = useState<{ codes: string[]; version: bigint }>()
   const [reason, setReason] = useState('')
-  return { draft, set, reason, setReason }
+  const [saved, setSaved] = useState<Pick<Role, 'id' | 'version'>>()
+  return { draft, set, reason, setReason, saved, setSaved }
 }
 function PermissionEditor({ id, role, current, retired, reload, form }: {
   id: string; role: Role; current: Permission[]; retired: string[]; reload(): void
@@ -314,7 +315,14 @@ function PermissionEditor({ id, role, current, retired, reload, form }: {
   const directory = useDirectory()
   const editable = role.allowedActions.includes('identity.role.configure')
   const manageProtected = useCan('identity.grant.manage_protected')
-  const { draft, set, reason, setReason } = form
+  const { draft, set, reason, setReason, saved, setSaved } = form
+  // A permission write advances the session revision and remounts this editor.
+  // Announce completion only after the committed version and directory are back.
+  useEffect(() => {
+    if (saved?.id !== id || role.version < saved.version || !directory.isSuccess || directory.isFetching) return
+    setSaved(undefined)
+    notify(role.version === saved.version ? '功能权限已更新' : '功能权限已更新，角色已有后续变更')
+  }, [id, role.version, saved, setSaved, directory.isSuccess, directory.isFetching])
   const [pending, setPending] = useState<ReturnType<typeof linkedSelection>>()
   const [search, setSearch] = useState('')
   const [module, setModule] = useState('')
@@ -395,8 +403,10 @@ function PermissionEditor({ id, role, current, retired, reload, form }: {
             <Review disabled={changed || !validReason(reason) || incomplete.length > 0 || codes.length > 100 || (!added.length && !removed.length && !retired.length)}
               draft={{ operation: ChangeOperation.SET_ROLE_PERMISSIONS, input: { case: 'setRolePermissions', value: { id, change } } }}
               onError={reload} commit={async previewToken => {
-                await api(routes.setRolePermissions, { id, change: { ...change, previewToken } })
-                set(undefined); setReason(''); notify('功能权限已更新'); reload()
+                const result = await api(routes.setRolePermissions, { id, change: { ...change, previewToken } })
+                // The session refresh will fetch this role under its new revision.
+                // Refetching now would race it with a read under the old revision.
+                set(undefined); setReason(''); setSaved({ id, version: result.role!.version })
               }}>
               <p>角色　{role.name}</p>
               <p>新增　{added.map(name).join('、') || '无'}</p>

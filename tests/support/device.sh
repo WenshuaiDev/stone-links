@@ -24,7 +24,7 @@ device_up(){
  business_snapshot >"$EVIDENCE_DIR/data-before.txt"
  for i in 1 2;do migrate_and_sync;inventory >"$EVIDENCE_DIR/repeated-$i.txt";cmp "$EVIDENCE_DIR/initial.txt" "$EVIDENCE_DIR/repeated-$i.txt";done
  sql -c "select code,definition_version,scope_domain,risk_level from permissions where module='device' and status='ACTIVE' order by code" >"$EVIDENCE_DIR/catalog.txt"
- test "$(wc -l < "$EVIDENCE_DIR/catalog.txt")" -eq 41
+ test "$(wc -l < "$EVIDENCE_DIR/catalog.txt")" -eq 51
  compose up -d --no-build server web
  ready
  bootstrap_fixture

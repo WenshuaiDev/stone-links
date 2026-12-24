@@ -24,6 +24,7 @@ const OperationDeviceServiceBindDeviceModel = "/device.v1.DeviceService/BindDevi
 const OperationDeviceServiceCancelExport = "/device.v1.DeviceService/CancelExport"
 const OperationDeviceServiceCancelMaterialUpload = "/device.v1.DeviceService/CancelMaterialUpload"
 const OperationDeviceServiceChangeMembership = "/device.v1.DeviceService/ChangeMembership"
+const OperationDeviceServiceCheckAcquisition = "/device.v1.DeviceService/CheckAcquisition"
 const OperationDeviceServiceClassifyDeviceModels = "/device.v1.DeviceService/ClassifyDeviceModels"
 const OperationDeviceServiceCorrectModelIdentity = "/device.v1.DeviceService/CorrectModelIdentity"
 const OperationDeviceServiceCreateDeviceGroup = "/device.v1.DeviceService/CreateDeviceGroup"
@@ -33,6 +34,7 @@ const OperationDeviceServiceDeleteDeviceGroup = "/device.v1.DeviceService/Delete
 const OperationDeviceServiceDeleteDeviceModel = "/device.v1.DeviceService/DeleteDeviceModel"
 const OperationDeviceServiceDeleteDeviceType = "/device.v1.DeviceService/DeleteDeviceType"
 const OperationDeviceServiceDeleteDevices = "/device.v1.DeviceService/DeleteDevices"
+const OperationDeviceServiceDeleteMetricStandard = "/device.v1.DeviceService/DeleteMetricStandard"
 const OperationDeviceServiceDeleteModelMaterial = "/device.v1.DeviceService/DeleteModelMaterial"
 const OperationDeviceServiceDisableDeviceModels = "/device.v1.DeviceService/DisableDeviceModels"
 const OperationDeviceServiceDisableDeviceType = "/device.v1.DeviceService/DisableDeviceType"
@@ -41,7 +43,12 @@ const OperationDeviceServiceDownloadExportPart = "/device.v1.DeviceService/Downl
 const OperationDeviceServiceEnableDeviceModels = "/device.v1.DeviceService/EnableDeviceModels"
 const OperationDeviceServiceEnableDeviceType = "/device.v1.DeviceService/EnableDeviceType"
 const OperationDeviceServiceEnableDevices = "/device.v1.DeviceService/EnableDevices"
+const OperationDeviceServiceGenerateChannels = "/device.v1.DeviceService/GenerateChannels"
+const OperationDeviceServiceGetAcquisitionCapability = "/device.v1.DeviceService/GetAcquisitionCapability"
+const OperationDeviceServiceGetAcquisitionOperation = "/device.v1.DeviceService/GetAcquisitionOperation"
+const OperationDeviceServiceGetAcquisitionSummary = "/device.v1.DeviceService/GetAcquisitionSummary"
 const OperationDeviceServiceGetBindingResult = "/device.v1.DeviceService/GetBindingResult"
+const OperationDeviceServiceGetCapabilityOperation = "/device.v1.DeviceService/GetCapabilityOperation"
 const OperationDeviceServiceGetDevice = "/device.v1.DeviceService/GetDevice"
 const OperationDeviceServiceGetDeviceGroup = "/device.v1.DeviceService/GetDeviceGroup"
 const OperationDeviceServiceGetDeviceModel = "/device.v1.DeviceService/GetDeviceModel"
@@ -57,13 +64,22 @@ const OperationDeviceServiceGetLinkedModel = "/device.v1.DeviceService/GetLinked
 const OperationDeviceServiceGetMaterialOperation = "/device.v1.DeviceService/GetMaterialOperation"
 const OperationDeviceServiceGetMaterialUpload = "/device.v1.DeviceService/GetMaterialUpload"
 const OperationDeviceServiceGetMembershipResult = "/device.v1.DeviceService/GetMembershipResult"
+const OperationDeviceServiceGetMetricStandard = "/device.v1.DeviceService/GetMetricStandard"
+const OperationDeviceServiceGetModelCapability = "/device.v1.DeviceService/GetModelCapability"
 const OperationDeviceServiceGetModelOperation = "/device.v1.DeviceService/GetModelOperation"
+const OperationDeviceServiceGetStandardOperation = "/device.v1.DeviceService/GetStandardOperation"
 const OperationDeviceServiceGetTypeOperation = "/device.v1.DeviceService/GetTypeOperation"
 const OperationDeviceServiceImportDevices = "/device.v1.DeviceService/ImportDevices"
+const OperationDeviceServiceListAcquisitionChannels = "/device.v1.DeviceService/ListAcquisitionChannels"
+const OperationDeviceServiceListAcquisitionHistory = "/device.v1.DeviceService/ListAcquisitionHistory"
 const OperationDeviceServiceListBatchBindingOptions = "/device.v1.DeviceService/ListBatchBindingOptions"
+const OperationDeviceServiceListCapabilityStandards = "/device.v1.DeviceService/ListCapabilityStandards"
+const OperationDeviceServiceListConnectionChoices = "/device.v1.DeviceService/ListConnectionChoices"
 const OperationDeviceServiceListDeletableMaterials = "/device.v1.DeviceService/ListDeletableMaterials"
+const OperationDeviceServiceListDeviceConnections = "/device.v1.DeviceService/ListDeviceConnections"
 const OperationDeviceServiceListDeviceGroups = "/device.v1.DeviceService/ListDeviceGroups"
 const OperationDeviceServiceListDeviceHistory = "/device.v1.DeviceService/ListDeviceHistory"
+const OperationDeviceServiceListDeviceMetrics = "/device.v1.DeviceService/ListDeviceMetrics"
 const OperationDeviceServiceListDeviceModels = "/device.v1.DeviceService/ListDeviceModels"
 const OperationDeviceServiceListDeviceTypes = "/device.v1.DeviceService/ListDeviceTypes"
 const OperationDeviceServiceListDevices = "/device.v1.DeviceService/ListDevices"
@@ -73,11 +89,15 @@ const OperationDeviceServiceListImportRows = "/device.v1.DeviceService/ListImpor
 const OperationDeviceServiceListManagedMaterials = "/device.v1.DeviceService/ListManagedMaterials"
 const OperationDeviceServiceListMaterialVersions = "/device.v1.DeviceService/ListMaterialVersions"
 const OperationDeviceServiceListMembershipOptions = "/device.v1.DeviceService/ListMembershipOptions"
+const OperationDeviceServiceListMetricChoices = "/device.v1.DeviceService/ListMetricChoices"
+const OperationDeviceServiceListMetricStandards = "/device.v1.DeviceService/ListMetricStandards"
 const OperationDeviceServiceListModelBindingOptions = "/device.v1.DeviceService/ListModelBindingOptions"
 const OperationDeviceServiceListModelEvents = "/device.v1.DeviceService/ListModelEvents"
 const OperationDeviceServiceListModelReplacementOptions = "/device.v1.DeviceService/ListModelReplacementOptions"
 const OperationDeviceServiceListPreviewMaterials = "/device.v1.DeviceService/ListPreviewMaterials"
 const OperationDeviceServiceListRegistrationOptions = "/device.v1.DeviceService/ListRegistrationOptions"
+const OperationDeviceServiceListStandardEvents = "/device.v1.DeviceService/ListStandardEvents"
+const OperationDeviceServiceListStandardReferences = "/device.v1.DeviceService/ListStandardReferences"
 const OperationDeviceServiceListTypeEvents = "/device.v1.DeviceService/ListTypeEvents"
 const OperationDeviceServiceListVersionedMaterials = "/device.v1.DeviceService/ListVersionedMaterials"
 const OperationDeviceServiceListVisibleCatalogFilters = "/device.v1.DeviceService/ListVisibleCatalogFilters"
@@ -85,6 +105,10 @@ const OperationDeviceServiceListVisibleDeviceGroups = "/device.v1.DeviceService/
 const OperationDeviceServiceMoveDeviceType = "/device.v1.DeviceService/MoveDeviceType"
 const OperationDeviceServicePrepareMaterialUpload = "/device.v1.DeviceService/PrepareMaterialUpload"
 const OperationDeviceServicePreviewBatchModelBinding = "/device.v1.DeviceService/PreviewBatchModelBinding"
+const OperationDeviceServicePreviewCapabilityChange = "/device.v1.DeviceService/PreviewCapabilityChange"
+const OperationDeviceServicePreviewChannelChange = "/device.v1.DeviceService/PreviewChannelChange"
+const OperationDeviceServicePreviewChannelGeneration = "/device.v1.DeviceService/PreviewChannelGeneration"
+const OperationDeviceServicePreviewConnectionChange = "/device.v1.DeviceService/PreviewConnectionChange"
 const OperationDeviceServicePreviewDelete = "/device.v1.DeviceService/PreviewDelete"
 const OperationDeviceServicePreviewDeviceUpdate = "/device.v1.DeviceService/PreviewDeviceUpdate"
 const OperationDeviceServicePreviewDisable = "/device.v1.DeviceService/PreviewDisable"
@@ -95,6 +119,7 @@ const OperationDeviceServicePreviewImport = "/device.v1.DeviceService/PreviewImp
 const OperationDeviceServicePreviewMaterialChange = "/device.v1.DeviceService/PreviewMaterialChange"
 const OperationDeviceServicePreviewMaterialDeletion = "/device.v1.DeviceService/PreviewMaterialDeletion"
 const OperationDeviceServicePreviewMembership = "/device.v1.DeviceService/PreviewMembership"
+const OperationDeviceServicePreviewMetricChange = "/device.v1.DeviceService/PreviewMetricChange"
 const OperationDeviceServicePreviewModelBinding = "/device.v1.DeviceService/PreviewModelBinding"
 const OperationDeviceServicePreviewModelClassification = "/device.v1.DeviceService/PreviewModelClassification"
 const OperationDeviceServicePreviewModelCorrection = "/device.v1.DeviceService/PreviewModelCorrection"
@@ -107,6 +132,8 @@ const OperationDeviceServicePreviewModelReplacement = "/device.v1.DeviceService/
 const OperationDeviceServicePreviewModelUpdate = "/device.v1.DeviceService/PreviewModelUpdate"
 const OperationDeviceServicePreviewRegistration = "/device.v1.DeviceService/PreviewRegistration"
 const OperationDeviceServicePreviewRetire = "/device.v1.DeviceService/PreviewRetire"
+const OperationDeviceServicePreviewStandardChange = "/device.v1.DeviceService/PreviewStandardChange"
+const OperationDeviceServicePreviewStandardDeletion = "/device.v1.DeviceService/PreviewStandardDeletion"
 const OperationDeviceServicePreviewTypeDeletion = "/device.v1.DeviceService/PreviewTypeDeletion"
 const OperationDeviceServicePreviewTypeDisable = "/device.v1.DeviceService/PreviewTypeDisable"
 const OperationDeviceServicePreviewTypeEnable = "/device.v1.DeviceService/PreviewTypeEnable"
@@ -119,7 +146,14 @@ const OperationDeviceServiceReadMaterialPart = "/device.v1.DeviceService/ReadMat
 const OperationDeviceServiceReadMaterialPreview = "/device.v1.DeviceService/ReadMaterialPreview"
 const OperationDeviceServiceRegisterDevice = "/device.v1.DeviceService/RegisterDevice"
 const OperationDeviceServiceReplaceDeviceModel = "/device.v1.DeviceService/ReplaceDeviceModel"
+const OperationDeviceServiceResolveCurrentMetric = "/device.v1.DeviceService/ResolveCurrentMetric"
+const OperationDeviceServiceResolveHistoricalMetric = "/device.v1.DeviceService/ResolveHistoricalMetric"
 const OperationDeviceServiceRetireDevices = "/device.v1.DeviceService/RetireDevices"
+const OperationDeviceServiceSaveChannelChange = "/device.v1.DeviceService/SaveChannelChange"
+const OperationDeviceServiceSaveConnectionChange = "/device.v1.DeviceService/SaveConnectionChange"
+const OperationDeviceServiceSaveMetricChange = "/device.v1.DeviceService/SaveMetricChange"
+const OperationDeviceServiceSaveMetricStandard = "/device.v1.DeviceService/SaveMetricStandard"
+const OperationDeviceServiceSaveModelCapability = "/device.v1.DeviceService/SaveModelCapability"
 const OperationDeviceServiceSaveModelMaterial = "/device.v1.DeviceService/SaveModelMaterial"
 const OperationDeviceServiceSetModelCover = "/device.v1.DeviceService/SetModelCover"
 const OperationDeviceServiceSplitDeviceType = "/device.v1.DeviceService/SplitDeviceType"
@@ -147,6 +181,8 @@ type DeviceServiceHTTPServer interface {
 	CancelMaterialUpload(context.Context, *CancelMaterialUploadRequest) (*CancelMaterialUploadResponse, error)
 	// ChangeMembership D24 P15
 	ChangeMembership(context.Context, *ChangeMembershipRequest) (*ChangeMembershipResponse, error)
+	// CheckAcquisition X31 P46
+	CheckAcquisition(context.Context, *CheckAcquisitionRequest) (*CheckAcquisitionResponse, error)
 	// ClassifyDeviceModels N35 P31
 	ClassifyDeviceModels(context.Context, *ClassifyDeviceModelsRequest) (*ClassifyDeviceModelsResponse, error)
 	// CorrectModelIdentity N27 P27
@@ -165,6 +201,8 @@ type DeviceServiceHTTPServer interface {
 	DeleteDeviceType(context.Context, *DeleteDeviceTypeRequest) (*DeleteDeviceTypeResponse, error)
 	// DeleteDevices D15 P07
 	DeleteDevices(context.Context, *DeleteDevicesRequest) (*DeleteDevicesResponse, error)
+	// DeleteMetricStandard X08 P44
+	DeleteMetricStandard(context.Context, *DeleteMetricStandardRequest) (*DeleteMetricStandardResponse, error)
 	// DeleteModelMaterial N73 P41
 	DeleteModelMaterial(context.Context, *DeleteModelMaterialRequest) (*DeleteModelMaterialResponse, error)
 	// DisableDeviceModels N31 P29
@@ -181,8 +219,18 @@ type DeviceServiceHTTPServer interface {
 	EnableDeviceType(context.Context, *EnableDeviceTypeRequest) (*EnableDeviceTypeResponse, error)
 	// EnableDevices D09 P04
 	EnableDevices(context.Context, *EnableDevicesRequest) (*EnableDevicesResponse, error)
+	// GenerateChannels X25 P47
+	GenerateChannels(context.Context, *GenerateChannelsRequest) (*GenerateChannelsResponse, error)
+	// GetAcquisitionCapability X18 P46
+	GetAcquisitionCapability(context.Context, *GetAcquisitionCapabilityRequest) (*GetAcquisitionCapabilityResponse, error)
+	// GetAcquisitionOperation X34 P46
+	GetAcquisitionOperation(context.Context, *GetAcquisitionOperationRequest) (*GetAcquisitionOperationResponse, error)
+	// GetAcquisitionSummary X15 P46
+	GetAcquisitionSummary(context.Context, *GetAcquisitionSummaryRequest) (*GetAcquisitionSummaryResponse, error)
 	// GetBindingResult N53 P01
 	GetBindingResult(context.Context, *GetBindingResultRequest) (*GetBindingResultResponse, error)
+	// GetCapabilityOperation X14 P24
+	GetCapabilityOperation(context.Context, *GetCapabilityOperationRequest) (*GetCapabilityOperationResponse, error)
 	// GetDevice D02 P01
 	GetDevice(context.Context, *GetDeviceRequest) (*GetDeviceResponse, error)
 	// GetDeviceGroup D17 P11
@@ -213,20 +261,38 @@ type DeviceServiceHTTPServer interface {
 	GetMaterialUpload(context.Context, *GetMaterialUploadRequest) (*GetMaterialUploadResponse, error)
 	// GetMembershipResult D37 P15
 	GetMembershipResult(context.Context, *GetMembershipResultRequest) (*GetMembershipResultResponse, error)
+	// GetMetricStandard X02 P42
+	GetMetricStandard(context.Context, *GetMetricStandardRequest) (*GetMetricStandardResponse, error)
+	// GetModelCapability X10 P24
+	GetModelCapability(context.Context, *GetModelCapabilityRequest) (*GetModelCapabilityResponse, error)
 	// GetModelOperation N37 P24
 	GetModelOperation(context.Context, *GetModelOperationRequest) (*GetModelOperationResponse, error)
+	// GetStandardOperation X09 P42
+	GetStandardOperation(context.Context, *GetStandardOperationRequest) (*GetStandardOperationResponse, error)
 	// GetTypeOperation N19 P16
 	GetTypeOperation(context.Context, *GetTypeOperationRequest) (*GetTypeOperationResponse, error)
 	// ImportDevices D29 P09
 	ImportDevices(context.Context, *ImportDevicesRequest) (*ImportDevicesResponse, error)
+	// ListAcquisitionChannels X16 P46
+	ListAcquisitionChannels(context.Context, *ListAcquisitionChannelsRequest) (*ListAcquisitionChannelsResponse, error)
+	// ListAcquisitionHistory X30 P51
+	ListAcquisitionHistory(context.Context, *ListAcquisitionHistoryRequest) (*ListAcquisitionHistoryResponse, error)
 	// ListBatchBindingOptions N44 P36
 	ListBatchBindingOptions(context.Context, *ListBatchBindingOptionsRequest) (*ListBatchBindingOptionsResponse, error)
+	// ListCapabilityStandards X11 P45
+	ListCapabilityStandards(context.Context, *ListCapabilityStandardsRequest) (*ListCapabilityStandardsResponse, error)
+	// ListConnectionChoices X27 P50
+	ListConnectionChoices(context.Context, *ListConnectionChoicesRequest) (*ListConnectionChoicesResponse, error)
 	// ListDeletableMaterials N71 P41
 	ListDeletableMaterials(context.Context, *ListDeletableMaterialsRequest) (*ListDeletableMaterialsResponse, error)
+	// ListDeviceConnections X26 P49
+	ListDeviceConnections(context.Context, *ListDeviceConnectionsRequest) (*ListDeviceConnectionsResponse, error)
 	// ListDeviceGroups D16 P11
 	ListDeviceGroups(context.Context, *ListDeviceGroupsRequest) (*ListDeviceGroupsResponse, error)
 	// ListDeviceHistory D03 P08
 	ListDeviceHistory(context.Context, *ListDeviceHistoryRequest) (*ListDeviceHistoryResponse, error)
+	// ListDeviceMetrics X17 P46
+	ListDeviceMetrics(context.Context, *ListDeviceMetricsRequest) (*ListDeviceMetricsResponse, error)
 	// ListDeviceModels N20 P24
 	ListDeviceModels(context.Context, *ListDeviceModelsRequest) (*ListDeviceModelsResponse, error)
 	// ListDeviceTypes N01 P16
@@ -245,6 +311,10 @@ type DeviceServiceHTTPServer interface {
 	ListMaterialVersions(context.Context, *ListMaterialVersionsRequest) (*ListMaterialVersionsResponse, error)
 	// ListMembershipOptions D22 P15
 	ListMembershipOptions(context.Context, *ListMembershipOptionsRequest) (*ListMembershipOptionsResponse, error)
+	// ListMetricChoices X19 P48
+	ListMetricChoices(context.Context, *ListMetricChoicesRequest) (*ListMetricChoicesResponse, error)
+	// ListMetricStandards X01 P42
+	ListMetricStandards(context.Context, *ListMetricStandardsRequest) (*ListMetricStandardsResponse, error)
 	// ListModelBindingOptions N42 P33
 	ListModelBindingOptions(context.Context, *ListModelBindingOptionsRequest) (*ListModelBindingOptionsResponse, error)
 	// ListModelEvents N36 P32
@@ -255,6 +325,10 @@ type DeviceServiceHTTPServer interface {
 	ListPreviewMaterials(context.Context, *ListPreviewMaterialsRequest) (*ListPreviewMaterialsResponse, error)
 	// ListRegistrationOptions N40 P02
 	ListRegistrationOptions(context.Context, *ListRegistrationOptionsRequest) (*ListRegistrationOptionsResponse, error)
+	// ListStandardEvents X03 P42
+	ListStandardEvents(context.Context, *ListStandardEventsRequest) (*ListStandardEventsResponse, error)
+	// ListStandardReferences X04 P42
+	ListStandardReferences(context.Context, *ListStandardReferencesRequest) (*ListStandardReferencesResponse, error)
 	// ListTypeEvents N03 P16
 	ListTypeEvents(context.Context, *ListTypeEventsRequest) (*ListTypeEventsResponse, error)
 	// ListVersionedMaterials N56 P39
@@ -269,6 +343,14 @@ type DeviceServiceHTTPServer interface {
 	PrepareMaterialUpload(context.Context, *PrepareMaterialUploadRequest) (*PrepareMaterialUploadResponse, error)
 	// PreviewBatchModelBinding N51 P36
 	PreviewBatchModelBinding(context.Context, *PreviewBatchModelBindingRequest) (*PreviewBatchModelBindingResponse, error)
+	// PreviewCapabilityChange X12 P45
+	PreviewCapabilityChange(context.Context, *PreviewCapabilityChangeRequest) (*PreviewCapabilityChangeResponse, error)
+	// PreviewChannelChange X20 P47
+	PreviewChannelChange(context.Context, *PreviewChannelChangeRequest) (*PreviewChannelChangeResponse, error)
+	// PreviewChannelGeneration X24 P47
+	PreviewChannelGeneration(context.Context, *PreviewChannelGenerationRequest) (*PreviewChannelGenerationResponse, error)
+	// PreviewConnectionChange X28 P50
+	PreviewConnectionChange(context.Context, *PreviewConnectionChangeRequest) (*PreviewConnectionChangeResponse, error)
 	// PreviewDelete D14 P07
 	PreviewDelete(context.Context, *PreviewDeleteRequest) (*PreviewDeleteResponse, error)
 	// PreviewDeviceUpdate D06 P03
@@ -289,6 +371,8 @@ type DeviceServiceHTTPServer interface {
 	PreviewMaterialDeletion(context.Context, *PreviewMaterialDeletionRequest) (*PreviewMaterialDeletionResponse, error)
 	// PreviewMembership D23 P15
 	PreviewMembership(context.Context, *PreviewMembershipRequest) (*PreviewMembershipResponse, error)
+	// PreviewMetricChange X22 P48
+	PreviewMetricChange(context.Context, *PreviewMetricChangeRequest) (*PreviewMetricChangeResponse, error)
 	// PreviewModelBinding N45 P33
 	PreviewModelBinding(context.Context, *PreviewModelBindingRequest) (*PreviewModelBindingResponse, error)
 	// PreviewModelClassification N34 P31
@@ -313,6 +397,10 @@ type DeviceServiceHTTPServer interface {
 	PreviewRegistration(context.Context, *PreviewRegistrationRequest) (*PreviewRegistrationResponse, error)
 	// PreviewRetire D12 P06
 	PreviewRetire(context.Context, *PreviewRetireRequest) (*PreviewRetireResponse, error)
+	// PreviewStandardChange X05 P43
+	PreviewStandardChange(context.Context, *PreviewStandardChangeRequest) (*PreviewStandardChangeResponse, error)
+	// PreviewStandardDeletion X07 P44
+	PreviewStandardDeletion(context.Context, *PreviewStandardDeletionRequest) (*PreviewStandardDeletionResponse, error)
 	// PreviewTypeDeletion N13 P22
 	PreviewTypeDeletion(context.Context, *PreviewTypeDeletionRequest) (*PreviewTypeDeletionResponse, error)
 	// PreviewTypeDisable N11 P21
@@ -337,8 +425,22 @@ type DeviceServiceHTTPServer interface {
 	RegisterDevice(context.Context, *RegisterDeviceRequest) (*RegisterDeviceResponse, error)
 	// ReplaceDeviceModel N48 P34
 	ReplaceDeviceModel(context.Context, *ReplaceDeviceModelRequest) (*ReplaceDeviceModelResponse, error)
+	// ResolveCurrentMetric X32 P46
+	ResolveCurrentMetric(context.Context, *ResolveCurrentMetricRequest) (*ResolveCurrentMetricResponse, error)
+	// ResolveHistoricalMetric X33 P51
+	ResolveHistoricalMetric(context.Context, *ResolveHistoricalMetricRequest) (*ResolveHistoricalMetricResponse, error)
 	// RetireDevices D13 P06
 	RetireDevices(context.Context, *RetireDevicesRequest) (*RetireDevicesResponse, error)
+	// SaveChannelChange X21 P47
+	SaveChannelChange(context.Context, *SaveChannelChangeRequest) (*SaveChannelChangeResponse, error)
+	// SaveConnectionChange X29 P50
+	SaveConnectionChange(context.Context, *SaveConnectionChangeRequest) (*SaveConnectionChangeResponse, error)
+	// SaveMetricChange X23 P48
+	SaveMetricChange(context.Context, *SaveMetricChangeRequest) (*SaveMetricChangeResponse, error)
+	// SaveMetricStandard X06 P43
+	SaveMetricStandard(context.Context, *SaveMetricStandardRequest) (*SaveMetricStandardResponse, error)
+	// SaveModelCapability X13 P45
+	SaveModelCapability(context.Context, *SaveModelCapabilityRequest) (*SaveModelCapabilityResponse, error)
 	// SaveModelMaterial N69 P40
 	SaveModelMaterial(context.Context, *SaveModelMaterialRequest) (*SaveModelMaterialResponse, error)
 	// SetModelCover N70 P40
@@ -479,6 +581,40 @@ func RegisterDeviceServiceHTTPServer(s *http.Server, srv DeviceServiceHTTPServer
 	r.Handle("POST", "/api/device/v1/materials/delete-preview", _DeviceService_PreviewMaterialDeletion0_HTTP_Handler(srv))
 	r.Handle("POST", "/api/device/v1/materials/delete", _DeviceService_DeleteModelMaterial0_HTTP_Handler(srv))
 	r.Handle("GET", "/api/device/v1/materials/operation", _DeviceService_GetMaterialOperation0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/standards/list", _DeviceService_ListMetricStandards0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/device/v1/standards/detail", _DeviceService_GetMetricStandard0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/standards/history", _DeviceService_ListStandardEvents0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/standards/references", _DeviceService_ListStandardReferences0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/standards/change-preview", _DeviceService_PreviewStandardChange0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/standards/change", _DeviceService_SaveMetricStandard0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/standards/delete-preview", _DeviceService_PreviewStandardDeletion0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/standards/delete", _DeviceService_DeleteMetricStandard0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/device/v1/standards/operation", _DeviceService_GetStandardOperation0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/device/v1/capabilities/detail", _DeviceService_GetModelCapability0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/capabilities/choices", _DeviceService_ListCapabilityStandards0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/capabilities/change-preview", _DeviceService_PreviewCapabilityChange0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/capabilities/change", _DeviceService_SaveModelCapability0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/device/v1/capabilities/operation", _DeviceService_GetCapabilityOperation0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/device/v1/acquisition/summary", _DeviceService_GetAcquisitionSummary0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/acquisition/channels", _DeviceService_ListAcquisitionChannels0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/acquisition/metrics", _DeviceService_ListDeviceMetrics0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/device/v1/acquisition/capability", _DeviceService_GetAcquisitionCapability0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/acquisition/choices", _DeviceService_ListMetricChoices0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/acquisition/channel-preview", _DeviceService_PreviewChannelChange0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/acquisition/channel", _DeviceService_SaveChannelChange0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/acquisition/metric-preview", _DeviceService_PreviewMetricChange0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/acquisition/metric", _DeviceService_SaveMetricChange0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/acquisition/generate-preview", _DeviceService_PreviewChannelGeneration0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/acquisition/generate", _DeviceService_GenerateChannels0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/connections/list", _DeviceService_ListDeviceConnections0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/connections/choices", _DeviceService_ListConnectionChoices0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/connections/change-preview", _DeviceService_PreviewConnectionChange0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/connections/change", _DeviceService_SaveConnectionChange0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/acquisition/history", _DeviceService_ListAcquisitionHistory0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/acquisition/check", _DeviceService_CheckAcquisition0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/acquisition/resolve", _DeviceService_ResolveCurrentMetric0_HTTP_Handler(srv))
+	r.Handle("POST", "/api/device/v1/acquisition/resolve-at", _DeviceService_ResolveHistoricalMetric0_HTTP_Handler(srv))
+	r.Handle("GET", "/api/device/v1/acquisition/operation", _DeviceService_GetAcquisitionOperation0_HTTP_Handler(srv))
 }
 
 func _DeviceService_ListDevices0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
@@ -2647,6 +2783,652 @@ func _DeviceService_GetMaterialOperation0_HTTP_Handler(srv DeviceServiceHTTPServ
 	}
 }
 
+func _DeviceService_ListMetricStandards0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListMetricStandardsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceListMetricStandards)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListMetricStandards(ctx, req.(*ListMetricStandardsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListMetricStandardsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_GetMetricStandard0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in GetMetricStandardRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceGetMetricStandard)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetMetricStandard(ctx, req.(*GetMetricStandardRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GetMetricStandardResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_ListStandardEvents0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListStandardEventsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceListStandardEvents)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListStandardEvents(ctx, req.(*ListStandardEventsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListStandardEventsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_ListStandardReferences0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListStandardReferencesRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceListStandardReferences)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListStandardReferences(ctx, req.(*ListStandardReferencesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListStandardReferencesResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_PreviewStandardChange0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PreviewStandardChangeRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServicePreviewStandardChange)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreviewStandardChange(ctx, req.(*PreviewStandardChangeRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PreviewStandardChangeResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_SaveMetricStandard0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in SaveMetricStandardRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceSaveMetricStandard)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SaveMetricStandard(ctx, req.(*SaveMetricStandardRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SaveMetricStandardResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_PreviewStandardDeletion0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PreviewStandardDeletionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServicePreviewStandardDeletion)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreviewStandardDeletion(ctx, req.(*PreviewStandardDeletionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PreviewStandardDeletionResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_DeleteMetricStandard0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DeleteMetricStandardRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceDeleteMetricStandard)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.DeleteMetricStandard(ctx, req.(*DeleteMetricStandardRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*DeleteMetricStandardResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_GetStandardOperation0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in GetStandardOperationRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceGetStandardOperation)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetStandardOperation(ctx, req.(*GetStandardOperationRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GetStandardOperationResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_GetModelCapability0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in GetModelCapabilityRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceGetModelCapability)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetModelCapability(ctx, req.(*GetModelCapabilityRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GetModelCapabilityResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_ListCapabilityStandards0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListCapabilityStandardsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceListCapabilityStandards)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListCapabilityStandards(ctx, req.(*ListCapabilityStandardsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListCapabilityStandardsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_PreviewCapabilityChange0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PreviewCapabilityChangeRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServicePreviewCapabilityChange)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreviewCapabilityChange(ctx, req.(*PreviewCapabilityChangeRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PreviewCapabilityChangeResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_SaveModelCapability0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in SaveModelCapabilityRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceSaveModelCapability)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SaveModelCapability(ctx, req.(*SaveModelCapabilityRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SaveModelCapabilityResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_GetCapabilityOperation0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in GetCapabilityOperationRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceGetCapabilityOperation)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetCapabilityOperation(ctx, req.(*GetCapabilityOperationRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GetCapabilityOperationResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_GetAcquisitionSummary0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in GetAcquisitionSummaryRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceGetAcquisitionSummary)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetAcquisitionSummary(ctx, req.(*GetAcquisitionSummaryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GetAcquisitionSummaryResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_ListAcquisitionChannels0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListAcquisitionChannelsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceListAcquisitionChannels)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListAcquisitionChannels(ctx, req.(*ListAcquisitionChannelsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListAcquisitionChannelsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_ListDeviceMetrics0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListDeviceMetricsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceListDeviceMetrics)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListDeviceMetrics(ctx, req.(*ListDeviceMetricsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListDeviceMetricsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_GetAcquisitionCapability0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in GetAcquisitionCapabilityRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceGetAcquisitionCapability)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetAcquisitionCapability(ctx, req.(*GetAcquisitionCapabilityRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GetAcquisitionCapabilityResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_ListMetricChoices0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListMetricChoicesRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceListMetricChoices)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListMetricChoices(ctx, req.(*ListMetricChoicesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListMetricChoicesResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_PreviewChannelChange0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PreviewChannelChangeRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServicePreviewChannelChange)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreviewChannelChange(ctx, req.(*PreviewChannelChangeRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PreviewChannelChangeResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_SaveChannelChange0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in SaveChannelChangeRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceSaveChannelChange)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SaveChannelChange(ctx, req.(*SaveChannelChangeRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SaveChannelChangeResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_PreviewMetricChange0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PreviewMetricChangeRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServicePreviewMetricChange)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreviewMetricChange(ctx, req.(*PreviewMetricChangeRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PreviewMetricChangeResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_SaveMetricChange0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in SaveMetricChangeRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceSaveMetricChange)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SaveMetricChange(ctx, req.(*SaveMetricChangeRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SaveMetricChangeResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_PreviewChannelGeneration0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PreviewChannelGenerationRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServicePreviewChannelGeneration)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreviewChannelGeneration(ctx, req.(*PreviewChannelGenerationRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PreviewChannelGenerationResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_GenerateChannels0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in GenerateChannelsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceGenerateChannels)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GenerateChannels(ctx, req.(*GenerateChannelsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GenerateChannelsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_ListDeviceConnections0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListDeviceConnectionsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceListDeviceConnections)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListDeviceConnections(ctx, req.(*ListDeviceConnectionsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListDeviceConnectionsResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_ListConnectionChoices0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListConnectionChoicesRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceListConnectionChoices)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListConnectionChoices(ctx, req.(*ListConnectionChoicesRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListConnectionChoicesResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_PreviewConnectionChange0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in PreviewConnectionChangeRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServicePreviewConnectionChange)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.PreviewConnectionChange(ctx, req.(*PreviewConnectionChangeRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*PreviewConnectionChangeResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_SaveConnectionChange0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in SaveConnectionChangeRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceSaveConnectionChange)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.SaveConnectionChange(ctx, req.(*SaveConnectionChangeRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*SaveConnectionChangeResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_ListAcquisitionHistory0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ListAcquisitionHistoryRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceListAcquisitionHistory)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListAcquisitionHistory(ctx, req.(*ListAcquisitionHistoryRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListAcquisitionHistoryResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_CheckAcquisition0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in CheckAcquisitionRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceCheckAcquisition)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.CheckAcquisition(ctx, req.(*CheckAcquisitionRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*CheckAcquisitionResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_ResolveCurrentMetric0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ResolveCurrentMetricRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceResolveCurrentMetric)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ResolveCurrentMetric(ctx, req.(*ResolveCurrentMetricRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ResolveCurrentMetricResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_ResolveHistoricalMetric0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in ResolveHistoricalMetricRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceResolveHistoricalMetric)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ResolveHistoricalMetric(ctx, req.(*ResolveHistoricalMetricRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ResolveHistoricalMetricResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _DeviceService_GetAcquisitionOperation0_HTTP_Handler(srv DeviceServiceHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in GetAcquisitionOperationRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationDeviceServiceGetAcquisitionOperation)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetAcquisitionOperation(ctx, req.(*GetAcquisitionOperationRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GetAcquisitionOperationResponse)
+		return ctx.Result(200, reply)
+	}
+}
+
 type DeviceServiceHTTPClient interface {
 	// BatchBindDeviceModel N52 P36
 	BatchBindDeviceModel(ctx context.Context, req *BatchBindDeviceModelRequest, opts ...http.CallOption) (rsp *BatchBindDeviceModelResponse, err error)
@@ -2662,6 +3444,8 @@ type DeviceServiceHTTPClient interface {
 	CancelMaterialUpload(ctx context.Context, req *CancelMaterialUploadRequest, opts ...http.CallOption) (rsp *CancelMaterialUploadResponse, err error)
 	// ChangeMembership D24 P15
 	ChangeMembership(ctx context.Context, req *ChangeMembershipRequest, opts ...http.CallOption) (rsp *ChangeMembershipResponse, err error)
+	// CheckAcquisition X31 P46
+	CheckAcquisition(ctx context.Context, req *CheckAcquisitionRequest, opts ...http.CallOption) (rsp *CheckAcquisitionResponse, err error)
 	// ClassifyDeviceModels N35 P31
 	ClassifyDeviceModels(ctx context.Context, req *ClassifyDeviceModelsRequest, opts ...http.CallOption) (rsp *ClassifyDeviceModelsResponse, err error)
 	// CorrectModelIdentity N27 P27
@@ -2680,6 +3464,8 @@ type DeviceServiceHTTPClient interface {
 	DeleteDeviceType(ctx context.Context, req *DeleteDeviceTypeRequest, opts ...http.CallOption) (rsp *DeleteDeviceTypeResponse, err error)
 	// DeleteDevices D15 P07
 	DeleteDevices(ctx context.Context, req *DeleteDevicesRequest, opts ...http.CallOption) (rsp *DeleteDevicesResponse, err error)
+	// DeleteMetricStandard X08 P44
+	DeleteMetricStandard(ctx context.Context, req *DeleteMetricStandardRequest, opts ...http.CallOption) (rsp *DeleteMetricStandardResponse, err error)
 	// DeleteModelMaterial N73 P41
 	DeleteModelMaterial(ctx context.Context, req *DeleteModelMaterialRequest, opts ...http.CallOption) (rsp *DeleteModelMaterialResponse, err error)
 	// DisableDeviceModels N31 P29
@@ -2696,8 +3482,18 @@ type DeviceServiceHTTPClient interface {
 	EnableDeviceType(ctx context.Context, req *EnableDeviceTypeRequest, opts ...http.CallOption) (rsp *EnableDeviceTypeResponse, err error)
 	// EnableDevices D09 P04
 	EnableDevices(ctx context.Context, req *EnableDevicesRequest, opts ...http.CallOption) (rsp *EnableDevicesResponse, err error)
+	// GenerateChannels X25 P47
+	GenerateChannels(ctx context.Context, req *GenerateChannelsRequest, opts ...http.CallOption) (rsp *GenerateChannelsResponse, err error)
+	// GetAcquisitionCapability X18 P46
+	GetAcquisitionCapability(ctx context.Context, req *GetAcquisitionCapabilityRequest, opts ...http.CallOption) (rsp *GetAcquisitionCapabilityResponse, err error)
+	// GetAcquisitionOperation X34 P46
+	GetAcquisitionOperation(ctx context.Context, req *GetAcquisitionOperationRequest, opts ...http.CallOption) (rsp *GetAcquisitionOperationResponse, err error)
+	// GetAcquisitionSummary X15 P46
+	GetAcquisitionSummary(ctx context.Context, req *GetAcquisitionSummaryRequest, opts ...http.CallOption) (rsp *GetAcquisitionSummaryResponse, err error)
 	// GetBindingResult N53 P01
 	GetBindingResult(ctx context.Context, req *GetBindingResultRequest, opts ...http.CallOption) (rsp *GetBindingResultResponse, err error)
+	// GetCapabilityOperation X14 P24
+	GetCapabilityOperation(ctx context.Context, req *GetCapabilityOperationRequest, opts ...http.CallOption) (rsp *GetCapabilityOperationResponse, err error)
 	// GetDevice D02 P01
 	GetDevice(ctx context.Context, req *GetDeviceRequest, opts ...http.CallOption) (rsp *GetDeviceResponse, err error)
 	// GetDeviceGroup D17 P11
@@ -2728,20 +3524,38 @@ type DeviceServiceHTTPClient interface {
 	GetMaterialUpload(ctx context.Context, req *GetMaterialUploadRequest, opts ...http.CallOption) (rsp *GetMaterialUploadResponse, err error)
 	// GetMembershipResult D37 P15
 	GetMembershipResult(ctx context.Context, req *GetMembershipResultRequest, opts ...http.CallOption) (rsp *GetMembershipResultResponse, err error)
+	// GetMetricStandard X02 P42
+	GetMetricStandard(ctx context.Context, req *GetMetricStandardRequest, opts ...http.CallOption) (rsp *GetMetricStandardResponse, err error)
+	// GetModelCapability X10 P24
+	GetModelCapability(ctx context.Context, req *GetModelCapabilityRequest, opts ...http.CallOption) (rsp *GetModelCapabilityResponse, err error)
 	// GetModelOperation N37 P24
 	GetModelOperation(ctx context.Context, req *GetModelOperationRequest, opts ...http.CallOption) (rsp *GetModelOperationResponse, err error)
+	// GetStandardOperation X09 P42
+	GetStandardOperation(ctx context.Context, req *GetStandardOperationRequest, opts ...http.CallOption) (rsp *GetStandardOperationResponse, err error)
 	// GetTypeOperation N19 P16
 	GetTypeOperation(ctx context.Context, req *GetTypeOperationRequest, opts ...http.CallOption) (rsp *GetTypeOperationResponse, err error)
 	// ImportDevices D29 P09
 	ImportDevices(ctx context.Context, req *ImportDevicesRequest, opts ...http.CallOption) (rsp *ImportDevicesResponse, err error)
+	// ListAcquisitionChannels X16 P46
+	ListAcquisitionChannels(ctx context.Context, req *ListAcquisitionChannelsRequest, opts ...http.CallOption) (rsp *ListAcquisitionChannelsResponse, err error)
+	// ListAcquisitionHistory X30 P51
+	ListAcquisitionHistory(ctx context.Context, req *ListAcquisitionHistoryRequest, opts ...http.CallOption) (rsp *ListAcquisitionHistoryResponse, err error)
 	// ListBatchBindingOptions N44 P36
 	ListBatchBindingOptions(ctx context.Context, req *ListBatchBindingOptionsRequest, opts ...http.CallOption) (rsp *ListBatchBindingOptionsResponse, err error)
+	// ListCapabilityStandards X11 P45
+	ListCapabilityStandards(ctx context.Context, req *ListCapabilityStandardsRequest, opts ...http.CallOption) (rsp *ListCapabilityStandardsResponse, err error)
+	// ListConnectionChoices X27 P50
+	ListConnectionChoices(ctx context.Context, req *ListConnectionChoicesRequest, opts ...http.CallOption) (rsp *ListConnectionChoicesResponse, err error)
 	// ListDeletableMaterials N71 P41
 	ListDeletableMaterials(ctx context.Context, req *ListDeletableMaterialsRequest, opts ...http.CallOption) (rsp *ListDeletableMaterialsResponse, err error)
+	// ListDeviceConnections X26 P49
+	ListDeviceConnections(ctx context.Context, req *ListDeviceConnectionsRequest, opts ...http.CallOption) (rsp *ListDeviceConnectionsResponse, err error)
 	// ListDeviceGroups D16 P11
 	ListDeviceGroups(ctx context.Context, req *ListDeviceGroupsRequest, opts ...http.CallOption) (rsp *ListDeviceGroupsResponse, err error)
 	// ListDeviceHistory D03 P08
 	ListDeviceHistory(ctx context.Context, req *ListDeviceHistoryRequest, opts ...http.CallOption) (rsp *ListDeviceHistoryResponse, err error)
+	// ListDeviceMetrics X17 P46
+	ListDeviceMetrics(ctx context.Context, req *ListDeviceMetricsRequest, opts ...http.CallOption) (rsp *ListDeviceMetricsResponse, err error)
 	// ListDeviceModels N20 P24
 	ListDeviceModels(ctx context.Context, req *ListDeviceModelsRequest, opts ...http.CallOption) (rsp *ListDeviceModelsResponse, err error)
 	// ListDeviceTypes N01 P16
@@ -2760,6 +3574,10 @@ type DeviceServiceHTTPClient interface {
 	ListMaterialVersions(ctx context.Context, req *ListMaterialVersionsRequest, opts ...http.CallOption) (rsp *ListMaterialVersionsResponse, err error)
 	// ListMembershipOptions D22 P15
 	ListMembershipOptions(ctx context.Context, req *ListMembershipOptionsRequest, opts ...http.CallOption) (rsp *ListMembershipOptionsResponse, err error)
+	// ListMetricChoices X19 P48
+	ListMetricChoices(ctx context.Context, req *ListMetricChoicesRequest, opts ...http.CallOption) (rsp *ListMetricChoicesResponse, err error)
+	// ListMetricStandards X01 P42
+	ListMetricStandards(ctx context.Context, req *ListMetricStandardsRequest, opts ...http.CallOption) (rsp *ListMetricStandardsResponse, err error)
 	// ListModelBindingOptions N42 P33
 	ListModelBindingOptions(ctx context.Context, req *ListModelBindingOptionsRequest, opts ...http.CallOption) (rsp *ListModelBindingOptionsResponse, err error)
 	// ListModelEvents N36 P32
@@ -2770,6 +3588,10 @@ type DeviceServiceHTTPClient interface {
 	ListPreviewMaterials(ctx context.Context, req *ListPreviewMaterialsRequest, opts ...http.CallOption) (rsp *ListPreviewMaterialsResponse, err error)
 	// ListRegistrationOptions N40 P02
 	ListRegistrationOptions(ctx context.Context, req *ListRegistrationOptionsRequest, opts ...http.CallOption) (rsp *ListRegistrationOptionsResponse, err error)
+	// ListStandardEvents X03 P42
+	ListStandardEvents(ctx context.Context, req *ListStandardEventsRequest, opts ...http.CallOption) (rsp *ListStandardEventsResponse, err error)
+	// ListStandardReferences X04 P42
+	ListStandardReferences(ctx context.Context, req *ListStandardReferencesRequest, opts ...http.CallOption) (rsp *ListStandardReferencesResponse, err error)
 	// ListTypeEvents N03 P16
 	ListTypeEvents(ctx context.Context, req *ListTypeEventsRequest, opts ...http.CallOption) (rsp *ListTypeEventsResponse, err error)
 	// ListVersionedMaterials N56 P39
@@ -2784,6 +3606,14 @@ type DeviceServiceHTTPClient interface {
 	PrepareMaterialUpload(ctx context.Context, req *PrepareMaterialUploadRequest, opts ...http.CallOption) (rsp *PrepareMaterialUploadResponse, err error)
 	// PreviewBatchModelBinding N51 P36
 	PreviewBatchModelBinding(ctx context.Context, req *PreviewBatchModelBindingRequest, opts ...http.CallOption) (rsp *PreviewBatchModelBindingResponse, err error)
+	// PreviewCapabilityChange X12 P45
+	PreviewCapabilityChange(ctx context.Context, req *PreviewCapabilityChangeRequest, opts ...http.CallOption) (rsp *PreviewCapabilityChangeResponse, err error)
+	// PreviewChannelChange X20 P47
+	PreviewChannelChange(ctx context.Context, req *PreviewChannelChangeRequest, opts ...http.CallOption) (rsp *PreviewChannelChangeResponse, err error)
+	// PreviewChannelGeneration X24 P47
+	PreviewChannelGeneration(ctx context.Context, req *PreviewChannelGenerationRequest, opts ...http.CallOption) (rsp *PreviewChannelGenerationResponse, err error)
+	// PreviewConnectionChange X28 P50
+	PreviewConnectionChange(ctx context.Context, req *PreviewConnectionChangeRequest, opts ...http.CallOption) (rsp *PreviewConnectionChangeResponse, err error)
 	// PreviewDelete D14 P07
 	PreviewDelete(ctx context.Context, req *PreviewDeleteRequest, opts ...http.CallOption) (rsp *PreviewDeleteResponse, err error)
 	// PreviewDeviceUpdate D06 P03
@@ -2804,6 +3634,8 @@ type DeviceServiceHTTPClient interface {
 	PreviewMaterialDeletion(ctx context.Context, req *PreviewMaterialDeletionRequest, opts ...http.CallOption) (rsp *PreviewMaterialDeletionResponse, err error)
 	// PreviewMembership D23 P15
 	PreviewMembership(ctx context.Context, req *PreviewMembershipRequest, opts ...http.CallOption) (rsp *PreviewMembershipResponse, err error)
+	// PreviewMetricChange X22 P48
+	PreviewMetricChange(ctx context.Context, req *PreviewMetricChangeRequest, opts ...http.CallOption) (rsp *PreviewMetricChangeResponse, err error)
 	// PreviewModelBinding N45 P33
 	PreviewModelBinding(ctx context.Context, req *PreviewModelBindingRequest, opts ...http.CallOption) (rsp *PreviewModelBindingResponse, err error)
 	// PreviewModelClassification N34 P31
@@ -2828,6 +3660,10 @@ type DeviceServiceHTTPClient interface {
 	PreviewRegistration(ctx context.Context, req *PreviewRegistrationRequest, opts ...http.CallOption) (rsp *PreviewRegistrationResponse, err error)
 	// PreviewRetire D12 P06
 	PreviewRetire(ctx context.Context, req *PreviewRetireRequest, opts ...http.CallOption) (rsp *PreviewRetireResponse, err error)
+	// PreviewStandardChange X05 P43
+	PreviewStandardChange(ctx context.Context, req *PreviewStandardChangeRequest, opts ...http.CallOption) (rsp *PreviewStandardChangeResponse, err error)
+	// PreviewStandardDeletion X07 P44
+	PreviewStandardDeletion(ctx context.Context, req *PreviewStandardDeletionRequest, opts ...http.CallOption) (rsp *PreviewStandardDeletionResponse, err error)
 	// PreviewTypeDeletion N13 P22
 	PreviewTypeDeletion(ctx context.Context, req *PreviewTypeDeletionRequest, opts ...http.CallOption) (rsp *PreviewTypeDeletionResponse, err error)
 	// PreviewTypeDisable N11 P21
@@ -2852,8 +3688,22 @@ type DeviceServiceHTTPClient interface {
 	RegisterDevice(ctx context.Context, req *RegisterDeviceRequest, opts ...http.CallOption) (rsp *RegisterDeviceResponse, err error)
 	// ReplaceDeviceModel N48 P34
 	ReplaceDeviceModel(ctx context.Context, req *ReplaceDeviceModelRequest, opts ...http.CallOption) (rsp *ReplaceDeviceModelResponse, err error)
+	// ResolveCurrentMetric X32 P46
+	ResolveCurrentMetric(ctx context.Context, req *ResolveCurrentMetricRequest, opts ...http.CallOption) (rsp *ResolveCurrentMetricResponse, err error)
+	// ResolveHistoricalMetric X33 P51
+	ResolveHistoricalMetric(ctx context.Context, req *ResolveHistoricalMetricRequest, opts ...http.CallOption) (rsp *ResolveHistoricalMetricResponse, err error)
 	// RetireDevices D13 P06
 	RetireDevices(ctx context.Context, req *RetireDevicesRequest, opts ...http.CallOption) (rsp *RetireDevicesResponse, err error)
+	// SaveChannelChange X21 P47
+	SaveChannelChange(ctx context.Context, req *SaveChannelChangeRequest, opts ...http.CallOption) (rsp *SaveChannelChangeResponse, err error)
+	// SaveConnectionChange X29 P50
+	SaveConnectionChange(ctx context.Context, req *SaveConnectionChangeRequest, opts ...http.CallOption) (rsp *SaveConnectionChangeResponse, err error)
+	// SaveMetricChange X23 P48
+	SaveMetricChange(ctx context.Context, req *SaveMetricChangeRequest, opts ...http.CallOption) (rsp *SaveMetricChangeResponse, err error)
+	// SaveMetricStandard X06 P43
+	SaveMetricStandard(ctx context.Context, req *SaveMetricStandardRequest, opts ...http.CallOption) (rsp *SaveMetricStandardResponse, err error)
+	// SaveModelCapability X13 P45
+	SaveModelCapability(ctx context.Context, req *SaveModelCapabilityRequest, opts ...http.CallOption) (rsp *SaveModelCapabilityResponse, err error)
 	// SaveModelMaterial N69 P40
 	SaveModelMaterial(ctx context.Context, req *SaveModelMaterialRequest, opts ...http.CallOption) (rsp *SaveModelMaterialResponse, err error)
 	// SetModelCover N70 P40
@@ -3003,6 +3853,24 @@ func (c *DeviceServiceHTTPClientImpl) ChangeMembership(ctx context.Context, in *
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationDeviceServiceChangeMembership),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// CheckAcquisition X31 P46
+func (c *DeviceServiceHTTPClientImpl) CheckAcquisition(ctx context.Context, in *CheckAcquisitionRequest, opts ...http.CallOption) (*CheckAcquisitionResponse, error) {
+	var out CheckAcquisitionResponse
+	pattern := "/api/device/v1/acquisition/check"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceCheckAcquisition),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -3174,6 +4042,24 @@ func (c *DeviceServiceHTTPClientImpl) DeleteDevices(ctx context.Context, in *Del
 	return &out, nil
 }
 
+// DeleteMetricStandard X08 P44
+func (c *DeviceServiceHTTPClientImpl) DeleteMetricStandard(ctx context.Context, in *DeleteMetricStandardRequest, opts ...http.CallOption) (*DeleteMetricStandardResponse, error) {
+	var out DeleteMetricStandardResponse
+	pattern := "/api/device/v1/standards/delete"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceDeleteMetricStandard),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // DeleteModelMaterial N73 P41
 func (c *DeviceServiceHTTPClientImpl) DeleteModelMaterial(ctx context.Context, in *DeleteModelMaterialRequest, opts ...http.CallOption) (*DeleteModelMaterialResponse, error) {
 	var out DeleteModelMaterialResponse
@@ -3317,6 +4203,75 @@ func (c *DeviceServiceHTTPClientImpl) EnableDevices(ctx context.Context, in *Ena
 	return &out, nil
 }
 
+// GenerateChannels X25 P47
+func (c *DeviceServiceHTTPClientImpl) GenerateChannels(ctx context.Context, in *GenerateChannelsRequest, opts ...http.CallOption) (*GenerateChannelsResponse, error) {
+	var out GenerateChannelsResponse
+	pattern := "/api/device/v1/acquisition/generate"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceGenerateChannels),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetAcquisitionCapability X18 P46
+func (c *DeviceServiceHTTPClientImpl) GetAcquisitionCapability(ctx context.Context, in *GetAcquisitionCapabilityRequest, opts ...http.CallOption) (*GetAcquisitionCapabilityResponse, error) {
+	var out GetAcquisitionCapabilityResponse
+	pattern := "/api/device/v1/acquisition/capability"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationDeviceServiceGetAcquisitionCapability),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetAcquisitionOperation X34 P46
+func (c *DeviceServiceHTTPClientImpl) GetAcquisitionOperation(ctx context.Context, in *GetAcquisitionOperationRequest, opts ...http.CallOption) (*GetAcquisitionOperationResponse, error) {
+	var out GetAcquisitionOperationResponse
+	pattern := "/api/device/v1/acquisition/operation"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationDeviceServiceGetAcquisitionOperation),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetAcquisitionSummary X15 P46
+func (c *DeviceServiceHTTPClientImpl) GetAcquisitionSummary(ctx context.Context, in *GetAcquisitionSummaryRequest, opts ...http.CallOption) (*GetAcquisitionSummaryResponse, error) {
+	var out GetAcquisitionSummaryResponse
+	pattern := "/api/device/v1/acquisition/summary"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationDeviceServiceGetAcquisitionSummary),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // GetBindingResult N53 P01
 func (c *DeviceServiceHTTPClientImpl) GetBindingResult(ctx context.Context, in *GetBindingResultRequest, opts ...http.CallOption) (*GetBindingResultResponse, error) {
 	var out GetBindingResultResponse
@@ -3325,6 +4280,23 @@ func (c *DeviceServiceHTTPClientImpl) GetBindingResult(ctx context.Context, in *
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationDeviceServiceGetBindingResult),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetCapabilityOperation X14 P24
+func (c *DeviceServiceHTTPClientImpl) GetCapabilityOperation(ctx context.Context, in *GetCapabilityOperationRequest, opts ...http.CallOption) (*GetCapabilityOperationResponse, error) {
+	var out GetCapabilityOperationResponse
+	pattern := "/api/device/v1/capabilities/operation"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationDeviceServiceGetCapabilityOperation),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -3589,6 +4561,40 @@ func (c *DeviceServiceHTTPClientImpl) GetMembershipResult(ctx context.Context, i
 	return &out, nil
 }
 
+// GetMetricStandard X02 P42
+func (c *DeviceServiceHTTPClientImpl) GetMetricStandard(ctx context.Context, in *GetMetricStandardRequest, opts ...http.CallOption) (*GetMetricStandardResponse, error) {
+	var out GetMetricStandardResponse
+	pattern := "/api/device/v1/standards/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationDeviceServiceGetMetricStandard),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetModelCapability X10 P24
+func (c *DeviceServiceHTTPClientImpl) GetModelCapability(ctx context.Context, in *GetModelCapabilityRequest, opts ...http.CallOption) (*GetModelCapabilityResponse, error) {
+	var out GetModelCapabilityResponse
+	pattern := "/api/device/v1/capabilities/detail"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationDeviceServiceGetModelCapability),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // GetModelOperation N37 P24
 func (c *DeviceServiceHTTPClientImpl) GetModelOperation(ctx context.Context, in *GetModelOperationRequest, opts ...http.CallOption) (*GetModelOperationResponse, error) {
 	var out GetModelOperationResponse
@@ -3597,6 +4603,23 @@ func (c *DeviceServiceHTTPClientImpl) GetModelOperation(ctx context.Context, in 
 	opts = append([]http.CallOption{
 		http.Accept("application/protojson"),
 		http.Operation(OperationDeviceServiceGetModelOperation),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// GetStandardOperation X09 P42
+func (c *DeviceServiceHTTPClientImpl) GetStandardOperation(ctx context.Context, in *GetStandardOperationRequest, opts ...http.CallOption) (*GetStandardOperationResponse, error) {
+	var out GetStandardOperationResponse
+	pattern := "/api/device/v1/standards/operation"
+	path := http.BuildPath(pattern, in, http.WithQueryParams())
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.Operation(OperationDeviceServiceGetStandardOperation),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
@@ -3641,6 +4664,42 @@ func (c *DeviceServiceHTTPClientImpl) ImportDevices(ctx context.Context, in *Imp
 	return &out, nil
 }
 
+// ListAcquisitionChannels X16 P46
+func (c *DeviceServiceHTTPClientImpl) ListAcquisitionChannels(ctx context.Context, in *ListAcquisitionChannelsRequest, opts ...http.CallOption) (*ListAcquisitionChannelsResponse, error) {
+	var out ListAcquisitionChannelsResponse
+	pattern := "/api/device/v1/acquisition/channels"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceListAcquisitionChannels),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListAcquisitionHistory X30 P51
+func (c *DeviceServiceHTTPClientImpl) ListAcquisitionHistory(ctx context.Context, in *ListAcquisitionHistoryRequest, opts ...http.CallOption) (*ListAcquisitionHistoryResponse, error) {
+	var out ListAcquisitionHistoryResponse
+	pattern := "/api/device/v1/acquisition/history"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceListAcquisitionHistory),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ListBatchBindingOptions N44 P36
 func (c *DeviceServiceHTTPClientImpl) ListBatchBindingOptions(ctx context.Context, in *ListBatchBindingOptionsRequest, opts ...http.CallOption) (*ListBatchBindingOptionsResponse, error) {
 	var out ListBatchBindingOptionsResponse
@@ -3659,6 +4718,42 @@ func (c *DeviceServiceHTTPClientImpl) ListBatchBindingOptions(ctx context.Contex
 	return &out, nil
 }
 
+// ListCapabilityStandards X11 P45
+func (c *DeviceServiceHTTPClientImpl) ListCapabilityStandards(ctx context.Context, in *ListCapabilityStandardsRequest, opts ...http.CallOption) (*ListCapabilityStandardsResponse, error) {
+	var out ListCapabilityStandardsResponse
+	pattern := "/api/device/v1/capabilities/choices"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceListCapabilityStandards),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListConnectionChoices X27 P50
+func (c *DeviceServiceHTTPClientImpl) ListConnectionChoices(ctx context.Context, in *ListConnectionChoicesRequest, opts ...http.CallOption) (*ListConnectionChoicesResponse, error) {
+	var out ListConnectionChoicesResponse
+	pattern := "/api/device/v1/connections/choices"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceListConnectionChoices),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ListDeletableMaterials N71 P41
 func (c *DeviceServiceHTTPClientImpl) ListDeletableMaterials(ctx context.Context, in *ListDeletableMaterialsRequest, opts ...http.CallOption) (*ListDeletableMaterialsResponse, error) {
 	var out ListDeletableMaterialsResponse
@@ -3668,6 +4763,24 @@ func (c *DeviceServiceHTTPClientImpl) ListDeletableMaterials(ctx context.Context
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationDeviceServiceListDeletableMaterials),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListDeviceConnections X26 P49
+func (c *DeviceServiceHTTPClientImpl) ListDeviceConnections(ctx context.Context, in *ListDeviceConnectionsRequest, opts ...http.CallOption) (*ListDeviceConnectionsResponse, error) {
+	var out ListDeviceConnectionsResponse
+	pattern := "/api/device/v1/connections/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceListDeviceConnections),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -3705,6 +4818,24 @@ func (c *DeviceServiceHTTPClientImpl) ListDeviceHistory(ctx context.Context, in 
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListDeviceMetrics X17 P46
+func (c *DeviceServiceHTTPClientImpl) ListDeviceMetrics(ctx context.Context, in *ListDeviceMetricsRequest, opts ...http.CallOption) (*ListDeviceMetricsResponse, error) {
+	var out ListDeviceMetricsResponse
+	pattern := "/api/device/v1/acquisition/metrics"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceListDeviceMetrics),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -3871,6 +5002,42 @@ func (c *DeviceServiceHTTPClientImpl) ListMembershipOptions(ctx context.Context,
 	return &out, nil
 }
 
+// ListMetricChoices X19 P48
+func (c *DeviceServiceHTTPClientImpl) ListMetricChoices(ctx context.Context, in *ListMetricChoicesRequest, opts ...http.CallOption) (*ListMetricChoicesResponse, error) {
+	var out ListMetricChoicesResponse
+	pattern := "/api/device/v1/acquisition/choices"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceListMetricChoices),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListMetricStandards X01 P42
+func (c *DeviceServiceHTTPClientImpl) ListMetricStandards(ctx context.Context, in *ListMetricStandardsRequest, opts ...http.CallOption) (*ListMetricStandardsResponse, error) {
+	var out ListMetricStandardsResponse
+	pattern := "/api/device/v1/standards/list"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceListMetricStandards),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // ListModelBindingOptions N42 P33
 func (c *DeviceServiceHTTPClientImpl) ListModelBindingOptions(ctx context.Context, in *ListModelBindingOptionsRequest, opts ...http.CallOption) (*ListModelBindingOptionsResponse, error) {
 	var out ListModelBindingOptionsResponse
@@ -3951,6 +5118,42 @@ func (c *DeviceServiceHTTPClientImpl) ListRegistrationOptions(ctx context.Contex
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationDeviceServiceListRegistrationOptions),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListStandardEvents X03 P42
+func (c *DeviceServiceHTTPClientImpl) ListStandardEvents(ctx context.Context, in *ListStandardEventsRequest, opts ...http.CallOption) (*ListStandardEventsResponse, error) {
+	var out ListStandardEventsResponse
+	pattern := "/api/device/v1/standards/history"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceListStandardEvents),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ListStandardReferences X04 P42
+func (c *DeviceServiceHTTPClientImpl) ListStandardReferences(ctx context.Context, in *ListStandardReferencesRequest, opts ...http.CallOption) (*ListStandardReferencesResponse, error) {
+	var out ListStandardReferencesResponse
+	pattern := "/api/device/v1/standards/references"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceListStandardReferences),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -4075,6 +5278,78 @@ func (c *DeviceServiceHTTPClientImpl) PreviewBatchModelBinding(ctx context.Conte
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationDeviceServicePreviewBatchModelBinding),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PreviewCapabilityChange X12 P45
+func (c *DeviceServiceHTTPClientImpl) PreviewCapabilityChange(ctx context.Context, in *PreviewCapabilityChangeRequest, opts ...http.CallOption) (*PreviewCapabilityChangeResponse, error) {
+	var out PreviewCapabilityChangeResponse
+	pattern := "/api/device/v1/capabilities/change-preview"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServicePreviewCapabilityChange),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PreviewChannelChange X20 P47
+func (c *DeviceServiceHTTPClientImpl) PreviewChannelChange(ctx context.Context, in *PreviewChannelChangeRequest, opts ...http.CallOption) (*PreviewChannelChangeResponse, error) {
+	var out PreviewChannelChangeResponse
+	pattern := "/api/device/v1/acquisition/channel-preview"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServicePreviewChannelChange),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PreviewChannelGeneration X24 P47
+func (c *DeviceServiceHTTPClientImpl) PreviewChannelGeneration(ctx context.Context, in *PreviewChannelGenerationRequest, opts ...http.CallOption) (*PreviewChannelGenerationResponse, error) {
+	var out PreviewChannelGenerationResponse
+	pattern := "/api/device/v1/acquisition/generate-preview"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServicePreviewChannelGeneration),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PreviewConnectionChange X28 P50
+func (c *DeviceServiceHTTPClientImpl) PreviewConnectionChange(ctx context.Context, in *PreviewConnectionChangeRequest, opts ...http.CallOption) (*PreviewConnectionChangeResponse, error) {
+	var out PreviewConnectionChangeResponse
+	pattern := "/api/device/v1/connections/change-preview"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServicePreviewConnectionChange),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -4255,6 +5530,24 @@ func (c *DeviceServiceHTTPClientImpl) PreviewMembership(ctx context.Context, in 
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationDeviceServicePreviewMembership),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PreviewMetricChange X22 P48
+func (c *DeviceServiceHTTPClientImpl) PreviewMetricChange(ctx context.Context, in *PreviewMetricChangeRequest, opts ...http.CallOption) (*PreviewMetricChangeResponse, error) {
+	var out PreviewMetricChangeResponse
+	pattern := "/api/device/v1/acquisition/metric-preview"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServicePreviewMetricChange),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
@@ -4480,6 +5773,42 @@ func (c *DeviceServiceHTTPClientImpl) PreviewRetire(ctx context.Context, in *Pre
 	return &out, nil
 }
 
+// PreviewStandardChange X05 P43
+func (c *DeviceServiceHTTPClientImpl) PreviewStandardChange(ctx context.Context, in *PreviewStandardChangeRequest, opts ...http.CallOption) (*PreviewStandardChangeResponse, error) {
+	var out PreviewStandardChangeResponse
+	pattern := "/api/device/v1/standards/change-preview"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServicePreviewStandardChange),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// PreviewStandardDeletion X07 P44
+func (c *DeviceServiceHTTPClientImpl) PreviewStandardDeletion(ctx context.Context, in *PreviewStandardDeletionRequest, opts ...http.CallOption) (*PreviewStandardDeletionResponse, error) {
+	var out PreviewStandardDeletionResponse
+	pattern := "/api/device/v1/standards/delete-preview"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServicePreviewStandardDeletion),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // PreviewTypeDeletion N13 P22
 func (c *DeviceServiceHTTPClientImpl) PreviewTypeDeletion(ctx context.Context, in *PreviewTypeDeletionRequest, opts ...http.CallOption) (*PreviewTypeDeletionResponse, error) {
 	var out PreviewTypeDeletionResponse
@@ -4696,6 +6025,42 @@ func (c *DeviceServiceHTTPClientImpl) ReplaceDeviceModel(ctx context.Context, in
 	return &out, nil
 }
 
+// ResolveCurrentMetric X32 P46
+func (c *DeviceServiceHTTPClientImpl) ResolveCurrentMetric(ctx context.Context, in *ResolveCurrentMetricRequest, opts ...http.CallOption) (*ResolveCurrentMetricResponse, error) {
+	var out ResolveCurrentMetricResponse
+	pattern := "/api/device/v1/acquisition/resolve"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceResolveCurrentMetric),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// ResolveHistoricalMetric X33 P51
+func (c *DeviceServiceHTTPClientImpl) ResolveHistoricalMetric(ctx context.Context, in *ResolveHistoricalMetricRequest, opts ...http.CallOption) (*ResolveHistoricalMetricResponse, error) {
+	var out ResolveHistoricalMetricResponse
+	pattern := "/api/device/v1/acquisition/resolve-at"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceResolveHistoricalMetric),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
 // RetireDevices D13 P06
 func (c *DeviceServiceHTTPClientImpl) RetireDevices(ctx context.Context, in *RetireDevicesRequest, opts ...http.CallOption) (*RetireDevicesResponse, error) {
 	var out RetireDevicesResponse
@@ -4705,6 +6070,96 @@ func (c *DeviceServiceHTTPClientImpl) RetireDevices(ctx context.Context, in *Ret
 		http.Accept("application/protojson"),
 		http.ContentType("application/protojson"),
 		http.Operation(OperationDeviceServiceRetireDevices),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SaveChannelChange X21 P47
+func (c *DeviceServiceHTTPClientImpl) SaveChannelChange(ctx context.Context, in *SaveChannelChangeRequest, opts ...http.CallOption) (*SaveChannelChangeResponse, error) {
+	var out SaveChannelChangeResponse
+	pattern := "/api/device/v1/acquisition/channel"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceSaveChannelChange),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SaveConnectionChange X29 P50
+func (c *DeviceServiceHTTPClientImpl) SaveConnectionChange(ctx context.Context, in *SaveConnectionChangeRequest, opts ...http.CallOption) (*SaveConnectionChangeResponse, error) {
+	var out SaveConnectionChangeResponse
+	pattern := "/api/device/v1/connections/change"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceSaveConnectionChange),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SaveMetricChange X23 P48
+func (c *DeviceServiceHTTPClientImpl) SaveMetricChange(ctx context.Context, in *SaveMetricChangeRequest, opts ...http.CallOption) (*SaveMetricChangeResponse, error) {
+	var out SaveMetricChangeResponse
+	pattern := "/api/device/v1/acquisition/metric"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceSaveMetricChange),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SaveMetricStandard X06 P43
+func (c *DeviceServiceHTTPClientImpl) SaveMetricStandard(ctx context.Context, in *SaveMetricStandardRequest, opts ...http.CallOption) (*SaveMetricStandardResponse, error) {
+	var out SaveMetricStandardResponse
+	pattern := "/api/device/v1/standards/change"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceSaveMetricStandard),
+		http.PathTemplate(pattern),
+	}, opts...)
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+// SaveModelCapability X13 P45
+func (c *DeviceServiceHTTPClientImpl) SaveModelCapability(ctx context.Context, in *SaveModelCapabilityRequest, opts ...http.CallOption) (*SaveModelCapabilityResponse, error) {
+	var out SaveModelCapabilityResponse
+	pattern := "/api/device/v1/capabilities/change"
+	path := http.BuildPath(pattern, in)
+	opts = append([]http.CallOption{
+		http.Accept("application/protojson"),
+		http.ContentType("application/protojson"),
+		http.Operation(OperationDeviceServiceSaveModelCapability),
 		http.PathTemplate(pattern),
 	}, opts...)
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)

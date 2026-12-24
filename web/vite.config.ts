@@ -22,7 +22,9 @@ export default defineConfig({
     port: 5173,
     strictPort: true,
     proxy: {
-      '/api': 'http://server:8080',
+      // Forward the original ProtoJSON byte stream, including the five
+      // 256 KiB acquisition previews. The server enforces per-method limits.
+      '/api': { target: 'http://server:8080', changeOrigin: false },
       '/readyz': 'http://server:8080',
       '/healthz': 'http://server:8080',
     },

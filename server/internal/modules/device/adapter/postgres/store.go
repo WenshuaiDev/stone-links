@@ -125,7 +125,7 @@ type Device struct {
 	FirstEnabledAt, RetiredAt                              *time.Time
 	RetiredGroups                                          []GroupLabel
 	Groups                                                 []GroupLabel
-	Referenced                                             bool
+	Referenced, Wired                                      bool
 }
 
 func (x Device) GroupIDs() []string {
@@ -160,7 +160,7 @@ func (s Store) Devices(q Query, limit, offset int) ([]Device, error) {
  (SELECT json_agg(json_build_object('ID',g.id,'Name',g.name) ORDER BY g.name,g.id)
   FROM device_group_members m JOIN device_groups g ON g.id=m.group_id
   WHERE m.device_id=d.id AND g.deleted_at IS NULL),
- EXISTS(SELECT 1 FROM device_references r WHERE r.device_id=d.id)`+deviceSource+q.where()+q.page("d", limit, offset), q.args...)
+ (EXISTS(SELECT 1 FROM device_references r WHERE r.device_id=d.id) OR device_acquisition_used(d.id)),device_wired(d.id)`+deviceSource+q.where()+q.page("d", limit, offset), q.args...)
 	if err != nil {
 		return nil, err
 	}
@@ -171,7 +171,7 @@ func (s Store) Devices(q Query, limit, offset int) ([]Device, error) {
 		var retired, groups, pathIDs, pathNames []byte
 		err = rows.Scan(&x.ID, &x.Code, &x.Name, &x.TypeID, &pathIDs, &pathNames, &x.Manufacturer, &x.ModelID, &x.ModelCode, &x.ModelName, &x.VendorModel, &x.HardwareVersion, &x.Stamp, &x.CatalogUpdated, &x.SerialNumber, &x.Remark, &x.Status,
 			&x.Version, &x.MembershipVersion, &x.Creator, &x.CreatorName, &x.Updater, &x.UpdaterName, &x.CreatedAt, &x.UpdatedAt, &x.FirstEnabledAt, &x.RetiredAt,
-			&x.RetiredBy, &x.RetiredByName, &x.RetireReason, &retired, &groups, &x.Referenced)
+			&x.RetiredBy, &x.RetiredByName, &x.RetireReason, &retired, &groups, &x.Referenced, &x.Wired)
 		if err != nil {
 			return nil, err
 		}

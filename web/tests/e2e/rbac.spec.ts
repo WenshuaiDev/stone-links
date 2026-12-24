@@ -338,8 +338,29 @@ test('RBAC 11.1 · 双会话、独立来源、撤权、到期、身份失效与�
       if (grant) await action(a, 'read').check()
       else await action(a, 'read').uncheck()
       await explanation(a)
-      await review(a)
+      // Delay each stage of the new revision's read in turn. The success
+      // notice must be safe to act on immediately, even in WebKit.
+      const permissions = '/api/v1/roles/' + readRole.split('/').at(-1) + '/permissions'
+      const target = (url: URL) => url.pathname === (grant ? '/api/v1/permissions' : permissions)
+      let resume!: () => void
+      const hold = new Promise<void>(resolve => { resume = resolve })
+      await a.route(target, async route => {
+        if (route.request().method() === 'GET') await hold
+        await route.continue()
+      })
+      try {
+        const reread = a.waitForRequest(r => r.method() === 'GET' && target(new URL(r.url())))
+        await review(a)
+        await reread
+        await expect(confirmation).toHaveCount(0)
+        await expect(a.getByText('功能权限已更新', { exact: true })).toHaveCount(0)
+      } finally {
+        resume()
+        // Removing interception before continue() finishes can release the GET twice.
+        await a.unrouteAll({ behavior: 'wait' })
+      }
       await expect(a.getByText('功能权限已更新', { exact: true })).toBeVisible()
+      await expect(action(a, 'read')).toBeChecked({ checked: grant })
       expect(await read(two, '/users')).toBe(403)
     }
     await a.goto(fresh)

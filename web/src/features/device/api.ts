@@ -4,6 +4,13 @@ import { DeviceService } from '@/gen/device/v1/device_pb'
 import { idPattern, route, type RequestPolicy } from '@/lib/client'
 
 export const reasons: Record<string, string> = {
+  STANDARD_DISABLED: '标准已停用，请联系标准维护员或选择可用标准。',
+  ACQUISITION_LIMIT: '已超过采集容量或变更清单上限，请核对分批。',
+  CONNECTION_OCCUPIED: '该位置已有接线。请核对连接后办理更换。',
+  INTERVAL_CONFLICT: '生效时间与已登记的记录冲突，请核对起止时刻。',
+  SEMANTICS_LOCKED: '已使用的定义不能改变含义。请另建标准或显式替换。',
+  MODE_MISMATCH: '模式与已登记的能力不符，请核对输出、接法和参数。',
+  ACQUISITION_IN_USE: '存在需有权人员处理的业务引用。',
   TYPE_NAME_TAKEN: '同级已存在该名称。',
   TYPE_IN_USE: '类型仍有引用，不能删除。',
   SPLIT_REQUIRED: '请通过细分安置现有型号。',
@@ -76,7 +83,9 @@ const verify: RequestPolicy['verify'] = (input, result, method) => {
   if (object(result.job) && (!['QUEUED', 'GENERATING', 'CANCELLED', 'FAILED', 'EXPIRED', 'READY'].includes(String(result.job.status)) ||
     Number(result.job.rowCount) < 1 || Number(result.job.rowCount) > 10000 || Number(result.job.progress) < 0 || Number(result.job.progress) > 100)) throw new Error()
   const proof = result.receipt ?? result.batch ?? result.job
-  if (input.operationId && (!object(proof) || proof.operationId !== input.operationId)) throw new Error()
+  if (method === 'listAcquisitionHistory' && input.operationId) {
+    if (!Array.isArray(result.items) || result.items.some(v => !object(v) || v.operationId !== input.operationId)) throw new Error()
+  } else if (input.operationId && (!object(proof) || proof.operationId !== input.operationId)) throw new Error()
   if (input.batchId && object(result.batch) && result.batch.batchId !== input.batchId) throw new Error()
   if (input.exportId && (object(result.job) ? result.job.exportId
     : object(result.receipt) ? result.receipt.targetId : result.exportId) !== input.exportId) throw new Error()
@@ -220,4 +229,38 @@ export const deviceRoutes = {
   previewMaterialDeletion: route(m.previewMaterialDeletion, policy(true, 16, 'previewMaterialDeletion')),
   deleteModelMaterial: route(m.deleteModelMaterial, policy(false, 16, 'deleteModelMaterial')),
   getMaterialOperation: route(m.getMaterialOperation, policy(true, 16, 'getMaterialOperation')),
+  listMetricStandards: route(m.listMetricStandards, read),
+  getMetricStandard: route(m.getMetricStandard, read),
+  listStandardEvents: route(m.listStandardEvents, read),
+  listStandardReferences: route(m.listStandardReferences, read),
+  previewStandardChange: route(m.previewStandardChange, read),
+  saveMetricStandard: route(m.saveMetricStandard, write),
+  previewStandardDeletion: route(m.previewStandardDeletion, read),
+  deleteMetricStandard: route(m.deleteMetricStandard, write),
+  getStandardOperation: route(m.getStandardOperation, read),
+  getModelCapability: route(m.getModelCapability, read),
+  listCapabilityStandards: route(m.listCapabilityStandards, read),
+  previewCapabilityChange: route(m.previewCapabilityChange, selection),
+  saveModelCapability: route(m.saveModelCapability, write),
+  getCapabilityOperation: route(m.getCapabilityOperation, read),
+  getAcquisitionSummary: route(m.getAcquisitionSummary, read),
+  listAcquisitionChannels: route(m.listAcquisitionChannels, read),
+  listDeviceMetrics: route(m.listDeviceMetrics, read),
+  getAcquisitionCapability: route(m.getAcquisitionCapability, read),
+  listMetricChoices: route(m.listMetricChoices, read),
+  previewChannelChange: route(m.previewChannelChange, selection),
+  saveChannelChange: route(m.saveChannelChange, write),
+  previewMetricChange: route(m.previewMetricChange, selection),
+  saveMetricChange: route(m.saveMetricChange, write),
+  previewChannelGeneration: route(m.previewChannelGeneration, selection),
+  generateChannels: route(m.generateChannels, write),
+  listDeviceConnections: route(m.listDeviceConnections, read),
+  listConnectionChoices: route(m.listConnectionChoices, read),
+  previewConnectionChange: route(m.previewConnectionChange, selection),
+  saveConnectionChange: route(m.saveConnectionChange, write),
+  listAcquisitionHistory: route(m.listAcquisitionHistory, read),
+  checkAcquisition: route(m.checkAcquisition, read),
+  resolveCurrentMetric: route(m.resolveCurrentMetric, read),
+  resolveHistoricalMetric: route(m.resolveHistoricalMetric, read),
+  getAcquisitionOperation: route(m.getAcquisitionOperation, read),
 } satisfies Record<keyof typeof m, ReturnType<typeof route>>

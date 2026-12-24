@@ -16,10 +16,14 @@ import { Groups, GroupDetails, GroupForm, RemoveGroup } from './Groups'
 import { Batch } from './Batch'
 import { Export } from './Export'
 import { Lookup } from './Lookup'
+import { Acquisition } from './acquisition/Acquisition'
+import { Standards } from './acquisition/Standards'
 import './device.css'
+import './acquisition/acquisition.css'
 
 function Workflow({ dialog }: { dialog: Dialog }) {
   switch (dialog.kind) {
+    case 'acquisition': return <Acquisition id={dialog.id} reverse={dialog.reverse} asOf={dialog.asOf} />
     case 'link': return <Links {...dialog} />
     case 'view': return <Profile id={dialog.id} />
     case 'edit': return <Editor id={dialog.id} />
@@ -36,6 +40,7 @@ const sections = [
   { id: 'items', label: '设备台账', anyPermissions: [grants.read] },
   { id: 'groups', label: '设备分组', anyPermissions: [grants.groups, grants.addGroup] },
   { id: 'types', label: '设备类型', anyPermissions: [grants.types] },
+  { id: 'standards', label: '标准采集指标', anyPermissions: [grants.standards] },
   { id: 'models', label: '设备型号', anyPermissions: [grants.models] },
 ]
 
@@ -64,22 +69,32 @@ function Page({ section }: { section?: string }) {
     set(next)
   }
   if (!active) return null
+  const lookup: Check | undefined = active.id === 'items' ? { type: 'item', id: '' }
+    : active.id === 'standards' ? { type: 'standard', id: '' } : undefined
   const renderHeader = (actions?: ReactNode) => <PageHeader title={active.label}>
-    <Button variant="outline" className="operation-check" aria-label="操作核对" title="操作核对" onClick={() => open({ kind: 'check' })}>
+    <Button variant="outline" className="operation-check" aria-label="操作核对" title="操作核对" onClick={() => open({ kind: 'check', check: lookup })}>
       <IconClipboardCheck className="icon" /><span className="d-none d-sm-inline">操作核对</span>
     </Button>
     {actions}
   </PageHeader>
-  return <Workspace.Provider value={{ open, close: () => set(undefined), restore: () => {
+  const configuring = dialog?.kind === 'acquisition'
+  const close = () => {
+    set(undefined)
+    if (configuring) requestAnimationFrame(() => focus.current())
+  }
+  return <Workspace.Provider value={{ open, close, restore: () => {
     if (!document.querySelector('.device-sheet')) focus.current()
   }, record, recent }}>
     <div className="device-page d-flex flex-column gap-3" onClickCapture={e => {
       if (e.target instanceof Element) e.target.closest('button')?.focus({ preventScroll: true })
     }}>
+      <div className={configuring ? 'd-none' : 'd-flex flex-column gap-3 min-w-0'} inert={configuring}>
+      {active.id === 'standards' && <Standards renderHeader={renderHeader} />}
       {active.id === 'items' && <Ledger renderHeader={renderHeader} suspend={dialog?.kind === 'batch' || dialog?.kind === 'link' || dialog?.kind === 'check'} />}
       {active.id === 'groups' && <Groups renderHeader={renderHeader} />}
       {active.id === 'types' && <>{renderHeader()}<Types onDevices={onDevices} /></>}
       {active.id === 'models' && <Models renderHeader={renderHeader} onDevices={onDevices} />}
+      </div>
       {dialog && <Workflow key={step} dialog={dialog} />}
     </div>
   </Workspace.Provider>
@@ -87,5 +102,19 @@ function Page({ section }: { section?: string }) {
 
 export const deviceModule: Extension = {
   namespace: 'device', label: '设备管理', Page,
+  inspectionIntents: {
+    [grants.wiring]: {
+      CONNECT: '关联 · 通道与新设备', DISCONNECT: '解除 · 通道、原设备与连接', REPLACE: '更换 · 通道、新旧设备与连接',
+    },
+    [grants.timeline]: { HISTORY: '接线历史 · 填连接 ID' },
+    [grants.channel]: {
+      CREATE: '拟建通道', EDIT: '调整已有通道', LABEL: '只改显示内容', DELETE: '删除未用通道',
+      WITH_METRICS: '通道与指标同办 · 填通道或选拟建',
+    },
+    [grants.metric]: {
+      CREATE: '新建 · 选本机或填通道', EDIT: '修改已有指标', LABEL: '只改显示内容', END: '结束指标',
+      REPLACE: '替换语义', WITH_CHANNEL: '与通道同办 · 填通道或选拟建',
+    },
+  },
   sections, anyPermissions: sections.flatMap(s => s.anyPermissions),
 }

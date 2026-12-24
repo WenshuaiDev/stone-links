@@ -58,6 +58,10 @@ func (provider) ValidateTarget(action string, t in.TargetRef, fields []in.Contex
 				return invalid("context." + key)
 			}
 		}
+	case a.ChannelManage, a.MetricManage, a.ConnectionRead, a.ConnectionManage, a.AcquisitionHistory:
+		if err := validateAcquisition(action, t.ID, fields); err != nil {
+			return err
+		}
 	case a.MembershipManage:
 		if value := field(fields, "target_group").Identifier; value == nil || !uuidOK(*value) {
 			return invalid("context.target_group")
@@ -84,7 +88,7 @@ func inspectDevice(ctx context.Context, db reader, id string) (target, string, b
 	var referenced bool
 	err := db.QueryRowContext(ctx, `SELECT status,created_by,
  coalesce((SELECT string_agg(group_id::text,',') FROM device_group_members WHERE device_id=d.id),''),
- EXISTS(SELECT 1 FROM device_references WHERE device_id=d.id)
+ EXISTS(SELECT 1 FROM device_references WHERE device_id=d.id) OR device_acquisition_used(d.id)
  FROM devices d WHERE id=$1 AND deleted_at IS NULL`, id).Scan(&status, &item.creator, &groups, &referenced)
 	item.members = groupIDs(groups)
 	return item, status, referenced, err
@@ -180,7 +184,17 @@ func (provider) InspectBranch(ctx context.Context, v in.View, p in.Plan, t in.Ta
 		return false, nil
 	}
 	switch p.PermissionCode {
-	case a.DeviceRead, a.DeviceExport, a.DeviceHistory:
+	case a.ChannelManage, a.MetricManage, a.ConnectionRead, a.ConnectionManage, a.AcquisitionHistory:
+		return inspectAcquisition(ctx, db, p, item, status, fields)
+	case a.DeviceRetire:
+		var wired bool
+		if err := db.QueryRowContext(ctx, "SELECT device_wired($1)", item.id).Scan(&wired); err != nil {
+			return false, unavailable()
+		}
+		if wired {
+			return false, nil
+		}
+	case a.DeviceRead, a.DeviceExport, a.DeviceHistory, a.AcquisitionRead:
 		return true, nil
 	case a.DeviceUpdate:
 		return status != d.Retired, nil

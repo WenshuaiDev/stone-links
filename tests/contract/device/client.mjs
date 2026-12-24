@@ -5,6 +5,10 @@ import {role,grant,subject,draft,scope,binding,ordinary} from "../../support/acc
 import {methods} from "./contract.mjs"
 
 let generatedClient
+let observeExchange
+export function observeRequests(record){observeExchange=record}
+export let wireInput
+export function useWireInput(parse){wireInput=parse}
 export function useClient(send){ generatedClient=send }
 export const out=process.env.EVIDENCE_DIR
 export const ok=new Map()
@@ -25,7 +29,7 @@ export async function device(s,i,input={},expected=200,reason,opts={}){
  const h={Accept:"application/protojson",Cookie:s.cookie,...method==="GET"?{}:{"X-Client-Request-Id":id,"X-CSRF-Token":s.csrf,Origin:base,"Content-Type":"application/protojson"},...opts.headers}
  for(const k in h)if(h[k]===undefined)delete h[k]
  const qs=method==="GET"&&Object.keys(input).length?"?"+new URLSearchParams(input):""
- if(generatedClient&&expected===200&&!opts.direct&&!opts.headers&&!opts.qs){
+ if(generatedClient&&typeof input!=="string"&&expected===200&&!opts.direct&&!opts.headers&&!opts.qs){
   const typed=await generatedClient(s,methods[i],input)
   res=typed.response
   id=typed.id
@@ -37,6 +41,7 @@ export async function device(s,i,input={},expected=200,reason,opts={}){
  }
  const x=await res.json()
  const code=x.reason?.replace("ERROR_REASON_","")
+ observeExchange?.({i,name,actor:s.user?.id,expected:[expected].flat(),status:res.status,request,input,response:x})
  if(!opts.quiet)appendFileSync(out+"/rpc.ndjson",JSON.stringify({i,name,status:res.status,request,client:method==="GET"?undefined:id,code,detail:x.detailCode,actor:s.user?.id,operation:input.operationId,batch:x.batch?.batchId})+"\n")
  const label="D"+i+" "+name+" "+res.status+" "+[code,x.detailCode,x.violations?.[0]?.field,request].filter(Boolean).join(" ")
  check([expected].flat().includes(res.status)&&(!reason||code===reason),label)
@@ -131,7 +136,7 @@ export async function seed(){
  await assign(admin,svc.devaudit,"设备审计核对",["identity.audit.authorization.read","identity.audit.security.read"])
  const codes=[...actionCodes,...["read","create","update","delete"].map(group)]
  await assign(admin,svc.devfull,"设备管理",codes,codes.filter(c=>c!==group("create")).map(all))
- const extra=[...new Set(methods.slice(41).map(x=>x.action))].filter(c=>![item("create"),item("update")].includes(c))
+ const extra=[...new Set(methods.slice(41,115).map(x=>x.action))].filter(c=>![item("create"),item("update")].includes(c))
  await assign(admin,svc.devfull,"目录管理",extra,extra.flatMap(c=>c.startsWith("device.item.")?[all(c)]:["device.material.preview","device.material.download","device.material.history"].includes(c)?[binding(c,[scope("device.model.library")])]:[]))
  const ops=["read","update","delete"].map(group)
  await assign(admin,svc.devgroupops,"分组操作",ops,ops.map(all))

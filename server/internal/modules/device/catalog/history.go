@@ -49,7 +49,14 @@ func (t transaction) history(id string, models bool, r historyRequest) ([]*pb.Ev
       '[{"Field":"codeLocked","Before":"false","After":"true"}]'::jsonb,
       e.request_id,u.operation_id,coalesce((SELECT c.version FROM device_catalog_events c
       WHERE c.model_id=u.model_id AND c.seq<e.seq ORDER BY seq DESC LIMIT 1),1),NULL::uuid,NULL::uuid,'FIRST_USE'
-      FROM device_model_first_use u JOIN device_events e ON e.id=u.event_id WHERE u.model_id=$1`
+      FROM device_model_first_use u JOIN device_events e ON e.id=u.event_id WHERE u.model_id=$1
+      UNION ALL SELECT e.id,'CAPABILITY',e.recorded_at,e.actor_id,e.actor_name,coalesce(e.reason,''),
+        jsonb_build_array(jsonb_build_object('Field','capabilityRevision','Before',(e.version-1)::text,'After',e.version::text))
+        || coalesce(r.data->'changes','[]'::jsonb),
+        e.request_id,e.operation_id,e.version,NULL::uuid,NULL::uuid,'CAPABILITY'
+      FROM device_acquisition_events e
+      JOIN LATERAL (SELECT data FROM device_acquisition_rows WHERE event_id=e.id ORDER BY row_number LIMIT 1) r ON true
+      WHERE e.target_id=$1 AND e.action='device.model.manage_capability'`
 	}
 	if r.GetAction() != "" {
 		q.add("event_type=" + q.bind(strings.ToUpper(r.GetAction())))
@@ -117,7 +124,7 @@ func (t transaction) operation(id, prefix string) (*pg.Operation, error) {
 	if err != nil {
 		return nil, err
 	}
-	if op == nil || !strings.HasPrefix(op.Action, prefix) || !t.has(op.Action) {
+	if op == nil || op.Action == a.CapabilityManage || !strings.HasPrefix(op.Action, prefix) || !t.has(op.Action) {
 		return nil, missing()
 	}
 	return op, nil

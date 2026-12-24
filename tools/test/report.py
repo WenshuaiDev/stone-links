@@ -5,6 +5,7 @@ import re
 import sys
 
 sys.path.insert(0, "/tree/tests/support")
+import acquisition_evidence as acquisition
 import device_evidence as device
 import identity_evidence as identity
 
@@ -42,6 +43,7 @@ def service_logs(*groups):
 
 if mode in ("integration", "full"):
     integration = checked_log("integration/go.log", go=True)
+    counts["acquisitionIntegration"] = acquisition.integration(integration)
     for item in ("TestX", "TestDevicePolicy", "TestDeviceCore"):
         require("--- PASS: " + item in integration, "missing " + item)
 if mode == "missing-device":
@@ -51,18 +53,21 @@ if mode in ("contract", "full", "missing"):
     checked_log("contract.log", vitest=True)
     service_logs("contract", "security", "boundaries", "rbac")
     device.api()
+    counts["acquisitionProjects"] = acquisition.contract(root)
     counts["identityRPC"] = len(statuses)
     counts["deviceRPC"] = len(json.loads((root / "device/api/requests.json").read_text()))
     counts["rpcTotal"] = counts["identityRPC"] + counts["deviceRPC"]
 if mode in ("e2e", "full"):
     identity.browsers(counts)
     device.browser()
+    counts["acquisitionBrowsers"] = acquisition.browsers(root)
     for engine in ("chromium", "webkit"):
         service_logs(engine, "rbac-" + engine, "layout-" + engine)
         counts["device-" + engine] = len(device.lines(engine + "/browser-results.ndjson"))
 if mode in ("performance", "full"):
     identity.performance(counts)
     device.performance()
+    counts["acquisitionWrites"] = acquisition.performance(root)
     service_logs("performance", "authorization")
     counts["deviceLoadRounds"] = len(device.lines("performance/v09.ndjson"))
 if mode != "full":
@@ -71,7 +76,7 @@ if mode != "full":
     sys.exit(0)
 
 unit = checked_log("stages/check.log", go=True, vitest=True)
-require("--- PASS: TestDeviceRPCs " in unit and len(re.findall(r"PASS: TestDeviceRPCs/[DN]\d{2}_", unit)) == counts["deviceRPC"],
+require("--- PASS: TestDeviceRPCs " in unit and len(re.findall(r"PASS: TestDeviceRPCs/[DNX]\d{2}_", unit)) == counts["deviceRPC"],
         "missing generated device contract tests")
 require("--- PASS: TestProductIncludesDeviceLifecycle " in unit, "product registration test missing")
 service_logs("operations", "release")
@@ -88,6 +93,11 @@ for phase in ("F0", "F1", "F2", "F3", "F4", "F5", "reinstall"):
     require((root / "extensions" / phase / "schema.sql").is_file(), "missing extension stage " + phase)
 require("PASS third role" in (root / "stages/third-role.log").read_text(), "missing third role exercise")
 require("V01 production device" in (root / "release.log").read_text(), "missing production devices")
+for name, value in {"identity": "GetMe", "device": "GetDevice", "X33": "ResolveHistoricalMetric", "browser": "V03"}.items():
+    omission = json.loads((root / "omissions" / (name + ".json")).read_text())
+    require(omission["rejected"] and omission["removed"] == value and omission["count"] > 0
+            and omission["observed"], "unverified omission " + name)
+counts["omissions"] = 4
 result = {
     "status": "passed", "durationSeconds": stages, "counts": counts,
     "images": (root / "images.txt").read_text().splitlines(),

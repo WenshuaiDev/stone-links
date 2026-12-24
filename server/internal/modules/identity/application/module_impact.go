@@ -74,6 +74,9 @@ func (c *change) moduleImpact(changes map[impactKey][]*coverageDelta, checks []s
 			unknown[key.code] = true
 			continue
 		}
+		if result.Notice != "" {
+			*warnings = append(*warnings, key.code+" · "+result.Notice)
+		}
 		if result.SourcesReduced {
 			*warnings = append(*warnings, key.code+" · 访问来源减少，仍可从其余有效来源重新申请")
 		}

@@ -5,19 +5,26 @@ import { idPattern } from '@/lib/client'
 import type { BatchResult, ExportJob, Receipt } from '@/gen/device/v1/shared_pb'
 import { deviceRoutes as routes } from './api'
 import { grants, operationTypes, useWorkspace, type Check } from './model'
+import { ChangeRows } from './acquisition/Review'
+import type { AcquisitionRow } from '@/gen/device/v1/acquisition_pb'
+import { firstPage, Pager } from './shared'
 import { Job } from './Export'
 import { Results } from './Results'
 import { Codes, Sheet, useTask } from './shared'
 
-type Reply = { receipt?: Receipt; batch?: BatchResult; job?: ExportJob }
+type Reply = { rows?: AcquisitionRow[]; total?: bigint; receipt?: Receipt; batch?: BatchResult; job?: ExportJob }
 const codes = {
+  standard: grants.standards, capability: grants.models, acquisition: grants.acquisition,
   type: grants.types, model: grants.models, material: grants.models, binding: grants.read,
   item: grants.read, creation: grants.addGroup, group: grants.groups,
   member: grants.member, import: grants.import, export: grants.export,
 }
 const byBatch = (type: Check['type']) => type === 'member' || type === 'import'
-function lookup(type: Check['type'], id: string, batchId: string, signal: AbortSignal): Promise<Reply> {
+function lookup(type: Check['type'], id: string, batchId: string, signal: AbortSignal, paging = firstPage): Promise<Reply> {
   switch (type) {
+    case 'standard': return api(routes.getStandardOperation, { operationId: id }, signal)
+    case 'capability': return api(routes.getCapabilityOperation, { operationId: id }, signal)
+    case 'acquisition': return api(routes.getAcquisitionOperation, { operationId: id, ...paging }, signal)
     case 'type': return api(routes.getTypeOperation, { operationId: id }, signal)
     case 'model': return api(routes.getModelOperation, { operationId: id, batchId: batchId || undefined }, signal)
     case 'material': return api(routes.getMaterialOperation, { operationId: id }, signal)
@@ -40,10 +47,12 @@ export function Lookup({ initial }: { initial?: Check }) {
   const [id, set] = useState(initial ? byBatch(initial.type) ? initial.batchId ?? '' : initial.id : '')
   const [batch, setBatch] = useState(initial?.batchId ?? '')
   const [result, update] = useState<Reply>()
-  const check = (kind: Check['type'], value: string, batchId = batch) => {
+  const [paging, page] = useState(firstPage)
+  const check = (kind: Check['type'], value: string, batchId = batch, next = firstPage) => {
     if (!idPattern.test(value.trim()) || !kinds.includes(kind)) return
+    page(next)
     choose(kind); setBatch(batchId); set(value); update(undefined)
-    void task.run(async signal => update(await lookup(kind, value.trim(), batchId.trim(), signal)))
+    void task.run(async signal => update(await lookup(kind, value.trim(), batchId.trim(), signal, next)))
   }
   return <Sheet title="操作核对">
     <form className="d-flex flex-column gap-3" autoComplete="off" onSubmit={e => { e.preventDefault(); check(type, id) }}>
@@ -69,6 +78,9 @@ export function Lookup({ initial }: { initial?: Check }) {
     {task.feedback}
     {!!task.error && <p className="alert alert-warning">结果待核对。请保留编号，勿重复提交。</p>}
     {result?.receipt && <Codes receipt={result.receipt} />}
+    {result?.rows && <ChangeRows rows={result.rows} />}
+    {type === 'acquisition' && result?.total !== undefined && <Pager {...paging} total={result.total}
+      change={patch => check(type, id, batch, { ...paging, ...patch })} />}
     {result?.batch && <Results initial={result.batch} />}
     {result?.job && <Job initial={result.job} />}
     {!result && !!recent.length && <section>

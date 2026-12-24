@@ -3,6 +3,7 @@ syntax = "proto3";
 package device.v1;
 
 import "device/v1/shared.proto";
+import "device/v1/acquisition.proto";
 import "device/v1/catalog.proto";
 import "device/v1/material.proto";
 import "google/api/annotations.proto";
@@ -538,6 +539,223 @@ service DeviceService {
   // N74 P24
   rpc GetMaterialOperation(GetMaterialOperationRequest) returns (GetMaterialOperationResponse) {
     option (google.api.http) = {get: "/api/device/v1/materials/operation"};
+  }
+  // X01 P42
+  rpc ListMetricStandards(ListMetricStandardsRequest) returns (ListMetricStandardsResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/standards/list"
+      body: "*"
+    };
+  }
+  // X02 P42
+  rpc GetMetricStandard(GetMetricStandardRequest) returns (GetMetricStandardResponse) {
+    option (google.api.http) = {get: "/api/device/v1/standards/detail"};
+  }
+  // X03 P42
+  rpc ListStandardEvents(ListStandardEventsRequest) returns (ListStandardEventsResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/standards/history"
+      body: "*"
+    };
+  }
+  // X04 P42
+  rpc ListStandardReferences(ListStandardReferencesRequest) returns (ListStandardReferencesResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/standards/references"
+      body: "*"
+    };
+  }
+  // X05 P43
+  rpc PreviewStandardChange(PreviewStandardChangeRequest) returns (PreviewStandardChangeResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/standards/change-preview"
+      body: "*"
+    };
+  }
+  // X06 P43
+  rpc SaveMetricStandard(SaveMetricStandardRequest) returns (SaveMetricStandardResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/standards/change"
+      body: "*"
+    };
+  }
+  // X07 P44
+  rpc PreviewStandardDeletion(PreviewStandardDeletionRequest) returns (PreviewStandardDeletionResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/standards/delete-preview"
+      body: "*"
+    };
+  }
+  // X08 P44
+  rpc DeleteMetricStandard(DeleteMetricStandardRequest) returns (DeleteMetricStandardResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/standards/delete"
+      body: "*"
+    };
+  }
+  // X09 P42
+  rpc GetStandardOperation(GetStandardOperationRequest) returns (GetStandardOperationResponse) {
+    option (google.api.http) = {get: "/api/device/v1/standards/operation"};
+  }
+  // X10 P24
+  rpc GetModelCapability(GetModelCapabilityRequest) returns (GetModelCapabilityResponse) {
+    option (google.api.http) = {get: "/api/device/v1/capabilities/detail"};
+  }
+  // X11 P45
+  rpc ListCapabilityStandards(ListCapabilityStandardsRequest) returns (ListCapabilityStandardsResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/capabilities/choices"
+      body: "*"
+    };
+  }
+  // X12 P45
+  rpc PreviewCapabilityChange(PreviewCapabilityChangeRequest) returns (PreviewCapabilityChangeResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/capabilities/change-preview"
+      body: "*"
+    };
+  }
+  // X13 P45
+  rpc SaveModelCapability(SaveModelCapabilityRequest) returns (SaveModelCapabilityResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/capabilities/change"
+      body: "*"
+    };
+  }
+  // X14 P24
+  rpc GetCapabilityOperation(GetCapabilityOperationRequest) returns (GetCapabilityOperationResponse) {
+    option (google.api.http) = {get: "/api/device/v1/capabilities/operation"};
+  }
+  // X15 P46
+  rpc GetAcquisitionSummary(GetAcquisitionSummaryRequest) returns (GetAcquisitionSummaryResponse) {
+    option (google.api.http) = {get: "/api/device/v1/acquisition/summary"};
+  }
+  // X16 P46
+  rpc ListAcquisitionChannels(ListAcquisitionChannelsRequest) returns (ListAcquisitionChannelsResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/acquisition/channels"
+      body: "*"
+    };
+  }
+  // X17 P46
+  rpc ListDeviceMetrics(ListDeviceMetricsRequest) returns (ListDeviceMetricsResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/acquisition/metrics"
+      body: "*"
+    };
+  }
+  // X18 P46
+  rpc GetAcquisitionCapability(GetAcquisitionCapabilityRequest) returns (GetAcquisitionCapabilityResponse) {
+    option (google.api.http) = {get: "/api/device/v1/acquisition/capability"};
+  }
+  // X19 P48
+  rpc ListMetricChoices(ListMetricChoicesRequest) returns (ListMetricChoicesResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/acquisition/choices"
+      body: "*"
+    };
+  }
+  // X20 P47
+  rpc PreviewChannelChange(PreviewChannelChangeRequest) returns (PreviewChannelChangeResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/acquisition/channel-preview"
+      body: "*"
+    };
+  }
+  // X21 P47
+  rpc SaveChannelChange(SaveChannelChangeRequest) returns (SaveChannelChangeResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/acquisition/channel"
+      body: "*"
+    };
+  }
+  // X22 P48
+  rpc PreviewMetricChange(PreviewMetricChangeRequest) returns (PreviewMetricChangeResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/acquisition/metric-preview"
+      body: "*"
+    };
+  }
+  // X23 P48
+  rpc SaveMetricChange(SaveMetricChangeRequest) returns (SaveMetricChangeResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/acquisition/metric"
+      body: "*"
+    };
+  }
+  // X24 P47
+  rpc PreviewChannelGeneration(PreviewChannelGenerationRequest) returns (PreviewChannelGenerationResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/acquisition/generate-preview"
+      body: "*"
+    };
+  }
+  // X25 P47
+  rpc GenerateChannels(GenerateChannelsRequest) returns (GenerateChannelsResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/acquisition/generate"
+      body: "*"
+    };
+  }
+  // X26 P49
+  rpc ListDeviceConnections(ListDeviceConnectionsRequest) returns (ListDeviceConnectionsResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/connections/list"
+      body: "*"
+    };
+  }
+  // X27 P50
+  rpc ListConnectionChoices(ListConnectionChoicesRequest) returns (ListConnectionChoicesResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/connections/choices"
+      body: "*"
+    };
+  }
+  // X28 P50
+  rpc PreviewConnectionChange(PreviewConnectionChangeRequest) returns (PreviewConnectionChangeResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/connections/change-preview"
+      body: "*"
+    };
+  }
+  // X29 P50
+  rpc SaveConnectionChange(SaveConnectionChangeRequest) returns (SaveConnectionChangeResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/connections/change"
+      body: "*"
+    };
+  }
+  // X30 P51
+  rpc ListAcquisitionHistory(ListAcquisitionHistoryRequest) returns (ListAcquisitionHistoryResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/acquisition/history"
+      body: "*"
+    };
+  }
+  // X31 P46
+  rpc CheckAcquisition(CheckAcquisitionRequest) returns (CheckAcquisitionResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/acquisition/check"
+      body: "*"
+    };
+  }
+  // X32 P46
+  rpc ResolveCurrentMetric(ResolveCurrentMetricRequest) returns (ResolveCurrentMetricResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/acquisition/resolve"
+      body: "*"
+    };
+  }
+  // X33 P51
+  rpc ResolveHistoricalMetric(ResolveHistoricalMetricRequest) returns (ResolveHistoricalMetricResponse) {
+    option (google.api.http) = {
+      post: "/api/device/v1/acquisition/resolve-at"
+      body: "*"
+    };
+  }
+  // X34 P46
+  rpc GetAcquisitionOperation(GetAcquisitionOperationRequest) returns (GetAcquisitionOperationResponse) {
+    option (google.api.http) = {get: "/api/device/v1/acquisition/operation"};
   }
 }
 

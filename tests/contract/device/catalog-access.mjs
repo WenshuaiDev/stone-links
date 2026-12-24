@@ -224,7 +224,7 @@ export async function accessChecks(f) {
 
 async function roleGuards({admin}) {
   const {permissions} = await view(admin,'/permissions?module=device&pageSize=100')
-  equal(new Set(permissions.map(p=>p.code)).size,41,'A01 active permissions')
+  equal(new Set(permissions.map(p=>p.code)).size,51,'A01 active permissions')
   const stored = await rows("select code from scope_versions where scope_domain like 'device.%' order by code")
   const configurable = new Set()
   for(const permissionCode of ['device.membership.manage','device.group.read',previewFile]) {

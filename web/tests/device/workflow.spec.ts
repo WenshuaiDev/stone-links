@@ -183,6 +183,7 @@ test('业务场景 7 · 确认疑似、重复行、成功项加入分组、首�
   await test.step('C07 · 核对办理时状态，按当前版本单独入组', async () => {
     const { operationId } = (await enabled).postDataJSON()
     await button(page, '操作核对').click()
+    await expect(dialog(page).getByRole('combobox', { name: '操作类型' })).toHaveValue('item')
     await dialog(page).getByLabel('业务操作编号').fill(operationId)
     await button(page, '查询办理结果').click()
     const first = dialog(page).locator('.device-rows > li').filter({ hasText: 'OK-01' })

@@ -20,6 +20,8 @@ type BranchInspector interface {
 type Coverage struct {
 	Added, Removed, Retained, Uncertain bool
 	SourcesReduced, SourcesAdded        bool
+	// A provider may explain a loss of combined access without exposing targets.
+	Notice string
 }
 
 // CombinationAdvisor only receives action and scope codes of its own module.

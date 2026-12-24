@@ -38,7 +38,17 @@ async function limit(){
  check(await is(job,"EXPIRED"),"E05 expired task")
  console.log("E05 E08 V10 confirmed rows, size limit, expired delivery")
 }
-async function interruptions(){
+const block=async(progress)=>{
+  await rows(`CREATE OR REPLACE FUNCTION verification_pause() RETURNS trigger LANGUAGE plpgsql AS $$
+   BEGIN IF NEW.status='GENERATING' AND NEW.progress=${progress} THEN
+     PERFORM pg_advisory_xact_lock(778232); END IF; RETURN NEW; END $$;
+   CREATE OR REPLACE TRIGGER pause_export BEFORE UPDATE ON device_export_jobs
+     FOR EACH ROW EXECUTE FUNCTION verification_pause();`)
+  await rows("select pg_advisory_lock(778232)")
+ }
+ const held=()=>until(()=>count("select count(*) n from pg_locks where locktype='advisory' and objid=778232 and not granted"),"worker checkpoint")
+ const release=async()=>{await rows("select pg_advisory_unlock(778232)")}
+async function revocation(){
  const admin=await login(),user=await login("load0"),full=await login("devfull")
  const codes=[item("read"),item("export")]
  const authorize=label=>assign(admin,user.user.id,"导出检查"+label,codes,codes.map(all))
@@ -54,16 +64,6 @@ async function interruptions(){
  const {preview:prior}=await device(full,32,scale)
  await rename(linked.model_id,'预检')
  await device(full,33,confirm(prior,{confirmedDeviceIds:[]}),409)
- const block=async(progress)=>{
-  await rows(`CREATE OR REPLACE FUNCTION verification_pause() RETURNS trigger LANGUAGE plpgsql AS $$
-   BEGIN IF NEW.status='GENERATING' AND NEW.progress=${progress} THEN
-     PERFORM pg_advisory_xact_lock(778232); END IF; RETURN NEW; END $$;
-   CREATE OR REPLACE TRIGGER pause_export BEFORE UPDATE ON device_export_jobs
-     FOR EACH ROW EXECUTE FUNCTION verification_pause();`)
-  await rows("select pg_advisory_lock(778232)")
- }
- const held=()=>until(()=>count("select count(*) n from pg_locks where locktype='advisory' and objid=778232 and not granted"),"worker checkpoint")
- const release=async()=>{await rows("select pg_advisory_unlock(778232)")}
  for(const [label,step] of [["READ",18],["COMPLETE",90]]){
   const granted=await authorize(label)
   await block(step)
@@ -105,6 +105,11 @@ async function interruptions(){
   await state(admin,replacement,"Revoke")
   console.log("E04 blocked",label,"and equivalent replacement")
  }
+}
+// The restart watchdog covers the restart exercise alone. The four independent
+// permission and catalog interruption paths above keep their own deadlines.
+async function interruptions(){
+ const full=await login("devfull")
  await rows(`CREATE FUNCTION verification_fault() RETURNS trigger LANGUAGE plpgsql AS $$
   BEGIN IF NEW.status='GENERATING' THEN RAISE EXCEPTION 'fault'; END IF; RETURN NEW; END $$;
   CREATE TRIGGER fail_progress BEFORE UPDATE ON device_export_jobs FOR EACH ROW EXECUTE FUNCTION verification_fault()`)
@@ -167,4 +172,4 @@ async function idle(){
  await device(other,35,{exportId:job.exportId,part:1},404)
  console.log("E05 expired session cancelled, active second session cannot collect")
 }
-await run(({idle,limits:limit,interruptions})[process.argv[2]])
+await run(({idle,limits:limit,revocation,interruptions})[process.argv[2]])

@@ -142,6 +142,7 @@ test('W08 · 写入后断网，仅用操作号找回回执，无重发', async (
   await page.context().setOffline(false)
   await page.reload()
   await button(page, '操作核对').click()
+  await expect(dialog(page).getByRole('combobox', { name: '操作类型' })).toHaveValue('item')
   await field(page, '业务操作编号').fill(id)
   await button(page, '查询办理结果').click()
   await expect(dialog(page)).toContainText('已完成')

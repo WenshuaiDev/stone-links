@@ -14,6 +14,7 @@ import (
 )
 
 const batchLink = "BATCH_BIND_MODEL"
+const acquisitionNotice = "请核对型号能力与已有采集配置的差异。现有通道、指标和接线保持不变。"
 
 func selectedModel(db pg.Store, t *pb.ModelTarget) (pg.Option, error) {
 	if t == nil || !valid(t.ModelId) || t.ExpectedVersion < 1 || t.CatalogStamp == "" {
@@ -105,6 +106,7 @@ func (s *Service) previewLink(ctx context.Context, v in.View, p in.Plan, t *pb.T
 	if p.PermissionCode == a.UnbindModel {
 		out.Summary = "解除后保留当前类型和厂商，不再跟随型号。"
 	}
+	out.Warnings = append(out.Warnings, acquisitionNotice)
 	if len(matches) > 0 {
 		visible, err := visibleMatches(db, p, matches)
 		if err != nil {
@@ -254,7 +256,7 @@ func (s *Service) PreviewBatchModelBinding(ctx context.Context, v in.View, p in.
 		return nil, err
 	}
 	b := &batch{ID: uuid.NewString(), Kind: batchLink}
-	out := &pb.BatchPreview{BatchId: b.ID, Summary: "仅补关联无型号设备。请逐项核对分类、厂商差异和疑似重复。", Counts: &pb.Counts{}}
+	out := &pb.BatchPreview{BatchId: b.ID, Summary: "仅补关联无型号设备。请逐项核对分类、厂商差异和疑似重复。", Warnings: []string{acquisitionNotice}, Counts: &pb.Counts{}}
 	var profiles []d.Profile
 	keys := map[string]int{}
 	for i, t := range req.Items {

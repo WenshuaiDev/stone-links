@@ -15,6 +15,7 @@ export type Extension = Readonly<{
   sections?: readonly { id: string; label: string; anyPermissions: readonly string[] }[]
   Page: ComponentType<{ section?: string }>
   issuers?: readonly string[]
+  inspectionIntents?: Readonly<Record<string, Readonly<Record<string, string>>>>
   editors?: Readonly<Record<string, { type: ParameterType; Component: ComponentType<ScopeEditorProps> }>>
 }>
 
@@ -33,6 +34,12 @@ export function register(modules: readonly Extension[]) {
       || module.anyPermissions.some(code => !keyPattern.test(code) || code.length > 128 ||
         !code.startsWith(module.namespace + '.'))) throw new Error('模块或操作无效 ' + module.namespace)
     seen.add(module.namespace)
+    for (const [code, intents] of Object.entries(module.inspectionIntents ?? {})) {
+      if (!code.startsWith(module.namespace + '.') || !keyPattern.test(code) ||
+        Object.entries(intents).some(([key, label]) => !/^[A-Z][A-Z_]*$/.test(key) || !label.trim())) {
+        throw new Error('模拟意图配置无效 ' + code)
+      }
+    }
     if (module.sections) {
       const ids = new Set<string>()
       for (const section of module.sections) {
@@ -55,6 +62,9 @@ export function register(modules: readonly Extension[]) {
   }
   installed = Object.freeze(modules.map(m => Object.freeze({
     ...m, anyPermissions: Object.freeze([...m.anyPermissions]), issuers: Object.freeze([...(m.issuers ?? [])]),
+    inspectionIntents: Object.freeze(Object.fromEntries(Object.entries(m.inspectionIntents ?? {}).map(
+      ([code, values]) => [code, Object.freeze({ ...values })],
+    ))),
     sections: m.sections && Object.freeze(m.sections.map(s => Object.freeze({ ...s, anyPermissions: Object.freeze([...s.anyPermissions]) }))),
     editors: Object.freeze(Object.fromEntries(Object.entries(m.editors ?? {}).map(([key, editor]) => [key, Object.freeze({ ...editor })]))),
   })))
@@ -66,4 +76,8 @@ export const issuers = () => Array.from(new Set(installed.flatMap(m => m.issuers
 export function customEditor(definition: ScopeDefinition) {
   const editor = installed.find(m => m.namespace === definition.module)?.editors?.[definition.editorKey]
   return editor?.type === definition.parameterType ? editor.Component : undefined
+}
+
+export function inspectionIntents(code: string) {
+  return installed.find(m => code.startsWith(m.namespace + '.'))?.inspectionIntents?.[code]
 }

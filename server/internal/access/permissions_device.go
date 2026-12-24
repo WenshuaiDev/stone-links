@@ -51,6 +51,17 @@ const (
 	MaterialManage   = "device.material.manage"
 	MaterialDelete   = "device.material.delete"
 
+	StandardRead       = "device.standard.read"
+	StandardManage     = "device.standard.manage"
+	StandardDelete     = "device.standard.delete"
+	CapabilityManage   = "device.model.manage_capability"
+	AcquisitionRead    = "device.item.read_acquisition"
+	ChannelManage      = "device.item.manage_channel"
+	MetricManage       = "device.item.manage_metric"
+	ConnectionRead     = "device.item.read_connection"
+	ConnectionManage   = "device.item.manage_connection"
+	AcquisitionHistory = "device.item.acquisition_history"
+
 	AllDevices      = "device.item.all"
 	SelectedDevices = "device.item.by_id"
 	CreatedDevices  = "device.item.created_by_me"
@@ -63,7 +74,7 @@ const (
 
 // Device supplies the full user scope for each action, including future rows.
 func Device() Module {
-	m := Module{Module: "device", Version: 2, RPCs: map[string]string{}}
+	m := Module{Module: "device", Version: 3, RPCs: map[string]string{}}
 	scope := func(code, domain, name, description string, list, all bool) {
 		s := ScopeDefinition{Code: code, Module: m.Module, Domain: domain, Name: name, Description: description, Version: 1, Dynamic: true,
 			Capabilities: []string{"MATCH", "FILTER", "PREVIEW", "REVISION"}, ParameterType: ParameterType("none"), EditorKey: "identity.none",
@@ -91,7 +102,7 @@ func Device() Module {
 	scope(ModelViaDevice, ModelDomain, "经可见设备", "须凭本条授权可见且关联该型号的设备。登记、换型或移组会改变资料访问。历史内容还需同一授权同一来源的历史权和预览或下载权。", false, false)
 
 	action := func(code, name, domain string, rpcs ...string) {
-		p := Permission{Code: code, Name: name, Description: name, Module: m.Module, Version: 2, SortOrder: int32(len(m.Permissions) + 1),
+		p := Permission{Code: code, Name: name, Description: name, Module: m.Module, Version: 3, SortOrder: int32(len(m.Permissions) + 1),
 			SubjectKinds: []string{UserKind}, RiskLevel: RiskHigh, ScopeDomain: domain, ScopeRequired: domain != "", Status: "PERMISSION_STATUS_ACTIVE"}
 		switch domain {
 		case DeviceDomain:
@@ -141,6 +152,12 @@ func Device() Module {
 		case GroupDelete:
 			p.ReferenceScopes = []string{DevicesByGroup, TargetGroups, SelectedGroups}
 		}
+		// Model read/history now include capabilities. Their dependency,
+		// projection and display edges reach all prior device actions except
+		// independent group creation. Its contract stays at the former version.
+		if code == GroupCreate {
+			p.Version = 2
+		}
 		catalogPolicy(&p)
 		p.defaults()
 		m.Permissions = append(m.Permissions, p)
@@ -171,7 +188,7 @@ func Device() Module {
 	action(TypeDisable, "停用类型", "", "PreviewTypeDisable", "DisableDeviceType")
 	action(TypeDelete, "删除类型", "", "PreviewTypeDeletion", "DeleteDeviceType")
 	action(TypeSplit, "细分类型", "", "BeginTypeSplit", "PutTypeSplitPart", "PreviewTypeSplit", "SplitDeviceType")
-	action(ModelRead, "查看型号库", "", "ListDeviceModels", "GetDeviceModel", "GetModelOperation", "GetMaterialOperation")
+	action(ModelRead, "查看型号库", "", "ListDeviceModels", "GetDeviceModel", "GetModelOperation", "GetMaterialOperation", "GetModelCapability", "GetCapabilityOperation")
 	action(ModelCreate, "创建型号", "", "PreviewModelCreation", "CreateDeviceModel")
 	action(ModelUpdate, "编辑型号", "", "PreviewModelUpdate", "UpdateDeviceModel")
 	action(ModelCorrect, "纠正型号身份", "", "PreviewModelCorrection", "CorrectModelIdentity")
@@ -189,6 +206,16 @@ func Device() Module {
 	action(MaterialHistory, "查看历史版本", ModelDomain, "ListVersionedMaterials", "ListMaterialVersions")
 	action(MaterialManage, "维护技术资料", "", "ListManagedMaterials", "BeginMaterialUpload", "PutMaterialPart", "PrepareMaterialUpload", "GetMaterialUpload", "CancelMaterialUpload", "PreviewMaterialChange", "SaveModelMaterial", "SetModelCover")
 	action(MaterialDelete, "删除技术资料", "", "ListDeletableMaterials", "PreviewMaterialDeletion", "DeleteModelMaterial")
+	action(StandardRead, "查看标准采集指标", "", "ListMetricStandards", "GetMetricStandard", "ListStandardEvents", "ListStandardReferences", "GetStandardOperation")
+	action(StandardManage, "维护标准采集指标", "", "PreviewStandardChange", "SaveMetricStandard")
+	action(StandardDelete, "删除标准采集指标", "", "PreviewStandardDeletion", "DeleteMetricStandard")
+	action(CapabilityManage, "维护型号采集能力", "", "ListCapabilityStandards", "PreviewCapabilityChange", "SaveModelCapability")
+	action(AcquisitionRead, "查看采集配置", DeviceDomain, "GetAcquisitionSummary", "ListAcquisitionChannels", "ListDeviceMetrics", "GetAcquisitionCapability", "CheckAcquisition", "ResolveCurrentMetric", "GetAcquisitionOperation")
+	action(ChannelManage, "维护采集通道", DeviceDomain, "PreviewChannelChange", "SaveChannelChange", "PreviewChannelGeneration", "GenerateChannels")
+	action(MetricManage, "维护实际采集指标", DeviceDomain, "ListMetricChoices", "PreviewMetricChange", "SaveMetricChange")
+	action(ConnectionRead, "查看接线", DeviceDomain, "ListDeviceConnections")
+	action(ConnectionManage, "维护接线", DeviceDomain, "ListConnectionChoices", "PreviewConnectionChange", "SaveConnectionChange")
+	action(AcquisitionHistory, "查看采集历史", DeviceDomain, "ListAcquisitionHistory", "ResolveHistoricalMetric")
 	return m
 }
 
@@ -262,11 +289,77 @@ func catalogPolicy(p *Permission) {
 	case ModelRead:
 		p.Dependencies = nil
 		p.ReadOnly = true
-		p.DisplayActions = []string{ModelCreate, ModelUpdate, ModelCorrect, ModelEnable, ModelDisable, ModelDelete, ModelClassify, ModelHistory, MaterialManage, MaterialDelete}
+		p.DisplayActions = []string{ModelCreate, ModelUpdate, ModelCorrect, ModelEnable, ModelDisable, ModelDelete, ModelClassify, ModelHistory, MaterialManage, MaterialDelete, CapabilityManage}
 		p.Projections = append(p.Projections, MaterialPreview, MaterialDownload, MaterialHistory)
-		p.Description = "仅查看型号基本资料。设备数量和技术资料另按各自权限判断。"
+		p.Description = "查看型号基本资料和采集能力。设备数量、配置影响和技术资料另按各自权限判断。"
+		p.Projections = append(p.Projections, AcquisitionRead)
 	case ModelHistory:
 		p.ReadOnly = true
+		p.Description = "查看型号与采集能力修订历史。"
+	case StandardRead, StandardManage, StandardDelete:
+		p.GroupName = "标准采集指标"
+		p.Dependencies = []string{StandardRead}
+		if p.Code != StandardDelete {
+			p.Projections = []string{ModelRead, AcquisitionRead, AcquisitionHistory}
+		}
+		if p.Code == StandardRead {
+			p.Dependencies = nil
+			p.ReadOnly = true
+			p.DisplayActions = []string{StandardManage, StandardDelete}
+			p.Description = "查看标准及历史。型号和实际指标引用仅显示有权范围。"
+		}
+	case CapabilityManage:
+		p.GroupName = "型号能力"
+		p.Dependencies = []string{ModelRead}
+		p.Projections = []string{AcquisitionRead}
+		p.Description = "修订或清空型号能力，不改写已有实物配置。"
+	case AcquisitionRead, AcquisitionHistory, ChannelManage, MetricManage, ConnectionRead, ConnectionManage:
+		p.GroupName = "采集配置"
+		p.Projections = nil
+		p.Dependencies = []string{AcquisitionRead}
+		if p.Code == ConnectionRead || p.Code == ConnectionManage {
+			p.GroupName = "设备接线"
+		}
+		intent := func(label string, required bool) ContextField {
+			return ContextField{Name: "intent", Label: label, ParameterType: ParameterType("stringValue"), Required: required}
+		}
+		channel := id("channel_id", "通道 ID", "device.channel", false)
+		conn := id("connection_id", "原连接 ID", "device.connection", false)
+		switch p.Code {
+		case AcquisitionRead:
+			p.Dependencies = []string{DeviceRead}
+			p.ReadOnly = true
+			p.Description = "查看设备自身的配置、检查和当前归属。接线资料另行授权。"
+		case AcquisitionHistory:
+			p.Dependencies = []string{AcquisitionRead, DeviceHistory}
+			p.ReadOnly = true
+			p.ContextFields = []ContextField{intent("本机留空，接线历史填 HISTORY 和原连接 ID", false), conn}
+			p.Description = "查看配置历史和历史归属。接线历史另要求两端的接线与历史查看权。"
+		case ChannelManage, MetricManage:
+			label := "CREATE、EDIT、LABEL、DELETE 或 WITH_METRICS"
+			if p.Code == ChannelManage {
+				p.ConditionalDependencies = []ConditionalDependency{{Purpose: "同时维护指标", PermissionCode: MetricManage, Domain: DeviceDomain, SameGrant: true}}
+			} else {
+				label = "CREATE、EDIT、LABEL、END、REPLACE 或 WITH_CHANNEL"
+			}
+			p.ConditionalDependencies = append(p.ConditionalDependencies, ConditionalDependency{Purpose: "影响接线", PermissionCode: ConnectionManage, Domain: DeviceDomain, SameGrant: true})
+			p.Description = "通道与指标合并变更须在同一授权内。影响已接线位置时，同一授权还须覆盖各端的接线维护。"
+			p.ContextFields = []ContextField{intent(label, true), channel, {Name: "proposed", Label: "拟新建通道", ParameterType: ParameterType("boolean")}}
+			if p.Code == MetricManage {
+				p.ContextFields = append(p.ContextFields, ContextField{Name: "local", Label: "本机指标", ParameterType: ParameterType("boolean")}, id("metric_id", "原指标 ID", "device.metric", false))
+			}
+		case ConnectionRead:
+			p.ReadOnly = true
+			p.ContextFields = []ContextField{id("peer_id", "对端设备 ID", DeviceDomain, true)}
+			p.Description = "接线两端分别具备查看权时可查看，历史另验两端的采集历史权。"
+		case ConnectionManage:
+			p.Dependencies = []string{ConnectionRead}
+			channel.Required = true
+			p.ContextFields = []ContextField{intent("CONNECT、DISCONNECT 或 REPLACE", true), channel, conn,
+				id("old_peer_id", "原设备 ID（解除或更换）", DeviceDomain, false),
+				id("new_peer_id", "新设备 ID（关联或更换）", DeviceDomain, false)}
+			p.Description = "一条授权须同时覆盖采集仪及原、新对端，不能合并多条授权办理同一次换件。"
+		}
 	case ModelCreate, ModelClassify:
 		p.Dependencies = []string{TypeRead, ModelRead}
 		if p.Code == ModelClassify {
@@ -276,9 +369,9 @@ func catalogPolicy(p *Permission) {
 		}
 	}
 	switch p.Code {
-	case TypeRead, ModelRead, ModelHistory, MaterialPreview:
+	case TypeRead, ModelRead, ModelHistory, MaterialPreview, StandardRead, AcquisitionRead, AcquisitionHistory, ConnectionRead:
 		p.RiskLevel = RiskNormal
-	case TypeSplit, ModelCorrect, MaterialDelete:
+	case TypeSplit, ModelCorrect, MaterialDelete, StandardDelete:
 		p.RiskLevel = RiskProtected
 		p.ProtectTarget = true
 	}

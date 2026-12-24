@@ -12,6 +12,7 @@ import (
 
 	pb "stone-links/server/gen/device/v1"
 	"stone-links/server/internal/app"
+	"stone-links/server/internal/modules/device/acquisition"
 	"stone-links/server/internal/modules/device/application"
 	"stone-links/server/internal/modules/device/catalog"
 	"stone-links/server/internal/modules/device/export"
@@ -24,7 +25,7 @@ const prefix = "/device.v1.DeviceService/"
 
 func auditTarget(m proto.Message) string {
 	msg := m.ProtoReflect()
-	for _, key := range []protoreflect.Name{"device_id", "group_id", "batch_id", "export_id", "type_id", "model_id", "asset_id", "upload_id"} {
+	for _, key := range []protoreflect.Name{"standard_id", "device_id", "group_id", "batch_id", "export_id", "type_id", "model_id", "asset_id", "upload_id"} {
 		if f := msg.Descriptor().Fields().ByName(key); f != nil && msg.Has(f) {
 			if s := msg.Get(f).String(); len(s) == 36 && uuid.Validate(s) == nil {
 				return s
@@ -36,6 +37,7 @@ func auditTarget(m proto.Message) string {
 
 func Module() app.Module {
 	s := new(application.Service)
+	acq := new(acquisition.Service)
 	jobs := new(export.Service)
 	cat := new(catalog.Service)
 	files := new(material.Service)
@@ -47,6 +49,7 @@ func Module() app.Module {
 			Migrate: migrations.Migrate, Ready: migrations.Ready,
 			Start: func(ctx context.Context, pool *sql.DB, client *redis.Client) error {
 				*s = *application.New(client)
+				*acq = *acquisition.New(client)
 				*cat = *catalog.New(client)
 				if err := files.Start(ctx, pool, client); err != nil {
 					return err
@@ -63,6 +66,13 @@ func Module() app.Module {
 			}, Close: func() { jobs.Close(); files.Close() },
 		},
 		Details: map[string]string{
+			"CONNECTION_OCCUPIED":              "位置已有接线，请核对后办理更换",
+			"INTERVAL_CONFLICT":                "时间与现有记录冲突，请核对有效区间",
+			"SEMANTICS_LOCKED":                 "语义已锁定，请另建标准或显式替换",
+			"MODE_MISMATCH":                    "模式与现场输出或对端能力不符",
+			"ACQUISITION_IN_USE":               "存在需有权人员处理的业务引用",
+			"STANDARD_DISABLED":                "标准已停用，不能新增引用",
+			"ACQUISITION_LIMIT":                "超出本次变更或设备容量限制",
 			"TYPE_NAME_TAKEN":                  "同级已存在该名称",
 			"TYPE_IN_USE":                      "类型仍有引用，不能删除",
 			"SPLIT_REQUIRED":                   "请通过细分安置现有型号",
@@ -207,5 +217,39 @@ func Module() app.Module {
 	add("PreviewMaterialDeletion", "POST", "materials/delete-preview", app.Read, 16<<10, files.PreviewMaterialDeletion)
 	add("DeleteModelMaterial", "POST", "materials/delete", app.Write, 16<<10, files.DeleteModelMaterial)
 	add("GetMaterialOperation", "GET", "materials/operation", app.Read, 16<<10, files.GetMaterialOperation)
+	add("ListMetricStandards", "POST", "standards/list", app.Read, 16<<10, acq.Handle)
+	add("GetMetricStandard", "GET", "standards/detail", app.Read, 16<<10, acq.Handle)
+	add("ListStandardEvents", "POST", "standards/history", app.Read, 16<<10, acq.Handle)
+	add("ListStandardReferences", "POST", "standards/references", app.Read, 16<<10, acq.Handle)
+	add("PreviewStandardChange", "POST", "standards/change-preview", app.Read, 16<<10, acq.Handle)
+	add("SaveMetricStandard", "POST", "standards/change", app.Write, 16<<10, acq.Handle)
+	add("PreviewStandardDeletion", "POST", "standards/delete-preview", app.Read, 16<<10, acq.Handle)
+	add("DeleteMetricStandard", "POST", "standards/delete", app.Write, 16<<10, acq.Handle)
+	add("GetStandardOperation", "GET", "standards/operation", app.Read, 16<<10, acq.Handle)
+	add("GetModelCapability", "GET", "capabilities/detail", app.Read, 16<<10, acq.Handle)
+	add("ListCapabilityStandards", "POST", "capabilities/choices", app.Read, 16<<10, acq.Handle)
+	add("PreviewCapabilityChange", "POST", "capabilities/change-preview", app.Read, 256<<10, acq.Handle)
+	add("SaveModelCapability", "POST", "capabilities/change", app.Write, 16<<10, acq.Handle)
+	add("GetCapabilityOperation", "GET", "capabilities/operation", app.Read, 16<<10, acq.Handle)
+	add("GetAcquisitionSummary", "GET", "acquisition/summary", app.Read, 16<<10, acq.Handle)
+	add("ListAcquisitionChannels", "POST", "acquisition/channels", app.Read, 16<<10, acq.Handle)
+	add("ListDeviceMetrics", "POST", "acquisition/metrics", app.Read, 16<<10, acq.Handle)
+	add("GetAcquisitionCapability", "GET", "acquisition/capability", app.Read, 16<<10, acq.Handle)
+	add("ListMetricChoices", "POST", "acquisition/choices", app.Read, 16<<10, acq.Handle)
+	add("PreviewChannelChange", "POST", "acquisition/channel-preview", app.Read, 256<<10, acq.Handle)
+	add("SaveChannelChange", "POST", "acquisition/channel", app.Write, 16<<10, acq.Handle)
+	add("PreviewMetricChange", "POST", "acquisition/metric-preview", app.Read, 256<<10, acq.Handle)
+	add("SaveMetricChange", "POST", "acquisition/metric", app.Write, 16<<10, acq.Handle)
+	add("PreviewChannelGeneration", "POST", "acquisition/generate-preview", app.Read, 256<<10, acq.Handle)
+	add("GenerateChannels", "POST", "acquisition/generate", app.Write, 16<<10, acq.Handle)
+	add("ListDeviceConnections", "POST", "connections/list", app.Read, 16<<10, acq.Handle)
+	add("ListConnectionChoices", "POST", "connections/choices", app.Read, 16<<10, acq.Handle)
+	add("PreviewConnectionChange", "POST", "connections/change-preview", app.Read, 256<<10, acq.Handle)
+	add("SaveConnectionChange", "POST", "connections/change", app.Write, 16<<10, acq.Handle)
+	add("ListAcquisitionHistory", "POST", "acquisition/history", app.Read, 16<<10, acq.Handle)
+	add("CheckAcquisition", "POST", "acquisition/check", app.Read, 16<<10, acq.Handle)
+	add("ResolveCurrentMetric", "POST", "acquisition/resolve", app.Read, 16<<10, acq.Handle)
+	add("ResolveHistoricalMetric", "POST", "acquisition/resolve-at", app.Read, 16<<10, acq.Handle)
+	add("GetAcquisitionOperation", "GET", "acquisition/operation", app.Read, 16<<10, acq.Handle)
 	return m
 }

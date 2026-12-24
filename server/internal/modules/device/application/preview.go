@@ -62,7 +62,7 @@ var advice = map[string]string{
 	"FILE_CODE_DUPLICATE":        "文件内编码重复，请修正涉及的所有行",
 	"DUPLICATE_CONFIRM_REQUIRED": "厂商和出厂序列号相同，疑似重复，请核对后确认",
 	"INVALID_STATE":              "当前状态不允许该操作，请核对设备状态",
-	"DEVICE_IN_USE":              "仍有业务关联，请先解除关联",
+	"DEVICE_IN_USE":              "存在需有权人员处理的业务引用",
 	"MEMBERSHIP_UNCHANGED":       "成员关系未变化，无须重复办理",
 	"DUPLICATE_NOT_CONFIRMED":    "未确认疑似重复，已跳过",
 	"VERSION_CONFLICT":           "资料或成员关系已更新，请重新核对版本",
@@ -152,6 +152,9 @@ func assess(p in.Plan, x pg.Device, b *batch, t *pb.Target, blocked bool) (strin
 	if x.Stamp != t.CatalogStamp || x.Version != t.ExpectedVersion || ((transfer(b.Kind) || b.Kind == d.Retire || b.Kind == d.Delete) && x.MembershipVersion != t.ExpectedMembershipVersion) {
 		return failed, "VERSION_CONFLICT"
 	}
+	if b.Kind == d.Retire && x.Wired {
+		return failed, "DEVICE_IN_USE"
+	}
 	_, _, why := d.Transition(x.Status, b.Kind, len(x.Groups) > 0 || x.Referenced, slices.Contains(x.GroupIDs(), b.Group.ID))
 	if why == "MEMBERSHIP_UNCHANGED" {
 		return skipped, why
@@ -207,7 +210,7 @@ func (s *Service) previewAction(ctx context.Context, v in.View, p in.Plan, kind 
 	case d.Disable:
 		out.Summary = "停用后仍保留资料、分组和授权"
 	case d.Retire:
-		out.Summary = "退役后不可恢复，永久占用编码。已启用的设备请先停用。原因：" + reason
+		out.Summary = "退役后不可恢复，永久占用编码，保留末次采集配置。请先停用并由有权人员解除全部接线。原因：" + reason
 	case d.Delete:
 		out.Summary = "档案将退出台账，释放设备编码。有关联的设备不可删除。"
 	case d.Join, d.Leave:

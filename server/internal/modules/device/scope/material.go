@@ -50,6 +50,8 @@ func WithRequirement(p in.Plan, code string) in.Plan {
 	p.Branches = nil
 	declared := p.PermissionCode == a.TypeMove && code == a.TypeEnable ||
 		p.PermissionCode == a.ModelClassify && code == a.ModelEnable ||
+		p.PermissionCode == a.ChannelManage && (code == a.MetricManage || code == a.ConnectionManage) ||
+		p.PermissionCode == a.MetricManage && (code == a.ChannelManage || code == a.ConnectionManage) ||
 		(p.PermissionCode == a.MaterialPreview || p.PermissionCode == a.MaterialDownload) && code == a.MaterialHistory
 	if !declared || related.Subject != p.Subject || related.PermissionCode != code || p.Subject.ID == "" {
 		return p

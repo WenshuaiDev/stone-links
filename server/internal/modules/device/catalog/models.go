@@ -239,6 +239,7 @@ func (t transaction) prepareModel(input proto.Message) (*modelChange, error) {
 		c.reason = strings.TrimSpace(r.Reason)
 		c.action = "CORRECT"
 		preview.Summary = "纠正型号身份"
+		preview.Warnings = append(preview.Warnings, "请复核型号能力与现场配置的差异。现有通道、指标和接线保持不变。")
 	case *pb.PreviewModelDeletionRequest:
 		if !required(r.Reason, 256) {
 			return nil, invalid("reason")
@@ -246,6 +247,7 @@ func (t transaction) prepareModel(input proto.Message) (*modelChange, error) {
 		var used bool
 		err = t.row(`SELECT EXISTS(SELECT FROM devices WHERE model_id=$1 AND deleted_at IS NULL)
    OR EXISTS(SELECT FROM device_materials WHERE model_id=$1 AND deleted_at IS NULL)
+   OR EXISTS(SELECT FROM device_capabilities WHERE model_id=$1 AND is_current AND NOT cleared)
    OR EXISTS(SELECT FROM device_model_references WHERE model_id=$1)`, c.old.ModelId).Scan(&used)
 		if err != nil {
 			return nil, err
@@ -405,7 +407,7 @@ func (s *Service) commitModel(t transaction, r confirmation, input proto.Message
    updated_at=clock_timestamp(),version=version+1 WHERE id=$1`, id, x.Manufacturer, x.VendorModel, x.HardwareVersion, t.actor())
 	case "DELETE":
 		err = t.exec(`UPDATE device_models SET deleted_at=clock_timestamp(),deleted_by=$2,updated_by=$2,updated_at=clock_timestamp(),
-  version=version+1 WHERE id=$1`, id, t.actor())
+  version=version+1 WHERE id=$1 AND NOT EXISTS(SELECT FROM device_capabilities WHERE model_id=$1 AND is_current AND NOT cleared)`, id, t.actor())
 	}
 	if err != nil {
 		return nil, nil, err

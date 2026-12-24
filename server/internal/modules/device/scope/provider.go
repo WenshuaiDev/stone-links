@@ -219,5 +219,11 @@ func (provider) Notices(actions, scopes map[string]bool) []string {
 	if actions[a.TypeMove] || actions[a.TypeSplit] || actions[a.TypeDisable] || actions[a.ModelCorrect] || actions[a.ModelClassify] || actions[a.ModelUpdate] || actions[a.ModelDisable] {
 		notices = append(notices, "目录或身份资料变更影响所有关联设备，数量仅显示你有权查看的部分。")
 	}
+	if actions[a.ConnectionManage] {
+		notices = append(notices, "更换须在同一条授权中同时覆盖采集仪、原设备和新设备。分散授权不能合并更换。")
+	}
+	if actions[a.ChannelManage] || actions[a.MetricManage] {
+		notices = append(notices, "同时变更通道及指标，或影响既有接线时，相应动作须在同一条授权内满足。")
+	}
 	return notices
 }

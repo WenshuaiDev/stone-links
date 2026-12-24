@@ -197,6 +197,7 @@ interface SessionBridge {
 export function makeClient(bridge: SessionBridge) {
   return async function request<I extends DescMessage, O extends DescMessage>(
     endpoint: Endpoint<I, O>, data: MessageInitShape<I>, signal?: AbortSignal, passive = false,
+    verifyReply?: (reply: MessageShape<O>, exchange: { requestId: string; clientRequestId?: string }) => void,
   ): Promise<MessageShape<O>> {
     const { rpc, method, path, body, read, policy } = endpoint
     const fields = toJson(rpc.input, create(rpc.input, data), { alwaysEmitImplicit: true })
@@ -278,7 +279,9 @@ export function makeClient(bridge: SessionBridge) {
           const returned = object(target) ? target.id : raw.deletedId
           if (Object.is(rpc, RoleService.method.copyRole) ? returned === fields.id : returned !== fields.id) throw new Error()
         }
-        result = fromJson(rpc.output, raw)
+        const decoded = fromJson(rpc.output, raw)
+        verifyReply?.(decoded, { requestId, clientRequestId })
+        result = decoded
       } else {
         verifyShape(ApiErrorSchema, raw)
         const failure = fromJson(ApiErrorSchema, raw)

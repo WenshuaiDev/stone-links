@@ -54,6 +54,7 @@ if sys.argv[1]=='create':
     create('six-fixed',[['SIX-5','重复甲','计'],['SIX-6','重复乙','计']])
     create('conflicts',[['','型号不符','','MDL-00000001','错厂商'],['','路径不符','采集设备','MDL-00000001'],['','缺厂商','','','','VW-800'],['','不存在','','MDL-99999999']])
     create('four',data[:1]+[[]]+data[1:])
+    create('acquisition', [['CJ-006','补登仪器','采集设备/数据采集仪']])
     create('last',[[f'LAST-{i:02}',f'末页验证{i:02}','计'] for i in range(1,42)])
     create('paging',[[f'PG-{i:02}',f'UI-PAGE-{i:02}','计'] for i in range(1,22)])
     create('sample',[['UI-01','导入样本','应变计'],['UI-02','错误行甲','应变计'],['ui-02','错误行乙','应变计']])

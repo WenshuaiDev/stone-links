@@ -7,6 +7,7 @@ import { DataList, Empty, FilterBar, RecordActions, SelectionBar } from '@/compo
 import { useFilters } from '@/features/access/Shared'
 import { deviceRoutes as routes } from '@/features/device/api'
 import { Details, fallback, firstPage, Pager, Result, time, useRead, type DeviceHeader } from '@/features/device/shared'
+import { Capability } from '@/features/device/acquisition/Capability'
 import { Materials } from '@/features/material/Materials'
 import { ModelStatus, type DeviceModel } from '@/gen/device/v1/catalog_pb'
 import { CatalogSheet, History, modelRef, names, path, statuses, Totals, TypeSelect, type Navigate } from './Shared'
@@ -99,6 +100,7 @@ function ModelDetail({ id, edit, close, onDevices }: Navigate & { id: string; ed
   const query = useRead(routes.getDeviceModel, { modelId: id })
   const [history, show] = useState(false)
   const [files, expand] = useState(false)
+  const [capability, toggle] = useState(false)
   return <CatalogSheet title="型号详情" close={close}>
     <Result query={query}>{data => {
       const row = data.model!, c = row.completeness!
@@ -120,6 +122,8 @@ function ModelDetail({ id, edit, close, onDevices }: Navigate & { id: string; ed
         {c.requiredMissing.some(key => key === 'manufacturer' || key === 'vendorModel') && !row.allowedActions.includes('device.model.correct') &&
           <p className="text-secondary">请联系型号资料维护人员补齐身份资料。</p>}
         {data.devices && <Totals title="关联设备" counts={data.devices} show={() => onDevices({ modelIds: [id] })} />}
+        <Button variant="outline" aria-expanded={capability} onClick={() => toggle(!capability)}>采集能力</Button>
+        {capability && <Capability row={row} />}
         {materials && <>
           <Button variant="outline" aria-expanded={files} onClick={() => expand(!files)}>公共技术资料</Button>
           {files && <Materials modelId={id} target={modelRef(row)} actions={row.allowedActions} />}

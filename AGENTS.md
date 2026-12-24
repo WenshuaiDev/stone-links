@@ -13,6 +13,13 @@
 - Stone Links 有一套正式入口，所有业务模块由 server/internal/assembly/assembly.go 和 web/src/main.tsx 注册。开发、测试和发布使用相同的正式功能，示例与退役演练仅在隔离测试中构建。
 - 在根目录用 Docker 执行 make dev、make status、make logs 和 make down。首次空库用 ./stone create admin，维护操作见 ./stone help。make 或 make help 显示工程命令。开发命令禁止操作正式环境。
 - 工程脚本归 tools，容器配置归 deploy，跨服务用例归 tests，语言专属测试归 server/tests 和 web/tests。复用公共环境与调度，禁止按业务模块复制整套工程流程。
-- 修改后运行 make check 和相关的 make test-integration、make test-contract、make test-e2e 等专项测试。发布前运行 make verify。详见 README 和 docs/testing/README.md。
+- 工程代码、配置或测试变更后运行 `make check` 和相关的 `make test-integration`、`make test-contract`、`make test-e2e`、`make test-performance` 等专项测试。完整交付或发布前运行 `make verify`。纯文档变更核对差异、引用、命令和约束。详见 [README](README.md) 和 [测试手册](docs/testing/README.md)。
 - 不提交 .env、密钥、口令、令牌或含敏感值的测试附件。正式部署和恢复由具备部署权限的维护人员执行。后台管理员负责账号交付，项目联系人见工作区系统台账。
 - 分支按 /Users/hijacker/Work/Develop/docs/2026-12-02-Git分支命名规范.md 命名，禁止 codex/ 前缀。跨模块、权限和迁移变更由主智能体按 multi-agent-delivery 技能分工，完成后交未参与实施的验收者独立复核。
+
+## 测试与验收
+
+- 编制或修订规格、实施、修复、验收和交付前，先读[测试与验收规范](docs/testing/2026-12-24-测试与验收规范.md)。AI 根据用户要求、当前代码的调用关系、业务规则和既有测试自行判断范围。保留用户、适用规格及工程规则明确要求的全部验证。保护冻结版本。用户明确要求验收中切换规范时，按第 6.4 节核对差异和有效证据。
+- 开发和缺陷修复使用[开发规格验收章节](docs/testing/2026-12-24-开发规格说明书验收章节模板.md)，重构使用[重构规格验收章节](docs/testing/2026-12-24-重构规格说明书验收章节模板.md)。按最高风险确定 L1～L5，列明必测分支、关联回归、执行入口、预期、证据、排除依据、重新纳入及升级条件。小任务可合并成表。只写规格时只列计划。
+- 实施完成和每次修复后，对照基线复查全部实际差异，含暂存、未暂存、未跟踪、删除、重命名、生成物和文件模式。重新定级选例，补验新增影响。复验失败分支、相邻对照和关联回归。需要保持全量结论时按规范取得新冻结版本的完整结果。
+- L3～L5、跨模块、权限、迁移变更及用户指定的独立验收，交未参与实施者按[独立验收记录模板](docs/testing/2026-12-24-独立验收记录模板.md)复核。验收者自行推导范围，实测关键风险，逐项核对版本、原始证据和修复结果。区分专项、独立验收、全系统回归和正式交付，缺证、未测或单例诊断不得记作整套通过。

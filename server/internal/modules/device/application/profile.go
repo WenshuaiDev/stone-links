@@ -190,6 +190,9 @@ func (s *Service) previewProfile(ctx context.Context, v in.View, p in.Plan, r *p
 		change.OldKey = old.DuplicateKey()
 		out.Changes = changes(old.Diff(change.Profile))
 		out.Summary = "请确认资料变更"
+		if old.TypeID != change.Profile.TypeID {
+			out.Warnings = append(out.Warnings, acquisitionNotice)
+		}
 		if len(out.Changes) == 0 {
 			return nil, invalid("input")
 		}
@@ -236,7 +239,7 @@ func (s *Service) previewProfile(ctx context.Context, v in.View, p in.Plan, r *p
 	change.Matches = fingerprint(matches)
 	if len(matches) > 0 {
 		out.Duplicate = true
-		out.Warnings = []string{"厂商和出厂序列号相同，疑似重复"}
+		out.Warnings = append(out.Warnings, "厂商和出厂序列号相同，疑似重复")
 		visible, err := visibleMatches(db, p, matches)
 		if err != nil {
 			return nil, err
